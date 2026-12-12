@@ -60,7 +60,9 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
+      <section id="findings"><h2>研究发现与复核</h2><h3>可能泄露已有效防害，还需要通知谁？</h3>
+<p>按<a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html" target="_blank" rel="noopener">《个人信息保护法》第五十七条</a>，发现可能泄露后，处理者立即补救，措施能有效避免危害，并已向履行个人信息保护职责的部门发出内容完整的通知。此时可以不通知个人。即使部门认为可能造成危害，也要区分它是否已行使要求权。一旦依法要求通知个人，原有两步就不够了，还须向个人发出内容完整的通知。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/PiplIncident.lean" target="_blank" rel="noopener">三个可执行算例</a></p>
+<h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
 <p>可以。假设同一人死亡后，基本养老、工伤、失业保险丧葬补助金资格均已核定，金额分别为 8,000 元、12,000 元、6,000 元。按《社会保险法》（2018 修正）第 49 条第 2 款，遗属单选其中任何一项都符合择一要求，包括 6,000 元的失业保险丧葬补助金。三种两项组合和三项全选均不通过。金额仅为算例。</p>
 <h3>调动前的八年工龄还计入经济补偿吗？</h3>
 <p>在<a href="#mapping">两条规定共同适用的情形</a>下，劳动者非因本人原因从甲调往乙，工作分别满八年和四年。乙提出并依法解除合同且应支付经济补偿。甲未付经济补偿时计十二年，甲已足额支付对应补偿时计四年。支付情况不清或仅部分支付时待核。这里核验的是折算前的工龄，不据此认定立法缺陷。</p>
@@ -269,7 +271,10 @@
 <p>假设原单位出具一份同一年度的余数记录，以1/365天为单位。后段覆盖前段之后的全部日历日。前段整天仍留在原单位，后段仅计入该记录一次。<code>carry_conserves</code> 证明三个法定档位的整天合计均能恢复全年份额。以10天档151/214日为例，余数为50/365天，后段由5天变为6天。在15天档中，原单位折算6天、新单位假设承接后9天，6+9=15。原单位若已安排8天，依法保留8天，两段为8+9=17。守恒等式只约束法定折算份额。这是议题所提制度方案的算术检验。现行责任、记录载体、跨单位成本及重复申领的管理机制均须另行研究。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a></p>
 <h3>破产普通欠薪的法学复核</h3>
 <p>第 113 条第 3 款低薪算例暂列待复核。原稿保留改用平均工资封顶的方案供比较。正式修订建议还需核对普通欠薪在实务中如何计算及其是否与返还工资形成的债权适用同一处理。二审稿第 156 条现有措辞的比较随案保留。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">复核 #239</a></p></section>
-<section id="mapping"><h2>法条与证明映射</h2><h3>三类丧葬补助金的择一领取</h3>
+<section id="mapping"><h2>法条与证明映射</h2><h3>《个人信息保护法》第五十七条的两类通知</h3>
+<p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html" target="_blank" rel="noopener">官方全文</a>（2021 年 8 月 20 日通过，2021 年 11 月 1 日起施行）。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/PiplIncident.lean" target="_blank" rel="noopener">Lean 模型</a>以本法适用为前提，对同一处理者、同一事件和一名相关个人核验。事件是否可能发生、补救是否立即、已采取的措施能否有效避免危害及部门判断均由外部认定。模型不设通知时限，也不判断其他规范的报告义务。</p>
+<ul><li>第一款。泄露、篡改、丢失可并存，任一已发生或可能发生即触发立即补救和通知履行个人信息保护职责的部门（<code>trigger_iff</code>、<code>fixed_duties</code>）。三者均无时本条不设要求。</li><li>第一款第一至三项。对发给部门和个人的通知分别核对信息种类、原因、可能危害，处理者采取的补救措施、个人可以采取的减害措施，以及处理者联系方式（<code>complete_iff</code>）。模型对选择发出的本条通知也核对内容。</li><li>第二款。有效防害时可省略个人通知。部门认为可能造成危害时有权要求通知，实际依法要求后不能再省略（<code>omission_iff</code>、<code>order_changes_result_iff</code>）。比较的是同一响应在两种条件下是否满足要求，不追溯评价先前行为。</li></ul>
+<h3>三类丧葬补助金的择一领取</h3>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《社会保险法》</a>（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 <code>corpus/social_insurance_law.md</code> 和 <code>CnLaw.Semantics.FuneralAllowanceChoice</code>。<code>article_pinned</code> 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。</p>
 <p>死亡事实、遗属身份和基本养老、工伤、失业三项资格均由外部核定。任一事实缺失时传入 <code>none</code>，返回待核。事实齐备但前提不成立时返回范围外，包括仅具备两项资格的情况。前提成立但尚未选择时也待核（<code>pending_iff</code>、<code>outside_scope</code>）。</p>
 <p><code>accept_iff</code> 与 <code>reject_iff</code> 证明单选保留原选项，兼领两项或三项均拒绝。<code>free_choice</code> 对任意整数分金额表成立，金额仅供展示。本模型不核定金额，也不处理第 1 款的抚恤金。</p>

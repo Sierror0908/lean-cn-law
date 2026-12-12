@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Two recipients under Article 57 of the Personal Information Protection Law
+
+[Official text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html), adopted on 20 August 2021 and effective from 1 November 2021. The [Lean model](../../CnLaw/Semantics/PiplIncident.lean) assumes the Act applies and checks one handler, one incident and one affected individual. Possible occurrence, immediacy of remedial action, the effectiveness of measures taken in preventing harm and the department’s assessment are external facts. The model sets no notification deadline and leaves reporting duties under other rules open.
+
+- Paragraph 1. Disclosure, tampering and loss may coexist. Any actual or possible occurrence triggers immediate remedial action and notice to the department responsible for personal information protection (`trigger_iff`, `fixed_duties`). In their absence this article imposes no duty.
+- Paragraph 1, items 1–3. Each notice is checked separately for the kinds of information, causes and possible harm, the handler’s remedies and steps the individual can take to mitigate harm, and the handler’s contact details (`complete_iff`). This check also covers a notice the handler elects to send under this article.
+- Paragraph 2. Effective prevention permits omission of individual notice. A finding of possible harm empowers the department to require notice. Exercising that power ends the permission to omit it (`omission_iff`, `order_changes_result_iff`). The comparison tests the same response under two conditions without retroactively assessing prior conduct.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

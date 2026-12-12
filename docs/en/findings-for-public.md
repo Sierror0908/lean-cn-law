@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Who must be notified if measures effectively prevent harm from a possible disclosure?
+
+Under [Article 57 of the Personal Information Protection Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html), consider a handler that immediately takes remedial action, effectively prevents harm and sends a complete notice to the department responsible for personal information protection. The handler may omit individual notice. Even if the department sees possible harm, the question remains whether it has exercised its power. Once it requires notification, the handler must also send the individual a complete notice. [Three executable examples](../../CnLaw/Semantics/PiplIncident.lean)
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

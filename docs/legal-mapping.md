@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 《个人信息保护法》第五十七条的两类通知
+
+[官方全文](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html)（2021 年 8 月 20 日通过，2021 年 11 月 1 日起施行）。[Lean 模型](../CnLaw/Semantics/PiplIncident.lean)以本法适用为前提，对同一处理者、同一事件和一名相关个人核验。事件是否可能发生、补救是否立即、已采取的措施能否有效避免危害及部门判断均由外部认定。模型不设通知时限，也不判断其他规范的报告义务。
+
+- 第一款。泄露、篡改、丢失可并存，任一已发生或可能发生即触发立即补救和通知履行个人信息保护职责的部门（`trigger_iff`、`fixed_duties`）。三者均无时本条不设要求。
+- 第一款第一至三项。对发给部门和个人的通知分别核对信息种类、原因、可能危害，处理者采取的补救措施、个人可以采取的减害措施，以及处理者联系方式（`complete_iff`）。模型对选择发出的本条通知也核对内容。
+- 第二款。有效防害时可省略个人通知。部门认为可能造成危害时有权要求通知，实际依法要求后不能再省略（`omission_iff`、`order_changes_result_iff`）。比较的是同一响应在两种条件下是否满足要求，不追溯评价先前行为。
+
 ## 三类丧葬补助金的择一领取
 
 [《社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 `corpus/social_insurance_law.md` 和 `CnLaw.Semantics.FuneralAllowanceChoice`。`article_pinned` 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。

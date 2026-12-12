@@ -3379,3 +3379,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 《个人信息保护法》第五十七条
+#print axioms CnLaw.Semantics.PiplIncident.trigger_iff
+#print axioms CnLaw.Semantics.PiplIncident.no_trigger
+#print axioms CnLaw.Semantics.PiplIncident.fixed_duties
+#print axioms CnLaw.Semantics.PiplIncident.individual_iff
+#print axioms CnLaw.Semantics.PiplIncident.complete_iff
+#print axioms CnLaw.Semantics.PiplIncident.missing_department
+#print axioms CnLaw.Semantics.PiplIncident.omission_iff
+#print axioms CnLaw.Semantics.PiplIncident.both_notices_iff
+#print axioms CnLaw.Semantics.PiplIncident.order_changes_result_iff
