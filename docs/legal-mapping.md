@@ -3054,6 +3054,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**合理期限为显式参数（长短裁量属外部事实认定）；分期付款的认定（买卖合同解释第 27 条：至少分三次支付）、使用费数额的确定（同解释第 28 条第 2 款参照租金标准）及解除后第 566 条恢复原状、损害赔偿清算均属外部范围，不在本模块建模；期间按平年整日偏移近似，不替代个案的闰年或自然年日历核算。
 ---
 
+## 分期付款买卖解除后的超扣价金返还
+
+[《民法典》第634条](../corpus/civil_code_contracts.md)和[买卖合同司法解释（2020年修正）第27、28条](../corpus/sale_contract_interp.md)均自2021年1月1日起施行。[既有模型](../CnLaw/Semantics/CivilCommercial/Contracts/InstallmentSaleTermination.lean)核验出卖人的选择权与使用费请求。[本模型](../CnLaw/Semantics/CivilCommercial/Contracts/InstallmentRefund.lean)以解除及约定效力已经查明为前提，单独核验买受人请求返还超额部分的条件和金额。
+
+| 依据 | 核验范围 | Lean 定理 |
+| --- | --- | --- |
+| 解释第27条第1款、第28条第1款 | 按付款安排，买受人在一定期限内向出卖人至少分三次支付总价款。合同已解除，约定允许解除时扣留已收价金。本模型限于买受人请求返还全部超额部分的情形。部分请求和其他救济另行审查。 | `installments_boundary`、`outside_iff` |
+| 账目检查与第28条第2款 | 金额以分计。实扣超过已收时先报账目矛盾。账目与请求前提通过后，使用费或标的物受损赔偿额任一待核，暂不结算。两项均核定为零且有扣留时，返还实扣全额。 | `invalid_iff`、`pending_iff`、`zero_charges` |
+| 第28条第1款 | 实扣不超过两项核定额之和时无超额。超过时，法院应支持买受人返还超额部分的请求。返还额为正，且加上两项核定额恰等于实扣额。 | `no_excess_iff`、`refund_iff`、`one_fen_boundary` |
+| 金额复核 | 有超额时，少退一分仍有超额。在已收范围内多扣多少，返还额就增加多少。未扣部分、两项核定额与返还额合计等于已收价金。 | `refund_minimum`、`refund_increases`、`refund_accounting`、`refund_example` |
+
+未约定使用费时，法院可以参照当地同类标的物的租金标准确定。是否参照、实际损害及具体金额均由外部认定。模型不判断第27条第2款的约定无效主张，也不计算解约后的其他清算项目。[最高法修正文本](https://cicc.court.gov.cn/html/1/218/62/84/12840.html) · [专题 #1462](https://github.com/lean-cn-law/lean-cn-law/issues/1462)
+
 ## 《民法典》合同编提存制度（`CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 570–574 条）。本专题为现行规则正面实现核验（20 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。

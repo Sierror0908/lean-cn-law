@@ -1536,6 +1536,14 @@ After a court upholds subrogation, the debtor’s counterparty pays the creditor
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
 
+## How much of the RMB 4,000 withheld after an installment sale ends can the buyer recover?
+
+The buyer agreed to pay the price in three installments over a year. The seller received RMB 6,000. The contract allowed the seller to retain payments upon termination. After lawful termination the seller withheld RMB 4,000. The buyer requested a refund of the entire excess. The assessed fee for using the item was RMB 1,200 and compensation for damage to it was RMB 300.
+
+Under [Article 28 of the SPC interpretation on sales contracts](https://cicc.court.gov.cn/html/1/218/62/84/12840.html), the court should uphold the claim for **RMB 4,000 − 1,200 − 300 = 2,500**. The calculation starts with the RMB 4,000 actually withheld. The other RMB 2,000 requires separate accounting.
+
+Withholding RMB 1,500 leaves no excess. At RMB 1,500.01 the refund is one fen. If the fee for use still awaits assessment, the calculation stops. The seller’s figure alone cannot establish the fee. [Model and examples](../../CnLaw/Semantics/CivilCommercial/Contracts/InstallmentRefund.lean) · [Issue #1462](https://github.com/lean-cn-law/lean-cn-law/issues/1462)
+
 ## Can a rehired pensioner keep paying for employee medical insurance individually?
 
 Yes, if the worker has yet to receive employee medical insurance benefits for retirees and elects continued coverage. Consider a rehired worker who continues working within the scope of [joint Order No. 56 of five departments](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml) from July 1, 2026 onward. Even without agreement on employer payment of medical contributions, the worker may pay individually and continues to receive basic pension benefits. The employer must enroll the worker in work injury insurance and pay the premiums. The worker pays zero. Articles 15–17 set out these separate rules. Articles 2, 23 and 24 govern scope and commencement. This example does not determine work injury benefits.

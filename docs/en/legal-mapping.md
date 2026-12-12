@@ -3048,6 +3048,19 @@ Corpus source: `corpus/civil_code_contracts.md` (Art. 634, both paragraphs). Pos
 **Scope boundaries:** The reasonable period is an explicit parameter (its length is an external factual determination); the installment character determination (Sale Contract Interpretation Art. 27: at least three installments), use-fee amount determination (Interpretation Art. 28(2), reference to local rent standards), and post-termination Art. 566 restitution and damages settlement remain external; periods use whole-day offsets on a common-year approximation and do not substitute case-specific leap-year or calendar computations.
 ---
 
+## Refund of excess payments retained after termination of an installment sale
+
+[Civil Code Article 634](../../corpus/civil_code_contracts.md) and [Articles 27–28 of the SPC interpretation on sales contracts, revised in 2020](../../corpus/sale_contract_interp.md), took effect on 1 January 2021. The [existing model](../../CnLaw/Semantics/CivilCommercial/Contracts/InstallmentSaleTermination.lean) covers the seller’s choice of remedies and claim for a use fee. The [refund model](../../CnLaw/Semantics/CivilCommercial/Contracts/InstallmentRefund.lean) takes the effectiveness of termination and the validity of the agreement as external findings and checks the conditions and amount of the buyer’s claim for the excess.
+
+| Authority | Scope | Lean theorems |
+| --- | --- | --- |
+| Interpretation Arts. 27(1) and 28(1) | The schedule calls for the buyer to pay the seller the total price in at least three installments within a specified period. The contract must have been terminated and must contain a term allowing the seller to retain payments upon termination. The model covers requests for the entire excess. Partial claims and other remedies require separate assessment. | `installments_boundary`, `outside_iff` |
+| Accounting checks and Art. 28(2) | Amounts are in fen. The model first flags any amount withheld above receipts. If the records are consistent and the claim falls within scope, the calculation waits for both the use fee and compensation for damage to the item to be assessed. When both are assessed at zero, any amount withheld is refundable in full. | `invalid_iff`, `pending_iff`, `zero_charges` |
+| Art. 28(1) | Withholding up to the sum of the two assessed amounts leaves no excess. Above that sum the court should uphold the buyer’s claim for the excess. The positive refund plus both assessments exactly equals the amount withheld. | `no_excess_iff`, `refund_iff`, `one_fen_boundary` |
+| Accounting consequences | A shortfall of even one fen leaves an excess. Once an excess exists, each extra fen withheld within receipts adds one fen to the refund. The amount never withheld, both assessments and the refund add up to total receipts. | `refund_minimum`, `refund_increases`, `refund_accounting`, `refund_example` |
+
+In the absence of an agreed use fee, the court may refer to local rental rates for similar items. Whether to do so, the damage sustained and the amounts assessed remain external determinations. The model leaves challenges to a term under Article 27(2) and other aspects of settlement on termination open. [SPC revised text](https://cicc.court.gov.cn/html/1/218/62/84/12840.html) · [Issue #1462](https://github.com/lean-cn-law/lean-cn-law/issues/1462)
+
 ## Civil Code Deposit Regime (`CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean`)
 
 Corpus source: `corpus/civil_code_contracts.md` (Arts. 570-574). Positive rule verification (20 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.

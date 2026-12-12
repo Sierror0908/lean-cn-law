@@ -3769,6 +3769,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_acceleration_keeps_contract_alive
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_dual_remedy_mutually_exclusive
 
+-- 分期买卖解除后的超扣价金返还（民法典第634条、买卖合同解释第27、28条）
+#print axioms CnLaw.Semantics.InstallmentRefund.invalid_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.outside_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.pending_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.no_excess_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_accounting
+#print axioms CnLaw.Semantics.InstallmentRefund.installments_boundary
+#print axioms CnLaw.Semantics.InstallmentRefund.one_fen_boundary
+#print axioms CnLaw.Semantics.InstallmentRefund.zero_charges
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_minimum
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_increases
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_example
+
 -- 《民法典》合同编提存成立、通知义务、风险负担与领取权五年悬崖（第 570–574 条）
 #print axioms CnLaw.Semantics.PerformanceDeposit.art570_five_scenarios_all_branches_concrete
 #print axioms CnLaw.Semantics.PerformanceDeposit.art570_may_deposit_iff_ground_and_difficulty
