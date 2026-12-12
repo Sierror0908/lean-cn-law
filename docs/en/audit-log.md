@@ -596,3 +596,11 @@ An independent review used exact fractions to check all 29,791 combinations with
 ## Security and applications for court enforcement of social insurance arrears
 
 [Issue #657](https://github.com/lean-cn-law/lean-cn-law/issues/657) checks Social Insurance Law Art. 63(2)–(3). Separate tests for an insufficient balance and for underpayment without security cover partial payment, a one-fen difference and unknown facts. This rule check makes no prediction about court decisions.
+
+## Seven-day prepaid refunds ([issue #1178](https://github.com/lean-cn-law/lean-cn-law/issues/1178))
+
+Checked Articles 1, 14, 26 and 27 of SPC Fa Shi [2025] No. 4 for both sources of prior receipt at signing, the period from payment and more favourable terms. This rule check makes no defect finding.
+
+## Settlement after termination of prepaid contracts ([issue #1135](https://github.com/lean-cn-law/lean-cn-law/issues/1135))
+
+Under SPC Fa Shi [2025] No. 4, Articles 15(1) and 18–20, we checked the principal balance and limits on recovery at original prices for discounts and bonus credit after termination. Outside Article 20’s protected range, the model leaves liability open. A separate module assesses eligibility under Article 14.

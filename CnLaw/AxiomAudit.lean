@@ -2360,6 +2360,31 @@ import CnLaw.Semantics.LaborInspectionPeriod
 #print axioms CnLaw.Semantics.ConsumerDefect.cutoff
 #print axioms CnLaw.Semantics.ConsumerDefect.crossing_iff
 
+-- Prepaid consumption, Fa Shi [2025] No. 4, Arts. 15 and 18–20.
+#print axioms CnLaw.Semantics.PrepaidSettlement.scale_pos
+#print axioms CnLaw.Semantics.PrepaidSettlement.agreement_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.consumer_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.market_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.discount_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.credit_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.denial_iff
+#print axioms CnLaw.Semantics.PrepaidSettlement.undecided_iff
+#print axioms CnLaw.Semantics.PrepaidSettlement.discount_denial
+#print axioms CnLaw.Semantics.PrepaidSettlement.credit_denial
+#print axioms CnLaw.Semantics.PrepaidSettlement.credit_endpoint
+
+-- SPC prepaid consumption interpretation, Article 14.
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.scope_iff
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.invalid_iff
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.swap_sources
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.later_first_receipt
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.valid_cases
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.statutory_iff
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.better_term
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.seventh_day
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.other_operator_before
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.eighth_day
+
 -- Consumer Rights Protection Law Art. 55(1), Regulations Art. 49 (phase 3).
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_floor
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_triple_lower_bound
