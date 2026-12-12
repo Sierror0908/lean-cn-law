@@ -1240,6 +1240,12 @@ Two defendants are tried together for a joint crime. All other conditions are me
 
 An applicant unaware at filing that an act relied on a county government normative document later considers the document unlawful. The applicant may request incidental review before the reconsideration decision is made. An authority lacking power must refer the matter to a competent administrative authority within seven working days from suspension. An authority with power cannot discharge its duty by referral even on the same day. Departmental rules instead follow the review procedures specified by laws and administrative regulations.
 
+## Does a timely hearing request mean everyone had enough notice?
+
+An authority proposes revoking a permit. If the party requests a hearing on the fifth working day after being informed of that right, the authority must organize one. A request on working day six falls outside this period. That alone does not prohibit a hearing.
+
+The party and all other required recipients learn the hearing time seven working days in advance. All but one receive the location at the same time. The last person learns the location only six working days ahead. Notice falls short. Giving that person the location seven working days ahead instead meets the notice condition in this example. [The two checks](../../CnLaw/Semantics/Administrative/AdministrativePenalty/Hearing.lean) count forward from notice of the right and backward from the hearing, respectively. Both exclude statutory holidays.
+
 ## Can an officer refuse to hear a defence after giving notice of a proposed 500 yuan fine?
 
 No. If the party asks to present a defence and the officer refuses, even complete notice cannot remove the bar on deciding the penalty. Conversely, if notice omits the proposed amount, silence does not count as express waiver.

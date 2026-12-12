@@ -3717,6 +3717,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.GuangdongAcutePoisoning.countyCanteen
 #print axioms CnLaw.Semantics.GuangdongAcutePoisoning.outpatientOnly
 
+-- 行政处罚法第 63 条第 1 款、第 64 条第（一）（二）项及第 85 条。
+#print axioms CnLaw.Semantics.PenaltyHearing.sources_exist
+#print axioms CnLaw.Semantics.PenaltyHearing.inform_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.combined_penalties
+#print axioms CnLaw.Semantics.PenaltyHearing.other_grounds
+#print axioms CnLaw.Semantics.PenaltyHearing.before_request
+#print axioms CnLaw.Semantics.PenaltyHearing.outside_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.organize_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.late_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.timely_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.notices_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.missing_blocks
+#print axioms CnLaw.Semantics.PenaltyHearing.shortfall
+#print axioms CnLaw.Semantics.PenaltyHearing.two_deadlines
+#print axioms CnLaw.Semantics.PenaltyHearing.notice_boundary
+
 -- Administrative Penalty Law, Articles 44, 45 and 62.
 #print axioms CnLaw.Semantics.AdministrativePenaltyDefence.sources_exist
 #print axioms CnLaw.Semantics.AdministrativePenaltyDefence.notice_complete_iff

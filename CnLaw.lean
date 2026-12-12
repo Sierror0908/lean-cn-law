@@ -148,6 +148,7 @@ import CnLaw.Generated.Social.WorkInjuryRegulationArticles39To41
 import CnLaw.Generated.Social.WorkTimeWageConversion2025
 import CnLaw.Semantics.Administrative.AdministrativePenalty.Capacity
 import CnLaw.Semantics.Administrative.AdministrativePenalty.Defence
+import CnLaw.Semantics.Administrative.AdministrativePenalty.Hearing
 import CnLaw.Semantics.Administrative.AdministrativePenalty.Limitation
 import CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteFine
 import CnLaw.Semantics.Administrative.Enforcement.SubstitutePerformance

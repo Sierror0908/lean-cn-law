@@ -869,6 +869,15 @@
 - 法第 58、59 条。有权时，复议机构在中止之日起三个工作日内书面通知制定机关就相关条款合法性书面答复，制定机关收到通知之日起十个工作日内提交书面答复及相关材料。复议机关认为条款合法的，在决定书中一并告知，认为越权或违反上位法的，决定停止该条款执行并责令制定机关纠正。`outcome_iff` 以该认定为输入。
 - 不推定权限或实际违法，不处理条例第 54 条的实体认定、法第 57 条依职权审查、第 58 条第 2 款必要时要求当面说明及配合义务、第 60 条转送后回复。路径外仅表示本模型不适用。
 
+## 行政处罚听证的申请与会前通知
+
+[《行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（2021 年修订，2021 年 7 月 15 日施行）。[PenaltyHearing](../CnLaw/Semantics/Administrative/AdministrativePenalty/Hearing.lean) 的 `sources_exist` 核对九处款项定位。
+
+- **第 63 条第 1 款**。核验同一决定拟处的每一项处罚。较大数额罚款、没收较大数额违法所得或较大价值非法财物、降低资质等级、吊销许可证件、责令停产停业或关闭、限制从业，任一项触发告知听证权的义务。另查其他较重的行政处罚及法律、法规、规章规定的其他情形（`inform_iff`、`combined_penalties`、`other_grounds`）。定性和数额标准由外部认定。
+- **第 64 条第（一）项**。区分未告知、告知后尚未申请、在有效告知后申请。符合第 63 条且在告知后五个工作日内提出的，应组织听证。告知后当日提出计为 0。第 6 个工作日已超期，模型不推断禁止听证（`outside_iff`、`before_request`、`organize_iff`、`late_iff`）。
+- **第 64 条第（二）项**。当事人单列，外部核清其他有关人员的完整名单。逐人核验时间、地点两项信息均至少提前 7 个工作日通知。`none` 表示确认未通知该项。任一人缺一项或迟一项均不通过（`timely_iff`、`notices_iff`、`missing_blocks`、`shortfall`）。
+- **第 85 条**。两项期限均按工作日计，不含法定节假日。`two_deadlines`、`notice_boundary` 联核申请第 5、6 日和提前通知 6、7 日的不同方向。输入已核定的工作日数。日历、送达、期间调整、告知前已申请、听证后续程序和处罚效力另行处理。
+
 ## 行政处罚决定前的告知、听取与复核
 
 [《中华人民共和国行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（2021 年 1 月 22 日修订，2021 年 7 月 15 日施行）第 44 条、第 45 条两款、第 62 条。[Lean 模块](../CnLaw/Semantics/Administrative/AdministrativePenalty/Defence.lean)用 `sources_exist` 校验四处款级定位。仅核验决定前已查明的事实。
