@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Criminal Law Arts. 25–26
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.group_iff
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.outside_iff
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.excluded_scope
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.leader_iff
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.other_iff
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.nonPrincipal_iff
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.scope_iff
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.empty_iff
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.other_invariant
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.leader_insert
+#print axioms CnLaw.Semantics.CriminalPrincipalScope.strict_expansion

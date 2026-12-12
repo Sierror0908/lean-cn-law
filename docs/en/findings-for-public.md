@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does an additional group offence extend every principal’s liability?
+
+Three people form a relatively stable organization to commit crimes jointly with shared intent. The group commits A and B. Both count for the ringleader who organizes or leads the group. Another principal, independently found to play a major role, directed only A and neither participated in, organized nor directed B. Only A counts for that person. If B is established as a group offence after A, with roles and individual conduct fixed, only the ringleader’s set strictly grows under Criminal Law Article 26. `strict_expansion` proves this for any fresh offence ID. Recording an existing offence again adds nothing to the set. This checks the statutory allocation of responsibility without calculating sentences or alleging a defect.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
