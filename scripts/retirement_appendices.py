@@ -151,7 +151,7 @@ def lean_appendix_checks(corpus: str) -> str:
     sections = re.split(r"^## 附件[1-4]:$", corpus, flags=re.MULTILINE)
     if len(sections) != 5:
         raise ValueError("Missing retirement appendices")
-    checks = ["import CnLaw.Semantics.FlexibleRetirement", "open CnLaw.Semantics.FlexibleRetirement"]
+    checks = ["import CnLaw.Semantics.Social.Pension.FlexibleRetirement", "open CnLaw.Semantics.FlexibleRetirement"]
     for section, category, first, count in zip(sections[1:4], CATEGORIES, FIRST_YEARS, ROW_COUNTS):
         rows = _table_rows(section, AGE_COLUMNS)
         if [_month(r[0]) for r in rows] != list(range(12 * first, 12 * first + count)):

@@ -1,6 +1,6 @@
 # 公司资本、股份回购与破产重整
 
-[English](en/commercial-rules.md) · [公司法交易证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyTransactions.lean) · [董事会回避证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyBoardRecusal.lean) · [公积金与补亏证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyReservesWaterfall.lean) · [破产法证明](../CnLaw/Semantics/ReorganizationPlan.lean)
+[English](en/commercial-rules.md) · [公司法交易证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyTransactions.lean) · [董事会回避证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyBoardRecusal.lean) · [公积金与补亏证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyReservesWaterfall.lean) · [破产法证明](../CnLaw/Semantics/CivilCommercial/Bankruptcy/ReorganizationPlan.lean)
 
 ## 一、同一减资议案的多类别表决
 
@@ -39,7 +39,7 @@
 
 ## 四、破产重整的六项条件与审查
 
-`CashPlan` 把同一草案中逐笔担保、职工和税款债权、普通债权、各顺位拟付金额及投资人待遇接到同一次检查。对该模型的现金情形，Lean 证明下面六项全都成立，才通过第 87 条第 2 款的实体检验。其中一项确定失败即可排除，必要的事实仍待查明时保留未知。[企业破产法第 82–87 条](../corpus/enterprise_bankruptcy_law.md#L473) · [六项合取证明](../CnLaw/Semantics/ReorganizationPlan.lean)
+`CashPlan` 把同一草案中逐笔担保、职工和税款债权、普通债权、各顺位拟付金额及投资人待遇接到同一次检查。对该模型的现金情形，Lean 证明下面六项全都成立，才通过第 87 条第 2 款的实体检验。其中一项确定失败即可排除，必要的事实仍待查明时保留未知。[企业破产法第 82–87 条](../corpus/enterprise_bankruptcy_law.md#L473) · [六项合取证明](../CnLaw/Semantics/CivilCommercial/Bankruptcy/ReorganizationPlan.lean)
 
 | 第 87 条第 2 款 | 核验对象与证据 |
 |---|---|

@@ -1,4 +1,4 @@
-import CnLaw.Generated.CompanyLaw.Part002
+import CnLaw.Generated.CivilCommercial.CompanyLaw.Part002
 import Std
 
 /-!

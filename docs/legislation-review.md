@@ -1,6 +1,6 @@
 # 立法法第 98–120 条：规范适用、备案审查与附则
 
-本表按 2023 年 3 月 15 日施行的修正文本逐条对应法源和可执行模型。权限范围、法定抵触、是否需要变更或废止、相关事实是否经查明，均按有权机关的认定输入。期限以已核日序号比较，两个月采用对应的法定历法截止日。 [官方文本](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [冲突模型](../CnLaw/Semantics/Legislation/Conflict.lean) · [监督与备案](../CnLaw/Semantics/Legislation/Supervision.lean) · [审查与附则](../CnLaw/Semantics/Legislation/RecordReview.lean)
+本表按 2023 年 3 月 15 日施行的修正文本逐条对应法源和可执行模型。权限范围、法定抵触、是否需要变更或废止、相关事实是否经查明，均按有权机关的认定输入。期限以已核日序号比较，两个月采用对应的法定历法截止日。 [官方文本](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [冲突模型](../CnLaw/Semantics/Constitutional/Legislation/Conflict.lean) · [监督与备案](../CnLaw/Semantics/Constitutional/Legislation/Supervision.lean) · [审查与附则](../CnLaw/Semantics/Constitutional/Legislation/RecordReview.lean)
 
 | 条文 | 规则、前提与验证 |
 |---|---|

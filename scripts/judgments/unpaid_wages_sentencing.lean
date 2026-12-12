@@ -1,4 +1,4 @@
-import CnLaw.Semantics.UnpaidWagesSentencing
+import CnLaw.Semantics.Criminal.WageOffences.UnpaidWagesSentencing
 
 open CnLaw.Semantics.UnpaidWagesSentencing
 

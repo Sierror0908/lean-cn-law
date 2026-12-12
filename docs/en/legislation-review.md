@@ -1,6 +1,6 @@
 # Legislation Law, Articles 98–120: application, filing and review
 
-This table follows the revised text effective 15 March 2023. Competence, established incompatibility, the need for amendment or repeal, and factual findings are inputs from the competent authority. Deadlines use verified ordinal days; a two-month period takes its legally determined calendar cutoff. [Official text](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [Conflicts](../../CnLaw/Semantics/Legislation/Conflict.lean) · [Supervision and filing](../../CnLaw/Semantics/Legislation/Supervision.lean) · [Review and supplementary provisions](../../CnLaw/Semantics/Legislation/RecordReview.lean)
+This table follows the revised text effective 15 March 2023. Competence, established incompatibility, the need for amendment or repeal, and factual findings are inputs from the competent authority. Deadlines use verified ordinal days; a two-month period takes its legally determined calendar cutoff. [Official text](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [Conflicts](../../CnLaw/Semantics/Constitutional/Legislation/Conflict.lean) · [Supervision and filing](../../CnLaw/Semantics/Constitutional/Legislation/Supervision.lean) · [Review and supplementary provisions](../../CnLaw/Semantics/Constitutional/Legislation/RecordReview.lean)
 
 | Article | Rule, premises and verification |
 |---|---|

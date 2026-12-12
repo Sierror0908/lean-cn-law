@@ -1,4 +1,4 @@
-import CnLaw.Generated.CompanyLaw
+import CnLaw.Generated.CivilCommercial.CompanyLaw
 
 /-!
 《中华人民共和国公司法》（2023 年修订，2024-07-01 施行）第 61–63 条。

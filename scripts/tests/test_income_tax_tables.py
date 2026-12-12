@@ -40,7 +40,7 @@ class IncomeTaxTableTests(unittest.TestCase):
     def test_drift_in_lean_rate_is_detected(self) -> None:
         tmp = self._sandbox()
         try:
-            p = tmp / "CnLaw" / "Semantics" / "IncomeTax.lean"
+            p = tmp / "CnLaw" / "Semantics" / "Economic" / "Taxation" / "IncomeTax.lean"
             src = p.read_text(encoding="utf-8")
             p.write_text(
                 src.replace("x ≤ 3_600_000 then (x * 3)", "x ≤ 3_600_000 then (x * 4)", 1),

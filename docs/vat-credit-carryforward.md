@@ -8,4 +8,4 @@ SAT Announcement No. 24 of 2026 takes effect on 1 January 2027. The model uses m
 
 The model takes independently validated figures in exact fen for consecutive periods of the same taxpayer in the general-items column. Input rows 0B01, 0B02, 0B04 and the initial 0B03 must be nonnegative. Negative input aggregates, including negative row 0B04 after adjustments, are outside scope and must not be clamped to zero or treated as legally invalid. It does not decide return applicability, invoice eligibility, refund entitlement, amended filings or final liability. A negative row 0B06 is a signed form intermediate, not newly available credit.
 
-[`VatCreditCarryforward.lean`](../CnLaw/Semantics/VatCreditCarryforward.lean) 核验 0B07 和 0B08 非负、负数分支结果、第二期期初非负，以及两期有符号金额守恒；算例覆盖部分使用、首期用尽、两期未用和负数分支。不证明外部系统的防重复申报。
+[`VatCreditCarryforward.lean`](../CnLaw/Semantics/Economic/Taxation/VatCreditCarryforward.lean) 核验 0B07 和 0B08 非负、负数分支结果、第二期期初非负，以及两期有符号金额守恒；算例覆盖部分使用、首期用尽、两期未用和负数分支。不证明外部系统的防重复申报。

@@ -1,4 +1,4 @@
-import CnLaw.Semantics.PrivateLending
+import CnLaw.Semantics.CivilCommercial.Contracts.PrivateLending
 
 /-!
 肃州与长乐两件公开裁判的借贷利息争点。运行

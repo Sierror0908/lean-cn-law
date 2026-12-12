@@ -1,4 +1,4 @@
-import CnLaw.Semantics.DoubleInsurance
+import CnLaw.Semantics.CivilCommercial.Insurance.DoubleInsurance
 
 /-! 德惠、上海两案的重复保险争点回放。运行 `lake env lean --run scripts/judgments/double_insurance.lean`。
 金额以分计。任一项与预期不符即返回非零退出码。 -/

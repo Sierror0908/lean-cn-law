@@ -1,6 +1,6 @@
 # Share capital, share repurchases and reorganization plans
 
-[中文](../commercial-rules.md) · [Company transactions proofs](../../CnLaw/Semantics/CivilCommercial/Company/CompanyTransactions.lean) · [Board recusal proofs](../../CnLaw/Semantics/CivilCommercial/Company/CompanyBoardRecusal.lean) · [Reserves and loss-coverage proofs](../../CnLaw/Semantics/CivilCommercial/Company/CompanyReservesWaterfall.lean) · [Bankruptcy Law proofs](../../CnLaw/Semantics/ReorganizationPlan.lean)
+[中文](../commercial-rules.md) · [Company transactions proofs](../../CnLaw/Semantics/CivilCommercial/Company/CompanyTransactions.lean) · [Board recusal proofs](../../CnLaw/Semantics/CivilCommercial/Company/CompanyBoardRecusal.lean) · [Reserves and loss-coverage proofs](../../CnLaw/Semantics/CivilCommercial/Company/CompanyReservesWaterfall.lean) · [Bankruptcy Law proofs](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/ReorganizationPlan.lean)
 
 ## 1. Several share classes voting on one capital reduction
 
@@ -39,7 +39,7 @@ Dates are verified calendar dates. The five-year interval is measured from 1 Jul
 
 ## 4. The six conditions for court approval over dissent
 
-`CashPlan` uses the same secured, employee, tax and ordinary creditor records, amounts offered at each rank and proposed investor treatment across its checks. In the modeled cash scenario, all six conditions in Article 87 paragraph 2 must hold. A known failure is decisive. A missing assessment remains unknown unless another established fact determines the result. [Enterprise Bankruptcy Law Arts. 82–87](../../corpus/enterprise_bankruptcy_law.md#L473) · [Six-condition theorem](../../CnLaw/Semantics/ReorganizationPlan.lean)
+`CashPlan` uses the same secured, employee, tax and ordinary creditor records, amounts offered at each rank and proposed investor treatment across its checks. In the modeled cash scenario, all six conditions in Article 87 paragraph 2 must hold. A known failure is decisive. A missing assessment remains unknown unless another established fact determines the result. [Enterprise Bankruptcy Law Arts. 82–87](../../corpus/enterprise_bankruptcy_law.md#L473) · [Six-condition theorem](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/ReorganizationPlan.lean)
 
 | Article 87 paragraph 2 | Condition |
 |---|---|

@@ -1,5 +1,5 @@
 import CnLaw
-import CnLaw.Semantics.LaborInspectionPeriod
+import CnLaw.Semantics.Social.LaborInspection.LaborInspectionPeriod
 
 /-!
 # CnLaw.AxiomAudit — 全量核心定理公理依赖审计
@@ -5923,3 +5923,85 @@ import CnLaw.Semantics.LaborInspectionPeriod
 #print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_le_cap
 #print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_concrete
 #print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_none_concrete
+
+-- 《民法典》第 186 条责任竞合：受损害方择一请求违约责任或侵权责任、一择即定
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_concurrency_cliffs_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_concurrency_iff
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_any_element_missing_bars
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_elected_state_cliffs_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_election_partition
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_election_mutually_exclusive
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_undecided_open
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_none_not_false
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_no_concurrency_no_path
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_election_effect_on_iff
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_pending_election_open
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_election_arrival_cliffs_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_no_second_election
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_first_invalid_second_governs
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_post_election_change_blocked_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_remedy_single_path_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_no_double_recovery
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_total_chosen_le_one
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_chosen_sum_invariant
+
+-- 《民法典》合同编通则不可抗力免责（第 590 条）
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_gates_ok_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_impact_bps_ne_zero
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_exemption_bps_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_exemption_bps_le
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_exemption_bps_zero_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_delay_bars_exemption
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_exemption_pos_no_delay
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_notice_proof_gate
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_special_law_bars
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_has_force_majeure_day_some_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_no_force_majeure_day_bars
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_timely_notice_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_timely_proof_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_no_notice_day_not_timely
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_no_proof_deadline_not_timely
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_tier_full_iff_bps
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_tier_none_iff_bps
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_full_exemption_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_partial_tier_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_no_exemption_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_rate_conserved
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_amount_none_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_residual_none_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_liability_none_not_zero
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_residual_zero_key
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_amount_conserved
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_residual_zero_iff_full
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_full_exemption_amount_iff
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_tiers_concrete
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_partial_amount_concrete
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_delay_two_states_concrete
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_delay_cliff_concrete
+#print axioms CnLaw.Semantics.ForceMajeureExemption.art590_notice_proof_cliff_concrete
+
+-- 《民法典》总则编自愿紧急救助免责（第 184 条）
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_rescue_characterization_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_immunity_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_any_element_missing_bars
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_irrelevant
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_no_exception
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exemption_full_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exemption_zero_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exemption_le_full
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_rate_conserved
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_liability_some_zero_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_liability_zero_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_no_immunity_liability_none
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exempt_amount_some_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exempt_none_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_exempt_none
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_not_zero
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_conserved
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_residual_zero_iff_full
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_residual_full_iff_no_immunity
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_immunity_cliffs_concrete
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_emergency_two_states_concrete
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_two_states_concrete
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_cliff_concrete
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_concrete

@@ -21,7 +21,7 @@
 
 ---
 
-## 二、《劳动合同法》及《实施条例》语义映射（`CnLaw/Semantics/LaborContract.lean`）
+## 二、《劳动合同法》及《实施条例》语义映射（`CnLaw/Semantics/Social/LaborContract/LaborContract.lean`）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -36,7 +36,7 @@
 
 ---
 
-## 三、《个人所得税法》及年终奖政策映射（`CnLaw/Semantics/IncomeTax.lean`）
+## 三、《个人所得税法》及年终奖政策映射（`CnLaw/Semantics/Economic/Taxation/IncomeTax.lean`）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -49,7 +49,7 @@
 
 ---
 
-## 四、《民法典》第六编（继承）及司法解释（一）映射（`CnLaw/Semantics/Succession.lean`）
+## 四、《民法典》第六编（继承）及司法解释（一）映射（`CnLaw/Semantics/CivilCommercial/Succession/Succession.lean`）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -65,7 +65,7 @@
 
 <!-- phase:v0.2 -->
 
-## 五、《企业破产法》骨架与语义映射（`CnLaw/Semantics/Bankruptcy.lean`，第二阶段 v0.2 增量）
+## 五、《企业破产法》骨架与语义映射（`CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean`，第二阶段 v0.2 增量）
 
 [公司资本、股份回购和破产重整六项条件](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/commercial-rules.md)
 
@@ -99,7 +99,7 @@
 
 ---
 
-## 六、劳动与人事争议司法解释增补（`CnLaw/Semantics/LaborDispute.lean`，第二阶段 v0.2 增量）
+## 六、劳动与人事争议司法解释增补（`CnLaw/Semantics/Social/LaborDisputes/LaborDispute.lean`，第二阶段 v0.2 增量）
 
 第一期试点之后新增 6 份劳动与人事争议司法解释及批复（共 96 条编号条文 + 1 份保留原分段的无条号批复），涵盖《劳动争议司法解释（一）》第 32 条第 1 款自 2025-09-01 废止的局部时效追溯与历史引用定位，以及《劳动争议司法解释（二）》第 18–20 条、事业单位全日制学历教育服务期批复（法释〔2026〕14 号）、《工伤保险行政案件规定》第 3 条的小范围规则模型（18 条公开定理）。完整语料来源、版本边界与核心规则说明见 [劳动与人事争议：司法解释增补](labor-judicial-interpretations.md)。
 
@@ -118,7 +118,7 @@
 
 `twoFixedTermsEstablished` 接收普通路径已证成的连续订立次数，以及本案可适用第10条时的事实记录。两类输入均限于本次续订所涉的连续用工链。对本法施行前已依法订立、2008年1月1日仍存续的合同，第97条第1款规定从施行后续订固定期限合同时开始计次。每份记录的届满状态只对该记录生效。普通次数达到二次，或至少一份记录独立满足整项条件，即满足次数门槛；多条不完整记录不能拼接或累加。`art10_two_terms_iff`、`art10_two_terms_false_iff` 覆盖成立及未证成两种结果，`art10_extension_boundary_examples` 核对11个月届满与12个月未届满并存的情形。
 
-`mustSignOpenEndedWithArt10` 将次数接入第14条，区分劳动者提出续订、同意续订、提出固定期限与未提出亦未同意四种选择，并核验第39条及第40条第一、二项排除情形。`art10_joint_renewal_iff`、`art10_fixed_term_request_excluded`、`art10_consent_readings` 和 `art10_renewal_example` 对应款首例外及句末两种历史解读。`art10_ordinary_count_compatible` 证明在原入口可表达的事实范围内结果一致。输出仅针对本项，其他订立依据须分别审查。[劳动合同模型](../CnLaw/Semantics/LaborContract.lean) · [公理审计](../CnLaw/AxiomAudit.lean)
+`mustSignOpenEndedWithArt10` 将次数接入第14条，区分劳动者提出续订、同意续订、提出固定期限与未提出亦未同意四种选择，并核验第39条及第40条第一、二项排除情形。`art10_joint_renewal_iff`、`art10_fixed_term_request_excluded`、`art10_consent_readings` 和 `art10_renewal_example` 对应款首例外及句末两种历史解读。`art10_ordinary_count_compatible` 证明在原入口可表达的事实范围内结果一致。输出仅针对本项，其他订立依据须分别审查。[劳动合同模型](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean) · [公理审计](../CnLaw/AxiomAudit.lean)
 
 ---
 
@@ -137,7 +137,7 @@
 
 ---
 
-## 八、《劳动合同法》试用期工资底线增补（`CnLaw/Semantics/LaborContract.lean`，第二阶段 v0.2 增量）
+## 八、《劳动合同法》试用期工资底线增补（`CnLaw/Semantics/Social/LaborContract/LaborContract.lean`，第二阶段 v0.2 增量）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -200,7 +200,7 @@
 | 《刑法》第69条第1款（结合第45条、第99条） | 同次判决数项普通有期徒刑的执行刑期闭区间（35 年分档上限与软件实现回归反例） | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
 | 《刑法》第87条、第89条 | 追诉期限按法定最高刑分档、起算点（犯罪日 / 行为终了日）与“期限以内又犯罪”的重新起算（含最高检核准外部输入与制度性阶梯） | `StatutoryMax`, `art87LimitYears`, `CalendarSpan`, `art87AllowsProsecution`, `art89StartDate`, `art89InterruptionAnchor`, `art89Deadline`, `crimeChain` | `art87_limit_none_iff`, `art87_limit_boundaries`, `art87_allows_none_iff`, `art87_within_limit_allows`, `art87_expired_fixed_term_rejected`, `art87_expired_life_death_depends_spp`, `art89_start_none_iff`, `art89_start_spec`, `art89_anchor_ge_start`, `art89_anchor_perm`, `art89_reset_at_deadline_inclusive`, `art89_no_reset_one_day_later`, `art89_anchor_chain`, `art89_deadline_chain`, `art89_deadline_unbounded` |
 
-第 12、17、17 条之一及第 88 条的适用见 [CriminalApplicability.lean](../CnLaw/Semantics/CriminalApplicability.lean)。采用修正案（十二）后的总则文本，刑事责任年龄输入为行为时依法认定的周岁。第 17 条采用自 2021 年 3 月 1 日施行的文本。逐档证明覆盖 12、14、16、18 周岁边界，包括最低年龄档的行为、结果、情节和最高检核准四项条件，未成年人的从宽、监护人管教和依法必要时的专门矫治教育，以及第 17 条之一对已满 75 周岁故意与过失犯罪不同的从宽强度。[刑法全文](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)
+第 12、17、17 条之一及第 88 条的适用见 [CriminalApplicability.lean](../CnLaw/Semantics/Criminal/GeneralProvisions/CriminalApplicability.lean)。采用修正案（十二）后的总则文本，刑事责任年龄输入为行为时依法认定的周岁。第 17 条采用自 2021 年 3 月 1 日施行的文本。逐档证明覆盖 12、14、16、18 周岁边界，包括最低年龄档的行为、结果、情节和最高检核准四项条件，未成年人的从宽、监护人管教和依法必要时的专门矫治教育，以及第 17 条之一对已满 75 周岁故意与过失犯罪不同的从宽强度。[刑法全文](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)
 
 `assessLimitation` 以第 89 条核定的起算日和后罪日期为输入，按控告当日与评估当日分别计算期限。第 88 条两款分别检验依法立案侦查或法院受理后经认定的逃避行为、被害人期限内控告且法定机关应立案而不立案。第 1 款机关包括国家安全机关，第 2 款列举法院、检察院、公安机关。受理的合法性、持续逃避的事实和按日历核定的期限跨度由外部确认。跨日事件按日期排序，同日才比较日内先后。第 87 条现有分档接受有期徒刑、无期徒刑或死刑的法定最高刑。
 
@@ -217,7 +217,7 @@
 | 普通债权 | 第 188、195 条。原三年期间的最后一日为 2024 年 3 月 11 日。及时催收后，自催收时重新计算，最后一日为 2025 年 3 月 10 日。 |
 | 受欺诈交易的撤销请求 | 第 148、152、199 条。知道撤销事由后的一年于 2022 年 3 月 11 日届满，当天向有权机构请求仍然及时。单独催收债权不构成撤销请求。存续期间经过后撤销权消灭。 |
 
-普通诉讼时效届满后，义务人可提出抗辩，法院不得主动适用；届满后同意履行不得再以时效届满抗辩，已自愿履行不得据此请求返还（第 192、193 条）。本例适用三年普通时效，无中止及特殊延长。模型同时检验第 152 条的九十日、胁迫终止后一年、知道事由后放弃及自行为发生起五年的上限，总则编司法解释第 35 条明确，三年普通时效可以中止、中断，二十年期间不适用中止、中断，因而即使催收有效也要核对二十年上限。公历期间按第 200–204 条核定最后一日。[2021 年 1 月 1 日施行的民法典](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [总则编司法解释第 35 条，2022 年 3 月 1 日施行](../corpus/civil_code_general_interp.md) · [模型与逐日边界证明](../CnLaw/Semantics/CivilTimeLimits.lean)
+普通诉讼时效届满后，义务人可提出抗辩，法院不得主动适用；届满后同意履行不得再以时效届满抗辩，已自愿履行不得据此请求返还（第 192、193 条）。本例适用三年普通时效，无中止及特殊延长。模型同时检验第 152 条的九十日、胁迫终止后一年、知道事由后放弃及自行为发生起五年的上限，总则编司法解释第 35 条明确，三年普通时效可以中止、中断，二十年期间不适用中止、中断，因而即使催收有效也要核对二十年上限。公历期间按第 200–204 条核定最后一日。[2021 年 1 月 1 日施行的民法典](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [总则编司法解释第 35 条，2022 年 3 月 1 日施行](../corpus/civil_code_general_interp.md) · [模型与逐日边界证明](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean)
 
 ## 十一、《民法典》合同编骨架与定金语义映射（第二阶段 v0.2 增量）
 
@@ -225,7 +225,7 @@
 
 [`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md) 对应 `lexifina/china-law` 的 `法律/民法典` 与骨架模块 `CnLaw.Generated.CivilCodeContracts`，收录第463—988条共526条、727款、101项。条号连续性由 `civil_code_contracts_numbering_ok` 证明。跨编条号按其所属编分流。总则编入库后，指向总则的条号也可在库内逐一核验。全部 526 个条号与 727 款均进入内核骨架。
 
-### 2. 语义与证明（`CnLaw/Semantics/ContractDeposit.lean`）
+### 2. 语义与证明（`CnLaw/Semantics/CivilCommercial/Contracts/ContractDeposit.lean`）
 
 金额输入单位为分；`FifthFen` 返回值单位为五分之一分。后缀用于保留20%上限的精确值，不规定不足一分的结算方式。
 
@@ -243,7 +243,7 @@
 
 本专题复用 [`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md)，不增加语料或缺陷记录。普通自愿还款的法律适用、约定与指定的效力，以及合法债务余额由外部确定。第560条的两债模型与第561条的单债模型独立，不宣称存在已经验证的全场景组合算法。
 
-### 1. 单笔债务的费用、利息、本金（`CnLaw/Semantics/ContractPayment.lean`）
+### 1. 单笔债务的费用、利息、本金（`CnLaw/Semantics/CivilCommercial/Contracts/ContractPayment.lean`）
 
 `DebtAmounts` 各字段及 `allocate`、`remaining`、`unappliedFen` 的输入输出均以整数分计。法定入口 `statutoryAllocation` 要求给付为正且不足额，且已确认普通还款、各项均为依法应付余额、当事人没有另行约定。这两个全称定理刻画接受与拒绝条件：`statutoryAllocation_iff`、`statutoryAllocation_none_iff`。未抵充付款的返还或其他用途另行判断。
 
@@ -256,7 +256,7 @@
 | 第561条的计算边界 | 零付款、全额付款、1000元还款本金减700元、各顺位前后一分及多付一分 | `allocate`, `remaining`, `unappliedFen` | `zero_payment`, `full_payment`, `payment_example`, `priority_one_cent_boundaries`, `payoff_one_cent_boundary` |
 
 
-### 2. 两笔同种债务的选择与精确比例（`CnLaw/Semantics/ContractDebtAllocation.lean`）
+### 2. 两笔同种债务的选择与精确比例（`CnLaw/Semantics/CivilCommercial/Contracts/ContractDebtAllocation.lean`）
 
 `PriorityKey` 是已确认的相对顺位：较小的 `securityOrder` 表示更缺乏担保，较小的 `burdenOrder` 表示负担更重，较小的 `dueOrder` 表示到期更早，不能用任意编号替代同顺位。法定分支仅覆盖两债均到期；合法指定还须不超过被指定债务余额。两笔余额均须为正，任一笔余额为零则交回判断。面向正数且不足额给付的法定入口为 `allocationFor`，由 `allocationFor_supported_iff` 刻画全部接受条件；不符合前提时返回 `none`（待判断），包括指定超额时的整次请求。底层 `allocate` 只核验已经选定顺序后的算术。
 
@@ -281,7 +281,7 @@
 
 依据[官方《民法典》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)及已收录的[建筑物区分所有权司法解释第7—9条](../corpus/condominium_ownership_interp.md)，第7条说明第278条第1款第（九）项的其他重大事项。第8、9条分别对应面积、人数输入：面积可按登记簿记载计算，未登记时暂按实测，未实测时暂按合同面积；建设单位未售或已售未交付部分、同一买受人拥有多个专有部分等依法合并计数。事项分类及这些事实由外部确认。
 
-### 2. 数量模型与21条语义定理（`CnLaw/Semantics/OwnersVoting.lean`）
+### 2. 数量模型与21条语义定理（`CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean`）
 
 `Measure` 保存总量、有效参与量、同意量；`Ballot` 同时保存面积与人数。面积三项分别是全体、参与、同意业主的专有部分面积之和，采用同一个精确整数单位，不另加共有部分面积。两个维度的数字有效性要求总量正且同意量≤参与量≤总量；这些检查不代替外部确认两个维度来自同一群业主及其有效表决。`numericalResult` 对无效数字输入返回 `none`；`some true` / `some false` 仅表示数量门槛满足 / 不满足。参与比例用 `2 × 总量 ≤ 3 × 参与量`，普通同意用 `参与量 < 2 × 同意量`，较高同意用 `3 × 参与量 ≤ 4 × 同意量`，不以整数除法或浮点舍入改变边界。
 
@@ -310,7 +310,7 @@
 
 ---
 
-## 《民间借贷司法解释》（2020 第二次修正）第 25–27、29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
+## 《民间借贷司法解释》（2020 第二次修正）第 25–27、29 条映射（`CnLaw/Semantics/CivilCommercial/Contracts/PrivateLending.lean`，第二阶段 v0.2 增量）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理（区分反空洞锚与规格刻画） |
 |---|---|---|---|
@@ -356,11 +356,11 @@
 
 [第3条原文](../corpus/beneficial_ownership_measures.md)要求资本不超过 1,000 万元人民币（或等值外币），股东、合伙人全部为自然人，并满足两项要求：股东、合伙人以外的自然人没有实际控制或获益；也没有人通过股权、合伙权益以外的方式控制或获益。只有作出承诺且所有条件均满足，主体才能依本条免报。
 
-[Lean 模型](../CnLaw/Semantics/BeneficialOwnership.lean)接收已核定的人民币分值及上述事实。`exemption_iff` 证明每一条件均为必要条件、合在一起构成充分条件。`capital_threshold` 和 `one_fen_boundary` 验证其他条件相同时，资本恰为 1,000 万元可免报，高出一分即不满足本条。未确认本主体适用第3条时，`exemption_none_iff` 证明结果为 `none`。第二条的主体归类、第八条的外国公司分支机构规则、第十条的变更备案期限另行判断。
+[Lean 模型](../CnLaw/Semantics/Economic/FinancialRegulation/BeneficialOwnership.lean)接收已核定的人民币分值及上述事实。`exemption_iff` 证明每一条件均为必要条件、合在一起构成充分条件。`capital_threshold` 和 `one_fen_boundary` 验证其他条件相同时，资本恰为 1,000 万元可免报，高出一分即不满足本条。未确认本主体适用第3条时，`exemption_none_iff` 证明结果为 `none`。第二条的主体归类、第八条的外国公司分支机构规则、第十条的变更备案期限另行判断。
 
 ## 《民法典》第414条第1款两笔抵押权清偿顺位
 
-### 1. 适用范围与22条语义定理（`CnLaw/Semantics/MortgagePriority.lean`）
+### 1. 适用范围与22条语义定理（`CnLaw/Semantics/CivilCommercial/Property/MortgagePriority.lean`）
 
 `MortgageRegistration` 区分已登记时间序号与未登记；`MortgageClaim` 保存整数分债权额及登记状态。公开入口 `distribute` 要求 `article414Applicable = true`、两笔债权均为正且登记信息能确定本条顺序。已登记时间序号必须保留实际先后；相同序号表示输入未区分先后，而非自动认定真实同刻或断定法律存在缺陷。
 
@@ -381,7 +381,7 @@
 
 ---
 
-## 《民法典》担保物权跨类竞合与超级优先权顺位（`CnLaw/Semantics/SecurityPriority.lean`）
+## 《民法典》担保物权跨类竞合与超级优先权顺位（`CnLaw/Semantics/CivilCommercial/Property/SecurityPriority.lean`）
 
 本节比较同一动产上已核定有效的担保物权；留置权须在先前抵押或质押之后成立。第 57 条第 1 款的事实核验入口 `compareWithPriorFloatingMortgage` 复用 `art57FloatingPriority`，核对权利人身份、交易、担保债权、标的物及经核定的交付后法定期间。下列第 10/11 日例假定届满日已核定且无需顺延。交付前登记或同日先后不明，以及两项质权之间的顺位，均返回待核定。
 
@@ -402,7 +402,7 @@
 
 ---
 
-## 《民法典》第1121条第2款 v0.2 精校映射（`CnLaw/Semantics/Succession.lean`，第二阶段 v0.2 增量）
+## 《民法典》第1121条第2款 v0.2 精校映射（`CnLaw/Semantics/CivilCommercial/Succession/Succession.lean`，第二阶段 v0.2 增量）
 
 > 本节仅补充 v0.2 精校内容；上方第一期中关于第 1121 条的映射与“死锁”表述作为归档保持不变。
 
@@ -443,13 +443,13 @@
 | 解释第65条 | 用整数交叉乘法精确检验约定额是否严格超过损失的130%。法院结合个案情形裁量，恶意违约请求减少的一般不予支持。裁决金额另行输入。 | `art65_high_reference_iff`、`art65_reference_floor`、`art588_art65_optimal_remedy_flip_concrete` |
 | 第586–588条 | 定金有效、实交且罚则适用时，净救济扣除返还本金。超额可赔损失获得支持时，净额等于有效定金与该损失的较大值，精确至五分之一分。 | `art587_no_applicable_penalty`、`art588_deposit_topup_eq_max`、`art586_art588_deposit_cap_and_topup_concrete` |
 
-[模型与证明](../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [民法典合同编](../corpus/civil_code_contracts.md) · [最高法合同编通则解释](../corpus/civil_code_contract_general_interp.md)
+[模型与证明](../CnLaw/Semantics/CivilCommercial/Contracts/LiquidatedDamagesAdjustment.lean) · [民法典合同编](../corpus/civil_code_contracts.md) · [最高法合同编通则解释](../corpus/civil_code_contract_general_interp.md)
 
 ---
 
 ## 混合共同担保与保证期间
 
-[民法典物权编第 392 条](../corpus/civil_code_property.md)、[合同编第 692–694 条](../corpus/civil_code_contracts.md)、[担保制度解释第 13、14、18 条](../corpus/civil_code_security_interp.md)对应同一 [Lean 模块](../CnLaw/Semantics/MixedJointGuarantee.lean) 的 21 个公开定理。
+[民法典物权编第 392 条](../corpus/civil_code_property.md)、[合同编第 692–694 条](../corpus/civil_code_contracts.md)、[担保制度解释第 13、14、18 条](../corpus/civil_code_security_interp.md)对应同一 [Lean 模块](../CnLaw/Semantics/CivilCommercial/Property/MixedJointGuarantee.lean) 的 21 个公开定理。
 
 | 规则 | 模型与证明 |
 |---|---|
@@ -468,11 +468,11 @@
 
 [查看全部 120 条的法源、规则前提与逐条核验记录](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legislation-law.md)
 
-国家立法权、法律保留和委托制定行政法规分别见第 10–12 条。第 13–16 条规定授权事项、范围和期限、授权终止、禁止转授权以及暂时调整或停止适用的条件。税收基本制度的例子检验国务院直接行使授权、地域范围、最后一日与另定期限。对第 12 条“等事项”的开放式排除须有法学复核依据。未查明其他除外事项或已查明存在除外事项的，均不能据此确认授权。法律保留事项是否涉及司法制度、期限的历法换算以及改革试点的实际范围由调用者提供。第 61、63、65 条的检验包括施行日期、修改后公布新文本、废止公布的例外和条款项目的编号方式。[2023 年版原文](../corpus/legislation_law.md) · [权限与法律结构](../CnLaw/Semantics/Legislation/Authority.lean)
+国家立法权、法律保留和委托制定行政法规分别见第 10–12 条。第 13–16 条规定授权事项、范围和期限、授权终止、禁止转授权以及暂时调整或停止适用的条件。税收基本制度的例子检验国务院直接行使授权、地域范围、最后一日与另定期限。对第 12 条“等事项”的开放式排除须有法学复核依据。未查明其他除外事项或已查明存在除外事项的，均不能据此确认授权。法律保留事项是否涉及司法制度、期限的历法换算以及改革试点的实际范围由调用者提供。第 61、63、65 条的检验包括施行日期、修改后公布新文本、废止公布的例外和条款项目的编号方式。[2023 年版原文](../corpus/legislation_law.md) · [权限与法律结构](../CnLaw/Semantics/Constitutional/Legislation/Authority.lean)
 
-第 98–104 条分别建模法定位阶、地域内的依法变通、同一机关的新法与特别规定、保护权利利益的溯及例外。第 105–106 条检验无法确定适用时的裁决机关。地方性法规与部门规章冲突须先由国务院提出意见；如认为应适用部门规章，才提请全国人大常委会裁决。查询结果区分事实不足、已知不具备第 105 条条件和已具备法定裁决条件。这些模型核验列明的条款，不推断具体案件中的事实、规范适用范围或冲突是否已成立。[效力与裁决](../CnLaw/Semantics/Legislation/Conflict.lean)
+第 98–104 条分别建模法定位阶、地域内的依法变通、同一机关的新法与特别规定、保护权利利益的溯及例外。第 105–106 条检验无法确定适用时的裁决机关。地方性法规与部门规章冲突须先由国务院提出意见；如认为应适用部门规章，才提请全国人大常委会裁决。查询结果区分事实不足、已知不具备第 105 条条件和已具备法定裁决条件。这些模型核验列明的条款，不推断具体案件中的事实、规范适用范围或冲突是否已成立。[效力与裁决](../CnLaw/Semantics/Constitutional/Legislation/Conflict.lean)
 
-第 18、30 条的联名提案路径分别要求至少 30 名全国人大代表、10 名常委会组成人员。人数达标后仍须决定是否列入议程。第 27、44、52 条的表决以相应机关的全体成员为分母。模型验证过半数的充要条件、无效票数输入和出席者过半但全体未过半的情形。[程序模型](../CnLaw/Semantics/Legislation/Procedure.lean)
+第 18、30 条的联名提案路径分别要求至少 30 名全国人大代表、10 名常委会组成人员。人数达标后仍须决定是否列入议程。第 27、44、52 条的表决以相应机关的全体成员为分母。模型验证过半数的充要条件、无效票数输入和出席者过半但全体未过半的情形。[程序模型](../CnLaw/Semantics/Constitutional/Legislation/Procedure.lean)
 
 [第一至十六条逐条核验](legislation-foundations.md)
 
@@ -492,19 +492,19 @@
 | 第47条 | 同一人的利害关系人分别申请宣告失踪和宣告死亡，且符合死亡宣告条件时，法院应当宣告死亡。 `competing_applications_iff` 核验竞争申请的触发条件。 |
 | 第48条、第1121条第1款、继承编解释（一）第1条 | 生理死亡时继承开始。法院作出死亡宣告时，通常取判决作出之日。因意外事件下落不明宣告死亡的，取意外事件发生之日。 `succession_dates` 和 `accident_date_independent_of_judgment` 连接两编。尚待宣告且无生理死亡事实时，模型不产生继承开始日期。 |
 
-利害关系、下落不明原因、经过的完整法定年数、有关机关的证明及法院有无作出宣告，均由案件证据提供。[模型与定理](../CnLaw/Semantics/DeclarationOfDeath.lean) · [继承编原文](../corpus/civil_code_succession.md) · [继承编解释（一）](../corpus/civil_code_succession_interp1.md)
+利害关系、下落不明原因、经过的完整法定年数、有关机关的证明及法院有无作出宣告，均由案件证据提供。[模型与定理](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/DeclarationOfDeath.lean) · [继承编原文](../corpus/civil_code_succession.md) · [继承编解释（一）](../corpus/civil_code_succession_interp1.md)
 
 ## 《民法典》第四编人格权与肖像许可使用
 
 [人格权编](../corpus/civil_code_personality.md)收录第989—1039条，共51条、73款、30项。依第1022条第1款，许可期限未约定或约定不明确时，双方均可随时解除，同时负有合理提前通知义务。第2款处理期限约定明确的情形。肖像权人有正当理由的可以解除，并应合理提前通知。解除造成对方损失时，除不可归责于肖像权人的事由外，应赔偿损失。
 
-`fixed_term_iff`、`indefinite_either_party` 与 `exercise_requires_both` 区分解除权与通知义务。第2款的末句由 `compensation_iff` 在依法解除固定期限许可的场景内验证，输入包括解除与损失间的因果关系和免责事由。正当理由、提前期限是否合理、损失及归责由个案认定。第1023条的姓名等许可使用与自然人声音保护分别参照肖像许可使用、肖像权保护的有关规定，`distinct_analogies` 区分两种参照范围。[模型与定理](../CnLaw/Semantics/PortraitLicence.lean)
+`fixed_term_iff`、`indefinite_either_party` 与 `exercise_requires_both` 区分解除权与通知义务。第2款的末句由 `compensation_iff` 在依法解除固定期限许可的场景内验证，输入包括解除与损失间的因果关系和免责事由。正当理由、提前期限是否合理、损失及归责由个案认定。第1023条的姓名等许可使用与自然人声音保护分别参照肖像许可使用、肖像权保护的有关规定，`distinct_analogies` 区分两种参照范围。[模型与定理](../CnLaw/Semantics/CivilCommercial/PersonalityRights/PortraitLicence.lean)
 
 ## 《民法典》第五编婚姻家庭与协议离婚
 
 [婚姻家庭编](../corpus/civil_code_family.md)收录第1040—1118条，共79条、127款、36项。第1076条要求双方自愿，签订载明子女抚养、财产和债务处理等合意的书面协议，共同亲自申请登记。第1077条规定两个相继的三十日期间。收到申请次日起算，第一个期间内任何一方不愿离婚可申请撤回。第一个期间届满次日起，双方可在第二个期间内亲自申请发证，逾期未申请视为撤回。第1078条要求登记机关查明自愿与协议内容后予以登记、发证。
 
-`distinct_windows` 证明两个期间没有交叠，`late_without_joint_filing` 与 `timely_filing_prevents_lapse` 区分逾期未申请与已按时申请、等待审查。`actual_withdrawal_precludes_deemed` 证明已有效撤回的申请在第二个期间届满后仍保持实际撤回这一分类。模型以受理后经过的日序计时，以经核实的法定休假日顺延天数为输入，记录实际有效撤回和双方亲自申请。民政部《婚姻登记工作规范》第50条明确两段期间的起算与末日顺延。无顺延时，第30日仍可撤回，第31日至第60日可共同申请发证。[模型与定理](../CnLaw/Semantics/DivorceRegistration.lean) · [民政部规范](https://www.wxbh.gov.cn/doc/2025/05/12/4561089.shtml)
+`distinct_windows` 证明两个期间没有交叠，`late_without_joint_filing` 与 `timely_filing_prevents_lapse` 区分逾期未申请与已按时申请、等待审查。`actual_withdrawal_precludes_deemed` 证明已有效撤回的申请在第二个期间届满后仍保持实际撤回这一分类。模型以受理后经过的日序计时，以经核实的法定休假日顺延天数为输入，记录实际有效撤回和双方亲自申请。民政部《婚姻登记工作规范》第50条明确两段期间的起算与末日顺延。无顺延时，第30日仍可撤回，第31日至第60日可共同申请发证。[模型与定理](../CnLaw/Semantics/CivilCommercial/Family/DivorceRegistration.lean) · [民政部规范](https://www.wxbh.gov.cn/doc/2025/05/12/4561089.shtml)
 
 第1099条、第1103条中带项号的连续引文也纳入检查。回归测试逐一核对两条的八处条款引用，并查验第1093、1094条第3项和第1098条第1项在目标正文中的位置。[引用测试](../scripts/test_contract_corpus.py)
 
@@ -516,7 +516,7 @@
 
 [侵权责任编](../corpus/civil_code_tort.md)收录第1164—1258条，共95条、120款、11项。第1168条的共同实施侵权、造成损害适用连带责任。第1170条要求多人实施危险行为，且其中一人或数人的行为确实致害。可以确定具体侵权人时由侵权人承担责任，不能确定时由行为人承担连带责任。
 
-第1171条与第1172条均涉及分别实施侵权、造成同一损害。各人的侵权行为均足以造成全部损害时，第1171条规定连带责任。属于第1172条的按份责任时，能确定责任大小则各自承担相应责任，难以确定则平均承担。 `independent_sufficiency_controls` 与 `separate_acts_fallback` 核验两条交界。三人平均承担时每人份额为1/3。人数、共同实施、因果关系、行为是否各自充分及相应份额能否确定，均由个案认定。[模型与定理](../CnLaw/Semantics/MultipleTortfeasors.lean)
+第1171条与第1172条均涉及分别实施侵权、造成同一损害。各人的侵权行为均足以造成全部损害时，第1171条规定连带责任。属于第1172条的按份责任时，能确定责任大小则各自承担相应责任，难以确定则平均承担。 `independent_sufficiency_controls` 与 `separate_acts_fallback` 核验两条交界。三人平均承担时每人份额为1/3。人数、共同实施、因果关系、行为是否各自充分及相应份额能否确定，均由个案认定。[模型与定理](../CnLaw/Semantics/CivilCommercial/Tort/MultipleTortfeasors.lean)
 
 ## 《民法典》七编与附则的全文核验
 
@@ -524,13 +524,13 @@
 
 原文以2020年5月28日通过、2021年1月1日起施行的公布本为准，分别与最高人民法院全文及岳阳市政府刊载的主席令第四十五号核对。比较依次保留阿拉伯数字条号、每段正文及各项的换行和标点，仅忽略段内排版空白。两个公布文本与仓库全部1260条产生相同的 SHA-256。测试另扫描正文与项中的每个明确条号，共62次，逐一核对其对应的实际引用。合同编第466、474、475、484、485条分别指向总则第142、137、141、137、141条。全库现有外部目标中已无《民法典》条号。[最高人民法院全文](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [岳阳市政府公布本](https://www.yueyang.gov.cn/web/2570/2611/3940/content_1738813.html) · [全文与引用回归测试](../scripts/test_civil_code_complete.py)
 
-[附则](../corpus/civil_code_supplementary.md)第1259条规定“以上”“以下”“以内”“届满”包括本数，“不满”“超过”“以外”不包括本数。 `exact_endpoint` 验证端点分类，`within_iff`、`exceeds_iff` 用于具体数量区间。第1260条规定法典施行日期与九部法律同时废止。 `repeal_iff`、`nine_distinct_repeals`、`commencement_boundaries` 检验名单与生效日。具体案件的时间效力另按时间效力司法解释处理。[模型与定理](../CnLaw/Semantics/CivilCodeSupplement.lean) · [时间效力规定](../corpus/civil_code_time_effect.md)
+[附则](../corpus/civil_code_supplementary.md)第1259条规定“以上”“以下”“以内”“届满”包括本数，“不满”“超过”“以外”不包括本数。 `exact_endpoint` 验证端点分类，`within_iff`、`exceeds_iff` 用于具体数量区间。第1260条规定法典施行日期与九部法律同时废止。 `repeal_iff`、`nine_distinct_repeals`、`commencement_boundaries` 检验名单与生效日。具体案件的时间效力另按时间效力司法解释处理。[模型与定理](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilCodeSupplement.lean) · [时间效力规定](../corpus/civil_code_time_effect.md)
 
 <!-- phase:v0.3 -->
 
 ## 《工资支付暂行规定》第七条，连续休息时哪天发薪
 
-[人社部原文第 2 页](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=2)（劳部发〔1994〕489号，1994-12-06 公布，1995-01-01 起施行） · [语料](../corpus/wage_payment.md#L27) · [Lean](../CnLaw/Semantics/WagePayday.lean)
+[人社部原文第 2 页](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=2)（劳部发〔1994〕489号，1994-12-06 公布，1995-01-01 起施行） · [语料](../corpus/wage_payment.md#L27) · [Lean](../CnLaw/Semantics/Social/WagePayment/WagePayday.lean)
 
 - 第七条前两句。双方约定日是工作日就当日支付（`agreed_workday`）。遇节假日或休息日须提前（`advance`）。`due_iff` 证明，日历经核定且约定日已知时，`dueDate` 返回某日当且仅当该日是正序号工作日、不晚于约定日，且其后直到约定日没有一天未经确认或属于工作日（`Nearest`）。
 - 日期用可跨月的连续自然日正序号。外部核实日历来源、适用性和一致性，`isWorkday` 按实际安排标注，调休上班记真，节假日或休息日记假。日历无效或未经核定、约定日缺失或为零、回溯中遇未知日别或找不到工作日均待核（`pending_iff`、`zero_date`、`missing_day`）。仅核应付日，不判断支付频率或是否实际支付。
@@ -545,7 +545,7 @@
 
 ## 《工伤保险条例》第41条　下落不明期间的工资和待遇
 
-[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [第39至41条节录](../corpus/work_injury_regulation_articles_39_41.md) · [WorkInjuryMissing.assess](../CnLaw/Semantics/WorkInjuryMissing.lean)
+[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [第39至41条节录](../corpus/work_injury_regulation_articles_39_41.md) · [WorkInjuryMissing.assess](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryMissing.lean)
 
 模型限于国务院令第586号修订文本自2011年1月1日起施行后发生的事故。职工因工外出期间发生事故或者在抢险救灾中下落不明，且查询月仍下落不明时，事故当月计作第1个月。以2026年11月30日为例，11月、12月和次年1月照发工资，2027年2月起停发。此时基金向符合条件的供养亲属按月支付供养亲属抚恤金。某位亲属的资格待核时，仅其抚恤金待核（`wage_window`、`from_fourth_month`、`november_example`）。
 
@@ -555,13 +555,13 @@
 
 ## 非因本人原因调动后的经济补偿工作年限
 
-[《中华人民共和国劳动合同法实施条例》](../corpus/labor_contract_law_impl.md)第十条（国务院令第535号，2008年9月18日起施行）与[《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》](../corpus/labor_dispute_interp1.md)第四十六条第一款（法释〔2020〕26号，2021年1月1日起施行）。[Lean 模型](../CnLaw/Semantics/LaborTransferService.lean)限于两条均适用、劳动者非因本人原因被安排至新单位、新单位提出并依法解除或终止且应支付经济补偿的情形。调动认定（含第二款情形）由外部核实。
+[《中华人民共和国劳动合同法实施条例》](../corpus/labor_contract_law_impl.md)第十条（国务院令第535号，2008年9月18日起施行）与[《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》](../corpus/labor_dispute_interp1.md)第四十六条第一款（法释〔2020〕26号，2021年1月1日起施行）。[Lean 模型](../CnLaw/Semantics/Social/LaborContract/LaborTransferService.lean)限于两条均适用、劳动者非因本人原因被安排至新单位、新单位提出并依法解除或终止且应支付经济补偿的情形。调动认定（含第二款情形）由外部核实。
 
 原单位未付经济补偿时合并两段工龄，已足额支付对应期间补偿时只计新单位工龄（`former_counted_once`）。未付且劳动者请求合并时，法院应予支持（`requested_unpaid_supported`）。仅接受一次调动、两段互不重叠的正整数月。关键事实缺失、部分支付、零月或范围外情形返回 `none`，不推断无权或驳回（`service_none_iff`、`supported_none_iff`）。不处理劳动者依据第三十八条解除、赔偿金、年限折算、封顶或金额。
 
 ## 口头变更劳动合同的书面形式异议
 
-[《劳动合同法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)（2012 年修正，2013 年 7 月 1 日起施行）第 35 条第 1 款允许双方协商一致变更约定内容，并要求采用书面形式。`CnLaw/Semantics/LaborContractChange.lean` 的 `meetsWritingRequirement` 只核对形式，不涉及第 2 款的文本持有。
+[《劳动合同法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)（2012 年修正，2013 年 7 月 1 日起施行）第 35 条第 1 款允许双方协商一致变更约定内容，并要求采用书面形式。`CnLaw/Semantics/Social/LaborContract/LaborContractChange.lean` 的 `meetsWritingRequirement` 只核对形式，不涉及第 2 款的文本持有。
 
 [《劳动争议解释（一）》](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2021 年 1 月 1 日起施行）第 43 条对应 `assess`。双方协商一致口头变更，实际履行超过一个月，内容不违反法律、行政法规且不违背公序良俗时，法院不支持以未采用书面形式为由提出的变更无效主张（`unsupported_iff`）。其他无效理由另行审查。
 
@@ -581,11 +581,11 @@
 
 - `eligible_known` 核验两类地域资格。仅有一个履行地辖区时，双方分别向两地申请，履行地优先（`split_priority`）。没有分别申请时保留两地选择，同一辖区只返回一处。
 - 多个履行地辖区时，模型在履行地仲裁委之间比较完整的受理记录，单位所在地仅凭该身份不参与排序（`multi_priority`、`first_accepted_iff`）。比较受理时间，申请顺序不参与计算。最早时间并列、记录为空、混入域外记录、履行地辖区重复或关键事实缺失均待核（`first_pending_iff`、`pending_iff`）。已认定履行地不明确时归单位所在地（`unclear_fallback`）。
-- 依法受理后，仅地点改变不改变管辖（`jurisdiction_stable`）。不处理移送、指定管辖或诉讼管辖。[Lean 模型](../CnLaw/Semantics/LaborArbitrationJurisdiction.lean) · [认领 #508](https://github.com/lean-cn-law/lean-cn-law/issues/508)
+- 依法受理后，仅地点改变不改变管辖（`jurisdiction_stable`）。不处理移送、指定管辖或诉讼管辖。[Lean 模型](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationJurisdiction.lean) · [认领 #508](https://github.com/lean-cn-law/lean-cn-law/issues/508)
 
 ## 劳动能力再次鉴定与复查鉴定的申请期限
 
-[《工伤保险条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)按国务院令第586号修订，自2011年1月1日起施行。`corpus/work_injury_regulation_articles_26_28.md` 连续节录第26至28条。`CnLaw/Semantics/WorkInjuryAssessment.lean` 以 `provisions_pinned` 核对第26、28条的条号和效力状态。第27条的公正与回避要求不在模型内。
+[《工伤保险条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)按国务院令第586号修订，自2011年1月1日起施行。`corpus/work_injury_regulation_articles_26_28.md` 连续节录第26至28条。`CnLaw/Semantics/Social/WorkInjury/WorkInjuryAssessment.lean` 以 `provisions_pinned` 核对第26、28条的条号和效力状态。第27条的公正与回避要求不在模型内。
 
 | 申请条件 | 入口 | 定理 |
 |---|---|---|
@@ -596,7 +596,7 @@
 
 ## 关联单位混同用工中的共同支付请求
 
-[最高法劳动争议解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年9月1日施行）[第3条第1款第（二）项及第2款](../corpus/labor_dispute_interp2.md#L15-L21)。[Lean 模型](../CnLaw/Semantics/LaborAffiliatePayment.lean)按同一劳动者、同组单位、同一期间逐项核验给付请求。个案时际适用及用工管理、工时、工作内容、报酬支付、社保缴费等因素的综合认定由外部提供。
+[最高法劳动争议解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年9月1日施行）[第3条第1款第（二）项及第2款](../corpus/labor_dispute_interp2.md#L15-L21)。[Lean 模型](../CnLaw/Semantics/Social/LaborContract/LaborAffiliatePayment.lean)按同一劳动者、同组单位、同一期间逐项核验给付请求。个案时际适用及用工管理、工时、工作内容、报酬支付、社保缴费等因素的综合认定由外部提供。
 
 - `scope_iff`、`outside_iff` 核对多个关联单位交替或同时用工、未订立书面劳动合同、符合前款第二项用工事实及劳动者请求共同支付等前提。任一前提确定不成立即超出模型范围。
 - `support_iff`、`exception_iff`、`pending_iff` 区分支持、但书和未决。前提成立后，依法约定和劳动者同意缺一即可排除但书。两者均成立时仅停止由本款推出支持，不能据此判定全面免责。模型不判定连带责任或内部份额。
@@ -611,7 +611,7 @@
 
 [财税〔2013〕103号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html)第七条规定自 2014 年 1 月 1 日起执行。[财税〔2018〕164号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html)第九条第（四）项自 2019 年 1 月 1 日起废止前者第三条第 1、3 项，第一条的缴费规则仍适用。第六条所引《企业年金试行办法》已于 2018 年 2 月 1 日由《企业年金办法》第 32 条废止。模型以已确认符合国家政策的企业年金个人缴费为前提。
 
-| 第一条 | 规则与 [Lean](../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean) 定理 |
+| 第一条 | 规则与 [Lean](../CnLaw/Semantics/Economic/Taxation/EnterpriseAnnuityDeduction.lean) 定理 |
 |---|---|
 | 第 4 项第一段 | 本人上一年度月平均工资按国家统计局规定列入工资总额统计的项目计算。以职工工作地所在设区城市上一年度职工月平均工资的 300% 为上限。模型要求城市均资为正。 `base_uncapped`、`base_capped`、`base_one_fen` |
 | 第 2 项 | 当期个人缴费在基数 4% 以内（含等号）的部分暂从当期应纳税所得额中扣除。 `full_iff`、`first_excess_fen` |
@@ -630,13 +630,13 @@
 
 前往地法律、适用协定的豁免和参保事实须按同一期间另行核实。固定这些事实后，改变已满月数（含零个月）不改变结论。
 
-[Lean](../CnLaw/Semantics/WorkInjuryOverseas.lean) · `suspended_iff` · `not_suspended_iff` · `outside_iff` · `review_iff` · `duration_irrelevant`
+[Lean](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryOverseas.lean) · `suspended_iff` · `not_suspended_iff` · `outside_iff` · `review_iff` · `duration_irrelevant`
 
 ## 借调期间的工伤保险责任与补偿约定
 
 [《工伤保险条例》第43条第3款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)适用2010年修订本，[国务院令第586号](https://www.moj.gov.cn/pub/sfbgw/zcjd/201012/t20101224_389943.html)自2011年1月1日起施行。[第43条节录](../corpus/work_injury_regulation_article_43.md)保留全部四款，模型只取路径 `[3]`。
 
-[Lean 模型](../CnLaw/Semantics/WorkInjurySecondment.lean)以该版本适用于个案为前提。事故发生在借调期间且属于工伤事故伤害时，由原用人单位承担工伤保险责任，两单位可以约定补偿办法。任一前提已否定，本款不适用。没有前提被否定但仍有事实未明时，暂不判断。后两种结果均不指定责任单位，也不排除其他依据。工伤认定及第16条排除情形由外部核实。
+[Lean 模型](../CnLaw/Semantics/Social/WorkInjury/WorkInjurySecondment.lean)以该版本适用于个案为前提。事故发生在借调期间且属于工伤事故伤害时，由原用人单位承担工伤保险责任，两单位可以约定补偿办法。任一前提已否定，本款不适用。没有前提被否定但仍有事实未明时，暂不判断。后两种结果均不指定责任单位，也不排除其他依据。工伤认定及第16条排除情形由外部核实。
 
 `applies_iff` 同时核对责任主体和原样保留的约定信息。`agreement_independent` 证明无约定、约定借调单位负担费用、其他约定及约定情况未明之间的变化均不影响主体。[法释〔2014〕9号](https://www.court.gov.cn/fabu/xiangqing/6775.html)（2014年9月1日起施行）第3条第1款第（二）、（三）项分别涉及劳务派遣与单位指派。本模型不据此推定借调关系，也不把该条第2款针对第（四）、（五）项的追偿规则用于借调。
 
@@ -648,11 +648,11 @@
 
 第六、九、十条的按月至少支付一次、约定周期和支付日、年薪制或按考核周期支付时每月按不低于最低工资的标准预付部分工资等义务仍须另核。正周期由外部与一个月比较，不折算为固定天数。不足或恰好一个月，即使缺少约定日，也须自解除或终止之日起三个工作日内一次付清。超过一个月，仅对非加班工资且已核实有效约定日给出当日支付许可。第十一条约定日上限和节假日、休息日提前支付另核，不推算日历，不叠加第十二条延期。未确认适用的合法离职、零余额、长周期加班工资或长周期缺有效约定日返回 `none`，不表示免付。只核验本条，不裁断跨规范适用。
 
-`lumpSum_iff` · `agreedDate_iff` · `unresolved_iff` · `meetsLumpSum_iff` · [Lean](../CnLaw/Semantics/ShenzhenWagePayment.lean)
+`lumpSum_iff` · `agreedDate_iff` · `unresolved_iff` · `meetsLumpSum_iff` · [Lean](../CnLaw/Semantics/Social/WagePayment/ShenzhenWagePayment.lean)
 
 ## 非工伤第三人侵权医疗费的医保先行支付与追偿
 
-依据[《社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)第 28、30 条（2018 年 12 月 29 日修正）、[《社会保险基金先行支付暂行办法》](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5192939/content.html)第 2、3、10–12 条（2018 年 12 月 14 日修订），适用自 2026 年 2 月 1 日起施行的[最高法关于基本医疗保险基金先行支付申请条件法律适用问题的批复（法释〔2026〕1号）](https://www.court.gov.cn/zixun/xiangqing/485751.html)。[Lean](../CnLaw/Semantics/MedicalAdvance.lean) · [#649](https://github.com/lean-cn-law/lean-cn-law/issues/649)
+依据[《社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)第 28、30 条（2018 年 12 月 29 日修正）、[《社会保险基金先行支付暂行办法》](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5192939/content.html)第 2、3、10–12 条（2018 年 12 月 14 日修订），适用自 2026 年 2 月 1 日起施行的[最高法关于基本医疗保险基金先行支付申请条件法律适用问题的批复（法释〔2026〕1号）](https://www.court.gov.cn/zixun/xiangqing/485751.html)。[Lean](../CnLaw/Semantics/Social/MedicalInsurance/MedicalAdvance.lean) · [#649](https://github.com/lean-cn-law/lean-cn-law/issues/649)
 
 同一笔费用首次先付前，范围事实须已核实。参加基本医保的职工或居民因第三人侵权伤病，费用符合第 28 条，排除工伤、应由工伤保险基金或公共卫生负担、境外就医。第三人依法应负担部分不纳入普通医保支付，超过其责任部分另按国家规定处理。返回零仅表示本路径无须先付。
 
@@ -662,7 +662,7 @@
 
 ## 企业破产法第十八条的两项期限与担保请求
 
-[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日起施行）第十八条两款。[Lean](../CnLaw/Semantics/BankruptcyContracts.lean) 的 `outside_iff` 排除未受理、受理前尚未成立、任一方已履行完毕或须特别处理的情形。[施行时未审结案件规定](https://www.court.gov.cn/zixun/xiangqing/1171.html)第二条另定起算点。[破产法规定（二）](https://www.court.gov.cn/zixun/xiangqing/5681.html)第 34 条（2020 年修正本该条未变）将约定所有权保留、所有权尚未依法转移时一方破产的买卖合同纳入双方均未履行完毕的范围。合同归类、第 26、69 条许可与报告事项另核。
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日起施行）第十八条两款。[Lean](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Contracts.lean) 的 `outside_iff` 排除未受理、受理前尚未成立、任一方已履行完毕或须特别处理的情形。[施行时未审结案件规定](https://www.court.gov.cn/zixun/xiangqing/1171.html)第二条另定起算点。[破产法规定（二）](https://www.court.gov.cn/zixun/xiangqing/5681.html)第 34 条（2020 年修正本该条未变）将约定所有权保留、所有权尚未依法转移时一方破产的买卖合同纳入双方均未履行完毕的范围。合同归类、第 26、69 条许可与报告事项另核。
 
 - 第一款。以受理日为第 0 日，输入核定的二个月期末日序，零值报错。答复期从收到有效催告起算 30 日，另加已核定的顺延天数。按每日截止后观察，截止前及截止时的行为均计入。分别记录首次有效决定通知与首次有效答复，同一行为兼具两种效力时两处均记。空值表示确认没有该行为，事实不明时不运行。`lapse_iff` 和 `lapse_persists` 刻画任一期满未及时行动及其持续效力。`first_expiry` 证明持续沉默取两期较早者，无催告只看通知期。`express_termination_iff` 单列明示解除。
 - 第二款。`timely_performance` 和 `security_iff` 区分继续履行及经要求不提供担保的拟制解除。担保状态按观察时点核定，尚待处理不推定为不提供，不另设担保期限。只核验本条效果，不评价损害赔偿或认定立法缺陷。
@@ -679,19 +679,19 @@
 | 有追索时返还实收超过本息与相关费用之和的正差，无追索时无需返还。保留额加返还额等于实收 | `recourse_split`, `nonrecourse_split`, `conservation` |
 | 正返还及两种返还额不同的充要条件、未超基准、零回款、超一分 | `refund_positive_iff`, `refunds_differ_iff`, `at_or_below`, `zero_collection`, `one_fen_over` |
 
-[担保制度解释第66条](https://www.court.gov.cn/zixun/xiangqing/282721.html)涉及顺位、诉讼受理及返还本息或回购后的履行，均在模型外。[时间效力规定第12条](https://www.court.gov.cn/zixun/xiangqing/282051.html)明确民法典施行前订立的保理合同发生争议也适用合同编第十六章。模型不自行判定个案时际适用。 [FactoringSurplus](../CnLaw/Semantics/FactoringSurplus.lean)
+[担保制度解释第66条](https://www.court.gov.cn/zixun/xiangqing/282721.html)涉及顺位、诉讼受理及返还本息或回购后的履行，均在模型外。[时间效力规定第12条](https://www.court.gov.cn/zixun/xiangqing/282051.html)明确民法典施行前订立的保理合同发生争议也适用合同编第十六章。模型不自行判定个案时际适用。 [FactoringSurplus](../CnLaw/Semantics/CivilCommercial/Contracts/FactoringSurplus.lean)
 
 ## 破产受理时的到期日与计息终点
 
 [《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，依第 136 条自 2007 年 6 月 1 日起施行）第 44 条以受理时享有债权为程序起点。第 46 条第 1 款处理未到期债权，第 2 款规定附息债权自受理时起停息。两款分别作用于到期日和利息，即使债权已经到期，也要单独核对有效计息期间。
 
-`CnLaw/Semantics/BankruptcyInterest.lean` 仅处理受理日前成立、受理时仍存续的无担保普通附息金钱债权。债权性质、正数本金和固定日息（分）、有效计息区间均由外部核定。排除第 42 条共益债务、受理后新融资和附条件债权（第 47 条允许申报）。[破产法司法解释（三）](https://fgw.sh.gov.cn/cmsres/24/24aa466173944f66a9b829b0de22caf2/6d67f5b5c1022694ddb3a54c3a0a1fa7.pdf)（2020 年修正）第 2 条处理符合条件的继续营业借款的清偿顺位，第 3 条规定受理后产生的该条所列滞纳金作为破产债权申报时不予确认，两者均不纳入本模型。`no_valuation_iff` 和 `excluded` 界定范围外、日期倒置、金额不合要求或受理前观察等输入，返回 `none` 不代表债权不存在。
+`CnLaw/Semantics/CivilCommercial/Bankruptcy/Interest.lean` 仅处理受理日前成立、受理时仍存续的无担保普通附息金钱债权。债权性质、正数本金和固定日息（分）、有效计息区间均由外部核定。排除第 42 条共益债务、受理后新融资和附条件债权（第 47 条允许申报）。[破产法司法解释（三）](https://fgw.sh.gov.cn/cmsres/24/24aa466173944f66a9b829b0de22caf2/6d67f5b5c1022694ddb3a54c3a0a1fa7.pdf)（2020 年修正）第 2 条处理符合条件的继续营业借款的清偿顺位，第 3 条规定受理后产生的该条所列滞纳金作为破产债权申报时不予确认，两者均不纳入本模型。`no_valuation_iff` 和 `excluded` 界定范围外、日期倒置、金额不合要求或受理前观察等输入，返回 `none` 不代表债权不存在。
 
 `maturity` 保留已到期和当日到期的日期，提前其余到期日。按整日、左闭右开计算，`valuation` 的天数为 `max(0, min(stop, accepted) − first)`，其中 stop 为独立核定的计息终点。空区间或尚未起息时仅计本金（`principal_only`）。`day_increment` 逐日核验截断，`delay_invariant` 证明受理后观察日任意推迟均不改变本息。若受理日自身推迟一天，原受理日落在有效区间且两次均符合条件，则恰多计一天（`acceptance_shift`）。
 
 ## 公诉案件和解的两类准入与前史排除
 
-[刑事诉讼法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日修正施行）第 288–290 条与[最高法刑诉解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（法释〔2021〕1号，2021 年 3 月 1 日施行）第 587、590 条。[Lean 模型](../CnLaw/Semantics/CriminalReconciliation.lean)限当事人本人参与、事实已核定的公诉案件。
+[刑事诉讼法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日修正施行）第 288–290 条与[最高法刑诉解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（法释〔2021〕1号，2021 年 3 月 1 日施行）第 587、590 条。[Lean 模型](../CnLaw/Semantics/Procedural/CriminalProcedure/CriminalReconciliation.lean)限当事人本人参与、事实已核定的公诉案件。
 
 - `eligibility_iff` 要求真诚悔罪、通过赔偿损失或赔礼道歉等获得被害人谅解、被害人自愿和解。可能判处的刑罚由外部评估，较轻、较重刑罚单列。因民间纠纷引起且涉嫌刑法分则第四或第五章犯罪的，界限为三年有期徒刑。非渎职过失犯罪的界限为七年。两项均含本数，可以重叠（`intentional_limit`、`negligent_limit`）。
 - `recent_blocks`、`prepend_iff` 检查完整前史。参照[人民检察院刑事诉讼规则](https://www.spp.gov.cn/spp/xwfbh/wsfbh/201912/t20191230_451490.shtml)（2019 年 12 月 30 日施行）第 492 条第三、四款，从本次犯罪回看，故意犯罪无论是否已追究均计入。间隔由外部按日历月向上取整，恰五年计 60，超过一日即跨界。空表表示核实无前史。检察环节另以该条第二款所列明确谅解、双方自愿合法、特定或直接被害人、事实清楚且证据确实充分等条件已核实为前提。
@@ -705,7 +705,7 @@
 - 第28、35条分别列出六项、五项事由。两类机构均看是否丧失相应资格（第25、33条）、是否发生各第2项所列机构变故、财政部或人力资源社会保障部或相关金融监管机构是否有充分理由认为不能继续履行相应职责，以及法律、行政法规、部门规章或相应合同规定的其他情形。违反第13条，经责令限期改正而逾期不改正的，按第52条单列为应退事由。各项均输入已核事实。
 - 两条第（三）项分别构成独立事由。第28条要求社保基金会有充分理由认为更换投资管理人符合基金利益，第35条要求社保基金会有充分理由认为托管人应当退任。仅管理人另有托管人提议路径，须有充分理由认为更换符合基金利益并征得社保基金会同意。`consent_changes_iff` 证明同意改变应退判断的充要条件。
 - 第29、36条。模型将应退事由成立或另已进入更换、退任程序作为交接起点。第57条重大损失等要件经核实后按规定和合同更换或退任，不一概计作应退。社保基金会应尽快聘任继任者，未确定时聘任及备案均待办。仅计算本次聘任向财政部、人力资源社会保障部和全部相关金融监管机构的备案，遗漏任一方即未齐。未设固定天数，不判断逾期或第12条其他备案。
-- [Lean](../CnLaw/Semantics/NssfHandover.lean) 的 `transition` 和 `filing_pending_iff` 分别核验原任退任节点和备案。节点仅表示满足条文时序条件，不证明实际履职无间断。
+- [Lean](../CnLaw/Semantics/Social/SocialInsurance/NssfHandover.lean) 的 `transition` 和 `filing_pending_iff` 分别核验原任退任节点和备案。节点仅表示满足条文时序条件，不证明实际履职无间断。
 
 ## 买受人破产时的在途取回与继续交付
 
@@ -732,7 +732,7 @@
 
 ## 强制医疗的决定条件与解除审批
 
-[刑事诉讼法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日第三次修正并施行）第 302–306 条与[最高人民法院刑诉法解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（法释〔2021〕1号，2021 年 3 月 1 日起施行）。`CnLaw/Semantics/CompulsoryMedical.lean` 核验两者共同适用时的单案规则。事实由外部认定，分别记录成立、否定和未定。
+[刑事诉讼法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日第三次修正并施行）第 302–306 条与[最高人民法院刑诉法解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（法释〔2021〕1号，2021 年 3 月 1 日起施行）。`CnLaw/Semantics/Procedural/CriminalProcedure/CompulsoryMedical.lean` 核验两者共同适用时的单案规则。事实由外部认定，分别记录成立、否定和未定。
 
 - 第 302 条和解释第 630 条。`statutory` 要求实施暴力行为，危害公共安全或严重危害公民人身安全，经法定程序鉴定依法不负刑事责任的精神病人还有继续危害社会的可能。`eligible_iff` 另要求社会危害性达到犯罪程度。`personal_danger_boundary` 证明在人身安全分支满足且其余前提齐备时，结果取决于未来危险和犯罪程度的三值合取。
 - 第 303–305 条和解释第 637–639 条。法院决定强制医疗。解释第 638 条规定，一审审理刑事案件时发现被告人可能符合条件，应依法进行法医精神病鉴定。经鉴定属于依法不负刑事责任的精神病人，应适用强制医疗程序审理。此时仍须审查其他条件才能决定强制医疗。受理申请后应组成合议庭，审理时应通知法定代理人到场，未委托诉讼代理人时还须通知法律援助机构指派律师（`hearingNotices`）。`deadline_iff` 证明法院经审理认定被申请人或被告人符合全部条件时，须在一个月以内作出强制医疗决定。`none` 仅表示未导出这项义务。期限按月表示，起算、顺延、移送、临时保护性约束、二审发回及向上一级法院申请复议均不计算。
@@ -742,7 +742,7 @@
 
 [民事诉讼法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)（2023 年修正，2024-01-01 施行）第 250 条第 1、2 款与[民诉法解释](https://www.court.gov.cn/zixun/xiangqing/353651.html)（2022 年修正，2022-04-10 施行）第 481 条。限同一生效文书、给付义务均已到期、其他受理条件齐备的首次申请，无时效中止、中断。排除不作为义务、和解后恢复执行、继续执行及再次申请等情形（参见解释第 466、515、517、518 条）。
 
-[Lean 模型](../CnLaw/Semantics/EnforcementLimitation.lean)用自 1970-01-01 起的公历日序。未定履行期间取生效日，单期取履行期间最后一日，分期取最后一期届满日。输入各期届满日的顺序不限。由最大值刻画（`anchor_le_iff`）证明任意位置增删较早日期均不改两年截止日（`earlier_dates`、`earlier_head`）。按第 85 条和解释第 125 条，起算当日不计入。参照民法典第 201–203 条取两年后的对应日，无对应日取月末。外部核定休假日等调整后的末日、考虑交邮规则的申请日及末日是否已过截止时点。提前至名义末日前的调整、缺日历依据、起算日前申请或末日缺时点依据，均不判定是否逾期。恰在截止时点仍及时。
+[Lean 模型](../CnLaw/Semantics/Procedural/CivilProcedure/EnforcementLimitation.lean)用自 1970-01-01 起的公历日序。未定履行期间取生效日，单期取履行期间最后一日，分期取最后一期届满日。输入各期届满日的顺序不限。由最大值刻画（`anchor_le_iff`）证明任意位置增删较早日期均不改两年截止日（`earlier_dates`、`earlier_head`）。按第 85 条和解释第 125 条，起算当日不计入。参照民法典第 201–203 条取两年后的对应日，无对应日取月末。外部核定休假日等调整后的末日、考虑交邮规则的申请日及末日是否已过截止时点。提前至名义末日前的调整、缺日历依据、起算日前申请或末日缺时点依据，均不判定是否逾期。恰在截止时点仍及时。
 
 例如首期 2024-01-12、末期 2026-01-12 届满，假设无顺延，2027-01-12 申请仍及时，2028-01-12 为末日。2028-01-13 申请逾期仍应受理。未提异议或异议被驳回，均不依此裁定不予执行。待审时保留结论。只有被执行人提出时效异议且法院审查成立、与逾期判断相符时，模型才输出裁定不予执行（`after_deadline`、`refusal_iff`）。若审查成立与计算冲突或缺少逾期依据，留待核对。依第 481 条第 2 款，全部或部分履行后仅以不知道时效届满请求执行回转，不予支持，其他理由未评价。本项为规则核验。
 
@@ -750,7 +750,7 @@
 
 [《中华人民共和国保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html)（2015 年 4 月 24 日第三次修正）第十八条第四款、第六十五条第一至四款与[最高人民法院保险法解释（四）](https://www.court.gov.cn/zixun/xiangqing/110571.html)第十四、十五条。解释自 2018 年 9 月 1 日施行，[修正决定第二十项](https://www.court.gov.cn/fabu/xiangqing/282631.html)自 2021 年 1 月 1 日施行，仅改引言和第二条。本专题限适用修正文本的案件，排除第二十一条所列施行前已终审的再审情形。
 
-`CnLaw/Semantics/LiabilityInsurance.lean` 以分计。外部先确认普通责任保险、单一第三者受损、责任已确定、风险在承保范围、保险人尚未赔付。排除交强险、免赔和其他给付调整。依合同约定，给付为责任额与限额的较小值。第一款依法律或约定直接赔付的许可另行判断。
+`CnLaw/Semantics/CivilCommercial/Insurance/LiabilityInsurance.lean` 以分计。外部先确认普通责任保险、单一第三者受损、责任已确定、风险在承保范围、保险人尚未赔付。排除交强险、免赔和其他给付调整。依合同约定，给付为责任额与限额的较小值。第一款依法律或约定直接赔付的许可另行判断。
 
 - `outside_iff` 将零责任、零限额及已有赔偿（含部分赔偿）送回另行核查。`unpaid_bar` 独立于诉讼，检验第三款对未赔时向被保险人支付任何正额保险金的禁止。未命中该条件不表示准许付款。
 - `duty_iff`、`request_redirects` 核验第二款的请求直付义务。`mayFindDelay_iff` 区分零付款与不履行，以第三者起诉时的请求状态和两种被告组合检验第十五条。`discretion`、`claim_iff`、`unresolved_iff` 区分可认定与已认定。仅模拟该认定路径，未决保留其他依据。
@@ -758,7 +758,7 @@
 
 ## 社会保险法第 62 条的暂定应缴额与补报结算
 
-[入库条文](../corpus/social_insurance_law.md)与[市场监管总局公布文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)核对一致，采用 2018 年 12 月 29 日修正生效版本。[Lean 模型](../CnLaw/Semantics/SocialInsuranceAssessment.lean)以同一用人单位、同一缴费期为限（`source_valid`）。
+[入库条文](../corpus/social_insurance_law.md)与[市场监管总局公布文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)核对一致，采用 2018 年 12 月 29 日修正生效版本。[Lean 模型](../CnLaw/Semantics/Social/SocialInsurance/SocialInsuranceAssessment.lean)以同一用人单位、同一缴费期为限（`source_valid`）。
 
 - 前段要求用人单位未按规定申报应缴社会保险费数额。单凭欠缴不能推定漏报。尚未补办时，上月缴费额为 p 分，暂定应缴额为 11p 个十分之一分，保留精度，不指定舍入方式（`provisional_exact`、`zero_and_one_fen`）。
 - 后段要求缴费单位补办申报后由社会保险费征收机构按照规定结算。模型比较本期实缴与核定应缴，实缴加应补等于核定应缴加多缴，两个差额不能同时为正。多缴只标记可供核对的退还或抵扣方向，具体处理依据另核（`settlement_exact`、`settlement_balance`、`settlement_boundaries`、`overpaid_500_yuan`）。
@@ -766,7 +766,7 @@
 
 ## 养老保险公司季度投资集中度与报告
 
-[《养老保险公司监督管理暂行办法》](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html)（金规〔2023〕13号，第51条规定自2023年11月25日印发之日起施行）。[PensionConcentration](../CnLaw/Semantics/PensionConcentration.lean) 假设已按第2条核定公司和受托管理的养老基金。第53条规定养老金管理公司参照适用，第52条三年过渡仅涉及业务范围变更。
+[《养老保险公司监督管理暂行办法》](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html)（金规〔2023〕13号，第51条规定自2023年11月25日印发之日起施行）。[PensionConcentration](../CnLaw/Semantics/Social/Pension/PensionConcentration.lean) 假设已按第2条核定公司和受托管理的养老基金。第53条规定养老金管理公司参照适用，第52条三年过渡仅涉及业务范围变更。
 
 - 第40条第2款第1、2项。输入两个经核实、完整去重的季末持仓清单，金额为分。共同投资范围、统一资产标识及法人归属由外部核定。按固定收益类、权益类、不动产类或其他金融资产中的单一资产汇总账面余额，另按单一法人主体（交易对手）汇总余额。两项可独立查询，空匹配计零。两分子各乘100，分母同为上季末两类资金总资产之和，合计为零时返回 `none`。见 `across_funds`、`same_entity_other_asset`、`same_asset_other_entity`、`exact_percentages`、`unavailable_iff`、`current_total_irrelevant`。不判断第1款另引的监管限额。
 - 第47条。已向国务院保险监督管理机构及其派出机构报告第40条指标时，分别输入季末后工作日序号。任一为零不判定，两者均在1至10内才及时。日历、未报情形与第46条重大事项报告另查。见 `invalid_day_iff`、`timely_iff`、`late_iff`、`quarter_example`。
@@ -775,7 +775,7 @@
 
 [《养老保险公司监督管理暂行办法》](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html)（金规〔2023〕13号，2023年11月25日印发，依第51条当日施行）第15条第1、2款。限第2条所指养老保险公司，不展开第53条的参照适用。第52条的三年期限针对业务范围变更。这里只核验席位比例，不判断独立资格、履职或报告义务。
 
-[Lean 模型](../CnLaw/Semantics/PensionInsurerBoard.lean)以全体董事人数 n 为分母，零人返回 none。输入须列全已认定的控股股东，空表表示确认没有。出资额相对总资本、持股数相对总股数分别用分母为正、分子不超过分母的精确份额表示。任一项的分子加倍后严格大于分母即越线。控股股东为保险集团（控股）公司或保险公司时，养老保险公司可不受第二款比例限制。模型按外部确认的例外适用情况排除该股东的触发作用，保留第一款下限。
+[Lean 模型](../CnLaw/Semantics/Social/Pension/PensionInsurerBoard.lean)以全体董事人数 n 为分母，零人返回 none。输入须列全已认定的控股股东，空表表示确认没有。出资额相对总资本、持股数相对总股数分别用分母为正、分子不超过分母的精确份额表示。任一项的分子加倍后严格大于分母即越线。控股股东为保险集团（控股）公司或保险公司时，养老保险公司可不受第二款比例限制。模型按外部确认的例外适用情况排除该股东的触发作用，保留第一款下限。
 
 若存在越线且未适用例外的控股股东，独立董事人数 k 须满足 2k ≥ n，否则只需满足 3k ≥ n。对应下限为 (n + 1) 除以 2 或 (n + 2) 除以 3 取整数商。`heightened_iff`、`threshold_iff` 和 `feasible` 分别核验触发条件、下限的充要性和席位可行性。
 
@@ -783,13 +783,13 @@
 
 [最高人民法院关于审理劳动争议案件适用法律问题的解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2021年1月1日起施行）[第26条两款](../corpus/labor_dispute_interp1.md#L151-L153)。[解释（二）第21条](https://www.court.gov.cn/fabu/xiangqing/472691.html)自2025年9月1日起废止解释（一）第32条第1款，并规定冲突时以解释（二）为准。未见其改变第26条的列明规则。
 
-[Lean 模型](../CnLaw/Semantics/LaborDisputeParties.lean)以争议发生时间为准。第1款规定，合并前的争议列合并后的单位，分立前的争议列分立后的实际用人单位。第2款未重述时间条件，本专题仅在分立前争议中核验该款。具体承受劳动权利义务的单位不明确时，分立后的单位全部列入。
+[Lean 模型](../CnLaw/Semantics/Social/LaborDisputes/LaborDisputeParties.lean)以争议发生时间为准。第1款规定，合并前的争议列合并后的单位，分立前的争议列分立后的实际用人单位。第2款未重述时间条件，本专题仅在分立前争议中核验该款。具体承受劳动权利义务的单位不明确时，分立后的单位全部列入。
 
 调用者须核定版本适用、单位身份和完整名单。分立名单至少含两个不同单位且无重复。`division_membership` 逐一刻画任意单位是否列入，`result_shape` 证明有结果时名单非空、无重复，且仅在第2款分支有多个单位。`none_iff` 覆盖争议发生于变动时或之后、先后不明、分立事实认定待核及实际用人单位不在名单内的情形。无结果不表示无人可诉。
 
 ## 新设单位住房公积金登记与开户
 
-[《住房公积金管理条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)第 2 条、第 13 条第 2 款、第 14 条第 1 款、第 39 条。[国务院令第 844 号](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm)于 2026 年 8 月 10 日公布第三次修订，9 月 20 日起施行，原第 37 条改为第 39 条并调整罚额。[Lean 模块](../CnLaw/Semantics/HousingFundOpening.lean)仅核验全程适用该版的新设单位及其在职职工。
+[《住房公积金管理条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)第 2 条、第 13 条第 2 款、第 14 条第 1 款、第 39 条。[国务院令第 844 号](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm)于 2026 年 8 月 10 日公布第三次修订，9 月 20 日起施行，原第 37 条改为第 39 条并调整罚额。[Lean 模块](../CnLaw/Semantics/Social/HousingProvidentFund/HousingFundOpening.lean)仅核验全程适用该版的新设单位及其在职职工。
 
 - 设立日为 0，按已核实的日序比较，假定无末日调整。未登记时只查 30 日登记期，实际登记日即使迟于第 30 日，仍从该日另算 20 日。见 `registration_window`、`opening_window`、`day30_example`。
 - 每人限一个账户。已有账户、已办理（含补办）或未来登记日期均不输出开户阶段（`inactive`）。`none` 输出不能据以认定免责。第 14 条第 2 款的组织变动、第 15 条录用与离职、第 40 条欠缴少缴、第 49 条自愿缴存另行处理。
@@ -798,7 +798,7 @@
 
 ## 广东生育医疗费用零星报销的申请地
 
-[《广东省职工生育保险经办规程》](https://www.gdwc.gov.cn/zjwcybj/gkmlpt/content/1/1923/post_1923298.html)（[粤医保规〔2024〕5号政策解读](https://www.gdwc.gov.cn/zfxxgk/zjswcsylbzj/content/post_1923300.html)）第13至16、33条。[Lean 模型](../CnLaw/Semantics/GuangdongMaternityVenue.lean)只处理已核实享受待遇的参保人本人的单笔生育医疗费用。未就业配偶按第17条另查市级规定，境外人员、新规定和动态服务清单另核（第30至32条）。
+[《广东省职工生育保险经办规程》](https://www.gdwc.gov.cn/zjwcybj/gkmlpt/content/1/1923/post_1923298.html)（[粤医保规〔2024〕5号政策解读](https://www.gdwc.gov.cn/zfxxgk/zjswcsylbzj/content/post_1923300.html)）第13至16、33条。[Lean 模型](../CnLaw/Semantics/Social/MaternityInsurance/GuangdongMaternityVenue.lean)只处理已核实享受待遇的参保人本人的单笔生育医疗费用。未就业配偶按第17条另查市级规定，境外人员、新规定和动态服务清单另核（第30至32条）。
 
 - 分娩、终止妊娠或施行计划生育手术住院期间，因诊治妊娠合并症、并发症需要，按规定转至省内其他医保定点机构的，按规定由经办机构与医疗机构结算。第13条本身不证明已直结。
 - 省内异地按规定在已开通相应生育医疗费用直结服务的医保定点机构就医，可以直结。跨省直结依国家规定。统筹区内凭医保电子凭证、有效身份证件或社会保障卡按规定在提供生育或计划生育服务的定点机构就医，个人凭票据结清自付部分，基金支付部分按规定直结。
@@ -812,11 +812,11 @@
 
 [《中华人民共和国行政复议法》](https://wb.flk.npc.gov.cn/flfg/PDF/5c541dd08bec4b6c9d24896f4a54f79e.pdf)（2023 年修订，2024 年 1 月 1 日施行）第六十三条第一款第一、二项均要求事实清楚、证据确凿、程序合法。第一项还要求适用依据正确但内容不适当，第二项要求未正确适用依据。第三项单独判断原属事实不清、证据不足且复议机关已查清事实和证据。[《中华人民共和国行政复议法实施条例》](https://hca.miit.gov.cn/zwgk/zcwj/flfg/art/2026/art_d9e594ea42ec4281aff00e309b40618b.html)（国务院令第 836 号）第五十五、五十六条所涉不适当和适用错误由外部认定，排除第五十七条依据本身不合法的情形。
 
-依条例第七十七条，限已确认自 2026 年 7 月 1 日起适用新版的案件。仅比较两个正整数分金额，其他法律效果不变，已排除其他处理事由。依法律第六十三条第二款、条例第六十一条第一款第三项和第二款，依法应变更且增额时，无第三人相反请求须驳回复议请求，有相反请求才可按独立核定额增额。减额不受此限。相反请求资格和实体金额由外部核定。缺变更事由、日期过早、零额或同额均无模型结论。 [Lean](../CnLaw/Semantics/ReconsiderationFine.lean) · `ground_iff` · `dismiss_iff` · `vary_iff` · `exception_effect_iff`
+依条例第七十七条，限已确认自 2026 年 7 月 1 日起适用新版的案件。仅比较两个正整数分金额，其他法律效果不变，已排除其他处理事由。依法律第六十三条第二款、条例第六十一条第一款第三项和第二款，依法应变更且增额时，无第三人相反请求须驳回复议请求，有相反请求才可按独立核定额增额。减额不受此限。相反请求资格和实体金额由外部核定。缺变更事由、日期过早、零额或同额均无模型结论。 [Lean](../CnLaw/Semantics/Administrative/Reconsideration/ReconsiderationFine.lean) · `ground_iff` · `dismiss_iff` · `vary_iff` · `exception_effect_iff`
 
 ## 社会保险基金监督举报的受理、移送与告知
 
-[《社会保险基金监督举报工作管理办法》](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html)（人力资源社会保障部令第49号，2023年1月17日公布，第41条规定自2023年5月1日起施行，原第11号令同时废止）。[FundReportIntake](../CnLaw/Semantics/FundReportIntake.lean) 仅核验该版本的受理阶段规则，不作漏洞认定。
+[《社会保险基金监督举报工作管理办法》](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html)（人力资源社会保障部令第49号，2023年1月17日公布，第41条规定自2023年5月1日起施行，原第11号令同时废止）。[FundReportIntake](../CnLaw/Semantics/Social/SocialInsurance/FundReportIntake.lean) 仅核验该版本的受理阶段规则，不作漏洞认定。
 
 - 第2、7至11条。先排除另循法定途径、其他部门职责等第11条情形。按人社部门管理的基金、涉嫌行为和主体核定范围。参保单位、个人或中介，服务机构，经办机构，直接相关单位四组分别对应第7至10条（后三组含工作人员）。每组含兜底项，项号从零编码，命中一项即可。事实待核时不填范围外。
 - 第20条。属地、层级、主管关系和必要时上级是否行使受理权由外部核定。交办、督办不自动视为上级受理。同级都有管辖权时取最先受理方（`peer_first`）。发生争议起5个工作日内协商，协商不成报请共同上一级，自其收到之日起另计5个工作日指定管辖（`dispute_late_iff`）。范围内管辖未决时暂缓输出最终分流。
@@ -835,7 +835,7 @@
 
 ## 债务转移与债务加入中的债权人沉默
 
-[民法典](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2021年1月1日起施行）第140、551、552条。[DebtAssumption](../CnLaw/Semantics/DebtAssumption.lean) 在合理期限届满时判断一次。限有效、到期、可转移的金钱债务，意思明确，无特殊约定、交易习惯或其他抗辩。期限、到达和意思表示由外部核实。金额按分计算，承担额须为正且不超过欠款，否则返回 `none`。
+[民法典](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2021年1月1日起施行）第140、551、552条。[DebtAssumption](../CnLaw/Semantics/CivilCommercial/Contracts/DebtAssumption.lean) 在合理期限届满时判断一次。限有效、到期、可转移的金钱债务，意思明确，无特殊约定、交易习惯或其他抗辩。期限、到达和意思表示由外部核实。金额按分计算，承担额须为正且不超过欠款，否则返回 `none`。
 
 - 第551条第1、2款。债务人或第三人催告后，债权人同意才转移。全期未作表示视为不同意。
 - 第552条。约定加入并通知债权人，或第三人直接向债权人表示愿意加入，期限内未明确拒绝即可请求承担连带债务。单有内部约定不足。已有表示但既未同意也未明确拒绝时，两条路径仍有区别。
@@ -846,7 +846,7 @@
 
 ## 连带债务的内部追偿与缺口分担
 
-[《民法典》](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020年5月28日通过，2021年1月1日起施行）第519条、第520条第1款。[JointDebtRecourse](../CnLaw/Semantics/JointDebtRecourse.lean) 以有理数元计算。调用者须先确认连带关系及各人身份，每人占一个位置。清偿人独自全额履行，指定被追偿人能全付或完全不能履行，其余人均能分担。仅在无抗辩且不损害债权人利益时计算。
+[《民法典》](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020年5月28日通过，2021年1月1日起施行）第519条、第520条第1款。[JointDebtRecourse](../CnLaw/Semantics/CivilCommercial/Contracts/JointDebtRecourse.lean) 以有理数元计算。调用者须先确认连带关系及各人身份，每人占一个位置。清偿人独自全额履行，指定被追偿人能全付或完全不能履行，其余人均能分担。仅在无抗辩且不损害债权人利益时计算。
 
 - 第519条第1款。份额难以确定时统一赋权1（`equal_shares`）。`rejected_iff` 排除非正债额、未恰好全额清偿、少于三人、非正权重或保护条件未满足的输入。拒绝计算不表示没有追偿权。
 - 第520条第1款与第519条第2款。`initial_recourse` 证明对外余额为零，按各人未履行份额列出的初始追偿额之和恰等于清偿人超出自身份额的正数部分。未模拟相应享有债权人权利的具体行使、抵销或提存。
@@ -854,7 +854,7 @@
 
 ## 共同犯罪案件的速裁准入、审限与转程序
 
-[《中华人民共和国刑事诉讼法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日第三次修正并施行）第 222、223、225、226 条和[最高人民法院刑诉法解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（2021 年 3 月 1 日起施行）第 370、375 条。[Lean 模型](../CnLaw/Semantics/CriminalExpeditedTrial.lean)限同案受审的共同犯罪公诉案件。外部核实案件性质、各项事实及完整无重复的被告名单。少于两人时不输出审限，单人案件另行判断。
+[《中华人民共和国刑事诉讼法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日第三次修正并施行）第 222、223、225、226 条和[最高人民法院刑诉法解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（2021 年 3 月 1 日起施行）第 370、375 条。[Lean 模型](../CnLaw/Semantics/Procedural/CriminalProcedure/CriminalExpeditedTrial.lean)限同案受审的共同犯罪公诉案件。外部核实案件性质、各项事实及完整无重复的被告名单。少于两人时不输出审限，单人案件另行判断。
 
 - **准入**。基层法院管辖，事实清楚，证据确实、充分，无重大社会影响或其他不宜情形。逐人核实可能刑罚、认罪、认罚与速裁同意。排除未成年人、盲聋哑中任一情形、尚未完全丧失辨认或控制自己行为能力的精神病人、辩护人作无罪辩护，以及与被害人或其法定代理人就附带民事诉讼赔偿等事项应处理而未达成调解或和解协议的情形。无此类事项不触发该项。任何一人对指控的犯罪事实、罪名、量刑建议或适用速裁有异议，全案均不能速裁（第 223 条第 4 项、解释第 370 条第 5 项，`joint_veto`）。检察院建议并非必要条件（解释第 369 条）。
 - **审限**。按各人可能判处的刑罚判断，不相加。普通有期徒刑按整月输入，复用[刑法总则](../corpus/criminal_law_general.md)第 45 条通常下限 6 个月，排除第 50、69 条特殊计算。超过 36 个月或刑种更重即不适用。较轻刑种不触发延长。符合条件且法院决定适用时，受理后十日以内审结。至少一人可能判处 13 至 36 个月有期徒刑才可延至十五日（`extension_iff`、`term_boundaries`）。`none` 表示本模型不给出速裁审限。
@@ -862,7 +862,7 @@
 
 ## 行政复议附带审查的补提与分流
 
-[行政复议法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html)（2023 年修订，2024 年 1 月 1 日施行）与[实施条例](https://www.beijing.gov.cn/zhengce/gwywj/202611/t20261117_4949299.html)（国务院令第 836 号，2026 年 7 月 1 日施行）。[Lean](../CnLaw/Semantics/IncidentalReview.lean) 仅适用于上述版本共同适用且主申请成立的情形。
+[行政复议法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html)（2023 年修订，2024 年 1 月 1 日施行）与[实施条例](https://www.beijing.gov.cn/zhengce/gwywj/202611/t20261117_4949299.html)（国务院令第 836 号，2026 年 7 月 1 日施行）。[Lean](../CnLaw/Semantics/Procedural/AdministrativeLitigation/IncidentalReview.lean) 仅适用于上述版本共同适用且主申请成立的情形。
 
 - 法第 13 条第 1 款第 1 至 4 项、第 2 款及条例第 53 条第 1 款。申请人认为行政行为所依据的规范性文件不合法，可一并申请。制定主体限国务院部门、县级以上地方各级人民政府及其工作部门、乡镇人民政府和法律、法规、规章授权的组织。规章本身排除在外。`supplement_iff` 要求原申请时尚不知该文件且补提严格早于决定作出。知情、分类及事件顺序均须核实。
 - 法第 39 条第 1 款第 9 项、第 56、88 条及条例第 53 条第 2 款。`routing_iff` 按已查明的处理权限分流。自复议中止之日起，有权的三十日内依法处理，无权的七个工作日内转送有权处理的行政机关。三、七、十日均按工作日，不含法定休假日。三十日按一般期间计算。输入各步骤依法折算的独立计数，起始日、末日顺延和送达等由外部依第 88 条衔接民事诉讼法处理。
@@ -871,7 +871,7 @@
 
 ## 行政处罚决定前的告知、听取与复核
 
-[《中华人民共和国行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（2021 年 1 月 22 日修订，2021 年 7 月 15 日施行）第 44 条、第 45 条两款、第 62 条。[Lean 模块](../CnLaw/Semantics/AdministrativePenaltyDefence.lean)用 `sources_exist` 校验四处款级定位。仅核验决定前已查明的事实。
+[《中华人民共和国行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（2021 年 1 月 22 日修订，2021 年 7 月 15 日施行）第 44 条、第 45 条两款、第 62 条。[Lean 模块](../CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyDefence.lean)用 `sources_exist` 校验四处款级定位。仅核验决定前已查明的事实。
 
 - 第 44 条。`notice_complete_iff` 要求告知同一单项拟处罚款的准确金额、事实、理由、依据及全部适用权利。陈述、申辩、依法要求听证等权利是否已完整告知由外部核定，不推定人人有权要求听证。
 - 第 62 条。`bar_iff` 和 `silence_and_waiver` 区分沉默与明确放弃。仅对外部确认放弃范围覆盖本次所涉权利的情形适用除外，不把放弃一种权利推及另一种。按本条明列事由，未适用除外时漏告上述金额、事实、理由、依据任一项或拒听陈述、申辩均阻断决定。除外不补足告知。`separate_duties` 将仅漏告权利和听取不充分但未拒听分别保留为义务检查，不据此直接推断本条禁令。
@@ -902,7 +902,7 @@
 
 ## 个人信息保护法第47条：删除与留存期间的处理限制
 
-[《中华人民共和国个人信息保护法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html)（2021年8月20日通过，2021年11月1日起施行）第47条两款对应[删除模型](../CnLaw/Semantics/PersonalInfoDeletion.lean)。适用范围及事实须先查明，包括第72条的适用边界。对同一记录和处理目的，按第一款五项列出全部成立的事由：
+[《中华人民共和国个人信息保护法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html)（2021年8月20日通过，2021年11月1日起施行）第47条两款对应[删除模型](../CnLaw/Semantics/Economic/PersonalInformation/PersonalInfoDeletion.lean)。适用范围及事实须先查明，包括第72条的适用边界。对同一记录和处理目的，按第一款五项列出全部成立的事由：
 
 1. 目的已实现、无法实现或为实现目的不再必要。
 2. 停供产品或服务，或保存期限届满。
@@ -920,19 +920,19 @@
 
 [《医疗保障基金使用监督管理条例》](https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm)（国务院令第735号，2021年5月1日施行）第30条第2款，按[实施细则](https://www.nhsa.gov.cn/attach/0/d36d1c63551841f9bd94b01c52c5d068.pdf#page=8)（国家医保局令第7号，2026年4月1日施行）第18、19条核验。仅适用于细则施行后的参保人员调查。涉嫌骗取基金支出且拒不配合调查时，医保行政部门可以要求暂停。拒不配合由外部依第18条认定。第30条第1款针对定点医药机构，要求经医疗保障行政部门主要负责人批准。第2款未对参保人员规定这一条件。
 
-[Lean](../CnLaw/Semantics/MedicalFundInvestigation.lean) 的 `suspension_iff` 以同一次调查中费用发生时的事实判断经办机构是否依要求暂停基金应付部分的联网结算。模型假定经办机构已执行有效要求。参保人员对暂停期间发生的医药费用全额垫付。恢复配合时本项措施即止，其他原因的暂停另论。调查未决时保留待定，查实骗取转第41条，排除后依[《社会保险经办条例》](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html)（国务院令第765号，2023年12月1日施行）第20条第2款申请手工报销。材料审核及待遇核定在模型外。`manual_claim_iff` 接受零至账单全额的核定值（分），`none_iff` 排除非本款暂停期费用和超额输入。
+[Lean](../CnLaw/Semantics/Social/MedicalInsurance/MedicalFundInvestigation.lean) 的 `suspension_iff` 以同一次调查中费用发生时的事实判断经办机构是否依要求暂停基金应付部分的联网结算。模型假定经办机构已执行有效要求。参保人员对暂停期间发生的医药费用全额垫付。恢复配合时本项措施即止，其他原因的暂停另论。调查未决时保留待定，查实骗取转第41条，排除后依[《社会保险经办条例》](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html)（国务院令第765号，2023年12月1日施行）第20条第2款申请手工报销。材料审核及待遇核定在模型外。`manual_claim_iff` 接受零至账单全额的核定值（分），`none_iff` 排除非本款暂停期费用和超额输入。
 
 ## 工资保证金银行保函的金额和期限
 
 [《保障农民工工资支付条例》第32条](../corpus/migrant_worker_wage_payment_regulation.md#L141-L145)允许以金融机构保函替代工资保证金。[《工程建设领域农民工工资保证金规定》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html)（人社部发〔2021〕65号，2021年11月1日起施行）第15条第1款要求担保金额至少达到应存额。第17条要求有效期至少一年，且至少达到合同期。
 
-[模型](../CnLaw/Semantics/WageBankGuarantee.lean)限第2条施工总承包单位（含直接承包建设单位发包工程的专业承包企业）选择银行保函。按第29条，施行后新开工工程和尚未存储工资保证金的在建工程适用新规及地方实施办法。施行前按属地原政策办理并继续有效的保证金或保函、免存、第27条参照执行及适用未明情形均返回 `none`。依第11至13、28条在外部核定比例、上限和减免后的应存额。
+[模型](../CnLaw/Semantics/Social/WagePayment/WageBankGuarantee.lean)限第2条施工总承包单位（含直接承包建设单位发包工程的专业承包企业）选择银行保函。按第29条，施行后新开工工程和尚未存储工资保证金的在建工程适用新规及地方实施办法。施行前按属地原政策办理并继续有效的保证金或保函、免存、第27条参照执行及适用未明情形均返回 `none`。依第11至13、28条在外部核定比例、上限和减免后的应存额。
 
 `assess` 接收已知金额（分）及可精确表示为整月的期限，不将未知值填零。应存额或合同期为零返回 `none`（`none_iff`）。拟保金额或期限为零则相应缺口为全部下限。`meets_iff` 刻画双达标，`repair_iff` 证明多保金额不能抵消期限不足，反之亦然。另须核查第15条第2款正本保管、第16条受益人和保函性质、第17条施工期内持续有效及工程未完工时属地人社部门提前一个月提醒换函或延期等义务。
 
 ## 深圳停工、停产期间的支付规则
 
-[《深圳市员工工资支付条例》第28条，市人大常委会公告第二〇五号](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html)（第四次修正，2025年12月5日公布施行）。原文见 `CnLaw/Semantics/ShenzhenStoppage.lean` 模块注释。本专题单独核验该条，未收录整部条例。
+[《深圳市员工工资支付条例》第28条，市人大常委会公告第二〇五号](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html)（第四次修正，2025年12月5日公布施行）。原文见 `CnLaw/Semantics/Social/WagePayment/ShenzhenStoppage.lean` 模块注释。本专题单独核验该条，未收录整部条例。
 
 - `none_iff` 要求已确认第2条适用范围（排除公务员、参公人员等）、非因员工原因、尚未复工复产且劳动关系未解除。周期天数和从停工、停产当日起算的日序都须为正。退出模型不表示可以停薪。第29条的本人过错及工伤例外另行判断。
 - `normal_iff` 证明日序同时不超过周期天数和30日时，且仅在此时，按正常工作时间支付工资。周期天数由外部核定。第4条、第58条第1项界定工资口径和工作时间。
@@ -948,7 +948,7 @@
 
 ## 工会法第十一条第一款的会员人数门槛
 
-[《中华人民共和国工会法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673)（2021 年 12 月 24 日修正，2022 年 1 月 1 日起施行）第十一条第一款第一句 → [TradeUnionCommittee](../CnLaw/Semantics/TradeUnionCommittee.lean)。对第三条所称用人单位，`regime` 按本单位会员数判断。会员达到 25 人时应建立基层工会委员会。会员不足 25 人时，`listedOption` 分别核验单独建委、两个以上单位的会员联合建委（含本单位，按不同单位计）或选举一名组织员组织会员开展活动。返回假仅表示未匹配该句的小规模选项，不推导禁止性结论。
+[《中华人民共和国工会法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673)（2021 年 12 月 24 日修正，2022 年 1 月 1 日起施行）第十一条第一款第一句 → [TradeUnionCommittee](../CnLaw/Semantics/Social/TradeUnions/TradeUnionCommittee.lean)。对第三条所称用人单位，`regime` 按本单位会员数判断。会员达到 25 人时应建立基层工会委员会。会员不足 25 人时，`listedOption` 分别核验单独建委、两个以上单位的会员联合建委（含本单位，按不同单位计）或选举一名组织员组织会员开展活动。返回假仅表示未匹配该句的小规模选项，不推导禁止性结论。
 
 模型假定会员均在所报职工内。零会员或会员多于职工时，`regime` 返回 `none`，这是输入范围限制。第十条的选举与人选限制、本款第二句的女职工组织设置和第十二条的报上一级工会批准另核。
 
@@ -958,11 +958,11 @@
 
 [最高法工会法解释](https://www.court.gov.cn/zixun/xiangqing/282621.html)（2020 年修正，2021 年 1 月 1 日起施行）第 4 条第 2 款沿用原第 42 条第 1 款第（二）项，现对应第 43 条同款项。全部职工和工资总额按国家有关部门标准外部核定。输入为同一单位同月互不重叠、覆盖全员的会员与非会员工资合计，各以分计。
 
-[Lean](../CnLaw/Semantics/TradeUnionFunds.lean) 中，未建会返回 `none`，不判断筹备金。已建会时，`account_iff` 以百分之一分表示应拨额和非负缺口，`dues_separate` 证明会费变化不影响两者。`payment_boundary` 核对恰足额、工资多 1 分与多 50 分的边界。不处理结算取整、地方代收或返还。
+[Lean](../CnLaw/Semantics/Social/TradeUnions/TradeUnionFunds.lean) 中，未建会返回 `none`，不判断筹备金。已建会时，`account_iff` 以百分之一分表示应拨额和非负缺口，`dues_separate` 证明会费变化不影响两者。`payment_boundary` 核对恰足额、工资多 1 分与多 50 分的边界。不处理结算取整、地方代收或返还。
 
 ## 经营性人力资源服务的许可与备案
 
-[《人力资源市场暂行条例》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d0f9fd2e7dcb4286a55c87b188f38bbc.html)（国务院令第 700 号，2018 年 10 月 1 日施行）第 18、42 条，参照[《人力资源服务机构管理规定》](https://credit.mot.gov.cn/zhengcefagui/202408/t20240807_4146994.html)（人社部令第 50 号，2023 年 8 月 1 日施行）第 5、9、21、39 条。[Lean 模型](../CnLaw/Semantics/HumanResourceServices.lean)按经营性机构实际开展的每项业务分别核验，不推断事实或合并处罚。
+[《人力资源市场暂行条例》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d0f9fd2e7dcb4286a55c87b188f38bbc.html)（国务院令第 700 号，2018 年 10 月 1 日施行）第 18、42 条，参照[《人力资源服务机构管理规定》](https://credit.mot.gov.cn/zhengcefagui/202408/t20240807_4146994.html)（人社部令第 50 号，2023 年 8 月 1 日施行）第 5、9、21、39 条。[Lean 模型](../CnLaw/Semantics/Social/Employment/HumanResourceServices.lean)按经营性机构实际开展的每项业务分别核验，不推断事实或合并处罚。
 
 - 第 18 条第 1 款、第 42 条第 1 款。职业中介须取得人力资源服务许可证。以信息发布为名实际从事中介的，仍查许可。未经许可擅自从事的，予以关闭或者责令停止从事职业中介活动。按本款有违法所得时没收该所得，并处 1 万元至 5 万元罚款，零所得仅触发前述二选一措施（`placement_gains`、`placement_threshold`）。
 - 第 18 条第 2 款、第 42 条第 2 款。供求信息收集和发布、就业和创业指导、管理咨询、测评、培训、承接服务外包这六类明列业务，自开展业务之日起 15 日内向住所地人力资源社会保障行政部门备案。逾期仍未备案应责令改正，拒不改正处 5000 元至 1 万元罚款（`correction_iff`、`refusal_fine_iff`）。两档均含端点，以整数分核验（`fine_ranges`、`fine_edges`）。
@@ -972,7 +972,7 @@
 
 [财政部、人力资源社会保障部《就业补助资金管理办法》（财社〔2026〕1号）](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)落款 2026 年 1 月 9 日，网页标注 1 月 19 日发布。第26条规定自发布之日起施行，财社〔2023〕181号同时废止。第25条将中央财政相关支出实施期限规定至 2030 年底，延续待评估。以下直接依据官方文本，假定本版适用。
 
-| 条文 | CnLaw/Semantics/PublicPost.lean 中的核验 |
+| 条文 | CnLaw/Semantics/Social/Employment/PublicPost.lean 中的核验 |
 |---|---|
 | 第7条第（二）项，岗位补贴期限 | `extension_iff`、`ordinary_iff` 以初次核定年龄为准。仅取与月界对齐的正期间，距法定退休不足 60 个月可延至退休，最长 5 年。恰满 60 个月及以上最长 36 个月。 |
 | 同项，再安置范围 | `Group` 区分大龄就业困难人员、零就业家庭中的就业困难人员、重度残疾人、其他经认定对象及范围外人员。既有就业困难身份、实际岗位补贴期满、其他渠道就业困难和程序履行由外部查明。 |
@@ -983,7 +983,7 @@
 
 ## 事业单位处分解除与工资恢复
 
-[《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023年11月6日印发，第45条规定自发布之日起施行）。[InstitutionDisciplinePay](../CnLaw/Semantics/InstitutionDisciplinePay.lean) 限第2条下非管理人员，前提是已确认本版适用。第42条下施行前已结案的复核、申诉适用当时规定，未结案的须先判断行为时规定及新规不再认定或处理较轻的例外。第40条参照适用和第41条部门具体办法另核。
+[《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023年11月6日印发，第45条规定自发布之日起施行）。[InstitutionDisciplinePay](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionDisciplinePay.lean) 限第2条下非管理人员，前提是已确认本版适用。第42条下施行前已结案的复核、申诉适用当时规定，未结案的须先判断行为时规定及新规不再认定或处理较轻的例外。第40条参照适用和第41条部门具体办法另核。
 
 - 第32条第1、2款。实际处分期是否已满作为输入。`release_iff` 排除开除、未期满、无悔改表现或期间再有违规违纪违法。`release_effects` 区分一般规则、降岗后不恢复原岗位、职员等级和工资待遇，以及无岗位、职员等级可降而降低薪级工资后不恢复原薪级工资。
 - 第35至37条。复核、申诉期间继续执行，不因申请而加重。`revocation_iff` 核对事实不清、证据不足这一完整事由、程序违规且影响公正处理、超越或滥用职权。应撤销并重作或责令原单位重作。`change_iff` 核对适用法律法规规章错误、情节认定有误或处分不当，应变更或责令原单位变更。两组事由独立检验，竞合顺序另判。
@@ -995,7 +995,7 @@
 
 ## 破产清算中的补充申报与已完成分配
 
-[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）对应 `CnLaw/Semantics/SupplementaryFiling.lean`。本专题核验明文规则，不作漏洞认定。
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）对应 `CnLaw/Semantics/CivilCommercial/Bankruptcy/SupplementaryFiling.lean`。本专题核验明文规则，不作漏洞认定。
 
 | 条款 | 可执行规则与证明 |
 |---|---|
@@ -1011,7 +1011,7 @@
 
 [《中华人民共和国民法典》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)（2020年5月28日通过）第406条第1款允许当事人另作约定，转让本身不影响抵押权。[最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号）第43条第1、2款分别处理禁限转约定未登记、已登记的情形。两者均自2021年1月1日起施行。`source_paragraphs_live` 核对上述三款在语料骨架中的状态。
 
-[模型](../CnLaw/Semantics/MortgageTransfer.lean)限抵押人于抵押期间违反禁限转约定、已按适用规则交付或办妥转让登记，且无其他无效事由。约定登记与转让登记分开认定。`outside_iff` 刻画任一前提缺失时的 `none`，`scope_witness` 给出各组登记、举证和代偿输入的域内实例。
+[模型](../CnLaw/Semantics/CivilCommercial/Property/MortgageTransfer.lean)限抵押人于抵押期间违反禁限转约定、已按适用规则交付或办妥转让登记，且无其他无效事由。约定登记与转让登记分开认定。`outside_iff` 刻画任一前提缺失时的 `none`，`scope_witness` 给出各组登记、举证和代偿输入的域内实例。
 
 - `contract_iff` 证明抵押权人仅据违约请求确认转让合同无效，均不获支持。
 - 对否定转让物权效力的请求，约定未登记时，不能证明受让人知道约定则不支持（`unregistered_iff`）。抵押权人有证据证明其知道时，仅标记第1款除外（`knowledge_exception_iff`），不推定胜诉。
@@ -1021,7 +1021,7 @@
 
 ## 执行行为异议与案外人排除执行
 
-[Lean 模型](../CnLaw/Semantics/EnforcementObjection.lean)适用于 2025 年 7 月 24 日起的执行中单一书面异议。限适格主体、通常管辖、无移送或混合请求的场景。
+[Lean 模型](../CnLaw/Semantics/Procedural/CivilProcedure/EnforcementObjection.lean)适用于 2025 年 7 月 24 日起的执行中单一书面异议。限适格主体、通常管辖、无移送或混合请求的场景。
 
 - [《中华人民共和国民事诉讼法》](https://ipc.court.gov.cn/zh-cn/news/view-6231.html)（2023 年修正，2024 年 1 月 1 日起施行）第 236、238 条。行为异议由当事人或利害关系人向负责执行的法院提出，标的异议由案外人提出。收件后十五日审查与裁定送达后十日复议、十五日起诉分别计时。依第 85、86 条，模型用已过日数，起算日为 0、末日计入，限无需假日调整、交邮在途处理或顺延的情形。
 - [《最高人民法院关于人民法院办理执行异议和复议案件若干问题的规定》](https://www.court.gov.cn/fabu/xiangqing/282661.html)（2020 年修正，2021 年 1 月 1 日起施行）第 17、24 条。行为异议成立撤销、部分成立变更，无可撤销或变更内容则裁定相应程度成立。标的异议按外部核实的权利人身份、权利合法真实及足以排除执行三项判断，仅中止对该标的的执行。两类理由不成立均驳回。
@@ -1047,11 +1047,11 @@
 
 [社会保险法](../corpus/social_insurance_law.md)第七条第二款规定属地管理职责，第十条第二款、第十二条第三款规定个人参保与按国家规定缴费。[国发〔2005〕38号](../corpus/employee_pension_decision.md)第三项规定20%费率。基数选择依后续[国办发〔2019〕13号所附方案](https://fgk.chinatax.gov.cn/zcfgk/c102440/c5194865/content.html)第三项，具体上下限取北京通告公布值。[市人社局解读](https://www.beijing.gov.cn/zhengce/zcjd/202608/t20260821_4831683.html)确认区间内的养老费率。
 
-[BeijingFlexiblePension](../CnLaw/Semantics/BeijingFlexiblePension.lean) 的 `scope_complete` 核对北京参保、所属月、版本及两条路径。个人须在市、区人力资源公共服务中心等社保代理机构以个人身份存档，或在街道（乡镇）便民服务中心参保，两类均须参加职工基本养老保险和失业保险。`pending_iff` 区分缺资料或年月异常与已知不适用。`valid_iff`、`invalid_iff` 核验闭区间 [7,270, 36,348] 元，基数按分输入，月费以五分之一分为单位，不推定结算舍入规则。仅核验选定基数，不计算失业保险费、补差或退休待遇。
+[BeijingFlexiblePension](../CnLaw/Semantics/Social/Pension/BeijingFlexiblePension.lean) 的 `scope_complete` 核对北京参保、所属月、版本及两条路径。个人须在市、区人力资源公共服务中心等社保代理机构以个人身份存档，或在街道（乡镇）便民服务中心参保，两类均须参加职工基本养老保险和失业保险。`pending_iff` 区分缺资料或年月异常与已知不适用。`valid_iff`、`invalid_iff` 核验闭区间 [7,270, 36,348] 元，基数按分输入，月费以五分之一分为单位，不推定结算舍入规则。仅核验选定基数，不计算失业保险费、补差或退休待遇。
 
 ## 未满16周岁招用禁令与文体例外
 
-[《禁止使用童工规定》](https://xzfg.moj.gov.cn/front/law/detail?LawID=604)（国务院令第364号，2002年12月1日起施行）[官本快照](../corpus/child_labor_prohibition.md) · [ChildLaborHiring.assess](../CnLaw/Semantics/ChildLaborHiring.lean)
+[《禁止使用童工规定》](https://xzfg.moj.gov.cn/front/law/detail?LawID=604)（国务院令第364号，2002年12月1日起施行）[官本快照](../corpus/child_labor_prohibition.md) · [ChildLaborHiring.assess](../CnLaw/Semantics/Social/LaborContract/ChildLaborHiring.lean)
 
 - 第2条第1款。限已确认的用人单位招用行为。招用时周岁未知待核，已满16周岁仅退出本项核验（`age_unknown`、`age_at_least_sixteen`）。
 - [《劳动法》第15条第2款](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html)（2018年修正）另列特种工艺单位。未满16周岁时，属于特种工艺单位或该事实未知的，均先待核，须按国家有关规定另核（`special_craft_review`）。
@@ -1062,7 +1062,7 @@
 
 ## 高温天气室外露天作业排班
 
-[《防暑降温措施管理办法》](../corpus/heat_prevention_measures.md)第八条第（一）项、第二十四至二十五条。安监总安健〔2012〕89号，按[印发通知落款](https://rsj.wuhan.gov.cn/wechat/zcfg/202012/t20201215_1557988.html)取 2012 年 6 月 29 日，自发布之日起施行。[东城区政府全文](https://www.bjdch.gov.cn/zwgk/tzgg/202208/t20220802_3000518.html) · [2016 年执行通知](https://www.mem.gov.cn/gk/gwgg/201606/t20160608_241540.shtml) · [OutdoorHeat](../CnLaw/Semantics/OutdoorHeat.lean)
+[《防暑降温措施管理办法》](../corpus/heat_prevention_measures.md)第八条第（一）项、第二十四至二十五条。安监总安健〔2012〕89号，按[印发通知落款](https://rsj.wuhan.gov.cn/wechat/zcfg/202012/t20201215_1557988.html)取 2012 年 6 月 29 日，自发布之日起施行。[东城区政府全文](https://www.bjdch.gov.cn/zwgk/tzgg/202208/t20220802_3000518.html) · [2016 年执行通知](https://www.mem.gov.cn/gk/gwgg/201606/t20160608_241540.shtml) · [OutdoorHeat](../CnLaw/Semantics/Social/LaborContract/OutdoorHeat.lean)
 
 限第二条适用范围。仅用地市级以上气象主管部门所属气象台当日发布的预报日最高气温（整数，单位 0.1℃）。因人身财产安全和公众利益需要紧急处理的，单列例外。例外事实未知，或已排除例外但预报来源、日期、数值未核实，均待核（`exception_iff`、`pending_iff`）。第二十四条规定下限含本数、上限不含本数。
 
@@ -1077,13 +1077,13 @@
 
 ## 基本养老金申领的办结期限
 
-[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第 765 号，2023 年 12 月 1 日起施行）[第十八条](../corpus/social_insurance_administration_article_18.md)第二句以经办机构收到申请为起点。[PensionDeadline.check](../CnLaw/Semantics/PensionDeadline.lean) 只核验适用本条的申请是否按期办结，不判断待遇资格或到账时间。
+[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第 765 号，2023 年 12 月 1 日起施行）[第十八条](../corpus/social_insurance_administration_article_18.md)第二句以经办机构收到申请为起点。[PensionDeadline.check](../CnLaw/Semantics/Social/Pension/PensionDeadline.lean) 只核验适用本条的申请是否按期办结，不判断待遇资格或到账时间。
 
 按连续自然日序号核对收件日至办结日前一天的日历长度。收件日是否计入由外部核定（`receipt_rule`），计入时也只算工作日。调休上班计入，非工作日不计（`nonwork_ignored`）。办结日前已用不足 20 个工作日即期限内，已用至少 20 个即逾期（`deadline_iff`、`twentieth`、`twenty_first`）。日期、起算口径或核定日历缺失，日期倒置或日历长度不符均待核（`pending_iff`）。
 
 ## 《工资支付暂行规定》第十六条，应赔损失每月最多扣多少
 
-[人社部原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=5)（劳部发〔1994〕489号，1994 年 12 月 6 日公布，1995 年 1 月 1 日起施行） · [语料](../corpus/wage_payment.md) · [Lean](../CnLaw/Semantics/WageLossDeduction.lean)
+[人社部原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=5)（劳部发〔1994〕489号，1994 年 12 月 6 日公布，1995 年 1 月 1 日起施行） · [语料](../corpus/wage_payment.md) · [Lean](../CnLaw/Semantics/Social/WagePayment/WageLossDeduction.lean)
 
 - `assess` 以分为单位。本人原因造成单位经济损失、劳动合同约定、当月工资、适用的当地月最低工资或已确认应赔余额任一待核，或最低工资填零，均返回待核（`pending_iff`）。资料齐全但本人原因或合同依据不成立，本条可扣额为零（`assessed`）。
 - `cap` 取余额、当月工资的五分之一向下取整、工资超过最低标准的部分三者最小值。整分取整是模型口径。工资达标时，`within_cap_iff` 刻画全部可扣金额，`one_fen_over` 证明多扣一分必越界。`zero_iff`、`one_fen_room` 覆盖零额和一分空间。
@@ -1093,11 +1093,11 @@
 
 [《集体合同规定》](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388371.html)（劳动和社会保障部令第22号，2004年5月1日起施行）[第36条第2款](../corpus/collective_contract_rules.md#L263)适用于集体合同和专项集体合同草案。假定第1款的协商一致与提交已查明。职代会取全体代表人数，全体职工讨论取全体职工人数。两项“以上”均按含本数理解。“半数以上”与“过半数”有别，[《民法典》第1259条](../corpus/civil_code_supplementary.md)仅作民法用语对照，不直接决定本规章解释。
 
-[CollectiveContractVote](../CnLaw/Semantics/CollectiveContractVote.lean) 的 `passes_iff` 和 `fails_iff` 对同次表决的有效人数证明，须同时满足 `3 × 出席 ≥ 2 × 全体` 和 `2 × 同意 ≥ 全体`。`review_iff` 将事实不全、全体为零、出席超过全体或同意超过出席列为待核。仅判断本款人数条件，其他适用规则、签字及合同生效另核。
+[CollectiveContractVote](../CnLaw/Semantics/Social/LaborContract/CollectiveContractVote.lean) 的 `passes_iff` 和 `fails_iff` 对同次表决的有效人数证明，须同时满足 `3 × 出席 ≥ 2 × 全体` 和 `2 × 同意 ≥ 全体`。`review_iff` 将事实不全、全体为零、出席超过全体或同意超过出席列为待核。仅判断本款人数条件，其他适用规则、签字及合同生效另核。
 
 ## 基本养老金领取资格核验与停止发放
 
-[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第765号，2023年12月1日起施行）[第26条两款](../corpus/social_insurance_handling_article_26.md)适用于社会保险待遇。这里限于同一退休人员的基本养老金。[Lean 模型](../CnLaw/Semantics/PensionVerification.lean)按阶段记录触发的权限和义务，各项独立待核。
+[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第765号，2023年12月1日起施行）[第26条两款](../corpus/social_insurance_handling_article_26.md)适用于社会保险待遇。这里限于同一退休人员的基本养老金。[Lean 模型](../CnLaw/Semantics/Social/Pension/PensionVerification.lean)按阶段记录触发的权限和义务，各项独立待核。
 
 - 第1款要求经办机构核验资格。输入本轮全部已用方式的结果。有记录且每种方式均无法确认时，可以委托用人单位或第三方机构核实。空记录或结果缺失且无肯定结果时待核（`delegation_iff`、`delegation_pending_iff`）。
 - 第2款前句要求对涉嫌丧失资格后仍享受待遇的情形调查核实。继续领取指涉嫌丧失资格之后的领取，两个条件缺一不能推出该义务（`investigation_iff`）。本条未明定调查期间可暂停发放或可要求个人补交材料。
@@ -1107,7 +1107,7 @@
 
 [财税〔2018〕164号](../corpus/iit_transition_notice.md)第四部分第一段、[第九部分及月度税率表附件](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html)，自2019年1月1日起执行。库内仅收录第四部分，第九部分及附件按官方原文另核。[第九部分第（四）项所涉财税〔2013〕103号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html)第三条第1、3项同时废止。第2项既往已纳税缴费的减计须另核。
 
-[RetirementAnnuity.assess](../CnLaw/Semantics/RetirementAnnuity.lean) 仅处理本版本下企业年金、职业年金定期领取。种类、达到国家规定退休年龄与否、符合103号且适用全额规则与否、周期、金额任一缺失均待核（`pending_iff`）。条件已知不符则超出范围，第四部分第二段一次性领取不进入周期类型。符合条件时不并入综合所得，按全额单独计税（`separate_full`）。
+[RetirementAnnuity.assess](../CnLaw/Semantics/Economic/Taxation/RetirementAnnuity.lean) 仅处理本版本下企业年金、职业年金定期领取。种类、达到国家规定退休年龄与否、符合103号且适用全额规则与否、周期、金额任一缺失均待核（`pending_iff`）。条件已知不符则超出范围，第四部分第二段一次性领取不进入周期类型。符合条件时不并入综合所得，按全额单独计税（`separate_full`）。
 
 金额以分输入。月领用附件，季领以季额的三分之一选月档，合计扣除三次月速算扣除数；年领按[个税法税率表一](../corpus/income_tax_law.md)，`annual_table` 核对整分结果。税额以百分之一分表示，未规定申报舍入。`quarterly_comparison` 比较全部金额，`quarter_boundary` 检查9,000元再增一分。
 
@@ -1119,7 +1119,7 @@
 - 依次查劳动合同、集体合同、依法制定的企业规章制度。每层输入经核实的计发结果（整分）、确认无相关约定或规定，或待查。效力、冲突及考核结果由外部认定。上层明确计发零元也会阻止下移，待查时暂停。无结果不等于零元（`assess_none_iff`）。
 - 三层均无依据才按实际工作时间折算（`actual_time_iff`）。模型取整周期基准金额（分）乘以实际工作时间与整周期时间之比。两段时间用同一口径，整周期时间须为正，实际工作时间可从零到整周期工作量。支付周期是否届满单独查明。本款未指定时间单位或不足一分如何取整，模型保留有理数。
 
-[深圳市政府公报](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [第十四条原文](../corpus/shenzhen_wage_payment.md) · [Lean](../CnLaw/Semantics/ShenzhenBonus.lean)
+[深圳市政府公报](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [第十四条原文](../corpus/shenzhen_wage_payment.md) · [Lean](../CnLaw/Semantics/Social/WagePayment/ShenzhenBonus.lean)
 
 ## 上海城乡居保领取人死亡后，哪月停发？
 
@@ -1127,17 +1127,17 @@
 
 [第十六条](../corpus/shanghai_resident_pension_measures.md#L91)第一、二款对应 `funding_iff`，以整数分证明家属可领取的标准、市与户籍所在区各半负担及总额守恒。户籍区由外部核定。第三款规定调整意见由市人社局会同市财政局提出，报市政府批准后公布实施。原标准未确认适用时不计算金额，停发判断独立。
 
-[沪人社规〔2024〕4 号](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)第十三部分规定相同施行期间。八（二）涉及家属办理注销，八（三）对应 `recoveryClear`，所涉多领、冒领款尚余一分也未满足追回条件。十一（三）规定市财政统一拨付，区承担部分次年结算上解。这里只核验最终负担，不判定支付办结、跨制度择一、个人账户继承或其他停发事由，不登记缺陷。 [Lean](../CnLaw/Semantics/ShanghaiResidentPensionDeath.lean)
+[沪人社规〔2024〕4 号](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)第十三部分规定相同施行期间。八（二）涉及家属办理注销，八（三）对应 `recoveryClear`，所涉多领、冒领款尚余一分也未满足追回条件。十一（三）规定市财政统一拨付，区承担部分次年结算上解。这里只核验最终负担，不判定支付办结、跨制度择一、个人账户继承或其他停发事由，不登记缺陷。 [Lean](../CnLaw/Semantics/Social/Pension/ShanghaiResidentPensionDeath.lean)
 
 ## 上海城乡居保跨省市迁户与领取待遇的分界
 
-[《上海市城乡居民基本养老保险办法》](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html)（沪府规〔2023〕18号）第十八、二十八条，2024 年 5 月 1 日起实施，有效期至 2029 年 4 月 30 日。[模型](../CnLaw/Semantics/ShanghaiResidentPensionTransfer.lean)限已核实的本制度参保事实。缴费期间迁户且需要跨省市转移，才可依第一款在迁入地申请（`application_iff`）。已按规定领取待遇，无论迁户与否，关系均不转移（`noTransfer_iff`）。版本窗口外或条件不足时，`none` 表示本模型不作判断（`outside_iff`）。仅知尚未领取，不能推定处于缴费期。
+[《上海市城乡居民基本养老保险办法》](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html)（沪府规〔2023〕18号）第十八、二十八条，2024 年 5 月 1 日起实施，有效期至 2029 年 4 月 30 日。[模型](../CnLaw/Semantics/Social/Pension/ShanghaiResidentPensionTransfer.lean)限已核实的本制度参保事实。缴费期间迁户且需要跨省市转移，才可依第一款在迁入地申请（`application_iff`）。已按规定领取待遇，无论迁户与否，关系均不转移（`noTransfer_iff`）。版本窗口外或条件不足时，`none` 表示本模型不作判断（`outside_iff`）。仅知尚未领取，不能推定处于缴费期。
 
 [沪人社规〔2024〕4号第七部分（一）、（二）](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)另列市内换区和外省市迁入上海的审核程序。[人社部发〔2019〕84号第四十至四十三条](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250930_4214790.html)区分申请、审核、结息和到账。转移办结后，`effect_iff` 核对结息后的个人账户全部储存额一次性转移，年限只加上按迁入地规定继续参保缴费后核定的非重叠整年。`noEffect_iff` 覆盖未办结情形。零余额不用于推断参保资格。第十九条跨制度衔接另行处理。
 
 ## 事业单位订立聘用至退休合同的义务
 
-[《事业单位人事管理条例》第14条](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)（国务院令第652号，2014年4月25日公布，2014年7月1日起施行）· [节录](../corpus/public_institution_personnel_article_14.md) · [Lean](../CnLaw/Semantics/PublicInstitutionRetirement.lean)
+[《事业单位人事管理条例》第14条](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)（国务院令第652号，2014年4月25日公布，2014年7月1日起施行）· [节录](../corpus/public_institution_personnel_article_14.md) · [Lean](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/PublicInstitutionRetirement.lean)
 
 限适用本条的工作人员。`required_iff` 核验本单位连续工作至少120个月、距本人法定退休年龄不足120个月、本人提出订立聘用至退休合同的请求三项条件。两个期限须在同一时点精确为整月，不取整。连续性和法定退休年龄由外部查明。到龄或超过该年龄时，`outside_iff` 对应返回空值，退休问题另依第36条等规定判断。
 
@@ -1157,13 +1157,13 @@
 
 `consecutive` 为截至本考核年度连续评为不合格的年数。本年未获该档记零，基本合格、不确定档次、聘期考核不合格均不计入，不能跨年间断累计。仅本年不合格还须认定本人不同意调岗，连续两年或以上则无需此条件。两条路径均按单位向本人书面通知的已核提前日数至少30日处理。第17条的另有约定例外针对工作人员主动解除。
 
-[Lean](../CnLaw/Semantics/InstitutionAssessment.lean) 的 `satisfied_iff` 给出充要条件，`withheld_iff` 刻画不作判断的范围。适用本条、相关事实已查明且无其他禁止解除事由时才传入 `cleared`。例如须另核[国办发〔2002〕35号所转意见](https://zfgb.fujian.gov.cn/6924)第六部分有关医疗期等保护的适用性。排除适用或尚未核清返回 `none`。不裁断考核效力、送达、期间计算或个案解除效力。
+[Lean](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionAssessment.lean) 的 `satisfied_iff` 给出充要条件，`withheld_iff` 刻画不作判断的范围。适用本条、相关事实已查明且无其他禁止解除事由时才传入 `cleared`。例如须另核[国办发〔2002〕35号所转意见](https://zfgb.fujian.gov.cn/6924)第六部分有关医疗期等保护的适用性。排除适用或尚未核清返回 `none`。不裁断考核效力、送达、期间计算或个案解除效力。
 
 ## 劳动保障监察立案后的调查期限
 
 [《劳动保障监察条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=128)第十七条（国务院令第423号，2004年11月1日公布，12月1日起施行）与[实施规定](https://www.huining.gov.cn/xxgk/bmxxgk/rlzyhshbzj/ysqgk/sqzn/lzyj/zcfg/art/2024/art_456fdb148d8a487fa17bc5fdaaaf2e6f.html)（2022年修订）第三十条。以自立案之日起至调查完成时已核定的计入工作日数为输入。日历换算、个案扣除和延期事实须另行核实。实施规定第三十七条另计调查完成后的决定期限。
 
-[Lean](../CnLaw/Semantics/LaborInspectionInvestigation.lean) 的 `within_sixty` 覆盖 0 至 60 日。零表示尚未经过一个计入的工作日。`extension_window` 证明第 61 至 90 个工作日完成须同时满足情况复杂、劳动保障行政部门负责人批准、实际延长 30 个工作日，才在期限内。`beyond_ninety` 覆盖此后所有工作日。
+[Lean](../CnLaw/Semantics/Social/LaborInspection/LaborInspectionInvestigation.lean) 的 `within_sixty` 覆盖 0 至 60 日。零表示尚未经过一个计入的工作日。`extension_window` 证明第 61 至 90 个工作日完成须同时满足情况复杂、劳动保障行政部门负责人批准、实际延长 30 个工作日，才在期限内。`beyond_ninety` 覆盖此后所有工作日。
 
 ## 非法用工单位的伤残一次性赔偿金
 
@@ -1177,7 +1177,7 @@
 
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
-[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/Economic/Taxation/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`
 
 ### 增值税正式新表一般计税主线
 
@@ -1194,7 +1194,7 @@
 | 第 4 条第 2 款及经办通知第（十四）项 | 同一笔第 4 条待遇持续领取至剩余 60 月时，按第 3 条重新核算，不再审核最低缴费年限。次月才按新标准发放。 | `continued_recalculate_iff`、`continued_article4_after_boundary` |
 | 第 5 条 | 申请时未满最低缴费年限的，月标准仍按基础养老金办法，不因剩余 60 月而进入第 4 条重新核算。 | `initialRoute_article5_iff`、`continued_article5_no_switch` |
 
-算例的最低缴费和实际累计缴费均为 180 月。参保人剩余 62 月时申请，同一笔待遇在剩余 61 月时按基础养老金办法，在剩余 60 月当月按基本养老金办法重新核算，并在剩余 59 月时按新标准发放。若首次申请就在剩余 60 月，直接适用第 3 条，并非对原待遇重新核算。模型只选计发办法，不计算待遇金额、调整比例、领取期限或停发时间。是否仍在领取由外部核定，不由剩余月数推出。这是规则核验，不登记为缺陷。[人社厅函〔2024〕177号第（四）、（十二）、（十四）项](https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/ldgx/202412/t20241231_6600888.htm) · [Lean 模型及算例](../CnLaw/Semantics/DisabilityAllowance.lean)
+算例的最低缴费和实际累计缴费均为 180 月。参保人剩余 62 月时申请，同一笔待遇在剩余 61 月时按基础养老金办法，在剩余 60 月当月按基本养老金办法重新核算，并在剩余 59 月时按新标准发放。若首次申请就在剩余 60 月，直接适用第 3 条，并非对原待遇重新核算。模型只选计发办法，不计算待遇金额、调整比例、领取期限或停发时间。是否仍在领取由外部核定，不由剩余月数推出。这是规则核验，不登记为缺陷。[人社厅函〔2024〕177号第（四）、（十二）、（十四）项](https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/ldgx/202412/t20241231_6600888.htm) · [Lean 模型及算例](../CnLaw/Semantics/Social/Pension/DisabilityAllowance.lean)
 
 ## 增值税法第12、13条的税率边界
 
@@ -1202,11 +1202,11 @@
 
 ## 普通正税率境内销项额的精确复算
 
-在税率已核定、无附表额外扣除的正向一般项目中，精确复算人民币不含税销售额乘 6%、9% 或 13%。不核定商品归类、不规定舍入，也不把乘法结果直接写入 0B01。 [Lean](../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
+在税率已核定、无附表额外扣除的正向一般项目中，精确复算人民币不含税销售额乘 6%、9% 或 13%。不核定商品归类、不规定舍入，也不把乘法结果直接写入 0B01。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
 
 ## 增值税法第16、22条：已核定专票与主表 0B02
 
-[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第16、22条；[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第11条、第12条第1项；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（六）及附列资料（二）正表。一般项目本期 0B02 为 2A00 税额减 2C01 税额。仅处理同一纳税人、同一适用所属期、金额为正且整分的境内非农产品专票；外部核实其归入 2A01、本期抵扣用途、一般项目资格、无跨期重复抵扣和资料完整，且其余 2A 税额与 2C01 确认均为零。不推定缺失为零，不处理红字、混合用途分摊或另行计算的 0B04 进项转出。 [Lean](../CnLaw/Semantics/VatInputCredit.lean) · `accepted_matches_form`、`accepted_no_duplicate_ids`、`rejected_iff`
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第16、22条；[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第11条、第12条第1项；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（六）及附列资料（二）正表。一般项目本期 0B02 为 2A00 税额减 2C01 税额。仅处理同一纳税人、同一适用所属期、金额为正且整分的境内非农产品专票；外部核实其归入 2A01、本期抵扣用途、一般项目资格、无跨期重复抵扣和资料完整，且其余 2A 税额与 2C01 确认均为零。不推定缺失为零，不处理红字、混合用途分摊或另行计算的 0B04 进项转出。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatInputCredit.lean) · `accepted_matches_form`、`accepted_no_duplicate_ids`、`rejected_iff`
 
 ## 民间借贷的借期内利息与逾期责任（第 24、28 条）
 
@@ -1234,7 +1234,7 @@
 
 依2026年5月1日起施行的《海商法》第二百五十一条，除合同另有约定外，被保险人可以向任何保险人索赔，合计受偿以标的受损价值为限；保险人支付超过其按保额比例应负担的金额时，可以向未足额负担者追偿。[《海商法》第二百五十一条](https://www.ssf.gov.cn/portal/rootfiles/2025/12/10/1767095839072960-1767095839080717.pdf#page=71)
 
-应先逐份按第五十五条等规定查明有效保额，再将同一保险人的同一风险保额归并为一行。模型不将归并数自动截断至保险价值。保险人编号重复、保额为零，或保险价值为零却录入正的有效保额，须纠正数据。第二款的上限约束各保险人**合计赔款**，合同另有分摊约定时也适用。总赔款已核定且未超过保险价值，有适用的约定则依约分摊，否则各保险人按其有效保额占全部有效保额的比例承担。应赔总额或适用的条款待查时不出具分摊额。第一款的通知义务和第三款赋予投保人就超额部分请求各保险人按比例返还保险费的权利另行处理。[模型与定理](../CnLaw/Semantics/DoubleInsurance.lean)
+应先逐份按第五十五条等规定查明有效保额，再将同一保险人的同一风险保额归并为一行。模型不将归并数自动截断至保险价值。保险人编号重复、保额为零，或保险价值为零却录入正的有效保额，须纠正数据。第二款的上限约束各保险人**合计赔款**，合同另有分摊约定时也适用。总赔款已核定且未超过保险价值，有适用的约定则依约分摊，否则各保险人按其有效保额占全部有效保额的比例承担。应赔总额或适用的条款待查时不出具分摊额。第一款的通知义务和第三款赋予投保人就超额部分请求各保险人按比例返还保险费的权利另行处理。[模型与定理](../CnLaw/Semantics/CivilCommercial/Insurance/DoubleInsurance.lean)
 
 保险价值100万元，保额分别为80万元和40万元，已核定应赔60万元时，法定分摊额分别为40万元和20万元。第二份保额降至20万元时，合计恰等于保险价值。 `two_insurer_awards` 与 `definition_boundaries` 核验上述两例。 `statutory_conserves` 证明任意数量保险人的分摊额合计等于已核定应赔总额。 `fractional_fen` 核验一分钱由两家等额承保的保险人分摊时，各负担精确的二分之一分，尚未作支付取整。
 
@@ -1254,7 +1254,7 @@
 
 复用 2018 年 12 月 29 日修正生效的《社会保险法》。办法原自 2011 年 7 月 1 日施行，本库收录人社部令第 38 号自 2018 年 12 月 14 日修订生效的第 1–18 条正文。该决定改动办法第 4 条，未改动第 6–8 条。第 8 条所涉项目以依法核定结果为输入，参照《社会保险法》第 38、39 条及《工伤保险条例》的待遇规则，不由模型自行分类或计价。[法律语料](../corpus/social_insurance_law.md) · [办法语料](../corpus/social_insurance_fund_advance_measures.md) · [国家税务总局修订文本](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5192939/content.html) · [人社部第 38 号令](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201901/t20190103_780736.html) · [《工伤保险条例》](https://www.court.gov.cn/shenpan/xiangqing/2182.html)
 
-模型在同批基金项目尚未先行支付时，按整数分记录原核定额及单位实付中逐项目核实可冲抵该项待遇的金额合计。同批内一项的超付不得径行抵另一项欠付，实付归属或单项超付的处理未核实则待核。其他所需事实缺失或合计冲抵额超过核定额时也待核。催告以经核实可据以计算期限的书面催告为前提，只比较已完整届满的付款工作日，不自行推算送达、节假日或催告迟发的后果。模型不处理第三人致伤、工伤认定期限、补缴后的新发生费用、跨基金结算、迟延受偿后的退款或实际追偿执行。[模型与定理](../CnLaw/Semantics/WorkInjuryFundAdvance.lean) · [认领 #374](https://github.com/lean-cn-law/lean-cn-law/issues/374)
+模型在同批基金项目尚未先行支付时，按整数分记录原核定额及单位实付中逐项目核实可冲抵该项待遇的金额合计。同批内一项的超付不得径行抵另一项欠付，实付归属或单项超付的处理未核实则待核。其他所需事实缺失或合计冲抵额超过核定额时也待核。催告以经核实可据以计算期限的书面催告为前提，只比较已完整届满的付款工作日，不自行推算送达、节假日或催告迟发的后果。模型不处理第三人致伤、工伤认定期限、补缴后的新发生费用、跨基金结算、迟延受偿后的退款或实际追偿执行。[模型与定理](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFundAdvance.lean) · [认领 #374](https://github.com/lean-cn-law/lean-cn-law/issues/374)
 
 验收例中，已认定工伤、已收到合格申请，核定基金项目为 6,000 元。单位在催告期限内足额支付，基金不重复支付。到期且在首次先行支付前仍分文未付，基金应先行支付 6,000 元。实际支付后，经办机构才应责令单位在 10 日内偿还 6,000 元。若只差 1 分，且该差额已归入同一批基金项目，到期仅先行支付 1 分。`acceptance_examples` 和 `one_fen_shortfall` 核验这些边界。
 
@@ -1264,7 +1264,7 @@
 
 职业资格证书、职业技能等级证书各记录本次所依据的一份，含依法调取的证书。`supplied` 区分两类均无与已有证书，待审、未通过和通过均计作已有。经办机构应当审核证书，`verified` 要求至少一类审核通过。互换两类记录不改变这两项结果。仅有待审证书时，尚不能确认审核通过，也不据此拒付。
 
-经办机构自收到申请之日起10个工作日内办结。`timing` 使用按适用日历核定的工作日计数，独立于审核结果。收件前未起算，计数为零或第10个工作日内办结均按期，第10个工作日届满仍未办结已超期，第11个工作日办结逾期。`verifiedAndTimely` 合核证书通过与按期办结。节假日换算、补正对期限的影响、补贴资格和到账时间均另核。 [第24条第3款](../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../CnLaw/Semantics/TrainingSubsidy.lean)
+经办机构自收到申请之日起10个工作日内办结。`timing` 使用按适用日历核定的工作日计数，独立于审核结果。收件前未起算，计数为零或第10个工作日内办结均按期，第10个工作日届满仍未办结已超期，第11个工作日办结逾期。`verifiedAndTimely` 合核证书通过与按期办结。节假日换算、补正对期限的影响、补贴资格和到账时间均另核。 [第24条第3款](../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../CnLaw/Semantics/Social/Employment/TrainingSubsidy.lean)
 
 ## 重新就业后再次失业的失业保险金期限
 
@@ -1280,11 +1280,11 @@
 
 本轮缴费应填经办核实后可计入的月数，而不是原始在职记录。跨省转移接续、留存缴费或视同缴费须依适用规则先核实，模型不推算这些折算或累计结果。[人社厅发〔2021〕85 号第一条第（三）项](https://chinajob.mohrss.gov.cn/h5/c/2021-12-29/337253.shtml)
 
-机检算例不涉及上述调整。原核定 12 月、已领 5 月，领金期间重新就业并缴费 11 月后再次非自愿失业，登记和求职已核实，新增为 0、可续领 7 月。本轮缴费满 60 月且实际核定新增 18 月时，旧余额 6 月恰好到顶，7 月触发截断，两者合并后均可领 24 月。封顶只确定本次合计可领期限，不决定截去的月数归属于哪一部分。[Lean 模型和算例](../CnLaw/Semantics/UnemploymentBenefitDuration.lean)
+机检算例不涉及上述调整。原核定 12 月、已领 5 月，领金期间重新就业并缴费 11 月后再次非自愿失业，登记和求职已核实，新增为 0、可续领 7 月。本轮缴费满 60 月且实际核定新增 18 月时，旧余额 6 月恰好到顶，7 月触发截断，两者合并后均可领 24 月。封顶只确定本次合计可领期限，不决定截去的月数归属于哪一部分。[Lean 模型和算例](../CnLaw/Semantics/Social/UnemploymentInsurance/UnemploymentBenefitDuration.lean)
 
 ## 港澳台受雇人员的分险种参保选择
 
-[《香港澳门台湾居民在内地（大陆）参加社会保险暂行办法》](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html)（人力资源社会保障部、国家医疗保障局令第41号，2019年11月29日公布，依第十五条自2020年1月1日起施行）。[Lean 模型](../CnLaw/Semantics/HmtEmployeeInsurance.lean)按该版本核验。
+[《香港澳门台湾居民在内地（大陆）参加社会保险暂行办法》](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html)（人力资源社会保障部、国家医疗保障局令第41号，2019年11月29日公布，依第十五条自2020年1月1日起施行）。[Lean 模型](../CnLaw/Semantics/Social/SocialInsurance/HmtEmployeeInsurance.lean)按该版本核验。
 
 - 第一条、第二条第一款。香港、澳门特别行政区居民中的中国公民和台湾地区居民，由在内地（大陆）依法注册或者登记的用人单位依法聘用、招用，原则上应参加五险。任一范围条件明确不符即退出本路径，无明确不符但资料不全则待核（`excluded`、`scope_pending`）。
 - 第十二条。在上述范围内，有适用于所问事项的具体安排，按相关规定办理。是否适用尚未查明则待核（`arrangement_priority`）。
@@ -1304,7 +1304,7 @@
 
 金额输入为整数分；不足整年的增量按精确比例计算，金额结果以 1/12 分为单位。甘肃省白银市平川区人社局公布的在职算例采用不足整年按月除以 12 的比例，吉林省在职对照表说明第 3 项另注明保留两位小数。本模型保留取整前精确值，不代替属地经办的取整或认定。人社厅函〔2023〕61 号的未转移跨省缴费经办事项，参见粤人社规〔2024〕17 号第 42 条，模型直接使用已核定的月数和金额。适用范围未确认、月数或有效基数缺失、基数为零，或不足五年却缺少个人缴费上限时，返回待核而不是零待遇。核实的零上限与缺失上限分开处理。[平川区按月折算算例](https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qrsj/fdzdgknr/sbxx/art/2023/art_56994cf44f0a4ebfbab0539a0393335f.html) · [吉林在职对照表说明第 3、4 项](https://xxgk.jl.gov.cn/zcbm/fgw_97992/xxgkmlqy/202112/P020211214573626762650.pdf#page=2) · [广东经办规程第 42 条](https://www.jiangmen.gov.cn/jmshbj/gkmlpt/content/3/3170/post_3170813.html)
 
-**机检算例。** 月计发基数 4,000 元，个人累计缴费 12,000 元。59 个月的名义合计为 20,000 元，封顶后合计 12,000 元。满 60 个月时，丧葬补助金 8,000 元，抚恤金 24,000 元，合计 32,000 元，不受 12,000 元缴费额限制。在固定正基数下，第 59 到第 60 个月必然增加合计待遇。这是明文制度阶梯的规则核验，未认定为立法缺陷。[Lean 模型与定理](../CnLaw/Semantics/NonWorkDeathSurvivorBenefits.lean) · [认领 #314](https://github.com/lean-cn-law/lean-cn-law/issues/314)
+**机检算例。** 月计发基数 4,000 元，个人累计缴费 12,000 元。59 个月的名义合计为 20,000 元，封顶后合计 12,000 元。满 60 个月时，丧葬补助金 8,000 元，抚恤金 24,000 元，合计 32,000 元，不受 12,000 元缴费额限制。在固定正基数下，第 59 到第 60 个月必然增加合计待遇。这是明文制度阶梯的规则核验，未认定为立法缺陷。[Lean 模型与定理](../CnLaw/Semantics/Social/Pension/NonWorkDeathSurvivorBenefits.lean) · [认领 #314](https://github.com/lean-cn-law/lean-cn-law/issues/314)
 
 ## 工亡抚恤金首次核定的地区差异
 
@@ -1316,13 +1316,13 @@
 | 山西平均扣减超额 | 配偶 4,225 元，每名子女 2,925 元 |
 | 陕西先核配偶，其余均分 | 配偶 5,200 元，每名子女 2,600 元 |
 
-三种算法均以精确分数计算，证明一名配偶与至少两名子女的适用场景下总额守恒。只有两名子女时，三地算例均回到 5,200、3,900、3,900 元。用 `ConclusionAt` 比较时，地区未知则保留待查。该结果用于复核经办口径的差异。地方规则的授权范围及分数尾差的实际处理仍是法学复核事项。[广东第 152 条及第 210 条](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html) · [山西第五部分第（三）项](https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml) · [陕西第 80 条](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34) · [印发日期](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18) · [施行条款（第 165 条）](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46) · [Lean 证明](../CnLaw/Semantics/SurvivorPension.lean)
+三种算法均以精确分数计算，证明一名配偶与至少两名子女的适用场景下总额守恒。只有两名子女时，三地算例均回到 5,200、3,900、3,900 元。用 `ConclusionAt` 比较时，地区未知则保留待查。该结果用于复核经办口径的差异。地方规则的授权范围及分数尾差的实际处理仍是法学复核事项。[广东第 152 条及第 210 条](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html) · [山西第五部分第（三）项](https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml) · [陕西第 80 条](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34) · [印发日期](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18) · [施行条款（第 165 条）](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46) · [Lean 证明](../CnLaw/Semantics/Social/WorkInjury/SurvivorPension.lean)
 
 ## 债权转让后的抵销依据
 
 《民法典》第 549 条第（一）项同时检查两项事实。债务人接到转让通知时已对让与人享有债权，且该债权先于或同时于转让债权到期，才具备该项依据。第（二）项以两笔债权产生于同一合同为独立依据。模型输入已经核定的有效转让、通知送达及两笔债权的存在，两笔债权的到期时点采用同一时间轴。一般抵销要件及行使抵销通知的效力另按第 568 条和合同编通则解释第 55 条等规定核实。[《民法典》第 549、568 条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [合同编通则解释第 55 条](https://www.court.gov.cn/zixun/xiangqing/419382.html)
 
-在 `maturity_boundary_example` 中，债务人接到转让通知时已持有反向债权，转让债权在第 10 日到期。两笔债权产生于不同合同时，反向债权第 10 日同一时点到期便具备第（一）项依据，第 11 日到期则两项依据均不成立。保持第 11 日，核实两笔债权来自同一合同后即具备第（二）项依据。全称定理验证任一项成立即可支持、两项均被排除才作否定、其余情形留待核验。[Lean 模型](../CnLaw/Semantics/AssignedClaimSetoff.lean) · [认领 #386](https://github.com/lean-cn-law/lean-cn-law/issues/386)
+在 `maturity_boundary_example` 中，债务人接到转让通知时已持有反向债权，转让债权在第 10 日到期。两笔债权产生于不同合同时，反向债权第 10 日同一时点到期便具备第（一）项依据，第 11 日到期则两项依据均不成立。保持第 11 日，核实两笔债权来自同一合同后即具备第（二）项依据。全称定理验证任一项成立即可支持、两项均被排除才作否定、其余情形留待核验。[Lean 模型](../CnLaw/Semantics/CivilCommercial/Contracts/AssignedClaimSetoff.lean) · [认领 #386](https://github.com/lean-cn-law/lean-cn-law/issues/386)
 
 ## 夫妻共同债务的认定与排除
 
@@ -1337,7 +1337,7 @@
 
 第 1064 条第 2 款的三项事由各自记录已证明、核验结束未证明或待核验。任一项已证明即具备共同债务认定依据。三项均核验结束且均未证明时，依据不足。没有已证明的事由且至少一项待核验时，结果仍为待核验。三条全称定理覆盖这三种结论与全部证据组合。
 
-`joint_business_evidence_pending_boundary` 复算同一笔婚内个人名义举借、已认定超出日常生活需要的债务。共同生活用途和共同意思表示均已核验且未证明时，共同生产经营用途从待核验变为已证明，结果由待核验变为具备认定依据。`art34_ground_controls` 核验第 34 条任一排除情形优先于所有第 1064 条分支，包括证据待核验的分支。家庭日常生活需要范围或第 34 条的审查尚待认定时，模型保留对应的未决状态。适用范围为共同债务资格，基础债务的效力和具体清偿责任须另行认定。[Lean 模型](../CnLaw/Semantics/SpousalJointDebt.lean) · [认领 #235](https://github.com/lean-cn-law/lean-cn-law/issues/235)
+`joint_business_evidence_pending_boundary` 复算同一笔婚内个人名义举借、已认定超出日常生活需要的债务。共同生活用途和共同意思表示均已核验且未证明时，共同生产经营用途从待核验变为已证明，结果由待核验变为具备认定依据。`art34_ground_controls` 核验第 34 条任一排除情形优先于所有第 1064 条分支，包括证据待核验的分支。家庭日常生活需要范围或第 34 条的审查尚待认定时，模型保留对应的未决状态。适用范围为共同债务资格，基础债务的效力和具体清偿责任须另行认定。[Lean 模型](../CnLaw/Semantics/CivilCommercial/Family/SpousalJointDebt.lean) · [认领 #235](https://github.com/lean-cn-law/lean-cn-law/issues/235)
 
 ## 夫妻财产约定未覆盖的项目
 
@@ -1347,11 +1347,11 @@
 
 只判夫妻内部权属。输入须已查明取得人、来源及约定效力，清单各项编号唯一、无重叠、无混同。排除父母购房出资等特别情形、对外债务和离婚分割。参见婚姻家庭编[解释（一）](https://www.court.gov.cn/zixun/xiangqing/282071.html)第 29、31 条（2021 年 1 月 1 日施行）及[解释（二）](https://www.court.gov.cn/zixun/xiangqing/452771.html)第 8 条（2025 年 2 月 1 日施行）。
 
-[Lean 模型](../CnLaw/Semantics/SpousalProperty.lean)中，`conservation` 证明共同、甲个人、乙个人三类金额之和等于任意清单逐行金额之和（分），不检查重复录入。`other_item` 和 `unaffected_totals` 证明变更一个编号的约定不影响其他编号的分类，也不改变未含该编号的清单汇总。
+[Lean 模型](../CnLaw/Semantics/CivilCommercial/Family/SpousalProperty.lean)中，`conservation` 证明共同、甲个人、乙个人三类金额之和等于任意清单逐行金额之和（分），不检查重复录入。`other_item` 和 `unaffected_totals` 证明变更一个编号的约定不影响其他编号的分类，也不改变未含该编号的清单汇总。
 
 ## 第三人致伤与工伤保险待遇
 
-法释〔2014〕9号自2014年9月1日起施行。第八条处理职工因第三人原因受伤后，职工或者其近亲属有关工伤认定与待遇的请求。模型以致伤原因、诉讼经过、收款和医疗费归属的查明结果为输入。[最高人民法院公布文本](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [归档条文](../corpus/work_injury_admin_interp.md) · [模型与定理](../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+法释〔2014〕9号自2014年9月1日起施行。第八条处理职工因第三人原因受伤后，职工或者其近亲属有关工伤认定与待遇的请求。模型以致伤原因、诉讼经过、收款和医疗费归属的查明结果为输入。[最高人民法院公布文本](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [归档条文](../corpus/work_injury_admin_interp.md) · [模型与定理](../CnLaw/Semantics/Social/WorkInjury/ThirdPartyWorkInjury.lean)
 
 | 款次 | 审查问题 | 法律后果 |
 |---|---|---|
@@ -1373,11 +1373,11 @@
 | 12 个月 | 2 个月 | 2 个月 | 2 个月 | 0 元 |
 | 11 个月 | 2 个月 | 1 个月 | 1 个月 | 0 元 |
 
-三个算例的试用期满月工资均已核定为 8,000 元。`art83_compensation_exact` 核验精确金额，`art83_zero_iff` 证明有效输入下，实际履行恰好达到或低于法定上限时金额为零。`art83_unperformed_agreement_irrelevant` 证明实际履行量相同、均未超出各自约定时，只改变约定的试用期时长不改变赔偿。期限、工资基数和实际履行事实由外部核定。[Lean 模型](../CnLaw/Semantics/ProbationOverrun.lean) · [认领 #330](https://github.com/lean-cn-law/lean-cn-law/issues/330)
+三个算例的试用期满月工资均已核定为 8,000 元。`art83_compensation_exact` 核验精确金额，`art83_zero_iff` 证明有效输入下，实际履行恰好达到或低于法定上限时金额为零。`art83_unperformed_agreement_irrelevant` 证明实际履行量相同、均未超出各自约定时，只改变约定的试用期时长不改变赔偿。期限、工资基数和实际履行事实由外部核定。[Lean 模型](../CnLaw/Semantics/Social/LaborContract/ProbationOverrun.lean) · [认领 #330](https://github.com/lean-cn-law/lean-cn-law/issues/330)
 
 ## 企业职工同年度换单位的年休假折算
 
-《职工带薪年休假条例》（国务院令第514号，2008年1月1日起施行）第3条设定5、10、15天档。《企业职工带薪年休假实施办法》（人力资源和社会保障部令第1号，2008年9月18日起施行）第5条以新单位当年剩余日历天数折算可休天数，第12条以原单位当年已过日历天数折算并扣减已安排天数，计算离职未休年休假的计薪天数。两条均以365为分母并舍去不满整天的部分。第12条第3款保留已安排的超额天数，第13条保留较高标准。`termination_pay_exact` 验证先扣减再取整的精确算式，`termination_pay_zero_iff` 和 `termination_accounted_days` 核验零结算及已安排天数的边界。[《条例》](../corpus/annual_leave_regulation.md) · [《实施办法》](../corpus/annual_leave_measures.md) · [模型与定理](../CnLaw/Semantics/AnnualLeave.lean)
+《职工带薪年休假条例》（国务院令第514号，2008年1月1日起施行）第3条设定5、10、15天档。《企业职工带薪年休假实施办法》（人力资源和社会保障部令第1号，2008年9月18日起施行）第5条以新单位当年剩余日历天数折算可休天数，第12条以原单位当年已过日历天数折算并扣减已安排天数，计算离职未休年休假的计薪天数。两条均以365为分母并舍去不满整天的部分。第12条第3款保留已安排的超额天数，第13条保留较高标准。`termination_pay_exact` 验证先扣减再取整的精确算式，`termination_pay_zero_iff` 和 `termination_accounted_days` 核验零结算及已安排天数的边界。[《条例》](../corpus/annual_leave_regulation.md) · [《实施办法》](../corpus/annual_leave_measures.md) · [模型与定理](../CnLaw/Semantics/Social/LaborContract/AnnualLeave.lean)
 
 `five_day_band_split` 核验平年、全年连续就业、年内只换一次单位、全年处于5天档的每个切分点。原单位日历日数为73、146、219或292时，两段折算整天数之和为5，其余切分点为4。原单位工作151天并已休2天时，离职时另付工资报酬的计薪天数为0。新单位的214天折算为2天，安排并休完这2天时，全年实际休4天。实际休假天数须依据安排与休假记录判断。[验收线索 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
 
@@ -1385,7 +1385,7 @@
 
 ## 上海长护险的参保范围与待遇条件
 
-[《上海市长期护理保险试点办法》](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html)（沪府办规〔2025〕19号，2025年12月27日印发）第26条规定的有效期为2026年1月1日至2027年12月31日，含首尾两日。[Lean 模型](../CnLaw/Semantics/ShanghaiLongTermCare.lean)以同一核验日已查明的事实为输入。两年均为完整公历年，故 `evaluate` 仅需年份即可判定版本，期外返回 `none`（`in_version`、`outside_version_iff`）。
+[《上海市长期护理保险试点办法》](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html)（沪府办规〔2025〕19号，2025年12月27日印发）第26条规定的有效期为2026年1月1日至2027年12月31日，含首尾两日。[Lean 模型](../CnLaw/Semantics/Social/MedicalInsurance/ShanghaiLongTermCare.lean)以同一核验日已查明的事实为输入。两年均为完整公历年，故 `evaluate` 仅需年份即可判定版本，期外返回 `none`（`in_version`、`outside_version_iff`）。
 
 | 条款 | 核验内容 | 定理 |
 |---|---|---|
@@ -1398,7 +1398,7 @@
 
 ## 跨省就业后的基本养老金领取地
 
-《城镇企业职工基本养老保险关系转移接续暂行办法》（国办发〔2009〕66号）自2010年1月1日起施行。第五条区分基本养老保险关系的转移与临时缴费账户的设立，第六条用于确定已达到待遇领取条件的参保人的省级待遇领取地。[政府公布文本](https://www.beijing.gov.cn/zhengce/gwywj/201001/t20100101_781119.html) · [锁定语料](../corpus/pension_transfer_measures.md) · [Lean 模型](../CnLaw/Semantics/PensionBenefitLocation.lean) · [#301](https://github.com/lean-cn-law/lean-cn-law/issues/301)
+《城镇企业职工基本养老保险关系转移接续暂行办法》（国办发〔2009〕66号）自2010年1月1日起施行。第五条区分基本养老保险关系的转移与临时缴费账户的设立，第六条用于确定已达到待遇领取条件的参保人的省级待遇领取地。[政府公布文本](https://www.beijing.gov.cn/zhengce/gwywj/201001/t20100101_781119.html) · [锁定语料](../corpus/pension_transfer_measures.md) · [Lean 模型](../CnLaw/Semantics/Social/Pension/PensionBenefitLocation.lean) · [#301](https://github.com/lean-cn-law/lean-cn-law/issues/301)
 
 | 条款 | 核验规则 | Lean 定理 |
 |---|---|---|
@@ -1420,7 +1420,7 @@
 
 ## 港澳台居民跨省职工养老保险待遇领取地
 
-[《香港澳门台湾居民在内地（大陆）参加社会保险暂行办法》](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html)（人力资源社会保障部、国家医保局令第41号，2019年11月29日公布，2020年1月1日起施行）第八条第一、二款及第十二条。[Lean 模型](../CnLaw/Semantics/HmtPensionLocation.lean) · [#726](https://github.com/lean-cn-law/lean-cn-law/issues/726)
+[《香港澳门台湾居民在内地（大陆）参加社会保险暂行办法》](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html)（人力资源社会保障部、国家医保局令第41号，2019年11月29日公布，2020年1月1日起施行）第八条第一、二款及第十二条。[Lean 模型](../CnLaw/Semantics/Social/Pension/HmtPensionLocation.lean) · [#726](https://github.com/lean-cn-law/lean-cn-law/issues/726)
 
 限第一条所指港澳居民中的中国公民和台湾地区居民，已参加职工基本养老保险且跨省流动就业。第十一条所涉免参保情形须先核实。第八条第二款要求跨省流动就业时转移关系。企业职工不适用临时缴费账户规定。模型只判定待遇领取地及已领后的转移限制，不处理转移流程、医保或第三款的继续缴费地。
 
@@ -1435,7 +1435,7 @@
 
 ## 代位权的请求范围与实际受偿
 
-《民法典》第 535–537 条与合同编通则解释第 33、34、37 条分别决定何时可以向法院主张、什么权利可以主张、应向谁履行。第 33 条的条件允许法院认定怠于行使。已核准的生活必需费用从劳动报酬中扣除，恰好等额时没有超额部分。债权未到期时，时效将届满可请求向债务人履行，未及时申报破产债权时可向管理人申报。必要费用由债务人负担，相对人的抗辩需先处理。法院认定普通代位权成立后，由债务人的相对人向债权人履行；债权人接受履行后，两层债权债务在受领范围内相应终止。两层债权为 8 万、5 万元，实际收取 3 万元后分别余 5 万、2 万元。债务人破产或相关权利受保全、执行时转入相应程序。生活必需费用包括债务人及其所扶养家属所需。每次按同一裁判时点的两层余额和该裁判下累计受领额重算，累计受领不能超过获判额。两名债权人对同一债务人分别有 6 万、4 万元到期债权，分别起诉同一被告，法院可以合并审理。债务人对该被告可代位的债权为 5 万元，除法律另有规定外按比例分为 3 万元和 2 万元。金额用分，份额保留精确分母。《民法典》自 2021 年 1 月 1 日施行。通则解释第 69 条规定，该法施行后发生的法律事实引起的案件，在解释于 2023 年 12 月 5 日施行后尚未终审的适用该解释，此前已终审案件的再审另按该条排除。 [民法典](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [合同编通则解释](https://cicc.court.gov.cn/html/1/380/385/12835.html) · [模型](../CnLaw/Semantics/CreditorSubrogation.lean)
+《民法典》第 535–537 条与合同编通则解释第 33、34、37 条分别决定何时可以向法院主张、什么权利可以主张、应向谁履行。第 33 条的条件允许法院认定怠于行使。已核准的生活必需费用从劳动报酬中扣除，恰好等额时没有超额部分。债权未到期时，时效将届满可请求向债务人履行，未及时申报破产债权时可向管理人申报。必要费用由债务人负担，相对人的抗辩需先处理。法院认定普通代位权成立后，由债务人的相对人向债权人履行；债权人接受履行后，两层债权债务在受领范围内相应终止。两层债权为 8 万、5 万元，实际收取 3 万元后分别余 5 万、2 万元。债务人破产或相关权利受保全、执行时转入相应程序。生活必需费用包括债务人及其所扶养家属所需。每次按同一裁判时点的两层余额和该裁判下累计受领额重算，累计受领不能超过获判额。两名债权人对同一债务人分别有 6 万、4 万元到期债权，分别起诉同一被告，法院可以合并审理。债务人对该被告可代位的债权为 5 万元，除法律另有规定外按比例分为 3 万元和 2 万元。金额用分，份额保留精确分母。《民法典》自 2021 年 1 月 1 日施行。通则解释第 69 条规定，该法施行后发生的法律事实引起的案件，在解释于 2023 年 12 月 5 日施行后尚未终审的适用该解释，此前已终审案件的再审另按该条排除。 [民法典](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [合同编通则解释](https://cicc.court.gov.cn/html/1/380/385/12835.html) · [模型](../CnLaw/Semantics/CivilCommercial/Contracts/CreditorSubrogation.lean)
 
 ## 合同提存的成立、领取与取回
 
@@ -1445,7 +1445,7 @@
 
 五年期限以公历和依法调整的末日计算。第203条规定一般截止于末日24时，有业务时间的以停止业务时为界；末日恰在截止时与截止后一分钟分别核验，截止时刻待查时保留未定。本模型在五年未行使的场景核验归属，通常扣费后归国家；债权人未履行对债务人的到期债务，或向提存部门书面放弃领取时，债务人负担费用后有权取回。另有独立的书面弃领路径。须查明在领取权存续时已向提存部门有效作出书面放弃，提存物仍可依法取回，且债务人负担费用。实物仍由提存部门保管与依法可取回是两个事实。放弃迟于五年截止时刻的算例不能开启取回路径，时刻未核定时结果待查。期限比较复用 `CivilTimeLimits.afterCutoff`，可供有同类截止时刻的规则使用。《提存公证规则》第26条用于核对公证场景的书面弃领形式，五年期限以《民法典》第574条为准。送达事实及实物变价金额另行审查。 [提存公证规则](https://www.moj.gov.cn/policyManager/attach/downloadFile?realfilename=5316f6e9c8a349158e8704fd4b5c160b-2021-12-28.pdf) [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html)
 
-[StatutoryDeposit](../CnLaw/Semantics/StatutoryDeposit.lean) · [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187)
+[StatutoryDeposit](../CnLaw/Semantics/CivilCommercial/Contracts/StatutoryDeposit.lean) · [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187)
 
 ## 《立法法》2015 年与 2023 年版本沿革
 
@@ -1483,7 +1483,7 @@
 
 返聘人员已享受基本养老保险待遇，尚未享受职工医保退休人员待遇，选择续缴职工医保，双方未就单位缴纳医保费达成一致。适用规定且继续工作时，养老待遇继续享受，职工医保可以个人身份续缴。单位仍须为其参加工伤保险并缴费，个人工伤保险费为 **0 元**（`mixedBenefits`）。
 
-[《超龄劳动者基本权益保障暂行规定》](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml)（五部门令第56号，2026年5月10日公布）第2、23、24条限定了[模型](../CnLaw/Semantics/OverageInsurance.lean)的适用范围。以继续工作当日距2026年7月1日的整数日差为准，施行当天起纳入境内用人单位招用、超过法定退休年龄、受其劳动管理并从事其安排的有报酬劳动者，也纳入符合规定提前退休后被用人单位招用者。调用方先核实用工类别，按国家规定弹性延迟退休期间单列，适用劳动合同法等规定。该期间、其他范围外情形或施行前返回 `none`，不据此免除义务（`outside_iff`、`effectiveBoundary`）。
+[《超龄劳动者基本权益保障暂行规定》](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml)（五部门令第56号，2026年5月10日公布）第2、23、24条限定了[模型](../CnLaw/Semantics/Social/LaborContract/OverageInsurance.lean)的适用范围。以继续工作当日距2026年7月1日的整数日差为准，施行当天起纳入境内用人单位招用、超过法定退休年龄、受其劳动管理并从事其安排的有报酬劳动者，也纳入符合规定提前退休后被用人单位招用者。调用方先核实用工类别，按国家规定弹性延迟退休期间单列，适用劳动合同法等规定。该期间、其他范围外情形或施行前返回 `none`，不据此免除义务（`outside_iff`、`effectiveBoundary`）。
 
 | 条款 | 核验规则 |
 | --- | --- |
@@ -1505,13 +1505,13 @@
 
 交叉核验，人社部等五部门令第56号《超龄劳动者基本权益保障暂行规定》第23条自2026-07-01起确认，依国家规定弹性延迟退休期间适用劳动合同法等规定。法释〔2025〕12号第16条第（二）项是违法解除或终止后，法院**可以**认定合同不能继续履行的事由，不是到龄自动终止规则。第21条自2025-09-01起同时废止解释（一）第32条第1款，不废止该条其余部分，也未废止《实施条例》第21条。模型不判定违法性、继续履行救济或赔偿。[五部门令第56号第23、24条](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml) · [最高法解释（二）第16、21条](../corpus/labor_dispute_interp2.md)
 
-**验收。** 2026-10到龄、书面约定至2027-10，到龄时合同不终止。2027-04单位单方提出提前退休，不改变合同延续和原约定。没有有效提前结束时，2027-10终止，审核通过的起领月为2027-11。双方若协商一致于2027-04结束，合同于该月终止，审核通过的起领月为2027-05。省略延迟例外的对照模型会在到龄后、有效结束前同时报终止和延续。完整模型在任意查询月排除该冲突，并分别核验延续和终止的适用区间。这是遗漏规则的回归样本，不新增立法缺陷。[模型与定理](../CnLaw/Semantics/DelayedRetirementTermination.lean) · [认领 #291](https://github.com/lean-cn-law/lean-cn-law/issues/291)
+**验收。** 2026-10到龄、书面约定至2027-10，到龄时合同不终止。2027-04单位单方提出提前退休，不改变合同延续和原约定。没有有效提前结束时，2027-10终止，审核通过的起领月为2027-11。双方若协商一致于2027-04结束，合同于该月终止，审核通过的起领月为2027-05。省略延迟例外的对照模型会在到龄后、有效结束前同时报终止和延续。完整模型在任意查询月排除该冲突，并分别核验延续和终止的适用区间。这是遗漏规则的回归样本，不新增立法缺陷。[模型与定理](../CnLaw/Semantics/Social/LaborContract/DelayedRetirementTermination.lean) · [认领 #291](https://github.com/lean-cn-law/lean-cn-law/issues/291)
 
 ## 无固定期限劳动合同续订的法学复核
 
 Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对照了最高人民法院 2024 年张某与某公交公司典型案例、法答网第六批第 2 问和自 2025 年 9 月 1 日施行的法释〔2025〕12 号第 10、11 条。典型案例明确，在符合第 14 条续订条件且劳动者作出相应请求的场景，用人单位不能以自己不同意为由拒绝。第 10 条核验连续订约次数，第 11 条规定期满继续用工及符合无固定期限合同条件的续订请求。第 39 条、第 40 条第一、二项排除及劳动者提出固定期限合同的情形仍按法条核对。
 
-`mustSignOpenEndedAt` 复用原次数与请求条件，通过现有多解释内核核验解释的生效日期和个案适用。原先使用“双方同意”得到相反结果的定理留作历史比较。2025 年 8 月 31 日不能调用这项新解释作答，个案是否适用解释未核实也保留待查。施行日与已确认的典型输入组合时，单位不同意不改变结果。违法终止、继续履行与赔偿仍须各查具体依据。[最高法解释](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [2024 年典型案例二](https://www.court.gov.cn/zixun/xiangqing/431252.html) · [法答网第六批](https://www.court.gov.cn/zixun/xiangqing/434921.html) · [Lean 模型](../CnLaw/Semantics/LaborContract.lean)
+`mustSignOpenEndedAt` 复用原次数与请求条件，通过现有多解释内核核验解释的生效日期和个案适用。原先使用“双方同意”得到相反结果的定理留作历史比较。2025 年 8 月 31 日不能调用这项新解释作答，个案是否适用解释未核实也保留待查。施行日与已确认的典型输入组合时，单位不同意不改变结果。违法终止、继续履行与赔偿仍须各查具体依据。[最高法解释](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [2024 年典型案例二](https://www.court.gov.cn/zixun/xiangqing/431252.html) · [法答网第六批](https://www.court.gov.cn/zixun/xiangqing/434921.html) · [Lean 模型](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)
 
 ## 租赁期限与转租
 
@@ -1523,7 +1523,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 717 | 已获同意、期限已知且出租人与承租人无其他约定时，超出剩余租期的部分对出租人无约束力。另有约定须审查其内容。 | `sublet_term_domain`、`sublet_term_partition`、`eight_months_remaining` |
 | 718 | 从出租人知道或应当知道转租时起算，末日截止时刻仍可异议。已核实期满无异议形成的同意可用于第716、717条。证据未知时保留待查。 | `deemed_consent_silent`、`deemed_consent_objection`、`deemed_consent_domain`、`unknown_objection_record`、`silent_sublet` |
 
-固定租期按公历日序核定二十年和六个月的界点。第718条另按知情时点核定末日及截止时刻，适用第203条的节假日与业务时间规则。观察时点、首次有效异议及截止时刻须用同一时间单位，必要时精确到日内。异议记录分为未知、截至观察时无异议和已查明首次异议。缺少事实或时序矛盾时返回待查。[合同编原文](../corpus/civil_code_contracts.md) · [总则编第200–204条](../corpus/civil_code_general.md) · [模型与证明](../CnLaw/Semantics/LeaseTerms.lean)
+固定租期按公历日序核定二十年和六个月的界点。第718条另按知情时点核定末日及截止时刻，适用第203条的节假日与业务时间规则。观察时点、首次有效异议及截止时刻须用同一时间单位，必要时精确到日内。异议记录分为未知、截至观察时无异议和已查明首次异议。缺少事实或时序矛盾时返回待查。[合同编原文](../corpus/civil_code_contracts.md) · [总则编第200–204条](../corpus/civil_code_general.md) · [模型与证明](../CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean)
 
 ## 遗产分割与税债清偿
 
@@ -1535,7 +1535,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 1162 | 在已扣除前序保留的现金中，执行遗赠须留下足以清偿税债的部分。按遗赠额与清偿后余额两者中的较低者确定执行上限。 | `cash_legacy_exact_limit`、`reserved_cash_legacy` |
 | 1163 | 已确认法定继承与遗嘱继承或遗赠并存。先以法定继承所得清偿，其余受领人按各自所得比例分担余额，以所得为限。 | `mixed_domain`、`mixed_priority_and_shares`、`mixed_conservation`、`mixed_individual_cap`、`mixed_cash_example` |
 
-分割前先核实权属、共同债务、必要管理费用及应缴税债。第1153条输入按整分估值，默认对半析出的结果以半分表示。后续规则中所有金额须采用同一单位。第1163条保留精确分数和未清偿余额，法定继承人内部份额另行判断。[继承编原文](../corpus/civil_code_succession.md) · [继承编解释（一）第32–35条](../corpus/civil_code_succession_interp1.md) · [模型与证明](../CnLaw/Semantics/EstateDebts.lean)
+分割前先核实权属、共同债务、必要管理费用及应缴税债。第1153条输入按整分估值，默认对半析出的结果以半分表示。后续规则中所有金额须采用同一单位。第1163条保留精确分数和未清偿余额，法定继承人内部份额另行判断。[继承编原文](../corpus/civil_code_succession.md) · [继承编解释（一）第32–35条](../corpus/civil_code_succession_interp1.md) · [模型与证明](../CnLaw/Semantics/CivilCommercial/Succession/EstateDebts.lean)
 
 ## 跨地区招用的残疾职工如何计数
 
@@ -1549,7 +1549,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 适用上海普通企业 2025 年度、2026 年 8 月 19 日开始征收，试点只覆盖当年内的申报。税务指南第三部分对职工人数四舍五入，残联核定就业人月则按实际参保月数计算平均值。指南第十部分和财政部公告规定，企业取整后职工人数不超过 30 时免征。地方实施办法第 8 条以核定的社保缴费基数之和计算，优惠公告规定低于 1% 按 90% 缴纳、达到 1% 但低于上海 1.5% 的按 50% 缴纳。[上海实施办法](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/fssr/202008/t455007.html) · [有效期通知](https://shanghai.chinatax.gov.cn/zzzb/zcwj/202601/t479013.html) · [财政部公告](https://app.www.gov.cn/govdata/gov/202303/29/498539/article.html) · [上海 2025 年度申报指南](https://shanghai.chinatax.gov.cn/tax/xwdt/ztzl/zcgll/cjrbzj/jfzy/202608/t481322.html)
 
-`smallEnterpriseThreshold` 对任意非零参保月数证明，月均至少 30.5 时跨出免征线。`assess` 分开处理主体、年度、免征、就业认证和费率。普通申报用已核定的计费基数和残联认可的人月，非免征支路中就业数据未核定则保留待核。受集中就业豁免及特殊减免等影响的主体需按各自依据处理。主模型以申报表取整后的人数判断免征，并将同一人数用于第 8 条的就业比例。第 8 条对照模型保留免征判断，仅对就业比例改用未取整的人数。两种算法均给出精确分数，系统实际使用的分母和中间精度留作实务核验。[Lean 源码](../CnLaw/Semantics/ShanghaiDisabilityFund.lean) · [讨论 #223](https://github.com/lean-cn-law/lean-cn-law/issues/223)
+`smallEnterpriseThreshold` 对任意非零参保月数证明，月均至少 30.5 时跨出免征线。`assess` 分开处理主体、年度、免征、就业认证和费率。普通申报用已核定的计费基数和残联认可的人月，非免征支路中就业数据未核定则保留待核。受集中就业豁免及特殊减免等影响的主体需按各自依据处理。主模型以申报表取整后的人数判断免征，并将同一人数用于第 8 条的就业比例。第 8 条对照模型保留免征判断，仅对就业比例改用未取整的人数。两种算法均给出精确分数，系统实际使用的分母和中间精度留作实务核验。[Lean 源码](../CnLaw/Semantics/Social/Employment/ShanghaiDisabilityFund.lean) · [讨论 #223](https://github.com/lean-cn-law/lean-cn-law/issues/223)
 
 ## 跨单位年休假的档位与余数
 
@@ -1563,19 +1563,19 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 同两条的组合 | 旧段日历天数乘全年档位除以365，分子恰能整除时两段合计全年档位，否则少1天。三个档位共同保全的4个切分点为第73、146、219、292日，其余360个各少1天。 | `separate_floors`、`exact_cut_all_bands` |
 | 议题提出的比较方案 | 后段取平年剩余日数。只向后段加入前段未发整天的余数，原单位折算整天与后段假设整天之和恰为全年档位。15天档中6+9=15，原单位已安排8天则保留8天，8+9=17。 | `carry_conserves` |
 
-《办法》第13条保留劳动合同、集体合同或用人单位规章中的较高标准。算例以没有其他折抵的法定基准为限，工资金额、实际休假、年内跨档及闰年全年切分均须另算。第5、12条公式明定分母365。查核上述规范和人社部复函，未见要求跨单位传递小数余量的条款。原议题由 Nimm0ny 提出，tongkeliu 的独立工作核验了5天档的四个完整切分点并收录两部法规。这里复用其151/214日及146/219日作为对照。[模型与定理](../CnLaw/Semantics/AnnualLeaveTransfer.lean) · [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [五天档与语料 PR #177](https://github.com/lean-cn-law/lean-cn-law/pull/177)
+《办法》第13条保留劳动合同、集体合同或用人单位规章中的较高标准。算例以没有其他折抵的法定基准为限，工资金额、实际休假、年内跨档及闰年全年切分均须另算。第5、12条公式明定分母365。查核上述规范和人社部复函，未见要求跨单位传递小数余量的条款。原议题由 Nimm0ny 提出，tongkeliu 的独立工作核验了5天档的四个完整切分点并收录两部法规。这里复用其151/214日及146/219日作为对照。[模型与定理](../CnLaw/Semantics/Social/LaborContract/AnnualLeaveTransfer.lean) · [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [五天档与语料 PR #177](https://github.com/lean-cn-law/lean-cn-law/pull/177)
 
 ## 交强险的同时起诉与先诉预留
 
 适用同一事故、同一交强险限额、两名受害者已知的场景。2020 年修正的道交损害赔偿司法解释第 19 条处理同时起诉，按各被侵权人损失比例确定交强险赔偿额。粤高法发〔2024〕3 号第 4 条另规定，部分当事人先起诉时，应通知其他已知被侵权人，并为未表示放弃的人预留份额。地方指引是否适用于个案须先核实。2026 年 6 月 30 日起施行的解释（二）另处理多项道交赔偿问题。[第 19 条原文](../corpus/traffic_accident_interp1.md) · [最高法 2020 年修正决定第 24 项](https://www.court.gov.cn/zixun/xiangqing/282621.html) · [广东高院指引第 4 条转载](https://www.szline.cn/law/2024/1215/903.html) · [深圳市律师协会转载](https://www.szlawyers.com/file/upload/20240305/file/20240305112024_4e15f9d473274917b95150484e267a42.pdf#page=5) · [最高法解释（二）](https://www.court.gov.cn/zixun/xiangqing/499051.html)
 
-`outstandingNotice` 记录法定通知是否已经履行。`reservesUnderGuangdong` 核验该指引要求的预留。已收通知和尚未起诉可以同时成立，此时查明没有有效的弃权表示，仍应预留。查明有效弃权时，本项预留义务不成立；弃权证据待查则返回待核。具体预留金额由法院结合案情酌定，保险机构理赔流程、后诉救济及其他地区做法各自核验。[Lean 证明](../CnLaw/Semantics/TrafficVictimReservation.lean) · [讨论 #230](https://github.com/lean-cn-law/lean-cn-law/issues/230)
+`outstandingNotice` 记录法定通知是否已经履行。`reservesUnderGuangdong` 核验该指引要求的预留。已收通知和尚未起诉可以同时成立，此时查明没有有效的弃权表示，仍应预留。查明有效弃权时，本项预留义务不成立；弃权证据待查则返回待核。具体预留金额由法院结合案情酌定，保险机构理赔流程、后诉救济及其他地区做法各自核验。[Lean 证明](../CnLaw/Semantics/CivilCommercial/Tort/TrafficVictimReservation.lean) · [讨论 #230](https://github.com/lean-cn-law/lean-cn-law/issues/230)
 
 ## 欠薪案件的专门从宽和总则免刑
 
 《刑法》第276条之一第3款与法释〔2013〕3号第6条第一款涉及尚未造成严重后果且已付清报酬、依法承担相应赔偿的案件。模型分别处理刑事立案前、立案后至公诉前、公诉后至一审宣判前三个时段。严重后果已查明时，第6条第三款的酌情从宽条件另核，使用按该款核定的宣判前事实。补发或赔偿是否已经完成、适用时点和后果待查时，输出保留待核。[刑法原文](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_976.html) · [最高法司法解释第5、6条](https://www.court.gov.cn/fabu/xiangqing/5041.html)
 
-第67条第一款下的免刑资格需要核实自首及犯罪较轻。第37条需要法院核定犯罪情节轻微且无须处罚。模型核验两条总则路径所需的事实。深圳案二审适用两条总则免刑；绍兴典型案例记录了自首、判前补发工资和缓刑。第二案的公开材料不足以直接填入法院是否认定犯罪较轻、是否认为无须处罚等全部模型字段。公开裁判中的结果用于对照，Lean 输出为相应条款的可适用条件。 [深圳中院判决转载](https://www.dpxq.gov.cn/ztzl/gzqxjxs/qxrz/content/post_10036062.html) · [最高法与人社部典型案例五](https://www.court.gov.cn/zixun/xiangqing/453301.html) · [模型源码](../CnLaw/Semantics/UnpaidWagesSentencing.lean)
+第67条第一款下的免刑资格需要核实自首及犯罪较轻。第37条需要法院核定犯罪情节轻微且无须处罚。模型核验两条总则路径所需的事实。深圳案二审适用两条总则免刑；绍兴典型案例记录了自首、判前补发工资和缓刑。第二案的公开材料不足以直接填入法院是否认定犯罪较轻、是否认为无须处罚等全部模型字段。公开裁判中的结果用于对照，Lean 输出为相应条款的可适用条件。 [深圳中院判决转载](https://www.dpxq.gov.cn/ztzl/gzqxjxs/qxrz/content/post_10036062.html) · [最高法与人社部典型案例五](https://www.court.gov.cn/zixun/xiangqing/453301.html) · [模型源码](../CnLaw/Semantics/Criminal/WageOffences/UnpaidWagesSentencing.lean)
 
 ## 增值税正式新表加计抵减明细衔接
 
@@ -1583,11 +1583,11 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 增值税混合用途设备购进与后续调整边界
 
-依据[增值税法实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 25 条及[财政部、税务总局 2026 年第 15 号公告附件](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247500/content.html)第 1–4、6、9（一）、10、11 条，限一般纳税人 2026 年起直接购入且按会计制度应从 2026 年起作为资产核算的完整单项设备。须确认同时用于一般计税与至少一项不得抵扣用途、取得时原值和合格凭证对应的可抵扣进项，原值不是发票总价或账面净值。不处理租赁、资产拆分、用途变更、迟到凭证、资本化改造或调整计算；超范围不等于不准抵扣。 [Lean](../CnLaw/Semantics/VatMixedUseEquipment.lean)
+依据[增值税法实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 25 条及[财政部、税务总局 2026 年第 15 号公告附件](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247500/content.html)第 1–4、6、9（一）、10、11 条，限一般纳税人 2026 年起直接购入且按会计制度应从 2026 年起作为资产核算的完整单项设备。须确认同时用于一般计税与至少一项不得抵扣用途、取得时原值和合格凭证对应的可抵扣进项，原值不是发票总价或账面净值。不处理租赁、资产拆分、用途变更、迟到凭证、资本化改造或调整计算；超范围不等于不准抵扣。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatMixedUseEquipment.lean)
 
 ## 增值税正式新表一般项目的应补税额
 
-核验主表一般项目本期数 0B07、0B09、0B11、0B20、0C01 至 0C02，仅适用于 0B10 整栏为零且金额已核定的非负切片。拒绝超过可用税额的抵减行，不判资格或退税。 [Lean](../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)
+核验主表一般项目本期数 0B07、0B09、0B11、0B20、0C01 至 0C02，仅适用于 0B10 整栏为零且金额已核定的非负切片。拒绝超过可用税额的抵减行，不判资格或退税。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)
 
 ### 增值税一般计税与留抵换表
 
@@ -1602,11 +1602,11 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 《国家赔偿法》第35条要求造成严重后果，才适用抚慰金救济。2014 年最高法意见第七部分以人身自由和生命健康赔偿金合计的 35% 为原则上限。2021 年 4 月 1 日施行的法释〔2021〕3号第 8 条改为通常在 50%（含）以内酌定。经核实后果特别严重，或经查不具备第 7 条第二款列明情形、且确有证据证明通常比例不足以抚慰的，可以超过 50%。第 7 条列出可支持严重程度认定的情形，第 9 条要求结合多个因素确定金额。模型把上述认定作为已核实的输入。[国家赔偿法](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250306_1958899.html) · [旧意见](https://www.court.gov.cn/fabu/xiangqing/13604.html) · [新解释](https://www.court.gov.cn/zixun/xiangqing/292671.html)
 
-吴春红案在新解释施行时已立案且尚未审结。过渡依据按（2020）最高法委赔25号决定引述的法〔2021〕83号第一条核对。案例回放保留人身自由赔偿 1,945,961 元，并分别检验 68 万元在旧比例以内、120 万元可以按已确认的特别严重情形进入新规则的超比例分支。通常比例为 972,980.50 元，终局金额超过这一数额 227,019.50 元，较原决定增加 520,000 元。缺少例外证据时保留待核；具体金额采用裁判记载。模型范围限于抚慰金通常比例和例外，其他救济和金额裁量另查对应依据。[最高法典型案例一](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [赔偿决定全文转载](https://www.chinalawyer.co/blog/wuchunhong202512222316/) · [Lean 模型](../CnLaw/Semantics/StateCompensationDiscretion.lean)
+吴春红案在新解释施行时已立案且尚未审结。过渡依据按（2020）最高法委赔25号决定引述的法〔2021〕83号第一条核对。案例回放保留人身自由赔偿 1,945,961 元，并分别检验 68 万元在旧比例以内、120 万元可以按已确认的特别严重情形进入新规则的超比例分支。通常比例为 972,980.50 元，终局金额超过这一数额 227,019.50 元，较原决定增加 520,000 元。缺少例外证据时保留待核；具体金额采用裁判记载。模型范围限于抚慰金通常比例和例外，其他救济和金额裁量另查对应依据。[最高法典型案例一](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [赔偿决定全文转载](https://www.chinalawyer.co/blog/wuchunhong202512222316/) · [Lean 模型](../CnLaw/Semantics/Constitutional/StateCompensation/StateCompensationDiscretion.lean)
 
 ## 耐用商品和装饰装修等服务的瑕疵举证
 
-[《中华人民共和国消费者权益保护法》](https://www.samr.gov.cn/zt/ndzt/2019n/bjspjsqjxcjwljxyjsckpxc/zcfg/art/2023/art_5004b2b0f4154c76acfca499fe9c737a.html)（2013 年 10 月 25 日第二次修正，2014 年 3 月 15 日起施行）第二条、第二十三条第三款。[模型](../CnLaw/Semantics/ConsumerDefect.lean)限经营者提供的单件商品或单项服务。生活消费、耐用商品或装饰装修等服务的归类、有关瑕疵的争议均须先核实。列举是开放的。第一款已知瑕疵且不违反强制性规定的但书针对质量保证。第六十二条农业生产资料参照适用另论。
+[《中华人民共和国消费者权益保护法》](https://www.samr.gov.cn/zt/ndzt/2019n/bjspjsqjxcjwljxyjsckpxc/zcfg/art/2023/art_5004b2b0f4154c76acfca499fe9c737a.html)（2013 年 10 月 25 日第二次修正，2014 年 3 月 15 日起施行）第二条、第二十三条第三款。[模型](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/ConsumerDefect.lean)限经营者提供的单件商品或单项服务。生活消费、耐用商品或装饰装修等服务的归类、有关瑕疵的争议均须先核实。列举是开放的。第一款已知瑕疵且不违反强制性规定的但书针对质量保证。第六十二条农业生产资料参照适用另论。
 
 在适用[《民法典》](https://www.mee.gov.cn/home/ztbd/2022/sthjpf/fgbzjd/202405/t20240513_1073122.shtml)（2021 年 1 月 1 日起施行）第二百至二百零四条一般期间规则的场景，接受日不计入期间长度，模型将接受后同日发现视为及时。六个月取对应日，无对应日取月末。按自然日末截止，适用的顺延天数由外部核定，特殊截止时刻另论。范围成立时，发现日或顺延信息缺失、发现早于接受均返回待核实，同日先后不明按发现日未知处理。
 
@@ -1632,19 +1632,19 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 版本与法源核对（2026-12-11）：[辽宁省农业农村厅转载法律全文](https://nync.ln.gov.cn/nync/index/lnsnyfzfwzx/zcfg/E881B0F5E554459297B7D07DA96041B0/index.shtml)、[市场监管总局法律全文交叉核对](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html)、[生态环境部转载国务院令第778号及条例全文](https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml)。法律本次修正版自2014-03-15施行；第63条仍保留原法1994-01-01日期，不据此倒推2013年新增规则。条例自2024-07-01施行，接口组合适用于该版本，较早事实的时际适用另核。两份全文经抓取脚本生成、正文摘要锁定；条例至法律第55条第1款的交叉引用可在库内定位。相关现库网络消费司法解释（一）第1–3、6条约束格式条款与网络经营主体责任，不能据此省略本模型所需的欺诈和赔偿基数认定。
 
-源码：[`CnLaw/Semantics/ConsumerFraud.lean`](../CnLaw/Semantics/ConsumerFraud.lean)。本节留在第三阶段，不进入第一、二期研究报告。
+源码：[`CnLaw/Semantics/CivilCommercial/ConsumerProtection/ConsumerFraud.lean`](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/ConsumerFraud.lean)。本节留在第三阶段，不进入第一、二期研究报告。
 
 ## 破产普通欠薪与返还工资的法学复核
 
 [《企业破产法》第 113 条第 3 款](../corpus/enterprise_bankruptcy_law.md)使用企业职工平均工资作为董监高工资的计算依据。最高法《破产法规定（二）》第 24 条第一款第（二）项及第三款处理普遍拖欠职工工资期间取得的工资性收入返还后形成的债权。按企业职工平均工资确定工资清偿顺位，高出部分可以作为普通破产债权。须先查明收入性质、实际返还和司法解释适用。普通欠薪另行核定，特别是本人工资低于平均工资的情形。[最高法规定（二）第 24 条，2020 年修正、2021 年 1 月 1 日施行](https://www.court.gov.cn/fabu/xiangqing/282631.html) · [Penryn-wu 的复核 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239)
 
-`reviewExecutiveWageClaim` 分开接收普通欠薪、已核实属于第 24 条的返还债权和来由待查的输入。普通欠薪返回待复核的算式对照；符合返还条款的输入复用 `returnedExecutiveRanking`。同样的月数与平均工资，普通欠薪 24,000 元的字面替换为 36,000 元，返还 24,000 元的低额情形仍待解释，已核实返还 45,000 元的工资性收入则分列为 36,000 元工资顺位和 9,000 元普通债权。当前发现库将 `5a5903d5a125` 计入待复核。[Lean 源码](../CnLaw/Semantics/Bankruptcy.lean)
+`reviewExecutiveWageClaim` 分开接收普通欠薪、已核实属于第 24 条的返还债权和来由待查的输入。普通欠薪返回待复核的算式对照；符合返还条款的输入复用 `returnedExecutiveRanking`。同样的月数与平均工资，普通欠薪 24,000 元的字面替换为 36,000 元，返还 24,000 元的低额情形仍待解释，已核实返还 45,000 元的工资性收入则分列为 36,000 元工资顺位和 9,000 元普通债权。当前发现库将 `5a5903d5a125` 计入待复核。[Lean 源码](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)
 
 ## 上海生育待遇申领的历史与现行材料核验
 
 旧《上海市城镇生育保险办法》第 13、17 条把计划内生育和相关证明纳入当时申领条件。沪民基发〔2020〕23 号分两步调整办事渠道，2020 年 12 月 29 日起社区和一网通办入口停止受理新的独立计生审核，2021 年 1 月 1 日起出生“一件事”也停止受理新审核。历史已受理事项另按通知处理。张萌后来获得津贴是另行申请的结果。[旧办法](https://www.shanghai.gov.cn/xxzfgzwj/20210608/e22a61db3a8a4274b45d5df50039d3b5.html) · [经办调整通知](https://www.shanghai.gov.cn/nw49248/20210108/5e1459d237f44c0e99de48374cc26a8e.html) · [当事人回访](https://static.cdsb.com/micropub/Articles/202403/b1bfcda0e42b4f30657be2ac72212535.html)
 
-国务院《社会保险经办条例》第 20、31 条规定生育津贴申领及证明材料事项。沪医保规〔2026〕5 号自 2026 年 7 月 1 日起实施，有效至 2027 年 6 月 30 日。适用该通知的从业妇女，核实第一部分的参保缴费、医疗机构及其他法定条件后，按第六部分核验身份、生育及医疗证明。可依法调取的材料无需重复提供，允许告知承诺的生育证明适用该程序。缴费不足、基金与单位支付责任、具体给付金额另核。回放另设假设的 2026 年申请，以校验旧证明和婚姻状况不改变该通知范围内的检查；申请时点及适用依据仍需查明。[国务院条例](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) · [2026 年上海通知](https://www.shanghai.gov.cn/gwk/search/content/79e981546eaf4727ae47502f4de955b8) · [浦东现行办事页面](https://zwdt.sh.gov.cn/govPortals/bsfw/item/1ec26fae-2a0d-418b-9db6-c7ac5c00e8c6) · [Lean 模型](../CnLaw/Semantics/ShanghaiMaternityBenefit.lean)
+国务院《社会保险经办条例》第 20、31 条规定生育津贴申领及证明材料事项。沪医保规〔2026〕5 号自 2026 年 7 月 1 日起实施，有效至 2027 年 6 月 30 日。适用该通知的从业妇女，核实第一部分的参保缴费、医疗机构及其他法定条件后，按第六部分核验身份、生育及医疗证明。可依法调取的材料无需重复提供，允许告知承诺的生育证明适用该程序。缴费不足、基金与单位支付责任、具体给付金额另核。回放另设假设的 2026 年申请，以校验旧证明和婚姻状况不改变该通知范围内的检查；申请时点及适用依据仍需查明。[国务院条例](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) · [2026 年上海通知](https://www.shanghai.gov.cn/gwk/search/content/79e981546eaf4727ae47502f4de955b8) · [浦东现行办事页面](https://zwdt.sh.gov.cn/govPortals/bsfw/item/1ec26fae-2a0d-418b-9db6-c7ac5c00e8c6) · [Lean 模型](../CnLaw/Semantics/Social/MaternityInsurance/ShanghaiMaternityBenefit.lean)
 
 ## 业主名册与未回票的计票边界
 
@@ -1658,7 +1658,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 上海《业主大会议事规则示范文本》第13条 | 以小区已依法采用的处理条款为准。有效送达、截止未表态，才按选项不计参与、计为弃权或随多数。自定选项、选项不明、送达待查均须外部核定。 | `tally`、`missing_silence_rule` |
 | 《民法典》第278条 | 将名册得到的两个维度交给已有的参与和同意门槛。100名等面积业主中35赞同、25反对、40未回，按不计参与、随多数、视为弃权得到参与/同意60/35、100/75、100/35。 | `decision`、`three_renewal_tallies` |
 
-每个专有部分有一张纸票。“随多数”仅在同一意见按已表态的业主人数、专有面积及原始纸票张数都严格过半时给出结果。一位业主的三套房各1面积单位并均投反对，另两位各10面积单位并投赞成。赞成在人头和面积上占优，票张却为2比3，随多数返回待核。平票、三种口径分歧或其他未明条件均须依实际规则解释。该限定是计算的适用范围。第278条的数量结果不能证明决议效力。在假设算例中，所有明示票均有效，所有未回票均已有效送达，续聘事项不涉特别程序。原议题另列的海悦花园案涉及2021年业主表决，上海二中院案号为（2022）沪02民初16号。2026年市级示范文本仅供依法采用其选项的小区使用。[东莞条例（2024年6月1日施行）](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [沪房物业〔2026〕85号及附件](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html) · [模型](../CnLaw/Semantics/OwnersBallots.lean) · [原议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174)
+每个专有部分有一张纸票。“随多数”仅在同一意见按已表态的业主人数、专有面积及原始纸票张数都严格过半时给出结果。一位业主的三套房各1面积单位并均投反对，另两位各10面积单位并投赞成。赞成在人头和面积上占优，票张却为2比3，随多数返回待核。平票、三种口径分歧或其他未明条件均须依实际规则解释。该限定是计算的适用范围。第278条的数量结果不能证明决议效力。在假设算例中，所有明示票均有效，所有未回票均已有效送达，续聘事项不涉特别程序。原议题另列的海悦花园案涉及2021年业主表决，上海二中院案号为（2022）沪02民初16号。2026年市级示范文本仅供依法采用其选项的小区使用。[东莞条例（2024年6月1日施行）](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [沪房物业〔2026〕85号及附件](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html) · [模型](../CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean) · [原议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174)
 
 ## 离职竞业限制补偿
 
@@ -1668,7 +1668,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 深圳条例第2条限定于特区内企业技术秘密保护，第21条列明适用人员。在第24条范围内，未约定或约定低于离职前十二个月平均工资一半，采用一半；约定恰好达到或高于该标准时保留约定。在约定限制和补偿、离职后因用人单位原因三个月未付款的情形，解释（一）第38条支持劳动者的解除请求。本项函数只判定全国解释第38条的请求条件。深圳条例第25条另规定未按月支付后，劳动者在违反约定之日起30日内可要求一次付清未付补偿并继续履行；未在30日内作该要求的，可通知解除。实际请求、通知和解除日期须另行确定。 [解释（一）第36至38条](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [解释（二）第13条](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [上海二中院案例](https://m.thepaper.cn/newsDetail_forward_27013295) · [深圳条例第2、24条](https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html)
 
-[NoncompeteCompensation](../CnLaw/Semantics/NoncompeteCompensation.lean) · [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175)
+[NoncompeteCompensation](../CnLaw/Semantics/Social/LaborContract/NoncompeteCompensation.lean) · [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175)
 
 ## 《公司法》董事会双过半与上市公司关联董事回避（`CnLaw/Semantics/CivilCommercial/Company/CompanyBoardRecusal.lean`，共 24 条公开语义定理）
 
@@ -1682,7 +1682,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 非全日制用工的工时、小时工资与结算周期
 
-本节使用《劳动合同法》2012 年修正本，修正决定自 2013 年 7 月 1 日起施行。模型直接定位库内第 68 条以及第 72 条第 1、2 款，既有第 70 条试用期模型不变。[仓内法条](../corpus/labor_contract_law.md) · [官方修正本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [Lean 模块](../CnLaw/Semantics/NonFullTimeWork.lean) · [#311](https://github.com/lean-cn-law/lean-cn-law/issues/311)
+本节使用《劳动合同法》2012 年修正本，修正决定自 2013 年 7 月 1 日起施行。模型直接定位库内第 68 条以及第 72 条第 1、2 款，既有第 70 条试用期模型不变。[仓内法条](../corpus/labor_contract_law.md) · [官方修正本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [Lean 模块](../CnLaw/Semantics/Social/LaborContract/NonFullTimeWork.lean) · [#311](https://github.com/lean-cn-law/lean-cn-law/issues/311)
 
 | 条款 | 核验规则 | 模型与定理 |
 |---|---|---|
@@ -1697,7 +1697,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 首次用工未签书面劳动合同的二倍工资期间
 
-适用范围是同一用人单位首次用工并连续至补签或满一年边界，且已核定个案适用法释〔2025〕12 号。法源为《劳动合同法》2012 年修正本（2013-07-01 起施行）、国务院令第 535 号（2008-09-18 起施行）和《劳动争议司法解释（二）》（2025-09-01 起施行）。这是现行规则核验，不涉及续签、劳动关系提前终止、工资基数或仲裁时效。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md) · [解释（二）](../corpus/labor_dispute_interp2.md) · [Lean 模块](../CnLaw/Semantics/FirstHireDoubleWage.lean)
+适用范围是同一用人单位首次用工并连续至补签或满一年边界，且已核定个案适用法释〔2025〕12 号。法源为《劳动合同法》2012 年修正本（2013-07-01 起施行）、国务院令第 535 号（2008-09-18 起施行）和《劳动争议司法解释（二）》（2025-09-01 起施行）。这是现行规则核验，不涉及续签、劳动关系提前终止、工资基数或仲裁时效。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md) · [解释（二）](../corpus/labor_dispute_interp2.md) · [Lean 模块](../CnLaw/Semantics/Social/LaborContract/FirstHireDoubleWage.lean)
 
 | 条款 | 核验规则 | 模型与定理 |
 |---|---|---|
@@ -1712,7 +1712,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 企业年金方案终止与后续义务
 
-[《企业年金办法》第 12、13 条](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf#page=4)（人力资源社会保障部、财政部令第 36 号，2017 年 12 月 18 日公布，2018 年 2 月 1 日起施行）。第 32 条同时废止试行办法，并给不一致的既有方案一年变更期。这里核验适用该版本的已生效企业方案，每次变更或终止分别计算。[锁定原文](../corpus/enterprise_annuity_measures.md) · [Lean 证明](../CnLaw/Semantics/EnterpriseAnnuityTermination.lean) · [认领 #640](https://github.com/lean-cn-law/lean-cn-law/issues/640)
+[《企业年金办法》第 12、13 条](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf#page=4)（人力资源社会保障部、财政部令第 36 号，2017 年 12 月 18 日公布，2018 年 2 月 1 日起施行）。第 32 条同时废止试行办法，并给不一致的既有方案一年变更期。这里核验适用该版本的已生效企业方案，每次变更或终止分别计算。[锁定原文](../corpus/enterprise_annuity_measures.md) · [Lean 证明](../CnLaw/Semantics/Social/Pension/EnterpriseAnnuityTermination.lean) · [认领 #640](https://github.com/lean-cn-law/lean-cn-law/issues/640)
 
 - **终止条件**。第 12 条第（二）项要求不可抗力等原因致使方案无法履行。是否构成不可抗力、是否有因果关系均须事先查明。其他符合该项的原因、第（一）项依法解散等致使无法履行、第（三）项约定条件成就，各自足以触发终止。见 `occurrence_alone`、`terminates_iff`。
 - **报告与通知**。企业在变更或终止后 10 日内向人力资源社会保障行政部门报告，并通知受托人。以依法核定的日序为输入，事件当日事后为 0，不推算日历或顺延。首次报告至第 10 日均在期内，从第 11 日起为迟报。尚未报告时，第 10 日届满前仍可报告，第 11 日起为逾期未报。另查是否已通知，不单独判定通知迟延。见 `filed_boundary`、`outstanding_boundary`、`late_despite_notice`。
@@ -1720,7 +1720,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 用人单位能查职工哪些社保记录？
 
-[《社会保险个人权益记录管理办法》](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195216/content.html)（[人社部令第 14 号](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229562915427822.pdf)，2011 年 6 月 29 日公布，7 月 1 日起施行）第 15 条第 3 款允许参保用人单位凭有效证明文件向经办机构免费查询。[Lean 模型](../CnLaw/Semantics/EmployerInsuranceQuery.lean)区分两类请求。
+[《社会保险个人权益记录管理办法》](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195216/content.html)（[人社部令第 14 号](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229562915427822.pdf)，2011 年 6 月 29 日公布，7 月 1 日起施行）第 15 条第 3 款允许参保用人单位凭有效证明文件向经办机构免费查询。[Lean 模型](../CnLaw/Semantics/Social/SocialInsurance/EmployerInsuranceQuery.lean)区分两类请求。
 
 - 本单位缴费情况单独判断，不受某一职工在职期间限制（`own_iff`）。
 - 对职工记录，只有请求中属于该职工在本单位工作期间、且落入第 2 条第（一）或（二）项的字段才保留，包括登记、缴费和相关补贴。即使在职，第（三）至（五）项中的待遇资格及领取、缴费年限及个人账户、其他权益信息也不能据此提供（`employee_iff`）。
@@ -1731,7 +1731,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 《企业年金办法》第 15 条的年度缴费上限
 
-人力资源社会保障部、财政部令第 36 号，2017 年 12 月 18 日公布，2018 年 2 月 1 日起施行。核验第 15 条第 1 款前两句。[官方原文](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html) · [入库文本](../corpus/enterprise_annuity_measures.md) · [Lean](../CnLaw/Semantics/EnterpriseAnnuityCaps.lean)
+人力资源社会保障部、财政部令第 36 号，2017 年 12 月 18 日公布，2018 年 2 月 1 日起施行。核验第 15 条第 1 款前两句。[官方原文](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html) · [入库文本](../corpus/enterprise_annuity_measures.md) · [Lean](../CnLaw/Semantics/Social/Pension/EnterpriseAnnuityCaps.lean)
 
 以分为单位，W、E、P 分别为同一企业同一年度经核定的职工工资总额、企业缴费和全体职工个人缴费之和。第一句要求 `100 × E ≤ 8 × W`，第二句要求 `100 × (E + P) ≤ 12 × W`。`check` 分别给出两项结果，`passes_iff` 证明两项都满足才通过，且两项满足即通过。任一金额缺失时待核（`pending_iff`）。工资总额确为零时，仅两项缴费均为零才通过（`zero_payroll_iff`）。
 
@@ -1745,13 +1745,13 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 对一致的输入，`compliant_iff` 和 `exceeds_iff` 以 M × n ≤ 5 × T 和严格超出区分结果，无需舍入平均额。固定人数和总额，降低最高额且数据仍可实现时保持合规。在最高额增加一分仍不超过总额的前提下，恰好跨过上限的充要条件为 M × n ≤ 5 × T < M × n + n（`one_fen_crossing`）。
 
-[第 18 条 / Art. 18](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html) · [Corpus](../corpus/enterprise_annuity_measures.md#L91) · [Lean](../CnLaw/Semantics/EnterpriseAnnuityAllocation.lean) · [#533](https://github.com/lean-cn-law/lean-cn-law/issues/533)
+[第 18 条 / Art. 18](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html) · [Corpus](../corpus/enterprise_annuity_measures.md#L91) · [Lean](../CnLaw/Semantics/Social/Pension/EnterpriseAnnuityAllocation.lean) · [#533](https://github.com/lean-cn-law/lean-cn-law/issues/533)
 
 ## 企业年金基金管理机构数量与角色冲突
 
 [《企业年金基金管理办法》](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=2)第 5–6 条。四部门令第 11 号于 2011 年 2 月 12 日公布，依第 88 条自同年 5 月 1 日施行，原试行办法同时废止。采用[人社部令第 24 号](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201506/t20150624_145554.html)于 2015 年 4 月 30 日公布施行的[修订文本](../corpus/enterprise_annuity_fund.md)。
 
-[AnnuityFundRoles](../CnLaw/Semantics/AnnuityFundRoles.lean) 按同一计划的完整名册和统一主体编号核验。受托人、账户管理人、托管人各须恰有一个主体，缺位或多家均不通过，重复记录只算一家。托管人不得是受托人或任一投资管理人。企业成立理事会受托时，该企业也不得是托管人。只有法人受托机构兼任账户管理人或投资管理人时，才能分别按相应业务资格援引第 6 条第 2 款。逐项核对不裁断同时兼任两职的许可范围。
+[AnnuityFundRoles](../CnLaw/Semantics/Social/Pension/AnnuityFundRoles.lean) 按同一计划的完整名册和统一主体编号核验。受托人、账户管理人、托管人各须恰有一个主体，缺位或多家均不通过，重复记录只算一家。托管人不得是受托人或任一投资管理人。企业成立理事会受托时，该企业也不得是托管人。只有法人受托机构兼任账户管理人或投资管理人时，才能分别按相应业务资格援引第 6 条第 2 款。逐项核对不裁断同时兼任两职的许可范围。
 
 结果仅覆盖上述机构条件。投资管理人名单即使为空，也只据此检查有无身份重叠。另须核查第 3 条合同、第 5 条按资产规模选任适量投资管理人、第 6 条第 1 款人员兼职限制及第 7 条业务隔离等要求。第 65 条第 1 款另要求法人受托机构设立集合计划时确定至少三名投资管理人。依第 87 条，国务院另有规定的从其规定。
 
@@ -1775,13 +1775,13 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 以第 6–8 条的建立和方案条件已经核实为前提。第 9 条按企业情况确定报送机关，中央所属、跨省和省内跨地区企业有专门规定。第 11 条变更后重新报送的文本另建记录。第 32 条废止原试行办法，施行时已生效方案的过渡变更另论。
 
-[EnterpriseAnnuity.lean](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EnterpriseAnnuity.lean) 中，每份 `Filing` 代表一次报送。主管部门未收到文本或收件早于报送，`objectionDeadline` 不给出期限。以收件为零点，按已核定的法定日序计，首次异议偏移量 0 至 15 均阻断本路径，空值表示已确认截至观察时无异议。证据不全不能按无异议输入。`silence_event_iff` 刻画 `effectiveBySilence` 返回生效时点的充要条件。期满后首次提出异议不改变期满时的判断，后续效力另论。
+[EnterpriseAnnuity.lean](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/Pension/EnterpriseAnnuity.lean) 中，每份 `Filing` 代表一次报送。主管部门未收到文本或收件早于报送，`objectionDeadline` 不给出期限。以收件为零点，按已核定的法定日序计，首次异议偏移量 0 至 15 均阻断本路径，空值表示已确认截至观察时无异议。证据不全不能按无异议输入。`silence_event_iff` 刻画 `effectiveBySilence` 返回生效时点的充要条件。期满后首次提出异议不改变期满时的判断，后续效力另论。
 
 [人社部发〔2025〕77 号](https://rst.ln.gov.cn/rst/ztzl/shbxxx/cjshbxqk/2026020316041143738/index.shtml)涉及简易范本和网上备案。[上海办事指南](https://zwdt.sh.gov.cn/govPortals/bsfw/item/c6f5b2bd-ffe3-4363-9dd0-3c4eea01865e)列明受理后出具复函的时限。模型仅核验第十条，不以受理或复函替代收件，不推算具体日历日期或节假日顺延。
 
 ## 企业年金补缴的两项上限
 
-《企业年金办法》第 16 条（人力资源社会保障部、财政部令第 36 号，2017 年 12 月 18 日公布，2018 年 2 月 1 日起施行）。实行企业年金后，企业因经营亏损、重组并购等当期不能继续缴费，经与职工一方协商可以中止。事由消失后，企业和职工恢复缴费，并可根据本企业实际情况按中止时的方案补缴。[部令原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [语料](../corpus/enterprise_annuity_measures.md) · [Lean](../CnLaw/Semantics/EnterpriseAnnuityMakeup.lean)
+《企业年金办法》第 16 条（人力资源社会保障部、财政部令第 36 号，2017 年 12 月 18 日公布，2018 年 2 月 1 日起施行）。实行企业年金后，企业因经营亏损、重组并购等当期不能继续缴费，经与职工一方协商可以中止。事由消失后，企业和职工恢复缴费，并可根据本企业实际情况按中止时的方案补缴。[部令原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [语料](../corpus/enterprise_annuity_measures.md) · [Lean](../CnLaw/Semantics/Social/Pension/EnterpriseAnnuityMakeup.lean)
 
 `check` 以已依法中止并恢复缴费为前提。输入同一次实际中止的时长和按中止时方案核定的对应金额，缺少依据时返回待核定（`pending_iff`）。模型约定拟补缴总量含此前已补部分，覆盖时段去重，两侧用相同的精确时间单位，金额用分。仅当两项均未超限时，两项超出值才同时为零（`within_caps_iff`）。恰好达到两项上限也符合这两项限制。即使金额有余量，多补一个月仍超期一个月，反之亦然。
 
@@ -1789,7 +1789,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 《企业年金办法》第 19–22 条：权益归属与换岗账户处理
 
-人力资源社会保障部、财政部令第 36 号于 2017 年 12 月 18 日公布，自 2018 年 2 月 1 日起施行。第 32 条同时废止《企业年金试行办法》，并要求不一致的既有方案自施行之日起一年内变更。本次锁定整部 32 条正式文本，语义核验只覆盖第 19–22 条。 [人社部规章库 PDF](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [中国政府网转载](https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm) · [锁定语料](../corpus/enterprise_annuity_measures.md) · [Lean 模块](../CnLaw/Semantics/EnterpriseAnnuity.lean) · [认领 #303](https://github.com/lean-cn-law/lean-cn-law/issues/303)
+人力资源社会保障部、财政部令第 36 号于 2017 年 12 月 18 日公布，自 2018 年 2 月 1 日起施行。第 32 条同时废止《企业年金试行办法》，并要求不一致的既有方案自施行之日起一年内变更。本次锁定整部 32 条正式文本，语义核验只覆盖第 19–22 条。 [人社部规章库 PDF](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [中国政府网转载](https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm) · [锁定语料](../corpus/enterprise_annuity_measures.md) · [Lean 模块](../CnLaw/Semantics/Social/Pension/EnterpriseAnnuity.lean) · [认领 #303](https://github.com/lean-cn-law/lean-cn-law/issues/303)
 
 | 条款 | 核验规则 | 模型与定理 |
 | --- | --- | --- |
@@ -1798,7 +1798,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 21 条第 1、2 款 | 暂未分配的企业部分与已入个人账户但未归属的企业部分，连同各自收益，计入企业年金企业账户，不是退还企业的自有资产。后续按方案确定的比例和办法计入职工个人账户。模型核验给定的再分配记账总额不超过企业账户余额，不推定计划比例、受领人或时点。 | `settle`、`settlement_conserves`、`one_fen_split_exactly`、`credits_rejected_iff`、`credits_conserve` |
 | 第 22 条第 1、2 款 | 换单位后新单位已建立企业年金或职业年金的，个人账户权益应随同转入对应年金。新单位两种年金均未建立，或处于升学、参军、失业期间，可暂由原管理机构继续管理，或由法人受托机构发起的集合计划的保留账户管理。此保留分支中，原受托人是企业年金理事会的，由企业与职工协商选择法人受托机构。 | `accountTreatment`、`must_transfer_iff`、`corporate_retention_without_receiving_plan`、`council_retention_requires_agreement`、`account_handling_preserves_worker_equity` |
 
-验收例固定一份每满一年归属八分之一的示例方案。第六年末，个人缴费 1,000 元及收益 200 元在两案均全归个人。已入账户的企业缴费 3,200 元及收益 800 元，在普通主动离职且无其他完全归属事由时归属 3,000 元，其余 1,000 元计入企业年金企业账户。改为非因职工过错由企业解除，适用第 20 条第（三）项，企业部分 4,000 元全归个人。新单位有接收计划时，两案个人账户权益分别为 4,200 和 5,200 元，均依第 22 条转移。八分之一是例设，不是法定比例。 [机检算例](../CnLaw/Semantics/EnterpriseAnnuity.lean)
+验收例固定一份每满一年归属八分之一的示例方案。第六年末，个人缴费 1,000 元及收益 200 元在两案均全归个人。已入账户的企业缴费 3,200 元及收益 800 元，在普通主动离职且无其他完全归属事由时归属 3,000 元，其余 1,000 元计入企业年金企业账户。改为非因职工过错由企业解除，适用第 20 条第（三）项，企业部分 4,000 元全归个人。新单位有接收计划时，两案个人账户权益分别为 4,200 和 5,200 元，均依第 22 条转移。八分之一是例设，不是法定比例。 [机检算例](../CnLaw/Semantics/Social/Pension/EnterpriseAnnuity.lean)
 
 模型以已核定的完整本企业工龄月、按整月节点生效的归属表和已查明的事由为输入。未查明不等于无事由。使用按缴费来源区分的非负账户净额，投资盈亏已反映在各余额，不另算收益或损失，也不对分数分取整。未建模的事项包括第 23 条方案终止后的账户处理、个案能否参加新计划、实际划拨、税和待遇领取。
 
@@ -1814,7 +1814,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 企业和职工双方均须有代表，外聘理事可以为零。固定总席位 N 时，职工代表下限为 ⌈N/3⌉。对任意 N ≥ 2，该下限可实现，少一席即不足。原已达标时，增加一名外聘理事后不再达标，当且仅当原职工代表恰占三分之一。
 
-企业代表 4 人、职工代表 3 人、外聘专业理事 2 人，共 9 席，3 名职工代表恰好达标。再增加 1 名外聘理事后，10 席至少需要 4 名职工代表，原有 3 名不足。同为 10 席，三类人数分别为 4、4、2 时达标。 [Art. 26(1)](../corpus/enterprise_annuity_measures.md#L133) · [Lean](../CnLaw/Semantics/EnterpriseAnnuity.lean)
+企业代表 4 人、职工代表 3 人、外聘专业理事 2 人，共 9 席，3 名职工代表恰好达标。再增加 1 名外聘理事后，10 席至少需要 4 名职工代表，原有 3 名不足。同为 10 席，三类人数分别为 4、4、2 时达标。 [Art. 26(1)](../corpus/enterprise_annuity_measures.md#L133) · [Lean](../CnLaw/Semantics/Social/Pension/EnterpriseAnnuity.lean)
 
 ## 《企业年金办法》第 24、25 条的本人领取条件
 
@@ -1824,7 +1824,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 第 25 条在各项事由均不成立时禁止提前提取。仅有第 24 条第（二）项出国（境）定居事由时，可根据本人要求一次性支付给本人。未提出要求时，模型不据此许可支付，也不推定定居事由不存在。第（三）项处理职工或退休人员死亡后的余额继承，超出在世职工本人领取的范围。
 
-[部门规章原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf#page=7) · [仓内语料](../corpus/enterprise_annuity_measures.md#L121-L129) · [Lean](../CnLaw/Semantics/EnterpriseAnnuityWithdrawal.lean)
+[部门规章原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf#page=7) · [仓内语料](../corpus/enterprise_annuity_measures.md#L121-L129) · [Lean](../CnLaw/Semantics/Social/Pension/EnterpriseAnnuityWithdrawal.lean)
 
 ## 《劳动争议调解仲裁法》第 27 条：申请仲裁时效
 
@@ -1837,7 +1837,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 3 款 | 已核实的不可抗力或其他正当理由导致无法申请时，按完整暂停日核算。障碍消除后接续剩余期间，不重新取得一年。 | `suspension_preserves_remaining`、`suspension_on_nominal_end_resumes_with_zero_days` |
 | 第 4 款 | 劳动关系存续期间发生的欠薪，劳动者在职时申请不受一般一年时效限制；劳动关系终止后，时效从终止日起算。 | `wage_exception_iff`、`wage_termination_starts_clock`、`wage_example` |
 
-**复算。** 同一笔工资自 2022-06-20 起拖欠。劳动者如果在 2024-06-17 在职时申请，不受一年时效限制。如果劳动关系于 2024-06-18 终止，且没有其他时效事件，取核定的最后一日 2025-06-18，则当日截止时点或之前仍在期间内，次日已超期。普通争议也从 2024-06-18 起算时，若 2025-03-18 有一次有效中断，新的最后一日为 2026-03-18。同日开始中止且于 2025-06-18 恢复的独立对照中，原期间暂停 92 天，最后一日为 2025-09-18。对 2025-12-01 的申请，前者仍在期间内，后者已超期。两例均假设所列最后一日不顺延。[模型与复算](../CnLaw/Semantics/LaborArbitrationLimitation.lean) · [认领 #270](https://github.com/lean-cn-law/lean-cn-law/issues/270)
+**复算。** 同一笔工资自 2022-06-20 起拖欠。劳动者如果在 2024-06-17 在职时申请，不受一年时效限制。如果劳动关系于 2024-06-18 终止，且没有其他时效事件，取核定的最后一日 2025-06-18，则当日截止时点或之前仍在期间内，次日已超期。普通争议也从 2024-06-18 起算时，若 2025-03-18 有一次有效中断，新的最后一日为 2026-03-18。同日开始中止且于 2025-06-18 恢复的独立对照中，原期间暂停 92 天，最后一日为 2025-09-18。对 2025-12-01 的申请，前者仍在期间内，后者已超期。两例均假设所列最后一日不顺延。[模型与复算](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationLimitation.lean) · [认领 #270](https://github.com/lean-cn-law/lean-cn-law/issues/270)
 
 `assess` 接受已认定的请求性质、欠薪发生或权利受侵害的起算事实、劳动关系终止日及同一请求的有序时效事件。已核定的日历分别给出未顺延的一年末日和适用节假日等规则后的最后一日，不把一年写死为 365 天，也不把旧末日的顺延天数计入中止后剩余期间。最后一日还须输入是否晚于适用截止时点。日历或必要的截止时点待查、所录日期倒置，或中止区间不合条件时，限定期间分支保留 `none`。办案规则第 19 条允许在其未规定仲裁期间算法时参照民事诉讼规则，模型不据此预设第 27 条时效一律适用某种算法。
 
@@ -1851,7 +1851,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 一方最迟可在 H − 3 以正当理由请求延期。两个截止日相差两个工作日，申请期限从开庭日倒排，独立于各方收件日。双方均在 H − 5 收到完整书面通知，一方在 H − 3 有正当理由提出请求，符合条件，仍须等劳动争议仲裁委员会决定。当天无正当理由只满足时间要求，H − 2 才申请则即使有正当理由也已迟于该期限。模型分别记录是否及时、是否符合请求条件和委员会决定（待定、同意或拒绝），不从前两项推导决定（`deadline_spacing`、`request_iff`、`decision_preserved`、`boundary_cases`）。
 
-[Lean 模型](../CnLaw/Semantics/LaborArbitrationHearing.lean)要求事先核定同一工作日历上的序号、送达事实和理由是否正当。通知输入的 `none` 表示确认未通知。规则第 19、20 条涉及期间计算和送达，包括特定情形下的视为送达。模型不处理节假日换算、送达认定、简易处理（第 59、60 条）、集体争议特别通知（第 64 条）或缺席后果。
+[Lean 模型](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationHearing.lean)要求事先核定同一工作日历上的序号、送达事实和理由是否正当。通知输入的 `none` 表示确认未通知。规则第 19、20 条涉及期间计算和送达，包括特定情形下的视为送达。模型不处理节假日换算、送达认定、简易处理（第 59、60 条）、集体争议特别通知（第 64 条）或缺席后果。
 
 ## 跨年弹性退休的最低缴费年限核验
 
@@ -1864,7 +1864,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 国务院《办法》第 3 条，《暂行办法》第 1、2、4 条 | 日历窗口最多提前或延迟 36 月，提前不得早于原法定退休月。恰好 36 月仍在窗口内，但提前仍须满足原年龄下限。第 2 条的提前至少 3 个月书面告知及第 4 条的协商一致、提前 1 个月书面约定、不再延长和有关人员按龄办理，须独立核实。 | `DateAllowed`、`date_allowed_early_iff`、`date_allowed_at_or_after_iff`、`early_limit_iff`、`delayed_limit_iff` |
 | 《暂行办法》第 7、9 条及国务院《办法》第 2 条 | 提前退休取所选退休年，按龄或延迟取法定退休年。经办机构核准的退休月次月开始领养老金，首领月及其年份不参与取档。 | `assess_early`、`assess_at_or_after`、`delayed_across_rising_year`、`early_december_threshold` |
 
-**复算。** 1969 年 9 月出生的男职工法定退休月为 2030 年 12 月。选 2029 年 12 月提前退休，门槛为 180 月。179 月不达标，180 月恰好达标。若退休月获核准，2030 年 1 月开始领养老金，门槛仍是 180 月，不是 186 月。延迟至 2031 年 1 月退休，185 月不达标，186 月恰好达标，不改用 2031 年的 192 月。`acceptance` 核对上述数值，`assess_credited_boundary` 核对任一有效窗口的零缴费、少一个月和达到门槛的情形。[模型与定理](../CnLaw/Semantics/FlexibleRetirement.lean) · [认领 #289](https://github.com/lean-cn-law/lean-cn-law/issues/289)
+**复算。** 1969 年 9 月出生的男职工法定退休月为 2030 年 12 月。选 2029 年 12 月提前退休，门槛为 180 月。179 月不达标，180 月恰好达标。若退休月获核准，2030 年 1 月开始领养老金，门槛仍是 180 月，不是 186 月。延迟至 2031 年 1 月退休，185 月不达标，186 月恰好达标，不改用 2031 年的 192 月。`acceptance` 核对上述数值，`assess_credited_boundary` 核对任一有效窗口的零缴费、少一个月和达到门槛的情形。[模型与定理](../CnLaw/Semantics/Social/Pension/FlexibleRetirement.lean) · [认领 #289](https://github.com/lean-cn-law/lean-cn-law/issues/289)
 
 本模型核验普通职工的日期和已核定缴费月数。`none` 表示日期不在模型适用范围，`some` 中的 `false` 表示日期有效而缴费不足。不认定职工年龄组、缴费记录、特殊工种或其他特别规定、延长缴费或一次性补缴资格、书面手续及经办审批结果。第 7 条已明确跨年取档，此处不登记为漏洞。[三部门有关司局答记者问](https://chinajob.mohrss.gov.cn/h5/c/2025-01-02/421886.shtml)
 
@@ -1872,7 +1872,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 国家税务总局 2026 年第 3 号公告第六至八项适用于 2026 年 1 月 1 日前税务机关尚未出具清算受理通知书的项目。在有账可查、依法查账计征的项目中，按项目、所属季度和已核实的普通标准住宅类别归集完整的不含增值税收入与扣除额。单位面积扣除额以税务机关审核结果为依据，剔除清算时的相关转让税金，再据实扣除当次尾盘转让税金。审核结论出具前应递延申报的收入按第六项归入审核后的首个申报期。若有这类收入须归入某期，该期整体交由第六项的规则另行处理。[总局公告](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5246543/content.html) · [实施细则第 10、11 条](https://zhejiang.chinatax.gov.cn/art/1995/1/27/art_8409_11964.html)
 
-模型证明当期增值额不超过扣除额 20% 时免税，超过 20% 且不超过 50% 时对全额增值按 30% 计算。总局算例中，收入 3,000 万元、扣除 2,800 万元，免税。对同一项目的两笔假设成交，119 万元和 121 万元各扣除 100 万元，同季申报为零，分季申报为 0 元和 63,000 元。模型使用分作输入，按百分之一分保存精确计算结果。算例给出各季申报时的计算值，售罄后是否重算及实际缴款取决于适用规则和实务证据。[总局解读及算例](https://fgk.chinatax.gov.cn/zcfgk/c100015/c5246546/content.html) · [#224](https://github.com/lean-cn-law/lean-cn-law/issues/224) · [Lean 模型](../CnLaw/Semantics/LandAppreciationTail.lean)
+模型证明当期增值额不超过扣除额 20% 时免税，超过 20% 且不超过 50% 时对全额增值按 30% 计算。总局算例中，收入 3,000 万元、扣除 2,800 万元，免税。对同一项目的两笔假设成交，119 万元和 121 万元各扣除 100 万元，同季申报为零，分季申报为 0 元和 63,000 元。模型使用分作输入，按百分之一分保存精确计算结果。算例给出各季申报时的计算值，售罄后是否重算及实际缴款取决于适用规则和实务证据。[总局解读及算例](https://fgk.chinatax.gov.cn/zcfgk/c100015/c5246546/content.html) · [#224](https://github.com/lean-cn-law/lean-cn-law/issues/224) · [Lean 模型](../CnLaw/Semantics/Economic/Taxation/LandAppreciationTail.lean)
 
 ## 道路交通安全法及实施条例的语料骨架
 
@@ -1902,7 +1902,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 杭州 2018 年修订的旧《杭州市残疾人机动轮椅车管理办法》第 8 条第 2 项要求本市市区常住户口。地方性法规于 2026 年修改为向车辆所有人住所地申请。杭州市政府令第 355 号修订后的办法第 5、8 至 10 条在住所地办理，允许非本市户籍申请人提交居住登记凭证或居住证，其他身体、材料、车辆及驾驶安全条件分别核实。2025 年全国人大常委会法工委备案审查报告涉及此类户籍限制，报告没有列出北京个案。[杭州旧办法](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=66635) · [杭州修法决定](https://hzdaily.hangzhou.com.cn/hzrb/2026/04/14/article_detail_1_20260414A053.html) · [杭州市政府令第 355 号](https://zfgb.hangzhou.gov.cn/9/106220263/t109220263064/530493.shtml) · [备案审查报告](https://news.bjd.com.cn/2025/12/27/11489497.shtml)
 
-两个假设申请人具有相同本地住所和有效住所材料，其他条件均经核实，仅户籍不同。北京指南与杭州旧户籍条件筛出不同结果，杭州现行居住凭证路径允许二人均通过该项核验。模型把住所资格筛查与具体办理机关分开。按住所地确定办理机关的函数用于杭州现行这类路径。非本市户籍申请人是否持有有效居住凭证待查时，杭州居住凭证路径仍待核。旧版地域范围由适用依据先核定。 [#245](https://github.com/lean-cn-law/lean-cn-law/issues/245) · [Lean 模型](../CnLaw/Semantics/WheelchairRegistration.lean)
+两个假设申请人具有相同本地住所和有效住所材料，其他条件均经核实，仅户籍不同。北京指南与杭州旧户籍条件筛出不同结果，杭州现行居住凭证路径允许二人均通过该项核验。模型把住所资格筛查与具体办理机关分开。按住所地确定办理机关的函数用于杭州现行这类路径。非本市户籍申请人是否持有有效居住凭证待查时，杭州居住凭证路径仍待核。旧版地域范围由适用依据先核定。 [#245](https://github.com/lean-cn-law/lean-cn-law/issues/245) · [Lean 模型](../CnLaw/Semantics/Administrative/VehicleRegistration/WheelchairRegistration.lean)
 
 ## 遗赠接受期限与诉讼当事人
 
@@ -1912,7 +1912,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 期间从次日计数，依法确定的首个工作日承接落在法定休假日的末日。末日接受与次日接受分列；最后一日依《民法典》第203条确定适用截止时刻。`proceduralStep` 分别核验最后一日的声明和程序审查时点。时刻待证时保留待核。解释（一）第44条适用于诉讼开始后。已及时接受遗赠，或者尚在期内且没有放弃权利的人，不愿参诉时应追加为共同原告。声明本身或其日期待证时保留待核。受遗赠人及时放弃或届满沉默则不再列为当事人。 [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html)
 
-[LegacyAcceptance](../CnLaw/Semantics/LegacyAcceptance.lean) · [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172)
+[LegacyAcceptance](../CnLaw/Semantics/CivilCommercial/Succession/LegacyAcceptance.lean) · [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172)
 
 ## 《公司法》公积金提取、补亏顺位与简易减资分红限制（`CnLaw/Semantics/CivilCommercial/Company/CompanyReservesWaterfall.lean`，共 37 条公开语义定理）
 
@@ -1926,7 +1926,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 基本养老保险基金投资管理办法第 29、44 条
 
-[国务院国发〔2015〕48号（财政部刊载）](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm)依第 72 条自 2015 年 8 月 17 日印发之日起施行。[语料](../corpus/pension_fund_investment.md)覆盖全文。[规则模型](../CnLaw/Semantics/PensionFundReserves.lean)适用于第 2 条范围内的基本养老保险基金委托投资。
+[国务院国发〔2015〕48号（财政部刊载）](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm)依第 72 条自 2015 年 8 月 17 日印发之日起施行。[语料](../corpus/pension_fund_investment.md)覆盖全文。[规则模型](../CnLaw/Semantics/Social/Pension/PensionFundReserves.lean)适用于第 2 条范围内的基本养老保险基金委托投资。
 
 | 条款 | 计提规则 | Lean 核验 |
 |---|---|---|
@@ -1937,7 +1937,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 机关事业单位职业年金办法第 4、6、7 条
 
-国办发〔2015〕18 号于 2015 年 3 月 27 日印发，财政部于 2015 年 4 月 6 日公布。依第 16 条，自 2014 年 10 月 1 日起实施。锁定语料收录 17 条正文，生成骨架为 `CnLaw.Generated.OccupationalAnnuityMeasures`。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [锁定语料](../corpus/occupational_annuity_measures.md) · [Lean 模型](../CnLaw/Semantics/OccupationalAnnuity.lean) · [认领 #322](https://github.com/lean-cn-law/lean-cn-law/issues/322)
+国办发〔2015〕18 号于 2015 年 3 月 27 日印发，财政部于 2015 年 4 月 6 日公布。依第 16 条，自 2014 年 10 月 1 日起实施。锁定语料收录 17 条正文，生成骨架为 `CnLaw.Generated.OccupationalAnnuityMeasures`。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [锁定语料](../corpus/occupational_annuity_measures.md) · [Lean 模型](../CnLaw/Semantics/Social/Pension/OccupationalAnnuity.lean) · [认领 #322](https://github.com/lean-cn-law/lean-cn-law/issues/322)
 
 | 条款 | 核验规则 | Lean 定理 |
 |---|---|---|
@@ -1953,7 +1953,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 机关事业单位职业年金办法第 9 条第（一）项
 
-国办发〔2015〕18 号，自 2014 年 10 月 1 日起实施。工作人员达到国家规定的退休条件并依法办理退休手续后，由本人选择按月领取职业年金待遇的方式。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [锁定语料](../corpus/occupational_annuity_measures.md) · [Lean 模型](../CnLaw/Semantics/OccupationalAnnuityElection.lean) · [认领 #535](https://github.com/lean-cn-law/lean-cn-law/issues/535)
+国办发〔2015〕18 号，自 2014 年 10 月 1 日起实施。工作人员达到国家规定的退休条件并依法办理退休手续后，由本人选择按月领取职业年金待遇的方式。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [锁定语料](../corpus/occupational_annuity_measures.md) · [Lean 模型](../CnLaw/Semantics/Social/Pension/OccupationalAnnuityElection.lean) · [认领 #535](https://github.com/lean-cn-law/lean-cn-law/issues/535)
 
 | 问题 | 核验规则 | Lean 定理 |
 |---|---|---|
@@ -1969,11 +1969,11 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 [人社部规〔2017〕1 号第六部分](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202008/t20200818_1985413.html)和[人社厅发〔2017〕7 号第 5、10、11、15、17 条](https://jlsi.jl.gov.cn/zcfgjjd/qyzgylbx/201703/t20170315_7261965.html)区分账户去向与基金划转。调入已建企业年金的企业，由原参保单位或参保人员申请，涉及补记、记实的先完成相关业务，赎回资金划至企业年金受托财产托管账户。保留账户仍须按规定办理适用的补记、记实。省内机关事业单位之间流动在特定情形下只转关系、不转基金。[人社厅函〔2026〕89 号第 11、13 条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=106448)对两种年金互转援引上述 2017 年规定，自 2027 年 1 月 1 日起实施。
 
-[模型](../CnLaw/Semantics/OccupationalAnnuityTransfer.lean)以整数分追踪已核定的全部资金（`balance_preserved`、`zero_and_one_fen`），不认定参保资格、不计算收益、不模拟实际结算。`enterprise_example` 以 8,000,000 分核验调入已建企业年金的企业及两种制度均未实行时的两种结果。[认领 #593](https://github.com/lean-cn-law/lean-cn-law/issues/593)
+[模型](../CnLaw/Semantics/Social/Pension/OccupationalAnnuityTransfer.lean)以整数分追踪已核定的全部资金（`balance_preserved`、`zero_and_one_fen`），不认定参保资格、不计算收益、不模拟实际结算。`enterprise_example` 以 8,000,000 分核验调入已建企业年金的企业及两种制度均未实行时的两种结果。[认领 #593](https://github.com/lean-cn-law/lean-cn-law/issues/593)
 
 ## 城乡养老保险制度衔接暂行办法第 5–7 条
 
-[财政部发布的办法](https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm)为人社部发〔2014〕17 号，2014 年 2 月 24 日印发，第 11 条规定自 2014 年 7 月 1 日起施行。[锁定语料](../corpus/pension_system_transition.md)收录正文 11 条，生成骨架为 `CnLaw.Generated.PensionSystemTransition`，条号检查见 `pension_system_transition_numbering_ok`。语义见 [PensionSystemTransition.lean](../CnLaw/Semantics/PensionSystemTransition.lean)。
+[财政部发布的办法](https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm)为人社部发〔2014〕17 号，2014 年 2 月 24 日印发，第 11 条规定自 2014 年 7 月 1 日起施行。[锁定语料](../corpus/pension_system_transition.md)收录正文 11 条，生成骨架为 `CnLaw.Generated.PensionSystemTransition`，条号检查见 `pension_system_transition_numbering_ok`。语义见 [PensionSystemTransition.lean](../CnLaw/Semantics/Social/Pension/PensionSystemTransition.lean)。
 
 | 条款 | 核验规则 | Lean 定理 |
 |---|---|---|
@@ -2010,7 +2010,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 44 条第（三）项、第 51 条 | 法定休假日安排工作，最低另付小时工资基数 × 加班小时 × 300%。补休不改变该最低额，也不影响第 51 条的普通工资义务。 | `minimum_holiday`、`comp_irrelevant_outside_rest_day`、`payable_positive` |
 | 人社部发〔2025〕2 号第一、二部分 | 制度月工作日为 `(365 − 104 − 13) / 12 = 248 / 12`，通知列示为 20.67 天。折算日、小时工资时保留 13 天带薪法定节假日，月计薪天数为 `(365 − 104) / 12 = 21.75`，折合 174 小时。已核定的月工资基数按 174 小时折算小时工资。 | `notice_divisors` |
 
-已核定月工资基数 17,400 元，按每日 8 小时折合 100 元/小时。用人单位安排加班 2 小时，即使另安排补休，延长工作时间仍至少应付 300 元，法定休假日仍至少应另付 600 元。休息日安排了符合要求的补休时，该项加班费为 0 元，不能安排补休时最低为 400 元。模型用整数分作输入、用正分母分数保留不足一分的结果，不预设取整规则。补休在三类情形中的差异与《工资支付暂行规定》第 13 条、人社部中国就业网的标准工时案例说明一致。 [Lean 模型与 `acceptance` 算例](../CnLaw/Semantics/LaborOvertime.lean) · [《工资支付暂行规定》](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=3) · [中国就业网案例说明](https://chinajob.mohrss.gov.cn/h5/c/2021-06-21/310654.shtml)
+已核定月工资基数 17,400 元，按每日 8 小时折合 100 元/小时。用人单位安排加班 2 小时，即使另安排补休，延长工作时间仍至少应付 300 元，法定休假日仍至少应另付 600 元。休息日安排了符合要求的补休时，该项加班费为 0 元，不能安排补休时最低为 400 元。模型用整数分作输入、用正分母分数保留不足一分的结果，不预设取整规则。补休在三类情形中的差异与《工资支付暂行规定》第 13 条、人社部中国就业网的标准工时案例说明一致。 [Lean 模型与 `acceptance` 算例](../CnLaw/Semantics/Social/LaborContract/LaborOvertime.lean) · [《工资支付暂行规定》](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=3) · [中国就业网案例说明](https://chinajob.mohrss.gov.cn/h5/c/2021-06-21/310654.shtml)
 
 本节只核验现行规则。模型假定全日制标准工时、用人单位安排工作、加班类别及分钟数均已查明，不认定工资基数构成、补休是否足量或及时，也不判断加班安排本身是否合法。不能仅以周末或连休日期判断其法律类别。零工资基数不予计算，正基数下零加班时长应付加班费为零。模型不覆盖特殊工时制度、普通工资、既付款追抵或个案责任，不登记缺陷或修法建议。 [议题 #334](https://github.com/lean-cn-law/lean-cn-law/issues/334)
 
@@ -2020,7 +2020,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 [《劳动合同法》第 58、59 条](../corpus/labor_contract_law.md#L325-L331)（2012 年修正，2013 年 7 月 1 日起施行）和暂行规定第 7 条第（三）、（十）项区分劳动合同期限、派遣期限和派遣协议期限。劳动合同也要载明派遣期限。仅有单位间协议时，劳动合同情况待核。第 3 条的 6 个月界限针对临时性岗位的存续时间。
 
-[模型](../CnLaw/Semantics/LaborDispatchContract.lean)限于施行后新订合同的核验，适用时点和主体关系由外部查明。第 2 条范围内，第 25 条仅豁免岗位和比例限制，第 27 条已认定实为派遣的名义外包等照常检查。第 26 条所列派往境外工作或派往家庭、自然人处提供劳动的情形排除。未认定的关系待核。
+[模型](../CnLaw/Semantics/Social/LaborContract/LaborDispatchContract.lean)限于施行后新订合同的核验，适用时点和主体关系由外部查明。第 2 条范围内，第 25 条仅豁免岗位和比例限制，第 27 条已认定实为派遣的名义外包等照常检查。第 26 条所列派往境外工作或派往家庭、自然人处提供劳动的情形排除。未认定的关系待核。
 
 已确认未订合同或未采用书面形式的，缺少书面合同。其他书面合同期限类型单列，仅说明与本条固定期限类型不符，不裁断无固定期限合同的效力。只有书面固定期限合同按约定整月数比较，1 至 23 个月不足，24 个月起满足。零值、未查明或无法精确用整月表示的期限交回复核，不取整。任务期限在所有分支均不影响结果。
 
@@ -2028,7 +2028,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 [《劳务派遣暂行规定》](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html)（人社部令第 22 号，2014 年 1 月 24 日公布，3 月 1 日起施行）[第十条第二款](../corpus/labor_dispatch_interim_rules.md#L87)适用于被派遣劳动者申请职业病诊断、鉴定时。先核定时际和第 2 条主体范围。第 26 条排除将本单位劳动者派往境外工作或派往家庭、自然人处提供劳动的情形。第 27 条纳入名为承揽、外包等而实际按派遣用工的情形。第 25 条的岗位和比例豁免不免除本款义务。
 
-[DispatchDiagnosis](../CnLaw/Semantics/DispatchDiagnosis.lean) 在范围外或未申请时返回 `none`。申请诊断、鉴定或两者时，即使材料清单为空，也单独核验用工单位是否负责处理。逐案查明所需材料及归属，分别按项去重后输入。用工单位须如实提供职业史、职业危害接触史、工作场所职业病危害因素检测结果等所需资料，模型分列缺件与不实。劳务派遣单位须提供其他所需材料，单列缺件。三条材料归属定理对任意清单逐项给出充要条件。
+[DispatchDiagnosis](../CnLaw/Semantics/Social/LaborContract/DispatchDiagnosis.lean) 在范围外或未申请时返回 `none`。申请诊断、鉴定或两者时，即使材料清单为空，也单独核验用工单位是否负责处理。逐案查明所需材料及归属，分别按项去重后输入。用工单位须如实提供职业史、职业危害接触史、工作场所职业病危害因素检测结果等所需资料，模型分列缺件与不实。劳务派遣单位须提供其他所需材料，单列缺件。三条材料归属定理对任意清单逐项给出充要条件。
 
 `workplace_test_only` 核验四类材料均需要的情形。用工单位已办理并如实提供两份历史资料，派遣单位已交齐其他材料，仍仅列用工单位缺检测结果。本模型不判断第一款的工伤责任、诊断结论或诉讼举证责任。
 
@@ -2042,18 +2042,18 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 暂行规定第 25 条 | 明列外国企业常驻代表机构、外国金融机构驻华代表机构，以及船员用人单位以派遣形式使用国际远洋海员。豁免仅覆盖依法核定的派遣使用范围，不是比例达标或整体合法。其他情形不能仅凭条文中的“等”推定为豁免。普通与豁免派遣并存而核算口径未定时，保留待复核，不推定全单位豁免，也不自行从分子或分母扣人。 | `Article25Basis`、`Scope`、`art25_exemption`、`unconfirmed_scope_requires_review` |
 | 暂行规定第 27 条 | 以承揽、外包等名义但已查明按派遣用工形式使用的人员，同时计入分子和分母。真正外包人员不计入。模型不认定外包性质，证据或人数未核定时不把未知人数当作零。 | `Counts.dispatched`、`art27_counts_both`、`genuine_outsourcing_irrelevant`、`ordinary_needs_counts` |
 
-90 名直签加 10 名派遣为 `10/100 = 10%`，未超限。增 1 名派遣（包括另 1 名已查明实为派遣的名义外包人员）是 `11/101 > 10%`。如额外 1 人属于真正外包，仍为 `10/100`。`at_cap_then_one_more` 证明任何正用工总量恰达上限时，同一单位直签人数不变，增加 1 名按第 27 条计入的派遣人员即超限。第 25 条也涉及岗位“三性”限制，但模型仅核验比例，不判断岗位、合同、处罚或个案责任。这是现行规则核验，不新增缺陷或修法建议。 [Lean 模型](../CnLaw/Semantics/LaborDispatchRatio.lean) · [人社部劳动关系司答记者问](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [议题 #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
+90 名直签加 10 名派遣为 `10/100 = 10%`，未超限。增 1 名派遣（包括另 1 名已查明实为派遣的名义外包人员）是 `11/101 > 10%`。如额外 1 人属于真正外包，仍为 `10/100`。`at_cap_then_one_more` 证明任何正用工总量恰达上限时，同一单位直签人数不变，增加 1 名按第 27 条计入的派遣人员即超限。第 25 条也涉及岗位“三性”限制，但模型仅核验比例，不判断岗位、合同、处罚或个案责任。这是现行规则核验，不新增缺陷或修法建议。 [Lean 模型](../CnLaw/Semantics/Social/LaborContract/LaborDispatchRatio.lean) · [人社部劳动关系司答记者问](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [议题 #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
 ---
 
 ## 劳务派遣退回后的按月报酬下限
 
 [《劳务派遣暂行规定》第 12 条第 2 款](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html)（人社部令第 22 号，2014 年 1 月 24 日公布，3 月 1 日起施行）规定退回后无工作期间派遣单位按月支付报酬的下限。参见《劳动合同法》（2012 年修正）第 58 条第 2 款。先按规定第 2、25–27 条核定范围，排除第 26 条所列情形，纳入第 27 条已认定的名义外包等实际派遣。第 25 条仅放宽岗位和比例限制。第 12 条第 1 款、第 13 条涉及的退回条件与第 14–16 条涉及的合同解除、终止分别核定。
 
-[Lean 模型](../CnLaw/Semantics/DispatchMonthlyPay.lean)按同一劳动者每月一行录入。须确认规定适用、已退回、整月劳动合同存续且整月无工作。金额为当月适用的当地月最低工资标准与派遣单位归属该月的实付额，单位为分。条件未确认、金额缺失或标准为零时保留该月位置且不核算（`gap_none_iff`）。空表不作结论。各月差额最低为零，不受其他月份影响（`month_in_context`）。不足整月、地域选择、支付日期及补发归属另行核定。
+[Lean 模型](../CnLaw/Semantics/Social/LaborContract/DispatchMonthlyPay.lean)按同一劳动者每月一行录入。须确认规定适用、已退回、整月劳动合同存续且整月无工作。金额为当月适用的当地月最低工资标准与派遣单位归属该月的实付额，单位为分。条件未确认、金额缺失或标准为零时保留该月位置且不核算（`gap_none_iff`）。空表不作结论。各月差额最低为零，不受其他月份影响（`month_in_context`）。不足整月、地域选择、支付日期及补发归属另行核定。
 
 ## 跨地区劳务派遣的社会保险（第 18、19 条）
 
-[《劳务派遣暂行规定》](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html)（人社部令第 22 号，2014 年 1 月 24 日公布，3 月 1 日起施行）第五章适用于已核定的跨地区派遣。[模型](../CnLaw/Semantics/LaborDispatchInsurance.lean)由调用方按第 2、26、27 条核定适用范围。第 26 条排除用人单位将本单位劳动者派往境外工作或派往家庭、自然人处提供劳动的情形，名为外包等但查明实为派遣的按派遣处理。第 25 条的岗位和比例豁免不扩及本章。
+[《劳务派遣暂行规定》](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html)（人社部令第 22 号，2014 年 1 月 24 日公布，3 月 1 日起施行）第五章适用于已核定的跨地区派遣。[模型](../CnLaw/Semantics/Social/LaborContract/LaborDispatchInsurance.lean)由调用方按第 2、26、27 条核定适用范围。第 26 条排除用人单位将本单位劳动者派往境外工作或派往家庭、自然人处提供劳动的情形，名为外包等但查明实为派遣的按派遣处理。第 25 条的岗位和比例豁免不扩及本章。
 
 以甲市派遣单位向乙市用工单位派遣为例，第 18 条要求在乙市参保，按乙市规定缴费（`region_iff`），待遇按国家规定享受。第 19 条两款区分谁办理参保手续并缴费。
 
@@ -2070,7 +2070,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 退回后拒绝重新派遣，派遣单位能否解除劳动合同？
 
-[《劳务派遣暂行规定》](../corpus/labor_dispatch_interim_rules.md)（[人社部令第 22 号](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229555505969637.pdf)，2014 年 1 月 24 日公布，3 月 1 日起施行）第 15 条以第 12 条退回为前提。[模型](../CnLaw/Semantics/LaborRedispatch.lean)限于本规定适用、劳动合同仍有效且已有重新派遣方案的情形。须先核定退回合法性（含第 13 条保护限制）、方案与劳动合同约定条件的整体比较及劳动者意思。事实未明时暂不输入。
+[《劳务派遣暂行规定》](../corpus/labor_dispatch_interim_rules.md)（[人社部令第 22 号](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229555505969637.pdf)，2014 年 1 月 24 日公布，3 月 1 日起施行）第 15 条以第 12 条退回为前提。[模型](../CnLaw/Semantics/Social/LaborContract/LaborRedispatch.lean)限于本规定适用、劳动合同仍有效且已有重新派遣方案的情形。须先核定退回合法性（含第 13 条保护限制）、方案与劳动合同约定条件的整体比较及劳动者意思。事实未明时暂不输入。
 
 - 不属于第 12 条规定的合法退回，或劳动者未拒绝方案，第 15 条不提供判断依据（`outside_iff`）。
 - 依第 12 条合法退回且劳动者拒绝时，条件维持或提高，派遣单位依第一款可以解除（`may_iff`）。条件降低，依第二款不得据此解除（`prohibition_iff`），但劳动者提出解除的除外（`exception_iff`）。拒绝本身不等于提出解除。但书只排除该款禁止，不能据此推导派遣单位有单方解除权或合同已解除。
@@ -2079,7 +2079,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ---
 
-## 《民法典》按份共有处分与优先购买权分层规则（`CnLaw/Semantics/CoOwnershipPreemption.lean`）
+## 《民法典》按份共有处分与优先购买权分层规则（`CnLaw/Semantics/CivilCommercial/Property/CoOwnershipPreemption.lean`）
 
 语料依据：`corpus/civil_code_property.md`（第 301、305、306 条）与 `corpus/civil_code_property_interp1.md`（第 9、11、12、13 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2093,7 +2093,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**“同等条件”综合认定（解释第 10 条）、共有人“另有约定”之合同效力、6 个月自然月日历差异（模型按 180 日计）与仅诉请撤销合同之救济限制（解释第 12 条第 2 项）由外部审查。
 ---
 
-## 《民法典》不动产异议登记、预告登记与善意取得阻断（`CnLaw/Semantics/RegistryProtectionBonaFide.lean`）
+## 《民法典》不动产异议登记、预告登记与善意取得阻断（`CnLaw/Semantics/CivilCommercial/Property/RegistryProtectionBonaFide.lean`）
 
 语料依据：`corpus/civil_code_property.md`（第 220、221、311 条）与 `corpus/civil_code_property_interp1.md`（第 4、5、14、15、20 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2107,7 +2107,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**异议登记不当赔偿与无权处分赔偿数额、“合理的价格”及受让人其他实际知情/重大过失事实认定、具备本登记条件之日判断属外部审查事项。
 ---
 
-## 《民法典》动产善意取得与遗失物回复规则（`CnLaw/Semantics/LostPropertyAcquisition.lean`）
+## 《民法典》动产善意取得与遗失物回复规则（`CnLaw/Semantics/CivilCommercial/Property/LostPropertyAcquisition.lean`）
 
 语料依据：`corpus/civil_code_property.md`（第 311、312、314、317、318 条）与 `corpus/civil_code_property_interp1.md`（第 14、16、20 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2122,7 +2122,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**“合理的价格”与交易习惯重大过失认定、平年 730/365 日与闰年自然日历差异、动产原有担保物权消灭例外（第 313 条）及漂流物/埋藏物特别规则（第 319 条）不在本模块内。
 ---
 
-## 《民法典》流押流质清算、留置宽限期与最高额抵押确定（`CnLaw/Semantics/SecurityLiquidationAndLimits.lean`）
+## 《民法典》流押流质清算、留置宽限期与最高额抵押确定（`CnLaw/Semantics/CivilCommercial/Property/SecurityLiquidationAndLimits.lean`）
 
 语料依据：`corpus/civil_code_property.md`（第 401、413、419、423、428、453、455 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2136,7 +2136,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**履行期届满后以物抵债协议、主债权诉讼时效中止中断、2 年平年 730 日与闰年差异以及拍卖变卖程序费用由外部审查。
 ---
 
-## 《民法典》用益物权期限、居住权与占有 1 年除斥期间（`CnLaw/Semantics/UsufructHabitationPossession.lean`）
+## 《民法典》用益物权期限、居住权与占有 1 年除斥期间（`CnLaw/Semantics/CivilCommercial/Property/UsufructHabitationPossession.lean`）
 
 语料依据：`corpus/civil_code_property.md`（第 235、332、359、366–371、462 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2150,7 +2150,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。
 ---
 
-## 《民法典》六类遗嘱形式要件与见证人资格排除（`CnLaw/Semantics/WillFormalityRequirements.lean`）
+## 《民法典》六类遗嘱形式要件与见证人资格排除（`CnLaw/Semantics/CivilCommercial/Succession/WillFormalityRequirements.lean`）
 
 语料依据：`corpus/civil_code_succession.md`（第 1134–1140 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2164,7 +2164,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**遗嘱人完全民事行为能力与意思表示真实（第 1143 条）、必留份保留（第 1141 条）、数份遗嘱内容抵触以最后为准（第 1142 条）、笔迹/音视频真伪鉴定及公历日期合法性由外部审查。
 ---
 
-## 《民法典》保证合同核心规则（`CnLaw/Semantics/SuretyshipContract.lean`）
+## 《民法典》保证合同核心规则（`CnLaw/Semantics/CivilCommercial/Contracts/SuretyshipContract.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 686–690、692–697、699–702 条）与 `corpus/civil_code_security_interp.md`（第 32 条）。本专题为现行规则正面实现核验（10 条公开定理），与 `MixedJointGuarantee.lean`（以第 392 条混合共同担保为背景、以外部核定日历届满日建模第 692–694 条）互补，不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2179,7 +2179,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**6 个月按 180 日平年整日算术近似；保证合同效力（如越权担保）、宽限期合理长度（第 692 条第 3 款）、第 698 条财产举证估值及第 700 条内部追偿份额由外部审查。
 ---
 
-## 《民法典》离婚冷静期全 `Option Nat` 日期状态机（`CnLaw/Semantics/DivorceCoolingOff.lean`）
+## 《民法典》离婚冷静期全 `Option Nat` 日期状态机（`CnLaw/Semantics/CivilCommercial/Family/DivorceCoolingOff.lean`）
 
 语料依据：`corpus/civil_code_family.md`（第 1077 条）与 `corpus/civil_code_general.md`（第 201 条第 1 款）。本专题为现行规则正面实现核验（10 条公开定理，与采用相对天数并含节假日顺延的 `DivorceRegistration.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2192,7 +2192,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**法定节假日顺延（《民法典》第 203 条，见 `DivorceRegistration.lean`）、第 1076 条书面离婚协议内容审查及第 1078 条婚姻登记机关实质审查由外部处理。
 ---
 
-## 《民法典》合同解除权行使期限、通知解除与解除后果（`CnLaw/Semantics/ContractTermination.lean`）
+## 《民法典》合同解除权行使期限、通知解除与解除后果（`CnLaw/Semantics/CivilCommercial/Contracts/ContractTermination.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 563–566 条）。本专题为现行规则正面实现核验（10 条公开定理，与 `CivilTimeLimits.lean` 条文不重叠），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2208,13 +2208,13 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 确认婚姻无效时的登记日与起诉日
 
-[民法典](https://www.court.gov.cn/zixun/xiangqing/233181.html)第1047条、第1051条第1、2、3项与[婚姻家庭编解释（一）](https://www.court.gov.cn/zixun/xiangqing/282071.html)第9、10条自2021年1月1日起施行。[解释（二）](https://www.court.gov.cn/zixun/xiangqing/452771.html)第1、23条自2025年2月1日起施行。[Lean 模型](../CnLaw/Semantics/MarriageInvalidity.lean)限前一日期起登记、后一日期起由婚姻当事人起诉的案件，不推断此前案件如何适用法律。
+[民法典](https://www.court.gov.cn/zixun/xiangqing/233181.html)第1047条、第1051条第1、2、3项与[婚姻家庭编解释（一）](https://www.court.gov.cn/zixun/xiangqing/282071.html)第9、10条自2021年1月1日起施行。[解释（二）](https://www.court.gov.cn/zixun/xiangqing/452771.html)第1、23条自2025年2月1日起施行。[Lean 模型](../CnLaw/Semantics/CivilCommercial/Family/MarriageInvalidity.lean)限前一日期起登记、后一日期起由婚姻当事人起诉的案件，不推断此前案件如何适用法律。
 
 - 登记时构成重婚且双方已达龄。起诉时合法前婚已经离婚或配偶已经死亡，若被告据此抗辩后婚自该事件发生时转为有效，法院不支持该抗辩（`defense_iff`、`either_cause`）。前婚仍存续时只标记重婚持续（`continuing_iff`）。
 - 仅未达婚龄。以男满22周岁、女满20周岁各自经核实的达龄日中较晚者为界。该日迟于登记日且不晚于起诉日，法院不支持确认无效请求（`claim_iff`）。起诉时仍有一人未达龄，只标记事由尚存（`age_remains_iff`）。
 - `none_iff` 覆盖日期门槛、零值、时序矛盾、禁止结婚的亲属关系、多事由及无目标事由。使用已校验的日历日期，同日须另核实登记、前婚终止、起诉的先后。事实不明时不输入，前婚不存在须经确认。不处理补办登记、婚龄变通、利害关系人起诉或其他抗辩。
 
-## 《民法典》诉讼离婚分居期间、再次起诉与离婚请求权限制（`CnLaw/Semantics/DivorceLitigation.lean`）
+## 《民法典》诉讼离婚分居期间、再次起诉与离婚请求权限制（`CnLaw/Semantics/CivilCommercial/Family/DivorceLitigation.lean`）
 
 语料依据：`corpus/civil_code_family.md`（第 1079–1082 条）。本专题为现行规则正面实现核验（10 条公开定理，与建模协议登记离婚的 `DivorceRegistration.lean`、`DivorceCoolingOff.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2228,7 +2228,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**二年（730 日）、一年（365 日）、六个月（180 日）均为平年整日算术近似；感情确已破裂、军人重大过错及法院认为确有必要受理男方离婚请求均以布尔事实承载，属外部司法裁量。
 ---
 
-## 《民法典》债权人撤销权成立、一年/五年期间与行使范围（`CnLaw/Semantics/CreditorRevocation.lean`）
+## 《民法典》债权人撤销权成立、一年/五年期间与行使范围（`CnLaw/Semantics/CivilCommercial/Contracts/CreditorRevocation.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 538–542 条）与 `corpus/civil_code_contract_general_interp.md`（第 42、45 条）。本专题为现行规则正面实现核验（10 条公开定理，与 `CreditorSubrogation.lean` 互补并与 `CivilTimeLimits.lean` 口径一致），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2242,7 +2242,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**一年（365 日）与五年（1825 日）为平年整日算术近似；影响债权实现、相对人明知/应知、必要费用数额核定及诉讼管辖合并审理（解释第 44、46 条）由外部裁量。
 ---
 
-## 《民法典》不安抗辩权中止履行、通知与恢复履行（`CnLaw/Semantics/InsecurityDefense.lean`）
+## 《民法典》不安抗辩权中止履行、通知与恢复履行（`CnLaw/Semantics/CivilCommercial/Contracts/InsecurityDefense.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 527、528 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2254,7 +2254,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**确切证据证明标准、四类经营/信用恶化事实、适当担保与合理期限长短均由外部事实认定；解除生效时点与解除后果衔接第 565、566 条。
 ---
 
-## 《民法典》买卖合同检验期间、质量保证期与二年通知期限（`CnLaw/Semantics/SaleInspectionPeriod.lean`）
+## 《民法典》买卖合同检验期间、质量保证期与二年通知期限（`CnLaw/Semantics/CivilCommercial/Contracts/SaleInspectionPeriod.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 620–623 条）。本专题为现行规则正面实现核验（10 条公开定理，未引用 `corpus/sale_contract_interp.md`），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2267,7 +2267,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**二年按 730 日平年整日算术近似；合理期限长短、约定过短与交易习惯、出卖人明知/应知及相反证据推翻标准由外部事实认定。
 ---
 
-## 《民法典》建设工程价款优先受偿权行使期限、顺位与放弃限制（`CnLaw/Semantics/ConstructionPricePriority.lean`）
+## 《民法典》建设工程价款优先受偿权行使期限、顺位与放弃限制（`CnLaw/Semantics/CivilCommercial/Contracts/ConstructionPricePriority.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 807 条）与 `corpus/construction_contract_interp1.md`（第 35、36、37、41、42 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2281,7 +2281,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**十八个月按 540 日（`18 × 30` 平年整日算术近似）计；工程质量合格（解释一第 38 条）、价款排除违约金（第 40 条）、商品房消费者超级优先权竞合及损害工人利益举证由外部认定。
 ---
 
-## 《民法典》机动车交通事故三层赔偿顺位与好意同乘减责（`CnLaw/Semantics/TrafficCompensationOrder.lean`）
+## 《民法典》机动车交通事故三层赔偿顺位与好意同乘减责（`CnLaw/Semantics/CivilCommercial/Tort/TrafficCompensationOrder.lean`）
 
 语料依据：`corpus/civil_code_tort.md`（第 1213、1217 条）。本专题为现行规则正面实现核验（10 条公开定理，与 `TrafficVictimReservation.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2291,7 +2291,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 1217 条：非营运无偿搭乘减责充要条件、营运车辆排除与故意/重大过失除外 | `GratuitousRideInput`, `shouldReduceGratuitousRideLiability` | `art1217_gratuitous_ride_all_branches_concrete`, `art1217_operating_vehicle_no_reduction`, `art1217_intentional_or_gross_negligence_bars_reduction`, `art1217_reduction_iff` |
 
 **建模边界：**现行交强险责任限额未收录于 `corpus/`，作为显式参数输入；交强险三分项限额拆算、商业险免赔条款审查、好意同乘具体减责比例裁量及未投保交强险时投保义务人责任由外部处理。
-## 《民法典》第1176、1198、1217条：自甘风险、安全保障义务与好意同乘（`CnLaw/Semantics/TortLiabilityBoundaries.lean`，第三阶段 v0.3 增量）
+## 《民法典》第1176、1198、1217条：自甘风险、安全保障义务与好意同乘（`CnLaw/Semantics/CivilCommercial/Tort/TortLiabilityBoundaries.lean`，第三阶段 v0.3 增量）
 
 本专题对《民法典》第一千一百七十六条、第一千一百九十八条、第一千二百一十七条作正面核验，不新增 `SEMANTIC_FAULTS`，不主张立法缺陷，也不提出修法方案。模型使用布尔标签表示已经外部认定的事实；“相应补充责任”“减轻”的具体比例、过错与因果关系、活动是否属于“具有一定风险的文体活动”、场所性质、机动车是否营运、搭乘是否无偿等，均由外部法律适用与证据认定提供。
 
@@ -2334,10 +2334,10 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 本专题不判断活动风险程度、故意/重大过失、因果关系、场所性质、营运/无偿属性及“相应”“减轻”的具体幅度；上述事实与裁量均由外部认定。原文以2020年5月28日通过、2021年1月1日起施行的《民法典》公布本为准，见[侵权责任编语料](../corpus/civil_code_tort.md)。
 ## 企业破产中的债务抵销
 
-按 2006 年《企业破产法》第 40 条，核对受理前是否负有债务、受理后是否取得他人债权，以及明知后负债、取债的两种情形。法定原因和破产申请一年前的原因分别检验；日期按公历，恰在周年界线的法律判断留作已核实输入。解释（二）第 41 条限定管理人主动抵销，第 42 条区分约定期限和收到通知起三个月。2025 年 1 月 31 日收到通知，未顺延时三个月对应 4 月 30 日。管理人起诉后的实体结果由法院决定，驳回抵销无效请求时效力回到通知到达日。第 43 条列出的未届期和标的不同，与第 46 条股东欠缴、抽逃出资等异议有不同后果。受理前已实际清偿的撤销及第 45 条特定优先权需依各自规则另查。 明知指在负债或取债时已知债务人不能清偿到期债务或已有破产申请。对债权人主张核验通知效力。管理人主动抵销须使债务人财产受益；受益已证时进入独立程序，后续效力另行认定。 [企业破产法](../corpus/enterprise_bankruptcy_law.md) · [破产法解释（二）](../corpus/bankruptcy_interp2.md) · [模型](../CnLaw/Semantics/InsolvencySetoff.lean)
+按 2006 年《企业破产法》第 40 条，核对受理前是否负有债务、受理后是否取得他人债权，以及明知后负债、取债的两种情形。法定原因和破产申请一年前的原因分别检验；日期按公历，恰在周年界线的法律判断留作已核实输入。解释（二）第 41 条限定管理人主动抵销，第 42 条区分约定期限和收到通知起三个月。2025 年 1 月 31 日收到通知，未顺延时三个月对应 4 月 30 日。管理人起诉后的实体结果由法院决定，驳回抵销无效请求时效力回到通知到达日。第 43 条列出的未届期和标的不同，与第 46 条股东欠缴、抽逃出资等异议有不同后果。受理前已实际清偿的撤销及第 45 条特定优先权需依各自规则另查。 明知指在负债或取债时已知债务人不能清偿到期债务或已有破产申请。对债权人主张核验通知效力。管理人主动抵销须使债务人财产受益；受益已证时进入独立程序，后续效力另行认定。 [企业破产法](../corpus/enterprise_bankruptcy_law.md) · [破产法解释（二）](../corpus/bankruptcy_interp2.md) · [模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Setoff.lean)
 ## 网购无理由退货的商品、通知和退款
 
-对生活消费的网购商品，《消费者权益保护法》第 25 条、暂行办法第 6–11、13、17、18、20 条和网络消费解释（一）第 2、3 条分别核验退货范围和两个期限。法定除外的商品仍可有商家自愿退货承诺。依性质排除退货的第 7 条商品须在该次购买中显著确认。必要拆封且商品完好可退，价值贬损程度有争议时待查。签收次日为第一日，发出通知和寄件分别记时。以连续日序号计，第 100 日签收、第 107 日通知，第 111 日商家收到完好退件，两个动作均核实在适用截止时刻以内，未顺延时第 118 日退回实际支付的 88 元仍在期限内。普通退回运费由消费者承担，另有约定从其约定。示例限单件现金实付；组合优惠、积分及原包邮条件另查。 办法第 11 条要求商家及时提供真实、准确的退货信息；消费者获得该信息后应及时退回商品。程序分别核对通知、寄件、商家签收的先后，“及时”仍须结合事实判断。 [消费者权益保护法](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [市场监管总局规章定本](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [网络消费解释（一）](../corpus/online_consumer_interp1.md) · [模型](../CnLaw/Semantics/OnlineReturns.lean)
+对生活消费的网购商品，《消费者权益保护法》第 25 条、暂行办法第 6–11、13、17、18、20 条和网络消费解释（一）第 2、3 条分别核验退货范围和两个期限。法定除外的商品仍可有商家自愿退货承诺。依性质排除退货的第 7 条商品须在该次购买中显著确认。必要拆封且商品完好可退，价值贬损程度有争议时待查。签收次日为第一日，发出通知和寄件分别记时。以连续日序号计，第 100 日签收、第 107 日通知，第 111 日商家收到完好退件，两个动作均核实在适用截止时刻以内，未顺延时第 118 日退回实际支付的 88 元仍在期限内。普通退回运费由消费者承担，另有约定从其约定。示例限单件现金实付；组合优惠、积分及原包邮条件另查。 办法第 11 条要求商家及时提供真实、准确的退货信息；消费者获得该信息后应及时退回商品。程序分别核对通知、寄件、商家签收的先后，“及时”仍须结合事实判断。 [消费者权益保护法](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [市场监管总局规章定本](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [网络消费解释（一）](../corpus/online_consumer_interp1.md) · [模型](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/OnlineReturns.lean)
 
 自 2024 年 7 月 1 日起施行的《消费者权益保护法实施条例》第 19 条要求显著标注并提示确认。第 25 条列举的四类法定除外分别核验。经营者援引商品性质例外时，须能证明消费者在本次购买中主动确认，默认勾选或通用条款均不能据此拒绝退货。对通知和退款，分别采用各自依法顺延后的末日及适用截止时刻。例中若两项期限分别顺延至第 109 和 120 日，且均核实 18 时截止，则恰在 18 时仍及时，18 时 01 分已迟，末日动作时刻缺证则待查。[国务院令第 778 号第 19 条](https://app.www.gov.cn/govdata/gov/202403/19/513111/article.html) · [《民法典》第 201、203 条](../corpus/civil_code_general.md)
 ## 建工解释（二）第10、23条：固定总价合同解除后的比例结算
@@ -2348,12 +2348,12 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第10条 | 固定总价合同已解除、已施工部分质量合格。当事人已有适用于该部分价款的约定（含补充协议），或者就该价款协商一致，分别标记。经查明既无约定、也不能协商一致的，由法院决定是否采用比例法。 | `art10`、`art10_substantive_barriers`、`art10_agreement_controls`、`art10_court_choice_required` |
 | 第10条比例计算 | 法院选用比例法后，录入已查明的合同固定总价和可比参考价。参照依据取合同订立时适用的工程所在地建设行政主管部门发布的计价标准、方法或工程建设领域相关规范。 | `art10_pricing_path`、`art10_pricing_evidence`、`art10_invalid_ratio_iff`、`priceByRatio_bounds`、`priceByRatio_boundary`、`priceByRatio_invalid_iff` |
 
-价款按「合同固定总价 × 已施工部分参考价 ÷ 全部工程参考价」计算为以分为单位的精确有理数，供后续结算使用。分母为零或已施工部分参考价超过全部参考价时，比例输入无效。参考总价固定时，已施工部分参考价增加、或合同固定总价增加，结果均不减。固定合同总价和已施工部分参考价时，参考总价增加，结果不增。质量、约定的效力和适用范围、计价口径及法院选择均由案件事实给出。 [条文原文](../corpus/construction_contract_interp2.md) · [Lean 模型](../CnLaw/Semantics/ConstructionTerminationPrice.lean)
+价款按「合同固定总价 × 已施工部分参考价 ÷ 全部工程参考价」计算为以分为单位的精确有理数，供后续结算使用。分母为零或已施工部分参考价超过全部参考价时，比例输入无效。参考总价固定时，已施工部分参考价增加、或合同固定总价增加，结果均不减。固定合同总价和已施工部分参考价时，参考总价增加，结果不增。质量、约定的效力和适用范围、计价口径及法院选择均由案件事实给出。 [条文原文](../corpus/construction_contract_interp2.md) · [Lean 模型](../CnLaw/Semantics/CivilCommercial/Contracts/ConstructionTerminationPrice.lean)
 ## 不当得利返还与利益已经不存在
 
 模型以《民法典》第 985 条的一般要件已经核定、三项例外均不适用为前提。依第 986 条，得利人不知道且不应当知道缺乏法律依据，且已取得的利益全部不存在时，免除返还义务。依第 987 条，得利人知道或应当知道时，受损失人可以请求返还利益并依法赔偿损失。模型分别输出返还和第 987 条赔偿的请求依据，利益是否确已不存在、返还方式及可赔损失由外部核定。[《民法典》第 985–987 条](https://www.court.gov.cn/zixun/xiangqing/233181.html)
 
-`exhausted_benefit_boundary` 固定利益全部不存在这一事实，仅改变知情认定，分别得出免除返还，以及具备第 987 条返还和损失赔偿的请求依据。`existing_benefit_pending_knowledge` 核验利益仍存且知情事实待查时，返还依据成立，损失赔偿路径仍待核验。全称定理覆盖这两项判断的已确认、已排除和待核状态。[Lean 模型](../CnLaw/Semantics/UnjustEnrichment.lean) · [认领 #387](https://github.com/lean-cn-law/lean-cn-law/issues/387)
+`exhausted_benefit_boundary` 固定利益全部不存在这一事实，仅改变知情认定，分别得出免除返还，以及具备第 987 条返还和损失赔偿的请求依据。`existing_benefit_pending_knowledge` 核验利益仍存且知情事实待查时，返还依据成立，损失赔偿路径仍待核验。全称定理覆盖这两项判断的已确认、已排除和待核状态。[Lean 模型](../CnLaw/Semantics/CivilCommercial/Contracts/UnjustEnrichment.lean) · [认领 #387](https://github.com/lean-cn-law/lean-cn-law/issues/387)
 ### 居民企业所得税年度汇算
 
 依据[国家税务总局公告2025年第1号](https://12366.chinatax.gov.cn/bzds/common/common01.html)采用的 A100000 行次与相关附表。具体政策依据、表式版本和适用限制见[年度汇算验收](domestic-annual-tax-acceptance.md)；下列形式化均位于 `CnLaw.Semantics.DomesticAnnualTaxPipeline`。
@@ -2368,23 +2368,23 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减第25、26行后的非负余额；超限返回错误，不截为零，不建模投资资格或投资抵扣结转。[税务总局 2025 年第 1 号公告附件](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5237968/content.html)
 ### 普通内销的价税拆分：增值税法第 7、16、17 条
 
-依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 7、16、17 条及[实施条例](https://szs.mof.gov.cn/zhengcefabu/202512/t20251230_3980881.htm)第 16 条。只核验境内普通交易、已确定的 6%、9%、13% 税率、人民币整数分及已确定的含税或不含税口径。含税收入与不含税销售额、销项税额守恒；整分拆分存在时唯一，不存在时不舍入。税率、合同口径和计税销售额组成的事实认定由外部核实；不处理差额扣除、外币、红字、混合税率或直接填主表。[Lean](../CnLaw/Semantics/VatGrossNet.lean)
+依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 7、16、17 条及[实施条例](https://szs.mof.gov.cn/zhengcefabu/202512/t20251230_3980881.htm)第 16 条。只核验境内普通交易、已确定的 6%、9%、13% 税率、人民币整数分及已确定的含税或不含税口径。含税收入与不含税销售额、销项税额守恒；整分拆分存在时唯一，不存在时不舍入。税率、合同口径和计税销售额组成的事实认定由外部核实；不处理差额扣除、外币、红字、混合税率或直接填主表。[Lean](../CnLaw/Semantics/Economic/Taxation/VatGrossNet.lean)
 ### 增值税法第 11 条、第 14 条第 2 款：简易计税法定基准
 
-[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)于 2026 年 1 月 1 日施行。模型对已经核定适用简易方法、非负人民币不含税销售额，复算 3% 的法定基准；精确单位为百分之一分，整分入口不舍入。不从第 9 条的小规模身份自动推出适用简易计税，也不计算第 23 条起征点、免税、[2026 年第 10 号公告](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)的限期减按征收，或实际预缴及应缴金额。不处理含税换算、负数调整和申报表栏次。[Lean](../CnLaw/Semantics/VatSimplifiedBaseline.lean) · `wholeFen_iff`、`noWholeFen_iff`、`baseline_add`
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)于 2026 年 1 月 1 日施行。模型对已经核定适用简易方法、非负人民币不含税销售额，复算 3% 的法定基准；精确单位为百分之一分，整分入口不舍入。不从第 9 条的小规模身份自动推出适用简易计税，也不计算第 23 条起征点、免税、[2026 年第 10 号公告](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)的限期减按征收，或实际预缴及应缴金额。不处理含税换算、负数调整和申报表栏次。[Lean](../CnLaw/Semantics/Economic/Taxation/VatSimplifiedBaseline.lean) · `wholeFen_iff`、`noWholeFen_iff`、`baseline_add`
 ### 普通内销货物的纳税义务日期：增值税法第 28 条第 1 款第 1 项
 
-[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 28 条第 1 款第 1 项、[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 39 条。仅处理已核实不适用特殊规则的一笔普通境内货物交易、全额口径。收款只接受交易过程中或完成后的合格全额实收；索款凭据日期取书面合同确定的付款日期，在核实无书面合同或合同未确定付款日期时取货物发出日。合格发票先于普通触发日时取开票日，同日为同一日期。证据不完整和未核实不存在的记录不作为缺省；排除交易前收款、分期、特殊预收、视同交易、进口、扣缴与更正。不计算申报期或期限。[Lean](../CnLaw/Semantics/VatGoodsTaxPoint.lean)
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 28 条第 1 款第 1 项、[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 39 条。仅处理已核实不适用特殊规则的一笔普通境内货物交易、全额口径。收款只接受交易过程中或完成后的合格全额实收；索款凭据日期取书面合同确定的付款日期，在核实无书面合同或合同未确定付款日期时取货物发出日。合格发票先于普通触发日时取开票日，同日为同一日期。证据不完整和未核实不存在的记录不作为缺省；排除交易前收款、分期、特殊预收、视同交易、进口、扣缴与更正。不计算申报期或期限。[Lean](../CnLaw/Semantics/Economic/Taxation/VatGoodsTaxPoint.lean)
 ### 小规模月度起征点与减按征收：增值税法第 23 条
 
-[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 23 条、[财政部和税务总局公告 2026 年第 10 号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)第一条和第三条第（三）项第 6 点、[税务总局公告 2026 年第 4 号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html)第一、四条。本模型要求 2026–2027 年同一个已核定为小规模且适用简易计税的纳税人的完整月份，只含符合减按条件的普通境内货物销售，无其他政策或调整，未全部或部分放弃这两项优惠。不含税月销售额不足 10 万元免税，达到则按符合条件的全额乘 1%。结果不自行舍入。季度、按次、不动产及土地使用权、预缴和其他情形不纳入；不替代资格或申报核定。[Lean](../CnLaw/Semantics/VatMonthlySmallPolicy.lean)
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 23 条、[财政部和税务总局公告 2026 年第 10 号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)第一条和第三条第（三）项第 6 点、[税务总局公告 2026 年第 4 号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html)第一、四条。本模型要求 2026–2027 年同一个已核定为小规模且适用简易计税的纳税人的完整月份，只含符合减按条件的普通境内货物销售，无其他政策或调整，未全部或部分放弃这两项优惠。不含税月销售额不足 10 万元免税，达到则按符合条件的全额乘 1%。结果不自行舍入。季度、按次、不动产及土地使用权、预缴和其他情形不纳入；不替代资格或申报核定。[Lean](../CnLaw/Semantics/Economic/Taxation/VatMonthlySmallPolicy.lean)
 ## 增值税月季归期及申报基准
 
-依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 30 条第 1、2、4 款及第 38 条和[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 43 条，仅接收 2026 年及以后已确定的境内纳税义务发生日、已由主管税务机关核定且适用的完整公历月或季。输出期间首尾及期满后第十五日的未顺延基准；不核定周期，不从发票等事实推断义务日，不处理海关、按次、十日或十五日周期、特殊过渡期间、节假日顺延及实际申报截止。 [Lean](../CnLaw/Semantics/VatFilingBaseline.lean)
+依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 30 条第 1、2、4 款及第 38 条和[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 43 条，仅接收 2026 年及以后已确定的境内纳税义务发生日、已由主管税务机关核定且适用的完整公历月或季。输出期间首尾及期满后第十五日的未顺延基准；不核定周期，不从发票等事实推断义务日，不处理海关、按次、十日或十五日周期、特殊过渡期间、节假日顺延及实际申报截止。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
 
 ## 事业单位处分跨年的考核与参评
 
-[《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023 年 11 月 6 日印发，第 45 条规定自发布之日起施行）第 2、4 至 7、43 条。[Lean 模型](../CnLaw/Semantics/InstitutionDiscipline.lean) · [#798](https://github.com/lean-cn-law/lean-cn-law/issues/798)
+[《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023 年 11 月 6 日印发，第 45 条规定自发布之日起施行）第 2、4 至 7、43 条。[Lean 模型](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionDiscipline.lean) · [#798](https://github.com/lean-cn-law/lean-cn-law/issues/798)
 
 限已确认适用本版的单项处分。任免机关、事业单位对从事管理的人员给予处分，实体规则转查《公职人员政务处分法》第二、三章，程序、申诉等仍适用本规定。以实际职责判断，不能仅凭专业技术岗位排除管理身份。开除自决定生效日起终止人事关系，模型只返回终止日（`management_route`、`dismissal_ends`）。
 
@@ -2409,11 +2409,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 验收例均假设法定事由已经确认。180 人企业拟裁 17 人不达门槛，拟裁 18 人恰达 10%，触发程序核验。201 人企业拟裁 19 人不达门槛，拟裁 20 人虽不足 10%，仍因达到绝对人数门槛而触发。其余程序条件均已满足时，提前 29 日说明不满足该款的时间条件，恰满 30 日满足。
 
-模型不确定人数统计口径、统计时点或期间起算事实。不达人数门槛不意味着可以直接单方解除劳动合同。即使本款程序核验通过，优先留用、再招用义务、第 42 条的解除限制、第 43 条的工会通知及经济补偿等仍须另查。劳部发〔1994〕447 号《企业经济性裁减人员规定》第 4 条可交叉核对程序顺序，其方案材料、当地经办要求及其他规则不纳入本次判定。这是规则核验，不登记缺陷。[人社部第 4 条文本](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611872422552.pdf) · [Lean 模块](../CnLaw/Semantics/EconomicLayoff.lean) · [认领 #326](https://github.com/lean-cn-law/lean-cn-law/issues/326)
+模型不确定人数统计口径、统计时点或期间起算事实。不达人数门槛不意味着可以直接单方解除劳动合同。即使本款程序核验通过，优先留用、再招用义务、第 42 条的解除限制、第 43 条的工会通知及经济补偿等仍须另查。劳部发〔1994〕447 号《企业经济性裁减人员规定》第 4 条可交叉核对程序顺序，其方案材料、当地经办要求及其他规则不纳入本次判定。这是规则核验，不登记缺陷。[人社部第 4 条文本](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611872422552.pdf) · [Lean 模块](../CnLaw/Semantics/Social/LaborContract/EconomicLayoff.lean) · [认领 #326](https://github.com/lean-cn-law/lean-cn-law/issues/326)
 
 ## 专项培训服务期违约金的剩余分摊上限
 
-核验企业为劳动者支付专项培训费用并进行专业技术培训后的约定服务期。采用《劳动合同法》2012 年修正本（修正决定自 2013 年 7 月 1 日起施行）及国务院令第 535 号《劳动合同法实施条例》（2008 年 9 月 18 日公布并施行）。不改语料，不认定个案时际适用、证据真实性或协议效力。[仓内劳动合同法](../corpus/labor_contract_law.md) · [官方修正本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193025/content.html) · [仓内实施条例](../corpus/labor_contract_law_impl.md) · [国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284) · [Lean 模块](../CnLaw/Semantics/TrainingServicePeriod.lean) · [认领 #340](https://github.com/lean-cn-law/lean-cn-law/issues/340)
+核验企业为劳动者支付专项培训费用并进行专业技术培训后的约定服务期。采用《劳动合同法》2012 年修正本（修正决定自 2013 年 7 月 1 日起施行）及国务院令第 535 号《劳动合同法实施条例》（2008 年 9 月 18 日公布并施行）。不改语料，不认定个案时际适用、证据真实性或协议效力。[仓内劳动合同法](../corpus/labor_contract_law.md) · [官方修正本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193025/content.html) · [仓内实施条例](../corpus/labor_contract_law_impl.md) · [国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284) · [Lean 模块](../CnLaw/Semantics/Social/LaborContract/TrainingServicePeriod.lean) · [认领 #340](https://github.com/lean-cn-law/lean-cn-law/issues/340)
 
 | 条款 | 核验规则 | Lean 接口与证明 |
 |---|---|---|
@@ -2422,7 +2422,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 《实施条例》第 26 条第 2 款第（1）至（5）项 | 用人单位因解除主张本项违约金，须核定解除合法且基于所列事由之一：严重违纪；严重失职或营私舞弊并造成重大损害；双重劳动关系严重影响完成本单位工作任务或经单位提出仍拒不改正；劳动者以欺诈、胁迫或乘人之危导致用人单位背离真实意思订立或变更合同；劳动者被依法追究刑事责任。第 39 条第（一）项试用期不符合录用条件不在五项中，不自动进入计算。其他事由（含协商解除）或有争议的分类待核。 | `Art26Ground.provision`、`provisions_pinned`、`employer_art26_same_caps` |
 | 《劳动合同法》第 22 条第 2 款 | 约定额不得超过合格培训费用，此项不以是否离职、履行时长或分摊口径为前提。已核定劳动者违反服务期约定，或属于上述五项依法解除之一，才进入请求金额核验。可请求的金额还不得超过约定额和未履行部分应分摊费用。约定额超过合格费用时单独标记，输出的数值仍只表示算术上界，不确认超限条款全部或部分有效。已查明没有约定违约金时，不支持本项请求。 | `checkAgreement`、`agreement_checks_iff`、`assess`、`trigger_needs_agreement`、`trigger_without_agreed_penalty`、`assessed_bounds`、`assessed_claim_iff` |
 
-仅在均匀分摊口径已经核定时计算。以同一单位计量服务期总量与已履行量，后者超过前者或总量为零时待核。设合格培训费为 `F`（分）、约定额为 `A`（分）、总期为 `T`、已履行为 `S`，则整数分的最大请求上界为 `min(A, ⌊F × (T − S) / T⌋)`。乘法后才除，等价于精确比较 `请求额 × T ≤ F × (T − S)`，不把向下取整主张为法律规定的结算规则。完全未履行时剩余费用为全额，履行完毕时为零，不足一分时没有正的整数分可请求。缺少约定额、费用、时长或核定分摊口径时待核，已查明存在阻却事由的无需等待金额证据。[定理与回归算例](../CnLaw/Semantics/TrainingServicePeriod.lean)
+仅在均匀分摊口径已经核定时计算。以同一单位计量服务期总量与已履行量，后者超过前者或总量为零时待核。设合格培训费为 `F`（分）、约定额为 `A`（分）、总期为 `T`、已履行为 `S`，则整数分的最大请求上界为 `min(A, ⌊F × (T − S) / T⌋)`。乘法后才除，等价于精确比较 `请求额 × T ≤ F × (T − S)`，不把向下取整主张为法律规定的结算规则。完全未履行时剩余费用为全额，履行完毕时为零，不足一分时没有正的整数分可请求。缺少约定额、费用、时长或核定分摊口径时待核，已查明存在阻却事由的无需等待金额证据。[定理与回归算例](../CnLaw/Semantics/Social/LaborContract/TrainingServicePeriod.lean)
 
 以合格培训费 24,000 元、服务期 36 个月、已履行 18 个月为例。确认均匀分摊且具备计算违约金的事由时，约定 20,000 元对应上限 12,000 元，约定 10,000 元对应上限 10,000 元。约定 25,000 元另会被标记为超过合格培训费，不能从数值上界反推协议效力。第 22 条第 3 款的正常工资调整、实施条例第 17 条关于合同期满后续延的规则不在计算范围。
 
@@ -2434,7 +2434,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 本节补齐第八节所列的第 14 条地区标准选择缺口，限于全日制月最低工资，不改动试用期或非全日制工资模型。复用[既有语料](../corpus/labor_contract_law_impl.md#L41)，对应国务院令第 535 号（2008 年 9 月 18 日公布并施行）。《最低工资规定》第 5 条区分全日制月标准与非全日制小时标准，第 7 条允许同一省级行政区域内的不同地区采用不同标准。模型不查询地方标准、不核算实际应付工资，也不处理第 14 条所列其他事项。[国家行政法规库第 14 条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284) · [《最低工资规定》第 5、7 条](https://fgw.sh.gov.cn/ys-laogong-1.5.2.2-h5/20240125/aec0ebbdd6ac4528a636db6eb39aabfb.html)
 
-[`CrossLocalMinimumWage`](../CnLaw/Semantics/CrossLocalMinimumWage.lean) 的 `article14` 指向既有骨架。调用方须先确认适用第 14 条；本模型不处理《劳动合同法》第 61 条跨地区劳务派遣的特别规则。将已核实的两地关系、标准和约定事实传给 `selectMonthlyMinimum`，未知项用 `none`，约定待核不等于已确认无约定。输入标准为同一适用期间的整数分/月，输出同时给出所选地区和金额。双方明确约定按注册地规定执行，且注册地标准严格高于履行地，才选择注册地。约定内容、成立与效力由外部核实，模型不额外要求书面形式。[《劳动合同法》第 61 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)
+[`CrossLocalMinimumWage`](../CnLaw/Semantics/Social/LaborContract/CrossLocalMinimumWage.lean) 的 `article14` 指向既有骨架。调用方须先确认适用第 14 条；本模型不处理《劳动合同法》第 61 条跨地区劳务派遣的特别规则。将已核实的两地关系、标准和约定事实传给 `selectMonthlyMinimum`，未知项用 `none`，约定待核不等于已确认无约定。输入标准为同一适用期间的整数分/月，输出同时给出所选地区和金额。双方明确约定按注册地规定执行，且注册地标准严格高于履行地，才选择注册地。约定内容、成立与效力由外部核实，模型不额外要求书面形式。[《劳动合同法》第 61 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)
 
 | 核验情形 | 证明定理 |
 |---|---|
@@ -2447,7 +2447,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 多重劳动关系下的工伤保险责任单位
 
-[《最高人民法院关于审理工伤保险行政案件若干问题的规定》](https://www.court.gov.cn/fabu/xiangqing/6775.html)（法释〔2014〕9号，2014 年 9 月 1 日起施行）第 3 条第 1 款第（一）项。[在库语料](../corpus/work_injury_admin_interp.md) · [Lean 模块](../CnLaw/Semantics/WorkInjuryMultipleEmployers.lean) 中的 `source_exists` 核验第 3 条路径 `[1, 1]`。
+[《最高人民法院关于审理工伤保险行政案件若干问题的规定》](https://www.court.gov.cn/fabu/xiangqing/6775.html)（法释〔2014〕9号，2014 年 9 月 1 日起施行）第 3 条第 1 款第（一）项。[在库语料](../corpus/work_injury_admin_interp.md) · [Lean 模块](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryMultipleEmployers.lean) 中的 `source_exists` 核验第 3 条路径 `[1, 1]`。
 
 - `responsible_iff` 刻画社会保险行政部门认定哪家单位承担工伤保险责任时法院应予支持。工伤事故已确认，事故时职工实际为乙工作，且与乙和至少一家其他单位同时存在已确认的劳动关系，才返回乙。单位编号仅表示身份。
 - `only_assigned_employer` 证明即使还有其他单位，也只返回乙，排除甲和共同归责。
@@ -2465,7 +2465,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 调用方按适用规则核定起算日、1 年的基准届满日，再将已过时间和耽误期间放在同一日坐标。区间左闭右开只是计日约定。模型不计算闰年日历，单位和直接申请的结果都只是日数比较。若适用休假日顺延规则，须按实际届满日另行核定，不把未扣除延误时的顺延日数预先计入 1 年基准。申请早于起算、区间倒置、延长或扣除待核定等情形不作期限判断。`direct_none_iff`、`direct_same_day`。本模型不判断管辖、受理、工伤认定或待遇费用。
 
-**验收。** 假定职工的 1 年基准届满日在第 366 日，已确认耽误区间为 `[10, 20)` 和 `[15, 25)`。两段各 10 日、重叠 5 日，只扣 15 日。第 381 日申请时计入 366 日，恰好未超期。第 382 日申请时计入 367 日，超期。`overlap_acceptance` 核对算例。`direct_boundary` 证明在任意有效 1 年基准下，已计入日数恰达基准且下一日不属扣除时，再晚一天即超期。[模型与定理](../CnLaw/Semantics/WorkInjuryFilingPeriod.lean) · [认领 #309](https://github.com/lean-cn-law/lean-cn-law/issues/309)
+**验收。** 假定职工的 1 年基准届满日在第 366 日，已确认耽误区间为 `[10, 20)` 和 `[15, 25)`。两段各 10 日、重叠 5 日，只扣 15 日。第 381 日申请时计入 366 日，恰好未超期。第 382 日申请时计入 367 日，超期。`overlap_acceptance` 核对算例。`direct_boundary` 证明在任意有效 1 年基准下，已计入日数恰达基准且下一日不属扣除时，再晚一天即超期。[模型与定理](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFilingPeriod.lean) · [认领 #309](https://github.com/lean-cn-law/lean-cn-law/issues/309)
 
 《工伤认定办法》第 4、5 条重述两条申请路径。《意见（二）》第 8 点补充了申请逾期中延误不计入的行政执行口径。《意见（三）》第 10 点规定了受理阶段劳动关系确认及有争议时告知通过仲裁、诉讼确认的程序，并不规定本例的重叠计日。本专题核验现行规则的算术实现，不登记立法缺陷。[工伤认定办法](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229575169955860.pdf) · [意见（二）](https://www.qingxin.gov.cn/bmxz/bm/qxqshbxjjglj/gzwj/zcwj/content/mpost_690124.html) · [意见（三）解读](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/zcjd/art/2026/art_defabad146024df39abb444fc207c06b.html)
 
@@ -2473,7 +2473,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [《上海市城乡居民基本养老保险办法》](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html)（沪府规〔2023〕18号，2023年12月30日印发，依第二十八条自2024年5月1日起实施，有效期至2029年4月30日）第七条规定“补助、资助金额不超过最高缴费档次标准。”第九条将具体标准留待另行公布。第十条要求将个人缴费、区政府缴费补贴、集体补助以及其他社会经济组织、公益慈善组织、个人提供的缴费资助全部记入个人账户。
 
-[模型](../CnLaw/Semantics/ShanghaiCollectiveCredit.lean)限已核定的普通按年缴费，同一参保人当年最多一笔集体补助，无其他资助。办理日须在有效期内。最高档、个人缴费及已核定的区政府缴费补贴以整数分外部给定，均须为正，所选档次不能高于最高档。不处理补缴、困难群体代缴、基础养老金或计息。参见[沪人社规〔2024〕4号第三部分、第四部分第（五）项及第六部分第（二）项](../corpus/shanghai_resident_pension_implementation.md)。
+[模型](../CnLaw/Semantics/Social/Pension/ShanghaiCollectiveCredit.lean)限已核定的普通按年缴费，同一参保人当年最多一笔集体补助，无其他资助。办理日须在有效期内。最高档、个人缴费及已核定的区政府缴费补贴以整数分外部给定，均须为正，所选档次不能高于最高档。不处理补缴、困难群体代缴、基础养老金或计息。参见[沪人社规〔2024〕4号第三部分、第四部分第（五）项及第六部分第（二）项](../corpus/shanghai_resident_pension_implementation.md)。
 
 满足上述前提后，补助超限可在办理前提示。限内正额补助须确认适用的定标程序（村集体补助须由村民会议或成员会议民主确定标准）及指定机构缴费手续，否则不作入账判断。零表示没有补助。上限只与补助比较，三项金额在计息前全额相加。不推断多笔额度或超限款项如何处置。
 
@@ -2483,7 +2483,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [沪人社规〔2024〕4号](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)第五部分第（五）项对应[固定语料](../corpus/shanghai_resident_pension_implementation.md#L55)的无条号路径 `[5, 5]`。第十三部分规定的有效期为 2024 年 5 月 1 日至 2029 年 4 月 30 日。`corpus_window` 核对首尾日及相邻两日。个案适用该版本、上海城乡居保身份和同日事件先后由外部核定。
 
-[Lean 模型](../CnLaw/Semantics/ShanghaiPensionResumption.lean)跟踪同一次服刑。`suspended_iff` 和 `community_excluded` 限定停发条件。领取养老金期间服刑的人员中，社区矫正对象不进入本项停发和恢复流程。其他停发事由另行判断。
+[Lean 模型](../CnLaw/Semantics/Social/Pension/ShanghaiPensionResumption.lean)跟踪同一次服刑。`suspended_iff` 和 `community_excluded` 限定停发条件。领取养老金期间服刑的人员中，社区矫正对象不进入本项停发和恢复流程。其他停发事由另行判断。
 
 服刑期满后，本人应携相关材料到经办机构办理申请。`completion_alone` 和 `before_review` 分别保留待申请、待审核状态。申请早于期满或审核早于申请时，模型提示日期矛盾。`reviewed_iff` 和 `next_month_exact` 证明经审核可恢复时，申请月前进一个自然月即为起发月。即使 12 月申请、次年 1 月审核，起发月仍为 1 月。模型不推断实际到账日、补发安排或停发的具体起始日。
 
@@ -2491,7 +2491,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [沪人社规〔2024〕4号](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)第十部分第（二）项（[固定语料](../corpus/shanghai_resident_pension_implementation.md#L121)，路径 `[10, 2]`）允许到达养老金领取年龄的参保人员申请转入。第十三部分规定的有效期为 2024 年 5 月 1 日至 2029 年 4 月 30 日，含首尾两日。第（一）项涉及转入职保并按原镇保标准计发，另行处理。
 
-[Lean 模型](../CnLaw/Semantics/ShanghaiTownPensionTransfer.lean)以参保、到龄、方向和依申请办妥转入为外部核定事实。`application_alone` 区分可申请与已转入。`none_iff` 和 `overlap` 限定计算范围，原镇保记录为空、同一制度内月份重复或两制月份重叠时均不计算，不据此判断申请能否获准。`credit_iff` 对同一时间轴上的已核定月份证明合并结果和原镇保养老统筹基金转移额。原镇保 96 个月与城乡居保 84 个月互不重叠，合计 180 个月（15 年），该基金转移 0 分。个人账户、领取资格和养老金数额另核。
+[Lean 模型](../CnLaw/Semantics/Social/Pension/ShanghaiTownPensionTransfer.lean)以参保、到龄、方向和依申请办妥转入为外部核定事实。`application_alone` 区分可申请与已转入。`none_iff` 和 `overlap` 限定计算范围，原镇保记录为空、同一制度内月份重复或两制月份重叠时均不计算，不据此判断申请能否获准。`credit_iff` 对同一时间轴上的已核定月份证明合并结果和原镇保养老统筹基金转移额。原镇保 96 个月与城乡居保 84 个月互不重叠，合计 180 个月（15 年），该基金转移 0 分。个人账户、领取资格和养老金数额另核。
 
 ## 上海城乡居民养老保险同档缴费的补贴边界
 
@@ -2499,11 +2499,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 《社会保险法》第 20、22 条提供筹资与城乡居民养老制度合并的法律依据。国发〔2014〕8 号第四部分第（一）、（三）项分别规定省级政府可增设缴费档次、确定缴费补贴具体标准和办法。沪府规〔2023〕18 号第 6、8 条分别规定自主选档和区政府缴费补贴，第 9 条规定具体标准报市政府批准后公布，第 27 条允许相关部门制定实施细则。补缴不补贴的直接依据是上海 4 号第四部分第（五）项，不能从国家缴费补贴下限直接推算补缴金额，也不能将上海的零补贴规则外推为全国规则。本试点不判断地方文件的合法性或效力位阶争议。截至 2026 年 12 月 11 日核对的上海人社政策问答分别印证办理时选档、补缴无补贴以及正常按年缴费的七档金额。[《社会保险法》](../corpus/social_insurance_law.md) · [国务院意见](https://rst.fujian.gov.cn/zw/zfxxgk/zcfg_63859/sjwj_63861/202411/t20241108_6563659.htm) · [上海市政府办法](https://www.shanghai.gov.cn/202402zfwj/20240221/425342e34f1c4da0a2e2df062d810e1f.html) · [补缴问答](https://rsj.sh.gov.cn/tjbbfcx_17559/20240207/t0035_1421158.html) · [缴费及补贴问答](https://rsj.sh.gov.cn/tjbbfcx_17559/20240611/t0035_1424612.html)
 
-`subsidyFen` 以已核定的上海普通城乡居保缴费、缴费类型和办理日期为前提，金额用整数分。同为 1,700 元有效档次，正常按年缴费补贴 450 元，补缴中断年度补贴 0 元。`same_tier_boundary` 将该差异推广到七个有效档次，`subsidy_none_iff` 和 `zero_subsidy_iff` 区分越域、过期、无效档次与合法的零补贴。此差异是明文政策区分，不登记为立法瑕疵或解释空白。模型不认定个人是否有权补缴或继续按年缴费，也不计算困难群体代缴、集体补助、养老金待遇或职工与居民养老保险互转。[Lean 模型](../CnLaw/Semantics/ShanghaiResidentPensionSubsidy.lean) · [认领 #321](https://github.com/lean-cn-law/lean-cn-law/issues/321)
+`subsidyFen` 以已核定的上海普通城乡居保缴费、缴费类型和办理日期为前提，金额用整数分。同为 1,700 元有效档次，正常按年缴费补贴 450 元，补缴中断年度补贴 0 元。`same_tier_boundary` 将该差异推广到七个有效档次，`subsidy_none_iff` 和 `zero_subsidy_iff` 区分越域、过期、无效档次与合法的零补贴。此差异是明文政策区分，不登记为立法瑕疵或解释空白。模型不认定个人是否有权补缴或继续按年缴费，也不计算困难群体代缴、集体补助、养老金待遇或职工与居民养老保险互转。[Lean 模型](../CnLaw/Semantics/Social/Pension/ShanghaiResidentPensionSubsidy.lean) · [认领 #321](https://github.com/lean-cn-law/lean-cn-law/issues/321)
 
 ## 个人养老金跨行换户的额度守恒
 
-[《个人养老金实施办法》](https://app.www.gov.cn/govdata/gov/202211/06/493994/article.html)（人社部发〔2022〕70号）按第五十一条自2022年10月26日印发之日起施行。[语料](../corpus/personal_pension_measures.md)收录第一章至第五十一条。[模型](../CnLaw/Semantics/PersonalPensionTransfer.lean)按分计算，限定同一参加人、同一自然年度和本版上限。
+[《个人养老金实施办法》](https://app.www.gov.cn/govdata/gov/202211/06/493994/article.html)（人社部发〔2022〕70号）按第五十一条自2022年10月26日印发之日起施行。[语料](../corpus/personal_pension_measures.md)收录第一章至第五十一条。[模型](../CnLaw/Semantics/Social/Pension/PersonalPensionTransfer.lean)按分计算，限定同一参加人、同一自然年度和本版上限。
 
 | 条款 | 核验内容 | Lean 定理 |
 |---|---|---|
@@ -2518,7 +2518,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [国发〔2014〕8 号](https://www.mof.gov.cn/gp/xxgkml/shbzs/201402/t20140226_2512269.htm)第五部分和[沪府规〔2023〕18 号](https://www.shanghai.gov.cn/202402zfwj/20240221/425342e34f1c4da0a2e2df062d810e1f.html)第 10 条规定个人账户储存额按国家规定计息，后者第 27 条授权有关部门制定实施细则。次月起息和进位直接依据上海市行政规范性文件[沪人社规〔2024〕4 号](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)第六部分第（三）项（[语料路径 `[6, 3]`](../corpus/shanghai_resident_pension_implementation.md#L65)）。该文件于 2024 年 3 月 20 日印发，第十三部分规定有效期为 2024 年 5 月 1 日至 2029 年 4 月 30 日，含首尾两日。
 
-[单笔模型](../CnLaw/Semantics/ShanghaiResidentPensionInterest.lean)限已核定的上海城乡居保当年缴费，假设账户无其他余额、补贴或收支，缴费留存至年末。市人社局会同市财政局逐年制定记账利率。输入年利率须能以百万分之一为单位精确表示。`next_month` 以记账月 m（1 至 12）确定当年计息月数 12 − m，1 月计 11 个月，12 月计 0 个月。利息为本金乘年利率再乘计息月数除以 12，存满全年则适用全年利率。模型保留分以下精度，最后对本息合计一次向上取整至角，整角不变（`rounding_least`）。这是对中间精度的建模选择，不能逐笔进位后相加。
+[单笔模型](../CnLaw/Semantics/Social/Pension/ShanghaiResidentPensionInterest.lean)限已核定的上海城乡居保当年缴费，假设账户无其他余额、补贴或收支，缴费留存至年末。市人社局会同市财政局逐年制定记账利率。输入年利率须能以百万分之一为单位精确表示。`next_month` 以记账月 m（1 至 12）确定当年计息月数 12 − m，1 月计 11 个月，12 月计 0 个月。利息为本金乘年利率再乘计息月数除以 12，存满全年则适用全年利率。模型保留分以下精度，最后对本息合计一次向上取整至角，整角不变（`rounding_least`）。这是对中间精度的建模选择，不能逐笔进位后相加。
 
 `pending_iff` 区分待核和零息。缺少任一事实、未确认适用上海制度、月份无效、缴费为零或版本未覆盖从记账月到年末的期间均返回 `none`。2029 年前四个月记账仍需核对后续规则。假设 9 月记账 800 元，年利率 3.01%，10 至 12 月利息为 6.02 元，本息 806.02 元进至 806.10 元。该利率仅供演算。[Issue #538](https://github.com/lean-cn-law/lean-cn-law/issues/538)
 
@@ -2526,7 +2526,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [人社部发〔2025〕39号](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html)第一条第（五）项、第三条及第七条（2025年7月13日署发，9月1日起实施）。[语料](../corpus/personal_pension_withdrawal_notice.md#L25)首段路径为 `[1, 5]`。
 
-[模型](../CnLaw/Semantics/PersonalPensionUnemployment.lean)接收参加人按申请日核定的领金记录，从近到远每月一位，停领月也占一位。月份划分、补发归属和去重由经办核实。记录未核实或不足24个月时，模型保留待核状态（`needs_review_iff`）。通知实施前的申请另列（`before_effective_day`）。
+[模型](../CnLaw/Semantics/Social/Pension/PersonalPensionUnemployment.lean)接收参加人按申请日核定的领金记录，从近到远每月一位，停领月也占一位。月份划分、补发归属和去重由经办核实。记录未核实或不足24个月时，模型保留待核状态（`needs_review_iff`）。通知实施前的申请另列（`before_effective_day`）。
 
 `verified_window` 证明申请日前两年内至少12个月领取失业保险金即满足本项，更早记录不影响判断。`separated_periods` 证明任意停领间隔两侧的领金月数相加。`one_month_boundary` 证明其余23个月已领11个月时，剩下一个月是否领金恰好决定本项是否达标。
 
@@ -2536,7 +2536,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [银保监规〔2022〕16号](https://www.ssf.gov.cn/portal/rootfiles/2023/01/06/1674645067833569-1674645067856452.pdf#page=11)（2022年11月17日印发，所附暂行办法第62条规定自印发之日起施行）第27条另及无社保卡情形，要求银行审查并符合有关规定，产品赎回等按继承人要求办理。第28条列明换户并转移完成、达到领取条件且领完并完成个税代扣代缴，以及其他规定情形。身故本身不能证明换户。第26条假名或虚假代理开户另行处理。[人社部发〔2025〕39号](../corpus/personal_pension_withdrawal_notice.md)（2025年9月1日起实施）第一、二、三部分重申死亡可继承，已购产品适用产品规则，参加人一般领取另有核验和划款程序。
 
-[Lean 模型](../CnLaw/Semantics/PersonalPensionInheritance.lean)的 `closure_iff` 分别核验第16条的转移完成和领取完毕。按同一业务、同一结算口径，以分对照原现金和产品权益各自的应办与已办金额，赎回款不重复计算。路径依据、税务等手续及账面外未结权益（含零估值产品）由外部核实。路径不明、原总额为零或任一类超额均待核，不能仅凭当前余额为零推定办结。少一分或其余条件未满足均暂缓。模型不认定继承人、分配份额或决定产品如何变现。
+[Lean 模型](../CnLaw/Semantics/Social/Pension/PersonalPensionInheritance.lean)的 `closure_iff` 分别核验第16条的转移完成和领取完毕。按同一业务、同一结算口径，以分对照原现金和产品权益各自的应办与已办金额，赎回款不重复计算。路径依据、税务等手续及账面外未结权益（含零估值产品）由外部核实。路径不明、原总额为零或任一类超额均待核，不能仅凭当前余额为零推定办结。少一分或其余条件未满足均暂缓。模型不认定继承人、分配份额或决定产品如何变现。
 
 验收例中，继承人已确定，社保卡因身故注销，银行审查通过。现金2万元已转至继承人指定账户，3万元产品尚未转移，`cash_only_pending` 证明此时不能按转移完成销户。剩余权益依法全部转移且其余条件已核实时，银行注销该资金账户。
 
@@ -2552,7 +2552,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 例如，符合上述条件的城乡居民基本养老保险参保劳动者原无两户，按证明路径完成开户并绑定至平台账户7，通过核验。若已有平台账户7和一个资金账户，即使核验了7，并开第二户仍不通过。标识7可换成任意标识（`resident_boundary`）。
 
-`conforms` 只检查同一申请的关键事件及其顺序，开户与绑定可在同一笔业务中完成。材料核对不替代平台核验，已报送但尚未开户不算完成。账户可经全国统一线上入口或银行渠道在平台开立，其他销售机构可经银行协助。模型不区分柜面与电子渠道，不处理指定、跨行变更或领取，也不推断银行必须受理或认定立法缺陷。[Lean 模型](../CnLaw/Semantics/PersonalPensionOpening.lean) · [认领 #774](https://github.com/lean-cn-law/lean-cn-law/issues/774)
+`conforms` 只检查同一申请的关键事件及其顺序，开户与绑定可在同一笔业务中完成。材料核对不替代平台核验，已报送但尚未开户不算完成。账户可经全国统一线上入口或银行渠道在平台开立，其他销售机构可经银行协助。模型不区分柜面与电子渠道，不处理指定、跨行变更或领取，也不推断银行必须受理或认定立法缺陷。[Lean 模型](../CnLaw/Semantics/Social/Pension/PersonalPensionOpening.lean) · [认领 #774](https://github.com/lean-cn-law/lean-cn-law/issues/774)
 
 ## 个人养老金医保费用领取事由
 
@@ -2565,7 +2565,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **事实边界。** 模型接收适用省、自治区或直辖市已经核定的统计基准，以及已查全去重、经办口径已核定可纳入同一次累计的账单。不同人员的支出能否合并若未核实，账单集合仍为待核输入。模型验证基准年份与申请年份相差一年，但不确定跨省情形应采用哪一省的标准，也不从原始发票推断目录归类、人员关系或报销结算。日期按公历回推12个月同日，计入起日而不计入申请日。申请日为2月29日、上年无同日时返回待核，不自行选定替代截点。已知不合口径的记录即使缺少金额也不计入，可能计入的记录缺少关键事实则返回待核。
 
-**验收。** 假定适用省级基准为40,000元（4,000,000分）。合规目录内自付为4,000,000分时本项未触发，增至4,000,001分才触发。若目录内为3,999,999分，另有2分目录外费用，即使合计超过基准，本项仍未触发。这是明示门槛的规则核验，不新增立法缺陷，不判断失业保险、低保等其他领取事由或申请是否获准。 [Lean 模型和算例](../CnLaw/Semantics/PersonalPensionMedicalExpenses.lean) · [认领 #319](https://github.com/lean-cn-law/lean-cn-law/issues/319)
+**验收。** 假定适用省级基准为40,000元（4,000,000分）。合规目录内自付为4,000,000分时本项未触发，增至4,000,001分才触发。若目录内为3,999,999分，另有2分目录外费用，即使合计超过基准，本项仍未触发。这是明示门槛的规则核验，不新增立法缺陷，不判断失业保险、低保等其他领取事由或申请是否获准。 [Lean 模型和算例](../CnLaw/Semantics/Social/Pension/PersonalPensionMedicalExpenses.lean) · [认领 #319](https://github.com/lean-cn-law/lean-cn-law/issues/319)
 
 ## 共同劳动争议的代表人数与处分授权
 
@@ -2573,11 +2573,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [《劳动人事争议仲裁办案规则》](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html)（人社部令第 33 号，2017-07-01 施行）第 62 条第 1 款另将履行集体合同争议纳入本节。任一事由成立即可确认范围。第 2 款下，`sectionRestrictions` 区分符合第 56 条第 1 款条件与实际采用简易处理，二者均确认时免受本节限制。未核实是否简易处理或简易处理依据存疑时待核。
 
-仅在适用本节限制的共同请求仲裁中，`slate_iff` 核验第 63 条第 1 款的三至五名代表。推举资格成立但代表人数未知时待核。第 2 款的工会或代表申请仲裁路径另行判断。对代表关系已确认的特定当事人，通常仲裁行为对其发生效力。变更、放弃仲裁请求、承认对方仲裁请求或和解须逐项核对本人同意。行为或所需同意不明时待核。`disposition_requires_consent` 只判断该项授权。 [Lean](../CnLaw/Semantics/LaborDisputeRepresentatives.lean)
+仅在适用本节限制的共同请求仲裁中，`slate_iff` 核验第 63 条第 1 款的三至五名代表。推举资格成立但代表人数未知时待核。第 2 款的工会或代表申请仲裁路径另行判断。对代表关系已确认的特定当事人，通常仲裁行为对其发生效力。变更、放弃仲裁请求、承认对方仲裁请求或和解须逐项核对本人同意。行为或所需同意不明时待核。`disposition_requires_consent` 只判断该项授权。 [Lean](../CnLaw/Semantics/Procedural/LaborArbitration/LaborDisputeRepresentatives.lean)
 
 ## 劳动仲裁审限与重新起算
 
-[《劳动争议调解仲裁法》](../corpus/labor_arbitration_law.md)第 43 条第 1 款（2008 年 5 月 1 日起施行）与[《劳动人事争议仲裁办案规则》](../corpus/labor_arbitration_case_rules.md)第 45、46 条（人社部令第 33 号，2017 年 7 月 1 日起施行）。[法律原文](https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml) · [规章原文](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [Lean 模型](../CnLaw/Semantics/LaborArbitrationPeriod.lean) · [认领 #511](https://github.com/lean-cn-law/lean-cn-law/issues/511)
+[《劳动争议调解仲裁法》](../corpus/labor_arbitration_law.md)第 43 条第 1 款（2008 年 5 月 1 日起施行）与[《劳动人事争议仲裁办案规则》](../corpus/labor_arbitration_case_rules.md)第 45、46 条（人社部令第 33 号，2017 年 7 月 1 日起施行）。[法律原文](https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml) · [规章原文](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [Lean 模型](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationPeriod.lean) · [认领 #511](https://github.com/lean-cn-law/lean-cn-law/issues/511)
 
 - 第 43 条第 1 款、第 45 条。仲裁委员会受理申请之日起普通审限为 45 日。案情复杂需要延期时，法律规定主任批准，办案规则明确由主任或其委托的仲裁院负责人书面批准，并书面通知当事人。`limit` 仅计本期间手续齐备的实际延长日数（1 至 15 日）。`limit_bounds`、`maximum_extension` 和 `deadline_boundary` 核验单期上限 60 日、届满当日及次日。
 - 第 46 条第（一）（三）至（五）项。`Restart` 分别以仲裁庭决定追加当事人或第三人、受理增加或变更的请求、合并处理时受理反申请、接受移送之日为界。`restart_counted` 只计新期间日数。仅提出请求或反申请、反申请另案处理时，原案按 `continuing_counted` 累计。
@@ -2587,7 +2587,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 劳动支付令督促程序终结后的直接起诉
 
-[劳动争议解释（一）](../corpus/labor_dispute_interp1.md)（法释〔2020〕26号，2021 年 1 月 1 日起施行）第 13 条第 2、3 款以法院裁定终结督促程序、劳动者随后直接起诉为共同前提。[Lean 模型](../CnLaw/Semantics/LaborPaymentOrder.lean)按劳动者实际申请支付令的依据分流。
+[劳动争议解释（一）](../corpus/labor_dispute_interp1.md)（法释〔2020〕26号，2021 年 1 月 1 日起施行）第 13 条第 2、3 款以法院裁定终结督促程序、劳动者随后直接起诉为共同前提。[Lean 模型](../CnLaw/Semantics/Social/LaborDisputes/LaborPaymentOrder.lean)按劳动者实际申请支付令的依据分流。
 
 | 申请依据 | 起诉依据与法院处理 | 充要条件 |
 |---|---|---|
@@ -2604,19 +2604,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 仲裁庭可决定不予先予执行。若裁决先予执行，则移送人民法院执行（`discretion_iff`）。模型不判断法院执行结果。
 - 第三款。劳动者申请时可以不提供担保（`security_iff`）。不能据此推断其他申请人必须提供担保。
 
-[Lean 模型](../CnLaw/Semantics/LaborAdvanceExecution.lean)用正整数分记录追索额，正数是输入约定。第 47 条的终局裁决金额门槛不参与判断（`amount_irrelevant`）。
+[Lean 模型](../CnLaw/Semantics/Procedural/LaborArbitration/LaborAdvanceExecution.lean)用正整数分记录追索额，正数是输入约定。第 47 条的终局裁决金额门槛不参与判断（`amount_irrelevant`）。
 
 ## 工资欠条与直接起诉
 
 [最高人民法院关于审理劳动争议案件适用法律问题的解释（一）第十五条](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2021 年 1 月 1 日起施行）与[仓库语料](../corpus/labor_dispute_interp1.md#L101)正文逐字一致。
 
-[LaborDispute.WageIOU.route](../CnLaw/Semantics/LaborDispute.lean) 限于劳动者直接起诉追索欠薪。调用者核定劳动者是否以用人单位的工资欠条为证据，并列出诉请涉及的全部劳动关系其他争议。证据条件成立且列表为空时，视为拖欠劳动报酬争议，法院按照普通民事纠纷受理。确认劳动关系请求出现在列表任何位置都排除本条路径。
+[LaborDispute.WageIOU.route](../CnLaw/Semantics/Social/LaborDisputes/LaborDispute.lean) 限于劳动者直接起诉追索欠薪。调用者核定劳动者是否以用人单位的工资欠条为证据，并列出诉请涉及的全部劳动关系其他争议。证据条件成立且列表为空时，视为拖欠劳动报酬争议，法院按照普通民事纠纷受理。确认劳动关系请求出现在列表任何位置都排除本条路径。
 
 `accept_iff` 和 `outside_iff` 分别刻画两个分支。`amount_independent` 证明在模型所取的正整数分范围内，追索额不影响分流。模型不认定欠条真伪、个案时际适用或实体给付责任，也不从 `outsideArticle15` 推出必须先仲裁。
 
 ## 劳动仲裁不到庭与中途退庭
 
-[《中华人民共和国劳动争议调解仲裁法》](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml)（2007 年 12 月 29 日公布，2008 年 5 月 1 日施行）第 35、36 条与[《劳动人事争议仲裁办案规则》](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)（人社部令第 33 号，2017 年 7 月 1 日施行并取代第 2 号令）第 38、39、59 条共同限定[本模型](../CnLaw/Semantics/LaborArbitrationAttendance.lean)的适用范围。限两者共同适用、仍应开庭的同一请求。是否延期、送达事实、正当理由和仲裁庭同意均须另行认定。
+[《中华人民共和国劳动争议调解仲裁法》](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml)（2007 年 12 月 29 日公布，2008 年 5 月 1 日施行）第 35、36 条与[《劳动人事争议仲裁办案规则》](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)（人社部令第 33 号，2017 年 7 月 1 日施行并取代第 2 号令）第 38、39、59 条共同限定[本模型](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationAttendance.lean)的适用范围。限两者共同适用、仍应开庭的同一请求。是否延期、送达事实、正当理由和仲裁庭同意均须另行认定。
 
 - 第 36 条第 1、2 款分别对应 `withdrawal_iff` 和 `default_iff`。逐方检查收到书面开庭通知后无正当理由拒不到庭或未经仲裁庭同意中途退庭的情形。申请人一侧可以视为撤回仲裁申请，被申请人一侧可以缺席裁决。正常出庭、有正当理由未到庭或经同意退庭均不触发该方措施（`attendance_bar`）。
 - 未收到书面通知时，两种行为均不足以触发相应措施。简易处理案件以简便方式送达书面开庭通知时，按规则第 59 条第 2 款的“或者”逐项检查。未经当事人确认或缺少其他收悉证据，任一情形均阻却相应措施（`notice_bar`）。模型不判定电话等方式是否满足书面要求。
@@ -2624,7 +2624,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 劳动仲裁裁决后的起诉与撤销申请
 
-双方同日收到第 47 条终局裁决书，劳动者未起诉。到第 20 日，劳动者的通常起诉期已过。单位有证据证明仲裁委无管辖权，仍可向仲裁委所在地中院申请撤销。若法院裁定撤销，双方各自收到撤销裁定书后，又有 15 日可就该劳动争议事项起诉。[模型](../CnLaw/Semantics/LaborAwardRemedies.lean)中的 `asymmetric_interval_iff` 将同日收件时的差异精确到第 16 至 30 日及证据条件，`day_twenty` 和 `new_suit_window` 分别核验上述两步。
+双方同日收到第 47 条终局裁决书，劳动者未起诉。到第 20 日，劳动者的通常起诉期已过。单位有证据证明仲裁委无管辖权，仍可向仲裁委所在地中院申请撤销。若法院裁定撤销，双方各自收到撤销裁定书后，又有 15 日可就该劳动争议事项起诉。[模型](../CnLaw/Semantics/Procedural/LaborArbitration/LaborAwardRemedies.lean)中的 `asymmetric_interval_iff` 将同日收件时的差异精确到第 16 至 30 日及证据条件，`day_twenty` 和 `new_suit_window` 分别核验上述两步。
 
 | 依据 | 谁能采取什么行动 | 收件人及起算文书 |
 |---|---|---|
@@ -2643,7 +2643,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 劳动仲裁终局裁决的执行与撤销并行
 
-[最高人民法院关于审理劳动争议案件适用法律问题的解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2021 年 1 月 1 日施行）第 25 条对应 [LaborAwardEnforcement](../CnLaw/Semantics/LaborAwardEnforcement.lean)。[解释（二）](https://www.court.gov.cn/zixun/xiangqing/472691.html)第 21 条自 2025 年 9 月 1 日废止解释（一）第 32 条第 1 款，未废止第 25 条。
+[最高人民法院关于审理劳动争议案件适用法律问题的解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2021 年 1 月 1 日施行）第 25 条对应 [LaborAwardEnforcement](../CnLaw/Semantics/Procedural/LaborArbitration/LaborAwardEnforcement.lean)。[解释（二）](https://www.court.gov.cn/zixun/xiangqing/472691.html)第 21 条自 2025 年 9 月 1 日废止解释（一）第 32 条第 1 款，未废止第 25 条。
 
 1. 第 1 款。对同一劳动争议仲裁终局裁决，劳动者向法院申请执行，单位向仲裁机构所在地中院申请撤销。两项申请并存时，法院应裁定中止执行。缺少任一条件，`orders` 返回空表，表示本模型不作判断。
 2. 第 2 款。中止后，单位撤回撤销申请或申请被驳回，法院应裁定恢复执行。裁决被撤销，法院应裁定终结执行。
@@ -2661,7 +2661,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第四条第二款、第一条第（二）至（六）项 | 其他事由领取后，向本人个人养老金资金账户实际再缴费即恢复缴存。零分表示未缴，一分已触发。 | `reset_iff`、`zero_unchanged`、`one_fen` |
 | 第三条、第四条第二款 | 缴存期间继续缴费不恢复领取。重新达到条件并核实通过后才能恢复领取，事由可以不同。待核与确认无事由分开记录。 | `saving_contribution`、`reentry_iff`、`no_carry_over`、`allowance_example` |
 
-原领取依据和新申请核实结果均由经办环节提供。模型限于通知实施后的状态变更，不判断能否受理缴费、未再缴时后续款项如何支付或资金划转。此处仅核验明文规则。[语料](../corpus/personal_pension_withdrawal_notice.md) · [Lean 模型](../CnLaw/Semantics/PersonalPensionRecontribution.lean) · [认领 #570](https://github.com/lean-cn-law/lean-cn-law/issues/570)
+原领取依据和新申请核实结果均由经办环节提供。模型限于通知实施后的状态变更，不判断能否受理缴费、未再缴时后续款项如何支付或资金划转。此处仅核验明文规则。[语料](../corpus/personal_pension_withdrawal_notice.md) · [Lean 模型](../CnLaw/Semantics/Social/Pension/PersonalPensionRecontribution.lean) · [认领 #570](https://github.com/lean-cn-law/lean-cn-law/issues/570)
 
 ## 三人劳动仲裁庭的裁决与异议记录
 
@@ -2676,7 +2676,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 第45条明确要求记录少数仲裁员的不同意见。三人各持一说时，后句确定裁决依据，模型对这种情形下的具体记载范围不作判断，也不推定免记。依第46条，赞同裁决者应签名，仲裁委员会仍须盖章。签名选择仅针对裁决书，模型不判断文书效力。
 
-[Lean 证明](../CnLaw/Semantics/LaborArbitrationPanel.lean)覆盖任意两席一致、全体一致、三说并立、逐席签名以及多数主张零分或一分的边界。[认领 #727](https://github.com/lean-cn-law/lean-cn-law/issues/727)
+[Lean 证明](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationPanel.lean)覆盖任意两席一致、全体一致、三说并立、逐席签名以及多数主张零分或一分的边界。[认领 #727](https://github.com/lean-cn-law/lean-cn-law/issues/727)
 
 ## 劳动仲裁终局裁决的单项金额门槛
 
@@ -2687,7 +2687,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 调解仲裁法第 47 条第（一）项、办案规则第 50 条第 1 款 | 对劳动者依法追索且已归类的劳动报酬、工伤医疗费、经济补偿或赔偿金，以**裁决确定数额**而非申请数额比较 `单项金额 ≤ 12 × 当地月最低工资标准`。各项按整数分独立比较。 | `AwardKind`、`itemWithinCap`、`item_within_iff`、`item_above_iff`、`at_cap_and_one_fen_above` |
 | 办案规则第 50 条第 1 款的数项情形 | 所有纳入核验的事项均不超限，即满足全项终局金额条件，合计数额不参与判定。有一项超限时，不能判为全项均满足，也不改变其他项的金额判定。 | `allItemsWithinCap`、`group_within_iff`、`group_above_iff`、`sum_above_but_items_within` |
 
-月最低工资标准为 2,000 元，单项门槛为 24,000 元。工资裁决 24,000 元和经济补偿裁决 18,000 元分别达标，合计 42,000 元仍符合全项终局金额条件。若工资或其他单项为 24,000.01 元或 24,001 元，该项超限。零工资基准或空的事项列表返回 `none`，不是非终局结论。已认定的零金额仅就算术而言落在门槛内，模型不从驳回请求推导裁决类型。 [Lean 模型与验收定理](../CnLaw/Semantics/LaborArbitrationFinality.lean) · [认领 #337](https://github.com/lean-cn-law/lean-cn-law/issues/337)
+月最低工资标准为 2,000 元，单项门槛为 24,000 元。工资裁决 24,000 元和经济补偿裁决 18,000 元分别达标，合计 42,000 元仍符合全项终局金额条件。若工资或其他单项为 24,000.01 元或 24,001 元，该项超限。零工资基准或空的事项列表返回 `none`，不是非终局结论。已认定的零金额仅就算术而言落在门槛内，模型不从驳回请求推导裁决类型。 [Lean 模型与验收定理](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationFinality.lean) · [认领 #337](https://github.com/lean-cn-law/lean-cn-law/issues/337)
 
 模型不涵盖用人单位向劳动者追索赔偿，不划分裁决事项，不认定请求类别、适用的当地最低工资标准或第 47 条第（二）项，也不判断仲裁时效、裁决书类型或救济。办案规则第 50 条第 4 款规定终局与非终局事项并存时分别制书并告知救济权利。人社部、最高法衔接意见（一）第 10 条列举适用单项阈值的事项，第 11 条规定涉及确认劳动关系的同一案件作非终局裁决，第 12 条处理不涉及确认劳动关系且分别制书时的受理。《劳动争议司法解释（一）》第 19 条针对裁决书未标明类型且各项均不超限的情形，第 20 条针对终局和非终局事项已经写在同一裁决且当事人不服起诉的情形，法院按非终局裁决处理。程序上如何处理与各项金额应否合计是两个问题。此项是规则核验，不登记缺陷或修法建议。 [衔接意见（一）](https://www.court.gov.cn/zixun/xiangqing/347641.html) · [司法解释（一）语料](../corpus/labor_dispute_interp1.md) · [最高法原文](https://www.court.gov.cn/zixun/xiangqing/282121.html)
 
@@ -2699,11 +2699,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - `ineffective_iff` 与 `effective_iff` 分别刻画起诉者和未起诉者的效力。对未起诉者，模型另要求本人相关起诉期限均已届满且用人单位未就其部分起诉。这是保守核验前提，不是第 17 条明文。期限和起诉合法性由外部核实。
 - `pending_iff` 覆盖范围外或关键事实不足的情形。`mustAccept_iff` 与 `acceptance_pending_iff` 仅在对本人已生效且本人申请执行时给出应当受理，其余返回 `none`，不推断不予受理。
 
-甲、乙、丙收到同一份仲裁裁决，仅甲在法定期限内依法起诉。其他相关起诉期限均已届满，用人单位也未起诉。裁决对甲不发生法律效力，对乙、丙发生法律效力。乙、丙申请执行时，人民法院应当受理。受理申请不保证执行到位。 [three_workers_example](../CnLaw/Semantics/LaborAwardEffect.lean) · [语料](../corpus/labor_dispute_interp1.md) · [最高法原文](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [认领 #518](https://github.com/lean-cn-law/lean-cn-law/issues/518)
+甲、乙、丙收到同一份仲裁裁决，仅甲在法定期限内依法起诉。其他相关起诉期限均已届满，用人单位也未起诉。裁决对甲不发生法律效力，对乙、丙发生法律效力。乙、丙申请执行时，人民法院应当受理。受理申请不保证执行到位。 [three_workers_example](../CnLaw/Semantics/Procedural/LaborArbitration/LaborAwardEffect.lean) · [语料](../corpus/labor_dispute_interp1.md) · [最高法原文](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [认领 #518](https://github.com/lean-cn-law/lean-cn-law/issues/518)
 
 ## 项目工资资金的执行限制
 
-[《保障农民工工资支付条例》第33条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449)（国务院令第724号，2019年12月30日公布，2020年5月1日起施行）对应 [WageFundProtection](../CnLaw/Semantics/WageFundProtection.lean)。对查封、冻结、划拨，`prohibition_iff` 证明禁令成立的充要条件为该笔资金属于受保护的农民工工资专用账户资金或工资保证金、无法律另有规定，且目的并非支付为本项目提供劳动的农民工工资。即使用人单位相同，也按该笔工资对应的实际劳动项目判断。
+[《保障农民工工资支付条例》第33条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449)（国务院令第724号，2019年12月30日公布，2020年5月1日起施行）对应 [WageFundProtection](../CnLaw/Semantics/Social/WagePayment/WageFundProtection.lean)。对查封、冻结、划拨，`prohibition_iff` 证明禁令成立的充要条件为该笔资金属于受保护的农民工工资专用账户资金或工资保证金、无法律另有规定，且目的并非支付为本项目提供劳动的农民工工资。即使用人单位相同，也按该笔工资对应的实际劳动项目判断。
 
 法律另有规定时转由该法判断。普通资金或本项目相应工资不因本条获得执行授权。缺少影响结论的事实时待核。划拨例按整数分记录，不计算可执行额。
 
@@ -2718,9 +2718,9 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 29 条第 2 款 | 须查明建设单位未按合同约定及时拨付工程款，并且该迟延导致相关农民工工资拖欠。法定限额是同一工程未结清的工程款，应垫付额取该限额与相关欠薪额的较小值。假定足额垫付后，未覆盖部分仍为欠薪。 | `assessArt29`、`art29_bounded_and_conserves`、`art29_balance_shortfall`、`art29_balance_covers`、`art29_zero_balance`、`art29_one_fen_boundary` |
 | 第 30 条第 1、3 款 | 分包单位对所招用农民工的工资支付负直接责任。查明分包单位拖欠该工资后，施工总承包单位先行清偿核定的欠薪，再依法追偿。本模型核验第 3 款的清偿额，并在结果中标示先清偿、后依法追偿。不套用第 29 条限额，不判断实际支付或追偿资格，也不计算追偿金额。 | `assessArt30`、`art30_clears_full_wages` |
 
-金额按整数分输入，两个入口分别判断。足以确定不触发该款（该款要件被排除或已核定欠薪为零）时返回不触发，其余关键事实缺失时返回待核，不把未知事实当作否或把未知金额当作零。两个入口都可针对同一项目分别核验，不表示两个主体应付金额可直接相加或欠薪可重复受偿。本模型不认定证据、因果关系、结算口径、责任竞合或追偿请求是否成立，不涵盖第 30 条第 4 款的转包情形及第 36、37 条的其他清偿事由。 [Lean 模型](../CnLaw/Semantics/ConstructionWageAdvance.lean) · [议题 #341](https://github.com/lean-cn-law/lean-cn-law/issues/341)
+金额按整数分输入，两个入口分别判断。足以确定不触发该款（该款要件被排除或已核定欠薪为零）时返回不触发，其余关键事实缺失时返回待核，不把未知事实当作否或把未知金额当作零。两个入口都可针对同一项目分别核验，不表示两个主体应付金额可直接相加或欠薪可重复受偿。本模型不认定证据、因果关系、结算口径、责任竞合或追偿请求是否成立，不涵盖第 30 条第 4 款的转包情形及第 36、37 条的其他清偿事由。 [Lean 模型](../CnLaw/Semantics/Social/WagePayment/ConstructionWageAdvance.lean) · [议题 #341](https://github.com/lean-cn-law/lean-cn-law/issues/341)
 
-已查明建设单位未按约及时拨款导致欠薪 100,000 元。未结清工程款为 60,000 元时，应垫付 60,000 元，足额垫付后仍有 40,000 元未覆盖。未结清工程款为 120,000 元时，法定限额仍为 120,000 元，但应垫付额为 100,000 元。 [验收定理](../CnLaw/Semantics/ConstructionWageAdvance.lean)
+已查明建设单位未按约及时拨款导致欠薪 100,000 元。未结清工程款为 60,000 元时，应垫付 60,000 元，足额垫付后仍有 40,000 元未覆盖。未结清工程款为 120,000 元时，法定限额仍为 120,000 元，但应垫付额为 100,000 元。 [验收定理](../CnLaw/Semantics/Social/WagePayment/ConstructionWageAdvance.lean)
 
 法释〔2026〕12 号自 2026 年 6 月 30 日起施行，第 8 条明确法院依法支持依据条例第 29、30、36、37 条提出的相应工资请求，并未另定第 29 条限额。最高人民法院建设工程施工合同纠纷典型案例二中，总包与分包尚未进行工程结算，法院仍支持劳动者向分包和总包主张已查明的欠薪。最高人民法院治理欠薪典型案例三中，法院判令建设单位在欠付工程款范围内先行垫付，该案另涉及代位诉讼中的受偿顺位，本模型不作顺位裁判。这是现行规则核验，不新增缺陷或修法建议。 [建工解释（二）第 8 条](https://www.court.gov.cn/zixun/xiangqing/504221.html) · [建工典型案例二](https://www.court.gov.cn/zixun/xiangqing/504211.html) · [治理欠薪典型案例三](https://www.court.gov.cn/zixun/xiangqing/518671.html)
 
@@ -2728,7 +2728,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [《工伤保险条例》第三十四条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)采用国务院令第 586 号修订、2011 年 1 月 1 日起施行的[两款原文](../corpus/work_injury_regulation_article_34.md)。第一款规定，工伤职工已评定伤残等级，且经劳动能力鉴定委员会确认需要生活护理的，由工伤保险基金按月支付。第二款以生活自理能力确定比例。生活完全不能自理、生活大部分不能自理、生活部分不能自理分别按统筹地区上年度职工月平均工资的 50%、40%、30% 计发。基数为 9,000 元时，每月分别为 4,500、3,600、2,700 元。
 
-[模型](../CnLaw/Semantics/WorkInjuryLivingCare.lean)以工伤事实已确定为前提。尚未核实伤残等级已评定、未取得委员会确认、护理等级或工资缺失时，金额待核。零基数也按数据异常待核。工资按分输入，结果精确保留到十分之一分，不预设取整规则。护理依赖程度和工资中任一项提高、另一项不变或提高时，金额不会下降。[Issue #501](https://github.com/lean-cn-law/lean-cn-law/issues/501)
+[模型](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryLivingCare.lean)以工伤事实已确定为前提。尚未核实伤残等级已评定、未取得委员会确认、护理等级或工资缺失时，金额待核。零基数也按数据异常待核。工资按分输入，结果精确保留到十分之一分，不预设取整规则。护理依赖程度和工资中任一项提高、另一项不变或提高时，金额不会下降。[Issue #501](https://github.com/lean-cn-law/lean-cn-law/issues/501)
 
 ## 广东工伤离职时的两项一次性补助
 
@@ -2738,7 +2738,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 工伤保险基金付一次性工伤医疗补助金，单位付一次性伤残就业补助金，工伤保险关系终结。按五至十级顺序，两项月数分别为 10/50、8/40、6/25、4/15、2/8、1/4。不含第32条第1款的一次性伤残补助金。
 - 第64条第1款第（一）项、第2款及第33条分别核算本单位事故伤害或患职业病前的本人工资和离职前的月均缴费工资。各取此前十二个月窗口内的缴费工资总额除以实际缴费月数，按各自适用的全省上年度职工月平均工资的60%保底、300%封顶。单位所在地地级以上市均资更高时改用市标。两项补助共用两次核算中的较高值。
 
-输入须另核年度、窗口和事实。月数超出1至12、总额或任一均资为零时不计算。结果用有理数分表示，不设实付舍入规则。未能计算不推定无权，第55、56条的欠缴、补缴及少报差额另核。[Lean](../CnLaw/Semantics/GuangdongInjuryExit.lean) · [#820](https://github.com/lean-cn-law/lean-cn-law/issues/820)
+输入须另核年度、窗口和事实。月数超出1至12、总额或任一均资为零时不计算。结果用有理数分表示，不设实付舍入规则。未能计算不推定无权，第55、56条的欠缴、补缴及少报差额另核。[Lean](../CnLaw/Semantics/Social/WorkInjury/GuangdongInjuryExit.lean) · [#820](https://github.com/lean-cn-law/lean-cn-law/issues/820)
 
 ## 七至十级工伤一次性伤残补助金
 
@@ -2752,13 +2752,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 对适用[《劳动能力鉴定管理办法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202507/t20250702_4139790.html)（第55号令，2025年7月1日起施行）的案件，依第10至12、14条核实输入。限收件时材料完整、未视为放弃且未终止的情形。第10条列明伤病情复杂、涉及医疗卫生专业较多的情形。须分别查明延长是否必要、是否实际延长30日。被鉴定人因故不能按时参加鉴定，经委员会同意调整现场鉴定时间的，依第12条另计已核实的顺延日数。
 
-无顺延时，第60日仍及时。第61至90日须两项延长事实均成立才及时，任一已否定即逾期，其余待核。第91日逾期。顺延使两道上限同量后移。确认无顺延填零，日期缺失、倒置或顺延不明则期间待核。人数未知只使人数一项待核。抽4名专家、第55日作出结论，仅人数不合规。此为规则核验，不作缺陷认定。 [模型与证明](../CnLaw/Semantics/WorkInjuryAssessment.lean)
+无顺延时，第60日仍及时。第61至90日须两项延长事实均成立才及时，任一已否定即逾期，其余待核。第91日逾期。顺延使两道上限同量后移。确认无顺延填零，日期缺失、倒置或顺延不明则期间待核。人数未知只使人数一项待核。抽4名专家、第55日作出结论，仅人数不合规。此为规则核验，不作缺陷认定。 [模型与证明](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryAssessment.lean)
 
 ## 一级至四级工伤职工退休后的待遇差额
 
 《工伤保险条例》第35条第（三）项适用国务院令第586号修订文本，自2011年1月1日起施行。节录第35条全条，骨架定位为第1款第（三）项 `[1, 3]`。模型以已核定的工伤伤残等级、是否达到适用退休年龄并依法办妥退休手续、原月伤残津贴及同一给付期核定的月基本养老保险待遇为输入。《社会保险法》第40条同样规定停发伤残津贴、享受基本养老保险待遇和由工伤保险基金补差。本模型不推算退休日期、劳动合同终止时点、养老金领取资格或两项金额。[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [第586号令](https://www.moj.gov.cn/pub/sfbgw/zcjd/201012/t20101224_389943.html) · [第35条节录](../corpus/work_injury_regulation_article_35.md) · [《社会保险法》第40条](../corpus/social_insurance_law.md)
 
-适用时停发原伤残津贴。工伤保险基金仅补足基本养老金低于原伤残津贴的差额，合计是两者中的较高额。必要事实未查明则待核，已查明等级或退休事实不符合适用前提则不适用本项。定理穷尽适用、待核及不适用三种分支，并以整数分核验等额、相差一分和零金额边界。原月伤残津贴为5,000元时，月基本养老金为4,200／5,000／5,500元，基金补差分别为800／0／0元，合计分别为5,000／5,000／5,500元。此为规则核验，不认定法规缺陷。[模型与定理](../CnLaw/Semantics/WorkInjuryRetirementSupplement.lean) · [认领 #350](https://github.com/lean-cn-law/lean-cn-law/issues/350)
+适用时停发原伤残津贴。工伤保险基金仅补足基本养老金低于原伤残津贴的差额，合计是两者中的较高额。必要事实未查明则待核，已查明等级或退休事实不符合适用前提则不适用本项。定理穷尽适用、待核及不适用三种分支，并以整数分核验等额、相差一分和零金额边界。原月伤残津贴为5,000元时，月基本养老金为4,200／5,000／5,500元，基金补差分别为800／0／0元，合计分别为5,000／5,000／5,500元。此为规则核验，不认定法规缺陷。[模型与定理](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryRetirementSupplement.lean) · [认领 #350](https://github.com/lean-cn-law/lean-cn-law/issues/350)
 
 ## 非因工病休的医疗期额度与累计窗口
 
@@ -2771,13 +2771,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 劳部发〔1995〕236 号第一部分说明从首次病休的第一天起累计，病休期间包含公休、假日和法定节日。核验器接受已据适用规则核定的窗口起止、病休记录和精确时长，不把自然月换成固定天数。跨边界病休须先核定窗口内部分再传入。按先后排列且不重叠的记录才能进入累计，缺少适用范围、工龄、窗口或完整台账均不视为零病休。地区特别规则、特殊疾病延长、跨窗口重启、病假待遇及解除劳动合同均不在模型判定范围。 [劳部发〔1995〕236 号全文](https://www.lg.gov.cn/zwfw/zdfw/sb/zcfg/content/post_2837855.html) · [广州市人社局对实施通知的说明](https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10319021.html)
 
-验收算例中，实际工作 8 年、本单位工作 2 年，适用医疗期 3 个月、观察窗口 6 个月。窗口内先病休 1 个月，返岗后再病休 2 个月，累计 3 个月恰好用满额度。这是现行一般规则的核验，不新增缺陷或修法建议。 [Lean 模型与证明](../CnLaw/Semantics/MedicalLeave.lean) · [议题 #351](https://github.com/lean-cn-law/lean-cn-law/issues/351)
+验收算例中，实际工作 8 年、本单位工作 2 年，适用医疗期 3 个月、观察窗口 6 个月。窗口内先病休 1 个月，返岗后再病休 2 个月，累计 3 个月恰好用满额度。这是现行一般规则的核验，不新增缺陷或修法建议。 [Lean 模型与证明](../CnLaw/Semantics/Social/LaborContract/MedicalLeave.lean) · [议题 #351](https://github.com/lean-cn-law/lean-cn-law/issues/351)
 
 ---
 
 ## 跨统筹地区转移基本医疗保险关系
 
-[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第765号，2023年8月16日公布，2023年12月1日起施行）第13条前两款分别规定两种制度内转移。[Lean 模型](../CnLaw/Semantics/MedicalInsuranceTransfer.lean)以已确认的参保关系为前提，第3款的跨制度转移另依规定。
+[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第765号，2023年8月16日公布，2023年12月1日起施行）第13条前两款分别规定两种制度内转移。[Lean 模型](../CnLaw/Semantics/Social/MedicalInsurance/MedicalInsuranceTransfer.lean)以已确认的参保关系为前提，第3款的跨制度转移另依规定。
 
 | 条款 | 跨统筹地区的事实 | 关系转移的效果 |
 |---|---|---|
@@ -2790,7 +2790,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 用人单位欠缴社会保险费的滞纳金与罚款
 
-[《社会保险法》第 86 条](../corpus/social_insurance_law.md)采用 2018 年 12 月 29 日修正生效的版本，已核对[政府公布文本](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/xyxx/art/2023/art_afe662ed845c4c48b09eff9616d75f61.html)。[SocialInsuranceArrears](../CnLaw/Semantics/SocialInsuranceArrears.lean)适用于已确认用人单位未按时足额缴费且欠缴本金不变的期间（`source_valid`）。
+[《社会保险法》第 86 条](../corpus/social_insurance_law.md)采用 2018 年 12 月 29 日修正生效的版本，已核对[政府公布文本](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/xyxx/art/2023/art_afe662ed845c4c48b09eff9616d75f61.html)。[SocialInsuranceArrears](../CnLaw/Semantics/Social/SocialInsurance/SocialInsuranceArrears.lean)适用于已确认用人单位未按时足额缴费且欠缴本金不变的期间（`source_valid`）。
 
 | 法定后果 | 核验规则 | 定理 |
 | --- | --- | --- |
@@ -2804,7 +2804,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 领取失业保险金期间的职工医保
 
-[《社会保险法》第 48 条第 1、2 款](../corpus/social_insurance_law.md)采用 2018 年 12 月 29 日修正并生效的版本，已与[市场监管总局公布文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)逐字核对。[Lean 模块](../CnLaw/Semantics/UnemploymentMedicalInsurance.lean)用 `sources_valid` 核验两款的位置和效力标记。
+[《社会保险法》第 48 条第 1、2 款](../corpus/social_insurance_law.md)采用 2018 年 12 月 29 日修正并生效的版本，已与[市场监管总局公布文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)逐字核对。[Lean 模块](../CnLaw/Semantics/Social/UnemploymentInsurance/UnemploymentMedicalInsurance.lean)用 `sources_valid` 核验两款的位置和效力标记。
 
 | 依据 | 同一期间的核验结果 | 定理 |
 | --- | --- | --- |
@@ -2816,7 +2816,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 离境定居后职工基本养老保险个人账户的保留与一次性支付
 
-[《社会保险法》第 14 条语料](../corpus/social_insurance_law.md)复用 2018 年 12 月 29 日修正生效的版本，已与[国家税务总局公开文本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5192937/content.html)逐字核对。[《实施〈中华人民共和国社会保险法〉若干规定》语料](../corpus/social_insurance_law_implementation.md)锁定[文化和旅游部转载的人社部令第 13 号正文](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)，2011 年 6 月 29 日公布、7 月 1 日起施行，收录正文引言与第 1 至 30 条，不含公布令和页面附加内容。第 6 条第 1 款的程序也与[嘉峪关市人社局转载](https://www.jyg.gov.cn/rsj/zwxxgk/zc/xzfg/cxjmshbx/art/2022/art_1b39cf5c3a8342d7ad7a3612242a83cd.html)交叉核对。形式化见 [PensionAccountAbroad.lean](../CnLaw/Semantics/PensionAccountAbroad.lean)。
+[《社会保险法》第 14 条语料](../corpus/social_insurance_law.md)复用 2018 年 12 月 29 日修正生效的版本，已与[国家税务总局公开文本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5192937/content.html)逐字核对。[《实施〈中华人民共和国社会保险法〉若干规定》语料](../corpus/social_insurance_law_implementation.md)锁定[文化和旅游部转载的人社部令第 13 号正文](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)，2011 年 6 月 29 日公布、7 月 1 日起施行，收录正文引言与第 1 至 30 条，不含公布令和页面附加内容。第 6 条第 1 款的程序也与[嘉峪关市人社局转载](https://www.jyg.gov.cn/rsj/zwxxgk/zc/xzfg/cxjmshbx/art/2022/art_1b39cf5c3a8342d7ad7a3612242a83cd.html)交叉核对。形式化见 [PensionAccountAbroad.lean](../CnLaw/Semantics/Social/Pension/PensionAccountAbroad.lean)。
 
 | 条款 | 模型结论 | 证明 |
 | --- | --- | --- |
@@ -2831,7 +2831,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 上海特殊工种提前退休的工作年限合并
 
-上海市人力资源和社会保障局 2026 年 7 月 24 日印发的[沪人社规〔2026〕16 号](https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100)属于行政规范性文件。[正文第一部分第（二）项](../corpus/shanghai_enterprise_pension_notice.md#L17)对应无条号节点路径 `[1, 2]`。[模型](../CnLaw/Semantics/ShanghaiSpecialWorkDuration.lean)限于参加企业职工基本养老保险、按特殊工种提前申领的情形。依第一、五部分，待遇领取地须确认为上海，申领手续办理日须在 2026 年 8 月 16 日至 2031 年 8 月 15 日之间（含首尾两日）。
+上海市人力资源和社会保障局 2026 年 7 月 24 日印发的[沪人社规〔2026〕16 号](https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100)属于行政规范性文件。[正文第一部分第（二）项](../corpus/shanghai_enterprise_pension_notice.md#L17)对应无条号节点路径 `[1, 2]`。[模型](../CnLaw/Semantics/Social/Pension/ShanghaiSpecialWorkDuration.lean)限于参加企业职工基本养老保险、按特殊工种提前申领的情形。依第一、五部分，待遇领取地须确认为上海，申领手续办理日须在 2026 年 8 月 16 日至 2031 年 8 月 15 日之间（含首尾两日）。
 
 **上位依据与权限边界**　[全国人大常委会关于实施渐进式延迟法定退休年龄的决定第四项及所附国务院办法第八条](../corpus/gradual_retirement_decision.md#L19)自 2025 年 1 月 1 日起施行。决定允许国务院补充、细化，办法保留符合条件的特殊工种职工申请提前退休的路径。两处均未直接授权上海另定工种目录或规定跨工种算法。此处仅按上海通知核验本地口径。
 
@@ -2849,11 +2849,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第十五、十六条 | `standard_iff` 对符合其余规定的普通费用原样传递适用的上海目录标准（分），缺值仍为空，不计算实付额。第十三、二十二条的基金支付及应参未参、未按规定缴费期间的用人单位支付另核。 |
 | 第二十条 | `noncontracted` 判定在非协议机构配置由本人承担。`unknown_provider` 对资格未知留待核实。`contracted_charges` 区分协议机构违规擅自超出配置项目范围和最高限额标准（机构承担）与本人要求超出（本人承担）。按已归类的费用判断，不拆分差额，单项超出或归因不清留待复核。 |
 
-[Lean](../CnLaw/Semantics/ShanghaiAwayDevice.lean)
+[Lean](../CnLaw/Semantics/Social/WorkInjury/ShanghaiAwayDevice.lean)
 
 ## 深圳工资支付的收款人
 
-[《深圳市员工工资支付条例》](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html)第四次修正决定于 2025 年 12 月 5 日公布施行。条例最初自 2004 年 12 月 1 日起施行（第六十条）。[第十六条模型](../CnLaw/Semantics/ShenzhenWageRecipient.lean)以已核实本版本、第二条主体范围（排除公务员、参照公务员管理的人员等）和第三条工资范围为前提。
+[《深圳市员工工资支付条例》](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html)第四次修正决定于 2025 年 12 月 5 日公布施行。条例最初自 2004 年 12 月 1 日起施行（第六十条）。[第十六条模型](../CnLaw/Semantics/Social/WagePayment/ShenzhenWageRecipient.lean)以已核实本版本、第二条主体范围（排除公务员、参照公务员管理的人员等）和第三条工资范围为前提。
 
 - 第一、二款以员工本人为收款人。委托银行发放时，核对账户持有人与员工是否为同一人（`bank_iff`）。
 - 第三款第一、二句分别核验本人在工资支付表上签收（`personal_cash`）和他人代领授权（`proxy_iff`）。代领须员工因故不能亲领，且已提供指向该代领人的书面授权委托。仅口头委托按无书面授权处理（`no_written_authority`）。`cash_only_iff` 比较同一人代领与其个人账户入账，不判断代领签收手续。
@@ -2869,7 +2869,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 15 条 | 社区日间 | 二至四级 | 二、三级 3 天，四级 5 天 | 85% |
 | 第 16 条 | 养老机构 | 二至六级 | 保基本类养老机构入住条件另查 | 85% |
 
-[Lean 模型](../CnLaw/Semantics/ShanghaiCarePayment.lean)逐笔判断等级和基金份额。第 13 条待遇资格、费用发生时评估有效性、本市定点资格和服务合规性分别输入。先按协议支付标准核定计费基数，拆开不同归属的费用。服务安排仅供核对，模型不推算服务单价、频次额度、五六级连续居家照护的加时或现金补助，也不认定入住资格。
+[Lean 模型](../CnLaw/Semantics/Social/MedicalInsurance/ShanghaiCarePayment.lean)逐笔判断等级和基金份额。第 13 条待遇资格、费用发生时评估有效性、本市定点资格和服务合规性分别输入。先按协议支付标准核定计费基数，拆开不同归属的费用。服务安排仅供核对，模型不推算服务单价、频次额度、五六级连续居家照护的加时或现金补助，也不认定入住资格。
 
 第 18 条四项中，费用应由工伤保险基金支付、第三人负担、公共卫生负担或发生在境外，任一项成立即排除，多个原因并存也一样。长护险支付零不决定其他主体最终承担多少。其余费用按第 19 条核对本市定点记账路径，范围内由机构记账、基金按规定支付、个人自付余款，定点机构提供的不合规服务费用由参保人员自行承担。版本外、已调整或无排除但不属本市定点路径时返回 `none`，第 23 条长三角延伸结算另查。
 
@@ -2877,7 +2877,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 上海企业职工过渡性养老金的两段计发与进位
 
-沪人社规〔2026〕16 号是上海市人力资源和社会保障局于 2026 年 7 月 24 日印发的行政规范性文件。国发〔2005〕38 号第六部分要求省级人民政府制定具体过渡办法，本模型不把上海公式推广至其他地区。锁定语料收录通知第一至第五部分正文，不含基础养老金附件。通知的中文分段编号在无条号正文节点中按 `[1]` 至 `[5]` 定位，不转写为“第一条”至“第五条”。[市政府原文](https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100) · [市人社局原文](https://rsj.sh.gov.cn/tshbx_17729/20260813/t0035_1443100.html) · [国务院决定](https://fgk.chinatax.gov.cn/zcfgk/c102440/c5193739/content.html) · [固定语料](../corpus/shanghai_enterprise_pension_notice.md) · [Lean 模型](../CnLaw/Semantics/ShanghaiTransitionalPension.lean) · [认领 #362](https://github.com/lean-cn-law/lean-cn-law/issues/362)
+沪人社规〔2026〕16 号是上海市人力资源和社会保障局于 2026 年 7 月 24 日印发的行政规范性文件。国发〔2005〕38 号第六部分要求省级人民政府制定具体过渡办法，本模型不把上海公式推广至其他地区。锁定语料收录通知第一至第五部分正文，不含基础养老金附件。通知的中文分段编号在无条号正文节点中按 `[1]` 至 `[5]` 定位，不转写为“第一条”至“第五条”。[市政府原文](https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100) · [市人社局原文](https://rsj.sh.gov.cn/tshbx_17729/20260813/t0035_1443100.html) · [国务院决定](https://fgk.chinatax.gov.cn/zcfgk/c102440/c5193739/content.html) · [固定语料](../corpus/shanghai_enterprise_pension_notice.md) · [Lean 模型](../CnLaw/Semantics/Social/Pension/ShanghaiTransitionalPension.lean) · [认领 #362](https://github.com/lean-cn-law/lean-cn-law/issues/362)
 
 | 通知位置 | 模型核验 |
 |---|---|
@@ -2902,11 +2902,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第六部分第二段。月标准是已核定的储存额（整数分）除以查到的计发月数，保留精确有理数。零元与一分钱储存额均是数值事实，不等同于缺失。 | `monthlyStandard`、`monthlyStandard_of_schedule`、`monthlyStandard_zero_and_one_fen` |
 | 缺少已核定的年龄或储存额、非整岁及超出范围时返回待核。不作截断、舍入、插值或外推。 | `monthlyStandard_none_iff` |
 
-同为 139,000 元储存额，60 周岁对应 139 个月、1,000 元/月，62 周岁对应 125 个月、1,112 元/月。由 `same_balance_examples` 复核。适用该表与退休年龄由调用方先核实，2025 年 1 月 1 日起施行的渐进式延迟退休及其弹性安排不由本模型推算。不计算基础养老金、过渡性养老金或发放期限，也不将待核归为漏洞。 [渐进式延迟退休决定](../corpus/gradual_retirement_decision.md) · [计发月数不等于领取期限](https://www.cqspb.gov.cn/bm/qrlsbj_63800/bmzn_63827/sbfw_63828/202112/t20211201_10058898.html) · [Lean 模型](../CnLaw/Semantics/EmployeePensionPaymentMonths.lean)
+同为 139,000 元储存额，60 周岁对应 139 个月、1,000 元/月，62 周岁对应 125 个月、1,112 元/月。由 `same_balance_examples` 复核。适用该表与退休年龄由调用方先核实，2025 年 1 月 1 日起施行的渐进式延迟退休及其弹性安排不由本模型推算。不计算基础养老金、过渡性养老金或发放期限，也不将待核归为漏洞。 [渐进式延迟退休决定](../corpus/gradual_retirement_decision.md) · [计发月数不等于领取期限](https://www.cqspb.gov.cn/bm/qrlsbj_63800/bmzn_63827/sbfw_63828/202112/t20211201_10058898.html) · [Lean 模型](../CnLaw/Semantics/Social/Pension/EmployeePensionPaymentMonths.lean)
 
 ## 难产与多胞胎产假叠加
 
-《女职工劳动保护特别规定》第 7 条第 1 款（国务院令第 619 号，2012 年 4 月 28 日公布施行）。[国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [语料](../corpus/women_workers_protection.md#L29) · [Lean 模型](../CnLaw/Semantics/MaternityLeave.lean)
+《女职工劳动保护特别规定》第 7 条第 1 款（国务院令第 619 号，2012 年 4 月 28 日公布施行）。[国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [语料](../corpus/women_workers_protection.md#L29) · [Lean 模型](../CnLaw/Semantics/Social/LaborContract/MaternityLeave.lean)
 
 以适用本款、难产与否及同次生育婴儿数均已查明为前提。模型将两处增加产假的规定分别适用，条件同时满足时累加。
 
@@ -2920,7 +2920,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 支付令多项请求的异议与申请执行
 
-[《中华人民共和国民事诉讼法》](https://ipc.court.gov.cn/zh-cn/news/view-6231.html)（2023 年修正，[2024 年 1 月 1 日起施行](https://www.court.gov.cn/xinshidai/xiangqing/410562.html)）与[《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)（2022 年修正，[2022 年 4 月 10 日起施行](https://www.court.gov.cn/zixun/xiangqing/353731.html)）。[Lean 模型](../CnLaw/Semantics/PaymentOrderClaims.lean)限同一申请、同一债权债务关系、单一债务人、已送达且可逐项处理的请求。可分性是模型限制。解释第 433 条另涉多个债务人。
+[《中华人民共和国民事诉讼法》](https://ipc.court.gov.cn/zh-cn/news/view-6231.html)（2023 年修正，[2024 年 1 月 1 日起施行](https://www.court.gov.cn/xinshidai/xiangqing/410562.html)）与[《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)（2022 年修正，[2022 年 4 月 10 日起施行](https://www.court.gov.cn/zixun/xiangqing/353731.html)）。[Lean 模型](../CnLaw/Semantics/Procedural/CivilProcedure/PaymentOrderClaims.lean)限同一申请、同一债权债务关系、单一债务人、已送达且可逐项处理的请求。可分性是模型限制。解释第 433 条另涉多个债务人。
 
 | 依据 | 输入及效果 | 定理 |
 |---|---|---|
@@ -2933,7 +2933,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 生育医疗费用手工报销与生育津贴的办结期限
 
-[《社会保险经办条例》第 20 条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第 765 号，2023 年 7 月 21 日通过，8 月 16 日公布，12 月 1 日起施行）。[三款原文](../corpus/social_insurance_handling_article_20.md) · [Lean 模型](../CnLaw/Semantics/MaternityDeadline.lean)
+[《社会保险经办条例》第 20 条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第 765 号，2023 年 7 月 21 日通过，8 月 16 日公布，12 月 1 日起施行）。[三款原文](../corpus/social_insurance_handling_article_20.md) · [Lean 模型](../CnLaw/Semantics/Social/MaternityInsurance/MaternityDeadline.lean)
 
 第 1 款规定基金应付部分经审核后直接结算，模型排除此路径。第 2 款也涉及个人医疗费用，这里只取生育医疗费用。个人因特殊情况申请手工报销，经办机构审核收费票据、费用清单、诊断证明和病历资料，须在 30 个工作日内办结。第 3 款适用于参加生育保险的个人申领生育津贴，审核病历资料，期限为 10 个工作日。
 
@@ -2950,7 +2950,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 基本养老保险基金期货套保的用途和日终限额
 
-《基本养老保险基金投资管理办法》（国发〔2015〕48号）于 2015 年 8 月 17 日印发，依第 72 条当日施行。调用方先核实该版本适用，包括核对第 39 条所涉调整，并确认属于第 2、34 条范围内的境内交易。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm) · [全国社保基金理事会转载](https://www.ssf.gov.cn/portal/zcfg/nbgzzd/webinfo/2021/12/1640743468474484.htm) · [第 38 条语料](../corpus/pension_fund_investment.md#L245) · [Lean 模型](../CnLaw/Semantics/PensionFutures.lean)
+《基本养老保险基金投资管理办法》（国发〔2015〕48号）于 2015 年 8 月 17 日印发，依第 72 条当日施行。调用方先核实该版本适用，包括核对第 39 条所涉调整，并确认属于第 2、34 条范围内的境内交易。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm) · [全国社保基金理事会转载](https://www.ssf.gov.cn/portal/zcfg/nbgzzd/webinfo/2021/12/1640743468474484.htm) · [第 38 条语料](../corpus/pension_fund_investment.md#L245) · [Lean 模型](../CnLaw/Semantics/Social/Pension/PensionFutures.lean)
 
 股指期货和国债期货交易均须独立查明是否仅以套期保值为目的、是否执行中国金融期货交易所套保管理有关规定。即使日终卖出持仓为零，仍核查这两项外部事实。每个交易日日终，以整数分输入仍持有的卖出合约价值与对应对冲标的账面价值。匹配、汇总及估值由外部核定。模型不跨日或跨无关标的轧差，也不引入第 37 条的被动超标调整期。
 
@@ -2960,7 +2960,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 哺乳期排班限制和多胞胎哺乳时间
 
-《女职工劳动保护特别规定》（国务院令第 619 号）于 2012 年 4 月 28 日公布并施行。语料收录 16 条及附录，语义限第 9 条两款。[司法部国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [锁定语料](../corpus/women_workers_protection.md) · [Lean 模型](../CnLaw/Semantics/BreastfeedingProtection.lean)
+《女职工劳动保护特别规定》（国务院令第 619 号）于 2012 年 4 月 28 日公布并施行。语料收录 16 条及附录，语义限第 9 条两款。[司法部国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [锁定语料](../corpus/women_workers_protection.md) · [Lean 模型](../CnLaw/Semantics/Social/LaborContract/BreastfeedingProtection.lean)
 
 | 条款 | 核验规则 | 定理 |
 |---|---|---|
@@ -2971,7 +2971,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 `assess` 接收已经核实的用人单位及女职工身份，以及实际哺乳婴儿的完整且不重复的已满月龄清单。12 从第一个周岁生日算起，不用固定天数近似。空清单表示确认没有哺乳，缺失清单则待核。多名未满周岁婴儿的同次多胞胎生育事实未核实，或清单横跨周岁边界且不能排除多胞胎加时时，哺乳时间待核，但保留第 1 款的两项排班禁令。同次生育与年龄是外部核实事实。算例中哺乳两名 10 个月大的双胞胎为 2 小时、哺乳一名 10 个月大的婴儿为 1 小时，两例均禁止延长劳动时间和安排夜班。模型不认定个案排班是否合规，不涉及产假、生育津贴或其他条款的保护。
 ---
 
-## 《民法典》所有权保留买卖取回权、75% 悬崖与再出卖清算（`CnLaw/Semantics/RetentionOfTitleSale.lean`）
+## 《民法典》所有权保留买卖取回权、75% 悬崖与再出卖清算（`CnLaw/Semantics/CivilCommercial/Contracts/RetentionOfTitleSale.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 641、642、643 条）与 `corpus/sale_contract_interp.md`（法释〔2020〕17号第 26 条，2021-01-01 生效）。本专题为现行规则正面实现核验（10 条公开定理，与 `SaleInspectionPeriod.lean`、定金模块及担保物权编模块分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2985,7 +2985,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**催告效力与“合理期限”长短、合理回赎期限的具体约定或指定（以 `Option Nat` 参数承载）、再出卖“合理价格”认定、买卖合同解释第 26 条第 2 款第三人善意取得阻断取回的个案认定以及“参照适用担保物权的实现程序”的具体程序规则均属外部范围；金额以非负整数元计量，回赎期限按自然日序数整日近似。
 ---
 
-## 《人身损害赔偿解释》残疾赔偿金、死亡赔偿金、丧葬费与被扶养人生活费（`CnLaw/Semantics/PersonalInjuryDamages.lean`）
+## 《人身损害赔偿解释》残疾赔偿金、死亡赔偿金、丧葬费与被扶养人生活费（`CnLaw/Semantics/CivilCommercial/Tort/PersonalInjuryDamages.lean`）
 
 语料依据：`corpus/personal_injury_interp.md`（第 12、14、15、16、17 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -2999,7 +2999,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**收入、消费支出与职工月平均工资依第 22 条属政府统计数据，作为显式参数输入；第 12 条第 2 款酌情调整、第 17 条第 2 款后两句扶养份额与年赔偿总额上限、第 18 条住所地或经常居住地标准选择、年龄评估时点事实认定及第 19-21 条继续给付与定期金由外部处理。
 ---
 
-## 行政处罚当场决定与当场收缴（`CnLaw/Semantics/AdministrativeOnSiteFine.lean`）
+## 行政处罚当场决定与当场收缴（`CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativeOnSiteFine.lean`）
 
 [《中华人民共和国行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（2021 年 1 月 22 日修订，依第八十六条自 2021 年 7 月 15 日施行）。`sources_live` 核对库内条文状态及第六十八条两项路径。限单项警告或罚款，金额按分计算。
 
@@ -3008,7 +3008,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 第六十九条允许行政机关及其执法人员在依第五十一条或第五十七条作出罚款决定后当场收缴，须同时满足边远、水上、交通不便地区之一、当事人到指定银行或者通过电子支付系统缴款确有困难、当事人提出。第五十七条输入表示已有合法罚款决定，独立于第五十一条资格。两项困难均由外部认定。
 - 第七十条的 `mayRefuseForReceipt` 独立检查当场收缴时是否出具国务院财政部门或省、自治区、直辖市人民政府财政部门统一制发的专用票据。开票不能赋予收缴权限。模型不计算缴款期限或判断其他拒缴事由。
 
-## 《行政处罚法》追责时效分档、一事不再罚款与从旧兼从轻（`CnLaw/Semantics/AdministrativePenaltyLimitation.lean`）
+## 《行政处罚法》追责时效分档、一事不再罚款与从旧兼从轻（`CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyLimitation.lean`）
 
 语料依据：`corpus/administrative_penalty_law`（第 29、36、37 条，2021 年修订）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3024,13 +3024,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 广东单位食堂急性中毒何时视同工伤
 
-[《广东省工伤保险条例》](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第十条第一款第（三）项、第二款及第十一条，限[2019 年修改决定](https://www.szgm.gov.cn/szgm/132104/132207/132452/content/post_8481690.html)自 2019 年 7 月 1 日施行后的修正版适用案件。[Lean 模型](../CnLaw/Semantics/GuangdongAcutePoisoning.lean)以同一职工、同一事件的事实已核定为前提。因果关系、验证机关资格与排除事由均由外部认定，证据待查时不能填作否定。
+[《广东省工伤保险条例》](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第十条第一款第（三）项、第二款及第十一条，限[2019 年修改决定](https://www.szgm.gov.cn/szgm/132104/132207/132452/content/post_8481690.html)自 2019 年 7 月 1 日施行后的修正版适用案件。[Lean 模型](../CnLaw/Semantics/Social/WorkInjury/GuangdongAcutePoisoning.lean)以同一职工、同一事件的事实已核定为前提。因果关系、验证机关资格与排除事由均由外部认定，证据待查时不能填作否定。
 
 - 职工因在用人单位食堂就餐造成急性中毒，因而住院抢救治疗，经县级卫生防疫部门验证，且无排除事由，视同工伤（`countyCanteen`）。县级以上均可。工作环境存在有毒有害物质造成急性中毒也是独立原因，两条路径共用救治和验证要求（`deemed_iff`）。按第二款前段享受有关待遇，第五项的一次性伤残补助金例外不适用于本项。具体给付条件和金额另核。
 - 无排除事由时，仅门诊留观、未获验证、仅有县级以下验证或两种因果关系均不成立，均须另查第九条及第十条其他各项（`outpatientOnly`、`checkOtherRoutes_iff`）。
 - 故意犯罪、醉酒、吸毒、自残、自杀或法律、行政法规规定的其他情形，任一成立即阻断原可成立的认定和视同路径（`statutoryBar_iff`）。模型不判定其他路径的基础要件，也不处理第十三、十四条的申请材料、调查和举证问题。
 
-## 《工伤保险条例》突发疾病48小时视同工伤与上下班途中工伤认定（`CnLaw/Semantics/WorkInjuryFortyEightHours.lean`）
+## 《工伤保险条例》突发疾病48小时视同工伤与上下班途中工伤认定（`CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean`）
 
 语料依据：`corpus/work_injury_admin_interp.md`（法释〔2014〕9号第一条、第六条）；《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项、第十六条第一款第（一）项条文文本经聚法数据库现行有效版本核对（未收录于 `corpus/`）。本专题为现行规则正面实现核验（10 条公开定理，与 `ThirdPartyWorkInjury.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3043,7 +3043,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**48小时窗口以发病（送医）时点为第 0 分钟、按闭区间 [0, 2880] 分钟建模（时长算术，非自然历日期间，与 `CivilTimeLimits.lean`/`DivorceCoolingOff.lean` 的历日口径互不冲突）；合理时间、合理路线、非本人主要责任、交通事故、故意犯罪均以布尔参数承载为外部认定结果，其中非本人主要责任与故意犯罪依法释〔2014〕9号第一条应以有权机构出具的事故责任认定书、结论性意见和人民法院生效裁判等法律文书为依据；工伤保险待遇给付数额与项目、第十五条第（二）（三）项视同情形、第十六条第（二）（三）项排除情形均不在本模块建模。
 ---
 
-## 《民法典》分期付款买卖五分之一解除悬崖与双选择权（`CnLaw/Semantics/InstallmentSaleTermination.lean`）
+## 《民法典》分期付款买卖五分之一解除悬崖与双选择权（`CnLaw/Semantics/CivilCommercial/Contracts/InstallmentSaleTermination.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 634 条两款）。本专题为现行规则正面实现核验（16 条公开定理，与同批 `RetentionOfTitleSale`（第 641–643 条取回权悬崖）及既有 `ContractTermination`（第 563–566 条解除一般规则）分工互补、条文不重叠），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3056,7 +3056,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**合理期限为显式参数（长短裁量属外部事实认定）；分期付款的认定（买卖合同解释第 27 条：至少分三次支付）、使用费数额的确定（同解释第 28 条第 2 款参照租金标准）及解除后第 566 条恢复原状、损害赔偿清算均属外部范围，不在本模块建模；期间按平年整日偏移近似，不替代个案的闰年或自然年日历核算。
 ---
 
-## 《民法典》合同编提存制度（`CnLaw/Semantics/PerformanceDeposit.lean`）
+## 《民法典》合同编提存制度（`CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 570–574 条）。本专题为现行规则正面实现核验（20 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3073,7 +3073,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**第 574 条第 2 款五年按 `1826` 日平年整日加一闰日近似建模（与 `CompanyForfeitureLifecycle.lean` 第 47 条口径一致，`CreditorRevocation.lean` 第 541 条的 `1825` 日近似系其自身条文独立口径），不替代具体个案的闰年与自然年日历核算；第 572 条无法通知时的公告分支其规范文本（提存公证规则等）未收录于 `corpus/`，如实声明为建模扩展；第 574 条第 1 款拒绝领取的债务人要求程序前提、怠于通知的损害赔偿数额、提存费用数额与扣缴、归国家所有后的移交程序及拍卖变卖的依法程序均属外部范围。
 ---
 
-## 《民法典》法定抵销与约定抵销（`CnLaw/Semantics/StatutoryOffset.lean`）
+## 《民法典》法定抵销与约定抵销（`CnLaw/Semantics/CivilCommercial/Contracts/StatutoryOffset.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 568、569 条）。本专题为现行规则正面实现核验（13 条公开定理，与 `AssignedClaimSetoff.lean`、`InsolvencySetoff.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3103,7 +3103,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 《特种设备安全法》第 72 条 × 第 90、91 条 | 第 72 条明定四级事故，但第 90、91 条本法罚则档位均漏列特别重大事故（实务须援引《安全生产法》补救）；补齐第四档后四级严格递增。 | `specialEquip_art90_art91_omit_extraordinary`、`specialEquip_patched_all_four_levels_strictly_increasing` |
 ---
 
-## 《民法典》债权转让通知效力与债务人抵销权（`CnLaw/Semantics/DebtAssignmentNotice.lean`）
+## 《民法典》债权转让通知效力与债务人抵销权（`CnLaw/Semantics/CivilCommercial/Contracts/DebtAssignmentNotice.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 546–549 条）。本专题为现行规则正面实现核验（19 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3119,7 +3119,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
-## 《民法典》时间效力司法解释深度形式化（`CnLaw/Semantics/CivilCodeTimeEffect.lean`）
+## 《民法典》时间效力司法解释深度形式化（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilCodeTimeEffect.lean`）
 
 语料依据：`corpus/civil_code_time_effect.md`（最高人民法院法释〔2020〕15号，第 1–5、8、14–15、20、23、25、27–28 条，2021-01-01 施行）。本专题为 M3.5 司法解释深度可执行建模（22 条全称与边界公开定理），显式刻画终审再审不溯及红线、一般时际路由及第 23 条双施行前遗嘱跨施行日死亡的解释边界（`interpretiveGap`），不新增 `SEMANTIC_FAULTS`。
 
@@ -3139,7 +3139,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
-## 最高法涉彩礼纠纷司法解释深度形式化（`CnLaw/Semantics/BridePriceRules.lean`）
+## 最高法涉彩礼纠纷司法解释深度形式化（`CnLaw/Semantics/CivilCommercial/Family/BridePriceRules.lean`）
 
 语料依据：`corpus/bride_price_rules.md`（最高人民法院法释〔2024〕1号，第 1–7 条，2024-02-01 施行）联动 `corpus/civil_code_family_interp1.md`（最高人民法院法释〔2020〕22号，第 5 条）。本专题为 M3.5 司法解释深度可执行建模（12 条全称与边界公开定理），无新增 `SEMANTIC_FAULTS`。
 
@@ -3164,7 +3164,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - **最高法司法解释边界回放**：同步回归验证 `CivilCodeTimeEffect`（第 5、23、25、27 条）与 `BridePriceRules`（第 4、5 条及婚姻家庭编解释（一）第 5 条）可执行判定结果。
 ---
 
-## 《民法典》第三人欺诈可撤销要件（`CnLaw/Semantics/ThirdPartyFraudVoidable.lean`）
+## 《民法典》第三人欺诈可撤销要件（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/ThirdPartyFraudVoidable.lean`）
 
 语料依据：`corpus/civil_code_general.md`（第 149 条，第 553 行）。本专题为现行规则正面实现核验（14 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3175,10 +3175,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 善意与非善意互补守恒、要件齐备下的非善意等价 | `counterpartyGoodFaith`, `counterpartyBadFaith`, `revocable` | `art149_good_faith_iff_not_bad_faith`, `art149_faith_exhaustive`, `art149_given_elements_revocable_iff_bad_faith` |
 | 第 149 条后段：撤销请求的现实可提性（请求日 `Option Nat`，`none` 分支显式） | `RevocationRequest`, `revocationRequestAvailable` | `art149_request_day_none_unavailable`, `art149_request_available_iff`, `art149_request_cliffs_concrete` |
 
-**建模边界：**本模块只核验撤销权的成立要件，不建模第 152 条除斥期间（一年、九十日、五年最长期间）与第 188/192/195/199 条时效——该部分由 `CnLaw/Semantics/CivilTimeLimits.lean` 以 `Calendar` 参数化建模，本模块与之互补；不建模第 148 条一方欺诈、第 150 条胁迫（同批 `duress-revocable-window` 专题，不同条、不同起算点）、第 151 条显失公平的构成要件；“应当知道”的个案认定标准、欺诈事实的举证责任分配、撤销声明的具体方式以及人民法院或者仲裁机构的程序规则均属外部范围，由审理者认定。
+**建模边界：**本模块只核验撤销权的成立要件，不建模第 152 条除斥期间（一年、九十日、五年最长期间）与第 188/192/195/199 条时效——该部分由 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean` 以 `Calendar` 参数化建模，本模块与之互补；不建模第 148 条一方欺诈、第 150 条胁迫（同批 `duress-revocable-window` 专题，不同条、不同起算点）、第 151 条显失公平的构成要件；“应当知道”的个案认定标准、欺诈事实的举证责任分配、撤销声明的具体方式以及人民法院或者仲裁机构的程序规则均属外部范围，由审理者认定。
 ---
 
-## 《民法典》意思表示生效时点（`CnLaw/Semantics/ContractFormationTiming.lean`）
+## 《民法典》意思表示生效时点（`CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean`）
 
 语料依据：`corpus/civil_code_general.md`（第 137 条，第 511、513 行；第 137 条位于总则编，合同编第 474、484 条明文援引之）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3194,7 +3194,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**知道或者应当知道的个案认定、到达的具体认定标准（信箱投入、代收、领取等）、同一日内时分秒粒度的时点先后均属事实认定，由审理者核定，本模块以整日粒度近似并显式声明；第 138 条无相对人意思表示（表示完成时生效）与第 139 条公告方式（公告发布时生效）属相邻条文，不在本模块建模；第 141 条撤回时序由同批 offer-withdrawal-priority 专题核验；第 490–492 条合同成立方式与时点属备选池 formation-modes 专题；本模块只判定生效事件时点、不计算期间，知道之日作为第 152 条等期间起算事实与 `CivilTimeLimits.lean` 衔接；第 137 条位于总则编，语料为 `corpus/civil_code_general.md`，`DebtAssignmentNotice.lean` 头部列为未建模范围的转让通知到达时点认定由本模块补洞。
 ---
 
-## 《民法典》要约撤回时序与撤回优先顺序（`CnLaw/Semantics/OfferWithdrawalPriority.lean`）
+## 《民法典》要约撤回时序与撤回优先顺序（`CnLaw/Semantics/CivilCommercial/Contracts/OfferWithdrawalPriority.lean`）
 
 语料依据：`corpus/civil_code_general.md`（第 141 条，行为人可以撤回意思表示；撤回通知应当在意思表示到达相对人前或者与意思表示同时到达相对人）与 `corpus/civil_code_contracts.md`（第 475 条，要约可以撤回，要约的撤回适用本法第一百四十一条的规定）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3209,7 +3209,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**本模块仅比较既定的到达日，不计算期间（期间起算第 200–201 条与节假日顺延第 203 条属外部核定，口径与 `CivilTimeLimits.lean` 一致）；不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效规则，本模块仅以其到达日为输入，两者互补不重叠）；不建模第 477 条要约撤销与撤回的区分及撤销规则；不建模撤回通知的形式、到达的举证与事实认定、数据电文进入指定系统的时点核算，以及撤回后当事人之间的返还与损害赔偿（衔接 `ContractTermination.lean` 第 563–566 条合同权利义务终止的一般规则，本模块不重复建模）。
 ---
 
-## 《民法典》通谋虚伪表示与隐藏行为效力（`CnLaw/Semantics/ShamContractHiddenAct.lean`）
+## 《民法典》通谋虚伪表示与隐藏行为效力（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/ShamContractHiddenAct.lean`）
 
 语料依据：`corpus/civil_code_general.md`（第 143、146、153 条；第 146 条实际载于总则编语料，专题菜单标注的 `corpus/civil_code_contracts.md` 未收录该条）、`corpus/civil_code_contracts.md`（第 502 条）、`corpus/civil_code_contract_general_interp.md`（合同编通则解释第 14 条）。本专题为现行规则正面实现核验（22 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3227,7 +3227,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**金额以分（fen）计量；日期以日序号自然数表示，本模块仅以批准日作时点标记，不计算期间，期间起算（第 201 条）与末日顺延（第 203 条）属外部核定，口径与 `CivilTimeLimits.lean` 一致。通谋虚伪的认定、隐藏行为与表面行为的同一性识别、隐藏行为真实内容的事实查明、规避目的的动机认定均属事实认定与裁量范围，不在本模块建模。本模块不建模合同解除规则（第 563–566 条，`ContractTermination.lean`）、意思表示生效时点（第 137 条，`contract-formation-timing`）、附条件法律行为的条件拟制（第 159 条，`conditions-fabricated`）以及欺诈、胁迫、重大误解、显失公平等可撤销事由（第 147–151 条）；`CompanyLaw.lean`、`CompanyTransactions.lean` 的 `art146_*` 系《公司法》第 146 条，不同法不同条。
 ---
 
-## 《民法典》胁迫撤销权除斥期间起算点与一年窗口（`CnLaw/Semantics/DuressRevocableWindow.lean`）
+## 《民法典》胁迫撤销权除斥期间起算点与一年窗口（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/DuressRevocableWindow.lean`）
 
 语料依据：`corpus/civil_code_general.md`（第 150 条、第 152 条第 1 款第（二）项、第 201 条）。本专题为现行规则正面实现核验（15 条公开定理，与 `CivilTimeLimits.lean` 互补、与同批 `third-party-fraud-voidable`（第 149 条）不重叠），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3243,7 +3243,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**本模块仅建模第 150 条的起算点“自胁迫行为终止之日”与第 152 条第 1 款第（二）项的一年期间长度口径；一年按 `365` 日平年整日近似（依第 201 条第 1 款次日起算、闭区间），第 200–204 条末日规则已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，本模块不重复建模，两者互补。不建模撤销裁决的实体审查（胁迫认定、举证、管辖与仲裁机构选择）、撤销效力（第 155 条）、五年绝对除斥上限（第 152 条第 2 句，由 `CivilTimeLimits.lean` 建模）、第 152 条第 1 款第（一）（三）项事由以及第 148 条欺诈与第 149 条第三人欺诈（由同批 `third-party-fraud-voidable` 建模）。
 ---
 
-## 《民法典》附条件法律行为双向拟制（`CnLaw/Semantics/ConditionsFabricated.lean`）
+## 《民法典》附条件法律行为双向拟制（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean`）
 
 语料依据：`corpus/civil_code_general.md`（第 158、159 条；第 159 条位于总则编，专题菜单标注的 `corpus/civil_code_contracts.md` 实未收录本条）。本专题为现行规则正面实现核验（24 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3260,7 +3260,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**本模块不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效，本模块仅以条件成就状态为输入，两者互补不重叠）；不建模第 146 条通谋虚伪表示与隐藏行为（同批 `ShamContractHiddenAct` 模块核验，条件拟制与双行为效力结构不同制度）；不建模第 563–566 条合同解除规则（`ContractTermination.lean` 核验，本模块的“解除条件”仅指条件成就时法律行为失效，与合同解除权不同）；不建模第 158 条附条件/附期限分类及生效失效一般规则本身，仅衔接其效果方向；不建模“为自己的利益”与“不正当”的动机与裁量认定、条件成就与否的事实查明、拟制适用时点的具体核定，以及条件成就后当事人之间的返还与损害赔偿。日期以日序号表示，金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。
 ---
 
-## 《民法典》无权代理三段悬崖（`CnLaw/Semantics/UnauthorizedAgencyTriple.lean`）
+## 《民法典》无权代理三段悬崖（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean`）
 
 语料依据：`corpus/civil_code_general.md`（第 171 条，第 629–635 行，全条四款逐字引用）。本专题为现行规则正面实现核验（21 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3277,7 +3277,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 破产分配额提存后的再分配
 
-[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 118、119 条。[Lean 模型](../CnLaw/Semantics/BankruptcyDeposit.lean)从管理人已提存的一笔货币分配额开始。排除第 117 条附生效条件或解除条件的债权。
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 118、119 条。[Lean 模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Deposit.lean)从管理人已提存的一笔货币分配额开始。排除第 117 条附生效条件或解除条件的债权。
 
 | 分配时的分类 | 再分配条件 | 法律效果与执行主体 |
 |---|---|---|
@@ -3288,7 +3288,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 `process` 仅记录向其他债权人的转出。每笔固定类别，每次沿用上次余额（分）。`transfer_iff` 核对主体与正余额，`release_then_stop`、`single_transfer` 和 `conservation` 证明任意次处理至多全额转出一次，转出总额加余额等于初始金额。外部须核实事实、时间顺序及同笔身份，不模拟重新入账或其他债权人之间的分摊。
 
-## 《民法典》自己代理与双方代理的同意/追认除外（`CnLaw/Semantics/SelfDealingAgency.lean`）
+## 《民法典》自己代理与双方代理的同意/追认除外（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/SelfDealingAgency.lean`）
 
 语料依据：`corpus/civil_code_general.md`（第 168 条，第 615–617 行，全条两款逐字引用）。**语料卷册更正（三处声明之三）**：第四批菜单标注 `civil_code_contracts`，但第 168 条属总则编代理节，实际收录于 `corpus/civil_code_general.md`，本模块按语料实际归属逐字引用。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3304,7 +3304,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
 ---
 
-## 《民法典》减损义务的损失切割与合理费用负担（`CnLaw/Semantics/DamageMitigationSplit.lean`）
+## 《民法典》减损义务的损失切割与合理费用负担（`CnLaw/Semantics/CivilCommercial/Contracts/DamageMitigationSplit.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 591 条，语料实际位置第 539 行）。本专题为现行规则正面实现核验（17 条公开定理），与既有 `ContractTermination`（第 563–566 条解除规则）及同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工互补、条文不重叠，不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3318,7 +3318,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 破产受理与管理人接管财产的程序效力
 
-[《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）第十三、十九、二十条。[BankruptcyProcedure.lean](../CnLaw/Semantics/BankruptcyProcedure.lean) 按同一申请的事件先后计算，不要求跨日。受理时指定管理人，接管指管理人实际接管债务人财产。只输入已核实事项，事实不全传入 `none`。输出 `none` 表示本模型不作判断。
+[《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）第十三、十九、二十条。[BankruptcyProcedure.lean](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Procedure.lean) 按同一申请的事件先后计算，不要求跨日。受理时指定管理人，接管指管理人实际接管债务人财产。只输入已核实事项，事实不全传入 `none`。输出 `none` 表示本模型不作判断。
 
 | 范围 | 证明 |
 |---|---|
@@ -3331,7 +3331,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 行政强制执行的中止与终结
 
-[《中华人民共和国行政强制法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html)（2011 年 6 月 30 日通过，2012 年 1 月 1 日起施行）。全国库 `CnLawNational.S.Administrative.S057` 的 `s_39`、`s_40` 对应 `CnLaw/Semantics/EnforcementSuspension.lean`。下表概括条文条件。
+[《中华人民共和国行政强制法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html)（2011 年 6 月 30 日通过，2012 年 1 月 1 日起施行）。全国库 `CnLawNational.S.Administrative.S057` 的 `s_39`、`s_40` 对应 `CnLaw/Semantics/Administrative/Enforcement/EnforcementSuspension.lean`。下表概括条文条件。
 
 | 条款 | 输入与效果 | 定理 |
 | --- | --- | --- |
@@ -3341,7 +3341,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 模型只处理第 34 条范围内同一次行政机关执行，排除第 3 条另依其他规范处理的措施、第 41 条回转救济、第 42 条协议履行和法院执行。将确无能力视为当前无能力，暂时无能力不能反推确无能力。事实认定与裁量由外部提供。复查须覆盖事由变化和期限届满，按应有结果推进，未模拟机关迟延。按同一起点核定已满日历月，`addedMonths` 仅计新增整月数，恢复后再中止重新计时。同时符合多项时先判终结，同一程序中终结和不再执行均不再转出。这是模型对竞合与后续复查的处理约定。
 
-## 专利侵权产品的合法来源抗辩（`CnLaw/Semantics/PatentLawfulSource.lean`）
+## 专利侵权产品的合法来源抗辩（`CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentLawfulSource.lean`）
 
 合读[《中华人民共和国专利法》第七十七条](https://ipc.court.gov.cn/zh-cn/news/view-6241.html)（2020 年修正，[2021 年 6 月 1 日起施行](https://www.cnipa.gov.cn/art/2020/10/18/art_53_153525.html)）与[《最高人民法院关于审理侵犯专利权纠纷案件应用法律若干问题的解释（二）》第二十五条](https://ipc.court.gov.cn/zh-cn/news/view-6238.html)（2020 年修正，[修正决定自 2021 年 1 月 1 日起施行](https://www.court.gov.cn/xinshidai/xiangqing/282641.html)）。仅对两版共同适用的案件逐项评价被诉行为。
 
@@ -3349,7 +3349,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - `decideClaim` 返回 `some` 即免赔。`unrequested` 区分未提出停止请求，`support_iff` 与 `exception_iff` 刻画第二十五条第一款的应予支持及使用者例外。`payment_changes_iff` 证明固定其他认定后，补足已付合理对价的证明恰在抗辩成立且权利人请求停止使用时改变结果。`use_vs_resale` 对照三种行为。`outside_iff` 中的 `none` 不推定应赔或应停止。
 - [《最高人民法院关于知识产权民事诉讼证据的若干规定》第四条](https://www.court.gov.cn/fabu/xiangqing/272241.html)（2020 年 11 月 18 日起施行）涉及购货渠道、合理价格、直接供货方等及不知情推定。模型接收证据评价后的认定，区分来源证明与已付合理对价的证明，不自动推定善意。解释（二）第二十六条基于国家利益、公共利益以合理费用替代停止行为的裁量另行处理。
 
-## 企业破产法第 62、63 条的会议排期（`CnLaw/Semantics/BankruptcyMeeting.lean`）
+## 企业破产法第 62、63 条的会议排期（`CnLaw/Semantics/CivilCommercial/Bankruptcy/Meeting.lean`）
 
 [企业破产法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行），库内文本见 `corpus/enterprise_bankruptcy_law.md`。
 
@@ -3359,7 +3359,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [法发〔2020〕14号](https://www.court.gov.cn/fabu/xiangqing/227391.html)第 13、16 点的快速审理口径单列。仅在已查明适用快速审理且全体已知债权人同意具体缩期时使用 `fastAgreed`（覆盖 1 至 14 日）。不核验另行告知议案内容的三日期限、第 14 条法院通知公告、第 84、96 条特别召集安排或该意见第 12 点的撤销救济。结果不作漏洞定性。
 
-## 未就业配偶的生育医疗费用与生育津贴 (`CnLaw/Semantics/MaternityBenefits.lean`)
+## 未就业配偶的生育医疗费用与生育津贴 (`CnLaw/Semantics/Social/MaternityInsurance/MaternityBenefits.lean`)
 
 [《社会保险法》（2018 年修正）](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)第 54–56 条，复用 `corpus/social_insurance_law.md`。身份与法定类别由外部核定。`none` 表示必要事实待核，`some true` 表示进入国家规定的待遇核验，`some false` 仅排除本次主张的依据。其他独立依据及第 56 条第 2 款的工资计发规则不在本模型范围内。
 
@@ -3369,7 +3369,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 54 条第 1、2 款及第 55 条，职工和未就业配偶均核验生育、计划生育及法律法规规定的其他项目 | `medical`, `Expense` | `same_medical_scope`, `medical_scope`, `missing_expense`, `outside_expense` |
 | 第 56 条第 1 款，女职工生育享受产假、计划生育手术休假或法律法规规定的其他情形 | `allowance`, `Circumstance` | `employee_allowance_scope`, `missing_employee_event`, `outside_event` |
 | 第 54–56 条，配偶单凭该身份不能取得津贴，职工休假事实不影响这一结果 | `medical`, `allowance` | `spouse_no_allowance`, `spouse_joint_claim` |
-## 《工伤保险条例》第20条　工伤认定决定期限（`CnLaw/Semantics/WorkInjuryDecisionPeriod.lean`）
+## 《工伤保险条例》第20条　工伤认定决定期限（`CnLaw/Semantics/Social/WorkInjury/WorkInjuryDecisionPeriod.lean`）
 
 沿用仓内[第17条节录](../corpus/work_injury_regulation_article_17.md)和[第35条节录](../corpus/work_injury_regulation_article_35.md)的版本（国务院令第586号修订，2011年1月1日起施行）。第20条原文另据[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)核对，见模块开头。
 
@@ -3387,7 +3387,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 > 第十二条　用人单位因故不能在约定的工资支付日支付工资的，可以延期五日；因生产经营困难，需延期超过五日的，应当征得本单位工会或者员工本人书面同意，但是最长不得超过十五日。
 
-`CnLaw/Semantics/ShenzhenWageDelay.lean` 的 `assess` 只判断本条是否允许该次延期。调用前按第 2、3 条确认主体与工资范围，排除公务员、参照公务员管理的人员等。按第 9–11 条确定普通工资支付日。首月合并支付、支付日遇法定休假节日或休息日须在之前的工作日支付，以及第 13 条解除或终止劳动关系的结算，均不在模型内。输入为已核定的总延期日数及事实，模型不推算日历或认定证据。
+`CnLaw/Semantics/Social/WagePayment/ShenzhenWageDelay.lean` 的 `assess` 只判断本条是否允许该次延期。调用前按第 2、3 条确认主体与工资范围，排除公务员、参照公务员管理的人员等。按第 9–11 条确定普通工资支付日。首月合并支付、支付日遇法定休假节日或休息日须在之前的工作日支付，以及第 13 条解除或终止劳动关系的结算，均不在模型内。输入为已核定的总延期日数及事实，模型不推算日历或认定证据。
 
 - `noDelay_iff` 仅在零日返回未延期。`through_five` 证明第 1–5 日须因故不能按约支付，书面同意不能替代该前提。
 - `six_to_fifteen` 证明第 6–15 日须因生产经营困难确需该次延期，且本单位工会或员工本人至少一方书面同意。`no_writing` 排除超过五日而双方均未书面同意的情形。
@@ -3399,9 +3399,9 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [个税法（2018年修正）](https://www.chinatax.gov.cn/chinatax/n810219/n810744/n3752930/n3752974/c3970366/content.html)第六条第一款第一项和税率表一提供每年6万元费用标准和七档税率。速算扣除数对照[税务总局公告2023年第3号附件1](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196795/content.html)，仅用该表核数。办理手续至法定退休年龄的实际年度数 n 须已核定为正整数。模型不推算退休年龄、零头月份折年或申报舍入。
 
-[Lean](../CnLaw/Semantics/EarlyRetirementTax.lean) 以分计补贴，扣除 6,000,000 × n 分后取非负余额 x。按 x/n 选档时将门槛乘 n，避免截断。合计税额以百分之一分表示，等于 x × 税率百分数减去年度速算扣除数（分）× n × 100。`assessed` 和 `tax_eq_progressive` 核对边际累加，`zero_iff` 刻画零税额，`thresholds` 核对六道上限及总额多一分的档位，`annual_agreement` 与已有单年整分模型对照。[认领 #608](https://github.com/lean-cn-law/lean-cn-law/issues/608)
+[Lean](../CnLaw/Semantics/Economic/Taxation/EarlyRetirementTax.lean) 以分计补贴，扣除 6,000,000 × n 分后取非负余额 x。按 x/n 选档时将门槛乘 n，避免截断。合计税额以百分之一分表示，等于 x × 税率百分数减去年度速算扣除数（分）× n × 100。`assessed` 和 `tax_eq_progressive` 核对边际累加，`zero_iff` 刻画零税额，`thresholds` 核对六道上限及总额多一分的档位，`annual_agreement` 与已有单年整分模型对照。[认领 #608](https://github.com/lean-cn-law/lean-cn-law/issues/608)
 
-## 委托招聘材料与审查（`CnLaw/Semantics/EntrustedRecruitment.lean`）
+## 委托招聘材料与审查（`CnLaw/Semantics/Social/Employment/EntrustedRecruitment.lean`）
 
 [《人力资源市场暂行条例》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d0f9fd2e7dcb4286a55c87b188f38bbc.html)（国务院令第700号，2018年6月29日公布，2018年10月1日起施行）第2、26条。第2条的适用范围、特别规定是否优先、机构是否接受用人单位委托招聘人员均由外部核定。
 
@@ -3415,7 +3415,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 上海工伤辅助器具的更换、重新确认和费用
 
-[《上海市工伤保险辅助器具配置管理实施办法》](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)（沪人社规〔2024〕23号，2024-11-30 至 2029-11-29）。`CnLaw/Semantics/ShanghaiAssistiveDevice.lean` 对符合第二条的本市普通合规配置分别判断以下事项。
+[《上海市工伤保险辅助器具配置管理实施办法》](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)（沪人社规〔2024〕23号，2024-11-30 至 2029-11-29）。`CnLaw/Semantics/Social/WorkInjury/ShanghaiAssistiveDevice.lean` 对符合第二条的本市普通合规配置分别判断以下事项。
 
 | 条款 | 判断与后果 | 定理 |
 |---|---|---|
@@ -3429,7 +3429,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 基层工会人员劳动合同的自动延长
 
-[《中华人民共和国工会法》第十九条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673)（2021 年 12 月 24 日修正，2022 年 1 月 1 日起施行）适用于基层工会主席、副主席或者委员。以下核验限于任职日仍有剩余期限的固定期限劳动合同。`CnLaw/Semantics/UnionContractExtension.lean` 以同一单位的正整数表示各段期限。
+[《中华人民共和国工会法》第十九条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673)（2021 年 12 月 24 日修正，2022 年 1 月 1 日起施行）适用于基层工会主席、副主席或者委员。以下核验限于任职日仍有剩余期限的固定期限劳动合同。`CnLaw/Semantics/Social/LaborContract/UnionContractExtension.lean` 以同一单位的正整数表示各段期限。
 
 - 无例外时，专职人员在原剩余期限上加实际任职期间（`fullTime_adds_service`）。非专职人员仅在剩余期限短于任期时补足至任期期满，等长或更长均保持原值（`nonFullTime_short`、`nonFullTime_equal_or_longer`）。
 - 任职期间个人严重过失或达到法定退休年龄，任一项成立即排除两类人员的本条增量（`excluded`）。`fullTime_extends_iff` 和 `nonFullTime_extends_iff` 分别给出严格增加的充要条件。`never_shortens` 仅说明本条计算不会扣减原期限，不能据此认定合同继续履行。
@@ -3437,7 +3437,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **裁判边界。** [最高法工会法司法解释第二条](https://www.court.gov.cn/zixun/xiangqing/282621.html)（法释〔2020〕17 号修正，2021 年 1 月 1 日起施行，沿用修法前第十八条编号）将个人严重过失限定为劳动法第二十五条第（二）至（四）项情形。模型接收已核定的过失和退休年龄事实。该解释规定，法院在劳动争议中确定专职人员延长的劳动合同期限时，从工会职务任职期限届满之日起计算，延长时长等于任职期间。上述 48 个月仅表示任职日原剩余期限与法定增量之和，不据此推算裁判中的合同到期日。
 
-## 上海鉴定前辅助器具配置（`CnLaw/Semantics/ShanghaiAssistiveReview.lean`）
+## 上海鉴定前辅助器具配置（`CnLaw/Semantics/Social/WorkInjury/ShanghaiAssistiveReview.lean`）
 
 [《上海市工伤保险辅助器具配置管理实施办法》](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)（沪人社规〔2024〕23号，第24条规定2024年11月30日至2029年11月29日有效）。限本市认定工伤、劳动能力鉴定前因伤情需要配置且申请已受理的情形。第3、8条指向作出工伤认定所在地的区劳鉴委。本人因身体等原因无法申请时，近亲属或用人单位可代办初次申请。第7条鉴定时确认、第10条住院康复阶段性配置和第24条施行前已确认的过渡情形另论。第12条第二款转引第7、8条时仅取符合本模型前提的路径。
 
@@ -3455,7 +3455,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 被申请人收到副本 | 10 个工作日内向仲裁委提交答辩书 | `reply_boundary`、`unanswered_effect` |
 | 仲裁委收到答辩书 | 5 个工作日内将答辩书副本送达申请人 | `forwarding_active_iff`、`forwarding_boundary` |
 
-[模型](../CnLaw/Semantics/LaborArbitrationReply.lean)限通常程序首次申请，送达与收件一致。按规则第 19、20 条在外部核定期间和送达事实，各段分别输入经过的工作日数，当日记 0。末日完成仍及时，超过末日区分尚未完成与迟延完成。提交后尚在途不启动转送期限，迟交后仲裁委收到仍启动。排除第 44 条增加或变更请求及第 58 条简易处理经与被申请人协商同意后缩短或取消答辩期的情形。
+[模型](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationReply.lean)限通常程序首次申请，送达与收件一致。按规则第 19、20 条在外部核定期间和送达事实，各段分别输入经过的工作日数，当日记 0。末日完成仍及时，超过末日区分尚未完成与迟延完成。提交后尚在途不启动转送期限，迟交后仲裁委收到仍启动。排除第 44 条增加或变更请求及第 58 条简易处理经与被申请人协商同意后缩短或取消答辩期的情形。
 
 受理后第 5 个工作日送达，收件后第 11 个工作日仍未提交，答辩已逾期，未答辩本身不阻碍仲裁，转送义务尚未触发（`day_eleven_unanswered`）。不据此提前结束答辩期或推断其他程序条件。[认领 #718](https://github.com/lean-cn-law/lean-cn-law/issues/718)
 
@@ -3473,7 +3473,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 原内地居民返内地参保时的缴费年限
 
-[《香港澳门台湾居民在内地（大陆）参加社会保险暂行办法》](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html)（人力资源社会保障部、国家医保局令第41号，2019年11月29日公布，第十五条规定自2020年1月1日起施行）。下表对应 `CnLaw/Semantics/ReturnInsurance.lean`。
+[《香港澳门台湾居民在内地（大陆）参加社会保险暂行办法》](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html)（人力资源社会保障部、国家医保局令第41号，2019年11月29日公布，第十五条规定自2020年1月1日起施行）。下表对应 `CnLaw/Semantics/Social/SocialInsurance/ReturnInsurance.lean`。
 
 | 依据 | 已核实的事实与处理 | 定理 |
 | --- | --- | --- |
@@ -3494,7 +3494,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 欠薪名单的信用修复与移出
 
-《拖欠农民工工资失信联合惩戒对象名单管理暂行办法》[商务部转载的人社部修订全文](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107184) · [Lean 模型](../CnLaw/Semantics/WageListCreditRepair.lean)。第 45 号令原办法自 2022 年 1 月 1 日施行，本专题按第 59 号令自 2026 年 11 月 27 日施行的修订本核验。仅讨论普通列入记录，排除第 15 条撤销修复、恢复列入并重新计期及原信息三年禁申情形，第 19 条破产重整、破产和解企业信用修复另按国务院有关规定办理。事实、周年和工作日均由外部核定。
+《拖欠农民工工资失信联合惩戒对象名单管理暂行办法》[商务部转载的人社部修订全文](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107184) · [Lean 模型](../CnLaw/Semantics/Social/WagePayment/WageListCreditRepair.lean)。第 45 号令原办法自 2022 年 1 月 1 日施行，本专题按第 59 号令自 2026 年 11 月 27 日施行的修订本核验。仅讨论普通列入记录，排除第 15 条撤销修复、恢复列入并重新计期及原信息三年禁申情形，第 19 条破产重整、破产和解企业信用修复另按国务院有关规定办理。事实、周年和工作日均由外部核定。
 
 | 条款 | 核验规则 | 定理 |
 |---|---|---|
@@ -3506,7 +3506,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 外国人请求确认劳动关系的三条资格路径
 
-[最高人民法院关于审理劳动争议案件适用法律问题的解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布）[第4条](../corpus/labor_dispute_interp2.md#L23)及[第21条](../corpus/labor_dispute_interp2.md#L111)对应 [ForeignWorkerRecognition](../CnLaw/Semantics/ForeignWorkerRecognition.lean)。
+[最高人民法院关于审理劳动争议案件适用法律问题的解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布）[第4条](../corpus/labor_dispute_interp2.md#L23)及[第21条](../corpus/labor_dispute_interp2.md#L111)对应 [ForeignWorkerRecognition](../CnLaw/Semantics/Social/LaborContract/ForeignWorkerRecognition.lean)。
 
 规范查询日从2025年9月1日当日起纳入。个案适用该解释须另行确认。外国人已与中华人民共和国境内的用人单位建立用工关系，并请求确认与该单位存在劳动关系，才进入资格判断。用工事实与待确认的劳动关系分开处理。
 
@@ -3522,7 +3522,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 违法解除或者终止后，法院认定劳动合同不能继续履行的依据
 
-[最高人民法院《关于审理劳动争议案件适用法律问题的解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布）第16、21条。对照 `corpus/labor_dispute_interp2.md` 与 `CnLaw/Semantics/LaborContinuedPerformance.lean`。
+[最高人民法院《关于审理劳动争议案件适用法律问题的解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布）第16、21条。对照 `corpus/labor_dispute_interp2.md` 与 `CnLaw/Semantics/Social/LaborContract/LaborContinuedPerformance.lean`。
 
 | 条款 | 核验范围 | 定理 |
 |---|---|---|
@@ -3536,7 +3536,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 期满后继续工作的三类请求
 
-[劳动争议解释（二）第十一、二十一条](../corpus/labor_dispute_interp2.md) · [Lean 模型](../CnLaw/Semantics/LaborExpiryClaims.lean) · [请求对照](labor-judicial-interpretations.md)
+[劳动争议解释（二）第十一、二十一条](../corpus/labor_dispute_interp2.md) · [Lean 模型](../CnLaw/Semantics/Social/LaborDisputes/LaborExpiryClaims.lean) · [请求对照](labor-judicial-interpretations.md)
 
 法释〔2025〕12号的规范快照自 2025-09-01 起有效。有效日期用 YYYYMMDD 表示。个案适用、实际期满、期满后继续工作均须另行确认。逐项调用 `supports`，无相应请求、缺少必要事实、超出范围或一个月时长为零均返回 `none`（`outside_scope`、`unresolved`）。`some false` 仅表示该款要件未齐。
 
@@ -3546,7 +3546,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 个人养老金产品赎回款能否退回原缴费银行卡
 
-本人通过普通银行结算账户缴费，款项进入个人养老金资金账户，再由资金账户扣款购买产品。没有另行规定时，赎回所得 5,200 元（520,000 分）应回到资金账户，直接退到原缴费卡不符合第36条。仅核同一参加人的资金路径，假定制度适用、账户身份和交易性质已经核实。[Lean 模型](../CnLaw/Semantics/PersonalPensionRedemption.lean) · [Issue #775](https://github.com/lean-cn-law/lean-cn-law/issues/775)
+本人通过普通银行结算账户缴费，款项进入个人养老金资金账户，再由资金账户扣款购买产品。没有另行规定时，赎回所得 5,200 元（520,000 分）应回到资金账户，直接退到原缴费卡不符合第36条。仅核同一参加人的资金路径，假定制度适用、账户身份和交易性质已经核实。[Lean 模型](../CnLaw/Semantics/Social/Pension/PersonalPensionRedemption.lean) · [Issue #775](https://github.com/lean-cn-law/lean-cn-law/issues/775)
 
 依据[《个人养老金实施办法》](https://jdjc.mof.gov.cn/fgzd/202211/t20221109_3850485.htm)（人社部发〔2022〕70号，依第51条自2022年10月26日印发之日起施行）。
 
@@ -3561,13 +3561,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 离岗前职业健康检查与继续履行请求
 
-[最高人民法院《关于审理劳动争议案件适用法律问题的解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布）[第17条](../corpus/labor_dispute_interp2.md#L93-L97)、[第21条](../corpus/labor_dispute_interp2.md#L111)对应 [ExitHealthCheck](../CnLaw/Semantics/ExitHealthCheck.lean)。文本核验日相对施行日 2025-09-01 的天数从零起计，负数排除。最高人民法院此前发布的司法解释与本解释不一致时以本解释为准。个案时际适用另行确认。
+[最高人民法院《关于审理劳动争议案件适用法律问题的解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布）[第17条](../corpus/labor_dispute_interp2.md#L93-L97)、[第21条](../corpus/labor_dispute_interp2.md#L111)对应 [ExitHealthCheck](../CnLaw/Semantics/Social/LaborContract/ExitHealthCheck.lean)。文本核验日相对施行日 2025-09-01 的天数从零起计，负数排除。最高人民法院此前发布的司法解释与本解释不一致时以本解释为准。个案时际适用另行确认。
 
 - `outside_iff` 核对版本和个案适用、接触职业病危害作业、单位未按规定组织离岗前职业健康检查、双方解除劳动合同后劳动者请求继续履行。任一前提不满足即退出。
 - `exception_iff` 与 `support_iff` 遍历同一案件中单位组织的全部相关检查。按已查明的事件顺序，以安排位置加非负间隔表示检查确认未患职业病或无正当理由拒检的位置。模型要求相应事实整体早于一审法庭辩论终结，不另设报告送达期限。仅安排、查出职业病或有正当理由拒检均不能单独触发例外。
 - `late_irrelevant` 覆盖恰在终结时及此后，`refusal_then_late_check` 对照此前拒检有无正当理由。空表表示确认无相关安排。事实不全、先后不明或正当理由待认定时暂不输入。
 
-## 网络招聘平台的服务完成起算与两类信息保存（`CnLaw/Semantics/OnlineRecruitment.lean`）
+## 网络招聘平台的服务完成起算与两类信息保存（`CnLaw/Semantics/Social/Employment/OnlineRecruitment.lean`）
 
 [《网络招聘服务管理规定》](https://rsj.pds.gov.cn/contents/44485/690203.html)（人社部令第44号，2020年12月18日公布，依第41条自2021年3月1日起施行；[北京市政府现行有效文本](https://www.beijing.gov.cn/zhengce/zhengcefagui/202203/t20220301_2619144.html)）。适用于以网络招聘服务平台方式从事网络招聘服务的人力资源服务机构。
 
@@ -3578,7 +3578,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 按公历三周年对应日届满核算，无对应日取当月末日。这是模型约定，第26条未细化闰日算法。2022年1月1日发布，7月1日完成，任一类仅留至2025年1月15日结束后即删除，另一类留足也无法补足。留至6月30日仍差一天，两类均留至7月1日届满才达到下限（`january_loss`、`july_boundary`）。
 
-## 非定点就医的急诊、抢救例外与代结算禁令（`CnLaw/Semantics/DesignatedMedicalSettlement.lean`）
+## 非定点就医的急诊、抢救例外与代结算禁令（`CnLaw/Semantics/Social/MedicalInsurance/DesignatedMedicalSettlement.lean`）
 
 [《医疗机构医疗保障定点管理暂行办法》](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html)（国家医疗保障局令第 2 号，2020 年 12 月 30 日公布，2021 年 2 月 1 日起施行）。本项只核验该版本适用期间的支付与结算规则。
 
@@ -3592,7 +3592,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 急诊、抢救和违规核实均由外部认定。拟代结算本身不能证明已违规申报。本项不涉及第 14 条其他义务、第 33 条的政策咨询或具体报销程序。
 
-## 残保金减免与缓缴申请上限（`CnLaw/Semantics/DisabilityFundRelief.lean`）
+## 残保金减免与缓缴申请上限（`CnLaw/Semantics/Social/Employment/DisabilityFundRelief.lean`）
 
 [《残疾人就业保障金征收使用管理办法》](https://www.mof.gov.cn/gkml/caizhengwengao/wg2015/201510wg/201602/t20160202_1662806.htm)（财税〔2015〕72号，第30条规定自2015年10月1日起施行）第17条第1、2款适用于用人单位。
 
@@ -3601,7 +3601,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 一年应缴额由外部核定，包括另行适用的[财政部公告2023年第8号](https://xj.mof.gov.cn/zcfagui/202310/t20231027_3913362.htm)第1至3项分档减缴及企业免征政策（2023年至2027年，在职职工30人及以下的企业免征）。本模型不推断优惠叠加顺序。省级财政部门规定的具体办法和审批结果另行核对，第17条第3款获批名单年度公告不参与上限判断。
 
-## 事业单位多项处分的执行种类与期限（`CnLaw/Semantics/PublicInstitutionDiscipline.lean`）
+## 事业单位多项处分的执行种类与期限（`CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/PublicInstitutionDiscipline.lean`）
 
 [《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023年11月6日发布，第45条规定自发布之日起施行）与[原暂行规定废止决定](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202409/t20240905_505354.html)衔接。先按第42条核实旧案适用版本。仅纳入已确定应负纪律责任、适用本规定实体规则的在职非管理人员。第2条第2款将任免机关、事业单位对从事管理的人员给予处分的实体规则转至政务处分法第二、三章，程序、申诉等仍适用本规定。第14条已退休人员不再作出处分决定。
 
@@ -3614,7 +3614,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 仅处理准确的整月输入，不折算零散天数。余期须在 1 至 48 个月内，新期限可含已合并的结果，须在 6 至 48 个月内。范围外、开除或新期限不明时不计算（`subsequent_none_iff`）。零余期不推定第32条自动解除条件成立。模型不判定行为定性、第10条从重情节或第40、41条参照执行及部门具体办法的适用。
 
-## 超龄用工报酬的货币实付、月度频率与最低工资（`CnLaw/Semantics/OveragePay.lean`）
+## 超龄用工报酬的货币实付、月度频率与最低工资（`CnLaw/Semantics/Social/LaborContract/OveragePay.lean`）
 
 [《超龄劳动者基本权益保障暂行规定》](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml)（五部门令第56号，2026年5月10日公布）第2、23、24条。按本版自2026年7月1日起核验完整月份。外部核实境内用人单位招用超过法定退休年龄、受其劳动管理并从事其安排的有报酬劳动者，也包括符合规定提前退休后被招用的情形。弹性延迟退休期间另适用相关法律法规。限定无扣款、按月同口径的普通报酬，排除第16、17条涉及的代扣等情形。月份无效、施行前、范围不符或当地月最低工资缺失（以零表示）时，`check` 返回空（`accepted_iff`、`rejected_iff`）。
 
@@ -3626,7 +3626,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 2026年8月全月正常劳动，约定月薪3000元，当地月最低工资假设为2500元。一次支付本人2400元现金，另用600元购物券抵薪。最低工资差100元，约定报酬差600元，补600元即可同时补足（`august_vouchers`、`both_short`、`top_up_iff`）。若7至9月只在季末一次付清9000元，9月归属3000元，两项差额均为零，次数序列仍为 `[0, 0, 1]`。本模型不推断约定日是否逾期、克扣或拖欠事由、救济及处罚。
 
-## 事业单位处分的新旧规定适用（`CnLaw/Semantics/InstitutionDisciplineTransition.lean`）
+## 事业单位处分的新旧规定适用（`CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionDisciplineTransition.lean`）
 
 [《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号）第45条规定自发布之日起施行。[发布日期为2023年11月6日](https://www.bjcc.gov.cn/article/600373200.html)。`basis` 仅选择任免机关、事业单位给予事业单位工作人员处分的实体依据。
 
@@ -3641,7 +3641,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 超龄用工争议的逐项处理
 
-[《超龄劳动者基本权益保障暂行规定》](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml)（五部门令第56号，2026年5月10日公布）第2、23、24条。[OverageDisputes](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/OverageDisputes.lean) 以2026年7月1日为第0日。境内单位招用超过法定退休年龄、受其劳动管理并从事其安排的有报酬劳动者，或符合规定提前退休后被招用者，由外部确认适用。施行前、适用未确认或处于国家规定的弹性延迟退休期间，模型不输出本规定的依据。第23条指向劳动合同法、事业单位人事管理条例等规定。
+[《超龄劳动者基本权益保障暂行规定》](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml)（五部门令第56号，2026年5月10日公布）第2、23、24条。[OverageDisputes](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/LaborDisputes/OverageDisputes.lean) 以2026年7月1日为第0日。境内单位招用超过法定退休年龄、受其劳动管理并从事其安排的有报酬劳动者，或符合规定提前退休后被招用者，由外部确认适用。施行前、适用未确认或处于国家规定的弹性延迟退休期间，模型不输出本规定的依据。第23条指向劳动合同法、事业单位人事管理条例等规定。
 
 | 条款 | 每项请求单独核对 | 输出边界 |
 | --- | --- | --- |
@@ -3653,7 +3653,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 住房公积金个人起缴时间和工资基数
 
-[《住房公积金管理条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)第16至18条，2026年8月10日第三次修订，[国务院令第844号](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm)自2026年9月20日起施行。[Lean 模型](../CnLaw/Semantics/HousingFund.lean)限第2条范围内已查明身份的在职职工个人常规缴存。
+[《住房公积金管理条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)第16至18条，2026年8月10日第三次修订，[国务院令第844号](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm)自2026年9月20日起施行。[Lean 模型](../CnLaw/Semantics/Social/HousingProvidentFund/HousingFund.lean)限第2条范围内已查明身份的在职职工个人常规缴存。
 
 | 依据 | 计缴月份与基数 | 定理 |
 |---|---|---|
@@ -3665,7 +3665,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 第18条具体比例由住房公积金管理委员会拟订、本级政府审核、省级政府批准。输入已核定的个人比例与适用国家上限，均用基点表示。`amount` 检查5%至该上限（含两端），另以100%作为比例输入的防御性上界。工资用整数分，乘积以万分之一分表示。零基数、比例越界或上限无效返回 `none`，表示超出计算范围。见 `amount_none_iff`、`amount_some_iff`、`endpoints`、`zero_base` 和 `one_fen`。不处理地方基数调整、取整及第20条第2款获批降比或缓缴。
 
-## 广东伤残职工户籍迁回原籍（`CnLaw/Semantics/GuangdongInjuryReturn.lean`）
+## 广东伤残职工户籍迁回原籍（`CnLaw/Semantics/Social/WorkInjury/GuangdongInjuryReturn.lean`）
 
 [《广东省工伤保险条例》](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第 29 条、第 64 条第 2 款。采用 2019 年 5 月 21 日修正本，[修正决定](https://www.szgm.gov.cn/szgm/132104/132207/132452/content/post_8481690.html)自 2019 年 7 月 1 日起施行。限于已确认适用该版本、由社会保险经办机构经办且伤残津贴可继续领取的情形。第 28 条待遇路径、第 37、38 条资格认证与停发、第 55 条单位支付责任及第 63 条适用范围均由外部核定。
 
@@ -3674,7 +3674,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - `payableFen` 以分计。省上年度职工月平均工资与用人单位所在地地级以上市同期标准相比，市标准更高才改用市标准，安家补助费为基数的六倍（`provincial_rate`、`higher_city_rate`）。任一数据缺失或为零时暂不计算金额，结合 `assess` 区分金额待核与本条不适用（`pending_iff`、`no_amount_iff`）。
 - 四级职工符合迁户条件，省市标准同为 9,000 元，单位应付安家补助费 54,000 元。若市标准为 9,000.01 元，补助费为 54,000.06 元（`grade_four_return`、`city_one_fen_above`）。
 
-## 广东领失业金期间生育津贴的参保时点与工资年度 (`CnLaw/Semantics/GuangdongMaternity.lean`)
+## 广东领失业金期间生育津贴的参保时点与工资年度 (`CnLaw/Semantics/Social/MaternityInsurance/GuangdongMaternity.lean`)
 
 ### 适用范围
 
@@ -3692,13 +3692,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [《广东省工伤保险条例》](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第35条第1至3款、第64条第2款，按2019年5月21日修正文本核验。[修改决定](https://www.szgm.gov.cn/szgm/132104/132207/132452/content/post_8481690.html)自2019年7月1日起施行。施行前已受伤或患职业病、尚未完成工伤认定的，适用修改决定；此前已完成认定的，施行后发生的待遇适用修改决定。版本适用、伤残职工身份及停工留薪期起止由外部确认。
 
-[模型](../CnLaw/Semantics/GuangdongInjuryDeath.lean)每次只核验一项依据。第1款以已确认因工死亡为前提。第2款要求伤残职工在期内因工伤导致死亡，两款均列丧葬补助金、供养亲属抚恤金和一次性工亡补助金。第3款只看期满后死亡的伤残职工是否为一级至四级，近亲属可以享受前两项。五级归入其他等级。某款不适用不排除其他依据。抚恤金仅指符合供养范围、生前主要生活来源及无劳动能力等条件者的项目，不核定资格、比例、总额上限分配或第4款年度调整。
+[模型](../CnLaw/Semantics/Social/WorkInjury/GuangdongInjuryDeath.lean)每次只核验一项依据。第1款以已确认因工死亡为前提。第2款要求伤残职工在期内因工伤导致死亡，两款均列丧葬补助金、供养亲属抚恤金和一次性工亡补助金。第3款只看期满后死亡的伤残职工是否为一级至四级，近亲属可以享受前两项。五级归入其他等级。某款不适用不排除其他依据。抚恤金仅指符合供养范围、生前主要生活来源及无劳动能力等条件者的项目，不核定资格、比例、总额上限分配或第4款年度调整。
 
 [《广东省工伤保险业务规程》](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html)（粤人社规〔2025〕21号，第210条规定自2025年7月1日起实施，有效期5年）第147条以工伤发生时的上年度核定前两款的两项一次性金额，期满后则对按月领取伤残津贴的一级至四级工伤职工按死亡时的上年度核定丧葬补助金。第149条规定，同时符合工伤和职工基本养老保险两套丧葬、抚恤待遇条件的，由近亲属择一。模型只列省条例项目，经办条件与竞合选择另核。下例假设两个基准年度的工资相同，跨年金额可以不同。
 
 金额以分计。丧葬补助金取全省与用人单位所在地地级以上市上年度职工月平均工资较高值的6倍，一次性工亡补助金取上年度全国城镇居民人均可支配收入的20倍。所需事实不明则项目待核，统计值缺失或为零只令相应金额待核。后者是输入校验约定。省、市均为9000元、全国收入为50000元时，期内因工伤死亡的两项金额为54000元和100万元；三级期满后仅依第3款保留54000元丧葬补助金和合格亲属抚恤金。此为规则核验。[认领 #823](https://github.com/lean-cn-law/lean-cn-law/issues/823)
 
-## 北京社保基金监督举报奖励（`CnLaw/Semantics/BeijingFundReward.lean`）
+## 北京社保基金监督举报奖励（`CnLaw/Semantics/Social/SocialInsurance/BeijingFundReward.lean`）
 
 [《北京市社会保险基金监督举报奖励暂行办法》](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202406/t20240617_3717271.html)（京人社督发〔2022〕50号，官网标为现行有效）第十二条。网页实施日期列为 2022-12-30，按第二十条正文自 2023-01-01 施行，原京劳社督发 2008 年第 101、109 号文件同时废止。
 
@@ -3723,7 +3723,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 行政行为的撤销、确认违法与确认无效
 
-[《中华人民共和国行政诉讼法》](https://ipc.court.gov.cn/zh-cn/news/view-396.html)（2017 年第二次修正，7 月 1 日起施行）第 70、74、75 条与[最高法适用解释](https://www.court.gov.cn/fabu/xiangqing/80342.html)（法释〔2018〕1 号，2018 年 2 月 8 日起施行）第 94、96、99、162 条。全国库 `Procedural.S002` 已有条文和 Norm IR。[AdministrativeJudgment.lean](../CnLaw/Semantics/AdministrativeJudgment.lean) 复用 `RulePair.Rule.active`，对法院已认定的事实作规则核验。
+[《中华人民共和国行政诉讼法》](https://ipc.court.gov.cn/zh-cn/news/view-396.html)（2017 年第二次修正，7 月 1 日起施行）第 70、74、75 条与[最高法适用解释](https://www.court.gov.cn/fabu/xiangqing/80342.html)（法释〔2018〕1 号，2018 年 2 月 8 日起施行）第 94、96、99、162 条。全国库 `Procedural.S002` 已有条文和 Norm IR。[AdministrativeJudgment.lean](../CnLaw/Semantics/Procedural/AdministrativeLitigation/AdministrativeJudgment.lean) 复用 `RulePair.Rule.active`，对法院已认定的事实作规则核验。
 
 仅讨论已进入实体审理、原行为仍有可撤销内容且排除第 77 条变更等特别路径的案件。第 74 条第 2 款的无可撤销内容、改变原行为后仍求确认违法、判决履行已无意义等情形另行处理。解释第 162 条排除对 2015 年 5 月 1 日前作出的行为提起确认无效之诉。模型不计算起诉期限，不选择撤销范围、重作、补救或赔偿。
 
@@ -3735,7 +3735,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 赠与撤销的主体、期间和返还请求
 
-[《中华人民共和国民法典》](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行）。[GiftRevocation](../CnLaw/Semantics/GiftRevocation.lean) 每次核验一个主体就一个事由的行使。多个事由分别核验，各自起算。
+[《中华人民共和国民法典》](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行）。[GiftRevocation](../CnLaw/Semantics/CivilCommercial/Contracts/GiftRevocation.lean) 每次核验一个主体就一个事由的行使。多个事由分别核验，各自起算。
 
 | 条款 | 核验规则 | 定理 |
 | --- | --- | --- |
@@ -3747,7 +3747,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 适用通常期间规则。单侧日期缺省须已排除该侧更早起算。法定期间缺起点、行使早于起点、顺延天数未知或末日缺截止时刻比较时保留未决（`missing_anchor`、`reversed_dates`、`missing_extension`、`last_day`）。身份及行使资格、违法因果关系、事由成立、同日先后、撤销表示及其生效要件由外部核实。模型只判断返还请求依据，不判断实际可返还财产、执行或特别规则。
 
-## 行政诉讼期间停止执行（`CnLaw/Semantics/AdministrativeLitigationStay.lean`）
+## 行政诉讼期间停止执行（`CnLaw/Semantics/Procedural/AdministrativeLitigation/AdministrativeLitigationStay.lean`）
 
 [《中华人民共和国行政诉讼法》第五十六条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html)（2017 年修正，修正决定自 2017-07-01 施行）第 1 款以诉讼期间不停止行政行为的执行为原则。`mustStay_iff` 列出四项可并存的裁定停执事由。
 
@@ -3776,7 +3776,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 输入按完整的其他股东名册一人一项，输出按行权人在册顺序排列。日数为已届满的法定日数，答复和行权记录仅含截至观察时点的期内事实。送达、期间计算、同等条件和出资口径由外部核定。通知待核、尚可答复、答复含义未明或尝试行权条件不符时，普通分配暂缓。零转让量或比例分配中有零权重也暂停计算（`blocked`、`zero_weight`）。这些保护措施不判定权利消灭或交易效力。
 
-## 诉前财产保全的担保与后续程序（`CnLaw/Semantics/PreActionPreservation.lean`）
+## 诉前财产保全的担保与后续程序（`CnLaw/Semantics/Procedural/CivilProcedure/PreActionPreservation.lean`）
 
 [《中华人民共和国民事诉讼法》第104条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)（2023 年修正，[2024 年 1 月 1 日起施行](https://www.court.gov.cn/xinshidai/xiangqing/410562.html)）。限利害关系人在起诉或申请仲裁前，因情况紧急、不立即申请保全将使其合法权益受到难以弥补的损害，向有管辖权的法院申请且法院已接受的普通财产保全。依[最高法《关于人民法院办理财产保全案件若干问题的规定》](https://www.court.gov.cn/fabu/xiangqing/282661.html)（2020 年修正）第28条排除海事请求保全。
 
@@ -3786,7 +3786,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 民事二审独任审理与转合议庭
 
-[民事诉讼法（2023 年修正，2024 年 1 月 1 日起施行）](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/civil-appeal-panel.md) · `CnLaw/Semantics/CivilAppealPanel.lean`
+[民事诉讼法（2023 年修正，2024 年 1 月 1 日起施行）](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/civil-appeal-panel.md) · `CnLaw/Semantics/Procedural/CivilProcedure/CivilAppealPanel.lean`
 
 | 条款 | 建模范围 | 证明 |
 | --- | --- | --- |
@@ -3796,7 +3796,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 未成年人附条件不起诉的准入与考验期终局
 
-[刑事诉讼法第 282–284 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日修正施行）与[人民检察院刑事诉讼规则第 469–480 条](https://www.dali.jcy.gov.cn/jwgk/jwzn/202008/P020200825644822944870.pdf#page=65)（2019 年 12 月 30 日施行）共同限定[模型](../CnLaw/Semantics/JuvenileConditionalNonprosecution.lean)的范围。
+[刑事诉讼法第 282–284 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日修正施行）与[人民检察院刑事诉讼规则第 469–480 条](https://www.dali.jcy.gov.cn/jwgk/jwzn/202008/P020200825644822944870.pdf#page=65)（2019 年 12 月 30 日施行）共同限定[模型](../CnLaw/Semantics/Procedural/CriminalProcedure/JuvenileConditionalNonprosecution.lean)的范围。
 
 - **准入**。第 282 条第 1 款和规则第 469 条对应 `permission_iff`。未成年人涉嫌刑法分则第四至六章犯罪，初审符合起诉条件且有悔罪表现。预测刑罚为较轻刑种或不超过一年的普通有期徒刑。后者按[刑法第 45 条](../corpus/criminal_law_general.md)取 6 至 12 个月，排除第 50、69 条特殊情形。决定前须听取公安机关、被害人、本人、法定代理人及辩护人的意见并制作笔录附卷。手续未齐时暂不能作出该决定，齐备后仍有裁量。
 - **共同意见**。只处理本人和法定代理人意见一致的情形。第 282 条第 3 款与规则第 470 条对应 `objection_iff` 和 `innocence`。双方仍反对该处理方式时应起诉，无罪辩解经审查成立时应不起诉。仅反对条件或考验期、起诉决定前已撤回异议均保留裁量。第 282 条第 2 款及规则第 472、478 条的救济程序另行处理。
@@ -3807,7 +3807,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [刑事诉讼法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日修正施行）第 286 条两款分别规定封存和提供限制。[刑法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023 年修正，2024 年 3 月 1 日起施行）第 99 条明确以下包括本数，第 100 条两款规定入伍、就业时的如实报告义务及豁免。仅刑法三处款位由 `criminal_sources` 在核心语料中核验。
 
-`CnLaw/Semantics/JuvenileRecord.lean` 的 `assess` 接受犯罪与判决时的周岁、单罪生效有期徒刑的宣告月数和查询请求。零月或判决年龄小于犯罪年龄返回 `none`（`rejected_iff`）。对所有其余输入，`protections_iff` 和 `report_required_iff` 证明封存与免报告同步，恰限犯罪时未满 18 周岁且不超过 60 个月。`one_month_transition_iff` 刻画唯一的加一月转换点，`judgment_age_irrelevant` 排除判决年龄影响，`boundaries` 对照 17/19 岁的 60、61 个月与犯罪时 18 岁。正整月是阈值比较域，定罪、刑责年龄及刑法第 45 条刑期合法性另行审查。
+`CnLaw/Semantics/Procedural/CriminalProcedure/JuvenileRecord.lean` 的 `assess` 接受犯罪与判决时的周岁、单罪生效有期徒刑的宣告月数和查询请求。零月或判决年龄小于犯罪年龄返回 `none`（`rejected_iff`）。对所有其余输入，`protections_iff` 和 `report_required_iff` 证明封存与免报告同步，恰限犯罪时未满 18 周岁且不超过 60 个月。`one_month_transition_iff` 刻画唯一的加一月转换点，`judgment_age_irrelevant` 排除判决年龄影响，`boundaries` 对照 17/19 岁的 60、61 个月与犯罪时 18 岁。正整月是阈值比较域，定罪、刑责年龄及刑法第 45 条刑期合法性另行审查。
 
 [两高两部《关于未成年人犯罪记录封存的实施办法》](https://www.moj.gov.cn/pub/sfbgwapp/zwgk/tzggApp/202205/t20220530_456107.html)（2022 年 5 月 30 日施行）第 4、9、11、15–19 条限定适用范围。假定应封存的已完成封存。司法办案或有关单位依国家规定查询，须书面申请并经审核，许可结果由外部给定。`confidential_query_iff` 与 `withhold_iff` 区分获准后限用途、范围并须保密的查询和无依据或尚未获准时不得提供。许可还须告知保密要求、签署保密承诺书，不等于开放全卷。未触发封存时 `outsideSealingRule` 不判断一般查询权限。
 
@@ -3815,7 +3815,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 《行政处罚法》第 30、31 条的年龄与能力规则
 
-`CnLaw/Semantics/AdministrativePenaltyCapacity.lean` 对照[2021 年修订文本](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（第 86 条规定自 2021 年 7 月 15 日施行）。`assess` 接受违法行为发生时已认定的周岁和 `State`。假定无特别规定，其他处罚要件具备，排除第 32、33 条等独立事由。能力分级只用于精神病人、智力残疾人，间歇性精神病人在精神正常时单列。
+`CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyCapacity.lean` 对照[2021 年修订文本](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（第 86 条规定自 2021 年 7 月 15 日施行）。`assess` 接受违法行为发生时已认定的周岁和 `State`。假定无特别规定，其他处罚要件具备，排除第 32、33 条等独立事由。能力分级只用于精神病人、智力残疾人，间歇性精神病人在精神正常时单列。
 
 | 条文 | 交叉适用口径 | 充要条件证明 |
 | --- | --- | --- |
@@ -3829,7 +3829,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 竞业限制条款不生效与部分无效
 
-[最高人民法院《关于审理劳动争议案件适用法律问题的解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025 年 9 月 1 日起施行）[第十三条两款](../corpus/labor_dispute_interp2.md#L71-L73)对应 [LaborNoncompete.support](../CnLaw/Semantics/LaborNoncompete.lean)。双方已约定竞业限制，个案适用本解释，事实已经查明。
+[最高人民法院《关于审理劳动争议案件适用法律问题的解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025 年 9 月 1 日起施行）[第十三条两款](../corpus/labor_dispute_interp2.md#L71-L73)对应 [LaborNoncompete.support](../CnLaw/Semantics/Social/LaborContract/LaborNoncompete.lean)。双方已约定竞业限制，个案适用本解释，事实已经查明。
 
 - 第一款（`nonEffect_iff`）要求劳动者对用人单位的商业秘密和与知识产权相关的保密事项均未知悉、未接触，并请求确认条款不生效。只接触过后一类也排除这一分支。
 - 第二款（`invalidityOfExcess_iff`、`only_excess`）在已知悉或接触至少一类事项时，按劳动者的部分无效请求逐部分核验。范围、地域、期限等与所涉事项是否相适应及超出合理比例的具体部分由外部认定。仅对超出部分给出支持结论。
@@ -3842,7 +3842,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 > 第十条　用人单位和个人申请变更、注销社会保险登记，社会保险经办机构应当自收到申请之日起10个工作日内办理完毕。用人单位注销社会保险登记的，应当先结清欠缴的社会保险费、滞纳金、罚款。
 
-[Lean 模型](../CnLaw/Semantics/SocialRegistration.lean)分别核验两句话。
+[Lean 模型](../CnLaw/Semantics/Social/SocialInsurance/SocialRegistration.lean)分别核验两句话。
 
 - 第一句适用于单位和个人的变更、注销申请。工作日数由外部自收到申请之日起核定，不从结清日重新起算。未收到申请时尚未起算。`within_limit` 和 `past_limit` 区分观察时仍在办理与已经办结。`deadline_boundary` 证明第 10 个工作日办结仍按期，第 11 个工作日办结已超期。
 - 第二句仅适用于用人单位注销。`cleared_iff` 和 `outstanding_iff` 以注销前已核定的三项余额（自然数分）为输入。三项全零才通过，任一项余 1 分即未结清。欠费、滞纳金为零而罚款余 100 元（10000 分）也未结清。`outsideScope_iff` 排除个人注销和两类变更。
@@ -3851,7 +3851,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 合并或分立前的农民工欠薪清偿
 
-《保障农民工工资支付条例》第 21 条（国务院令第 724 号，2019 年 12 月 30 日公布，2020 年 5 月 1 日起施行）。[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449) · [库内原文](../corpus/migrant_worker_wage_payment_regulation.md#L85) · [Lean 模型](../CnLaw/Semantics/MigrantWageSuccession.lean)
+《保障农民工工资支付条例》第 21 条（国务院令第 724 号，2019 年 12 月 30 日公布，2020 年 5 月 1 日起施行）。[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449) · [库内原文](../corpus/migrant_worker_wage_payment_regulation.md#L85) · [Lean 模型](../CnLaw/Semantics/Social/WagePayment/MigrantWageSuccession.lean)
 
 > 用人单位合并或者分立时，应当在实施合并或者分立前依法清偿拖欠的农民工工资；经与农民工书面协商一致的，可以由合并或者分立后承继其权利和义务的用人单位清偿。
 
@@ -3869,7 +3869,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 > 工程完工且未拖欠农民工工资的，施工总承包单位公示30日后，可以申请注销农民工工资专用账户，账户内余额归施工总承包单位所有。
 
-[WageAccountClosure](../CnLaw/Semantics/WageAccountClosure.lean) 只处理已核实的单项目专户完工路径。实际欠薪按分计，总包公示本工程无欠薪情况的有效整日数由外部核定。工程完工、欠薪为零且公示满30日，三者同时成立时通过条例门槛（`mayApply_iff`）。未完工、尚欠一分或仅公示29日均不通过。
+[WageAccountClosure](../CnLaw/Semantics/Social/WagePayment/WageAccountClosure.lean) 只处理已核实的单项目专户完工路径。实际欠薪按分计，总包公示本工程无欠薪情况的有效整日数由外部核定。工程完工、欠薪为零且公示满30日，三者同时成立时通过条例门槛（`mayApply_iff`）。未完工、尚欠一分或仅公示29日均不通过。
 
 另在[《工程建设领域农民工工资专用账户管理暂行办法》](https://www.nra.gov.cn/jglz/gcjg/fggz/202204/t20220405_292230.shtml)（人社部发〔2021〕53号，第35条规定自印发之日起施行）第4条适用范围内，核对以下事项。
 
@@ -3880,13 +3880,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 上海城乡居民基础养老金的两项月增额
 
-[《上海市城乡居民基本养老保险办法》](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html)（沪府规〔2023〕18号）第十三条第一、二款，对应 [ShanghaiResidentPensionIncrease](../CnLaw/Semantics/ShanghaiResidentPensionIncrease.lean)。按第二十八条，计发日限于 2024-05-01 至 2029-04-30，含首尾两日。
+[《上海市城乡居民基本养老保险办法》](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html)（沪府规〔2023〕18号）第十三条第一、二款，对应 [ShanghaiResidentPensionIncrease](../CnLaw/Semantics/Social/Pension/ShanghaiResidentPensionIncrease.lean)。按第二十八条，计发日限于 2024-05-01 至 2029-04-30，含首尾两日。
 
 - 第十一条保留原制度实施时符合条件的免缴领取情形。以当期已核定按本办法领取为前提，不用缴费满 15 年反推资格。[沪人社规〔2024〕4号](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)第五部分涉及待遇排除、申领和停复发（服刑停发规定排除社区矫正对象），第九部分第（三）项所涉老农保女性务工人员未满 60 周岁时按老农保规定领取。版本外、未按本办法领取或未满 60 周岁返回 `none`。
 - `monthlyFen` 接收已认定的累计缴费整年与计发周岁，不处理零散月份折算或起付月。长缴部分取超过 15 年的整年数乘 2,000 分，高龄部分按未满 70、满 70 未满 80、满 80 三档分别加 0、1,000、2,000 分。仅计这两项，不计另行公布的基础标准、待遇调整或个人账户养老金。
 - `none_iff`、`some_iff`、`zero_iff` 和 `never_one_fen` 核验范围与金额边界。适用时，恰在缴费不超过 15 整年且未满 70 周岁时月增为零。`year_step`、`age_bands` 和 `age_step` 核验两项叠加及逐年变化。
 
-## 深圳员工参加仲裁，作证与旁听如何计薪？（`CnLaw/Semantics/ShenzhenWitnessPay.lean`）
+## 深圳员工参加仲裁，作证与旁听如何计薪？（`CnLaw/Semantics/Social/WagePayment/ShenzhenWitnessPay.lean`）
 
 [深圳市人大常委会公告第二〇五号及重新公布的《深圳市员工工资支付条例》](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html)，第四次修正自 2025 年 12 月 5 日起施行。第27条主句及第（三）项分别为
 
@@ -3898,7 +3898,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - `Participation` 表示实际参与情形。按整分钟输入同一时间轴上的起点和非负时长，遇休息或身份变化分段，避免重复计时。分钟是模型精度，不规定取整方式。`deemedPaidMinutes` 仅计算本项视为正常劳动且应付工资的时长，不计算金额。
 - `positive_iff` 刻画适用范围、三种活动与共有分钟的充要条件。`excluded`、`observer_only` 和 `empty_or_disjoint` 覆盖排除、仅旁听、空区间、相接和分离。`bounded`、`fully_inside` 和 `split_normal` 核对双重上界、全程落入和相邻工作时段可加性。
 
-## 基本养老保险基金托管费与投资管理费（`CnLaw/Semantics/BasicPensionFees.lean`）
+## 基本养老保险基金托管费与投资管理费（`CnLaw/Semantics/Social/Pension/BasicPensionFees.lean`）
 
 [《基本养老保险基金投资管理办法》](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm)（国发〔2015〕48号，依第72条自2015年8月17日印发之日起施行）第41条以托管养老基金资产净值为基数，第42条以投资管理养老基金资产净值为基数。`asIssued` 分别取 1/2000 和 1/200。第43条允许国务院有关主管部门适时调整费率，`Rates` 接收外部核实的两项适用上限。
 
@@ -3907,7 +3907,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 工会经费支付令与申请执行
 
-[《工会法》第44条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673)（[2021年修正，2022年1月1日起施行](https://rsj.beijing.gov.cn/xxgk/zfxxgk/fdzdgk/xgfggk/202203/P020220314506700776368.pdf)）对应全国法条抽取 `S006.i_78`。[Lean 模型](../CnLaw/Semantics/UnionPaymentOrder.lean)分两次核验同一笔应拨经费。
+[《工会法》第44条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673)（[2021年修正，2022年1月1日起施行](https://rsj.beijing.gov.cn/xxgk/zfxxgk/fdzdgk/xgfggk/202203/P020220314506700776368.pdf)）对应全国法条抽取 `S006.i_78`。[Lean 模型](../CnLaw/Semantics/Social/TradeUnions/UnionPaymentOrder.lean)分两次核验同一笔应拨经费。
 
 1. `orderBasis_iff` 核验企业、事业单位或社会组织无正当理由拖延或拒不拨缴时，基层工会或上级工会向当地人民法院申请支付令的本条依据。两者各可申请，无须共同提出。正当理由由外部认定。管辖、送达可能性、无其他债务纠纷等程序条件另核，申请不保证发令。
 2. `execution_iff` 只看该令覆盖的部分。后句称工会，须另核申请人是该令适格债权人并满足其余执行条件。无令、失效、已履行均排除。有效令尚未履行时，须自收到支付令之日起的十五日期间已届满、无阻却执行的异议且拒不执行。期间届满和异议审查结果作为输入，待审不算已排除障碍。不重新裁断原欠缴理由，也不判断法院执行结果。
@@ -3918,7 +3918,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 工亡职工子女的申请条件与停享事由
 
-[《因工死亡职工供养亲属范围规定》](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229596537826347.pdf)（劳动和社会保障部令第18号，2003年9月23日公布，2004年1月1日起施行）区分两个时点。[第2至7条对照文本](https://hrss.qingdao.gov.cn/zcfg_47/flfggz_47/202206/t20220613_6133180.shtml) · [Lean 证明](../CnLaw/Semantics/DependentChild.lean) · [#702](https://github.com/lean-cn-law/lean-cn-law/issues/702)
+[《因工死亡职工供养亲属范围规定》](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229596537826347.pdf)（劳动和社会保障部令第18号，2003年9月23日公布，2004年1月1日起施行）区分两个时点。[第2至7条对照文本](https://hrss.qingdao.gov.cn/zcfg_47/flfggz_47/202206/t20220613_6133180.shtml) · [Lean 证明](../CnLaw/Semantics/Social/WorkInjury/DependentChild.lean) · [#702](https://github.com/lean-cn-law/lean-cn-law/issues/702)
 
 - **申请**。按[劳社部函〔2004〕256号第八条](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5193650/content.html)取职工因工死亡时的条件。第2条涵盖婚生、非婚生子女（两类均含遗腹子女）、养子女和有抚养关系的继子女。第3条第（一）、（四）项下，子女须依靠工亡职工生前提供主要生活来源，且未满18周岁或完全丧失劳动能力。缺少主要生活来源条件，两条路径均不成立。
 - **已领取后复核**。按复核时事实，第4条第（一）项要求年满18周岁且未完全丧失劳动能力。第（二）、（四）、（五）项中的就业、参军、被他人或组织收养、死亡各自足以停享。原为工亡职工的养子女与后来被他人或组织收养分开判断。第（三）项仅适用于工亡职工配偶再婚。
@@ -3955,7 +3955,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 52(1) | `remedy` | `not_triggered_iff`, `pending_iff`, `restore_iff` |
 | 18(1), 52(1) | `checkTransfer`, `remedy` | `missing_consent_not_enough`, `six_month_case` |
 
-## 因参加工会活动被解除劳动合同的两种救济（`CnLaw/Semantics/TradeUnionRemedies.lean`）
+## 因参加工会活动被解除劳动合同的两种救济（`CnLaw/Semantics/Social/TradeUnions/TradeUnionRemedies.lean`）
 
 [《中华人民共和国工会法》第 53 条及修改决定](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673)（2021 年修正，2022 年 1 月 1 日起施行）。以违反本法、劳动合同解除及下列因果关系的认定为输入。第（一）项是职工因参加工会活动被解除，第（二）项是工会工作人员因履行本法规定的职责被解除。仅有时间先后不足以认定原因。
 
@@ -3972,7 +3972,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 上海长期护理保险按季筹资与分账核算
 
-[《上海市长期护理保险试点办法》](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html)（沪府办规〔2025〕19号，2025 年 12 月 27 日印发）。`CnLaw/Semantics/ShanghaiLongTermCare.lean` 直接依据市政府公报核验本版规则。
+[《上海市长期护理保险试点办法》](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html)（沪府办规〔2025〕19号，2025 年 12 月 27 日印发）。`CnLaw/Semantics/Social/MedicalInsurance/ShanghaiLongTermCare.lean` 直接依据市政府公报核验本版规则。
 
 - 第 26 条规定的有效期为 2026 年 1 月 1 日至 2027 年 12 月 31 日。`outside_window_iff` 排除这两年以外的年份和 1 至 4 以外的季度编号。
 - 第 3 条、第 6 条第 2 款。第一类为本市职工医保参保人员。职工医保统筹基金按当季用人单位缴纳职工医保缴费基数合计的 0.5% 调剂。基数以分输入，职工账以 1/200 分为单位保留精确值，不推定结算舍入方式。
@@ -3993,7 +3993,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 职业培训补贴与同工种初次评价的证书差异
 
-[财政部、人力资源社会保障部《就业补助资金管理办法》](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)（财社〔2026〕1号，通知落款2026年1月9日，财政部网页标注1月19日发布）。第26条规定自发布之日起施行，财社〔2023〕181号同时废止。第25条的2030年底期限限于中央财政相关支出，延续待评估。仅在已确认适用本版时使用[模型](../CnLaw/Semantics/EmploymentTraining.lean)。
+[财政部、人力资源社会保障部《就业补助资金管理办法》](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)（财社〔2026〕1号，通知落款2026年1月9日，财政部网页标注1月19日发布）。第26条规定自发布之日起施行，财社〔2023〕181号同时废止。第25条的2030年底期限限于中央财政相关支出，延续待评估。仅在已确认适用本版时使用[模型](../CnLaw/Semantics/Social/Employment/EmploymentTraining.lean)。
 
 城镇登记失业人员属于五类人员。假设其完成合规就业技能培训，仅取得培训合格证书，且无下述发放限制。此前累计享受2次职业培训补贴，本次符合所核培训条件。已享受3次，证书仍合格，但不能再领第4次。即使同一职业（工种）初次通过职业技能评价，单凭该证也不满足评价证书条件。运行 `lake exe cnlaw-audit` 可复算这三项（true / false / false）。
 
@@ -4003,7 +4003,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 两条路径均限五类人员，须先查明事实并统一工种编号。空表表示确认无相应记录。未核实证书及未列举种类不作推断。第9、24条所涉省级标准和实施办法、稳定就业后的提标、企业和项目制路径及最终给付均另核。
 
-## 就业社保补贴的四条路径（`CnLaw/Semantics/EmploymentSubsidy.lean`）
+## 就业社保补贴的四条路径（`CnLaw/Semantics/Social/Employment/EmploymentSubsidy.lean`）
 
 [财政部、人力资源社会保障部《就业补助资金管理办法》](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)（财社〔2026〕1号）落款 2026 年 1 月 9 日，财政部网页标注 1 月 19 日发布。第 26 条规定自发布之日起施行，财社〔2023〕181号同时废止。第 25 条的 2030 年底是中央财政相关支出的实施期限，是否延续待评估。个案时际适用另核。
 
@@ -4022,7 +4022,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 农民工欠薪失信名单的列入与决定前改正
 
-《拖欠农民工工资失信联合惩戒对象名单管理暂行办法》原办法（人社部令第 45 号）自 2022 年 1 月 1 日起施行。这里只核验第 59 号令自 2026 年 11 月 27 日施行的修订本第 5 至 8 条。[商务部转载人社部文本](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107184) · [Lean 模型](../CnLaw/Semantics/MigrantWageListing.lean) · [议题 #751](https://github.com/lean-cn-law/lean-cn-law/issues/751)
+《拖欠农民工工资失信联合惩戒对象名单管理暂行办法》原办法（人社部令第 45 号）自 2022 年 1 月 1 日起施行。这里只核验第 59 号令自 2026 年 11 月 27 日施行的修订本第 5 至 8 条。[商务部转载人社部文本](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107184) · [Lean 模型](../CnLaw/Semantics/Social/WagePayment/MigrantWageListing.lean) · [议题 #751](https://github.com/lean-cn-law/lean-cn-law/issues/751)
 
 第 5 条要求用人单位曾拖欠农民工工资，经人社行政部门依法责令限期支付后逾期未付，且符合以下至少一项。第（一）项是克扣或无故拖欠达到认定拒不支付劳动报酬罪的数额标准。第（二）项是欠薪违法行为引发群体性事件或极端事件并造成严重不良社会影响。列入对象包括单位及其法定代表人或者主要负责人、直接负责的主管人员和其他直接责任人员。
 
@@ -4035,7 +4035,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 `assess` 使用已查明事实，缺少所需阶段记录时待核。适用数额标准是否达到、因果关系及各起点的非负工作日计数由外部提供。`checksPass` 单独核对实际列入程序，不推断程序瑕疵效力、刑责或列入后信用修复。此处核验法定裁量，不登记缺陷。
 
-## 社保关系转出后的历史记录保留与异议更正（`CnLaw/Semantics/SocialRecordTransfer.lean`）
+## 社保关系转出后的历史记录保留与异议更正（`CnLaw/Semantics/Social/SocialInsurance/SocialRecordTransfer.lean`）
 
 [《社会保险个人权益记录管理办法》](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195216/content.html)（人社部令第14号，2011年6月29日公布，7月1日起施行）第10至13条、第16条。以下为规则核验，限流动就业办理转移时同一人的同一段缴费历史。
 
@@ -4081,7 +4081,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 住房公积金提取事由与同时销户
 
-[《住房公积金管理条例》第 24 条第 1、2 款](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)采用 2026 年 8 月 10 日第三次修订文本，依[国务院令第 844 号](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm)自 2026 年 9 月 20 日起施行。以下为规则核验，模块为 `CnLaw/Semantics/HousingFundWithdrawal.lean`。
+[《住房公积金管理条例》第 24 条第 1、2 款](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)采用 2026 年 8 月 10 日第三次修订文本，依[国务院令第 844 号](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm)自 2026 年 9 月 20 日起施行。以下为规则核验，模块为 `CnLaw/Semantics/Social/HousingProvidentFund/HousingFundWithdrawal.lean`。
 
 职工已退休，又装修自住住房。按装修提取，第 2 款没有授予同时销户权限。按退休提取，则可以同时销户，是否销户仍可选择。`concurrent_grounds` 对其他事实的任意取值证明了这一区别。
 
@@ -4101,7 +4101,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## MedicalAgreement 定点医疗机构的医保协议处理
 
-依据[《医疗机构医疗保障定点管理暂行办法》](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html)（国家医疗保障局令第2号，2021年2月1日起施行）第42至45条。[Lean 模型与证明](../CnLaw/Semantics/MedicalAgreement.lean)核验第43条第（一）项，其他十三项解除事由须另查。
+依据[《医疗机构医疗保障定点管理暂行办法》](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html)（国家医疗保障局令第2号，2021年2月1日起施行）第42至45条。[Lean 模型与证明](../CnLaw/Semantics/Social/MedicalInsurance/MedicalAgreement.lean)核验第43条第（一）项，其他十三项解除事由须另查。
 
 `history` 按协议和有效期筛选已去重的记录。每次被中止只记一条，整改认定更新原记录。跨区同步不把多份协议的次数相加。主动申请本身不计次，获准的主动中止是否属于被中止须在输入前认定。即使认定不计次，仍须录入中止记录。此时 `uncounted_suspension` 保留期间的整改失败，跨区同步也不受计次资格影响。第45条允许对违规人员或科室中止或终止结算，两种措施都保留原计数和整改记录。根据 `first_suspension` 和 `next_suspension`，一次整改失败就足以触发义务，两次及以上则不依赖整改结果。
 
@@ -4111,7 +4111,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
-## 困难单位降比、缓缴与限期缴存（`CnLaw/Semantics/HousingProvidentRelief.lean`）
+## 困难单位降比、缓缴与限期缴存（`CnLaw/Semantics/Social/HousingProvidentFund/HousingProvidentRelief.lean`）
 
 依据[《住房公积金管理条例》第三次修订文本](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)，限[国务院令第844号](https://www.beijing.gov.cn/zhengce/gwywj/202611/t20261117_4948789.html)自2026年9月20日施行后的当期事项。直接核对官方文本，本专题不扩充语料清单，不登记缺陷。
 
@@ -4127,7 +4127,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 提前退休返聘与弹性延迟退休
 
-[《超龄劳动者基本权益保障暂行规定》](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249960/content.html)（五部门令第 56 号，2026 年 5 月 10 日公布，7 月 1 日施行）。[Lean 模型](../CnLaw/Semantics/RetirementEngagement.lean)核验同一用工在评价日的规则，本专题不提出修法建议。
+[《超龄劳动者基本权益保障暂行规定》](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249960/content.html)（五部门令第 56 号，2026 年 5 月 10 日公布，7 月 1 日施行）。[Lean 模型](../CnLaw/Semantics/Social/LaborContract/RetirementEngagement.lean)核验同一用工在评价日的规则，本专题不提出修法建议。
 
 | 条款 | 核验范围 | 定理 |
 |---|---|---|
@@ -4137,9 +4137,9 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 6、7 条 | 单位应订立书面用工协议。双方协商一致可变更约定，合意变更本身不构成合意解除。 | `writing_iff`、`variation_iff` |
 | 第 8 条第 1、2 款 | 协议期满、双方约定的工作完成、约定终止条件出现、双方协商一致解除协议，任一项即足以终止用工。 | `termination_iff`、`early_rehire_completion` |
 
-退休资格、退休与招用先后、实际年龄比较和协议事实由外部核定。仅算例用整月差。模型只核验书面形式义务，不检查协议各项内容。未输出第 6 至 8 条效果不表示原合同必然存续，原劳动合同的终止节点另见[延迟退休模型](../CnLaw/Semantics/DelayedRetirementTermination.lean)。
+退休资格、退休与招用先后、实际年龄比较和协议事实由外部核定。仅算例用整月差。模型只核验书面形式义务，不检查协议各项内容。未输出第 6 至 8 条效果不表示原合同必然存续，原劳动合同的终止节点另见[延迟退休模型](../CnLaw/Semantics/Social/LaborContract/DelayedRetirementTermination.lean)。
 
-## 事业单位工作人员退休与立案调查（`CnLaw/Semantics/InstitutionRetirement.lean`）
+## 事业单位工作人员退休与立案调查（`CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionRetirement.lean`）
 
 [《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（中共中央组织部、人力资源社会保障部，人社部发〔2023〕58号，2023年11月6日印发，第45条规定自发布之日起施行）。本专题只核验已确定适用该版本的案件。第42条关于旧案复核、申诉和未结案件的时际规则由调用方先行核对。
 
@@ -4164,7 +4164,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 小额诉讼一审终审的金额分层与强制退出
 
-[SmallClaims.lean](../CnLaw/Semantics/SmallClaims.lean) 在全国库 `Procedural.S003` 的规范条目 i_265–267、i_270–271 基础上独立实现判定。依据[《中华人民共和国民事诉讼法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)（2023 年第五次修正，2024 年 1 月 1 日起施行）第 165、166、169 条及[最高人民法院民诉法解释](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)（[2022 年修正](https://www.court.gov.cn/zixun/xiangqing/353731.html)，4 月 10 日起施行）第 271–273、278–279 条。以下验证程序分层，不作漏洞认定。
+[SmallClaims.lean](../CnLaw/Semantics/Procedural/CivilProcedure/SmallClaims.lean) 在全国库 `Procedural.S003` 的规范条目 i_265–267、i_270–271 基础上独立实现判定。依据[《中华人民共和国民事诉讼法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)（2023 年第五次修正，2024 年 1 月 1 日起施行）第 165、166、169 条及[最高人民法院民诉法解释](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)（[2022 年修正](https://www.court.gov.cn/zixun/xiangqing/353731.html)，4 月 10 日起施行）第 271–273、278–279 条。以下验证程序分层，不作漏洞认定。
 
 限基层人民法院及其派出法庭。第 273 条另许海事法院审理海事、海商小额案件，此处不处理。输入须已查明是否为金钱给付、事实清楚、权利义务关系明确、争议不大，以及是否允许适用简易程序（参照解释第 256、257 条）。第 166 条的任何事由都优先排除适用，包括人身关系、财产确权、涉外、需要评估或鉴定、对诉前评估或鉴定结果有异议、一方下落不明、反诉及其他不宜情形。双方约定不能消除排除事由（`exclusion_priority`）。
 
@@ -4182,7 +4182,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 北京社保基金举报奖励的归属与领取
 
-[《北京市社会保险基金监督举报奖励暂行办法》](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202406/t20240617_3717271.html)（京人社督发〔2022〕50号，官网标示现行有效）。网页实施日期栏列 2022 年 12 月 30 日，本文按第二十条明定的 2023 年 1 月 1 日起施行，同日废止京劳社督发〔2008〕101、109号文件。模型见 `CnLaw/Semantics/BeijingFundReward.lean`。
+[《北京市社会保险基金监督举报奖励暂行办法》](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202406/t20240617_3717271.html)（京人社督发〔2022〕50号，官网标示现行有效）。网页实施日期栏列 2022 年 12 月 30 日，本文按第二十条明定的 2023 年 1 月 1 日起施行，同日废止京劳社督发〔2008〕101、109号文件。模型见 `CnLaw/Semantics/Social/SocialInsurance/BeijingFundReward.lean`。
 
 | 条款 | 输入与结论 | 证明 |
 |---|---|---|
@@ -4194,7 +4194,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 刑事诉讼法第55、56、60条的证据审查
 
-[刑事诉讼法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日修正施行，全国法骨架 `cn_09_001`）· [最高法刑诉法解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（法释〔2021〕1号，2021 年 3 月 1 日起施行）· [CriminalEvidence.lean](../CnLaw/Semantics/CriminalEvidence.lean)
+[刑事诉讼法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日修正施行，全国法骨架 `cn_09_001`）· [最高法刑诉法解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（法释〔2021〕1号，2021 年 3 月 1 日起施行）· [CriminalEvidence.lean](../CnLaw/Semantics/Procedural/CriminalProcedure/CriminalEvidence.lean)
 
 - 第56条第1款、第60条及解释第123至126、137条。庭审后，法院确认或不能排除以相应非法方法取得犯罪嫌疑人、被告人供述、证人证言或被害人陈述时，排除该项（`statement_excluded_iff`）。法院先处理第124条受刑讯影响的相同重复性供述及两项例外，包括更换调查、侦查人员后重新讯问，以及审查逮捕、审查起诉或审判阶段的讯问，均须核对法定告知、自愿性等要件。
 - 物证、书证收集程序违法且可能严重影响司法公正时须补正或作出合理解释，两者均不能做到则排除（`exhibit_excluded_iff`）。审理后仍不能排除存在第56条排除事由的物证、书证单列为 `unresolvedExhibit`。尚待调查或补正的不输入。第56条第2款另及侦查和审查起诉，本模型只核验判决依据。
@@ -4202,7 +4202,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 商品房消费者排除执行与余款退还
 
-[《最高人民法院关于审理执行异议之诉案件适用法律问题的解释》](https://www.court.gov.cn/zixun/xiangqing/471731.html)（法释〔2025〕10号，第十一条、第二十三条，自 2025 年 7 月 24 日施行）。以下为规则映射。模块为 `CnLaw/Semantics/HousingConsumer.lean`。
+[《最高人民法院关于审理执行异议之诉案件适用法律问题的解释》](https://www.court.gov.cn/zixun/xiangqing/471731.html)（法释〔2025〕10号，第十一条、第二十三条，自 2025 年 7 月 24 日施行）。以下为规则映射。模块为 `CnLaw/Semantics/Procedural/CivilProcedure/HousingConsumer.lean`。
 
 限适用该解释且可实体审理的执行异议之诉。案外人以商品房消费者身份请求排除执行。输入为经举证认定的事实，时刻按事件先后编号，金额用整数分。执行标的须为登记在被执行房地产开发企业名下的新建商品房，案外人须在查封前与房地产开发企业等签订合法有效的书面买卖合同，所购房屋用于满足家庭居住生活需要。
 
@@ -4227,7 +4227,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 直接行政起诉的知悉起算与最长起诉期限
 
-[Lean 模型](../CnLaw/Semantics/DirectAdminFiling.lean) · [议题 #885](https://github.com/lean-cn-law/lean-cn-law/issues/885)。以下为规则核验，限适用 2026 年新解释的案件。
+[Lean 模型](../CnLaw/Semantics/Procedural/AdministrativeLitigation/DirectAdminFiling.lean) · [议题 #885](https://github.com/lean-cn-law/lean-cn-law/issues/885)。以下为规则核验，限适用 2026 年新解释的案件。
 
 | 法源与版本 | 模型中的期限 |
 |---|---|
@@ -4254,7 +4254,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 假定母子关系已核实，双方净资产为正且均设股东会和董事会，无特别规则介入。类型排除零持股、全资或超额持股、零价款和非正的母公司净资产。章程例外由外部核定。`protection` 列出第219条第1款的保护，不判断合理价格或其他请求权。`procedures` 以各方决议后依法按期通知（十日内）和公告（三十日内）的核实结果为输入，不计算日历。合并协议、资产负债表、财产清单及债权人要求清偿或担保的期间另行审查。
 
-## 行政诉讼被告延期举证与补充举证（`CnLaw/Semantics/AdminLitigationEvidence.lean`）
+## 行政诉讼被告延期举证与补充举证（`CnLaw/Semantics/Procedural/AdministrativeLitigation/AdminLitigationEvidence.lean`）
 
 本项核验自 2018 年 2 月 8 日起适用的规则组合。[《中华人民共和国行政诉讼法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html)（2017 年 6 月 27 日第二次修正）第 34 条第 1 款要求被告举证并提供所依据的规范性文件。模型逐项处理证据。[最高人民法院适用解释](https://www.court.gov.cn/fabu/xiangqing/80342.html)（法释〔2018〕1号）第 34、163 条排除[行政诉讼证据规定](https://ipc.court.gov.cn/zh-cn/news/view-398.html)（法释〔2002〕21号）第 1 条中不一致的十日期限。
 
@@ -4268,7 +4268,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 犯罪预备、未遂与中止
 
-[《刑法》第二十二至二十四条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023 年 12 月 29 日修正，修正案十二自 2024 年 3 月 1 日施行）对应 [CriminalInchoate.lean](../CnLaw/Semantics/CriminalInchoate.lean)。限定单一故意犯罪尚未既遂。裁判认定是否着手、停止原因、自动性、防止行为与结果未发生之间的因果关系及损害。仅有犯意不进入模型。
+[《刑法》第二十二至二十四条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023 年 12 月 29 日修正，修正案十二自 2024 年 3 月 1 日施行）对应 [CriminalInchoate.lean](../CnLaw/Semantics/Criminal/GeneralProvisions/CriminalInchoate.lean)。限定单一故意犯罪尚未既遂。裁判认定是否着手、停止原因、自动性、防止行为与结果未发生之间的因果关系及损害。仅有犯意不进入模型。
 
 | 犯罪过程中停止的情形 | 归类 | 仅依本条的处罚约束 |
 |---|---|---|
@@ -4282,7 +4282,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 行政代履行的一般程序与立即清除
 
-[《中华人民共和国行政强制法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html)（2011 年 6 月 30 日通过，依第 71 条自 2012 年 1 月 1 日施行）。`CnLaw/Semantics/SubstitutePerformance.lean` 复用全国骨架 S057，`sources_live` 核对下列条款位置和库内效力。
+[《中华人民共和国行政强制法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html)（2011 年 6 月 30 日通过，依第 71 条自 2012 年 1 月 1 日施行）。`CnLaw/Semantics/Administrative/Enforcement/SubstitutePerformance.lean` 复用全国骨架 S057，`sources_live` 核对下列条款位置和库内效力。
 
 | 条款 | 输入与证明 |
 | --- | --- |
@@ -4294,7 +4294,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 全国社保基金境内投资的两类候选机构
 
-[财政部、人力资源社会保障部令第117号《全国社会保障基金境内投资管理办法》](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm)（2026年11月27日署令）第2、59条。[NssfAdmission](../CnLaw/Semantics/NssfAdmission.lean) 只核验社保基金会境内投资的候选机构。输入为已校验的公历日期（YYYYMMDD）、已核金额（分）与已满年数。2027年1月1日前返回 `none`，当日起适用本版，第12号令《全国社会保障基金投资管理暂行办法》同时废止。模型不评价旧规下的资格。
+[财政部、人力资源社会保障部令第117号《全国社会保障基金境内投资管理办法》](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm)（2026年11月27日署令）第2、59条。[NssfAdmission](../CnLaw/Semantics/Social/SocialInsurance/NssfAdmission.lean) 只核验社保基金会境内投资的候选机构。输入为已校验的公历日期（YYYYMMDD）、已核金额（分）与已满年数。2027年1月1日前返回 `none`，当日起适用本版，第12号令《全国社会保障基金投资管理暂行办法》同时废止。模型不评价旧规下的资格。
 
 - 第23、25条要求专业性投资管理机构为境内注册、经金融监管机构批准设立、具有基金管理、资产管理等资格的独立法人。实缴至少1亿元，净资产至少10亿元，境内证券投资管理经验满5年，还须管理审慎、经营规范、资产管理业绩和财务状况良好。
 - 第31、33条涵盖商业银行及其他金融机构。实缴至少80亿元，还须有专业托管能力、足够的熟悉托管业务的专职人员、丰富的托管经验、安全高效的清算和交割能力、良好的信息技术服务和支持能力。`custodian_independent` 证明单独改变净资产和证券投资管理年数不影响托管筛选。
@@ -4304,7 +4304,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 共有物分割请求与分割方式（民法典第 303、304 条）
 
-[《中华人民共和国民法典》官方全文](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020 年 5 月 28 日通过，2021 年 1 月 1 日施行），对照 `corpus/civil_code_property.md`。下表对应 `CnLaw/Semantics/CoOwnershipPartition.lean`，复用 `CoOwnershipPreemption.CoOwnershipKind`。
+[《中华人民共和国民法典》官方全文](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020 年 5 月 28 日通过，2021 年 1 月 1 日施行），对照 `corpus/civil_code_property.md`。下表对应 `CnLaw/Semantics/CivilCommercial/Property/CoOwnershipPartition.lean`，复用 `CoOwnershipPreemption.CoOwnershipKind`。
 
 | 条款 | 单方请求路径上的判断 | 定理 |
 |---|---|---|
@@ -4317,7 +4317,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 失票公示催告的公告下限与申报处理
 
-[Lean 模块](../CnLaw/Semantics/LostBillNotice.lean)适用[《中华人民共和国民事诉讼法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)（2023 年修正，2024 年 1 月 1 日起施行）第 85、229–233 条及[最高法民诉法解释](https://www.court.gov.cn/zixun/xiangqing/353651.html)（2022 年 4 月 10 日起施行的修正版）第 442、446–450 条。解释第 448 条援引当时的第 228 条第二、三款，对应现行第 232 条第二、三款。
+[Lean 模块](../CnLaw/Semantics/Procedural/CivilProcedure/LostBillNotice.lean)适用[《中华人民共和国民事诉讼法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)（2023 年修正，2024 年 1 月 1 日起施行）第 85、229–233 条及[最高法民诉法解释](https://www.court.gov.cn/zixun/xiangqing/353651.html)（2022 年 4 月 10 日起施行的修正版）第 442、446–450 条。解释第 448 条援引当时的第 228 条第二、三款，对应现行第 232 条第二、三款。
 
 | 规范与事实 | 可执行判定及证明 |
 |---|---|
@@ -4330,7 +4330,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 破产和解的表决与法院认可
 
-[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 59 条、第 61 条第一款第七项、第 97 至 99 条。[库内原文](../corpus/enterprise_bankruptcy_law.md) · [Lean 模型](../CnLaw/Semantics/BankruptcyCompromise.lean)
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 59 条、第 61 条第一款第七项、第 97 至 99 条。[库内原文](../corpus/enterprise_bankruptcy_law.md) · [Lean 模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Compromise.lean)
 
 三名有票者各有 20 万元无担保债权，全部出席，两人同意。另有一人持有 80 万元全额担保债权，保留优先受偿权，出席并反对。该人对和解协议无表决权。两票超过三人的一半，40 万元恰占 60 万元的三分之二，决议通过。若另有一名缺席者持有 1 分无担保债权，同意额便低于门槛（`boundary_result`、`absent_fen_tips_vote`）。
 
@@ -4339,7 +4339,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 保险未如实告知的解除窗口与退费后果
 
-[《中华人民共和国保险法》第十六条（2015 年 4 月 24 日第三次修正）](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html)与[最高人民法院保险法解释（二）第五至八条（2020 年修正）](https://cicc.court.gov.cn/html/1/380/385/12841.html)。限定 2021 年 1 月 1 日起订立、适用上述文本的普通商业保险合同。询问事项须与保险标的或被保险人有关。以下对应 `CnLaw/Semantics/InsuranceDisclosure.lean`。
+[《中华人民共和国保险法》第十六条（2015 年 4 月 24 日第三次修正）](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html)与[最高人民法院保险法解释（二）第五至八条（2020 年修正）](https://cicc.court.gov.cn/html/1/380/385/12841.html)。限定 2021 年 1 月 1 日起订立、适用上述文本的普通商业保险合同。询问事项须与保险标的或被保险人有关。以下对应 `CnLaw/Semantics/CivilCommercial/Insurance/InsuranceDisclosure.lean`。
 
 | 依据 | 输入与结论 | 定理 |
 |---|---|---|
@@ -4351,14 +4351,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 财产保险赔付后的代位范围与家庭成员例外
 
-[《中华人民共和国保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html)（2015 年 4 月 24 日第三次修正并施行）第六十至六十二条。见 `CnLaw/Semantics/InsuranceSubrogation.lean`。仅限非海上财险，第三者损害保险标的造成保险事故且负全责，同一损失已确定，无事先放弃、其他抗辩或特别约定。身份、故意和责任须已查明。
+[《中华人民共和国保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html)（2015 年 4 月 24 日第三次修正并施行）第六十至六十二条。见 `CnLaw/Semantics/CivilCommercial/Insurance/InsuranceSubrogation.lean`。仅限非海上财险，第三者损害保险标的造成保险事故且负全责，同一损失已确定，无事先放弃、其他抗辩或特别约定。身份、故意和责任须已查明。
 
 - 第六十条第一至三款。以分计，第三者先赔额不得超过损失。尚欠额等于损失减先赔额。保险人可以相应扣减，输入为实赔额，不再扣一次。`claims` 取实赔与尚欠的较小值作为一般代位上限，本人未获赔额为尚欠减实赔，最低为零。实赔超出尚欠仅用于检验上限，不判断超付是否合法。`limits`、`ordinary_partition` 和 `payment_shift` 证明双重上限、无重复及实赔增量的分配。
 - 第六十一条第二款。`waiver_iff` 判断被保险人放弃对第三者请求赔偿权的行为是否依本款无效，条件是放弃时已实赔且未经保险人同意。其他情形不推定有效。第一款赔前放弃及第三款妨碍代位的扣减或返还另论。
 - 第六十二条。`protected_claims` 和 `intentional_claims` 分别核验家庭成员或组成人员非故意致险的禁令与故意致险的例外。禁令不增加未获赔额。
 - [最高法保险法解释（四）](https://cicc.court.gov.cn/html/1/218/62/84/12841.html)（2020 年修正，2021 年 1 月 1 日起施行）第七至十一条用于限定适用范围。以已成立的基础请求权为前提，不处理投保人特别情形、订约前放弃、赔付后第三者再赔与通知到达的先后、协助义务违反及返还。
 
-## 《反垄断法》第 24 条市场支配地位推定（`CnLaw/Semantics/MarketDominance.lean`）
+## 《反垄断法》第 24 条市场支配地位推定（`CnLaw/Semantics/Economic/MarketRegulation/MarketDominance.lean`）
 
 [2022 年修正文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_f0fae9eb3a684fc39e84d89eabfc2caa.html)依[修改决定](https://wb.flk.npc.gov.cn/flfg/PDF/5098a04f5a264b2cbe3084ac3157a3a4.pdf)自 2022 年 8 月 1 日起适用。对应全国库经济法 S041 的 `s_24`、`i_34` 至 `i_36`。
 
@@ -4401,7 +4401,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
-## 行政复议普通程序听证（`CnLaw/Semantics/ReconsiderationHearing.lean`）
+## 行政复议普通程序听证（`CnLaw/Semantics/Administrative/Reconsideration/ReconsiderationHearing.lean`）
 
 [《中华人民共和国行政复议法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html)（2023 年 9 月 1 日修订，2024 年 1 月 1 日施行，全国法骨架 S036）与[司法部《行政复议普通程序听证办法》](https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qsfj/fdzdgknr/zcwj/art/2024/art_7b2a9c45b63049f7bb74262274cc147c.html)（司规〔2024〕1号，2024 年 4 月 3 日印发，第 20 条规定自发布之日起施行）分层核验。仅讨论普通程序，不判断程序选择或案件实体结果，不登记漏洞。
 
@@ -4418,7 +4418,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [著作权法](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html)第十一条第三款、第十八条（2020 年修正，2021 年 6 月 1 日起施行）与[实施条例](https://ipr.mofcom.gov.cn/law/detail.shtml?id=1999)第十一、十二条（2013 年修订，3 月 1 日起施行）。条例第十一条所引旧法第十六条依[修改决定第十二项](https://www.ncac.gov.cn/xxfb/ywxx/202011/t20201112_47358.html)改为第十八条。
 
-[EmploymentWork.lean](../CnLaw/Semantics/EmploymentWork.lean) 只处理已查明的事实。
+[EmploymentWork.lean](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/EmploymentWork.lean) 只处理已查明的事实。
 
 - `outside_iff` 限定自然人为履行在法人或非法人组织中的职责而创作。单位主持、代表单位意志创作且由单位承担责任时，单位视为作者，排除在外。
 - `split_iff` 证明三类情形任一成立，作者享有署名权，其他著作权归单位。第一类须同时满足工程设计图、产品设计图、地图、示意图、计算机软件等作品类型，主要利用单位为创作专门提供的资金、设备或者资料，且由单位承担责任。第二类为报社、期刊社、通讯社、广播电台、电视台工作人员的职务作品。第三类由法律、行政法规规定或合同约定著作权归单位。奖励由单位酌定。类型中“等”的涵盖范围及其他特别规定的适用由外部核定。
@@ -4452,7 +4452,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 核定债务、完整流水或单笔关键事实缺失则待核。错配债务、重复标识、零金额及超额流水拦截入账。余额为零后拦截任何入账，差一分即超额。 | `missing_facts_pending`、`incomplete_entry_pending`、`post_rejected_iff`、`post_balance_boundary`、`zero_balance_blocks_post` |
 | 核定 4,800 元，先退回 1,800 元，余额 3,000 元。再报 3,500 元全额抵扣则拦截，恰抵扣 3,000 元则清零。重复报送首笔交易也拦截。 | `updated_balance_examples` |
 
-经办方提供按发生顺序排列的完整流水，为同一笔资金变动分配统一且稳定的交易标识，并预先核定债务归属、渠道和金额。模型校验账务守恒，抵扣来源的合法性、每期抵扣比例或金额、还款协议效力和骗领认定由模型外核实。余额是账务上限，具体抵扣额还取决于适用规则及已核定的事实。本专题核验现行规则的账务边界。[Lean 模型](../CnLaw/Semantics/PensionOverpaymentRecovery.lean) · [认领 #462](https://github.com/lean-cn-law/lean-cn-law/issues/462)
+经办方提供按发生顺序排列的完整流水，为同一笔资金变动分配统一且稳定的交易标识，并预先核定债务归属、渠道和金额。模型校验账务守恒，抵扣来源的合法性、每期抵扣比例或金额、还款协议效力和骗领认定由模型外核实。余额是账务上限，具体抵扣额还取决于适用规则及已核定的事实。本专题核验现行规则的账务边界。[Lean 模型](../CnLaw/Semantics/Social/Pension/PensionOverpaymentRecovery.lean) · [认领 #462](https://github.com/lean-cn-law/lean-cn-law/issues/462)
 
 ## 个人养老金年度缴费扣除与领取单独计税
 
@@ -4463,7 +4463,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第一部分缴费环节，第二部分扣除凭证 | 输入经核实的扣除所得类别（综合所得或经营所得），以及本人个人养老金资金账户同一纳税年度有凭证支持的实缴总额。可扣除额为实缴总额与 12,000 元的较小值。任一事实缺失时待核。 | `contribution_pending_iff`、`contribution_at_or_below_limit`、`contribution_at_or_above_limit`、`contribution_boundaries` |
 | 第一部分领取环节 | 输入已核准领取的金额，单独计税 3%，对综合所得的计入额为零。未提供经核实的金额时待核。原文另将所缴税款归入工资、薪金所得项目。 | `withdrawal_pending_iff`、`withdrawal_separate`、`withdrawal_zero_and_one_fen` |
 
-工资薪金纳税人当年实缴 8,000 元，可扣除 8,000 元。已核准领取 10,000 元，单独计税 300 元，计入综合所得 0 元。两次核验分别提交各自的事实。任一环节待核时，另一环节仍可独立计算。算例由 `acceptance_example` 核对。缴费及领取金额使用整数分，领取税额保留至百分之一分以精确表达 3%，结算取整、凭证及申报流程、投资环节和领取资格或时间均在本模型范围之外。[模型与定理](../CnLaw/Semantics/PersonalPensionTax.lean) · [认领 #463](https://github.com/lean-cn-law/lean-cn-law/issues/463)
+工资薪金纳税人当年实缴 8,000 元，可扣除 8,000 元。已核准领取 10,000 元，单独计税 300 元，计入综合所得 0 元。两次核验分别提交各自的事实。任一环节待核时，另一环节仍可独立计算。算例由 `acceptance_example` 核对。缴费及领取金额使用整数分，领取税额保留至百分之一分以精确表达 3%，结算取整、凭证及申报流程、投资环节和领取资格或时间均在本模型范围之外。[模型与定理](../CnLaw/Semantics/Economic/Taxation/PersonalPensionTax.lean) · [认领 #463](https://github.com/lean-cn-law/lean-cn-law/issues/463)
 
 ## 劳动保障监察条例第 20 条 · 两年查处期限
 
@@ -4476,7 +4476,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 模型以已确认第 20 条适用并采用公历基准末日为前提。末日为两周年对应日，计入当日，无对应日期时取月末。特别的末日规则可能改变结果时，应按适用规则复核。连续或继续状态及三个渠道的事实须由个案查明。届满后仍缺少足以判定阻却的事实返回待核。已知存在及时事件即可排除阻却，已知的逾期事件只有在核实为该渠道首次事件时才足以排除更早事件。第 20 条期限判断与劳动仲裁时效、投诉的其他受理条件及实体处理分别适用。人社部《关于实施〈劳动保障监察条例〉若干规定》（2022 年修订）第 18 条第 1 款第 1 项另设投诉受理的两年条件。例如，行政部门在期限内已经发现违法行为时，第 20 条不阻却查处，但后来才提出的投诉能否受理仍须单独审查。[人社部规章](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020230918620876273277.pdf)
 
-2022 年 1 月发生，2025 年 1 月首次投诉。一次性行为且此前未被发现或举报时受阻却，经认定持续至 2024 年 12 月时不受该期限阻却。[Lean 模块](../CnLaw/Semantics/LaborInspectionPeriod.lean)
+2022 年 1 月发生，2025 年 1 月首次投诉。一次性行为且此前未被发现或举报时受阻却，经认定持续至 2024 年 12 月时不受该期限阻却。[Lean 模块](../CnLaw/Semantics/Social/LaborInspection/LaborInspectionPeriod.lean)
 
 ## 北京 2025 年退休人员基本养老金调整第二部分第（三）项
 
@@ -4492,7 +4492,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 大龄领金人员的养老保险费分担
 
-[人社部发〔2024〕76号](https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html)（2024 年 10 月 26 日） · [语料](../corpus/older_unemployed_pension_notice.md) · [Lean 模块](../CnLaw/Semantics/OlderUnemployedPension.lean)
+[人社部发〔2024〕76号](https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html)（2024 年 10 月 26 日） · [语料](../corpus/older_unemployed_pension_notice.md) · [Lean 模块](../CnLaw/Semantics/Social/Pension/OlderUnemployedPension.lean)
 
 | 依据 | 核验口径 | 定理 |
 |---|---|---|
@@ -4502,7 +4502,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 `assess` 接收完整的 `Facts`，任何关键事实缺失时传入 `none`。确认未缴费排除。其余条件满足但最低标准为零或正实缴低于最低标准时待核，这是凭证校验假设（`pending_iff`、`excluded_iff`）。未到龄且不足一个整月与已到龄分开。退休时间、领金及停领事实、属地标准由外部核定。模型不推断续发资格或经办审核结果。
 
-## 在华就业外国人的社会保险登记（`CnLaw/Semantics/ForeignWorkerRegistration.lean`）
+## 在华就业外国人的社会保险登记（`CnLaw/Semantics/Social/SocialInsurance/ForeignWorkerRegistration.lean`）
 
 [《在中国境内就业的外国人参加社会保险暂行办法》正文](../corpus/foreign_worker_insurance.md)（第 54 号令修订，2024 年 12 月 23 日起施行）。收录第 1 至 12 条，不含号码编制附件。[人社部原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020241230654943443262.pdf)
 
@@ -4517,7 +4517,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 骗取社会保险基金支出的退回、罚款与服务协议
 
-[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第765号，2023年12月1日起施行）第55条 → [SocialInsuranceFundFraud](../CnLaw/Semantics/SocialInsuranceFundFraud.lean)。按第60、61条区分经办机构和签订服务协议并提供服务的机构。输入须已确定主体类别。未认定以欺诈、伪造证明材料或者其他手段骗取基金支出，或金额为零时，模型不计算后果（`no_result_iff`）。对已认定的正额，人社、医保行政部门按职责责令退回并处罚款。以骗取金额为退回本金，按分计算2至5倍罚款，含两端（`fine_iff`、`fine_boundaries`）。
+[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第765号，2023年12月1日起施行）第55条 → [SocialInsuranceFundFraud](../CnLaw/Semantics/Social/SocialInsurance/SocialInsuranceFundFraud.lean)。按第60、61条区分经办机构和签订服务协议并提供服务的机构。输入须已确定主体类别。未认定以欺诈、伪造证明材料或者其他手段骗取基金支出，或金额为零时，模型不计算后果（`no_result_iff`）。对已认定的正额，人社、医保行政部门按职责责令退回并处罚款。以骗取金额为退回本金，按分计算2至5倍罚款，含两端（`fine_iff`、`fine_boundaries`）。
 
 `service_routes`、`suspension_iff` 区分定点医药机构（责令暂停相关责任部门涉及基金使用的社会保险服务6个月至1年，按整月核验，直至经办机构解除协议）、其他社会保险服务机构（经办机构解除协议）和非服务机构（不进入上述两项）。对已认定案件逐人核验，负有责任的领导人员和直接责任人员有执业资格的，由有关主管部门依法吊销（`revocation_iff`）。
 
@@ -4535,7 +4535,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 当 3N = 4M 时两项相等。假设 N 为 3000 元、M 为 2500 元，1800 元与 2000 元取高，结果为 2000 元。模型不计算医疗期长度或折日金额。[《广东省工资支付条例》第 24 条](https://hrss.sz.gov.cn/xxgk/zcfgjjd/zcfg/ldgx/content/post_1999223.html)还涉及劳动合同、集体合同约定或国家有关规定及当地最低工资的 80% 下限，实际应付额可能更高。
 
-## 医保基金支付范围外医药服务的同意与例外（`CnLaw/Semantics/MedicalFundConsent.lean`）
+## 医保基金支付范围外医药服务的同意与例外（`CnLaw/Semantics/Social/MedicalInsurance/MedicalFundConsent.lean`）
 
 [《医疗保障基金使用监督管理条例》](https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm)（国务院令第735号，2021年5月1日起施行）第15条第2款、第39条第（六）项。[实施细则](https://www.nhsa.gov.cn/art/2026/2/13/art_173_19681.html)（2026年4月1日起施行）第8条要求定点医药机构落实条例第14至16条。
 
@@ -4557,7 +4557,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 事业单位聘用合同的一般期限与试用期
 
-[《事业单位人事管理条例》第12、13条](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)（国务院令第652号，2014年4月25日公布，2014年7月1日起施行） · [原文节录](../corpus/public_institution_personnel.md) · [Lean 模型](../CnLaw/Semantics/InstitutionProbation.lean)
+[《事业单位人事管理条例》第12、13条](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)（国务院令第652号，2014年4月25日公布，2014年7月1日起施行） · [原文节录](../corpus/public_institution_personnel.md) · [Lean 模型](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionProbation.lean)
 
 `InstitutionProbation.assess` 限于已确认适用本版条例的事业单位聘用合同。初次就业须另行查明，不能只看是否首次进入该单位。期限按约定整月数输入，不折算天数，不对零头取整。零月返回 `none`，表示输入不合模型要求。
 
@@ -4571,7 +4571,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 工程建设领域农民工工资保证金的差异化存储
 
-《保障农民工工资支付条例》第 32 条授权制定具体办法。[《工程建设领域农民工工资保证金规定》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html)（人社部发〔2021〕65号，2021 年 8 月 17 日印发，11 月 1 日起施行）第 12、13 条对应 `CnLaw/Semantics/WageGuarantee.lean`。以下均为规则核验。
+《保障农民工工资支付条例》第 32 条授权制定具体办法。[《工程建设领域农民工工资保证金规定》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html)（人社部发〔2021〕65号，2021 年 8 月 17 日印发，11 月 1 日起施行）第 12、13 条对应 `CnLaw/Semantics/Social/WagePayment/WageGuarantee.lean`。以下均为规则核验。
 
 | 已核定的事实 | 第 12 条的相对幅度 | 假设基准 2% |
 |---|---|---|
@@ -4591,7 +4591,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 原文为“应当有法律、法规和国务院决定依据”。参照[《优化营商环境条例》第44条第1款](https://xzfg.moj.gov.cn/front/law/detail?LawID=447)（2020年1月1日起施行）对证明事项使用的“或者”，将“和”理解为列举依据种类。每一项有一类适用依据即可。法规包括行政法规、地方性法规等，规章和窗口内部清单自身均不能替代列举依据。法源性质、效力、地域和对这项要求的具体授权由外部核实。
 
-[模型](../CnLaw/Semantics/SocialInsuranceProof.lean)按要求记录来源。已有适用依据即通过本项检查。没有合格来源时，核查未完成则待查，已完成才标记缺乏依据。空来源表也按此处理。空申请清单无标记，合并清单保留顺序和重名记录。例见条例第20条第2款，因特殊情况个人申请手工报销时，甲为该款列明的诊断证明，乙假设仅见于窗口清单且已排除其他依据，只标记乙。
+[模型](../CnLaw/Semantics/Social/SocialInsurance/SocialInsuranceProof.lean)按要求记录来源。已有适用依据即通过本项检查。没有合格来源时，核查未完成则待查，已完成才标记缺乏依据。空来源表也按此处理。空申请清单无标记，合并清单保留顺序和重名记录。例见条例第20条第2款，因特殊情况个人申请手工报销时，甲为该款列明的诊断证明，乙假设仅见于窗口清单且已排除其他依据，只标记乙。
 
 有依据仍须另核能否索要。适用《优化营商环境条例》第44条时，还须按第2、3款核查设定的必要性及替代途径，并检查公布的证明事项清单，清单外不得索要。[《国务院关于在线政务服务的若干规定》第7条](https://xzfg.moj.gov.cn/front/law/detail?LawID=445)（2019年4月26日起施行）禁止在线办理时另行索取通过数据共享能够获得的信息。本模型不判断能否重复索取、待遇资格或法律责任。
 
@@ -4605,7 +4605,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 `balance_boundary` 核验差一分、相等及超额。缴足后两项均不成立。仍欠费时，余额或担保事实不明只令对应判断返回 `none`。担保效力由外部核实。依[人社部令第 13 号第 21、22 条](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)，应区分不可抗力获批缓缴与担保缓缴，不能仅凭担保推出已签协议或免收滞纳金。人社部令第 20 号已于 2021 年 12 月 22 日由[第 46 号令](https://chinajob.mohrss.gov.cn/h5/c/2022-01-30/340877.shtml)废止。
 ---
 
-## 《民法典》违约损失赔偿可预见性上限（`CnLaw/Semantics/UnforeseeableDamagesCap.lean`）
+## 《民法典》违约损失赔偿可预见性上限（`CnLaw/Semantics/CivilCommercial/Contracts/UnforeseeableDamagesCap.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 584 条，第 513 行）。本专题为现行规则正面实现核验（21 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -4619,3 +4619,52 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 584 条：综合赔偿额恒不越损失基数与可预见额度 | `damagesAwardFen` | `art584_total_award_some_iff`, `art584_total_award_le_base`, `art584_total_award_le_cap`, `art584_total_award_concrete` |
 
 **建模边界：**本模块不建模第 585 条违约金调整（`LiquidatedDamagesAdjustment.lean` 已建模违约金的增加与适当减少，并把经认定的实际损失作为参数输入，其注释仅引用第 584 条为实际损失基础；本模块不重复 585）；不建模第 563–566 条合同解除与解除后果（`ContractTermination.lean` 核验，本模块仅处理违约损失赔偿额度的上限，与解除制度不同）；不建模第 591 条减损义务、第 590 条不可抗力免责（同批其他专题）；不建模可预见性标准的个案裁量认定、可得利益的具体计算、违约与损失间因果关系的认定，以及惩罚性赔偿（本条为补偿性赔偿）。金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。
+---
+
+## 《民法典》责任竞合与受损害方择一请求权（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/VictimChoiceElection.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第一百八十六条，第 735 行；该条位于**总则编**第八章民事责任，紧接第 185 条、第 187 条）。本专题为现行规则正面实现核验（19 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 186 条构成要件：合同关系、违约行为、人身或财产权益受损害、请求权人为受损害方，四项齐备竞合成立 | `ConcurrencyElements`, `concurrencyEstablished` | `art186_concurrency_cliffs_concrete`, `art186_concurrency_iff`, `art186_any_element_missing_bars` |
+| 第 186 条法律效果：受损害方择一请求违约责任或侵权责任，两路径必居其一且仅居其一 | `LiabilityPath`, `ElectionOutcome`, `electLiability` | `art186_elected_state_cliffs_concrete`, `art186_election_partition`, `art186_election_mutually_exclusive`, `art186_undecided_open`, `art186_none_not_false`, `art186_no_concurrency_no_path` |
+| 第 186 条一择即定：选择通知到达后路径固定，不得二次选择 | `ElectionStatus`, `electionFixedOn`, `finalElectionPath` | `art186_election_effect_on_iff`, `art186_pending_election_open`, `art186_election_arrival_cliffs_concrete`, `art186_no_second_election`, `art186_first_invalid_second_governs`, `art186_post_election_change_blocked_concrete` |
+| 第 186 条择一救济：仅所选路径金额成立、两路径不相加，已选路径数守恒 | `RemedyPathAmount`, `remedyAmount` | `art186_remedy_single_path_concrete`, `art186_no_double_recovery`, `art186_total_chosen_le_one`, `art186_chosen_sum_invariant` |
+
+**建模边界：**本模块不建模“违约行为”的事实认定与合同效力审查、“人身权益、财产权益受损害”的因果关系与举证、违约责任与侵权责任各自构成要件的逐一审查（过错、违法性、因果关系等）、选择权行使的除斥期间与选择意思表示的形式要求、选择后以另一责任重复主张时判决既判力与一事不再理的处理，以及个案中人身损害与财产损害项目的具体数额裁量——该等事实与裁量由审理者认定，本模块仅以布尔与 `Option` 参数承载既定结论。侵权路径的赔偿项目与数额由 `PersonalInjuryDamages.lean`（《人身损害赔偿解释》第 12、14、15、17 条）核验；违约路径的违约金与可预见性上限由 `LiquidatedDamagesAdjustment.lean`（第 585 条）与 `ContractDeposit.lean`（第 588 条）核验；合同解除后的违约责任由 `ContractTermination.lean`（第 563–566 条）核验；本模块不核算任何路径的具体金额，亦不重复上述模块条文。本模块不计算期间，与 `CivilTimeLimits.lean`（第 200–204 条）互补、不重叠。
+---
+
+## 《民法典》不可抗力免责（`CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 590 条，第 535 行）。本专题为现行规则正面实现核验（33 条公开定理，与 `ContractTermination.lean`、同批 `damage-mitigation-split` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 590 条第 1 款：根据不可抗力的影响部分或者全部免除责任——全部不能履行全部免除、部分不能履行按影响比例部分免除 | `Impact`, `impactBps`, `validImpact`, `exemptionBps` | `art590_impact_bps_ne_zero`, `art590_exemption_bps_iff`, `art590_exemption_bps_le` |
+| 第 590 条第 2 款：当事人迟延履行后发生不可抗力的，不免除其违约责任——禁止援引悬崖 | `delayBefore`, `gatesOk` | `art590_delay_bars_exemption`, `art590_exemption_pos_no_delay`, `art590_delay_two_states_concrete`, `art590_delay_cliff_concrete` |
+| 第 590 条第 1 款后段：应当及时通知对方并在合理期限内提供证明——通知日与证明日的 `Option Nat` 承载及布尔门控 | `timelyNotice`, `timelyProof`, `noticeDay`, `noticeDeadline`, `proofDay`, `proofDeadline` | `art590_timely_notice_iff`, `art590_timely_proof_iff`, `art590_no_notice_day_not_timely`, `art590_no_proof_deadline_not_timely`, `art590_notice_proof_gate`, `art590_notice_proof_cliff_concrete` |
+| 第 590 条第 1 款但书：法律另有规定的除外 | `specialLawException` | `art590_special_law_bars`, `art590_exemption_bps_zero_iff` |
+| 不可抗力发生日的 `Option Nat` 承载 | `forceMajeureDay`, `hasForceMajeure` | `art590_has_force_majeure_day_some_iff`, `art590_no_force_majeure_day_bars` |
+| 免责分档判定：无免除 / 部分免除 / 全部免除 | `ExemptionTier`, `exemptionTier` | `art590_tier_full_iff_bps`, `art590_tier_none_iff_bps`, `art590_full_exemption_iff`, `art590_partial_tier_iff`, `art590_no_exemption_iff` |
+| 免除比例守恒与金额守恒 | `residualBps`, `exemptAmountFen`, `residualLiabilityFen`, `liabilityFen` | `art590_rate_conserved`, `art590_amount_none_iff`, `art590_residual_none_iff`, `art590_liability_none_not_zero`, `art590_residual_zero_key`, `art590_amount_conserved` |
+| 全部免除与剩余为零的等价 | `exemptionTier`, `exemptAmountFen` | `art590_residual_zero_iff_full`, `art590_full_exemption_amount_iff` |
+| 具体算例：30% / 70% 分档、迟延前/后两态 | `ForceMajeureInput` | `art590_tiers_concrete`, `art590_partial_amount_concrete`, `art590_delay_two_states_concrete`, `art590_delay_cliff_concrete`, `art590_notice_proof_cliff_concrete` |
+
+**建模边界：**日期以绝对整日在同一时间轴上比较，期间的起算（第 200–201 条）与节假日顺延（第 203 条）属外部核定；不可抗力的构成要件（不能预见、不能避免、不能克服）之事实认定、不可抗力的具体类型、影响比例的事实核定、通知与证明义务违反在个案中的法律后果（本模块以布尔门控简化为免除比例归零）、以及迟延履行与不可抗力之间因果关系的事实认定均属外部范围；本模块不建模第 563–566 条合同解除权（`ContractTermination.lean` 核验解除事由、解除权行使期限与解除后果，本模块中不可抗力致不能履行产生的是违约责任免除，与合同解除权不同制度）；不建模第 591 条减损义务（同批 `damage-mitigation-split` 专题核验违约后扩大的损失不得请求赔偿，本模块的通知义务以减轻可能给对方造成的损失为指向，与受害方减损义务不同主体不同制度）。
+---
+
+## 《民法典》自愿紧急救助免责（`CnLaw/Semantics/GoodSamaritanImmunity.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第一百八十四条，第 731 行，总则编第八章民事责任）。本专题为现行规则正面实现核验（24 条公开定理，与 `TortLiabilityBoundaries.lean`、同批 `victim-choice-election` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 184 条：自愿 × 紧急 × 救助行为 × 造成受助人损害四要件齐备——免责适用 | `RescueFacts`, `voluntaryEmergencyRescue`, `immunityApplies` | `art184_rescue_characterization_iff`, `art184_immunity_iff`, `art184_any_element_missing_bars`, `art184_immunity_cliffs_concrete` |
+| 第 184 条：重大过失非法定要件、无重大过失例外（与一般侵权根本差异） | `grossNegligence` | `art184_gross_negligence_irrelevant`, `art184_gross_negligence_no_exception`, `art184_gross_negligence_two_states_concrete` |
+| 第 184 条：免责适用全部免责——免责比例 10000、剩余比例 0、责任金额 `some 0` | `exemptionBps`, `residualBps`, `rescuerLiabilityFen` | `art184_exemption_full_iff`, `art184_exemption_zero_iff`, `art184_exemption_le_full`, `art184_liability_some_zero_iff`, `art184_liability_zero_iff`, `art184_no_immunity_liability_none`, `art184_residual_zero_iff_full`, `art184_residual_full_iff_no_immunity` |
+| 第 184 条：免除金额与损害金额的 `Option Nat` 承载 | `exemptAmountFen`, `damageFen` | `art184_exempt_amount_some_iff`, `art184_exempt_none_iff`, `art184_damage_none_exempt_none`, `art184_damage_none_not_zero`, `art184_damage_none_concrete` |
+| 第 184 条：免责比例守恒与金额守恒 | `residualBps`, `exemptAmountFen`, `rescuerLiabilityFen` | `art184_rate_conserved`, `art184_amount_conserved` |
+| 具体算例：紧急救助致害 vs 非紧急、重大过失两态、金额悬崖 | `RescueFacts` | `art184_emergency_two_states_concrete`, `art184_gross_negligence_two_states_concrete`, `art184_amount_cliff_concrete` |
+
+**建模边界：**本模块不建模一般侵权责任的过错要件、违法性、因果关系与损害事实认定；不建模同批侵权矩阵（#36–#40 教育机构、医疗、环境、动物致害、高空抛物）与既有 `TortLiabilityBoundaries.lean`（第 1176、1198、1217 条）的特别规则；不建模第 182 条紧急避险、第 183 条保护他人民事权益致自己受损的补偿、第 186 条责任竞合择一（同批 `victim-choice-election` 专题）与第 185 条英烈保护；不建模“自愿”的反面（法定或约定义务）之具体认定、紧急与否的事实认定、重大过失的事实认定，以及受助人损害金额的核定——本模块仅以布尔与 `Option Nat` 参数承载既定结论。日期以日序号表示；本条不涉及期间，期间口径与 `CivilTimeLimits.lean` 一致。

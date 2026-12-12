@@ -63,7 +63,7 @@ def parse_corpus_tables(root: pathlib.Path) -> dict[str, list[tuple[int, int]]]:
 
 def parse_lean_comprehensive(root: pathlib.Path) -> tuple[list[int], list[int]]:
     """Return ``(inner_boundaries_fen, rates)`` from ``comprehensiveTaxQuickFen``."""
-    src = (root / "CnLaw" / "Semantics" / "IncomeTax.lean").read_text(encoding="utf-8")
+    src = (root / "CnLaw" / "Semantics" / "Economic" / "Taxation" / "IncomeTax.lean").read_text(encoding="utf-8")
     start = src.index("def comprehensiveTaxQuickFen")
     end = src.index("def comprehensiveTaxBracketSumFen")
     block = src[start:end]

@@ -1,6 +1,6 @@
 # 《立法法》第一至十六条
 
-2023 年修正版于 2023 年 3 月 15 日施行。条号链接指向固定版本的中文原文。 [官方全文](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [适用范围与授权](../CnLaw/Semantics/Legislation/Foundations.lean) · [立法权限](../CnLaw/Semantics/Legislation/Authority.lean)
+2023 年修正版于 2023 年 3 月 15 日施行。条号链接指向固定版本的中文原文。 [官方全文](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [适用范围与授权](../CnLaw/Semantics/Constitutional/Legislation/Foundations.lean) · [立法权限](../CnLaw/Semantics/Constitutional/Legislation/Authority.lean)
 
 | 条文 | 适用内容、证明及待人工判断事项 |
 |---|---|

@@ -1,4 +1,4 @@
-import CnLaw.Generated.CompanyLaw.Part001
+import CnLaw.Generated.CivilCommercial.CompanyLaw.Part001
 
 /-! 《中华人民共和国公司法》（2023 年修订，2024-07-01 施行）第八十四、八十五条。
 输入为经核定的其他股东名册，按位置一人一项。日数为相应起点后已届满的法定日数。

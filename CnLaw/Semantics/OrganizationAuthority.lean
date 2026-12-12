@@ -1,10 +1,10 @@
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.DatedReference
 import CnLaw.Kernel.TextPosition
-import CnLaw.Semantics.Legislation.Authority
-import CnLaw.Semantics.Legislation.Conflict
-import CnLaw.Semantics.Legislation.Rules
-import CnLaw.Generated.LegislationLaw
+import CnLaw.Semantics.Constitutional.Legislation.Authority
+import CnLaw.Semantics.Constitutional.Legislation.Conflict
+import CnLaw.Semantics.Constitutional.Legislation.Rules
+import CnLaw.Generated.Constitutional.LegislationLaw
 
 /-!
 # CnLaw.Semantics.OrganizationAuthority — 版本化组织法、区划代码规则与跨规范授权回归模型

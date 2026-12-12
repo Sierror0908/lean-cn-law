@@ -38,7 +38,7 @@
 
 <!-- phase:v0.2 -->
 
-> **v0.2 勘误（承接上方一期第1121条第2款条目）**：社区法学复核确认，一期表格中“互推先死逻辑死锁”的表述源自单参编码 `diesBeforeLiteral a _b` 忽略配对对方。忠实文本模型表明：“均无其他继承人”是文本未枚举的分支，不属于死亡顺序自相矛盾。上表两种修法方案仍可继续比较，但其动因应由“消除死锁”收敛为“补足枚举”；`resolveDeathOrderPatched` 已获证明在所有文本已覆盖分支上与忠实文本裁决一致、仅填补遗漏分支（[`art1121_literal_eq_patched_when_text_covers`](../CnLaw/Semantics/Succession.lean)）。三人事故中两种口径对夫妻成对推定的影响见 [`art1121_three_person_heir_scope_divergence`](../CnLaw/Semantics/Succession.lean) 与[第二期发现报告](findings-for-public.md)。一期表格作为归档原文保持不变。
+> **v0.2 勘误（承接上方一期第1121条第2款条目）**：社区法学复核确认，一期表格中“互推先死逻辑死锁”的表述源自单参编码 `diesBeforeLiteral a _b` 忽略配对对方。忠实文本模型表明：“均无其他继承人”是文本未枚举的分支，不属于死亡顺序自相矛盾。上表两种修法方案仍可继续比较，但其动因应由“消除死锁”收敛为“补足枚举”；`resolveDeathOrderPatched` 已获证明在所有文本已覆盖分支上与忠实文本裁决一致、仅填补遗漏分支（[`art1121_literal_eq_patched_when_text_covers`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)）。三人事故中两种口径对夫妻成对推定的影响见 [`art1121_three_person_heir_scope_divergence`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean) 与[第二期发现报告](findings-for-public.md)。一期表格作为归档原文保持不变。
 
 ## 四、建议完善《中华人民共和国企业破产法》草案（第二阶段 v0.2 增量）
 
@@ -91,7 +91,7 @@
 | 比较救济时把双倍返还全额视为赔偿，或同时叠加违约金与定金罚则 | 第588条第1款择一适用；第2款仅补足超过定金的已认定损失 | 互斥救济分支；不含本金的定金救济等于有效定金与损失额的较大值 |
 | 先用整数除法截去20%阈值中的不足一分部分 | 精确保存法定比例，结算精度由另行确定的规则处理 | 以五分之一分表达20%，不引入浮点数或暗含舍入规则 |
 
-模型见 [`ContractDeposit.lean`](../CnLaw/Semantics/ContractDeposit.lean)；关于有效合同、定金性质、部分履行、双方违约、不可抗力及裁量事项的边界，见[公众说明](findings-for-public.md)及[最高人民法院合同编通则司法解释第67—68条](https://www.court.gov.cn/zixun/xiangqing/419382.html)。以上是对现行规则的实现要求，不是新的规范性条文。
+模型见 [`ContractDeposit.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractDeposit.lean)；关于有效合同、定金性质、部分履行、双方违约、不可抗力及裁量事项的边界，见[公众说明](findings-for-public.md)及[最高人民法院合同编通则司法解释第67—68条](https://www.court.gov.cn/zixun/xiangqing/419382.html)。以上是对现行规则的实现要求，不是新的规范性条文。
 
 ## 九、《民法典》第560—561条：抵充计算的实现约束，无新增修法建议
 
@@ -103,7 +103,7 @@
 | 费用、利息尚未清偿，就将全部付款从本金扣除 | 第561条的法定顺序为有关费用、利息、主债务，另有约定须另行处理 | 单债各项金额不超额、顺位及付款守恒；余额和未用付款分开记录 |
 | 将同顺位比例结果逐项向下取整，或擅自分派尾差 | 第560条第2款的比例先保持精确表达，实际结算另需依据 | 共同正分母与整数分子；不默认任何分以下金额处理政策 |
 
-债务、约定、指定、担保程度、负担轻重及合法本息费用均依赖外部认定。两条分别建模，不声称覆盖所有多债本息组合；[合同编通则解释第56条](https://www.court.gov.cn/zixun/xiangqing/419382.html)中的抵销参照适用和强制执行问题也不被自动纳入。详见[公众说明](findings-for-public.md)及 [`ContractDebtAllocation.lean`](../CnLaw/Semantics/ContractDebtAllocation.lean)、[`ContractPayment.lean`](../CnLaw/Semantics/ContractPayment.lean)。
+债务、约定、指定、担保程度、负担轻重及合法本息费用均依赖外部认定。两条分别建模，不声称覆盖所有多债本息组合；[合同编通则解释第56条](https://www.court.gov.cn/zixun/xiangqing/419382.html)中的抵销参照适用和强制执行问题也不被自动纳入。详见[公众说明](findings-for-public.md)及 [`ContractDebtAllocation.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractDebtAllocation.lean)、[`ContractPayment.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractPayment.lean)。
 
 ## 《民法典》第278条：业主共同决定表决门槛的实现核验
 
@@ -116,7 +116,7 @@
 | 将恰好一半视为过半，或要求超过3/4而非至少3/4 | 普通事项严格过半；第（六）至（八）项至少3/4；参与至少2/3 | 区分严格与非严格不等式，使用与筹集维修资金的边界算例 |
 | 舍入面积比例，或把数量达标等同于整个决议有效 | 用同一精确整数面积单位比较；事实、程序和权利保护另行审查 | 不使用浮点或预先截断；不替代第279条一致同意、第281条紧急维修等适用判断 |
 
-模型见 [`OwnersVoting.lean`](../CnLaw/Semantics/OwnersVoting.lean)，事实认定与司法解释来源见[公众说明](findings-for-public.md)。固定参与者时增加同意量的单调性，不扩展为参与者增加时必然更易通过；后一变化属于分母变化的制度效果，不据此新增缺陷记录。
+模型见 [`OwnersVoting.lean`](../CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean)，事实认定与司法解释来源见[公众说明](findings-for-public.md)。固定参与者时增加同意量的单调性，不扩展为参与者增加时必然更易通过；后一变化属于分母变化的制度效果，不据此新增缺陷记录。
 
 ## 《民法典》第414条第1款：多重抵押清偿顺位的实现核验，无新增修法建议
 
@@ -129,7 +129,7 @@
 | 同刻序号由程序任意打破，或将该防御分支宣称为法律漏洞 | 输入序号必须保留实际先后；不能区分时交回查明 | `none` 充要条件覆盖同刻、适用前提未确认及零债权，不新增缺陷记录 |
 | 将超额价款分给这两笔债权，或忽略零及足额边界 | 各笔不超过其债权额，超额部分单独记录并另行审查归属 | 零、足额、超额、单调性、不超额与总额守恒定理 |
 
-模型见 [`MortgagePriority.lean`](../CnLaw/Semantics/MortgagePriority.lean)，适用限制与算例见[公众说明](findings-for-public.md)。第414条第2款及其他担保权利竞合、执行分配和超额价款后续处理均须另行审查，不属于这份实现核验的修法建议范围。
+模型见 [`MortgagePriority.lean`](../CnLaw/Semantics/CivilCommercial/Property/MortgagePriority.lean)，适用限制与算例见[公众说明](findings-for-public.md)。第414条第2款及其他担保权利竞合、执行分配和超额价款后续处理均须另行审查，不属于这份实现核验的修法建议范围。
 
 ---
 
@@ -144,7 +144,7 @@
 | 第 113 条第 3 款 · `5a5903d5a125` | 第 156 条第 3 款（第 43–44 页）保留董监高工资按本企业职工平均工资计算的表述，第 1 款调整清偿顺位。 | **低薪算例的文字前提保留。** 月薪 4,000 元、职工平均 6,000 元、欠薪六个月时，字面替换结果为 36,000 元，实际欠薪为 24,000 元。这一差额不确定法院将如何核定债权。现行《破产法规定（二）》第 24 条第 3 款已规定该条指定返还工资性收入的处理；二审稿第 45 条另规定追回非正常收入，须区别于一般欠薪。[现行司法解释](https://www.court.gov.cn/fabu/xiangqing/5681.html) |
 | 第 31、32 条 · `58844d14a402` | 第 38、39 条（第 13–14 页）保留以受理日倒推的一年、六个月；关联交易相对人或关联债权人的相应期间延至两年、一年。第 39 条调整受损例外，第 40 条列举不予撤销的个别清偿，第 41 条另定管理人从知道或应当知道撤销事由起一年的行权期限。 | **受理日锚点保留，适用对象和期间有改动。** 对确实属于可撤销范围且适用同一期间的同一行为，申请日相同、受理日推迟仍可能使该行为越过窗口。个别清偿及关联方须先核对相应条款；第 41 条的行权期限与前述回溯窗口分别判断。 |
 
-新核验 `art81_amount_within_electorate` 证明同意方金额总和不超过该事项有表决权的债权总额。`art81_ineligible_excluded` 与 `art81_absent_eligible_amount_boundary` 分别检验无表决权者和有权但缺席者。其余三行复用已审计的 `art43_pay_as_you_go_path_dependence`、`art113_exec_wage_literal_exceeds_actual_debt` 和 `avoidance_lost_by_acceptance_delay`，只将前提仍然相符的模型结论用于比较。[草案核验](../CnLaw/Semantics/BankruptcyDraft20260828.lean) · [现行法模型](../CnLaw/Semantics/Bankruptcy.lean) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27)
+新核验 `art81_amount_within_electorate` 证明同意方金额总和不超过该事项有表决权的债权总额。`art81_ineligible_excluded` 与 `art81_absent_eligible_amount_boundary` 分别检验无表决权者和有权但缺席者。其余三行复用已审计的 `art43_pay_as_you_go_path_dependence`、`art113_exec_wage_literal_exceeds_actual_debt` 和 `avoidance_lost_by_acceptance_delay`，只将前提仍然相符的模型结论用于比较。[草案核验](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Draft20260828.lean) · [现行法模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27)
 
 对应 PDF 的 SHA-256 为 `dbacd80adc947fc81504bd932b45d51f2b87b131f8de456f755e1e8b249bd664`。
 

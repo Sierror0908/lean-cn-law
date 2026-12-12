@@ -8,6 +8,6 @@ SAT Announcement No. 24 of 2026 applies from 1 January 2027. The slice checks th
 
 When 0B10 is zero, the calculation verifies each of those caps before producing 0B20 and 0C02. The adjustments are confirmed amounts actually entered, not general entitlement, outstanding balances or total prepayment. An out-of-scope input is not silently clamped and is not a ruling of legal invalidity.
 
-**核验 / Verification.** [Lean 模型](../CnLaw/Semantics/VatCurrentSettlement.lean)证明接收／拒算充要条件和两段金额守恒，算例覆盖零值、超限与恰好抵完。本切片的 0C02 只表示非负应补额，不推断退税、预缴余额结转或具体政策资格。
+**核验 / Verification.** [Lean 模型](../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean)证明接收／拒算充要条件和两段金额守恒，算例覆盖零值、超限与恰好抵完。本切片的 0C02 只表示非负应补额，不推断退税、预缴余额结转或具体政策资格。
 
 The model proves the acceptance/rejection characterization and conservation at both stages. Zero, exact offsets and over-cap inputs are tested. The result is a nonnegative amount due in this bounded slice, not an eligibility or refund determination.

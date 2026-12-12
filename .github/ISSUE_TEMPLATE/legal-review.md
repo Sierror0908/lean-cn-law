@@ -6,7 +6,7 @@ labels: legal-review
 ---
 
 ### 1. 核查涉及的文件或定理名称
-- 文件路径（如 `docs/findings-for-public.md` 或 `CnLaw/Semantics/Succession.lean`）：
+- 文件路径（如 `docs/findings-for-public.md` 或 `CnLaw/Semantics/CivilCommercial/Succession/Succession.lean`）：
 - 相关条文或定理：
 
 ### 2. 发现的忠实性/法学问题

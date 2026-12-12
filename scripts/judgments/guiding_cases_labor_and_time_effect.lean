@@ -1,7 +1,7 @@
-import CnLaw.Semantics.LaborContract
-import CnLaw.Semantics.IncomeTax
-import CnLaw.Semantics.CivilCodeTimeEffect
-import CnLaw.Semantics.BridePriceRules
+import CnLaw.Semantics.Social.LaborContract.LaborContract
+import CnLaw.Semantics.Economic.Taxation.IncomeTax
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeTimeEffect
+import CnLaw.Semantics.CivilCommercial.Family.BridePriceRules
 
 /-!
 最高人民法院指导性案例（第 18 号、第 183 号）与最高人民法院两件司法解释

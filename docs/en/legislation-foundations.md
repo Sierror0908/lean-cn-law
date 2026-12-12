@@ -1,6 +1,6 @@
 # Legislation Law, Articles 1–16
 
-The 2023 amendment took effect on 15 March 2023. The article links point to the pinned Chinese text. [Official republication](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [Scope and delegations](../../CnLaw/Semantics/Legislation/Foundations.lean) · [Competence](../../CnLaw/Semantics/Legislation/Authority.lean)
+The 2023 amendment took effect on 15 March 2023. The article links point to the pinned Chinese text. [Official republication](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html) · [Scope and delegations](../../CnLaw/Semantics/Constitutional/Legislation/Foundations.lean) · [Competence](../../CnLaw/Semantics/Constitutional/Legislation/Authority.lean)
 
 | Article | Application, proof and matters for legal assessment |
 |---|---|

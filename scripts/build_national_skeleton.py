@@ -39,6 +39,7 @@ from typing import Any
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from law_departments import DEPT_MAP, DEPT_SPECS  # noqa: E402
 from national_batch_audit import AS_OF_DATE, PINNED_COMMIT, StatuteRecord, load_national_310  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
@@ -51,18 +52,6 @@ from parsers import (  # noqa: E402
 SHARD_SIZE = 128
 CHUNK_SIZE = 64
 
-DEPT_SPECS: list[tuple[str, str, str]] = [
-    ("宪法", "Constitution", "01"),
-    ("宪法相关法", "Constitutional", "02"),
-    ("民法商法", "CivilCommercial", "03"),
-    ("行政法", "Administrative", "04"),
-    ("经济法", "Economic", "05"),
-    ("社会法", "Social", "06"),
-    ("生态环境法", "Ecology", "07"),
-    ("刑法", "Criminal", "08"),
-    ("诉讼与非诉讼程序法", "Procedural", "09"),
-]
-DEPT_MAP = {zh: (en, code) for zh, en, code in DEPT_SPECS}
 
 
 def lean_str(text: str) -> str:

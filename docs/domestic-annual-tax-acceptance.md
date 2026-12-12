@@ -8,7 +8,7 @@
 
 ```sh
 lake build
-lake env lean -DwarningAsError=true CnLaw/Semantics/DomesticAnnualTaxPipeline.lean
+lake env lean -DwarningAsError=true CnLaw/Semantics/Economic/Taxation/DomesticAnnualTaxPipeline.lean
 python scripts/build_skeleton.py --check
 python scripts/build_site.py --check
 python scripts/sync_contributors.py --check
@@ -19,7 +19,7 @@ python scripts/verify.py
 统一入口是 `DomesticAnnualTaxPipeline.run`。传入 `State`（目标年度、三套期初台账）和 `Facts`（经核实的本年数据，第25行须注明项目减免类型）。结果含税基计算、分项调整、损失利用及到期、最终税额和下一年度状态；错误指出表式、年度、适用范围或哪张附表数据未通过。调用入口不接受手填第20、21、26、28行。若只需检查示例，进入 `lake env lean --stdin` 后可送入：
 
 ```lean
-import CnLaw.Semantics.DomesticAnnualTaxPipeline
+import CnLaw.Semantics.Economic.Taxation.DomesticAnnualTaxPipeline
 open CnLaw.Semantics.DomesticAnnualTaxPipeline
 #eval finalFen exampleState exampleFacts
 -- some 230900：整数分，即 2,309 元

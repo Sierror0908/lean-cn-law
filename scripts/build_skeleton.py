@@ -24,6 +24,7 @@ from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
 from corpus_checksums import inspect_corpus_paths  # noqa: E402
 from dated_references import repeal_path  # noqa: E402
+from law_departments import DEPARTMENT_NAMES  # noqa: E402
 import pension_payment_schedule  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
@@ -168,7 +169,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "“三倍社平工资”与“十二年上限”双封顶在同一阈值处同时触发且缺乏过渡，导致工龄超过12年的劳动者在月薪跨过3倍社平（多1元）时，经济补偿金与违法解除赔偿金（2N）发生断崖式暴跌（20年工龄少拿24万元，2N少拿48万元）。",
         "explanation_en": "Simultaneous triggering of the 3x local average wage cap and the 12-year tenure cap causes a severe non-monotonicity cliff: earning 1 RMB above 3x average wage cuts severance for >12y tenure.",
         "lean_decl": "CnLaw.Semantics.LaborContract.severance_non_monotone_cliff",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": True,
     },
     {
@@ -185,7 +186,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "三年临界点处存在阶梯跳变：35个月合同试用期上限为2个月，36个月合同试用期上限骤增至6个月，实践中常诱发企业刻意签36个月合同以换取超长试用期。",
         "explanation_en": "Step jump at the 36-month boundary: maximum probation leaps from 2 months (35-month contract) to 6 months (36-month contract).",
         "lean_decl": "CnLaw.Semantics.LaborContract.probation_cliff_at_36_months",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": False,
     },
     {
@@ -202,7 +203,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "上位法第二十条“百分之八十”是否修饰“相同岗位最低档工资”存在宽域/窄域句法歧义，下位《实施条例》第十五条采宽域双80%后相对第二十条窄域字面解读在同岗主导区间严格降低底线；同时两处条文中的“不得低于A或者B”均未明示取就低(min)还是就高(max)，同案算例底线在8,000/10,000/12,000元间分裂。",
         "explanation_en": "Syntactic scope ambiguity in Art. 20 over whether '80%' modifies the lowest same-position wage—resolved by Impl. Reg. Art. 15 toward the lower dual-80% reading—combined with unresolved 'or' (min vs. max) ambiguity creates a 50% floor split in the worked example (8,000 vs. 10,000 vs. 12,000 RMB).",
         "lean_decl": "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": False,
     },
     {
@@ -219,7 +220,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "保留两种旧解读的条件证明，作为历史对照。最高法2024年典型案例及法释〔2025〕12号第10、11条已回应主要续订场景；现行模型依施行日期和个案适用条件验证劳动者的请求。具体时际边界和救济仍须核实。见 #239。",
         "explanation_en": "The two readings remain as a historical comparison. The SPC's 2024 typical case and Arts. 10–11 of its 2025 Interpretation II address the main renewal scenario. The current model checks the date and applicability before assessing the employee's request. Temporal boundaries and remedies need case evidence. See #239.",
         "lean_decl": "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": False,
     },
     {
@@ -236,7 +237,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "定理比较第40条解除时的代通知金（实施条例第20条）与第47条第3款的经济补偿月工资。上月8,000元、此前11个月每月16,000元时，两种基数不同。两条分别规范不同给付；是否有实务错配及其成因仍待案例复核。",
         "explanation_en": "Notice pay on termination under Art. 40 uses the last month's wage under Implementing Regulation Art. 20. Severance under Art. 47(3) uses an average. With RMB 8,000 in the last month and RMB 16,000 in each of the preceding eleven, the bases differ. The payments have different purposes. Any adverse practice and its cause require case evidence.",
         "lean_decl": "CnLaw.Semantics.LaborContract.notice_pay_base_divergence",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": False,
     },
     {
@@ -253,7 +254,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "财政部、税务总局公告2023年第30号是税收规范性文件，执行至2027年12月31日。居民个人选择全年一次性奖金单独计税时，模型在3.6万、14.4万、30万、42万、66万、96万元六个边界各证明一组反例：奖金增加1元，税后奖金减少。",
         "explanation_en": "MOF/STA Announcement No. 30 of 2023 is a tax policy instrument effective through 31 December 2027. When a resident elects separate taxation of the annual bonus, a one-yuan increase at each of six thresholds (RMB 36,000, 144,000, 300,000, 420,000, 660,000 and 960,000) reduces the after-tax bonus in the model.",
         "lean_decl": "CnLaw.Semantics.IncomeTax.bonus_all_six_cliffs",
-        "lean_file": "CnLaw/Semantics/IncomeTax.lean",
+        "lean_file": "CnLaw/Semantics/Economic/Taxation/IncomeTax.lean",
         "featured": True,
     },
     {
@@ -270,7 +271,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "当纳税人平时工资低于6万元基本减除费用与专项附加扣除之和时，若申报未自动对比“合并/单独”而盲目选用“年终奖单独计税”，会导致未用足的扣除额白白浪费、实缴税额反而严格高于合并计税，亟待征管细则与汇算申报系统明确默认自动择优。",
         "explanation_en": "When regular comprehensive income is below personal and special deductions, selecting separate bonus taxation without automated filing comparison wastes unused deductions and strictly increases total tax compared to combined filing.",
         "lean_decl": "CnLaw.Semantics.IncomeTax.separate_tax_negative_base_trap",
-        "lean_file": "CnLaw/Semantics/IncomeTax.lean",
+        "lean_file": "CnLaw/Semantics/Economic/Taxation/IncomeTax.lean",
         "featured": False,
     },
     {
@@ -287,7 +288,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "按一方无其他继承人、另一方有的对读，成对模型在双方均无其他继承人时返回未确定。先前的“互推先死”来自忽略对方状态的旧编码。",
         "explanation_en": "Under the paired reading, the model leaves the order undetermined when neither person has another heir. The former mutual-predecease result came from an encoding that ignored the other person's status.",
         "lean_decl": "CnLaw.Semantics.Succession.art1121_literal_none_iff",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": True,
     },
     {
@@ -304,7 +305,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "夫妻与妻母同一事故死亡且先后难明时，按两种假设计算夫妻各自是否有“其他继承人”，可以得出不同的成对推定。具体亲属关系和继承资格是模型输入。",
         "explanation_en": "For spouses and the wife's mother dying in one incident with indeterminate times of death, two scopes for counting other heirs can yield different pairwise presumptions for the spouses under the stated family facts.",
         "lean_decl": "CnLaw.Semantics.Succession.art1121_three_person_heir_scope_divergence",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": False,
     },
     {
@@ -321,7 +322,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "第1142条第3款依设立先后处理抵触遗嘱。模型中的两份遗嘱日期相同、受益人不同，只按年、月、日比较，两种排序方向均为假。真实先后可由其他证据查明；证据穷尽后仍无法排序时如何处理，有待判例与解释复核。",
         "explanation_en": "Article 1142(3) gives priority to the last conflicting will. In the two modeled wills the dates coincide and beneficiaries differ, so neither compares as later by calendar date alone. Other evidence may establish execution order. Treatment when the evidence still cannot resolve that order is under review.",
         "lean_decl": "CnLaw.Semantics.Succession.art1142_same_day_wills_no_unique_latest",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": False,
     },
     {
@@ -338,7 +339,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "同为“沉默（继承人遗产处理前未作书面放弃表示 vs 受遗赠人知道受遗赠后60日内未作表示）”，前者推定为“接受继承”，而后者推定为“放弃受遗赠”，属于立法者刻意设计的不对称缺省规则；在实务中极易导致受遗赠人因不了解60日除斥期间而丧失权益。",
         "explanation_en": "Identical silence triggers opposite statutory defaults: acceptance for heirs (Art. 1124(1)) versus renunciation after 60 days for legatees (Art. 1124(2)).",
         "lean_decl": "CnLaw.Semantics.Succession.art1124_silence_asymmetry",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": False,
     },
     {
@@ -355,7 +356,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "直系卑亲属代位继承不限代际深度（孙辈、曾孙辈均可），而兄弟姐妹（第二顺序）代位继承严格截断于第一代（仅限外甥/外甥女、侄子/侄女，不含再下一代），形成代位递归深度的结构性不对称。",
         "explanation_en": "Direct-line subrogation recurses indefinitely down lineal descendants (Art. 1128(1)), whereas collateral subrogation terminates strictly at depth 1 (nieces/nephews only, Art. 1128(2)).",
         "lean_decl": "CnLaw.Semantics.Succession.art1128_subrogation_depth_asymmetry",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": False,
     },
     {
@@ -372,7 +373,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "依第59条第3款，担保债权人仅对和解协议、破产财产分配方案两项不享有表决权，对其余事项照常表决；但第64条第1款债权额门槛的分母只有“无财产担保债权总额”。“其所代表的债权额”若按字面计入担保债权人的债权额，则无担保债权人全体反对的决议仍可通过，且“所占比例”可超过100%；若仅计无担保债权额，则担保债权人的表决权只剩人头意义。两种解读对同一表决结果结论相反。",
         "explanation_en": "Secured creditors may vote on most matters (Art. 59(3)), yet the Art. 64(1) amount threshold is measured only against total unsecured claims. Counting secured yes-votes in the numerator lets a resolution pass with zero unsecured support at a ratio above 100%; excluding them reverses the outcome.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.art64_secured_voter_amount_divergence",
-        "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean",
         "featured": True,
     },
     {
@@ -389,7 +390,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "第1款要求破产费用和共益债务“随时清偿”，第2款又要求财产不足时“先行清偿破产费用”。若共益债务先到期并已随时清偿，其后才发现财产不足以支付破产费用，则破产费用的受偿额低于第2款的静态顺位结果（算例：少受偿40万元）；条文未规定已随时清偿的共益债务应否追回，清偿结果取决于债务到期的先后。",
         "explanation_en": "Art. 43(1) requires bankruptcy expenses and common-benefit debts to be paid as they fall due, while Art. 43(2) ranks expenses first on shortfall. If a common-benefit debt is paid before the shortfall emerges, expenses recover less than the static priority result; the text is silent on clawback.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.art43_pay_as_you_go_path_dependence",
-        "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean",
         "featured": False,
     },
     {
@@ -406,7 +407,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "对普通欠薪，按企业职工平均工资替换低于平均的月工资会得到高于实际欠薪的数值；按该数额核定债权的实务依据待复核（#239）。《破产法规定（二）》第24条第3款已明确处理返还指定工资性收入后形成的债权，超出职工平均工资的部分可以作为普通破产债权清偿。",
         "explanation_en": "For ordinary arrears, substituting the enterprise average for a below-average wage yields a modeled value above the actual arrears. Its use in practice is under review (#239). Article 24(3) of Bankruptcy Interpretation II governs claims arising from the specified returned wage income and permits the excess over average employee wages to rank as ordinary debt.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt",
-        "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean",
         "featured": False,
     },
     {
@@ -423,7 +424,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "撤销权临界期自“受理破产申请”之日而非“提出破产申请”之日向前回溯，属立法选定的固定期间阶梯；但其副作用是：同一行为、同一申请日，仅因受理裁定作出的迟早不同，可撤销性即发生翻转（算例：行为后第350日申请，第360日受理可撤销，第370日受理则不可撤销），申请审查阶段的拖延会使临近期满的行为脱离撤销范围。",
         "explanation_en": "The avoidance look-back periods run backward from the court's acceptance of the petition, not from its filing. With the act and filing date fixed, a later acceptance ruling alone flips an act from avoidable to unavoidable, so delay during petition review lets near-expiry transfers escape.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.avoidance_lost_by_acceptance_delay",
-        "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean",
         "featured": False,
     },
     {
@@ -721,29 +722,86 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
     return render_statute_files(meta, articles, split_shards=False)[f"{MODULE_NAMES[meta['id']]}.lean"]
 
 
+def relocate_statute_outputs(
+    generated: pathlib.Path,
+    outputs: dict[pathlib.Path, str],
+    editions: List[Dict[str, Any]],
+) -> tuple[dict[pathlib.Path, str], dict[pathlib.Path, str]]:
+    """Organize generated imports, without changing Lean declaration namespaces."""
+    departments = {}
+    for row in editions:
+        if "department" not in row:
+            continue
+        department = row["department"]
+        if not isinstance(department, str) or department not in DEPARTMENT_NAMES:
+            raise ValueError(f"{row['id']}: unknown legal department {department!r}")
+        departments[MODULE_NAMES[row["id"]]] = department
+
+    relocated = {}
+    obsolete = {}
+    for path, source in outputs.items():
+        if path.is_relative_to(generated):
+            rel = path.relative_to(generated)
+            mod = pathlib.Path(rel.parts[0]).stem
+            if mod in departments:
+                obsolete[path] = source
+                path = generated / departments[mod] / rel
+                if path.resolve() != path.absolute():
+                    raise ValueError(f"Refusing to update linked statute output: {path}")
+            # Only import paths change; declarations and qualified term references do not.
+            source = re.sub(
+                r"^(import CnLaw\.Generated\.)([A-Za-z0-9_]+)(?=\.|\s|$)",
+                lambda m: m[1] + (departments[m[2]] + "." if m[2] in departments else "") + m[2],
+                source,
+                flags=re.MULTILINE,
+            )
+        if path in relocated:
+            raise ValueError(f"Generated output paths collide: {path}")
+        relocated[path] = source
+    return relocated, obsolete
+
+
 def sync_generated_outputs(generated: pathlib.Path, outputs: dict[pathlib.Path, str],
-                           check: bool) -> list[pathlib.Path]:
+                           check: bool, *,
+                           obsolete: dict[pathlib.Path, str] | None = None) -> list[pathlib.Path]:
     """Check ownership before updating files; only remove obsolete generated parts."""
     stale = []
+    # A flat path can be removed only if its bytes match the old generator layout.
+    for path, expected in (obsolete or {}).items():
+        if path.resolve() != path.absolute():
+            raise ValueError(f"Refusing to update linked statute output: {path}")
+        if path.exists():
+            if not path.is_file() or path.read_bytes() not in (
+                expected.encode("utf-8"), (expected.rstrip("\n") + "\n").encode("utf-8"),
+            ):
+                raise ValueError(f"Obsolete path does not match the old generated output: {path}")
+            stale.append(path)
     for law_id in SHARDED_STATUTES:
-        directory = generated / MODULE_NAMES[law_id]
-        # ROOT is already resolved. A difference here also catches linked ancestors
-        # and Windows junctions before stale parts are inspected or removed.
-        real_directory = directory.resolve()
-        if real_directory != directory.absolute():
-            raise ValueError(f"Refusing to update linked shard directory: {directory}")
-        for path in sorted(directory.glob("Part*.lean")):
-            if not re.fullmatch(r"Part[0-9]{3,}\.lean", path.name):
-                continue
-            owned = (not path.is_symlink() and path.resolve().parent == real_directory and path.is_file()
-                     and path.read_bytes().startswith(b"-- Generated by scripts/build_skeleton.py;"))
-            if path in outputs and not owned:
-                raise ValueError(f"Existing shard path is not generator-owned: {path}")
-            if owned and path not in outputs:
-                stale.append(path)
-    mismatches = list(stale)
+        name = MODULE_NAMES[law_id]
+        directories = {generated / name}
+        for path in outputs:
+            if path.is_relative_to(generated) and path.name == f"{name}.lean":
+                directories.add(path.with_suffix(""))
+            if path.is_relative_to(generated) and path.parent.name == name and path.name.startswith("Part"):
+                directories.add(path.parent)
+        for directory in sorted(directories):
+            # ROOT is already resolved. A difference here also catches linked ancestors
+            # and Windows junctions before stale parts are inspected or removed.
+            real_directory = directory.resolve()
+            if real_directory != directory.absolute():
+                raise ValueError(f"Refusing to update linked shard directory: {directory}")
+            for path in sorted(directory.glob("Part*.lean")):
+                if not re.fullmatch(r"Part[0-9]{3,}\.lean", path.name):
+                    continue
+                owned = (not path.is_symlink() and path.resolve().parent == real_directory and path.is_file()
+                         and path.read_bytes().startswith(b"-- Generated by scripts/build_skeleton.py;"))
+                if path in outputs and not owned:
+                    raise ValueError(f"Existing shard path is not generator-owned: {path}")
+                if owned and path not in outputs:
+                    stale.append(path)
+    mismatches = sorted(set(stale))
     if not check:
-        for path in stale:
+        for path in mismatches:
             path.unlink()
     for path, content in outputs.items():
         if not write_if_changed(path, content, check=check):
@@ -1455,7 +1513,8 @@ def main() -> int:
     )
 
     try:
-        mismatches = sync_generated_outputs(generated_dir, outputs, check=args.check)
+        outputs, obsolete = relocate_statute_outputs(generated_dir, outputs, editions)
+        mismatches = sync_generated_outputs(generated_dir, outputs, check=args.check, obsolete=obsolete)
     except ValueError as exc:
         print(exc, file=sys.stderr)
         return 1

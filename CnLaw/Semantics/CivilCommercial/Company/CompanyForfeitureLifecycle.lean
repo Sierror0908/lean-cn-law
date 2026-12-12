@@ -1,5 +1,5 @@
 import CnLaw.Semantics.CivilCommercial.Company.CompanyLaw
-import CnLaw.Semantics.CivilTimeLimits
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilTimeLimits
 
 /-!
 # CnLaw.Semantics.CompanyForfeitureLifecycle — 《中华人民共和国公司法》第47、51、52、98、107、224条第2款催缴失权生命周期状态机与期限链核验

@@ -1,6 +1,6 @@
 # 民事二审何时可以独任，何时必须转合议庭
 
-[English](en/civil-appeal-panel.md) · [Lean 模型与证明](../CnLaw/Semantics/CivilAppealPanel.lean)
+[English](en/civil-appeal-panel.md) · [Lean 模型与证明](../CnLaw/Semantics/Procedural/CivilProcedure/CivilAppealPanel.lean)
 
 以[《中华人民共和国民事诉讼法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)第四十一至四十三条为准，采用 2023 年 9 月 1 日第五次修正、[2024 年 1 月 1 日起施行](https://www.court.gov.cn/xinshidai/xiangqing/410562.html)的版本。全国法库对应 `cn_09_003#art41` 至 `#art43`。下文验证法定边界，不作漏洞认定。
 
