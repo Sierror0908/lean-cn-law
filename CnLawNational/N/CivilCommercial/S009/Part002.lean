@@ -68,5 +68,6 @@ def i_187 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S009.s_107, "2", some 
 def i_188 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S009.s_108, "1", some 0⟩, [⟨.duty, "票据当事人", "汇票、本票、支票的格式应当统一", [], [], "", "", "票据格式", [], "汇票、本票、支票的格式应当统一。"⟩], true⟩
 def i_189 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S009.s_108, "2", some 1⟩, [⟨.power, "中国人民银行", "规定票据凭证的格式和印制管理办法", [], [], "", "", "票据凭证管理", [], "票据凭证的格式和印制管理办法，由中国人民银行规定。"⟩], true⟩
 def i_190 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S009.s_109, "1", some 0⟩, [⟨.power, "中国人民银行", "制定票据管理的具体实施办法并报国务院批准后施行", ["依照本法制定"], [], "", "", "票据管理", [], "票据管理的具体实施办法，由中国人民银行依照本法制定，报国务院批准后施行。"⟩], true⟩
+def i_191 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S009.s_110, "1", some 0⟩, [⟨.effect, "本法", "自1996年1月1日起施行", [], [], "1996年1月1日", "", "", [], "本法自1996年1月1日起施行。"⟩], true⟩
 
 end CnLawNational.N.CivilCommercial.S009

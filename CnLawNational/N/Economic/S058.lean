@@ -6,7 +6,7 @@ import CnLawNational.S.Economic.S058
 /-!
 # CnLawNational.N.Economic.S058 — 中华人民共和国契税法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：23 款规范节点，共 28 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：24 款规范节点，共 29 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Economic.S058
@@ -35,13 +35,14 @@ def i_19 : Item := ⟨⟨CnLawNational.S.Economic.S058.s_13, "1", some 0⟩, [�
 def i_20 : Item := ⟨⟨CnLawNational.S.Economic.S058.s_13, "2", some 1⟩, [⟨.duty, "税务机关及其工作人员", "对税收征收管理过程中知悉的纳税人的个人信息依法予以保密", [], [], "", "", "", [], "税务机关及其工作人员对税收征收管理过程中知悉的纳税人的个人信息，应当依法予以保密"⟩, ⟨.prohibition, "税务机关及其工作人员", "泄露或者非法向他人提供纳税人的个人信息", [], [], "", "", "", [], "不得泄露或者非法向他人提供"⟩], true⟩
 def i_21 : Item := ⟨⟨CnLawNational.S.Economic.S058.s_14, "1", some 0⟩, [⟨.procedure, "土地、房屋所在地的税务机关", "依照本法和《中华人民共和国税收征收管理法》的规定征收管理契税", [], [], "", "", "", [], "契税由土地、房屋所在地的税务机关依照本法和《中华人民共和国税收征收管理法》的规定征收管理。"⟩], true⟩
 def i_22 : Item := ⟨⟨CnLawNational.S.Economic.S058.s_15, "1", some 0⟩, [⟨.penalty, "纳税人、税务机关及其工作人员", "违反本法规定的，依照《中华人民共和国税收征收管理法》和有关法律法规的规定追究法律责任", ["违反本法规定"], [], "", "", "", [], "纳税人、税务机关及其工作人员违反本法规定的，依照《中华人民共和国税收征收管理法》和有关法律法规的规定追究法律责任。"⟩], true⟩
+def i_23 : Item := ⟨⟨CnLawNational.S.Economic.S058.s_16, "1", some 0⟩, [⟨.effect, "本法", "自2021年9月1日起施行，同时废止1997年7月7日国务院发布的《中华人民共和国契税暂行条例》", [], [], "2021年9月1日", "", "", [], "本法自2021年9月1日起施行。1997年7月7日国务院发布的《中华人民共和国契税暂行条例》同时废止。"⟩], true⟩
 
 def items : List Item :=
-  [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22]
+  [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23]
 
-theorem item_count : items.length = 23 := by decide
+theorem item_count : items.length = 24 := by decide
 
-theorem norm_count : normCount items = 28 := by decide
+theorem norm_count : normCount items = 29 := by decide
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by decide
 
