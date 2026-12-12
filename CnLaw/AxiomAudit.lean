@@ -3637,3 +3637,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible
+
+-- 婚姻家庭编解释（二）第16、17条
+#print axioms CnLaw.Semantics.ChildSupport.paragraph_locations
+#print axioms CnLaw.Semantics.ChildSupport.assess_iff
+#print axioms CnLaw.Semantics.ChildSupport.no_exception_iff
+#print axioms CnLaw.Semantics.ChildSupport.referral_iff
+#print axioms CnLaw.Semantics.ChildSupport.no_arrears_iff
+#print axioms CnLaw.Semantics.ChildSupport.arrears_iff
+#print axioms CnLaw.Semantics.ChildSupport.independence_preserves_balance
+#print axioms CnLaw.Semantics.ChildSupport.further_payment

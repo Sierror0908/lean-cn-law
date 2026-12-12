@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Child support after divorce under a waiver or an unpaid commitment
+
+Articles 16 and 17 of the [Supreme People's Court Interpretation (II) on the Application of the Marriage and Family Book of the Civil Code](https://www.court.gov.cn/zixun/xiangqing/452771.html) (Fa Shi [2025] No. 1, effective 1 February 2025 under Article 23) map to `CnLaw.Semantics.ChildSupport`. This model covers post-divorce cases governed by the interpretation. Agreement validity, commitments, the child's status, causation and expense assessments must be established externally.
+
+- Article 16(1). The waiver binds both parents. Under `assess_iff`, a minor or an adult child unable to live independently may obtain support from the other parent if a change in the finances of the parent providing direct care causes a significant drop in the previous standard of living or necessary and reasonable expenses such as living, education or medical costs increase significantly. The court sets the amount considering the agreement as a whole, the child's actual needs, the other parent's means, local living standards and other factors.
+- Article 16(2). Where the exception in paragraph 1 applies, the other parent may seek a change in care arrangements on the ground that the parent providing direct care is unable to continue doing so. In that case, `referral_iff` points to Civil Code Article 1084. The outcome remains open.
+- Article 17(1) and (2). For each divorce agreement obligation or other commitment by the parent who does not provide direct care, `arrears` returns no balance if there is no commitment or payments cover the amount due. Otherwise, the court supports a claim by a minor or an adult child unable to live independently. Once the child is an adult able to live independently, the court supports a claim by the parent providing direct care for the same arrears. `further_payment` proves how additional payments affect the balance in fen. Only claims expressly supported here are modeled.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

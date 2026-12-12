@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a child claim support after the parents agreed to waive it?
+
+Under Article 16 of the [Marriage and Family Interpretation (II)](https://www.court.gov.cn/zixun/xiangqing/452771.html) (Fa Shi [2025] No. 1, effective 1 February 2025), the waiver binds both parents. If a minor's necessary and reasonable medical expenses increase significantly after divorce, the court supports the child's claim against the other parent even if the finances of the parent providing direct care have stayed the same. The court weighs several factors to set the amount. The increase in medical bills alone does not determine the award.
+
+If the divorce agreement required payment and CNY 3,000 has fallen due and remains unpaid, Article 17 applies. Once the child is an adult able to live independently, the parent providing direct care can still claim the CNY 3,000 from the other parent without proving any significant increase in expenses.
+
 ## Can a qualifying proposal make up for a day of missing notice?
 
 Creditors proposing a later meeting to the chair hold exactly RMB 1 million out of RMB 4 million. Splitting the same group's amount into RMB 400,000 and RMB 600,000 preserves eligibility. In ordinary proceedings, if even one known creditor gets only 14 days’ notice from the administrator, increasing the proponents’ claims cannot satisfy the 15-day requirement. Expedited proceedings with unanimous consent of known creditors to a shorter period are treated separately. The check does not decide the validity of resolutions. [Lean](../../CnLaw/Semantics/BankruptcyMeeting.lean)
