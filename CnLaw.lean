@@ -129,6 +129,7 @@ import CnLaw.Semantics.BeneficialOwnership
 import CnLaw.Semantics.BreastfeedingProtection
 import CnLaw.Semantics.BridePriceRules
 import CnLaw.Semantics.BusinessEntertainmentAdjustment
+import CnLaw.Semantics.CivilAppearance
 import CnLaw.Semantics.CivilCodeSupplement
 import CnLaw.Semantics.CivilCodeTimeEffect
 import CnLaw.Semantics.CivilProcedureAndCompensation

@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a defendant address the merits after objecting to jurisdiction?
+
+Yes. In ordinary domestic first-instance civil proceedings, the court must examine a jurisdictional objection filed on the final day for submitting a defence, even if the defendant answers the complaint at the same time. A later defence on the merits likewise preserves a timely objection. Examination does not guarantee that the objection will succeed.
+
+If territorial jurisdiction alone is lacking, a counterclaim without any objection results in deemed jurisdiction. A statement on the merits alone has that effect only if the court exercises its discretion to treat it as a defence. Neither appearance nor a counterclaim cures a violation of the rules on court level or exclusive jurisdiction.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

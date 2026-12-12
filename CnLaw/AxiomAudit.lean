@@ -3379,3 +3379,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 民诉法第 130 条、民诉法解释第 223 条
+#print axioms CnLaw.Semantics.CivilAppearance.review_iff
+#print axioms CnLaw.Semantics.CivilAppearance.late_iff
+#print axioms CnLaw.Semantics.CivilAppearance.review_preserved
+#print axioms CnLaw.Semantics.CivilAppearance.final_day_joint_defence
+#print axioms CnLaw.Semantics.CivilAppearance.deemed_iff
+#print axioms CnLaw.Semantics.CivilAppearance.mandatory_bar_iff
+#print axioms CnLaw.Semantics.CivilAppearance.no_deeming_iff
+#print axioms CnLaw.Semantics.CivilAppearance.counterclaim_cures_venue
+#print axioms CnLaw.Semantics.CivilAppearance.statement_without_counterclaim
+#print axioms CnLaw.Semantics.CivilAppearance.paired_boundary

@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Jurisdiction by appearance and review of objections
+
+[PRC Civil Procedure Law, Art. 130(1)–(2)](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) (2023 amendment effective 2024-01-01) and [SPC Interpretation on the Application of the Civil Procedure Law, Art. 223(1)–(2)](https://enipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 amendment effective 2022-04-10) govern this rule check. Absent an objection, the interpretation permits recognition of a defence or statement on the merits or a counterclaim as a responsive defence. The amended statute also makes filing a counterclaim an independent ground.
+
+In `CnLaw/Semantics/CivilAppearance.lean`, `assess` checks one defendant’s record at or after expiry of the defence period in ordinary domestic first-instance civil proceedings. Day zero is the first day of the legally determined period. Service, extensions and foreign-related deadlines are outside scope. A first objection filed by the final day and maintained requires examination. The court orders transfer to a competent court if the objection succeeds and dismisses the objection otherwise. The model stops at the duty to examine. A late first objection requires separate assessment.
+
+Without an objection, `deemed_iff` requires compliance with both court-level and exclusive jurisdiction rules and either a recognized defence or statement on the merits, or a counterclaim in its own right. Purely procedural activity does not count. Both `deemed true` and `deemed false` establish deemed jurisdiction. Only the former cures a territorial defect. Failure to trigger deeming does not establish lack of jurisdiction. `review_preserved` covers subsequent conduct. `paired_boundary` compares the last day, the next day and a counterclaim without objection.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.
