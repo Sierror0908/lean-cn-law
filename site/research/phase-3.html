@@ -450,6 +450,9 @@
 <p>参加人因正在领取城乡低保金而提取个人养老金，随后退出低保，又向本人资金账户缴了1,000元。再缴费时账户恢复缴存状态。如果没有其他领取事由，就不能凭过去的低保资格再次领取。以后达到领取基本养老金年龄，可以据此重新申请。因达龄领取后，领取状态不再变更。<a href="#mapping">法条与证明</a></p>
 <h3>劳动仲裁庭首席的意见一定优先吗？</h3>
 <p>首席主张给付1万元，另两人都主张2万元，裁决给付2万元。即使首席选择在裁决书上签名，其不同意见仍应记入笔录。若最后一人改为主张3万元，三人无法形成多数，才按首席意见裁决给付1万元。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#三人劳动仲裁庭的裁决与异议记录" target="_blank" rel="noopener">规则核验与适用范围</a></p>
+<h3>仲裁机构说没有管辖权，法院会直接受理吗？</h3>
+<p>按<a href="https://www.court.gov.cn/zixun/xiangqing/282121.html" target="_blank" rel="noopener">劳动争议司法解释（一）</a>第 5 条，法院先审查管辖权。原机构确有管辖权时，法院先告知当事人申请仲裁，并将审查意见书面通知该机构。如果该机构仍拒收，当事人又就同一事项起诉，法院才应按这一程序受理。换了一项请求，不能直接沿用上一次的拒收结果。</p>
+<p>第 7 条处理另一种情形。仲裁机构以主体不适格为由书面拒收，法院审查后也确认这一点，尚未受理的就不予受理，已经受理的则裁定驳回起诉。这个裁定没有判断当事人的工资请求能否成立。</p>
 <h3>劳动仲裁终局裁决按单项金额判断</h3>
 <p>现行规则核验。当地月最低工资为 2,000 元时，工资裁决 24,000 元和经济补偿裁决 18,000 元均满足终局金额条件，合计 42,000 元不改变结果。某一项超出 24,000 元一分，该项即不满足金额条件。 <a href="#mapping">法条、证明与适用范围</a></p>
 <h3>同一仲裁裁决中仅部分劳动者起诉</h3>
@@ -1756,6 +1759,10 @@
 <h3>劳动仲裁不到庭与中途退庭</h3>
 <p><a href="https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml" target="_blank" rel="noopener">《中华人民共和国劳动争议调解仲裁法》</a>（2007 年 12 月 29 日公布，2008 年 5 月 1 日施行）第 35、36 条与<a href="https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml" target="_blank" rel="noopener">《劳动人事争议仲裁办案规则》</a>（人社部令第 33 号，2017 年 7 月 1 日施行并取代第 2 号令）第 38、39、59 条共同限定<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Procedural/LaborArbitration/Attendance.lean" target="_blank" rel="noopener">本模型</a>的适用范围。限两者共同适用、仍应开庭的同一请求。是否延期、送达事实、正当理由和仲裁庭同意均须另行认定。</p>
 <ul><li>第 36 条第 1、2 款分别对应 <code>withdrawal_iff</code> 和 <code>default_iff</code>。逐方检查收到书面开庭通知后无正当理由拒不到庭或未经仲裁庭同意中途退庭的情形。申请人一侧可以视为撤回仲裁申请，被申请人一侧可以缺席裁决。正常出庭、有正当理由未到庭或经同意退庭均不触发该方措施（<code>attendance_bar</code>）。</li><li>未收到书面通知时，两种行为均不足以触发相应措施。简易处理案件以简便方式送达书面开庭通知时，按规则第 59 条第 2 款的“或者”逐项检查。未经当事人确认或缺少其他收悉证据，任一情形均阻却相应措施（<code>notice_bar</code>）。模型不判定电话等方式是否满足书面要求。</li><li><code>one_party_only</code> 验证通常书面通知下仅一方无故拒不到庭或擅自退庭、另一方正常到庭时的两种结果。<code>permissions</code> 仅分别列出授权条件是否满足，双方都触发时不推断并用或先后。不处理规则第 39 条的重新申请问题，也不把按撤回处理等同于第 35 条的自行撤回。</li></ul>
+<h3>劳动仲裁拒收后起诉与纠错重裁</h3>
+<p><a href="https://www.court.gov.cn/zixun/xiangqing/282121.html" target="_blank" rel="noopener">最高人民法院关于审理劳动争议案件适用法律问题的解释（一）</a>（法释〔2020〕26 号，2021 年 1 月 1 日施行）第 5 至 9 条对应 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Procedural/LaborArbitration/Refusal.lean" target="_blank" rel="noopener">LaborRefusal</a>。按当事人依法起诉的事由分别核验。管辖、主体资格、事项是否相同及受案范围由外部查明。</p>
+<div class="table-scroll"><table><thead><tr><th>条文</th><th>输入与程序结果</th></tr></thead><tbody><tr><td>第 5 条</td><td>仲裁机构以无管辖权拒收。法院认为确无管辖权时，告知向有管辖权的仲裁机构申请。认为有管辖权时，告知申请仲裁并将审查意见书面通知原机构。完成两步后原机构仍拒收，当事人就同一事项再诉，法院应受理。</td></tr><tr><td>第 6 条</td><td>以不属于劳动争议为由书面拒收。法院审查认为属于劳动争议或虽不属于劳动争议但属法院主管的其他案件时，分别受理。</td></tr><tr><td>第 7、9 条</td><td>前者要求书面拒收且法院确认主体不适格，后者针对已仲裁事项超出法院受案范围。法院不予受理，已受理的裁定驳回起诉。</td></tr><tr><td>第 8 条</td><td>纠正原裁决错误而重新作出裁决，当事人不服起诉的应受理。</td></tr></tbody></table></div>
+<p>第 6、7 条的书面形式包括裁决、决定或通知。<code>award</code> 仅分别核验受案范围内的纠错重裁、范围外的普通仲裁事项。两条可能交错时与事实待查、其他未覆盖情形一样返回 <code>review</code>，不设适用优先级，不判断实体胜负。</p>
 <h3>劳动仲裁裁决后的起诉与撤销申请</h3>
 <p>双方同日收到第 47 条终局裁决书，劳动者未起诉。到第 20 日，劳动者的通常起诉期已过。单位有证据证明仲裁委无管辖权，仍可向仲裁委所在地中院申请撤销。若法院裁定撤销，双方各自收到撤销裁定书后，又有 15 日可就该劳动争议事项起诉。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Procedural/LaborArbitration/AwardRemedies.lean" target="_blank" rel="noopener">模型</a>中的 <code>asymmetric_interval_iff</code> 将同日收件时的差异精确到第 16 至 30 日及证据条件，<code>day_twenty</code> 和 <code>new_suit_window</code> 分别核验上述两步。</p>
 <div class="table-scroll"><table><thead><tr><th>依据</th><th>谁能采取什么行动</th><th>收件人及起算文书</th></tr></thead><tbody><tr><td>第 48 条</td><td>不服终局裁决的劳动者可向法院起诉</td><td>劳动者收到裁决书，15 日</td></tr><tr><td>第 49 条第 1、2 款</td><td>单位可凭证据向仲裁委所在地中院申请撤销。合议庭审查核实任一法定情形后，法院应裁定撤销</td><td>单位收到裁决书，30 日</td></tr><tr><td>第 49 条第 3 款</td><td>裁决被撤销后，双方均可起诉</td><td>各自收到撤销裁定书，15 日</td></tr><tr><td>第 50 条</td><td>不服非终局裁决的任一方可起诉。期满不起诉的，裁决书发生法律效力</td><td>各自收到裁决书，15 日</td></tr></tbody></table></div>

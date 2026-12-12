@@ -1238,6 +1238,16 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LaborAwardEnforcement.defenseBarred_iff
 #print axioms CnLaw.Semantics.LaborAwardEnforcement.withdrawal_vs_rejection
 
+#print axioms CnLaw.Semantics.LaborRefusal.initial_instructions
+#print axioms CnLaw.Semantics.LaborRefusal.acceptance_iff
+#print axioms CnLaw.Semantics.LaborRefusal.later_review_iff
+#print axioms CnLaw.Semantics.LaborRefusal.unknown_competence
+#print axioms CnLaw.Semantics.LaborRefusal.classification_iff
+#print axioms CnLaw.Semantics.LaborRefusal.party_iff
+#print axioms CnLaw.Semantics.LaborRefusal.award_iff
+#print axioms CnLaw.Semantics.LaborRefusal.award_review_iff
+#print axioms CnLaw.Semantics.LaborRefusal.refused_vs_arbitrated
+
 #print axioms CnLaw.Semantics.LaborDispute.education_service_outside_scope_all
 #print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership

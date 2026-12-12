@@ -2614,6 +2614,19 @@ The [Lean model](../../CnLaw/Semantics/Procedural/LaborArbitration/AdvanceExecut
 - Neither act suffices without receipt of written notice. For written hearing notices served by simplified means in simplified proceedings, `notice_bar` reads the disjunction in Article 59(2) of the Rules literally. Either lack of confirmation by the party or lack of other evidence of receipt bars the corresponding measure. The model does not decide whether a particular method such as a phone call meets the writing requirement.
 - `one_party_only` covers both roles under ordinary written notice where one party refuses without cause or leaves without consent and the other stays. `permissions` reports the two grounds separately. If both hold, it infers neither joint exercise nor priority. Refiling under Article 39 lies outside the model. Deemed withdrawal is distinct from voluntary withdrawal under Article 35 of the Rules.
 
+## Filing suit after a labor arbitration refusal or a corrective award
+
+[LaborRefusal](../../CnLaw/Semantics/Procedural/LaborArbitration/Refusal.lean) checks Articles 5–9 of the [Supreme People's Court Interpretation (I) on Labor Dispute Cases](https://www.court.gov.cn/zixun/xiangqing/282121.html) (Fa Shi [2020] No. 26, effective January 1, 2021). It assumes the party lawfully brings the relevant suit. Jurisdiction, party eligibility, identity of the dispute and the scope of court proceedings are supplied externally.
+
+| Provision | Facts and procedural response |
+| --- | --- |
+| Article 5 | If the tribunal correctly declined jurisdiction, the court directs the party to a competent tribunal. If the tribunal had jurisdiction, the court directs the party to seek arbitration and sends its opinion to the tribunal in writing. A continued refusal after both steps requires the court to accept a new suit on the same matter. |
+| Article 6 | After a written refusal on the ground that the matter is outside labor disputes, the court accepts a labor case or another case within its remit according to its own findings. |
+| Articles 7 and 9 | Article 7 requires a written refusal for lack of party eligibility and judicial confirmation of that ground. Article 9 concerns an arbitrated matter outside the court’s remit. The court declines the suit or, if already accepted, dismisses it by ruling. |
+| Article 8 | A party may challenge an award reissued to correct an error in the original award. The court must accept the suit. |
+
+Written refusals in Articles 6–7 include awards, decisions and notices. `award` models corrective awards within the court’s remit and ordinary awards outside it separately. Potential overlap, missing findings and uncovered cases return `review`. The model sets no priority between overlapping provisions and does not assess the merits.
+
 ## Suits and applications to set aside labour arbitration awards
 
 Both parties receive an Article 47 final award on the same day. The worker does not sue. On day 20 the worker’s ordinary filing period has expired. An employer with evidence that the commission lacked jurisdiction can still apply to the intermediate people’s court where the commission is located. If the court sets the award aside, each party has 15 days from its own receipt of that ruling to sue over the dispute. In the [model](../../CnLaw/Semantics/Procedural/LaborArbitration/AwardRemedies.lean), `asymmetric_interval_iff` identifies days 16 through 30 and the evidence requirement for simultaneous receipt. See `day_twenty` and `new_suit_window` for the two steps.

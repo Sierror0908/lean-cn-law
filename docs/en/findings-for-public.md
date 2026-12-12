@@ -1791,6 +1791,12 @@ A participant withdrew personal pension funds while receiving minimum living ass
 
 Yes. If the presiding arbitrator proposes CNY 10,000 and both others propose CNY 20,000, the award is CNY 20,000. The dissent must be recorded even if the presiding arbitrator chooses to sign. If the last proposal changes to CNY 30,000, no majority remains and the award is CNY 10,000. [Rule verification and scope](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#split-opinions-in-a-three-member-labor-arbitration-tribunal)
 
+## Does a labor tribunal’s refusal on jurisdictional grounds take the case straight to court?
+
+Under Article 5 of [Labor Dispute Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html), the court first checks jurisdiction. If the tribunal had jurisdiction, the court directs the party to seek arbitration and sends the tribunal its opinion in writing. A continued refusal then requires the court to accept a fresh suit on the same matter. A different claim cannot rely on that refusal alone.
+
+Article 7 covers a written refusal for lack of party eligibility. If the court confirms the defect, it declines the suit or dismisses it by ruling if already accepted. That ruling leaves the merits of any wage claim undecided.
+
 ## Labor Arbitration Finality Uses a Per-Item Cap
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)
