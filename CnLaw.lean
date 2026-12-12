@@ -226,6 +226,7 @@ import CnLaw.Semantics.Legislation.StatutoryInterpretation
 import CnLaw.Semantics.Legislation.Supervision
 import CnLaw.Semantics.LiquidatedDamagesAdjustment
 import CnLaw.Semantics.LostPropertyAcquisition
+import CnLaw.Semantics.MaritalPropertyRemedies
 import CnLaw.Semantics.MedicalLeave
 import CnLaw.Semantics.MixedJointGuarantee
 import CnLaw.Semantics.MortgagePriority

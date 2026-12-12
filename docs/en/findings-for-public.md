@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does an invalid gift entitle a spouse to partition during marriage?
+
+One spouse gives joint property to someone else for the purpose of cohabiting with another person. The court must uphold the other spouse’s claim that the gift is void on public policy or morality grounds and apply Civil Code Article 157, even without serious harm to the spouses’ joint property interests. Even if a transfer is established, without that harm the gift alone cannot support partition during marriage under Article 7(2) of Marriage and Family Interpretation II.
+
+A court may classify livestream tipping with joint property as dissipation if the other spouse did not consent, the amount clearly exceeds ordinary household spending and the tipping seriously harms joint property interests. Those facts alone do not establish invalidity under Article 7.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

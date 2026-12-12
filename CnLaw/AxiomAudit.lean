@@ -3379,3 +3379,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 婚姻家庭编解释（二）第六、七条。
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.sources_exist
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.waste_iff
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.invalidity_iff
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.invalidity_independent_of_harm
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.division_iff
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.stage_requests_iff
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.exclusive
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.no_special_division
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.gift_boundary
+#print axioms CnLaw.Semantics.MaritalPropertyRemedies.tip_boundary
