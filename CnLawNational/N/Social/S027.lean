@@ -6,7 +6,7 @@ import CnLawNational.S.Social.S027
 /-!
 # CnLawNational.N.Social.S027 — 中华人民共和国法律援助法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：91 款规范节点，共 99 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：92 款规范节点，共 100 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Social.S027
@@ -103,25 +103,26 @@ def i_87 : Item := ⟨⟨CnLawNational.S.Social.S027.s_67, "1", some 0⟩, [⟨.
 def i_88 : Item := ⟨⟨CnLawNational.S.Social.S027.s_68, "1", some 0⟩, [⟨.other, "工会、共产主义青年团、妇女联合会、残疾人联合会等群团组织", "参照适用本法的相关规定", ["开展法律援助工作"], [], "", "", "", [], "工会、共产主义青年团、妇女联合会、残疾人联合会等群团组织开展法律援助工作，参照适用本法的相关规定。"⟩], true⟩
 def i_89 : Item := ⟨⟨CnLawNational.S.Social.S027.s_69, "1", some 0⟩, [⟨.other, "对外国人和无国籍人提供法律援助的机构", "我国法律有规定的，适用法律规定；我国法律没有规定的，可以根据我国缔结或者参加的国际条约，或者按照互惠原则，参照适用本法的相关规定", ["对外国人和无国籍人提供法律援助"], [], "", "", "", [], "对外国人和无国籍人提供法律援助，我国法律有规定的，适用法律规定；我国法律没有规定的，可以根据我国缔结或者参加的国际条约，或者按照互惠原则，参照适用本法的相关规定。"⟩], true⟩
 def i_90 : Item := ⟨⟨CnLawNational.S.Social.S027.s_70, "1", some 0⟩, [⟨.power, "国务院和中央军事委员会有关部门", "制定对军人军属提供法律援助的具体办法", [], [], "", "", "", [], "对军人军属提供法律援助的具体办法，由国务院和中央军事委员会有关部门制定。"⟩], true⟩
+def i_91 : Item := ⟨⟨CnLawNational.S.Social.S027.s_71, "1", some 0⟩, [⟨.effect, "本法", "自2022年1月1日起施行", [], [], "2022年1月1日", "", "", [], "本法自2022年1月1日起施行。"⟩], true⟩
 
 def items_chunk_0 : List Item :=
   [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58, i_59, i_60, i_61, i_62, i_63]
 
 def items_chunk_1 : List Item :=
-  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90]
+  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91]
 
 def items : List Item := items_chunk_0 ++ items_chunk_1
 
-theorem item_count : items.length = 91 := by
+theorem item_count : items.length = 92 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
-  have h1 : items_chunk_1.length = 27 := by decide
+  have h1 : items_chunk_1.length = 28 := by decide
   simp only [List.length_append, h0, h1]
 
-theorem norm_count : normCount items = 99 := by
+theorem norm_count : normCount items = 100 := by
   unfold items
   have h0 : normCount items_chunk_0 = 72 := by decide
-  have h1 : normCount items_chunk_1 = 27 := by decide
+  have h1 : normCount items_chunk_1 = 28 := by decide
   simp only [normCount_append, h0, h1]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by

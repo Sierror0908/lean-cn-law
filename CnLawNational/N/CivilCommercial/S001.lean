@@ -20,7 +20,7 @@ import CnLawNational.N.CivilCommercial.S001.Part014
 /-!
 # CnLawNational.N.CivilCommercial.S001 — 中华人民共和国民法典（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：1748 款规范节点，共 2342 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：1752 款规范节点，共 2346 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.CivilCommercial.S001
@@ -108,11 +108,11 @@ def items_chunk_26 : List Item :=
   [i_1664, i_1665, i_1666, i_1667, i_1668, i_1669, i_1670, i_1671, i_1672, i_1673, i_1674, i_1675, i_1676, i_1677, i_1678, i_1679, i_1680, i_1681, i_1682, i_1683, i_1684, i_1685, i_1686, i_1687, i_1688, i_1689, i_1690, i_1691, i_1692, i_1693, i_1694, i_1695, i_1696, i_1697, i_1698, i_1699, i_1700, i_1701, i_1702, i_1703, i_1704, i_1705, i_1706, i_1707, i_1708, i_1709, i_1710, i_1711, i_1712, i_1713, i_1714, i_1715, i_1716, i_1717, i_1718, i_1719, i_1720, i_1721, i_1722, i_1723, i_1724, i_1725, i_1726, i_1727]
 
 def items_chunk_27 : List Item :=
-  [i_1728, i_1729, i_1730, i_1731, i_1732, i_1733, i_1734, i_1735, i_1736, i_1737, i_1738, i_1739, i_1740, i_1741, i_1742, i_1743, i_1744, i_1745, i_1746, i_1747]
+  [i_1728, i_1729, i_1730, i_1731, i_1732, i_1733, i_1734, i_1735, i_1736, i_1737, i_1738, i_1739, i_1740, i_1741, i_1742, i_1743, i_1744, i_1745, i_1746, i_1747, i_1748, i_1749, i_1750, i_1751]
 
 def items : List Item := items_chunk_0 ++ (items_chunk_1 ++ (items_chunk_2 ++ (items_chunk_3 ++ (items_chunk_4 ++ (items_chunk_5 ++ (items_chunk_6 ++ (items_chunk_7 ++ (items_chunk_8 ++ (items_chunk_9 ++ (items_chunk_10 ++ (items_chunk_11 ++ (items_chunk_12 ++ (items_chunk_13 ++ (items_chunk_14 ++ (items_chunk_15 ++ (items_chunk_16 ++ (items_chunk_17 ++ (items_chunk_18 ++ (items_chunk_19 ++ (items_chunk_20 ++ (items_chunk_21 ++ (items_chunk_22 ++ (items_chunk_23 ++ (items_chunk_24 ++ (items_chunk_25 ++ (items_chunk_26 ++ items_chunk_27))))))))))))))))))))))))))
 
-theorem item_count : items.length = 1748 := by
+theorem item_count : items.length = 1752 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
   have h1 : items_chunk_1.length = 64 := by decide
@@ -141,39 +141,39 @@ theorem item_count : items.length = 1748 := by
   have h24 : items_chunk_24.length = 64 := by decide
   have h25 : items_chunk_25.length = 64 := by decide
   have h26 : items_chunk_26.length = 64 := by decide
-  have h27 : items_chunk_27.length = 20 := by decide
+  have h27 : items_chunk_27.length = 24 := by decide
   simp only [List.length_append, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27]
 
-theorem norm_count : normCount items = 2342 := by
+theorem norm_count : normCount items = 2346 := by
   unfold items
   have h0 : normCount items_chunk_0 = 74 := by decide
   have h1 : normCount items_chunk_1 = 82 := by decide
   have h2 : normCount items_chunk_2 = 73 := by decide
   have h3 : normCount items_chunk_3 = 87 := by decide
-  have h4 : normCount items_chunk_4 = 75 := by decide
+  have h4 : normCount items_chunk_4 = 74 := by decide
   have h5 : normCount items_chunk_5 = 77 := by decide
-  have h6 : normCount items_chunk_6 = 88 := by decide
+  have h6 : normCount items_chunk_6 = 89 := by decide
   have h7 : normCount items_chunk_7 = 89 := by decide
-  have h8 : normCount items_chunk_8 = 93 := by decide
-  have h9 : normCount items_chunk_9 = 92 := by decide
-  have h10 : normCount items_chunk_10 = 92 := by decide
-  have h11 : normCount items_chunk_11 = 83 := by decide
-  have h12 : normCount items_chunk_12 = 87 := by decide
+  have h8 : normCount items_chunk_8 = 92 := by decide
+  have h9 : normCount items_chunk_9 = 93 := by decide
+  have h10 : normCount items_chunk_10 = 90 := by decide
+  have h11 : normCount items_chunk_11 = 84 := by decide
+  have h12 : normCount items_chunk_12 = 88 := by decide
   have h13 : normCount items_chunk_13 = 89 := by decide
   have h14 : normCount items_chunk_14 = 78 := by decide
-  have h15 : normCount items_chunk_15 = 82 := by decide
-  have h16 : normCount items_chunk_16 = 89 := by decide
-  have h17 : normCount items_chunk_17 = 99 := by decide
-  have h18 : normCount items_chunk_18 = 80 := by decide
-  have h19 : normCount items_chunk_19 = 99 := by decide
+  have h15 : normCount items_chunk_15 = 80 := by decide
+  have h16 : normCount items_chunk_16 = 87 := by decide
+  have h17 : normCount items_chunk_17 = 103 := by decide
+  have h18 : normCount items_chunk_18 = 78 := by decide
+  have h19 : normCount items_chunk_19 = 100 := by decide
   have h20 : normCount items_chunk_20 = 84 := by decide
-  have h21 : normCount items_chunk_21 = 90 := by decide
-  have h22 : normCount items_chunk_22 = 80 := by decide
-  have h23 : normCount items_chunk_23 = 86 := by decide
+  have h21 : normCount items_chunk_21 = 91 := by decide
+  have h22 : normCount items_chunk_22 = 78 := by decide
+  have h23 : normCount items_chunk_23 = 88 := by decide
   have h24 : normCount items_chunk_24 = 76 := by decide
-  have h25 : normCount items_chunk_25 = 92 := by decide
-  have h26 : normCount items_chunk_26 = 96 := by decide
-  have h27 : normCount items_chunk_27 = 30 := by decide
+  have h25 : normCount items_chunk_25 = 88 := by decide
+  have h26 : normCount items_chunk_26 = 97 := by decide
+  have h27 : normCount items_chunk_27 = 37 := by decide
   simp only [normCount_append, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, h25, h26, h27]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by
