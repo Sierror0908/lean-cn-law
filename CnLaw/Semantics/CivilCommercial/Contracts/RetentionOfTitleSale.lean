@@ -26,7 +26,7 @@ import Init
 - 保留所有权约定之存在与标的物所有权尚未转移，为第 642 条全部输入的共同语境前提，不作为逐案输入建模。
 - 与同批 `InstallmentSaleTermination.lean`（第 634 条分期付款买卖解除悬崖与双选择权）分工：本模块建模第 641–643 条取回权悬崖，两模块条文不重叠。
 - 与既有模块的分工：`SaleInspectionPeriod.lean` 建模第 620–623 条检验期间与质量保证期（该模块明确不引用买卖合同解释；
-  本模块在 75% 悬崖处引用该解释第 26 条，两者条文不重叠）；`ContractDeposit.lean`/`StatutoryDeposit.lean` 建模定金规则；
+  本模块在 75% 悬崖处引用该解释第 26 条，两者条文不重叠）；`Contracts/Deposit.lean`/`StatutoryDeposit.lean` 建模定金规则；
   担保物权编模块（如 `SecurityPriority.lean`）建模第 386 条以下担保物权顺位，其说明中仅提及所有权保留属非典型担保
   外部范围；本模块与上述模块条文互不重叠。
 

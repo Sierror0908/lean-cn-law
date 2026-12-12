@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.LookupProvisionGenerated
 
 /-!
 # 在职参保人员因病或非因工死亡的一次性遗属待遇

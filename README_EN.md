@@ -60,7 +60,7 @@ Suppose all five eligible creditors attend a vote on a property realization plan
 - **Reading A (count all affirmative voters in the numerator)**: Headcount is 3/5 (> 50%), and affirmative claims are 15M ÷ 10M = **150% ≥ 50%**, so the resolution **passes**—with zero unsecured creditor support and a ratio absurdly exceeding 100%.
 - **Reading B (restrict the numerator to unsecured claims)**: The numerator drops to 0 and the resolution **fails**—stripping secured creditors of all claim-amount weight even though Article 59(3) grants them voting rights.
 
-Using Lean 4, we not only proved this divergence under the active 2006 Act, but also **pre-flight tested Article 81 of the NPC Standing Committee's August 2026 Second-Reading Revision Draft** ([Active statute proofs](CnLaw/Semantics/Bankruptcy.lean#L377) · [2026 Draft verification](CnLaw/Semantics/BankruptcyDraft20260828.lean#L22)):
+Using Lean 4, we not only proved this divergence under the active 2006 Act, but also **pre-flight tested Article 81 of the NPC Standing Committee's August 2026 Second-Reading Revision Draft** ([Active statute proofs](CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean#L390) · [2026 Draft verification](CnLaw/Semantics/CivilCommercial/Bankruptcy/Draft20260828.lean#L36)):
 
 - **Exact logical divergence**: Proved that the two readings yield opposite outcomes on the same ballot (`art64_secured_voter_amount_divergence`).
 - **Draft fix verified with zero regression**: Draft Article 81 aligns the denominator with total claims eligible to vote on that motion; Lean 4 proves the ratio can never exceed 100% (`art64_patched_ratio_le_one`) and agrees identically with both readings of the 2006 Act whenever no secured creditors vote (`art64_patched_agrees_when_no_secured`).

@@ -150,7 +150,7 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     nat_norm_lean_files = 0
     if (nat_lean_dir / "N").exists():
         nat_norm_lean_files = len(list((nat_lean_dir / "N").rglob("*.lean")))
-    sweep_lean_path = root / "CnLaw" / "Semantics" / "NationalSweepDiscoveries.lean"
+    sweep_lean_path = root / "CnLaw" / "Findings" / "NationalSweepDiscoveries.lean"
     sweep_lean_discoveries = 0
     if sweep_lean_path.exists():
         sweep_lean_discoveries = len(

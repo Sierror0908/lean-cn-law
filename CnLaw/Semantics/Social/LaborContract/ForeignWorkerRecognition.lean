@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Social.LaborDisputes.LaborDispute
+import CnLaw.Semantics.Social.LaborDisputes.Basic
 import Std.Time.Date.PlainDate
 
 /-!

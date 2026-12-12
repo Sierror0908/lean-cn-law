@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Social.WorkInjury.ThirdPartyWorkInjury
+import CnLaw.Semantics.Social.WorkInjury.ThirdPartyRecognitionAndBenefits
 
 /-! 工伤保险行政案件规定第八条第三款的两件裁判回放。
 在仓库根目录运行 `lake env lean --run scripts/judgments/third_party_work_injury.lean`。 -/

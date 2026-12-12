@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.LookupProvisionGenerated
 
 /-! Sickness and disability allowance under 人社部发〔2024〕72号, Articles 3–5.
 This selects calculation methods, not monetary amounts or payment eligibility. -/

@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CivilProcedureAndCompensation
+import CnLaw.Semantics.CivilCommercial.Property.PurchaseMoneyPriority
 
 /-!
 # 《中华人民共和国民法典》担保物权跨类竞合与超级优先权顺位核验

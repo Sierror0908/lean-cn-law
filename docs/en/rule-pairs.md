@@ -12,7 +12,7 @@ Consider one employee and employer in 2024. The agreed term of their contract ha
 | Apply Article 45 as an exception to the expiry rule | Expiry is blocked and the extension rule independently applies. |
 | Apply the priority of Article 45 to the two raw rules | Only extension survives. The two encodings agree on every input in this model. |
 
-Before the original expiry date neither rule on expiry fires. This test detects a translation that loses the relationship between the provisions. [Model and general theorems](../../CnLaw/Semantics/ExceptionCases.lean)
+Before the original expiry date neither rule on expiry fires. This test detects a translation that loses the relationship between the provisions. [Model and general theorems](../../CnLaw/Examples/ExceptionCases.lean)
 
 ### Replay a corrected conflict from the first report
 

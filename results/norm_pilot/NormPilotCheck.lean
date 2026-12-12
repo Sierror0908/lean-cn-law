@@ -1,5 +1,5 @@
 import CnLaw.Kernel.Norm
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.LookupProvisionGenerated
 
 namespace CnLaw.OfflineNormBatch
 /-- A candidate with checked provenance; its legal interpretation is pending review.

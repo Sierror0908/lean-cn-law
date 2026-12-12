@@ -1,5 +1,5 @@
 import Std.Time.Date.PlainDate
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.LookupProvisionGenerated
 
 /-!
 上海普通城乡居保参保人的缴费补贴。沪人社规〔2024〕4号第四部分（四）、（五）与

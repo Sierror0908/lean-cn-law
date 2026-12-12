@@ -36,7 +36,7 @@ import Init
   条文不重叠；同批 `DebtAssignmentNotice.lean`（第 546–549 条）建模债权转让通知效力链条并在事实已定
   前提下刻画第 549 条转让场景特别抵销权，与本模块第 568、569 条一般抵销条文不重叠、互为边界；
   `InsolvencySetoff.lean` 建模《企业破产法》第 40 条及破产程序中抵销的特别限制，属特别法
-  规则，与本模块一般规则互补；`ContractDebtAllocation.lean` 与 `ContractPayment.lean` 头部均声明不覆盖
+  规则，与本模块一般规则互补；`Contracts/DebtAllocation.lean` 与 `Contracts/Payment.lean` 头部均声明不覆盖
   抵销，由本模块填补；`SuretyshipContract.lean` 第 702 条为保证人援引债务人抵销权拒绝承担保证责任的
   规则，不涉及本模块条文。
 - 抵销通知应采取的形式、通知效力争议的举证分配、超过诉讼时效或自然债务的抵销限制、约定抵销中协商

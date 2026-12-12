@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Constitutional.StateCompensation.StateCompensationDiscretion
+import CnLaw.Semantics.Constitutional.StateCompensation.Discretion
 
 open CnLaw.Semantics.StateCompensationDiscretion
 

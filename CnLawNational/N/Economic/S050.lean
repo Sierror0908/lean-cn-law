@@ -6,26 +6,29 @@ import CnLawNational.S.Economic.S050
 /-!
 # CnLawNational.N.Economic.S050 — 中华人民共和国烟叶税法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：7 款规范节点，共 8 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：10 款规范节点，共 11 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Economic.S050
 open CnLaw CnLawNational.N
 
 def i_0 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_1, "1", some 0⟩, [⟨.definition, "依照《中华人民共和国烟草专卖法》的规定收购烟叶的单位", "为烟叶税的纳税人", ["在中华人民共和国境内", "依照《中华人民共和国烟草专卖法》的规定收购烟叶"], [], "", "", "", [], "在中华人民共和国境内，依照《中华人民共和国烟草专卖法》的规定收购烟叶的单位为烟叶税的纳税人。"⟩, ⟨.duty, "纳税人", "依照本法规定缴纳烟叶税", [], [], "", "", "", [], "纳税人应当依照本法规定缴纳烟叶税。"⟩], true⟩
-def i_1 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_3, "1", some 0⟩, [⟨.definition, "纳税人", "烟叶税的计税依据为收购烟叶实际支付的价款总额", [], [], "", "", "烟叶税", [], "烟叶税的计税依据为纳税人收购烟叶实际支付的价款总额。"⟩], true⟩
-def i_2 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_5, "1", some 0⟩, [⟨.definition, "纳税人", "烟叶税应纳税额按收购烟叶实际支付的价款总额乘以税率计算", [], [], "", "价款总额×税率", "烟叶税", [], "烟叶税的应纳税额按照纳税人收购烟叶实际支付的价款总额乘以税率计算。"⟩], true⟩
-def i_3 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_6, "1", some 0⟩, [⟨.power, "税务机关", "依照本法和《中华人民共和国税收征收管理法》的有关规定征收管理烟叶税", [], [], "", "", "", [], "烟叶税由税务机关依照本法和《中华人民共和国税收征收管理法》的有关规定征收管理。"⟩], true⟩
-def i_4 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_7, "1", some 0⟩, [⟨.duty, "纳税人", "向烟叶收购地的主管税务机关申报缴纳烟叶税", [], [], "", "", "", [], "纳税人应当向烟叶收购地的主管税务机关申报缴纳烟叶税。"⟩], true⟩
-def i_5 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_8, "1", some 0⟩, [⟨.definition, "纳税人", "烟叶税的纳税义务发生时间为收购烟叶的当日", [], [], "收购烟叶的当日", "", "", [], "烟叶税的纳税义务发生时间为纳税人收购烟叶的当日。"⟩], true⟩
-def i_6 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_9, "1", some 0⟩, [⟨.procedure, "纳税人", "申报并缴纳税款", ["烟叶税按月计征"], [], "纳税义务发生月终了之日起十五日内", "十五日", "", [], "烟叶税按月计征，纳税人应当于纳税义务发生月终了之日起十五日内申报并缴纳税款。"⟩], true⟩
+def i_1 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_2, "1", some 0⟩, [⟨.definition, "本法", "界定烟叶的范围为烤烟叶、晾晒烟叶", [], [], "", "", "烟叶税征税对象", [], "本法所称烟叶，是指烤烟叶、晾晒烟叶。"⟩], true⟩
+def i_2 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_3, "1", some 0⟩, [⟨.definition, "纳税人", "烟叶税的计税依据为收购烟叶实际支付的价款总额", [], [], "", "", "烟叶税", [], "烟叶税的计税依据为纳税人收购烟叶实际支付的价款总额。"⟩], true⟩
+def i_3 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_4, "1", some 0⟩, [⟨.definition, "烟叶税", "税率为百分之二十", [], [], "", "百分之二十", "", [], "烟叶税的税率为百分之二十。"⟩], true⟩
+def i_4 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_5, "1", some 0⟩, [⟨.definition, "纳税人", "烟叶税应纳税额按收购烟叶实际支付的价款总额乘以税率计算", [], [], "", "价款总额×税率", "烟叶税", [], "烟叶税的应纳税额按照纳税人收购烟叶实际支付的价款总额乘以税率计算。"⟩], true⟩
+def i_5 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_6, "1", some 0⟩, [⟨.power, "税务机关", "依照本法和《中华人民共和国税收征收管理法》的有关规定征收管理烟叶税", [], [], "", "", "", [], "烟叶税由税务机关依照本法和《中华人民共和国税收征收管理法》的有关规定征收管理。"⟩], true⟩
+def i_6 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_7, "1", some 0⟩, [⟨.duty, "纳税人", "向烟叶收购地的主管税务机关申报缴纳烟叶税", [], [], "", "", "", [], "纳税人应当向烟叶收购地的主管税务机关申报缴纳烟叶税。"⟩], true⟩
+def i_7 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_8, "1", some 0⟩, [⟨.definition, "纳税人", "烟叶税的纳税义务发生时间为收购烟叶的当日", [], [], "收购烟叶的当日", "", "", [], "烟叶税的纳税义务发生时间为纳税人收购烟叶的当日。"⟩], true⟩
+def i_8 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_9, "1", some 0⟩, [⟨.procedure, "纳税人", "申报并缴纳税款", ["烟叶税按月计征"], [], "纳税义务发生月终了之日起十五日内", "十五日", "", [], "烟叶税按月计征，纳税人应当于纳税义务发生月终了之日起十五日内申报并缴纳税款。"⟩], true⟩
+def i_9 : Item := ⟨⟨CnLawNational.S.Economic.S050.s_10, "1", some 0⟩, [⟨.effect, "本法", "自2018年7月1日起施行，同时废止2006年4月28日国务院公布的《中华人民共和国烟叶税暂行条例》", [], [], "2018年7月1日", "", "", [], "本法自2018年7月1日起施行。2006年4月28日国务院公布的《中华人民共和国烟叶税暂行条例》同时废止。"⟩], true⟩
 
 def items : List Item :=
-  [i_0, i_1, i_2, i_3, i_4, i_5, i_6]
+  [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9]
 
-theorem item_count : items.length = 7 := by decide
+theorem item_count : items.length = 10 := by decide
 
-theorem norm_count : normCount items = 8 := by decide
+theorem norm_count : normCount items = 11 := by decide
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by decide
 

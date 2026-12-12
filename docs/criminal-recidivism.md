@@ -1,6 +1,6 @@
 # 从前后罪到禁止假释
 
-[English](en/criminal-recidivism.md) · [Lean 判定与证明](../CnLaw/Semantics/Criminal/Sentencing/CriminalRecidivism.lean)
+[English](en/criminal-recidivism.md) · [Lean 判定与证明](../CnLaw/Semantics/Criminal/Sentencing/Recidivism.lean)
 
 同一人前罪判有期徒刑，后罪应判有期徒刑，两次均为成年时故意实施的普通犯罪。假释考验期为两年，顺利期满。从假释之日算起六年时再犯，距期满仅四年，成立一般累犯。若期满后六年再犯，则两种累犯均不成立。后一结论只排除这一对犯罪产生的累犯标志，其他禁止假释条件仍须审查。
 

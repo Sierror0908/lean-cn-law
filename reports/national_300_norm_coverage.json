@@ -4,30 +4,30 @@
   "totals": {
     "statutes_total": 300,
     "statutes_with_norms": 300,
-    "articles_covered": 23145,
+    "articles_covered": 23256,
     "articles_non_empty": 23257,
-    "article_coverage_pct": 99.52,
-    "paragraphs_covered": 37707,
+    "article_coverage_pct": 100.0,
+    "paragraphs_covered": 37893,
     "paragraphs_non_empty": 37894,
-    "paragraph_coverage_pct": 99.51,
-    "norms_compiled": 48329,
+    "paragraph_coverage_pct": 100.0,
+    "norms_compiled": 48546,
     "rejected_at_compile": {},
-    "numeric_penalty_rules": 6895,
+    "numeric_penalty_rules": 6937,
     "norm_tension_candidates": 2079
   },
   "by_kind": {
     "duty": 18625,
-    "power": 4707,
+    "power": 4708,
     "penalty": 4309,
-    "procedure": 4108,
-    "prohibition": 3616,
+    "procedure": 4110,
+    "prohibition": 3618,
     "permission": 3136,
-    "purpose": 2309,
+    "purpose": 2347,
     "right": 2260,
-    "definition": 2014,
-    "other": 1542,
-    "effect": 1053,
-    "exemption": 650
+    "definition": 2140,
+    "other": 1550,
+    "effect": 1092,
+    "exemption": 651
   },
   "by_department": [
     {
@@ -45,67 +45,67 @@
       "department_zh": "宪法相关法",
       "department_en": "Constitutional",
       "statutes": 56,
-      "articles_covered": 2634,
+      "articles_covered": 2639,
       "articles_total": 2639,
-      "paragraphs_covered": 4348,
+      "paragraphs_covered": 4359,
       "paragraphs_total": 4359,
-      "items_compiled": 4348,
-      "norms_compiled": 5423
+      "items_compiled": 4359,
+      "norms_compiled": 5434
     },
     {
       "department_zh": "民法商法",
       "department_en": "CivilCommercial",
       "statutes": 24,
-      "articles_covered": 3820,
+      "articles_covered": 3848,
       "articles_total": 3848,
-      "paragraphs_covered": 5919,
+      "paragraphs_covered": 5967,
       "paragraphs_total": 5967,
-      "items_compiled": 5919,
-      "norms_compiled": 7858
+      "items_compiled": 5967,
+      "norms_compiled": 7906
     },
     {
       "department_zh": "行政法",
       "department_en": "Administrative",
       "statutes": 81,
-      "articles_covered": 5540,
+      "articles_covered": 5564,
       "articles_total": 5564,
-      "paragraphs_covered": 9250,
+      "paragraphs_covered": 9296,
       "paragraphs_total": 9296,
-      "items_compiled": 9250,
-      "norms_compiled": 11963
+      "items_compiled": 9296,
+      "norms_compiled": 12029
     },
     {
       "department_zh": "经济法",
       "department_en": "Economic",
       "statutes": 68,
-      "articles_covered": 4046,
+      "articles_covered": 4081,
       "articles_total": 4081,
-      "paragraphs_covered": 6459,
+      "paragraphs_covered": 6512,
       "paragraphs_total": 6512,
-      "items_compiled": 6459,
-      "norms_compiled": 8215
+      "items_compiled": 6512,
+      "norms_compiled": 8276
     },
     {
       "department_zh": "社会法",
       "department_en": "Social",
       "statutes": 30,
-      "articles_covered": 2090,
+      "articles_covered": 2098,
       "articles_total": 2098,
-      "paragraphs_covered": 3299,
+      "paragraphs_covered": 3307,
       "paragraphs_total": 3307,
-      "items_compiled": 3299,
-      "norms_compiled": 4187
+      "items_compiled": 3307,
+      "norms_compiled": 4195
     },
     {
       "department_zh": "生态环境法",
       "department_en": "Ecology",
       "statutes": 26,
-      "articles_covered": 2968,
+      "articles_covered": 2974,
       "articles_total": 2974,
-      "paragraphs_covered": 5058,
+      "paragraphs_covered": 5068,
       "paragraphs_total": 5068,
-      "items_compiled": 5058,
-      "norms_compiled": 6184
+      "items_compiled": 5068,
+      "norms_compiled": 6197
     },
     {
       "department_zh": "刑法",
@@ -113,21 +113,21 @@
       "statutes": 4,
       "articles_covered": 702,
       "articles_total": 703,
-      "paragraphs_covered": 1200,
+      "paragraphs_covered": 1201,
       "paragraphs_total": 1202,
-      "items_compiled": 1200,
-      "norms_compiled": 1392
+      "items_compiled": 1201,
+      "norms_compiled": 1393
     },
     {
       "department_zh": "诉讼与非诉讼程序法",
       "department_en": "Procedural",
       "statutes": 10,
-      "articles_covered": 1202,
+      "articles_covered": 1207,
       "articles_total": 1207,
-      "paragraphs_covered": 1885,
+      "paragraphs_covered": 1894,
       "paragraphs_total": 1894,
-      "items_compiled": 1885,
-      "norms_compiled": 2690
+      "items_compiled": 1894,
+      "norms_compiled": 2699
     }
   ]
 }

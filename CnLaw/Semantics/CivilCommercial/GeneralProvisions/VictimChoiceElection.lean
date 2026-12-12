@@ -42,7 +42,7 @@ import Init
    两条均未被选（未决），不存在两条同时被选的状态。证明 `art186_chosen_sum_invariant`、`art186_total_chosen_le_one`。
 8. **未建模事项的边界**（第 186 条）：人身损害赔偿项目与数额由 `PersonalInjuryDamages.lean`（《人身损害赔偿解释》
    第 12、14、15、17 条）核验；违约金与可预见性上限由 `LiquidatedDamagesAdjustment.lean`（第 585 条）与
-   `ContractDeposit.lean`（第 588 条）核验；合同解除后的违约责任由 `ContractTermination.lean`（第 563–566 条）核验；
+   `Contracts/Deposit.lean`（第 588 条）核验；合同解除后的违约责任由 `Contracts/Termination.lean`（第 563–566 条）核验；
    本模块只判定责任竞合是否成立与选择状态如何演化，不核算任何路径的具体金额，亦不重复上述模块条文。
 
 建模边界：本模块不建模“违约行为”的事实认定与合同效力审查（合同成立与效力由合同编相关模块及外部认定处理）、

@@ -25,8 +25,8 @@ import Init
 - 通谋虚伪的认定（行为人与相对人是否具有共同虚伪意思）、隐藏行为与表面行为的同一性识别、隐藏行为真实内容
   的事实查明、规避目的的动机认定，均属事实认定与裁量范围，不在本模块建模；本模块以 `falseDeclaration`、
   `hiddenPrice`、`violatesMandatory`、`requiresApproval` 等布尔与选项参数承载既定事实。
-- 与既有模块的分工边界：`ContractTermination.lean`（第563–566条合同解除规则）是合同有效成立后的终止事由，
-  与本模块第146条法律行为无效（自始无效）不同制度，本模块不建模解除；`CompanyLaw.lean`、`CompanyTransactions.lean`
+- 与既有模块的分工边界：`Contracts/Termination.lean`（第563–566条合同解除规则）是合同有效成立后的终止事由，
+  与本模块第146条法律行为无效（自始无效）不同制度，本模块不建模解除；`Company/Basic.lean`、`Company/Transactions.lean`
   中的 `art146_*` 标识系《公司法》第146条（减资决议表决门槛），与本模块《民法典》第146条不同法不同条，不构成
   重叠；本模块不建模意思表示生效时点（第137条，`contract-formation-timing` 专题），亦不建模附条件法律行为的
   条件拟制（第159条，`conditions-fabricated` 专题）——条件拟制是条件成就与否的拟制，与通谋虚伪的双行为效力结构

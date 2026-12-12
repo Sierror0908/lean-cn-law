@@ -38,7 +38,7 @@
 
 <!-- phase:v0.2 -->
 
-> **v0.2 勘误（承接上方一期第1121条第2款条目）**：社区法学复核确认，一期表格中“互推先死逻辑死锁”的表述源自单参编码 `diesBeforeLiteral a _b` 忽略配对对方。忠实文本模型表明：“均无其他继承人”是文本未枚举的分支，不属于死亡顺序自相矛盾。上表两种修法方案仍可继续比较，但其动因应由“消除死锁”收敛为“补足枚举”；`resolveDeathOrderPatched` 已获证明在所有文本已覆盖分支上与忠实文本裁决一致、仅填补遗漏分支（[`art1121_literal_eq_patched_when_text_covers`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)）。三人事故中两种口径对夫妻成对推定的影响见 [`art1121_three_person_heir_scope_divergence`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean) 与[第二期发现报告](findings-for-public.md)。一期表格作为归档原文保持不变。
+> **v0.2 勘误（承接上方一期第1121条第2款条目）**：社区法学复核确认，一期表格中“互推先死逻辑死锁”的表述源自单参编码 `diesBeforeLiteral a _b` 忽略配对对方。忠实文本模型表明：“均无其他继承人”是文本未枚举的分支，不属于死亡顺序自相矛盾。上表两种修法方案仍可继续比较，但其动因应由“消除死锁”收敛为“补足枚举”；`resolveDeathOrderPatched` 已获证明在所有文本已覆盖分支上与忠实文本裁决一致、仅填补遗漏分支（[`art1121_literal_eq_patched_when_text_covers`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)）。三人事故中两种口径对夫妻成对推定的影响见 [`art1121_three_person_heir_scope_divergence`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean) 与[第二期发现报告](findings-for-public.md)。一期表格作为归档原文保持不变。
 
 ## 四、建议完善《中华人民共和国企业破产法》草案（第二阶段 v0.2 增量）
 
@@ -91,7 +91,7 @@
 | 比较救济时把双倍返还全额视为赔偿，或同时叠加违约金与定金罚则 | 第588条第1款择一适用；第2款仅补足超过定金的已认定损失 | 互斥救济分支；不含本金的定金救济等于有效定金与损失额的较大值 |
 | 先用整数除法截去20%阈值中的不足一分部分 | 精确保存法定比例，结算精度由另行确定的规则处理 | 以五分之一分表达20%，不引入浮点数或暗含舍入规则 |
 
-模型见 [`ContractDeposit.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractDeposit.lean)；关于有效合同、定金性质、部分履行、双方违约、不可抗力及裁量事项的边界，见[公众说明](findings-for-public.md)及[最高人民法院合同编通则司法解释第67—68条](https://www.court.gov.cn/zixun/xiangqing/419382.html)。以上是对现行规则的实现要求，不是新的规范性条文。
+模型见 [`Contracts/Deposit.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/Deposit.lean)；关于有效合同、定金性质、部分履行、双方违约、不可抗力及裁量事项的边界，见[公众说明](findings-for-public.md)及[最高人民法院合同编通则司法解释第67—68条](https://www.court.gov.cn/zixun/xiangqing/419382.html)。以上是对现行规则的实现要求，不是新的规范性条文。
 
 ## 九、《民法典》第560—561条：抵充计算的实现约束，无新增修法建议
 
@@ -103,7 +103,7 @@
 | 费用、利息尚未清偿，就将全部付款从本金扣除 | 第561条的法定顺序为有关费用、利息、主债务，另有约定须另行处理 | 单债各项金额不超额、顺位及付款守恒；余额和未用付款分开记录 |
 | 将同顺位比例结果逐项向下取整，或擅自分派尾差 | 第560条第2款的比例先保持精确表达，实际结算另需依据 | 共同正分母与整数分子；不默认任何分以下金额处理政策 |
 
-债务、约定、指定、担保程度、负担轻重及合法本息费用均依赖外部认定。两条分别建模，不声称覆盖所有多债本息组合；[合同编通则解释第56条](https://www.court.gov.cn/zixun/xiangqing/419382.html)中的抵销参照适用和强制执行问题也不被自动纳入。详见[公众说明](findings-for-public.md)及 [`ContractDebtAllocation.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractDebtAllocation.lean)、[`ContractPayment.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractPayment.lean)。
+债务、约定、指定、担保程度、负担轻重及合法本息费用均依赖外部认定。两条分别建模，不声称覆盖所有多债本息组合；[合同编通则解释第56条](https://www.court.gov.cn/zixun/xiangqing/419382.html)中的抵销参照适用和强制执行问题也不被自动纳入。详见[公众说明](findings-for-public.md)及 [`Contracts/DebtAllocation.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/DebtAllocation.lean)、[`Contracts/Payment.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/Payment.lean)。
 
 ## 《民法典》第278条：业主共同决定表决门槛的实现核验
 
@@ -153,6 +153,12 @@
 ## 无固定期限劳动合同续订的复核与旧方案
 
 旧版表格中的劳动合同续订措辞方案保留作历史比较。最高法典型案例和 2025 年解释已回应其主要场景，当前模型按施行日期和个案范围选择规则。提出进一步改写法条时，需指出仍未覆盖的具体问题与相应个案证据。 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239)
+
+## 共有部分经营收益的核算边界
+
+《民法典》第282、283条的实现须先确认收入与合理成本，再核对可分配额是否在净收益以内。成本超过收入或约定状态待查时，程序留待复核。按有效约定分配时，个别业主权重可为零，权重总和须为正。按面积分配时，各业主的专有部分面积须用同一单位精确计量且均为正。两条路径均以依法确认、完整且去重的同一组权利人为前提。
+
+建筑物区分所有权司法解释第14条第2款规定了擅自经营时的民事请求。另行审查的事项包括经营授权、收益用途决定的效力和《物业管理条例》第63条规定的行政处理。上述核验仅涉及现行规则的实现，无新增修法建议。[专题 #1404](https://github.com/lean-cn-law/lean-cn-law/issues/1404) · [物业管理条例第54、63条](https://www.huaihua.gov.cn/cgzfj/c108776/202609/85a37ed204d24ae496f6f45d2f8684d5.shtml)
 
 ## 年休假折算余数的一次承接比较
 
