@@ -986,6 +986,12 @@ Assume RMB 780,000 in financing principal and interest and RMB 20,000 in related
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
 
+## Can a stepfather seek living expenses from an adult stepchild after divorcing the child’s mother?
+
+Suppose the court finds that the stepfather raised and educated the stepchild. After the divorce, there is no lawful adoption and they no longer live together. The court must uphold a party’s claim that the Civil Code provisions on parent–child relations should cease to apply between them. Either lawful adoption or continued shared residence precludes that conclusion under [Article 19(1) of Marriage and Family Interpretation II](https://www.court.gov.cn/zixun/xiangqing/452771.html).
+
+Once the relationship has ended, a stepfather who lacks both capacity to work and means of subsistence seeks living expenses from that adult stepchild. The court may weigh the circumstances of upbringing, the stepchild’s ability to pay and other factors in deciding whether to grant relief. Past abuse or abandonment of the stepchild or a similar exclusion bars relief under paragraph 2.
+
 ## Do eight years before a transfer count toward economic compensation?
 
 Under the [joint conditions of the two provisions](legal-mapping.md), a worker is transferred from A to B for reasons unrelated to the worker and serves eight and four years respectively. B initiates lawful rescission and owes compensation. Count twelve years if A paid nothing and four if A fully compensated the earlier period. Partial or uncertain payment needs review. This checks service before rounding and makes no finding of legislative defect.

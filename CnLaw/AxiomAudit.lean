@@ -7,6 +7,15 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Marriage and Family Interpretation II, Arts. 18–19.
+#print axioms CnLaw.Semantics.Stepfamily.sources_exist
+#print axioms CnLaw.Semantics.Stepfamily.mustSupport_iff
+#print axioms CnLaw.Semantics.Stepfamily.either_exception_blocks
+#print axioms CnLaw.Semantics.Stepfamily.discretion_iff
+#print axioms CnLaw.Semantics.Stepfamily.no_discretion_iff
+#print axioms CnLaw.Semantics.Stepfamily.support_before_termination
+#print axioms CnLaw.Semantics.Stepfamily.abuse_boundary
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff
