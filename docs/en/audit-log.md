@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Close relatives and the deceased’s personality interests ([Issue #1116](https://github.com/lean-cn-law/lean-cn-law/issues/1116))
+
+Checked both claimant groups under Civil Code Articles 994 and 1045(2). Assume the deceased has no spouse or children and the father has died. The younger brother is ineligible under Article 994 if the living mother refuses to sue, eligible if she has died, and awaiting verification if her survival is unknown. This is a rule check only.

@@ -3379,3 +3379,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 民法典第 994 条、第 1045 条第 2 款
+#print axioms CnLaw.Semantics.DeceasedPersonality.provisions_pinned
+#print axioms CnLaw.Semantics.DeceasedPersonality.direct_and_outside
+#print axioms CnLaw.Semantics.DeceasedPersonality.filing_irrelevant
+#print axioms CnLaw.Semantics.DeceasedPersonality.other_eligible_iff
+#print axioms CnLaw.Semantics.DeceasedPersonality.other_excluded_iff
+#print axioms CnLaw.Semantics.DeceasedPersonality.other_pending_iff
+#print axioms CnLaw.Semantics.DeceasedPersonality.no_infringement
+#print axioms CnLaw.Semantics.DeceasedPersonality.last_parent

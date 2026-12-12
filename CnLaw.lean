@@ -162,6 +162,7 @@ import CnLaw.Semantics.CrossLocalMinimumWage
 import CnLaw.Semantics.DamageMitigationSplit
 import CnLaw.Semantics.DatedLaborReference
 import CnLaw.Semantics.DebtAssignmentNotice
+import CnLaw.Semantics.DeceasedPersonality
 import CnLaw.Semantics.DeclarationOfDeath
 import CnLaw.Semantics.DelayedRetirementTermination
 import CnLaw.Semantics.DisabilityAllowance

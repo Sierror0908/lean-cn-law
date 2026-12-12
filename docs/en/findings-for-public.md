@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a younger brother claim because the mother refuses to sue?
+
+No. Suppose the deceased’s reputation was infringed, the deceased has no spouse or children, and the father has died. If the mother is alive but refuses to sue, the younger brother still lacks [entitlement under Civil Code Article 994](legal-mapping.md). If both parents have died, he qualifies. If the mother’s survival is unknown, the result remains unresolved.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
