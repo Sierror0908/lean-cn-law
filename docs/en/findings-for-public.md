@@ -1134,6 +1134,12 @@ An employer with a union satisfies Article 39 of the Labor Contract Law but omit
 
 Both cities initially have territorial jurisdiction over the same dispute. When the parties file separately in the two cities, Shanghai takes priority as the sole place of performance. For workplaces in multiple jurisdictions, the model compares when the workplace commissions accepted the case. A move alone leaves jurisdiction unchanged after lawful acceptance. [Beijing–Shanghai example](../../CnLaw/Semantics/Procedural/LaborArbitration/Jurisdiction.lean)
 
+## Must a case stay in Shanghai after arbitration there?
+
+The employer is based in Beijing and the worker works only in Shanghai. Separate arbitration applications in the two cities give Shanghai's commission jurisdiction. Suppose both parties can sue and challenge the same award in different competent primary courts in the two cities. If Beijing accepts first, Shanghai must transfer its case to Beijing. Even if both parties file on the same day, the order of acceptance still matters.
+
+If both sue in the same competent court, the court must consolidate the cases. If one party withdraws, the court continues to hear the other party's claims. [Labor Dispute Interpretation (I), Articles 3 and 4](../../corpus/labor_dispute_interp1.md#L45-L51)
+
 ## Can a worker seek review after the reassessment deadline?
 
 Suppose an injured worker applied for assessment, received the city committee’s finding on the day it was made, disputes it and believes the disability has changed. Under Articles 26 and 28 of the Regulation on Work Injury Insurance (State Council Order No. 586 revision, effective 1 January 2011), at 11 months the 15 days from receipt have elapsed and review is still premature. At 13 months the worker may seek review. The waiting period runs from issuance. Review does not reopen the original reassessment window.

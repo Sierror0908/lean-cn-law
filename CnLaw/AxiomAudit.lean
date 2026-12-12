@@ -40,6 +40,19 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.jurisdiction_stable
 #print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.beijing_shanghai
 
+-- 劳动争议解释（一）第3、4条。
+#print axioms CnLaw.Semantics.LaborCourtVenue.provisions_pinned
+#print axioms CnLaw.Semantics.LaborCourtVenue.ordinary_venues
+#print axioms CnLaw.Semantics.LaborCourtVenue.uncovered
+#print axioms CnLaw.Semantics.LaborCourtVenue.same_court
+#print axioms CnLaw.Semantics.LaborCourtVenue.unclear_iff
+#print axioms CnLaw.Semantics.LaborCourtVenue.one_withdraws
+#print axioms CnLaw.Semantics.LaborCourtVenue.earlier_acceptance
+#print axioms CnLaw.Semantics.LaborCourtVenue.time_pending_iff
+#print axioms CnLaw.Semantics.LaborCourtVenue.swap
+#print axioms CnLaw.Semantics.LaborCourtVenue.transfer_only_between_distinct_courts
+#print axioms CnLaw.Semantics.LaborCourtVenue.different_stage_priorities
+
 -- Work injury administrative cases, Article 3(1)(1).
 #print axioms CnLaw.Semantics.WorkInjuryMultipleEmployers.source_exists
 #print axioms CnLaw.Semantics.WorkInjuryMultipleEmployers.responsible_iff

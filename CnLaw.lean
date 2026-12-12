@@ -436,6 +436,7 @@ import CnLaw.Semantics.Social.LaborContract.UnionContractExtension
 import CnLaw.Semantics.Social.LaborContract.UnionNoticeCure
 import CnLaw.Semantics.Social.LaborDisputes.AddedClaim
 import CnLaw.Semantics.Social.LaborDisputes.Basic
+import CnLaw.Semantics.Social.LaborDisputes.CourtVenue
 import CnLaw.Semantics.Social.LaborDisputes.DatedReference
 import CnLaw.Semantics.Social.LaborDisputes.ExpiryClaims
 import CnLaw.Semantics.Social.LaborDisputes.Overage

@@ -583,6 +583,15 @@
 - 多个履行地辖区时，模型在履行地仲裁委之间比较完整的受理记录，单位所在地仅凭该身份不参与排序（`multi_priority`、`first_accepted_iff`）。比较受理时间，申请顺序不参与计算。最早时间并列、记录为空、混入域外记录、履行地辖区重复或关键事实缺失均待核（`first_pending_iff`、`pending_iff`）。已认定履行地不明确时归单位所在地（`unclear_fallback`）。
 - 依法受理后，仅地点改变不改变管辖（`jurisdiction_stable`）。不处理移送、指定管辖或诉讼管辖。[Lean 模型](../CnLaw/Semantics/Procedural/LaborArbitration/Jurisdiction.lean) · [认领 #508](https://github.com/lean-cn-law/lean-cn-law/issues/508)
 
+## 双方不服同一劳动仲裁裁决时的并案与移送
+
+[劳动争议解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2021年1月1日施行）[第3、4条](../corpus/labor_dispute_interp1.md#L45-L51)。[CourtVenue](../CnLaw/Semantics/Social/LaborDisputes/CourtVenue.lean) 仅处理双方均可依法起诉且均已起诉的案件。基层法院辖区和仲裁委辖区分别核实。
+
+- `ordinary_venues` 核对单位所在地与单一劳动合同履行地。履行地已认定不明确时，只取单位所在地。法律另有规定、事实未核实或有多个履行地时，本入口不作判断。
+- 同一裁决诉至同一有管辖权的法院，应并案审理，双方互为原告、被告，双方请求一并裁决。一方撤诉后继续审理另一方请求（`same_court`、`one_withdraws`）。
+- 分别诉至两个有管辖权的法院，后受理的法院应移送给先受理的法院。受理时刻使用同一时间轴。异院时缺失或并列均待核，交换输入顺序不改变结果（`earlier_acceptance`、`time_pending_iff`、`swap`）。混入无管辖权法院或未确认同一裁决时，`none` 不推导驳回。
+- `different_stage_priorities` 复用上节的仲裁规则。双方先分别向两地申请仲裁，唯一履行地仲裁委管辖。后续双方分别起诉时，若单位所在地法院先受理，履行地法院应向其移送。
+
 ## 劳动能力再次鉴定与复查鉴定的申请期限
 
 [《工伤保险条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)按国务院令第586号修订，自2011年1月1日起施行。`corpus/work_injury_regulation_articles_26_28.md` 连续节录第26至28条。`CnLaw/Semantics/Social/WorkInjury/Assessment.lean` 以 `provisions_pinned` 核对第26、28条的条号和效力状态。第27条的公正与回避要求不在模型内。
