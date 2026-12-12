@@ -921,6 +921,18 @@
 - **效力二态穷尽、互斥与批准数守恒**：任一案件终局效力恰为生效或不生效二者之一且互斥（[`art168_effect_trichotomy`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_effect_mutex`](../CnLaw/Semantics/SelfDealingAgency.lean)）；行为生效当且仅当已获批准的当事方数恰好等于法定必需方数（自己代理 1 方、双方代理 2 方）（[`art168_effect_iff_approval_count_conserved`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
 - **两维四象限悬崖锚**：以同意/未同意 × 自己代理/双方代理两维四象限核验，同一 500,000 分交易——自己代理经同意生效、未同意不生效；双方代理双方均同意生效，仅一方同意或双方均未同意均不生效；第 30 日追认亦使交易生效（[`art168_self_dealing_quadrant_cliffs_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_dual_agency_quadrant_cliffs_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_suffices_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：减损义务的损失切割与合理费用负担（第 591 条）
+
+本专题在 `CnLaw/Semantics/DamageMitigationSplit.lean` 中对《民法典》第 591 条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录；与既有 `ContractTermination`（第 563–566 条解除规则）及同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工互补、条文不重叠）。
+
+- **第 591 条第 1 款减损义务与损失切割**：以「未采取适当措施」与「致使损失扩大」两项要件的合取建模不得请求额，核验违约直接损失 1,000,000 元、未减损致扩大 400,000 元时可赔 1,000,000 元、不得请求 400,000 元（损失总额 1,400,000 元），并全称证明可赔损失与不得请求额之和恒等于损失总额（[`art591_loss_split_concrete`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_disallowed_eq_expanded_iff`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_no_causation_no_disallowance`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_loss_conserved`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+- **第 591 条第 1 款采取适当措施不发生切割**：已采取适当措施的，扩大部分仍归因于违约，可赔损失恒等于损失总额；同等事实下采取与未采取减损措施的可赔差额恰等于扩大部分（[`art591_mitigated_full_compensation`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_mitigated_expansion_concrete`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_mitigation_taken_increases_compensable`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_cut_equals_expanded_when_omission`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+- **切割额锁定与单调边界**：不得请求额大于零当且仅当未采取适当措施、致使损失扩大且扩大部分为正三者同时成立，且随扩大部分增大而不减；可赔损失恒不超过损失总额，且等于损失总额当且仅当不得请求额为零（[`art591_disallowed_pos_iff`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_disallowed_monotone`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_le_total`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_eq_total_iff_no_disallowance`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+- **第 591 条第 2 款合理费用归属与违约方负担守恒**：防止损失扩大支出的合理费用由违约方负担，费用额以 `Option Nat` 承载——支出 5,000 元即负担 5,000 元，未支出（`none`）时负担额为零且不静默填补；违约方总负担与守约方自担的不得请求额之和恒等于损失总额与合理费用之和（[`art591_cost_some_passthrough`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_cost_none_zero`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_total_burden_conserved`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

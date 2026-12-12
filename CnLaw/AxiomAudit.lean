@@ -2991,3 +2991,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- 《民法典》合同编减损义务的损失切割、扩大禁止与合理费用负担（第 591 条）
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_loss_split_concrete
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigated_expansion_concrete
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_omission_without_causation_concrete
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_zero_expansion_concrete
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_disallowed_eq_expanded_iff
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_disallowed_pos_iff
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_loss_conserved
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_disallowed_monotone
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_compensable_le_total
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_compensable_eq_total_iff_no_disallowance
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigated_full_compensation
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_no_causation_no_disallowance
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cost_none_zero
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cost_some_passthrough
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
+#print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission

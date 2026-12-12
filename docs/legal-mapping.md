@@ -1948,3 +1948,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+---
+
+## 《民法典》减损义务的损失切割与合理费用负担（`CnLaw/Semantics/DamageMitigationSplit.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 591 条，语料实际位置第 539 行）。本专题为现行规则正面实现核验（17 条公开定理），与既有 `ContractTermination`（第 563–566 条解除规则）及同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工互补、条文不重叠，不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 591 条第 1 款：未采取适当措施且致使损失扩大时不得就扩大部分请求赔偿的构成要件与损失切割 | `MitigationFacts`, `disallowedLossFen`, `compensableLossFen`, `totalLossFen` | `art591_loss_split_concrete`, `art591_disallowed_eq_expanded_iff`, `art591_disallowed_pos_iff`, `art591_no_causation_no_disallowance`, `art591_omission_without_causation_concrete`, `art591_zero_expansion_concrete` |
+| 第 591 条第 1 款：采取适当措施不发生切割、切割额锁定与单调边界 | `compensableLossFen`, `disallowedLossFen` | `art591_mitigated_full_compensation`, `art591_mitigated_expansion_concrete`, `art591_mitigation_taken_increases_compensable`, `art591_cut_equals_expanded_when_omission`, `art591_disallowed_monotone`, `art591_compensable_le_total`, `art591_compensable_eq_total_iff_no_disallowance` |
+| 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
+
+**建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
