@@ -12,7 +12,7 @@ import CnLawNational.N.Procedural.S009
 import CnLawNational.N.Procedural.S010
 
 /-!
-# CnLawNational.N.Procedural — 诉讼与非诉讼程序法部门 Layer-2 规范语义层汇总（10 部法律，1885 款，2690 条规范）
+# CnLawNational.N.Procedural — 诉讼与非诉讼程序法部门 Layer-2 规范语义层汇总（10 部法律，1894 款，2699 条规范）
 -/
 
 namespace CnLawNational.N.Procedural
@@ -24,11 +24,11 @@ def deptItems : Nat :=
 def deptNorms : Nat :=
   normCount CnLawNational.N.Procedural.S001.items + normCount CnLawNational.N.Procedural.S002.items + normCount CnLawNational.N.Procedural.S003.items + normCount CnLawNational.N.Procedural.S004.items + normCount CnLawNational.N.Procedural.S005.items + normCount CnLawNational.N.Procedural.S006.items + normCount CnLawNational.N.Procedural.S007.items + normCount CnLawNational.N.Procedural.S008.items + normCount CnLawNational.N.Procedural.S009.items + normCount CnLawNational.N.Procedural.S010.items
 
-theorem total_items : deptItems = 1885 := by
+theorem total_items : deptItems = 1894 := by
   unfold deptItems
   simp only [CnLawNational.N.Procedural.S001.item_count, CnLawNational.N.Procedural.S002.item_count, CnLawNational.N.Procedural.S003.item_count, CnLawNational.N.Procedural.S004.item_count, CnLawNational.N.Procedural.S005.item_count, CnLawNational.N.Procedural.S006.item_count, CnLawNational.N.Procedural.S007.item_count, CnLawNational.N.Procedural.S008.item_count, CnLawNational.N.Procedural.S009.item_count, CnLawNational.N.Procedural.S010.item_count]
 
-theorem total_norms : deptNorms = 2690 := by
+theorem total_norms : deptNorms = 2699 := by
   unfold deptNorms
   simp only [CnLawNational.N.Procedural.S001.norm_count, CnLawNational.N.Procedural.S002.norm_count, CnLawNational.N.Procedural.S003.norm_count, CnLawNational.N.Procedural.S004.norm_count, CnLawNational.N.Procedural.S005.norm_count, CnLawNational.N.Procedural.S006.norm_count, CnLawNational.N.Procedural.S007.norm_count, CnLawNational.N.Procedural.S008.norm_count, CnLawNational.N.Procedural.S009.norm_count, CnLawNational.N.Procedural.S010.norm_count]
 

@@ -6,7 +6,7 @@ import CnLawNational.S.Administrative.S061
 /-!
 # CnLawNational.N.Administrative.S061 — 中华人民共和国国防交通法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：108 款规范节点，共 123 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：110 款规范节点，共 125 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Administrative.S061
@@ -119,26 +119,28 @@ def i_103 : Item := ⟨⟨CnLawNational.S.Administrative.S061.s_56, "1", some 0�
 def i_104 : Item := ⟨⟨CnLawNational.S.Administrative.S061.s_57, "1", some 0⟩, [⟨.penalty, "违反本法规定的行为人", "依法给予治安管理处罚；构成犯罪的，依法追究刑事责任", ["构成违反治安管理行为或构成犯罪"], [], "", "", "", [], "违反本法规定，构成违反治安管理行为的，依法给予治安管理处罚；构成犯罪的，依法追究刑事责任。"⟩], true⟩
 def i_105 : Item := ⟨⟨CnLawNational.S.Administrative.S061.s_58, "1", some 0⟩, [⟨.definition, "国家", "国防交通工程设施是指国家为国防目的修建的交通基础设施以及国防交通专用的指挥、检修、装卸、仓储等工程设施", [], [], "", "", "", [], "本法所称国防交通工程设施，是指国家为国防目的修建的交通基础设施以及国防交通专用的指挥、检修、装卸、仓储等工程设施。"⟩], true⟩
 def i_106 : Item := ⟨⟨CnLawNational.S.Administrative.S061.s_58, "2", some 1⟩, [⟨.definition, "政府和军队", "国防运输是指政府和军队为国防目的运用军民交通运输资源，运送人员、装备、物资的活动", [], [], "", "", "", [], "本法所称国防运输，是指政府和军队为国防目的运用军民交通运输资源，运送人员、装备、物资的活动。"⟩, ⟨.exemption, "军队", "军队运用自身资源进行的运输活动，按照中央军事委员会有关规定执行", ["军队运用自身资源进行的运输活动"], [], "", "", "", [], "军队运用自身资源进行的运输活动，按照中央军事委员会有关规定执行。"⟩], true⟩
-def i_107 : Item := ⟨⟨CnLawNational.S.Administrative.S061.s_59, "2", some 1⟩, [⟨.exemption, "国家", "国家对信息动员另有规定的，从其规定", ["国家对信息动员另有规定"], [], "", "", "", [], "国家对信息动员另有规定的，从其规定。"⟩], true⟩
+def i_107 : Item := ⟨⟨CnLawNational.S.Administrative.S061.s_59, "1", some 0⟩, [⟨.purpose, "本法", "与国防交通密切相关的信息设施、设备和专业保障队伍的建设、管理、使用活动适用本法", [], [], "", "", "与国防交通密切相关的信息设施、设备和专业保障队伍的建设、管理、使用活动", [], "与国防交通密切相关的信息设施、设备和专业保障队伍的建设、管理、使用活动，适用本法。"⟩], true⟩
+def i_108 : Item := ⟨⟨CnLawNational.S.Administrative.S061.s_59, "2", some 1⟩, [⟨.exemption, "国家", "国家对信息动员另有规定的，从其规定", ["国家对信息动员另有规定"], [], "", "", "", [], "国家对信息动员另有规定的，从其规定。"⟩], true⟩
+def i_109 : Item := ⟨⟨CnLawNational.S.Administrative.S061.s_60, "1", some 0⟩, [⟨.effect, "本法", "自2017年1月1日起施行", [], [], "2017年1月1日", "", "", [], "本法自2017年1月1日起施行。"⟩], true⟩
 
 def items_chunk_0 : List Item :=
   [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58, i_59, i_60, i_61, i_62, i_63]
 
 def items_chunk_1 : List Item :=
-  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106, i_107]
+  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106, i_107, i_108, i_109]
 
 def items : List Item := items_chunk_0 ++ items_chunk_1
 
-theorem item_count : items.length = 108 := by
+theorem item_count : items.length = 110 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
-  have h1 : items_chunk_1.length = 44 := by decide
+  have h1 : items_chunk_1.length = 46 := by decide
   simp only [List.length_append, h0, h1]
 
-theorem norm_count : normCount items = 123 := by
+theorem norm_count : normCount items = 125 := by
   unfold items
   have h0 : normCount items_chunk_0 = 74 := by decide
-  have h1 : normCount items_chunk_1 = 49 := by decide
+  have h1 : normCount items_chunk_1 = 51 := by decide
   simp only [normCount_append, h0, h1]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by

@@ -27,5 +27,6 @@ def i_146 : Item := ⟨⟨CnLawNational.S.Administrative.S080.s_83, "1", some 0�
 def i_147 : Item := ⟨⟨CnLawNational.S.Administrative.S080.s_83, "2", some 1⟩, [⟨.effect, "军队幼儿园", "依照本法和军队有关规定执行", [], [], "", "", "", [], "军队幼儿园的管理，依照本法和军队有关规定执行。"⟩], true⟩
 def i_148 : Item := ⟨⟨CnLawNational.S.Administrative.S080.s_84, "1", some 0⟩, [⟨.permission, "有条件的幼儿园", "开设托班，提供托育服务", ["有条件的幼儿园"], [], "", "", "", [], "鼓励有条件的幼儿园开设托班，提供托育服务。"⟩], true⟩
 def i_149 : Item := ⟨⟨CnLawNational.S.Administrative.S080.s_84, "2", some 1⟩, [⟨.effect, "提供托育服务的幼儿园", "依照有关法律法规和国家有关规定执行", ["幼儿园提供托育服务"], [], "", "", "", [], "幼儿园提供托育服务的，依照有关法律法规和国家有关规定执行。"⟩], true⟩
+def i_150 : Item := ⟨⟨CnLawNational.S.Administrative.S080.s_85, "1", some 0⟩, [⟨.effect, "本法", "自2025年6月1日起施行", [], [], "2025年6月1日", "", "", [], "本法自2025年6月1日起施行。"⟩], true⟩
 
 end CnLawNational.N.Administrative.S080
