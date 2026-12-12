@@ -3000,3 +3000,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Anti-Unfair Competition Law (2025), Article 39.
+#print axioms CnLaw.Semantics.TradeSecretBurdens.outside_or_missing_showing
+#print axioms CnLaw.Semantics.TradeSecretBurdens.allocation_iff
+#print axioms CnLaw.Semantics.TradeSecretBurdens.access_test
+#print axioms CnLaw.Semantics.TradeSecretBurdens.alternative_suffices
+#print axioms CnLaw.Semantics.TradeSecretBurdens.supplement_opportunity
+#print axioms CnLaw.Semantics.TradeSecretBurdens.independent
