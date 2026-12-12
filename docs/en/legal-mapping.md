@@ -4215,6 +4215,22 @@ Knowledge includes constructive knowledge as determined externally for each clai
 
 `timely` checks time alone. Set `eligible = false` for unresolved facts, transitional cases, special periods, reconsideration, inaction, correction or impersonation in marriage registration, erroneous notice, Art. 48 exclusions or extensions, holiday adjustments or submission-time issues (see also Arts. 4–10 of the new interpretation). This or invalid chronology yields `none` by `unresolved_iff`. Other filing conditions remain open.
 
+## Notice, publication and individual creditor deadlines in capital reduction and liquidation
+
+[Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024), Articles 224(2), 225(2) and 235(1). [CreditorNotice.lean](../../CnLaw/Semantics/CivilCommercial/Company/CreditorNotice.lean) follows one creditor's actual receipt of notice. `ForfeitureLifecycle` addresses the overall schedule for a reduction following forfeiture.
+
+| Procedure | Day zero and procedural deadlines | Creditor action |
+|---|---|---|
+| Ordinary reduction | Shareholders’ reduction resolution, notice within 10 days and publication within 30 | Demand payment or corresponding security within 30 days of receipt or, if no notice was received, 45 days of publication |
+| Reduction qualifying under Article 225(1) to cover losses | Shareholders’ reduction resolution, publication still due within 30 days | Article 224(2) does not apply. Neither an individual notice duty nor a window to demand payment or security arises under it |
+| Liquidation | Formation of the liquidation committee, notice within 10 days and publication within 60 | File a claim with the committee within 30 days of receipt or, if no notice was received, 45 days of publication |
+
+`sources` checks the source locations. `individualNotice` tests notification separately. `publication` assumes publication in a newspaper or on the National Enterprise Credit Information Publicity System. See `notice_excluded_iff`, `notice_ten_days`, `publication_timely_iff`, `publication_gap` and `reduction_exception`.
+
+`creditor` distinguishes the receipt date from the date on which the notice duty was performed. Only confirmed nonreceipt activates the actual publication date. The publication deadline cannot substitute for that date. See `receipt_controls`, `receipt_boundary`, `publication_boundary`, `missing_evidence`, `receipt_unresolved_iff` and `two_clocks`.
+
+Under [Civil Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) Articles 201, 203 and 204 (effective 1 January 2021), assume no special rule or agreement. Day counting excludes the triggering day. The order of same-day events is verified. Each period uses `CivilTimeLimits.afterCutoff` with its own verified holiday extension and last-day cutoff. Unknown extensions, missing cutoff evidence on the last day and events before the selected trigger leave timing unresolved. Procedure classification, the effect of delay, late filings and registration require separate review.
+
 ## Separate shareholder resolution exemptions in a parent–subsidiary absorption
 
 [Company Law of the PRC](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised 29 December 2023, effective 1 July 2024), `corpus/company_law.md` lines 1183–1193. See `CnLaw/Semantics/CivilCommercial/Company/Absorption.lean`.

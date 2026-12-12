@@ -501,6 +501,19 @@ private def showCriminalRecidivism : IO Unit := do
     (CnLaw.Semantics.CriminalRecidivism.fromParole 1 t) 0
   IO.println s!"    - 普通罪、假释考验期2年，期满后4年再犯={repr (checkYears 6)}，期满后6年再犯={repr (checkYears 8)}"
 
+open CnLaw.Semantics.CompanyLaw.CreditorNotice in
+private def showCreditorNotice : IO Unit := do
+  let label : Timing → String
+    | .timely => "期内"
+    | .late => "逾期"
+    | .unresolved => "待核"
+  let published := fun p => label (publication p ⟨31, some 0, none⟩)
+  let filing := fun r => match creditor .liquidation r (some 31) ⟨41, some 0, none⟩ with
+    | .fileClaim t => label t
+    | _ => "不适用申报"
+  IO.println s!"    - 无顺延，第31日公告，普通减资{published .reduction}，补亏减资{published .lossCoverage}，清算{published .liquidation}"
+  IO.println s!"    - 清算第41日申报，第10日收件则{filing (.received 10)}，确认未收件则{filing .notReceived}，收件未核则{filing .unverified}"
+
 private def showCompanyAssistance : IO Unit := do
   let aid := fun yes amount => Assistance.check 1_000_000_000 90_000_000
     [⟨amount, true, .board true false ⟨7, 7, yes⟩⟩]
@@ -937,6 +950,7 @@ private def showCoreReport : IO Unit := do
   IO.println ""
   IO.println "[8] 专题六：《公司法》（2023修订）资本制度、治理表决与法律责任核验"
   IO.println s!"    - 第214条第3款多轮转增底线（资本 100 万、公积金 80 万）: 单轮 55 万合法={reserveConversionValid 100 80 55}, 56 万合法={reserveConversionValid 100 80 56}; 多轮[20,20]合法={reserveConversionRoundsValid 100 80 [20, 20]}"
+  showCreditorNotice
   IO.println s!"    - 第236/237条非破产清算分流（债务总计 100 万，资产 80 万）: 须转破产清算={art237MustApplyBankruptcy 80_000_000 { feesFen := 10_000_000, employeeFen := 30_000_000, taxFen := 10_000_000, debtFen := 50_000_000 }}"
   IO.println s!"    - 第265条第（二）项50%控股股东字面漏空: 49%={isControllingLiteral 49 100 true}, 50%={isControllingLiteral 50 100 true}, 51%={isControllingLiteral 51 100 true} | 补丁后 50%={isControllingPatched 50 100 true}"
   IO.println s!"    - 第252条未出资罚款区间倒挂（10 万元，精确整数交叉相乘/分取整）: 一般最低 {formatFen art252GeneralMinFen}, 情节严重最高 {formatFen (art252SeriousMaxFloorFen 10_000_000)} | 101分情节严重精确下限 {art252SeriousMinCeilFen 101} 分"

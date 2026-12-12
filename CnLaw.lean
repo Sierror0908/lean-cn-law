@@ -183,6 +183,7 @@ import CnLaw.Semantics.CivilCommercial.Company.Assistance
 import CnLaw.Semantics.CivilCommercial.Company.Basic
 import CnLaw.Semantics.CivilCommercial.Company.BoardRecusal
 import CnLaw.Semantics.CivilCommercial.Company.CapitalIncrease
+import CnLaw.Semantics.CivilCommercial.Company.CreditorNotice
 import CnLaw.Semantics.CivilCommercial.Company.DerivativeSuit
 import CnLaw.Semantics.CivilCommercial.Company.EquityPreemption
 import CnLaw.Semantics.CivilCommercial.Company.EquityTransfer

@@ -5294,6 +5294,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.DirectAdminFiling.knowledge_too_late
 #print axioms CnLaw.Semantics.DirectAdminFiling.outer_binds
 
+-- 公司法第 224、225、235 条，减资和清算的债权人通知、公告与行权期间
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.sources
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.notice_excluded_iff
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.notice_ten_days
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.publication_timely_iff
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.publication_gap
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.reduction_exception
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.receipt_controls
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.receipt_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.publication_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.missing_evidence
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.receipt_unresolved_iff
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.two_clocks
+
 -- 公司法第218–220条 母子公司吸收合并
 #print axioms CnLaw.Semantics.CompanyLaw.Absorption.recombine
 #print axioms CnLaw.Semantics.CompanyLaw.Absorption.all_combinations

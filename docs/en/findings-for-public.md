@@ -2236,6 +2236,12 @@ Under [Company Law Article 163(2)](../../corpus/company_law.md#L939), splitting 
 
 Suppose a direct challenge is available and the authority gave no notice of the filing period. You knew the contents and the implementing authority on the day of the act. You learned of the filing period ten months later and had no reason to know it earlier. Six more months would take you to month 16, but the one-year cap comes first. Within the ordinary five-year limit, filing at 11 months is timely and at 13 months is late. This checks time alone and assumes no special period, excluded time, extension or holiday adjustment. [Rules and scope](legal-mapping.md#knowledge-and-outer-limits-for-direct-administrative-actions)
 
+## Is publication on day 31 late for both capital reduction and liquidation?
+
+Assume no holiday extensions. Publication on day 31 after the shareholders resolve to reduce capital misses the 30-day deadline for both an ordinary reduction and a qualifying reduction to cover losses. Publication on day 31 after the liquidation committee forms falls within its 60-day limit.
+
+In that liquidation, A receives notice on day 10 and has until day 40 to file a claim. B is confirmed to have received no notice, so the deadline runs from publication on day 31 to day 76. Both file on day 41. A is late and B is on time. If the only evidence is that notice was sent, the [model](../../CnLaw/Semantics/CivilCommercial/Company/CreditorNotice.lean) leaves timing unresolved. Whether a late filing can be accepted requires separate review.
+
 ## If the parent pays one more yuan, who can still omit a shareholder resolution?
 
 A parent owns 90% of a subsidiary and has net assets of CNY 10 million. Its articles of association allow the statutory shortcut. At a price of CNY 1 million for the absorption, both companies qualify. At CNY 1,000,001, only the subsidiary qualifies. Conversely, if the stake falls to 89% while the parent relationship and the CNY 1 million price remain unchanged, only the parent qualifies.

@@ -4239,6 +4239,22 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 `timely` 仅判期限。遇事实未核定、跨版本、特别期限、复议、不履责、更正或冒名婚姻登记等特殊路径、错误告知、第 48 条扣期或延长、节假日顺延或提交时点问题，传入 `eligible = false`（参见新解释第 4 至 10 条）。此时或日期顺序不符时返回 `none`，见 `unresolved_iff`。不推断其他立案条件。
 
+## 减资和清算的通知、公告与单个债权人的行权时间
+
+[《公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，2024 年 7 月 1 日施行）第 224 条第 2 款、第 225 条第 2 款、第 235 条第 1 款。[CreditorNotice.lean](../CnLaw/Semantics/CivilCommercial/Company/CreditorNotice.lean) 按单一债权人的实收情况核验期限，区别于 `ForfeitureLifecycle` 对失权减资的整体排期。
+
+| 路径 | 第 0 日与程序期限 | 债权人适用的期限 |
+|---|---|---|
+| 普通减资 | 股东会减资决议，10 日内通知，30 日内公告 | 接到通知后 30 日内，未接到的自公告后 45 日内，可要求清偿债务或提供相应担保 |
+| 已符合第 225 条第 1 款的补亏减资 | 股东会减资决议，仍须在 30 日内公告 | 第 224 条第 2 款不适用，不据此要求个别通知或生成清偿、担保请求期 |
+| 清算 | 清算组成立，10 日内通知，60 日内公告 | 接到通知后 30 日内，未接到的自公告后 45 日内，向清算组申报债权 |
+
+`sources` 核对语料位置。`individualNotice` 单独核验通知义务，`publication` 假定公告已在报纸或国家企业信用信息公示系统发布。见 `notice_excluded_iff`、`notice_ten_days`、`publication_timely_iff`、`publication_gap`、`reduction_exception`。
+
+`creditor` 的收件日与履行通知义务之日分别核定。只有确认未收件才按实际公告日起算，不能用公告期限届满日代替。见 `receipt_controls`、`receipt_boundary`、`publication_boundary`、`missing_evidence`、`receipt_unresolved_iff`、`two_clocks`。
+
+按[《民法典》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)（2021 年 1 月 1 日施行）第 201、203、204 条，假设无特别规定或约定，起算当天不计入日数。同日行为先后已核，按各自核定的法定休假日顺延日数和末日截止时刻调用 `CivilTimeLimits.afterCutoff`。缺少顺延信息、恰在末日而截止时刻比较不明或行为早于所选起点时，保留待核。程序归类、迟延的实体后果、补报及登记另核。
+
 ## 母子公司吸收合并中的两项股东会决议豁免
 
 [《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年 12 月 29 日修订，2024 年 7 月 1 日起施行），`corpus/company_law.md` 第 1183–1193 行。模型见 `CnLaw/Semantics/CivilCommercial/Company/Absorption.lean`。
