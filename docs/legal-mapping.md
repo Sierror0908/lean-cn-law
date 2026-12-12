@@ -3314,6 +3314,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
 
+## 受理前个别清偿的撤销请求与多项例外
+
+[企业破产法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2007 年 6 月 1 日施行）第 2 条第 1 款、第 32 条及[破产法规定（二）](https://www.court.gov.cn/fabu/xiangqing/282631.html)（2020 年修正，2021 年 1 月 1 日起施行）第 9 条第 1 款、第 10 条、第 14 至 16 条。对应[法律语料](../corpus/enterprise_bankruptcy_law.md)、[解释语料](../corpus/bankruptcy_interp2.md)及 [PaymentAvoidance](../CnLaw/Semantics/CivilCommercial/Bankruptcy/PaymentAvoidance.lean)。
+
+- 限管理人依据第 32 条请求撤销一笔已核实的个别清偿并返还财产。清偿时企业法人不能清偿到期债务，还须资产不足以清偿全部债务或明显缺乏清偿能力。复用 `transferredAvoidanceWindow`，直接进入破产程序取受理日，两类转入依第 10 条取行政撤销决定日或强制清算申请受理日。用核定日历给出六个月日序差，回溯下界计入，参照日当天及以后留待另核（`window_iff`）。
+- 第 14 条看清偿时债务人自有担保财产价值是否低于债权额，部分清偿仍与债权额比较（`one_fen`、`partial_payment`）。第 15 条对诉讼、仲裁、执行程序中的清偿另予保护，债务人与债权人恶意串通且损害其他债权人利益的除外（`proceeding_iff`）。各项独立核验，满足其中一项但书不会排除其他保护。
+- 第 16 条涵盖维系基本生产需要的水费、电费等，劳动报酬、人身损害赔偿金及其他使债务人财产受益的清偿。任一情形均阻却本项请求（`protected_purpose`）。外部核定事实及用途，缺失时传 `none` 待核。零跨度、零清偿或清偿超过债权额均为非法输入（`invalid_iff`）。`support_iff` 仅核对上述撤销要件，不计算返还数额，不推断其他撤销依据。
+
 ## 破产受理与管理人接管财产的程序效力
 
 [《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）第十三、十九、二十条。[BankruptcyProcedure.lean](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Procedure.lean) 按同一申请的事件先后计算，不要求跨日。受理时指定管理人，接管指管理人实际接管债务人财产。只输入已核实事项，事实不全传入 `none`。输出 `none` 表示本模型不作判断。

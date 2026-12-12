@@ -5393,6 +5393,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LostBillNotice.request_window
 #print axioms CnLaw.Semantics.LostBillNotice.day71
 
+-- 企业破产法第2、32条及破产法规定（二）第9、10、14至16条，个别清偿撤销。
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.invalid_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.missing_facts
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.missing_window
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.insolvent_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.support_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.window_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.security_threshold
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.one_fen
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.proceeding_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.protected_purpose
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.partial_payment
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.overlapping_exceptions
+
 -- Enterprise Bankruptcy Law, Arts. 59, 61(1)(7), 97–99.
 #print axioms CnLaw.Semantics.Bankruptcy.Compromise.total_eq_unsecured
 #print axioms CnLaw.Semantics.Bankruptcy.Compromise.passes_iff

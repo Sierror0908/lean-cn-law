@@ -2268,6 +2268,12 @@ Two co-owners by shares agree to keep the property undivided for five years to p
 
 `CoOwnershipPartition` verifies eligibility and the conditions for the statutory methods. The model imposes no fallback method while negotiations continue or once a method has been agreed. This example verifies existing rules and adds no defect entry.
 
+## Does collateral one fen below the claim make a payment avoidable?
+
+An enterprise already meeting the insolvency conditions pays one creditor 50 fen on a 100-fen claim one day before bankruptcy acceptance. If the enterprise's own collateral was worth 100 fen at payment, the administrator's Article 32 request fails. At 99 fen the collateral still covers the payment, but this security alone no longer bars avoidance.
+
+An ordinary direct payment with no other exception can be challenged successfully. The request still fails for a payment through arbitration without malicious collusion harming other creditors, or for a payment of wages. See [Articles 14–16 of Bankruptcy Interpretation II](https://www.court.gov.cn/fabu/xiangqing/282631.html) and the [worked example](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/PaymentAvoidance.lean) in `overlapping_exceptions`.
+
 ## Rule check — Does a bankruptcy compromise still need a court ruling after the vote?
 
 Yes. Under Arts. 97–99 of the Enterprise Bankruptcy Law, two of three eligible attendees voting in favor with CNY 400,000 out of CNY 600,000 in unsecured claims meet the value threshold exactly. After passage, review remains pending until the court rules. If the court refuses recognition, it must order termination of the compromise proceedings and declare the debtor bankrupt. [Voting rights and scope](legal-mapping.md#voting-and-judicial-recognition-of-a-bankruptcy-compromise)

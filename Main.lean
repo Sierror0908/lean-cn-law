@@ -1370,6 +1370,7 @@ def main : IO Unit := do
   CnLaw.Semantics.CoOwnershipPartition.demoOutput
   CnLaw.Semantics.LostBillNotice.demoOutput
   showBankruptcyCompromise
+  CnLaw.Semantics.Bankruptcy.PaymentAvoidance.demoOutput
   CnLaw.Semantics.EnforcementObjection.demoOutput
   CnLaw.Semantics.InsuranceDisclosure.demoOutput
   CnLaw.Semantics.InsuranceSubrogation.demoOutput

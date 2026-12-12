@@ -171,6 +171,7 @@ import CnLaw.Semantics.CivilCommercial.Bankruptcy.Deposit
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Draft20260828
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Interest
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Meeting
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.PaymentAvoidance
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Procedure
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.ReorganizationPlan
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.Setoff
