@@ -87,7 +87,7 @@ def run_validate_only(jsonl_path: Path, emit_lean_path: Path | None, report_path
         report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     if emit_lean_path:
         emit_lean_path.parent.mkdir(parents=True, exist_ok=True)
-        emit_lean_path.write_text(render_lean(result), encoding="utf-8", newline="\n")
+        emit_lean_path.write_text(render_lean(result, index), encoding="utf-8", newline="\n")
     counts = result["counts"]
     total = counts["accepted"] + counts["rejected"]
     rate = (counts["accepted"] / total * 100.0) if total else 0.0
