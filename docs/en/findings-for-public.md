@@ -1204,6 +1204,10 @@ Rule verification. With the schedule confirmed to apply and the same RMB 139,000
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## Three concentration limits for domestic investment by the National Social Security Fund
+
+Under Article 19 of Order No. 117, effective 1 January 2027, two portfolios of one manager each hold 5% of a company’s sole homogeneous issue at equal unit cost in this example. Moving one unit between them leaves their combined 10% and the 8% cost share unchanged. The recipient exceeds 5%. [Scope and proofs](legal-mapping.md#three-concentration-limits-for-domestic-investment-by-the-national-social-security-fund)
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):

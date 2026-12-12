@@ -3000,3 +3000,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 全国社会保障基金境内投资管理办法（第19、59条）
+#print axioms CnLaw.Semantics.NssfConcentration.before_iff
+#print axioms CnLaw.Semantics.NssfConcentration.invalid_iff
+#print axioms CnLaw.Semantics.NssfConcentration.assessed_iff
+#print axioms CnLaw.Semantics.NssfConcentration.all_checks_iff
+#print axioms CnLaw.Semantics.NssfConcentration.transfer
+#print axioms CnLaw.Semantics.NssfConcentration.two_portfolios

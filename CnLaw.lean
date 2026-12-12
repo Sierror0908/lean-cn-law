@@ -210,6 +210,7 @@ import CnLaw.Semantics.NonFullTimeWork
 import CnLaw.Semantics.NonWorkDeathSurvivorBenefits
 import CnLaw.Semantics.NoncompeteCompensation
 import CnLaw.Semantics.NonresidentEquityInstallments
+import CnLaw.Semantics.NssfConcentration
 import CnLaw.Semantics.OccupationalAnnuity
 import CnLaw.Semantics.OfferWithdrawalPriority
 import CnLaw.Semantics.OnlineReturns
