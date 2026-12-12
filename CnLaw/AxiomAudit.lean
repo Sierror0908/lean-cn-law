@@ -3379,3 +3379,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 人身安全保护令（法释〔2022〕17号第1–3、6条）
+#print axioms CnLaw.Semantics.ProtectionOrder.stalking_iff
+#print axioms CnLaw.Semantics.ProtectionOrder.accept_iff
+#print axioms CnLaw.Semantics.ProtectionOrder.issue_iff
+#print axioms CnLaw.Semantics.ProtectionOrder.divorce_irrelevant
+#print axioms CnLaw.Semantics.ProtectionOrder.review_independent_acceptance
+#print axioms CnLaw.Semantics.ProtectionOrder.proxy_boundary
+#print axioms CnLaw.Semantics.ProtectionOrder.danger_boundary
+#print axioms CnLaw.Semantics.ProtectionOrder.illness_stalking_boundary

@@ -1352,3 +1352,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Must someone file for divorce before a close relative seeks a personal safety protection order for them?
+
+No. If serious illness prevents filing and a close relative applies in accordance with the person's wishes on grounds of domestic violence, the court must accept the application when the other filing conditions are met. Even without past violence, real danger of domestic violence can independently support an order. The court assesses substantial likelihood on the evidence. The respondent must be identifiable and the request specific.

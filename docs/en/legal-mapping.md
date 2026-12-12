@@ -2272,3 +2272,12 @@ Corpus source: `corpus/civil_code_contracts.md` (Art. 591; actual location line 
 | Art. 591(2): reasonable mitigation costs borne by the breaching party, `Option Nat` fallback, and breacher-burden conservation | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **Scope boundaries:** The determination of what counts as appropriate measures, the proof and finding of causation between the omission and the expansion, the factual fixing of loss and expansion amounts, and the reasonableness and amount of mitigation costs remain external factual determinations not modeled here. Division of labor with the same-batch `UnforeseeableDamagesCap` (Art. 584 foreseeability cap): Art. 584 sets the ceiling of the breaching party's liability, and this module performs the mitigation split within that ceiling; the two are sequential and do not overlap. Division of labor with the existing `ContractTermination` (Arts. 563-566): termination-right formation and consequences are modeled elsewhere, while this module presupposes that a breach has occurred and does not model termination. Art. 592 (both parties in breach / victim fault) is likewise outside this module. Amounts are in fen; dates are natural-day ordinals; Art. 591 contains no period rule, the period convention follows `CivilTimeLimits.lean` (Art. 201 next-day start, closed interval), and the Arts. 200-204 end-day rules are parameterized there as a `Calendar` input with no overlap here.
+
+## Personal safety protection orders — filing for another person and issuance
+
+[Scope and examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/protection-order.md) · [Lean model](../../CnLaw/Semantics/ProtectionOrder.lean)
+
+| Source | Verified scope | Theorems |
+|---|---|---|
+| Anti-Domestic Violence Law Art. 23 and Fa Shi [2022] No. 17 Arts. 1–2 | Eligible filer, wishes and grounds when old age, disability, serious illness or another qualifying reason prevents filing. Acceptance is independent of divorce filing and issuance review. | `accept_iff`, `proxy_boundary`, `divorce_irrelevant`, `review_independent_acceptance` |
+| Law Art. 27 and provisions Arts. 3 and 6 | Repeated stalking between family members causing physical or psychological harm, judicial assessment of substantial likelihood of abuse or real danger, and other issuance conditions | `stalking_iff`, `issue_iff`, `danger_boundary`, `illness_stalking_boundary` |
