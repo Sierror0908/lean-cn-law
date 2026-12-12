@@ -355,3 +355,7 @@ The independent read-only review for [issue #1010](https://github.com/lean-cn-la
 ## Direct claims under liability insurance
 
 The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-law/issues/987) checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.
+
+## Timing and scope of continued use of a prior trademark
+
+The independent read-only review for [issue #1200](https://github.com/lean-cn-law/lean-cn-law/issues/1200) covered Article 59(3) of the Trademark Law as amended in 2019, edition boundaries, the 2021 CNIPA reply, seven theorems and their audit entries, bilingual notes and rendered pages. Review clarified when units of use can be grouped. Reassessment confirmed that original and expanded uses are evaluated separately. No legislative defect is claimed.

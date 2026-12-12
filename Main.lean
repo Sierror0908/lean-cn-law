@@ -875,4 +875,7 @@ def main : IO Unit := do
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.ShenzhenWagePayment.demoOutput
   showCivilDemos
+  let prior := CnLaw.Semantics.TrademarkPriorUse.sample
+  let parts := CnLaw.Semantics.TrademarkPriorUse.protectedParts
+  IO.println s!"《商标法》（2019 年修正）第59条第3款 原范围 [1]，争议 [1, 2]，甲先用可继续 {parts prior [1, 2]}，甲晚于乙首用 {parts { prior with userFirst := 20190601 } [1, 2]}"
   IO.println "======================================================================"

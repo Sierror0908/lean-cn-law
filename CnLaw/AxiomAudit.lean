@@ -3637,3 +3637,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible
+
+-- 《商标法》（2019 年修正）第五十九条第三款
+#print axioms CnLaw.Semantics.TrademarkPriorUse.effect_iff
+#print axioms CnLaw.Semantics.TrademarkPriorUse.time_bar
+#print axioms CnLaw.Semantics.TrademarkPriorUse.expansion_outside
+#print axioms CnLaw.Semantics.TrademarkPriorUse.outstanding_iff
+#print axioms CnLaw.Semantics.TrademarkPriorUse.reply_iff
+#print axioms CnLaw.Semantics.TrademarkPriorUse.protected_iff
+#print axioms CnLaw.Semantics.TrademarkPriorUse.append_expansion
