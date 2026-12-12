@@ -528,6 +528,16 @@
 
 <!-- phase:v0.3 -->
 
+## 第三人代偿后，谁对债务人享有债权？
+
+[《中华人民共和国民法典》](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html)（2021 年 1 月 1 日施行）第 524 条两款与[合同编通则解释](https://www.court.gov.cn/zixun/xiangqing/419382.html)（法释〔2023〕13 号）第 30 条对应 `CnLaw.Semantics.ThirdPartyPayment`。按解释第 69 条，限民法典施行后的法律事实引起、解释施行（2023 年 12 月 5 日）后尚未终审的民事案件，排除施行前已终审后申请或决定再审的案件。时际适用与事实均须先核定。
+
+仅取单笔到期未履行的金钱债务。法院可以认定担保财产受让人等具有合法利益（第 30 条第 1 款第 2 项为受让人例），模型要求已认定。性质、当事人约定或法律任一要求债务人亲自履行，均排除代履行路径。默认移转还要求债权人接受且债务人与第三人没有另约。
+
+`allocate` 按分计算。实付指已受领并计入该债的金额。前提欠缺、零支付或超过欠款时返回 `none`，仅表示不在计算范围（`none_iff`）。`allocation_iff`、`partial_payment` 与 `endpoints` 核验两份债权合计等于原债权，第三人所得等于实付，部分代偿时双方份额均为正，涵盖一分和付清边界。
+
+第 30 条第 2 款的利益保护独立于金额计算。`exercise_iff` 核验拟行使额为正、不超实付且外部认定不损害原债权人利益。通过这两项检查不确定受偿顺位。第 3 款担保人之间的担保权利另行处理。
+
 ## 三类丧葬补助金的择一领取
 
 [《社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 `corpus/social_insurance_law.md` 和 `CnLaw.Semantics.FuneralAllowanceChoice`。`article_pinned` 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。

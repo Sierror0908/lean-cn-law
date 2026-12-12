@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## A third party pays 35 yuan of a 100-yuan debt. Who holds the balance?
+
+Assume the debt is due and unpaid, the transferee of collateral has a recognized legitimate interest, the creditor accepts payment, personal performance is unnecessary and the debtor and transferee have no contrary agreement. Under Civil Code Article 524 and Article 30 of the SPC Interpretation on the General Provisions of the Contracts Book, the creditor retains a claim for 65 yuan and the transferee acquires a claim for 35 yuan against the debtor. Together they still total 100 yuan. Even when seeking only 35 yuan, the transferee must not prejudice the creditor’s interests.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

@@ -3379,3 +3379,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 民法典第 524 条与合同编通则解释第 30 条
+#print axioms CnLaw.Semantics.ThirdPartyPayment.sources_exist
+#print axioms CnLaw.Semantics.ThirdPartyPayment.none_iff
+#print axioms CnLaw.Semantics.ThirdPartyPayment.allocation_iff
+#print axioms CnLaw.Semantics.ThirdPartyPayment.partial_payment
+#print axioms CnLaw.Semantics.ThirdPartyPayment.endpoints
+#print axioms CnLaw.Semantics.ThirdPartyPayment.exercise_iff

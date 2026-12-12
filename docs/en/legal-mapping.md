@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Who holds the claim after a third party pays?
+
+`CnLaw.Semantics.ThirdPartyPayment` covers both paragraphs of [Civil Code](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html) Article 524 (effective 1 January 2021) and Article 30 of the [SPC Interpretation on the General Provisions of the Contracts Book](https://www.court.gov.cn/zixun/xiangqing/419382.html) (Fa Shi [2023] No. 13). Under Article 69, civil cases must arise from legal facts after the Code took effect and still await final judgment after the Interpretation took effect on 5 December 2023. Cases already final before then are excluded even on application for retrial or an order for retrial. Temporal applicability and facts are assessed externally.
+
+The model covers one unpaid monetary debt due for payment. A court may recognize a legitimate interest, for example for a transferee of collateral under Article 30(1)(2). Recognition is required as input. Personal performance required by the nature of the debt, agreement or law excludes this route. Default transfer also requires creditor acceptance and no contrary agreement between debtor and payer.
+
+`allocate` counts only payment accepted and credited to this debt, in fen. Missing prerequisites, zero payment or payment above the debt yield `none` (outside scope, `none_iff`). `allocation_iff`, `partial_payment` and `endpoints` verify conservation of the original claim, acquisition equal to payment, two positive balances for partial payment, and the one-fen and full-payment boundaries.
+
+Article 30(2) protects the creditor independently of the calculation. Under `exercise_iff`, the amount sought must be positive and within payment, and an external assessment must find no prejudice to the creditor. These checks do not determine priority. Article 30(3) rights against other security providers are outside scope.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.
