@@ -3379,3 +3379,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Procedure Law arts. 205–206 and SPC Interpretation art. 355.
+#print axioms CnLaw.Semantics.MediationConfirmation.invited_iff
+#print axioms CnLaw.Semantics.MediationConfirmation.independent_iff
+#print axioms CnLaw.Semantics.MediationConfirmation.local_courts
+#print axioms CnLaw.Semantics.MediationConfirmation.level_exclusive
+#print axioms CnLaw.Semantics.MediationConfirmation.first_filing_controls
+#print axioms CnLaw.Semantics.MediationConfirmation.refusal_iff
+#print axioms CnLaw.Semantics.MediationConfirmation.review_iff
+#print axioms CnLaw.Semantics.MediationConfirmation.unmet_blocks
+#print axioms CnLaw.Semantics.MediationConfirmation.exclusion_both_stages
+#print axioms CnLaw.Semantics.MediationConfirmation.dismissal_iff
+#print axioms CnLaw.Semantics.MediationConfirmation.enforcement_iff
+#print axioms CnLaw.Semantics.MediationConfirmation.review_outcomes
+#print axioms CnLaw.Semantics.MediationConfirmation.day30_contrast

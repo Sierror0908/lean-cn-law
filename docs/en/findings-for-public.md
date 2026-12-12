@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Is both parties’ consent enough for judicial confirmation?
+
+A court invites a lawfully established organization to mediate an ordinary debt before litigation. On day 30 after the agreement takes effect, a joint application to that court can proceed to review if the other conditions hold. Change only the request to confirmation of the validity of a parent-child relationship and the court must refuse acceptance despite consent. Discovery after acceptance requires dismissal. The same applies to determinations of title to property or intellectual property. A promise to repay alone does not determine title.
+
+Civil Procedure Law arts. 205–206 and SPC Interpretation art. 355 distinguish application, review and enforcement. Day 31 falls outside the ordinary period, subject to separate assessment of special timing rules. Once the court confirms validity, refusal or incomplete performance by one party allows the other to seek enforcement. See `day30_contrast` and `enforcement_iff`. This checks a procedural boundary and makes no finding of a legislative defect.
