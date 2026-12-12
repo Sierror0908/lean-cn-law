@@ -3379,3 +3379,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+#print axioms CnLaw.Semantics.LicenseWithdrawal.authority_iff
+#print axioms CnLaw.Semantics.LicenseWithdrawal.no_public_need
+#print axioms CnLaw.Semantics.LicenseWithdrawal.outside_scope
+#print axioms CnLaw.Semantics.LicenseWithdrawal.unchanged_basis
+#print axioms CnLaw.Semantics.LicenseWithdrawal.changed_basis
+#print axioms CnLaw.Semantics.LicenseWithdrawal.compensation_iff
+#print axioms CnLaw.Semantics.LicenseWithdrawal.unused_no_duty
+#print axioms CnLaw.Semantics.LicenseWithdrawal.lawful_exercise
+#print axioms CnLaw.Semantics.LicenseWithdrawal.rule_repeal
