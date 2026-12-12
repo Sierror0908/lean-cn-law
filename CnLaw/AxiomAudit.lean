@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Company Law Art. 121(1)–(5)
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.provisions_live
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.constituted_iff
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.unavailable_iff
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.approved_iff
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.rejected_iff
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.tally_bounds
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.attendance_invariant
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.approval_requires_majority_present
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.employee_status_invariant
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.separate_majorities_insufficient
+#print axioms CnLaw.Semantics.CompanyLaw.AuditCommittee.four_member_boundary
