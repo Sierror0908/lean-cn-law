@@ -154,6 +154,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.performance_cutoffs
 #print axioms CnLaw.Semantics.CompanyLaw.subscription_cutoff
 #print axioms CnLaw.Semantics.CompanyLaw.review_thresholds_and_finding
+#print axioms CnLaw.Semantics.BankruptcyInterest.no_valuation_iff
+#print axioms CnLaw.Semantics.BankruptcyInterest.excluded
+#print axioms CnLaw.Semantics.BankruptcyInterest.day_increment
+#print axioms CnLaw.Semantics.BankruptcyInterest.principal_only
+#print axioms CnLaw.Semantics.BankruptcyInterest.valuation
+#print axioms CnLaw.Semantics.BankruptcyInterest.maturity
+#print axioms CnLaw.Semantics.BankruptcyInterest.delay_invariant
+#print axioms CnLaw.Semantics.BankruptcyInterest.acceptance_shift
+#print axioms CnLaw.Semantics.BankruptcyInterest.twenty_days
 #print axioms CnLaw.Semantics.InsolvencySetoff.after_acceptance_bars
 #print axioms CnLaw.Semantics.InsolvencySetoff.statutory_cause_exception
 #print axioms CnLaw.Semantics.InsolvencySetoff.older_cause_exception
@@ -166,6 +175,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.InsolvencySetoff.administrator_has_separate_procedure
 #print axioms CnLaw.Semantics.InsolvencySetoff.filing_boundary
 #print axioms CnLaw.Semantics.InsolvencySetoff.month_end_example
+
+#print axioms CnLaw.Semantics.BankruptcyContracts.both_paragraphs
+#print axioms CnLaw.Semantics.BankruptcyContracts.outside_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.invalid_cutoff
+#print axioms CnLaw.Semantics.BankruptcyContracts.missed_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.lapse_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.lapse_persists
+#print axioms CnLaw.Semantics.BankruptcyContracts.no_demand
+#print axioms CnLaw.Semantics.BankruptcyContracts.first_expiry
+#print axioms CnLaw.Semantics.BankruptcyContracts.day_29_to_30
+#print axioms CnLaw.Semantics.BankruptcyContracts.express_termination_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.security_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.late_act
+#print axioms CnLaw.Semantics.BankruptcyContracts.timely_performance
 
 #print axioms CnLaw.Semantics.Bankruptcy.investor_alternatives
 #print axioms CnLaw.Semantics.Bankruptcy.substantive_conditions_iff
@@ -427,6 +450,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.NonFullTimeWork.weekly_boundary
 #print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_boundary
 #print axioms CnLaw.Semantics.NonFullTimeWork.independent_checks_example
+
+-- Interim Provisions on Labor Dispatch, Art. 12(2)
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.gap_none_iff
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.gap_exact
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.meets_floor_iff
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.unpaid
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.one_fen_boundary
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.empty_iff
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.month_in_context
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.equal_totals_still_short
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.acceptance
 
 -- Labor dispatch ratio (Interim Provisions Arts. 4, 25 and 27)
 #print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_needs_counts
@@ -749,6 +783,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art24_none_iff
 #print axioms CnLaw.Semantics.Bankruptcy.art15_scope_iff
 
+-- Enterprise Bankruptcy Law, Articles 19–20.
+#print axioms CnLaw.Semantics.BankruptcyProcedure.taken_iff
+#print axioms CnLaw.Semantics.BankruptcyProcedure.property_after_accept
+#print axioms CnLaw.Semantics.BankruptcyProcedure.outside_iff
+#print axioms CnLaw.Semantics.BankruptcyProcedure.takeover_change_iff
+#print axioms CnLaw.Semantics.BankruptcyProcedure.dispute_after_accept
+
 -- Labor dispute judicial interpretations: bounded rule cases
 #print axioms CnLaw.Semantics.NoncompeteCompensation.national_fallback
 #print axioms CnLaw.Semantics.NoncompeteCompensation.national_valid_amount
@@ -1018,6 +1059,26 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art146_one_vote_boundary
 #print axioms CnLaw.Semantics.CompanyLaw.art146_pooling_counterexample
 
+-- Criminal Procedure Law, Arts. 288–290 and SPC Interpretation, Arts. 587 and 590
+#print axioms CnLaw.Semantics.CriminalReconciliation.eligibility_iff
+#print axioms CnLaw.Semantics.CriminalReconciliation.intentional_limit
+#print axioms CnLaw.Semantics.CriminalReconciliation.negligent_limit
+#print axioms CnLaw.Semantics.CriminalReconciliation.dereliction_excluded
+#print axioms CnLaw.Semantics.CriminalReconciliation.recent_blocks
+#print axioms CnLaw.Semantics.CriminalReconciliation.prepend_iff
+#print axioms CnLaw.Semantics.CriminalReconciliation.court_duties
+#print axioms CnLaw.Semantics.CriminalReconciliation.review_required
+#print axioms CnLaw.Semantics.CriminalReconciliation.draft_iff
+#print axioms CnLaw.Semantics.CriminalReconciliation.review_before_drafting
+#print axioms CnLaw.Semantics.CriminalReconciliation.refusal_blocks
+#print axioms CnLaw.Semantics.CriminalReconciliation.review_trigger
+#print axioms CnLaw.Semantics.CriminalReconciliation.review_results
+#print axioms CnLaw.Semantics.CriminalReconciliation.no_objection
+#print axioms CnLaw.Semantics.CriminalReconciliation.discretion_iff
+#print axioms CnLaw.Semantics.CriminalReconciliation.agreement_insufficient
+#print axioms CnLaw.Semantics.CriminalReconciliation.private_dispute_boundary
+#print axioms CnLaw.Semantics.CriminalReconciliation.seven_year_case
+
 -- Criminal Law (General Provisions) Art. 69 combined-punishment range
 #print axioms CnLaw.Semantics.CriminalLaw.art69_supported_iff
 #print axioms CnLaw.Semantics.CriminalLaw.art69_range_spec
@@ -1085,6 +1146,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.StatutoryDeposit.collection_iff
 #print axioms CnLaw.Semantics.StatutoryDeposit.state_destination_iff
 #print axioms CnLaw.Semantics.StatutoryDeposit.expiry_recovery_iff
+#print axioms CnLaw.Semantics.EnforcementLimitation.anchor_unspecified
+#print axioms CnLaw.Semantics.EnforcementLimitation.anchor_single
+#print axioms CnLaw.Semantics.EnforcementLimitation.anchor_le_iff
+#print axioms CnLaw.Semantics.EnforcementLimitation.earlier_dates
+#print axioms CnLaw.Semantics.EnforcementLimitation.earlier_head
+#print axioms CnLaw.Semantics.EnforcementLimitation.deadline_iff
+#print axioms CnLaw.Semantics.EnforcementLimitation.deadline_missing_iff
+#print axioms CnLaw.Semantics.EnforcementLimitation.unresolved_deadline
+#print axioms CnLaw.Semantics.EnforcementLimitation.filing_comparison
+#print axioms CnLaw.Semantics.EnforcementLimitation.on_last_day
+#print axioms CnLaw.Semantics.EnforcementLimitation.must_accept
+#print axioms CnLaw.Semantics.EnforcementLimitation.refusal_iff
+#print axioms CnLaw.Semantics.EnforcementLimitation.unresolved_review_iff
+#print axioms CnLaw.Semantics.EnforcementLimitation.after_deadline
+#print axioms CnLaw.Semantics.EnforcementLimitation.reversal_scope
+#print axioms CnLaw.Semantics.EnforcementLimitation.reversal_open
 #print axioms CnLaw.Semantics.CivilTimeLimits.after_cutoff_later
 #print axioms CnLaw.Semantics.CivilTimeLimits.cutoff_day_needs_clock
 #print axioms CnLaw.Semantics.StatutoryDeposit.waiver_recovery_iff
@@ -1327,6 +1404,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.MortgagePriority.unregistered_distribution_example
 #print axioms CnLaw.Semantics.MortgagePriority.fractional_fen_preserved
 
+-- 刑事诉讼法第 302–306 条：强制医疗
+#print axioms CnLaw.Semantics.CompulsoryMedical.eligible_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.no_future_danger_excludes
+#print axioms CnLaw.Semantics.CompulsoryMedical.personal_danger_boundary
+#print axioms CnLaw.Semantics.CompulsoryMedical.legal_aid_notice_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.deadline_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.duty_absent_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.appraisal_alone_insufficient
+#print axioms CnLaw.Semantics.CompulsoryMedical.report_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.application_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.application_independent
+#print axioms CnLaw.Semantics.CompulsoryMedical.release_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.assessment_only_triggers_report
+
 -- Beneficial Ownership Measures, Article 3
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
@@ -1372,6 +1463,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art587_no_applicable_penalty
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_art65_optimal_remedy_flip_concrete
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art586_art588_deposit_cap_and_topup_concrete
+
+-- Criminal Law, Articles 41, 44 and 47.
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.eligible_iff
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.eligible_nodup
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.conservation
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.remaining_antitone
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.additional_dates
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.same_dates
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.thresholds
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.zero_custody
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.zero_term
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.worked_examples
 
 #print axioms CnLaw.Semantics.CivilTimeLimits.deadline_limited_by_both
 #print axioms CnLaw.Semantics.CivilTimeLimits.five_year_cap_even_if_ground_learned_late
@@ -1868,6 +1971,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.either_exception_suffices
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.monetary_relief_unknown
+
+-- Consumer Rights Protection Law Art. 23(3).
+#print axioms CnLaw.Semantics.ConsumerDefect.operator_iff
+#print axioms CnLaw.Semantics.ConsumerDefect.filing_independent
+#print axioms CnLaw.Semantics.ConsumerDefect.excluded
+#print axioms CnLaw.Semantics.ConsumerDefect.incomplete
+#print axioms CnLaw.Semantics.ConsumerDefect.reversed_dates
+#print axioms CnLaw.Semantics.ConsumerDefect.late_discovery
+#print axioms CnLaw.Semantics.ConsumerDefect.cutoff
+#print axioms CnLaw.Semantics.ConsumerDefect.crossing_iff
 
 -- SPC prepaid consumption interpretation, Article 14.
 #print axioms CnLaw.Semantics.PrepaidRefund.scope_iff
@@ -2959,6 +3072,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.MedicalLeave.assess_confirmed_no_credit
 #print axioms CnLaw.Semantics.MedicalLeave.example_eight_and_two
 
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.follows_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.employee_never_optional
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.employee_negative_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.employee_pending_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.resident_permission_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.resident_negative_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.resident_pending_iff
+
 -- Integrated from PR #373
 #print axioms CnLaw.Generated.employee_pension_decision_numbering_ok
 #print axioms CnLaw.Generated.employee_pension_decision_increasing_ok
@@ -2969,6 +3090,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.monthlyStandard_zero_and_one_fen
 #print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.schedule_endpoints
 #print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.same_balance_examples
+
+-- Social Insurance Law, Article 30.
+#print axioms CnLaw.Semantics.MedicalAdvance.scope_iff
+#print axioms CnLaw.Semantics.MedicalAdvance.excluded
+#print axioms CnLaw.Semantics.MedicalAdvance.no_duplicate
+#print axioms CnLaw.Semantics.MedicalAdvance.self_payment_irrelevant
+#print axioms CnLaw.Semantics.MedicalAdvance.unpaid_branches
+#print axioms CnLaw.Semantics.MedicalAdvance.review_iff
+#print axioms CnLaw.Semantics.MedicalAdvance.advance_iff
+#print axioms CnLaw.Semantics.MedicalAdvance.zero_assessment
+#print axioms CnLaw.Semantics.MedicalAdvance.zero_and_one_fen
+#print axioms CnLaw.Semantics.MedicalAdvance.actual_boundary
+#print axioms CnLaw.Semantics.MedicalAdvance.demand_iff
+#print axioms CnLaw.Semantics.MedicalAdvance.after_payment
+#print axioms CnLaw.Semantics.MedicalAdvance.provisions_pinned
+#print axioms CnLaw.Semantics.MedicalAdvance.acceptance
 
 -- Integrated from PR #380
 #print axioms CnLaw.Generated.social_insurance_fund_advance_measures_numbering_ok
@@ -3032,6 +3169,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_qualified_years
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_unqualified_none
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_amounts_concrete
+
+-- 行政处罚当场决定与当场收缴
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.sources_live
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.deferred_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.fine_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.warning_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.no_collection
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.collection_deferred_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.art57_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.art51_collection_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.separation_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.small_fine
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.enforcement_exception
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.refusal_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.citizen_101
 
 -- 《行政处罚法》追责时效分档、一事不再罚款与从旧兼从轻（第 29、36、37 条）
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_two_year_discovery_cliff_concrete
@@ -3391,3 +3543,109 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Code arts. 766–767: factoring collections.
+#print axioms CnLaw.Semantics.FactoringSurplus.source_exists
+#print axioms CnLaw.Semantics.FactoringSurplus.rejected_iff
+#print axioms CnLaw.Semantics.FactoringSurplus.accepted_iff
+#print axioms CnLaw.Semantics.FactoringSurplus.recourse_split
+#print axioms CnLaw.Semantics.FactoringSurplus.nonrecourse_split
+#print axioms CnLaw.Semantics.FactoringSurplus.conservation
+#print axioms CnLaw.Semantics.FactoringSurplus.refund_positive_iff
+#print axioms CnLaw.Semantics.FactoringSurplus.refunds_differ_iff
+#print axioms CnLaw.Semantics.FactoringSurplus.at_or_below
+#print axioms CnLaw.Semantics.FactoringSurplus.zero_collection
+#print axioms CnLaw.Semantics.FactoringSurplus.one_fen_over
+#print axioms CnLaw.Semantics.NssfHandover.outside_iff
+#print axioms CnLaw.Semantics.NssfHandover.common_iff
+#print axioms CnLaw.Semantics.NssfHandover.manager_iff
+#print axioms CnLaw.Semantics.NssfHandover.custodian_iff
+#print axioms CnLaw.Semantics.NssfHandover.consent_changes_iff
+#print axioms CnLaw.Semantics.NssfHandover.no_consent
+#print axioms CnLaw.Semantics.NssfHandover.before_designation
+#print axioms CnLaw.Semantics.NssfHandover.retirement_iff
+#print axioms CnLaw.Semantics.NssfHandover.filing_pending_iff
+#print axioms CnLaw.Semantics.NssfHandover.transition
+#print axioms CnLaw.Semantics.NssfHandover.consent_transition
+#print axioms CnLaw.Semantics.NssfHandover.independent_change
+
+-- Enterprise Bankruptcy Law and SPC Interpretation II, Article 39.
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.sources
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.outside_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.deliver_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.transit_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.no_application_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.allow_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.refuse_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.one_fen_switch
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.carrier_example
+
+-- Civil Code Art. 1051 and Marriage and Family Interpretations I and II.
+#print axioms CnLaw.Semantics.MarriageInvalidity.code_paths
+#print axioms CnLaw.Semantics.MarriageInvalidity.none_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.defense_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.continuing_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.claim_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.age_remains_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.either_cause
+#print axioms CnLaw.Semantics.MarriageInvalidity.examples
+
+-- Company Law Art. 50 and Civil Code Art. 520(1).
+#print axioms CnLaw.Semantics.CompanyFormation.sources
+#print axioms CnLaw.Semantics.CompanyFormation.charter_positive
+#print axioms CnLaw.Semantics.CompanyFormation.property_positive
+#print axioms CnLaw.Semantics.CompanyFormation.pending_iff
+#print axioms CnLaw.Semantics.CompanyFormation.excluded
+#print axioms CnLaw.Semantics.CompanyFormation.joint_iff
+#print axioms CnLaw.Semantics.CompanyFormation.no_partner
+#print axioms CnLaw.Semantics.CompanyFormation.later_invariant
+#print axioms CnLaw.Semantics.CompanyFormation.credit_exact
+#print axioms CnLaw.Semantics.CompanyFormation.shared_balance
+#print axioms CnLaw.Semantics.CompanyFormation.formation_example
+
+-- 行政强制法第39、40条
+#print axioms CnLaw.Semantics.EnforcementSuspension.stay_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.party_conditions
+#print axioms CnLaw.Semantics.EnforcementSuspension.terminate_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.start_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.cease_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.time_alone_insufficient
+#print axioms CnLaw.Semantics.EnforcementSuspension.resume_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.remain_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.three_year_boundary
+#print axioms CnLaw.Semantics.EnforcementSuspension.restart_clock
+#print axioms CnLaw.Semantics.EnforcementSuspension.termination_final
+#print axioms CnLaw.Semantics.PatentLawfulSource.exempt_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.outside_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.unrequested
+#print axioms CnLaw.Semantics.PatentLawfulSource.exception_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.support_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.payment_changes_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.use_vs_resale
+
+-- Insurance Law art. 65 and SPC Interpretation IV art. 15
+#print axioms CnLaw.Semantics.LiabilityInsurance.unpaid_bar
+#print axioms CnLaw.Semantics.LiabilityInsurance.mayFindDelay_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.outside_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.duty_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.claim_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.unresolved_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.discretion
+#print axioms CnLaw.Semantics.LiabilityInsurance.claim_bounds
+#print axioms CnLaw.Semantics.LiabilityInsurance.one_fen_short
+#print axioms CnLaw.Semantics.LiabilityInsurance.full_claim_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.request_redirects
+
+-- Enterprise Bankruptcy Law, Arts. 62–63
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.quarter_invalid
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.quarter_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.below_quarter_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.split_claim
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.independent_ground
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.creditors_only
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.unresolved_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.meets_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible

@@ -934,6 +934,54 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a qualifying proposal make up for a day of missing notice?
+
+Creditors proposing a later meeting to the chair hold exactly RMB 1 million out of RMB 4 million. Splitting the same group's amount into RMB 400,000 and RMB 600,000 preserves eligibility. In ordinary proceedings, if even one known creditor gets only 14 days’ notice from the administrator, increasing the proponents’ claims cannot satisfy the 15-day requirement. Expedited proceedings with unanimous consent of known creditors to a shorter period are treated separately. The check does not decide the validity of resolutions. [Lean](../../CnLaw/Semantics/BankruptcyMeeting.lean)
+
+## How much can the injured third party claim from the liability insurer?
+
+An insured owes one injured party RMB 80,000. The risk falls within ordinary liability cover with a limit of RMB 50,000 and no deductible or other adjustment. While the insured has paid nothing, the insurer must withhold payment to the insured. If the insured requests direct payment, the insurer must pay RMB 50,000 to the injured party.
+
+Suppose the insured fails to perform and has yet to request direct payment when the injured party names the insurer as the sole defendant or names both the insurer and the insured as co-defendants. The court may find that the insured neglected to request payment. With that finding, the injured party may claim RMB 50,000 directly from the insurer. Filing alone does not compel the finding or shift the excess RMB 30,000 to the insurer.
+
+## Can a creditor apply three years after the first instalment fell due?
+
+If the first instalment fell due three years ago and the last one a year ago under the same effective instrument, only one year of the two-year period under Civil Procedure Law Art. 250 has elapsed. Even two years and one day after the final due date, with no suspension, interruption or extension and all other acceptance conditions met, the court must accept the first application. Under Art. 481 of the SPC Interpretation, refusal on limitation grounds requires the court to uphold the debtor’s objection. Acceptance alone does not determine the enforcement outcome.
+
+## Does absence of criminal responsibility alone require compulsory medical treatment?
+
+No. Suppose a lawful appraisal establishes that a person with mental illness bears no criminal responsibility. Their violence seriously endangered citizens’ personal safety and the social harm reached the criminal threshold. If there is no possibility of further harm to society, the conditions fail. If that risk remains unknown, eligibility remains unresolved. If the risk is established and the court finds all conditions met after examination, it must order treatment within one month.
+
+If a periodic assessment finds that the person is no longer dangerous and no longer needs compulsory treatment, the institution must promptly recommend release to the court that ordered treatment for approval. The person and close relatives may also apply directly. The institution must end treatment on the day it receives that court’s release order. See [Criminal Procedure Law arts. 302–306](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html) and [SPC interpretation arts. 630 and 645–647](https://www.court.gov.cn/zixun/xiangqing/286491.html).
+
+## LLC contribution shortfalls at formation
+
+A owed RMB 1 million at formation under the articles and paid RMB 600,000. A, B and C were the founding shareholders. D joined later. Under Article 50 of the Company Law, A, B and C share joint and several liability for a single RMB 400,000 shortfall. After B pays RMB 150,000 toward it, only RMB 250,000 remains recoverable in total. D incurs no liability under this provision merely by joining later. [Lean](../../CnLaw/Semantics/CompanyFormation.lean)
+
+## Can a seller reclaim goods after they reach the administrator?
+
+When the court accepts a bankruptcy petition concerning the buyer, the goods have been dispatched but the buyer has yet to receive them. The buyer has paid RMB 90,000 of RMB 100,000. The seller asks the carrier to return the goods in transit, but interception fails. The administrator must allow a renewed claim on arrival. If the seller first claims after arrival without any timely exercise, the administrator must refuse.
+
+Under this model, if the administrator pays the remaining RMB 10,000 and requests delivery before the claim is resolved, the seller must deliver or the administrator keeps the goods already received. A shortfall of even one fen leaves a timely claim intact despite the request. This check concerns reclamation in transit and makes no finding of legislative defect.
+
+## When does the outgoing National Social Security Fund manager step down?
+
+Under [Order No. 117](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm), Arts. 28, 29, 35, 36 and 59, from 1 January 2027, suppose the sole basis for replacing a domestic investment manager is the custodian’s well-founded view that replacement benefits the Fund. This ground requires Council consent. Even after consent, designation and complete filing, the outgoing manager waits until the successor takes up duties. Once the designated successor does so, the outgoing manager steps down and outstanding filings remain due. The same handover sequence applies to a change of custodian. [Rule verification](../../CnLaw/Semantics/NssfHandover.lean)
+
+## Can the parties reconcile when seven years is possible?
+
+A negligent offence other than dereliction of duty carrying a possible sentence of exactly seven years falls within Art. 288(1)(2) of the Criminal Procedure Law. Given sincere remorse, forgiveness obtained through compensation or similar means, a willing victim and no prior offences, the court must inform the parties they may reconcile independently if facts are clear and evidence sufficient. An intentional offence four years earlier bars both routes. Reconciliation requires review and even a valid agreement does not automatically end prosecution. [Rule verification](../../CnLaw/Semantics/CriminalReconciliation.lean) (`seven_year_case`, `agreement_insufficient`)
+
+## Ten days to maturity — does interest continue after acceptance?
+
+An ordinary unsecured monetary claim arose before acceptance and remains outstanding. Principal is CNY 100,000, interest is CNY 10 per day, 20 days have accrued and maturity is ten days away. Under Arts. 44 and 46 of the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (effective 1 June 2007), the claim is deemed due and interest stops when the court accepts the petition. This whole-day example excludes the acceptance day and leaves intraday timing open. The balance is **CNY 100,200**, with no extra CNY 10 that day.
+
+With acceptance fixed, later filing, declaration of bankruptcy or distribution cannot increase this balance. Recovery still depends on procedure and available assets. Under Art. 56, a creditor filing late before final distribution cannot reclaim missed distributions and bears the cost of reviewing and confirming the late claim.
+
+## Who gets the extra RMB 100,000 collected by a factor?
+
+Assume RMB 780,000 in financing principal and interest and RMB 20,000 in related fees. If the factor claims against the debtor and collects RMB 800,000, neither agreement leaves a surplus. At RMB 900,000, a factor with recourse must return RMB 100,000 to the receivables creditor. A factor without recourse need not return that sum. The two results first diverge one fen above RMB 800,000. Civil Code Articles 766 and 767 expressly draw this distinction. [FactoringSurplus](../../CnLaw/Semantics/FactoringSurplus.lean)
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
@@ -985,6 +1033,24 @@ An employee of A suffers a work-related accident injury while on secondment to B
 ## Must monthly and quarterly wages be settled together in Shenzhen?
 
 When employment is lawfully rescinded or ends lawfully, the employer must pay the outstanding monthly wage of CNY 8,000 in full in one payment within three working days of that event. A separate quarterly non-overtime wage balance of CNY 3,000 may be paid on the valid agreed date. Each component follows its own payment cycle regardless of amount. Quarterly assessment still requires monthly advances of at least the minimum wage. [Lean](../../CnLaw/Semantics/ShenzhenWagePayment.lean)
+
+## Basic medical insurance advances after a third-party tort
+
+For eligible domestic care after a non-work injury, the third party refuses to pay its entire CNY 3,000 share. With no other exclusions, procedures complete and the local assessment also CNY 3,000, the fund advances CNY 3,000 even if the patient paid upfront. After disbursement, with full liability established and the patient still uncompensated, the agency demands CNY 3,000 from the third party. Prior full payment by that party leaves no advance due. [Lean](../../CnLaw/Semantics/MedicalAdvance.lean)
+
+## Can an officer collect an RMB 101 fine on the spot?
+
+Under Articles 51, 53 and 67–70 of the [Administrative Penalty Law](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) (2021 revision, effective 15 July 2021), assume conclusive facts, a statutory basis, no overriding law and a lawful on-site decision. If later enforcement poses no difficulty and the regional exception in Article 69 does not apply, the decision may be made on site while neither the deciding agency nor its officers may collect the fine themselves. This holds for fines above RMB 100 up to and including RMB 200 for citizens or RMB 3,000 for legal persons and other organizations (`separation_iff`).
+
+A citizen fined RMB 101 on site normally pays at a designated bank or electronically within fifteen days of receiving the written decision. If later enforcement would be difficult without immediate collection, the officer may collect on site (`citizen_101`) and must issue the prescribed special receipt. Without it the party may refuse payment on site. The fine remains due. These distinct powers reflect the separation of decision and collection.
+
+## Can an administrator wait out the two months after the reply period expires?
+
+Consider an ordinary contract formed before acceptance of the bankruptcy petition, with performance outstanding on both sides. The administrator remains silent and no extension applies. At the close of day 30 after receipt of a demand, 20 days remain on the two-month notice period. Neither period has expired at the close of day 29. At the day 30 cutoff, failure to reply results in deemed termination. A later demand likewise cannot extend the notice period. After timely notice of an election to continue, the counterparty must perform and may demand security. Established failure to furnish requested security also entails deemed termination. [Enterprise Bankruptcy Law, Art. 18](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) · [Lean](../../CnLaw/Semantics/BankruptcyContracts.lean)
+
+## What does 61 days in custody count for?
+
+Suppose the confirmed term is 120 days and 61 distinct days qualify for credit before execution. For public surveillance, 60 days already cover the term. The extra day brings the converted total to 122 days, leaving zero to serve and two sentence days to check. For criminal detention, 61 days count and 59 remain. This checks the arithmetic under [Criminal Law Articles 41, 44 and 47](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7). The excess alone establishes no defect or unlawful custody. [Lean model](../../CnLaw/Semantics/CriminalCustodyCredit.lean)
 
 ## When must previously deducted input tax be transferred out?
 
@@ -1065,6 +1131,12 @@ In a separate example, two insurers cover the same property, interest and event.
 When a court dismisses the administrator’s action challenging a creditor-initiated set-off, it takes effect from receipt of the creditor’s notice. An administrator-initiated set-off requires a benefit to the debtor’s estate and has its own procedure. [Legal source](../../corpus/bankruptcy_interp2.md) · [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)
 
 ## Stage III (v0.3) rule checks
+
+### Whose argument fails when circumstances change before filing?
+
+Suppose a bigamous marriage was registered on 1 March 2025. The defendant divorced the prior spouse the next day and was sued on 1 September. Under Article 1 of Marriage and Family Interpretation II, the court rejects the defense that the later marriage became valid on 2 March. The same applies if the prior spouse died instead.
+
+Now suppose age was the sole ground at registration. One party reached marriageable age on 1 April and the other on 1 September. The ground remains for a filing on 31 August. For a filing on 1 September, the court rejects the invalidity claim under Article 10 of Interpretation I. The [rule check](../../CnLaw/Semantics/MarriageInvalidity.lean) leaves the overall judgment open.
 
 ### Economic layoff headcount threshold
 
@@ -1162,6 +1234,10 @@ A Shenzhen appellate court upheld a conviction for refusing to pay wages and gra
 
 The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Supreme People's Court Compensation Committee kept the award for loss of liberty and raised the mental-distress award to RMB 1.2 million. It applied the interpretation effective on 1 April 2021 and considered the conviction, detention and mental harm. The Lean replay checks the transition for the pending case, the grounds for exceeding the ordinary 50% benchmark, and the amount recorded in the decision as separate facts. [SPC case 1](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [Issue #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [Sources and model](legal-mapping.md#ordinary-benchmarks-and-exceptions-for-mental-distress-awards)
 
+## Must a refrigerator buyer sue within six months?
+
+Under Article 23(3) of the Consumer Rights Protection Law, the six-month test turns on the discovery date. A consumer receives a refrigerator from a trader for household use on 10 January 2025. The parties dispute an alleged defect. Assuming no extension, the period ends on 10 July. If the consumer discovers the problem on 20 May and sues on 20 August, the trader still bears the burden of proof concerning the defect. Discovery on 20 July falls outside the period. Article 23(3) then leaves the burden unallocated and creates no presumption that the refrigerator was sound. Limitation periods are a separate question.
+
 ## Consumer-fraud additional compensation (phase 3)
 
 Once Art. 55(1) applies, additional compensation is the greater of triple the price/service fee and RMB 500. Prices of RMB 166.66 and RMB 166.67 produce RMB 500 and RMB 500.01; the amount never decreases with price. Regulations Art. 49 limits its material-defect exception to claims based solely on that defect, with both unaffected quality and no misdirection, and separately excludes established abusive extraction/extortion. Special laws require a separate regime. Fraud, request and the statutory base are external determinations; missing evidence stays unresolved. Refunds are separate. This is rule verification, with no new defect finding or amendment proposal. [Scope, editions and proofs](legal-mapping.md#consumer-fraud-triple-additional-compensation-and-the-rmb-500-floor-phase-3).
@@ -1205,6 +1281,10 @@ In the hypothetical 75-day delay, the same 27 March declaration has opposite out
 ## Labor Dispatch 10% Cap
 
 This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)
+
+## Monthly pay after a dispatched worker returns
+
+Suppose the contract continues and the worker has no work for two full months after return. The local minimum is RMB 2,500 each month. The dispatch agency pays RMB 2,400 for the first month and RMB 2,600 for the second. The average meets the minimum, yet Article 12(2) of the Interim Provisions on Labor Dispatch calls for monthly payment. The first month is RMB 100 short and the second has no shortfall. Any amount verified as back pay for the first month belongs in that month’s calculation. This checks the existing rule.
 
 ## Construction Interpretation (II), Article 10: recalculating the price in Typical Case 3
 
@@ -1338,6 +1418,10 @@ This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] N
 
 Rule verification. With the schedule confirmed to apply and the same RMB 139,000 balance, approved age 60 yields a divisor of 139 months and RMB 1,000 per month. Approved age 62 yields a divisor of 125 months and RMB 1,112 per month. The number of months is a divisor, not the payment duration. [Provisions, proofs and scope](legal-mapping.md#employee-personal-account-pension-payment-months)
 
+## Can residents transfer medical insurance without moving household registration?
+
+Under [Article 13(1)–(2) of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (effective 1 December 2023), residents enrolled in the scheme who move their habitual residence from pooling area A to B while keeping household registration unchanged may transfer their insurance relationship under applicable rules. A short business trip that changes neither fact does not trigger paragraph 2. For employees taking up work across pooling areas, the employee insurance relationship transfers with them. Processing dates are a separate question in both cases. [Rule check](../../CnLaw/Semantics/MedicalInsuranceTransfer.lean)
+
 ## Breastfeeding work schedules and time
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
@@ -1358,3 +1442,17 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What continues when the administrator takes over the property?
+
+When the court accepts a bankruptcy application, assume that one account of the debtor is already frozen as a civil preservation measure, an enforcement proceeding against the debtor’s property is pending and an ordinary arbitration concerning the debtor is underway. Under Articles 19 and 20 of the Enterprise Bankruptcy Law, the freeze must be lifted and both proceedings suspended. If the administrator takes over the debtor’s property the next day, arbitration continues. Enforcement remains suspended and takeover alone does not reinstate the freeze. The next day is illustrative. Appointment alone does not establish takeover.
+
+The same continuation rule covers pending civil actions concerning the debtor where no special rule applies. This check addresses legal duties. The actual release date and any separate grounds for reinstatement require further facts.
+
+## What happens after three years of suspended administrative enforcement?
+
+Under Arts. 39–40 of the Administrative Compulsion Law, assume no ground for termination, no obvious social harm and confirmed inability to comply. Suspension continues after 35 full months. After 36 months without resumption, enforcement ceases. If capacity returns in month 35 and all other grounds for suspension have lapsed, the authority must resume. Temporary inability alone is insufficient for cessation even at 36 months. Revocation of the underlying decision terminates the proceeding, so later recovery cannot restart it. This [rule boundary check](legal-mapping.md#suspension-and-termination-of-administrative-enforcement) makes no finding of legislative defect.
+
+## May a business keep using or resell infringing equipment?
+
+A business buys equipment through ordinary commercial channels for its operations. It neither knew nor should have known that the equipment infringed a patent and was made and sold without the patentee’s permission. It proves lawful source and payment of reasonable consideration. Article 77 of the Patent Law exempts use, offers for sale and sales from damages. Under Article 25 of Patent Infringement Interpretation II, the court declines the right holder’s request to stop use but should grant requests to stop offers for sale or sales. If the business proves source but cannot prove payment of reasonable consideration, all else equal, the court should also grant the request to stop use. This check covers only these two rules. Public interest discretion and other issues require separate assessment.

@@ -56,6 +56,13 @@ private def showEmployeePensionPaymentMonths : IO Unit := do
       | throw (IO.userError "职工个人账户养老金算例应命中计发月数表")
     IO.println s!"    - 账户储存额 139,000 元，已核定 {years} 周岁：计发月数 {r.paymentMonths}，月标准 {formatExactFen r.balanceFen r.paymentMonths}。"
 
+open CnLaw.Semantics.DispatchMonthlyPay in
+private def showDispatchPay : IO Unit := do
+  let some [some first, some second] := checkMonths [confirmed 250000 240000, confirmed 250000 260000]
+    | throw (IO.userError "派遣退回整月算例未能核算")
+  IO.println "《劳务派遣暂行规定》第12条第2款：退回后合同存续、整月无工作"
+  IO.println s!"    - 每月标准 2500 元，分月实付 2400、2600 元，首月差额 {formatFen first}，次月差额 {formatFen second}"
+
 open CnLaw.Semantics.LaborDispatchRatio in
 private def showDispatchRatio : IO Unit := do
   let atCap : Counts := ⟨90, 10, 0, 0⟩
@@ -286,6 +293,7 @@ private def showCivilDemos : IO Unit := do
 
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
+  CnLaw.Semantics.MedicalAdvance.demoOutput
   IO.println ""
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
@@ -759,6 +767,7 @@ def main : IO Unit := do
 
   showEmployeePensionPaymentMonths
   showDispatchRatio
+  showDispatchPay
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"

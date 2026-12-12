@@ -92,7 +92,19 @@
           <li><a href="#sec-41">Enterprise annuity make-up contributions under Article 16</a></li>
           <li><a href="#sec-42">Domestic work injury insurance during an overseas posting</a></li>
           <li><a href="#sec-43">Work injury insurance during secondment (issue #590)</a></li>
-          <li><a href="#sec-44">Seven-day prepaid refunds (issue #1178)</a></li>
+          <li><a href="#sec-44">Basic medical insurance advances after a third-party tort</a></li>
+          <li><a href="#sec-45">Monthly pay after return to a dispatch agency</a></li>
+          <li><a href="#sec-46">On-the-spot administrative decisions and fine collection</a></li>
+          <li><a href="#sec-47">Bankruptcy acceptance and takeover of property</a></li>
+          <li><a href="#sec-48">Domestic mandates of the National Social Security Fund (Order No. 117)</a></li>
+          <li><a href="#sec-49">Changes after registration in bigamy and marriageable age cases</a></li>
+          <li><a href="#sec-50">LLC contribution shortfalls at formation</a></li>
+          <li><a href="#sec-51">Phase 3 · Suspension, resumption and termination of administrative enforcement</a></li>
+          <li><a href="#sec-52">Lawful source of patent-infringing products</a></li>
+          <li><a href="#sec-53">Compulsory medical treatment and release</a></li>
+          <li><a href="#sec-54">Burden of proof for disputed defects in durable goods and covered services</a></li>
+          <li><a href="#sec-55">Direct claims under liability insurance</a></li>
+          <li><a href="#sec-56">Seven-day prepaid refunds (issue #1178)</a></li>
       </ul>
     </aside>
 
@@ -230,7 +242,31 @@
 <p>Checked the full text of Article 44 against the Ministry of Justice database. The proofs cover both domestic outcomes, exclusions, cases requiring review and the 18-month example. This is rule verification without a defect finding. <a href="https://github.com/lean-cn-law/lean-cn-law/issues/584" target="_blank" rel="noopener">Issue #584</a></p>
 <h2 id="sec-43">Work injury insurance during secondment (<a href="https://github.com/lean-cn-law/lean-cn-law/issues/590" target="_blank" rel="noopener">issue #590</a>)</h2>
 <p>All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.</p>
-<h2 id="sec-44">Seven-day prepaid refunds (<a href="https://github.com/lean-cn-law/lean-cn-law/issues/1178" target="_blank" rel="noopener">issue #1178</a>)</h2>
+<h2 id="sec-44">Basic medical insurance advances after a third-party tort</h2>
+<p>Article 30 rule check covering third-party payment, self-payment, actual disbursement and the alternative refund and recovery routes. No new defect classification. <a href="https://github.com/lean-cn-law/lean-cn-law/issues/649" target="_blank" rel="noopener">#649</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/MedicalAdvance.lean" target="_blank" rel="noopener">Lean</a></p>
+<h2 id="sec-45">Monthly pay after return to a dispatch agency</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/674" target="_blank" rel="noopener">Issue #674</a> checks Article 12(2) of the Interim Provisions on Labor Dispatch. <code>DispatchMonthlyPay.equal_totals_still_short</code> proves that matching totals can conceal a monthly shortfall even when the minimum changes. No change to registered findings.</p>
+<h2 id="sec-46">On-the-spot administrative decisions and fine collection</h2>
+<p>An independent read-only review compared Articles 51, 53, 57 and 67–70 of the Administrative Penalty Law (2021 revision) with the official text and repository corpus. It checked the bilingual documentation, generated pages and axiom dependencies of all 13 theorems. Nine additional checks per party type covered the RMB 100 threshold, each decision ceiling and one fen above it, the actual procedure, the collector and the regional exception. All passed. The review confirmed that the model distinguishes authority to decide from authority to collect.</p>
+<h2 id="sec-47">Bankruptcy acceptance and takeover of property</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/861" target="_blank" rel="noopener">Issue #861</a> checks Articles 19–20 of the Enterprise Bankruptcy Law against Articles 5–8 and 21–23 of SPC Bankruptcy Interpretation II. The same freeze, enforcement proceeding and arbitration are evaluated at both stages. The check distinguishes existing and new preservation measures and excludes special suits and independent grounds for reinstatement. It makes no defect finding.</p>
+<h2 id="sec-48">Domestic mandates of the National Social Security Fund (Order No. 117)</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/916" target="_blank" rel="noopener">Issue #916</a> covers Arts. 28, 29, 35, 36 and 59. Following independent review, the mapping distinguishes the date on the order from its online publication date and clarifies that item 3 of each of Arts. 28 and 35 supplies an independent ground. The model separates grounds for departure, assumption of duties and filing. No new defect is classified.</p>
+<h2 id="sec-49">Changes after registration in bigamy and marriageable age cases</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/949" target="_blank" rel="noopener">Issue #949</a> checks Civil Code Article 1051, Article 10 of Marriage and Family Interpretation I and Article 1 of Interpretation II. The model separates the defense of subsequent validity from the invalidity claim and checks single grounds, attainment of age on filing and the timing of termination of the prior marriage. No new defect is asserted.</p>
+<h2 id="sec-50">LLC contribution shortfalls at formation</h2>
+<p>Article 50 rule check. The model fixes membership at formation, distinguishes unresolved significance from a negative finding, and caps total recovery across all payment sequences. The example checks the same balance after another founder pays. No defect is asserted. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CompanyFormation.lean" target="_blank" rel="noopener">Lean</a></p>
+<h2 id="sec-51">Phase 3 · Suspension, resumption and termination of administrative enforcement</h2>
+<p>An independent review checked Arts. 39–40 of the Administrative Compulsion Law against 11 public theorems and their audit entries, the 35- and 36-month boundary, the effect of any number of reviews after termination and the bilingual pages. The revised wording makes suspension mandatory on any qualifying ground and distinguishes the end of a legal person’s or other organization’s existence under Art. 40(2) from dissolution.</p>
+<h2 id="sec-52">Lawful source of patent-infringing products</h2>
+<p>Independent review covered Article 77 of the Patent Law, Articles 25 and 26 of Patent Infringement Interpretation II and Article 4 of the provisions on evidence in civil IP litigation. All seven universal theorems have matching axiom audits. The review confirmed that a business’s own use and resale require separate assessments. Proof of payment of reasonable consideration affects only the request to stop use. No correction to the conclusions was needed.</p>
+<h2 id="sec-53">Compulsory medical treatment and release</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/980" target="_blank" rel="noopener">#980</a> checks Criminal Procedure Law arts. 302–306 against Fa Shi [2021] No. 1, arts. 630, 637–639 and 645–647. The model checks the criminal threshold and future risk separately and distinguishes institutional recommendations and applications by the person or close relatives from release orders issued by the original court. No defect is claimed.</p>
+<h2 id="sec-54">Burden of proof for disputed defects in durable goods and covered services</h2>
+<p>The independent read-only review for <a href="https://github.com/lean-cn-law/lean-cn-law/issues/1010" target="_blank" rel="noopener">issue #1010</a> checked Arts. 2, 23 and 62 of the Consumer Rights Protection Law, the Civil Code period rules, eight theorems and their audit entries, bilingual notes and rendered pages. Review prompted clearer identification of the statutory basis in the example and the assumption for same-day discovery after acceptance. Late discovery only excludes this allocation. No legislative defect is claimed.</p>
+<h2 id="sec-55">Direct claims under liability insurance</h2>
+<p>The independent review for <a href="https://github.com/lean-cn-law/lean-cn-law/issues/987" target="_blank" rel="noopener">issue #987</a> checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.</p>
+<h2 id="sec-56">Seven-day prepaid refunds (<a href="https://github.com/lean-cn-law/lean-cn-law/issues/1178" target="_blank" rel="noopener">issue #1178</a>)</h2>
 <p>Checked Articles 1, 14, 26 and 27 of SPC Fa Shi [2025] No. 4 for both sources of prior receipt at signing, the period from payment and more favourable terms. This rule check makes no defect finding.</p>
     </article>
   </main>

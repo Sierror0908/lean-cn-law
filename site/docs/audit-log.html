@@ -92,7 +92,19 @@
           <li><a href="#sec-41">《企业年金办法》第 16 条补缴上限</a></li>
           <li><a href="#sec-42">派遣出境工作时，国内工伤保险关系是否中止</a></li>
           <li><a href="#sec-43">借调期间的工伤保险责任（议题 #590）</a></li>
-          <li><a href="#sec-44">预付式消费七日退款（议题 #1178）</a></li>
+          <li><a href="#sec-44">非工伤第三人侵权医疗费的医保先行支付与追偿</a></li>
+          <li><a href="#sec-45">派遣退回后无工作期间的按月报酬</a></li>
+          <li><a href="#sec-46">行政处罚当场决定与当场收缴</a></li>
+          <li><a href="#sec-47">破产受理与接管财产</a></li>
+          <li><a href="#sec-48">全国社保基金境内投资的退任交接（第117号令）</a></li>
+          <li><a href="#sec-49">重婚与未达婚龄的事后变化</a></li>
+          <li><a href="#sec-50">有限责任公司设立时的出资缺口</a></li>
+          <li><a href="#sec-51">第三阶段 · 行政强制执行中止、恢复与终结</a></li>
+          <li><a href="#sec-52">专利侵权产品的合法来源抗辩</a></li>
+          <li><a href="#sec-53">强制医疗的决定与解除</a></li>
+          <li><a href="#sec-54">耐用商品等瑕疵争议的举证责任</a></li>
+          <li><a href="#sec-55">责任保险中第三者直索的条件</a></li>
+          <li><a href="#sec-56">预付式消费七日退款（议题 #1178）</a></li>
       </ul>
     </aside>
 
@@ -230,7 +242,31 @@
 <p>对照司法部行政法规库核对《工伤保险条例》第44条全文。证明覆盖中止、不中止、范围外和待复核四种结果，并核验出境18个月的算例。本项为规则核验，未认定立法缺陷。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/584" target="_blank" rel="noopener">Issue #584</a></p>
 <h2 id="sec-43">借调期间的工伤保险责任（<a href="https://github.com/lean-cn-law/lean-cn-law/issues/590" target="_blank" rel="noopener">议题 #590</a>）</h2>
 <p>核对《工伤保险条例》第43条四款，锁定节录正文摘要。第3款模型分别核验借调期间、工伤事故伤害与单位间补偿约定，覆盖前提否定和待查分支。此项为规则核验，未新增缺陷或修法建议。</p>
-<h2 id="sec-44">预付式消费七日退款（<a href="https://github.com/lean-cn-law/lean-cn-law/issues/1178" target="_blank" rel="noopener">议题 #1178</a>）</h2>
+<h2 id="sec-44">非工伤第三人侵权医疗费的医保先行支付与追偿</h2>
+<p>第 30 条规则核验，区分第三人付款、个人垫付、基金实付以及个人退还与向第三人追偿两条路径。未新增缺陷定性。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/649" target="_blank" rel="noopener">#649</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/MedicalAdvance.lean" target="_blank" rel="noopener">Lean</a></p>
+<h2 id="sec-45">派遣退回后无工作期间的按月报酬</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/674" target="_blank" rel="noopener">议题 #674</a> 核验《劳务派遣暂行规定》第 12 条第 2 款。<code>DispatchMonthlyPay.equal_totals_still_short</code> 证明即使月标准发生变化，两月合计达标仍可能掩盖单月短付。既有发现定性不变。</p>
+<h2 id="sec-46">行政处罚当场决定与当场收缴</h2>
+<p>独立只读审查对照《行政处罚法》（2021 年修订）第五十一、五十三、五十七、六十七至七十条的官方文本和库内语料，复核双语说明、生成页面及 13 条定理的公理依赖。另对公民、法人或其他组织各作 9 项检查，覆盖百元线、决定上限及超出一分、实际程序、收缴主体和地区例外，均通过。核验确认模型区分了决定权限与收缴权限。</p>
+<h2 id="sec-47">破产受理与接管财产</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/861" target="_blank" rel="noopener">议题 #861</a> 核对《企业破产法》第十九、二十条及《破产法规定（二）》第五至八、二十一至二十三条。以同一组冻结、执行和仲裁复算两阶段结果，区分既有保全和新保全，排除特别诉讼和独立恢复事由。仅核验程序规则。</p>
+<h2 id="sec-48">全国社保基金境内投资的退任交接（第117号令）</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/916" target="_blank" rel="noopener">议题 #916</a> 核对第28、29、35、36、59条。独立初审后，条文映射区分令文落款与网站发布日期，并明确两条第（三）项各自构成独立事由。模型分开核验退任事由、继任履职与备案，不新增漏洞定性。</p>
+<h2 id="sec-49">重婚与未达婚龄的事后变化</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/949" target="_blank" rel="noopener">议题 #949</a> 核对民法典第1051条、婚姻家庭编解释（一）第10条与解释（二）第1条。分别核验后婚转为有效的抗辩和确认无效请求，覆盖单一事由、起诉日达龄及前婚终止时序。未新增漏洞认定。</p>
+<h2 id="sec-50">有限责任公司设立时的出资缺口</h2>
+<p>《公司法》第五十条规则核验。按设立时身份锁定责任人，区分显著性待认定与已否定，证明任意付款序列的累计受偿上限。算例核对其他设立股东清偿后各方共用的余额。未新增缺陷定性。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CompanyFormation.lean" target="_blank" rel="noopener">Lean</a></p>
+<h2 id="sec-51">第三阶段 · 行政强制执行中止、恢复与终结</h2>
+<p>独立审查对照《行政强制法》第 39、40 条，核查了 11 条公开定理及其公理审计登记、连续中止 35 与 36 个月的分界、终结后任意次复查的效果和双语页面。按初审意见，中文明确任一中止事由成立即中止执行，英文明确第 40 条第 2 项指法人或其他组织终止，避免与解散混淆。</p>
+<h2 id="sec-52">专利侵权产品的合法来源抗辩</h2>
+<p>独立复核了专利法第七十七条、专利侵权解释（二）第二十五、二十六条及知识产权民事诉讼证据规定第四条。七条全称定理与公理审计逐项对应。复核确认同一企业自用与转售应分别判断，已付合理对价的举证只影响针对使用行为的停止请求。未发现需要修订的规则结论。</p>
+<h2 id="sec-53">强制医疗的决定与解除</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/980" target="_blank" rel="noopener">#980</a> 对照刑事诉讼法第 302–306 条和法释〔2021〕1号第 630、637–639、645–647 条。分别核验犯罪程度与继续危害可能，区分机构意见、本人或近亲属申请和原决定法院的解除决定。仅核验现行规则，不新增缺陷。</p>
+<h2 id="sec-54">耐用商品等瑕疵争议的举证责任</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/1010" target="_blank" rel="noopener">第 1010 号议题</a>的独立只读审查核对了《消费者权益保护法》第二条、第二十三条及第六十二条、民法典期间规则、八项定理与公理审计登记、双语说明及生成页面。按审查建议补明案例法源和接受后同日发现的建模前提。逾期只排除本款的举证分配，未新增漏洞认定。</p>
+<h2 id="sec-55">责任保险中第三者直索的条件</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/987" target="_blank" rel="noopener">议题 #987</a> 的独立审查核对了《保险法》第十八条第四款、第六十五条及保险法解释（四）第十四、十五、二十一条。复核意见促使英文算例明确共同被告的身份，双语映射补明全额直索定理以符合第十五条条件且法院据此认定怠于请求为前提。</p>
+<h2 id="sec-56">预付式消费七日退款（<a href="https://github.com/lean-cn-law/lean-cn-law/issues/1178" target="_blank" rel="noopener">议题 #1178</a>）</h2>
 <p>对照最高法法释〔2025〕4号第1、14、26、27条，分别核验订约时的两种既往来源、付款后的请求期限和优待约定。仅核验规则，不认定漏洞。</p>
     </article>
   </main>

@@ -308,6 +308,54 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
 
+## Basic medical insurance advances after a third-party tort
+
+Article 30 rule check covering third-party payment, self-payment, actual disbursement and the alternative refund and recovery routes. No new defect classification. [#649](https://github.com/lean-cn-law/lean-cn-law/issues/649) · [Lean](../../CnLaw/Semantics/MedicalAdvance.lean)
+
+## Monthly pay after return to a dispatch agency
+
+[Issue #674](https://github.com/lean-cn-law/lean-cn-law/issues/674) checks Article 12(2) of the Interim Provisions on Labor Dispatch. `DispatchMonthlyPay.equal_totals_still_short` proves that matching totals can conceal a monthly shortfall even when the minimum changes. No change to registered findings.
+
+## On-the-spot administrative decisions and fine collection
+
+An independent read-only review compared Articles 51, 53, 57 and 67–70 of the Administrative Penalty Law (2021 revision) with the official text and repository corpus. It checked the bilingual documentation, generated pages and axiom dependencies of all 13 theorems. Nine additional checks per party type covered the RMB 100 threshold, each decision ceiling and one fen above it, the actual procedure, the collector and the regional exception. All passed. The review confirmed that the model distinguishes authority to decide from authority to collect.
+
+## Bankruptcy acceptance and takeover of property
+
+[Issue #861](https://github.com/lean-cn-law/lean-cn-law/issues/861) checks Articles 19–20 of the Enterprise Bankruptcy Law against Articles 5–8 and 21–23 of SPC Bankruptcy Interpretation II. The same freeze, enforcement proceeding and arbitration are evaluated at both stages. The check distinguishes existing and new preservation measures and excludes special suits and independent grounds for reinstatement. It makes no defect finding.
+
+## Domestic mandates of the National Social Security Fund (Order No. 117)
+
+[Issue #916](https://github.com/lean-cn-law/lean-cn-law/issues/916) covers Arts. 28, 29, 35, 36 and 59. Following independent review, the mapping distinguishes the date on the order from its online publication date and clarifies that item 3 of each of Arts. 28 and 35 supplies an independent ground. The model separates grounds for departure, assumption of duties and filing. No new defect is classified.
+
+## Changes after registration in bigamy and marriageable age cases
+
+[Issue #949](https://github.com/lean-cn-law/lean-cn-law/issues/949) checks Civil Code Article 1051, Article 10 of Marriage and Family Interpretation I and Article 1 of Interpretation II. The model separates the defense of subsequent validity from the invalidity claim and checks single grounds, attainment of age on filing and the timing of termination of the prior marriage. No new defect is asserted.
+
+## LLC contribution shortfalls at formation
+
+Article 50 rule check. The model fixes membership at formation, distinguishes unresolved significance from a negative finding, and caps total recovery across all payment sequences. The example checks the same balance after another founder pays. No defect is asserted. [Lean](../../CnLaw/Semantics/CompanyFormation.lean)
+
+## Phase 3 · Suspension, resumption and termination of administrative enforcement
+
+An independent review checked Arts. 39–40 of the Administrative Compulsion Law against 11 public theorems and their audit entries, the 35- and 36-month boundary, the effect of any number of reviews after termination and the bilingual pages. The revised wording makes suspension mandatory on any qualifying ground and distinguishes the end of a legal person’s or other organization’s existence under Art. 40(2) from dissolution.
+
+## Lawful source of patent-infringing products
+
+Independent review covered Article 77 of the Patent Law, Articles 25 and 26 of Patent Infringement Interpretation II and Article 4 of the provisions on evidence in civil IP litigation. All seven universal theorems have matching axiom audits. The review confirmed that a business’s own use and resale require separate assessments. Proof of payment of reasonable consideration affects only the request to stop use. No correction to the conclusions was needed.
+
+## Compulsory medical treatment and release
+
+[#980](https://github.com/lean-cn-law/lean-cn-law/issues/980) checks Criminal Procedure Law arts. 302–306 against Fa Shi [2021] No. 1, arts. 630, 637–639 and 645–647. The model checks the criminal threshold and future risk separately and distinguishes institutional recommendations and applications by the person or close relatives from release orders issued by the original court. No defect is claimed.
+
+## Burden of proof for disputed defects in durable goods and covered services
+
+The independent read-only review for [issue #1010](https://github.com/lean-cn-law/lean-cn-law/issues/1010) checked Arts. 2, 23 and 62 of the Consumer Rights Protection Law, the Civil Code period rules, eight theorems and their audit entries, bilingual notes and rendered pages. Review prompted clearer identification of the statutory basis in the example and the assumption for same-day discovery after acceptance. Late discovery only excludes this allocation. No legislative defect is claimed.
+
+## Direct claims under liability insurance
+
+The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-law/issues/987) checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.
+
 ## Seven-day prepaid refunds ([issue #1178](https://github.com/lean-cn-law/lean-cn-law/issues/1178))
 
 Checked Articles 1, 14, 26 and 27 of SPC Fa Shi [2025] No. 4 for both sources of prior receipt at signing, the period from payment and more favourable terms. This rule check makes no defect finding.
