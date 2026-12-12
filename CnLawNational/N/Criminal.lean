@@ -6,7 +6,7 @@ import CnLawNational.N.Criminal.S003
 import CnLawNational.N.Criminal.S004
 
 /-!
-# CnLawNational.N.Criminal — 刑法部门 Layer-2 规范语义层汇总（4 部法律，1200 款，1392 条规范）
+# CnLawNational.N.Criminal — 刑法部门 Layer-2 规范语义层汇总（4 部法律，1201 款，1393 条规范）
 -/
 
 namespace CnLawNational.N.Criminal
@@ -18,11 +18,11 @@ def deptItems : Nat :=
 def deptNorms : Nat :=
   normCount CnLawNational.N.Criminal.S001.items + normCount CnLawNational.N.Criminal.S002.items + normCount CnLawNational.N.Criminal.S003.items + normCount CnLawNational.N.Criminal.S004.items
 
-theorem total_items : deptItems = 1200 := by
+theorem total_items : deptItems = 1201 := by
   unfold deptItems
   simp only [CnLawNational.N.Criminal.S001.item_count, CnLawNational.N.Criminal.S002.item_count, CnLawNational.N.Criminal.S003.item_count, CnLawNational.N.Criminal.S004.item_count]
 
-theorem total_norms : deptNorms = 1392 := by
+theorem total_norms : deptNorms = 1393 := by
   unfold deptNorms
   simp only [CnLawNational.N.Criminal.S001.norm_count, CnLawNational.N.Criminal.S002.norm_count, CnLawNational.N.Criminal.S003.norm_count, CnLawNational.N.Criminal.S004.norm_count]
 
