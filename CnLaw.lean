@@ -187,6 +187,7 @@ import CnLaw.Semantics.CivilCommercial.Company.Basic
 import CnLaw.Semantics.CivilCommercial.Company.BoardRecusal
 import CnLaw.Semantics.CivilCommercial.Company.CapitalIncrease
 import CnLaw.Semantics.CivilCommercial.Company.DerivativeSuit
+import CnLaw.Semantics.CivilCommercial.Company.DissolutionSuit
 import CnLaw.Semantics.CivilCommercial.Company.EquityPreemption
 import CnLaw.Semantics.CivilCommercial.Company.EquityTransfer
 import CnLaw.Semantics.CivilCommercial.Company.ForfeitureLifecycle

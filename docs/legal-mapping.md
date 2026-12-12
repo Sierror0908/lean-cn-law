@@ -5510,3 +5510,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1158 条、继承编解释（一）第 3、40 条：具体算例 | `evalBequestSupport`, `evalWillCoordination`, `residualStatutoryShare` | `art1158_interp40_eligibility_and_breach_concrete`, `interp3_will_coordination_concrete` |
 
 **建模边界：**本模块不建模“无正当理由”的个案事实认定、扶养义务履行程度酌情折抵、一般不予补偿之例外酌定及协议意思表示瑕疵，与既有 `Succession/Basic.lean`（第 1123 条）正交互补。
+
+---
+
+## 《公司法》股东请求解散公司之诉（`CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean`）
+
+语料依据：`corpus/company_law.md`（第二百三十一条，第 1245 行，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 231 条：百分之十表决权精确整数交叉相乘校验、单调性、表决权守恒与联合起诉可加性 | `meetsTenPercentVoting`, `remainingVotes`, `jointHeldVotes` | `art231_ten_percent_iff`, `art231_zero_total_votes_false`, `art231_ten_percent_monotone`, `art231_voting_partition_conserved`, `art231_joint_votes_additive` |
+| 第 231 条：表决权 `Option Nat` 缺失保留、无效数额排除、不足百分之十及三项实体要件充要联立 | `DissolutionSuitInput`, `DissolutionSuitStanding`, `evalDissolutionSuit` | `art231_missing_total_votes_none`, `art231_missing_held_votes_none`, `art231_invalid_votes_rejected`, `art231_below_ten_percent_barred`, `art231_missing_difficulty_barred`, `art231_missing_major_loss_barred`, `art231_other_means_available_barred`, `art231_all_conditions_met_standing`, `art231_standing_iff_all_four` |
+| 第 231 条：整数与非整除比例、实体要件缺一与联合起诉具体算例 | `evalDissolutionSuit`, `meetsTenPercentVoting`, `jointHeldVotes` | `art231_ten_percent_boundary_concrete`, `art231_substantive_and_joint_concrete` |
+
+**建模边界：**本模块不建模“经营管理发生严重困难”“股东利益受到重大损失”“通过其他途径不能解决”的个案事实认定，亦不建模解散后清算程序。
