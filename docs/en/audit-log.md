@@ -355,3 +355,7 @@ The independent read-only review for [issue #1010](https://github.com/lean-cn-la
 ## Direct claims under liability insurance
 
 The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-law/issues/987) checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.
+
+## Ratification and the emergency exception for subdelegation
+
+The independent read-only review for [issue #1194](https://github.com/lean-cn-law/lean-cn-law/issues/1194) checked Civil Code Article 923, its effective date, seven theorems and their audit entries, and the bilingual topic notes. Of the 32 combinations of five Boolean facts, 24 involve consent or ratification, seven trigger default liability for the third party’s acts and one falls under the emergency exception. The review confirmed that the exception implies neither direct authority to instruct nor blanket immunity in the model.

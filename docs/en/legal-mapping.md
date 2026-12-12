@@ -2473,3 +2473,13 @@ Read [Patent Law of the PRC, Article 77](https://ipc.court.gov.cn/zh-cn/news/vie
 - Article 63. A complete roster records the administrator’s effective notice date or missing notice for each known creditor. An empty list means no known creditors. Missing or short notice yields false. Otherwise the result preserves the ground assessment, including uncertainty (`missing_notice`, `short_notice`, `unresolved_iff`).
 
 [SPC Opinion No. 14 of 2020](https://www.court.gov.cn/fabu/xiangqing/227391.html), points 13 and 16, supplies a separate expedited procedure. Use `fastAgreed` only when expedited treatment and all known creditors’ consent to the specific shorter period are established (1–14 days covered). The separate three-day agenda disclosure, court notice and announcement under Article 14, special meetings under Articles 84 and 96 and remedies under point 12 are outside scope. No defect is asserted.
+
+## Two effects of subdelegation under Civil Code Article 923
+
+[Text and scope](submandate.md) · [Lean model](../../CnLaw/Semantics/Submandate.lean)
+
+| Article 923 | Outputs of `Submandate.evaluate` | Universal theorems |
+|---|---|---|
+| Sentence 3 | The principal may instruct the third party directly. The mandatary answers only for selection and the instructions given to that party. | `direct_iff`, `limited_iff`, `ratification_eq_consent` |
+| Sentence 4, main rule, and subsequent ratification | Liability for the third party’s acts shifts to the scope in sentence 3 upon ratification. | `thirdPartyActs_iff`, `ratification_transition_iff` |
+| Sentence 4, exception | The default rule is excluded. No direct authority to instruct follows from the exception alone. | `excluded_iff`, `emergency_without_approval` |

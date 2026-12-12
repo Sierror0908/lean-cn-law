@@ -2479,3 +2479,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 第 63 条。输入完整名册，每位已知债权人对应一个管理人有效通知日或缺通知标记，空表仅限确无已知债权人。漏通知或提前量不足即返回否，否则保留召开依据的判定，包括未定（`missing_notice`、`short_notice`、`unresolved_iff`）。
 
 [法发〔2020〕14号](https://www.court.gov.cn/fabu/xiangqing/227391.html)第 13、16 点的快速审理口径单列。仅在已查明适用快速审理且全体已知债权人同意具体缩期时使用 `fastAgreed`（覆盖 1 至 14 日）。不核验另行告知议案内容的三日期限、第 14 条法院通知公告、第 84、96 条特别召集安排或该意见第 12 点的撤销救济。结果不作漏洞定性。
+
+## 民法典第 923 条转委托的两项效果
+
+[条文与适用边界](submandate.md) · [Lean 模型](../CnLaw/Semantics/Submandate.lean)
+
+| 第九百二十三条 | `Submandate.evaluate` 的输出 | 全称定理 |
+|---|---|---|
+| 第三句 | 委托人可直接指示第三人，受托人仅就选任及其对第三人的指示负责 | `direct_iff`、`limited_iff`、`ratification_eq_consent` |
+| 第四句前段及追认后的变化 | 对第三人行为负责，获追认后进入第三句 | `thirdPartyActs_iff`、`ratification_transition_iff` |
+| 第四句但书 | 排除前段一般归责，未据此推出直接指示权 | `excluded_iff`、`emergency_without_approval` |

@@ -3637,3 +3637,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible
+
+-- Civil Code Art. 923
+#print axioms CnLaw.Semantics.Submandate.direct_iff
+#print axioms CnLaw.Semantics.Submandate.limited_iff
+#print axioms CnLaw.Semantics.Submandate.thirdPartyActs_iff
+#print axioms CnLaw.Semantics.Submandate.excluded_iff
+#print axioms CnLaw.Semantics.Submandate.emergency_without_approval
+#print axioms CnLaw.Semantics.Submandate.ratification_eq_consent
+#print axioms CnLaw.Semantics.Submandate.ratification_transition_iff

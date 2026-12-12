@@ -1420,6 +1420,10 @@ Under [Article 13(1)–(2) of the Regulations on Social Insurance Administration
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## How does emergency subdelegation differ from later ratification?
+
+Under [Civil Code Article 923](submandate.md), ratification after subdelegation without consent lets the principal instruct the third party directly on the entrusted matter. The mandatary answers only for selection and the instructions the mandatary gives that party. Without consent or ratification, emergency delegation necessary to protect the principal’s interests excludes the default liability for the third party’s acts. That exception alone establishes neither direct authority to instruct nor blanket immunity.
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):
