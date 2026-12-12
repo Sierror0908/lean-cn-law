@@ -62,6 +62,8 @@
       </header>
       <section id="findings"><h2>研究发现与复核</h2><h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
 <p>可以。假设同一人死亡后，基本养老、工伤、失业保险丧葬补助金资格均已核定，金额分别为 8,000 元、12,000 元、6,000 元。按《社会保险法》（2018 修正）第 49 条第 2 款，遗属单选其中任何一项都符合择一要求，包括 6,000 元的失业保险丧葬补助金。三种两项组合和三项全选均不通过。金额仅为算例。</p>
+<h3>公司章程禁止公司利用某个机会，董事就能经营同类业务吗？</h3>
+<p>不能仅凭这一点。假设董事利用职务便利为自己谋取属于公司的机会，另行自营同类业务，两件事都未报告、未获决议通过。章程明确禁止公司利用该机会，因此单就谋取机会不违反第 183 条。但同业经营仍违反第 184 条。若董事由这项经营取得 8 万元收入，依第 186 条，这 8 万元归公司。<a href="#mapping">查看《公司法》规则与证明</a>。</p>
 <h3>调动前的八年工龄还计入经济补偿吗？</h3>
 <p>在<a href="#mapping">两条规定共同适用的情形</a>下，劳动者非因本人原因从甲调往乙，工作分别满八年和四年。乙提出并依法解除合同且应支付经济补偿。甲未付经济补偿时计十二年，甲已足额支付对应补偿时计四年。支付情况不清或仅部分支付时待核。这里核验的是折算前的工龄，不据此认定立法缺陷。</p>
 <h3>口头调岗恰满一个月，能否仅凭没有书面协议否定变更？</h3>
@@ -273,6 +275,9 @@
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《社会保险法》</a>（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 <code>corpus/social_insurance_law.md</code> 和 <code>CnLaw.Semantics.FuneralAllowanceChoice</code>。<code>article_pinned</code> 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。</p>
 <p>死亡事实、遗属身份和基本养老、工伤、失业三项资格均由外部核定。任一事实缺失时传入 <code>none</code>，返回待核。事实齐备但前提不成立时返回范围外，包括仅具备两项资格的情况。前提成立但尚未选择时也待核（<code>pending_iff</code>、<code>outside_scope</code>）。</p>
 <p><code>accept_iff</code> 与 <code>reject_iff</code> 证明单选保留原选项，兼领两项或三项均拒绝。<code>free_choice</code> 对任意整数分金额表成立，金额仅供展示。本模型不核定金额，也不处理第 1 款的抚恤金。</p>
+<h3>公司不能利用商业机会时，董事能否经营同类业务？</h3>
+<p><a href="https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html" target="_blank" rel="noopener">《中华人民共和国公司法》</a>（2023 年 12 月 29 日修订，依第 266 条自 2024 年 7 月 1 日施行）。<code>CnLaw/Semantics/CompanyOpportunity.lean</code> 仅处理董事、监事、高级管理人员。机会归属、业务是否同类及收入因果关系均须事先查明。</p>
+<ul><li>第 183 条针对利用职务便利为自己或他人谋取属于公司的商业机会。向董事会或股东会报告并依章程经董事会或股东会决议通过，或公司依法律、行政法规、公司章程中的任一依据不能利用该机会，均可排除本条违反。单纯不愿利用不计入后一项。</li><li>第 184 条针对自营或为他人经营与任职公司同类的业务。模型按报告和依章程决议通过两项均须具备理解，分事项独立输入。决议效力由外部核实，包括第 185 条的关联董事回避及无关联董事出席不足三人时移交股东会。<code>violation183_iff</code>、<code>violation184_iff</code> 刻画违反的充要条件，<code>bar_scope</code> 证明第 183 条第二项不改变同业经营判定。</li><li>第 186 条涵盖违反第 181 至 184 条所得的收入。这里只计算后两条涉及的部分。每笔来源已查明的收入以分计，混合来源先拆分，同一笔收入即使同时源于两项违反也只输入一次。<code>barred_income</code> 证明第二项例外成立且另有违规同业经营时，仅与该经营有因果联系的收入归公司。<code>income_positive_iff</code>、<code>income_le_receipt</code>、<code>zero_income</code> 和 <code>one_fen_iff</code> 核验正值、上限和零分、一分钱边界。</li></ul>
 <h3>《工伤保险条例》第41条　下落不明期间的工资和待遇</h3>
 <p><a href="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610" target="_blank" rel="noopener">国家行政法规库</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/work_injury_regulation_articles_39_41.md" target="_blank" rel="noopener">第39至41条节录</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/WorkInjuryMissing.lean" target="_blank" rel="noopener">WorkInjuryMissing.assess</a></p>
 <p>模型限于国务院令第586号修订文本自2011年1月1日起施行后发生的事故。职工因工外出期间发生事故或者在抢险救灾中下落不明，且查询月仍下落不明时，事故当月计作第1个月。以2026年11月30日为例，11月、12月和次年1月照发工资，2027年2月起停发。此时基金向符合条件的供养亲属按月支付供养亲属抚恤金。某位亲属的资格待核时，仅其抚恤金待核（<code>wage_window</code>、<code>from_fourth_month</code>、<code>november_example</code>）。</p>

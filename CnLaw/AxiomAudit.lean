@@ -1909,6 +1909,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.substantive_conditions_unconfirmed_stay_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.audit_entry_closed_in_two_steps
 
+-- Company Law Arts. 183, 184 and 186.
+#print axioms CnLaw.Semantics.CompanyLaw.Opportunity.violation183_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Opportunity.violation184_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Opportunity.bar_scope
+#print axioms CnLaw.Semantics.CompanyLaw.Opportunity.income_positive_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Opportunity.income_le_receipt
+#print axioms CnLaw.Semantics.CompanyLaw.Opportunity.zero_income
+#print axioms CnLaw.Semantics.CompanyLaw.Opportunity.one_fen_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Opportunity.barred_income
+#print axioms CnLaw.Semantics.CompanyLaw.Opportunity.charter_example
+
 -- 《公司法》第 68、73、120、124、125、139 条董事会双过半与上市公司关联董事回避
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_none_iff
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_approved_iff

@@ -536,6 +536,14 @@ The caller verifies the death, survivor status and eligibility under basic pensi
 
 Theorems `accept_iff` and `reject_iff` preserve each single choice and reject all pairs and the triple. Theorem `free_choice` holds for every table of amounts in whole fen. Amounts are for display only. The model neither sets amounts nor covers the separate survivor benefit in paragraph 1.
 
+## Corporate opportunities and operating the same kind of business
+
+The [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) was revised on 29 December 2023 and took effect on 1 July 2024 under Article 266. `CnLaw/Semantics/CompanyOpportunity.lean` covers directors, supervisors and senior managers. The model takes as given whose opportunity it is, whether the businesses are of the same kind and what generated each receipt.
+
+- Article 183 covers using one's position to seek a corporate opportunity belonging to the company for oneself or another. Either exception suffices. The person reports to the board or shareholders’ meeting and obtains approval by resolution of the board or shareholders’ meeting under the articles of association. Alternatively, a law, administrative regulation or the articles of association prevent the company from using the opportunity. Mere reluctance does not qualify.
+- Article 184 covers operating the same kind of business as the company for oneself or another. The model reads it as requiring both reporting and approval, recorded separately for each matter. Resolution validity is assessed externally, including Article 185 recusal and referral to the shareholders’ meeting when fewer than three unrelated directors attend. `violation183_iff` and `violation184_iff` characterize each violation. `bar_scope` proves that the second exception in Article 183 leaves the business test unchanged.
+- Article 186 covers income derived from violations of Articles 181 through 184. Only the last two are modeled. Split mixed receipts by source first and enter each amount in fen once, even when both violations produced it. `barred_income` proves that when the company cannot use the opportunity on a listed ground and the business violates Article 184, only income attributable to that business belongs to the company within this scope. `income_positive_iff`, `income_le_receipt`, `zero_income` and `one_fen_iff` cover positivity, the upper bound, zero and one fen.
+
 ## Work Injury Insurance Regulations, Article 41 — Wages and benefits while a worker is missing
 
 [National Database of Administrative Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [Articles 39–41](../../corpus/work_injury_regulation_articles_39_41.md) · [WorkInjuryMissing.assess](../../CnLaw/Semantics/WorkInjuryMissing.lean)
