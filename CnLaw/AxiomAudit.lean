@@ -3379,3 +3379,25 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Tourism Law Art. 67 (2018).
+#print axioms CnLaw.Semantics.TourismRefund.applies_iff
+#print axioms CnLaw.Semantics.TourismRefund.agency_iff
+#print axioms CnLaw.Semantics.TourismRefund.tourist_iff
+#print axioms CnLaw.Semantics.TourismRefund.change_iff
+#print axioms CnLaw.Semantics.TourismRefund.deductible_iff
+#print axioms CnLaw.Semantics.TourismRefund.no_deductions_iff
+#print axioms CnLaw.Semantics.TourismRefund.refund_iff
+#print axioms CnLaw.Semantics.TourismRefund.rejected_iff
+#print axioms CnLaw.Semantics.TourismRefund.empty_ledger
+#print axioms CnLaw.Semantics.TourismRefund.exhausted_iff
+#print axioms CnLaw.Semantics.TourismRefund.recovery_delta
+#print axioms CnLaw.Semantics.TourismRefund.sample
+#print axioms CnLaw.Semantics.TourismRefund.adjustment_none
+#print axioms CnLaw.Semantics.TourismRefund.adjustment_balance
+#print axioms CnLaw.Semantics.TourismRefund.safety_iff
+#print axioms CnLaw.Semantics.TourismRefund.stranded_iff
+#print axioms CnLaw.Semantics.TourismRefund.no_measures_iff
+#print axioms CnLaw.Semantics.TourismRefund.safety_none
+#print axioms CnLaw.Semantics.TourismRefund.stranded_none
+#print axioms CnLaw.Semantics.TourismRefund.full_refund_iff

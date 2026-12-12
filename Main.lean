@@ -866,4 +866,7 @@ def main : IO Unit := do
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.ShenzhenWagePayment.demoOutput
   showCivilDemos
+  let refund := CnLaw.Semantics.TourismRefund.refund ⟨true, false, true⟩ .impossible
+    .touristEnds 600000 [⟨.localAgency, 200000, 50000⟩]
+  IO.println s!"旅游法第67条：团费600000分，已付地接社200000分可退50000分，解除退款（分）{refund}"
   IO.println "======================================================================"

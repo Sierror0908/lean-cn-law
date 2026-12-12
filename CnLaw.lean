@@ -285,6 +285,7 @@ import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.ThirdPartyFraudVoidable
 import CnLaw.Semantics.ThirdPartyWorkInjury
 import CnLaw.Semantics.TortLiabilityBoundaries
+import CnLaw.Semantics.TourismRefund
 import CnLaw.Semantics.TrafficCompensationOrder
 import CnLaw.Semantics.TrafficVictimReservation
 import CnLaw.Semantics.TrainingServicePeriod

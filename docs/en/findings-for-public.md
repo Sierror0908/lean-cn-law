@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How much can the organizer deduct after termination of a package tour?
+
+Under [Tourism Law Article 67](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e7ed61ffa7e20.html) (second amendment, 2018), suppose force majeure affects the itinerary, performance cannot continue and the tourist terminates. The organizer collected RMB 6,000 and paid the receiving agency RMB 2,000, of which RMB 500 is recoverable. With no other deductions, the organizer deducts RMB 1,500 and refunds RMB 4,500. With other entries unchanged and both settlements valid, each extra fen recoverable adds one fen to the refund (`recovery_delta`).
+
+If tourists are also stranded, they bear additional board and lodging. The agency and tourists share additional return costs. Item (4) specifies no ratio. The model assumes no equal split and does not automatically offset either expense against the refund. This calculation makes no claim of a legislative defect.
