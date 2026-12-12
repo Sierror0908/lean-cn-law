@@ -3379,3 +3379,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+#print axioms CnLaw.Semantics.CounterclaimWithdrawal.review_boundaries
+#print axioms CnLaw.Semantics.CounterclaimWithdrawal.outside_iff
+#print axioms CnLaw.Semantics.CounterclaimWithdrawal.ground_iff
+#print axioms CnLaw.Semantics.CounterclaimWithdrawal.no_ground_iff
+#print axioms CnLaw.Semantics.CounterclaimWithdrawal.action_iff
+#print axioms CnLaw.Semantics.CounterclaimWithdrawal.permission_iff
+#print axioms CnLaw.Semantics.CounterclaimWithdrawal.successive_duties
+#print axioms CnLaw.Semantics.CounterclaimWithdrawal.objection_sequence

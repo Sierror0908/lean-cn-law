@@ -1352,3 +1352,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does leave to withdraw the main claim end the counterclaim too?
+
+No. Consider an ordinary first-instance civil case with an accepted, pending counterclaim. After debate closes but before judgment is pronounced, the plaintiff applies to withdraw and the defendant objects. Under Article 148(1) of the Civil Procedure Law (2023 amendment) and Articles 238–239 of its judicial interpretation (2022 amendment), the court may refuse. If it grants leave, it must continue hearing the counterclaim. If the defendant then separately applies to withdraw the counterclaim before judgment is pronounced, the court must grant that request. This example assumes no special circumstances.
