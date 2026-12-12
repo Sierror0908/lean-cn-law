@@ -1616,6 +1616,10 @@ Under Article 23(3) of the Consumer Rights Protection Law, the six-month test tu
 
 Once Art. 55(1) applies, additional compensation is the greater of triple the price/service fee and RMB 500. Prices of RMB 166.66 and RMB 166.67 produce RMB 500 and RMB 500.01; the amount never decreases with price. Regulations Art. 49 limits its material-defect exception to claims based solely on that defect, with both unaffected quality and no misdirection, and separately excludes established abusive extraction/extortion. Special laws require a separate regime. Fraud, request and the statutory base are external determinations; missing evidence stays unresolved. Refunds are separate. This is rule verification, with no new defect finding or amendment proposal. [Scope, editions and proofs](legal-mapping.md#consumer-fraud-triple-additional-compensation-and-the-rmb-500-floor-phase-3).
 
+## What is the punitive damages ceiling for knowingly supplying a defective product or service?
+
+Suppose a business knowingly supplied something defective to a consumer and thereby caused serious harm to health. Under Article 55(2) of the Consumer Rights Protection Law, RMB 20,000 in assessed loss gives a punitive damages ceiling of RMB 40,000. RMB 40,000.01 exceeds it. If the harm is confirmed to fall below the statutory threshold, the provision is inapplicable. If knowledge or loss remains to be established, the model leaves the result open. [Lean examples](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/DefectPunitiveCap.lean)
+
 ## How should a below-average employee supervisor's wage arrears be treated in bankruptcy?
 
 An employee supervisor earning RMB 4,000 a month is owed six months of wages, or RMB 24,000. Substituting the enterprise average of RMB 6,000 yields RMB 36,000 in the literal model. Case evidence or authoritative guidance is needed to establish how an ordinary arrears claim would be assessed. This finding is under doctrinal review.

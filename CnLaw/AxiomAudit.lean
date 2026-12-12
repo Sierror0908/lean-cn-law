@@ -2380,6 +2380,14 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ConsumerFraud.evaluate_no_fraud
 #print axioms CnLaw.Semantics.ConsumerFraud.evaluate_not_requested
 #print axioms CnLaw.Semantics.ConsumerFraud.acceptance_examples
+
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.sources_exist
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.inapplicable_iff
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.unresolved_iff
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.cap_iff
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.zero_loss_cap
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.inclusive_boundary
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.acceptance_example
 #print axioms CnLaw.Generated.consumer_protection_law_numbering_ok
 #print axioms CnLaw.Generated.consumer_protection_law_increasing_ok
 #print axioms CnLaw.Generated.administrative_penalty_law_numbering_ok

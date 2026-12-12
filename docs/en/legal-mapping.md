@@ -1634,6 +1634,14 @@ Sources checked on 2026-12-11: [Liaoning government reprint of the Law](https://
 
 Source: [`CnLaw/Semantics/CivilCommercial/ConsumerProtection/Fraud.lean`](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/Fraud.lean). This phase-3 section is excluded from the published phase-1 and phase-2 reports.
 
+## Punitive damages ceiling for a defect causing death or serious harm to health
+
+Consumer Rights Protection Law, 2013 amendment effective 15 March 2014, Article 55(2). Each input concerns the same operator, defect and victim. The victim can be a consumer or another injured person. External findings establish whether the operator knew of the defect when it went ahead with supply to a consumer and whether that supply caused death or serious harm to health. [Official text from the market regulator](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [Repository corpus](../../corpus/consumer_protection_law.md)
+
+- A confirmed failure of any element makes this provision inapplicable (`inapplicable_iff`). With no confirmed failure, an outstanding finding on an element or the loss amount leaves the result unresolved (`unresolved_iff`).
+- If all elements and the loss amount are established, the ceiling on punitive damages is twice the assessed loss, in whole fen (`cap_iff`). The ceiling includes exactly twice the loss, and one fen more exceeds it (`inclusive_boundary`). A confirmed zero loss gives a ceiling of zero (`zero_loss_cap`).
+- Articles 49 and 51 and other applicable provisions determine the loss separately. The adjudicator determines the award. Grounds and interaction of claims call for separate assessment under paragraph 1 on fraud, Civil Code Article 1207 on product liability, and special food and drug rules. [Supreme People's Court interpretation on food and drug punitive damages](https://www.court.gov.cn/fabu/xiangqing/440841.html) · [Lean proofs](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/DefectPunitiveCap.lean)
+
 ## Review of bankruptcy wage arrears and returned income
 
 [Article 113(3) of the Enterprise Bankruptcy Law](../../corpus/enterprise_bankruptcy_law.md) uses the enterprise's average employee wage as the benchmark for directors, supervisors and senior managers. Article 24(1)(2) and (3) of the SPC's Bankruptcy Interpretation II address claims arising from the return of wage income obtained during widespread wage arrears. The portion calculated at the average employee wage ranks as a wage claim, and the excess may rank as ordinary bankruptcy debt. The type of income, its actual return and applicability of the interpretation must be verified. Ordinary arrears need separate review, particularly when the actual wage is below the average. [SPC interpretation, Article 24 as amended in 2020, effective 1 January 2021](https://www.court.gov.cn/fabu/xiangqing/282631.html) · [Penryn-wu's review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239)

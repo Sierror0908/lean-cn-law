@@ -1634,6 +1634,14 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 源码：[`CnLaw/Semantics/CivilCommercial/ConsumerProtection/Fraud.lean`](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/Fraud.lean)。本节留在第三阶段，不进入第一、二期研究报告。
 
+## 缺陷致死或健康严重损害时的惩罚性赔偿上限
+
+《消费者权益保护法》2013 年修正、2014 年 3 月 15 日起施行，第 55 条第 2 款。每次输入对应同一经营者、缺陷和受害人。受害人可以是消费者或其他受害人。由外部认定经营者是否在提供时已经明知缺陷并仍向消费者提供，以及该次提供是否造成死亡或健康严重损害。[市场监管总局法律全文](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [仓内语料](../corpus/consumer_protection_law.md)
+
+- 已确认任一要件不满足时，本款路径不适用（`inapplicable_iff`）。没有已知的排除要件，但成立要件或损失额仍待认定时，返回待核（`unresolved_iff`）。
+- 各要件与损失额均确认后，惩罚性赔偿上限为核定损失的两倍，按整数分计算（`cap_iff`）。上限包含恰好两倍，超过一分即越界（`inclusive_boundary`）。已核定零损失的算术上限为零（`zero_loss_cap`）。
+- 损失基数由第 49、51 条等适用规定另行认定，具体裁判金额由个案确定。适用第 55 条第 1 款的欺诈规则、《民法典》第 1207 条的产品责任以及食品药品特别规则时，各自核查请求权基础和竞合。[最高法食品药品惩罚性赔偿司法解释](https://www.court.gov.cn/fabu/xiangqing/440841.html) · [Lean 证明](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/DefectPunitiveCap.lean)
+
 ## 破产普通欠薪与返还工资的法学复核
 
 [《企业破产法》第 113 条第 3 款](../corpus/enterprise_bankruptcy_law.md)使用企业职工平均工资作为董监高工资的计算依据。最高法《破产法规定（二）》第 24 条第一款第（二）项及第三款处理普遍拖欠职工工资期间取得的工资性收入返还后形成的债权。按企业职工平均工资确定工资清偿顺位，高出部分可以作为普通破产债权。须先查明收入性质、实际返还和司法解释适用。普通欠薪另行核定，特别是本人工资低于平均工资的情形。[最高法规定（二）第 24 条，2020 年修正、2021 年 1 月 1 日施行](https://www.court.gov.cn/fabu/xiangqing/282631.html) · [Penryn-wu 的复核 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239)

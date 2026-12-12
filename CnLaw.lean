@@ -193,6 +193,7 @@ import CnLaw.Semantics.CivilCommercial.Company.ReservesWaterfall
 import CnLaw.Semantics.CivilCommercial.Company.ShareholderInspection
 import CnLaw.Semantics.CivilCommercial.Company.Transactions
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Defect
+import CnLaw.Semantics.CivilCommercial.ConsumerProtection.DefectPunitiveCap
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Fraud
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OnlineReturns
 import CnLaw.Semantics.CivilCommercial.Contracts.AcceptanceLateChangeRules
