@@ -1007,6 +1007,14 @@
 
 只计算补报后的下一轮。其他债权输入为方案核定的已确认普通债权本轮基数，池额已扣除前顺位及应提存款。结算拒绝夹带零额的其他债权。没有分配基数时直接记零（`empty_basis`）。以分向下取整，`one_fen_iff` 给出至少获得一分的充要条件，余数处置不在模型内。附条件、未受领、诉讼或仲裁未决的提存，另行追加分配及过渡案件均不在此路径。
 
+## 抵押物灭失后，原顺位与向给付义务人请求给付
+
+[《民法典》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)第390条和[担保制度解释](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号）第42条均自2021年1月1日起施行。[MortgageProceeds](../CnLaw/Semantics/CivilCommercial/Property/MortgageProceeds.lean) 限一笔依法设立的抵押权及一笔因抵押财产毁损、灭失或被征收等产生的保险金、赔偿金或补偿金。适用版本、款项对应关系及原顺位由外部核实。
+
+- 第42条第1款。须确认抵押权设立在先，事故在担保期间内且代位款性质已核实。原顺位自1起算，零顺位或前提不符时 `assess` 返回 `none`。请求按照原顺位优先受偿的判断独立于给付时序（`excluded_iff`、`rank_preserved`）。第390条的 `earlyDeposit` 单独核对履行期未届满时可提存的规定，不推定已实际提存、款项仍可交付或债权提前到期（`deposit_iff`）。
+- 第42条第2款。限向抵押人一次给付全款，通知指给付义务人接到抵押权人要求向其给付该款的通知。给付前已经接到通知的，标记除外，能否直接请求给付另核。未接到或给付后才接到的，不支持重复给付。尚未向抵押人付款时，本款的已付事由未发生（`exception_iff`、`prior_payment_bar_iff`、`no_payment_iff`）。
+- 时序用事件序号表示。给付或通知不晚于事故、接到与给付同序，均无法按本模型确认通知在先。已付款但通知证据不明时也保留待核（`timing_unresolved`、`missing_evidence`、`receipt_boundary`）。第3款中法院可通知抵押人作为第三人参加诉讼，程序裁量和最终受偿额另论。
+
 ## 禁限转抵押财产的两项请求
 
 [《中华人民共和国民法典》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)（2020年5月28日通过）第406条第1款允许当事人另作约定，转让本身不影响抵押权。[最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号）第43条第1、2款分别处理禁限转约定未登记、已登记的情形。两者均自2021年1月1日起施行。`source_paragraphs_live` 核对上述三款在语料骨架中的状态。

@@ -1774,6 +1774,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CompulsoryMedical.release_iff
 #print axioms CnLaw.Semantics.CompulsoryMedical.assessment_only_triggers_report
 
+-- 民法典第390条与担保制度解释第42条第1、2款
+#print axioms CnLaw.Semantics.MortgageProceeds.sources
+#print axioms CnLaw.Semantics.MortgageProceeds.excluded_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.rank_preserved
+#print axioms CnLaw.Semantics.MortgageProceeds.deposit_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.exception_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.prior_payment_bar_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.no_payment_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.paid_too_early
+#print axioms CnLaw.Semantics.MortgageProceeds.timing_unresolved
+#print axioms CnLaw.Semantics.MortgageProceeds.missing_evidence
+#print axioms CnLaw.Semantics.MortgageProceeds.receipt_boundary
+#print axioms CnLaw.Semantics.MortgageProceeds.insurance_example
+
 -- 民法典第406条与担保制度解释第43条
 #print axioms CnLaw.Semantics.MortgageTransfer.source_paragraphs_live
 #print axioms CnLaw.Semantics.MortgageTransfer.outside_iff

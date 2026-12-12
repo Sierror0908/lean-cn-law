@@ -1040,6 +1040,12 @@ Count publication as day 0 and suppose payment is due on day 55. Day 60 is only 
 
 The court must notify the claimant to produce the bill and the applicant to inspect it within a specified period. A mismatch requires a ruling rejecting that claim. Expiry alone does not invalidate the bill. If nobody claims or the claim is rejected, the applicant must request judgment within one month from expiry. Failure to apply in time ends proceedings. Invalidation requires judgment, and the applicant may demand payment from publication of the judgment. This analysis identifies procedural boundaries without alleging a legislative defect.
 
+## Can a mortgagee demand payment again after the insurer paid the mortgagor?
+
+Suppose property covered by a second-ranking mortgage is lost during the security period. The insurer pays the mortgagor in full at time 8. If it receives the mortgagee's demand for payment to the mortgagee only at time 9, the court rejects the claim for repeat payment. Receipt at time 7 triggers an exception if the insurer still pays the mortgagor. Whether the insurer must pay again then requires separate review. If both events are recorded at time 8, their order remains uncertain.
+
+In all three scenarios the mortgagee claims priority in the insurance proceeds at the original second rank. The law also permits a deposit of the proceeds before the debt falls due. [Security Interpretation, Article 42](https://www.court.gov.cn/zixun/xiangqing/282721.html) · [Model and proofs](../../CnLaw/Semantics/CivilCommercial/Property/MortgageProceeds.lean)
+
 ## Does a transfer restriction affect the contract and title in the same way?
 
 Suppose a mortgagor sells a home in breach of a transfer prohibition. The transfer has been registered and no other ground of invalidity exists. Whether or not the prohibition was registered, breach alone cannot sustain the mortgagee's request to invalidate the sale contract.
