@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 法释〔2024〕9号第12–14条
+#print axioms CnLaw.Semantics.FoodSplitQuantity.allocated_total
+#print axioms CnLaw.Semantics.FoodSplitQuantity.append_remaining
+#print axioms CnLaw.Semantics.FoodSplitQuantity.exhausted
+#print axioms CnLaw.Semantics.FoodSplitQuantity.regroup
+#print axioms CnLaw.Semantics.FoodSplitQuantity.rejected_iff
+#print axioms CnLaw.Semantics.FoodSplitQuantity.invalid_order
+#print axioms CnLaw.Semantics.FoodSplitQuantity.floor_boundary
+#print axioms CnLaw.Semantics.FoodSplitQuantity.valid_iff
+#print axioms CnLaw.Semantics.FoodSplitQuantity.supported
+#print axioms CnLaw.Semantics.FoodSplitQuantity.zero_limit
+#print axioms CnLaw.Semantics.FoodSplitQuantity.split_invariant

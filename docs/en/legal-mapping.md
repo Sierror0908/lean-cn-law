@@ -528,6 +528,15 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Counting repeated purchases with knowledge of food safety noncompliance
+
+[Food Safety Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6bff4ef87291497fa72949e1fc88efb5.html), Art. 148(2), third amendment in 2025, [effective 1 December](https://wjw.yantai.gov.cn/art/2025/9/18/art_5683_2903928.html). One buyer seeks ten times the full price from the same producer for food failing safety standards. Exclude claims based solely on label or instruction defects that neither affect safety nor mislead consumers. The knowledge requirement for sellers does not extend to producers. Assume all other liability conditions are met. Treble losses, refunds and fabricated violations are outside scope.
+
+[SPC Interpretation on Punitive Damages in Food and Drug Disputes](https://www.court.gov.cn/zixun/xiangqing/440841.html), Fa Shi [2024] No. 9, Art. 19, effective 22 August 2024, applies to civil cases still awaiting final judgment after commencement and excludes retrials of cases already final before commencement. Under Art. 12 the producer asserting knowing purchase for compensation bears the burden of proof. Knowledge must be established for every purchase here. See Art. 1 where evidence of knowledge is lacking. The court may consider shelf life and ordinary consumption habits in setting a reasonable quantity.
+
+- Art. 13 aggregates repeated purchases of the same food within a short time when separate calculations are sought in one suit. Under Art. 14 the court may also consider purchase frequency when assessing each successive suit. Sequential deductions assume a court-confirmed shared allowance for one period. The order does not dictate individual judgments.
+- In [Lean](../../CnLaw/Semantics/FoodSplitQuantity.lean), `allocated_total` proves that sequential counting yields the lesser of total units and the allowance. Under `split_invariant`, any two valid splits with the same total, actual unit price and allowance yield equal bases and tenfold amounts. Use whole units and integer fen, at least two purchases, and at least RMB 100 in each payment and each positive counted portion. This avoids allocating the RMB 1,000 floor. The model adds no floor for entries counting zero units. Order can affect eligibility for this calculation. At RMB 50 per unit with an allowance of three, buying two then three leaves one counted unit below the threshold on the second purchase. Buying three then two leaves zero on the second purchase. Both orders count three units in total. `none` means missing facts or outside scope, without deciding dismissal.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

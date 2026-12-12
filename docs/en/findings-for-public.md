@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does splitting a knowing purchase of unsafe food give the buyer a second allowance?
+
+A buyer who knows the food fails safety standards buys two boxes twice in quick succession at RMB 100 per box. The buyer sues the same producer for separate tenfold awards. If the court finds that three boxes meet reasonable living consumption needs, only three of the four count. The base is RMB 300 and punitive damages are RMB 3,000. For separate suits the same calculation requires a court finding that both share that allowance. Three boxes is an assumption in this example. [Interpretation, Arts. 12–14](https://www.court.gov.cn/zixun/xiangqing/440841.html)
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
