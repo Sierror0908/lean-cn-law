@@ -1,6 +1,6 @@
 ## 人身安全保护令代申请与发令
 
-[专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/protection-order.md) · [Lean 模型](../../../CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean)
+[专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/topics/civil-commercial/protection-order.md) · [Lean 模型](../../../CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean)
 
 | 依据 | 核验内容 | 定理 |
 |---|---|---|

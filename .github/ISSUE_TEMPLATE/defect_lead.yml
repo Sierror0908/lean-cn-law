@@ -1,0 +1,60 @@
+name: "🔍 法律漏洞 / 算例冲突线索（Statutory Defect Lead）"
+description: "提交实务或法条研读中发现的算术断崖、跨法条号错位、逻辑死锁、概念真空或口径分裂线索"
+title: "[漏洞线索] 《法规名称》第X条："
+labels: ["defect-lead"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提交线索！如内容源于真实案件，请务必**提前脱敏**（隐去当事人姓名、公司名、身份证号与案号）。
+        如您想认领已有法条建模任务，请前往 [GitHub Projects 看板](https://github.com/orgs/lean-cn-law/projects/1)，不要使用本表单开设单条认领 Issue。
+  - type: dropdown
+    id: department
+    attributes:
+      label: "所属法律部门 / Legal Department"
+      options:
+        - "宪法与宪法相关法（Constitutional）"
+        - "民法商法（Civil & Commercial）"
+        - "行政法（Administrative）"
+        - "经济法（Economic）"
+        - "社会法（Social）"
+        - "生态环境法（Ecological）"
+        - "刑法（Criminal）"
+        - "诉讼与非诉讼程序法（Procedural）"
+        - "跨部门 / 多法冲突（Cross-Department）"
+    validations:
+      required: true
+  - type: textarea
+    id: citation
+    attributes:
+      label: "涉及的官方成文法条文与版本 / Official Statutory Text & Edition"
+      description: "请写明法律/行政法规/司法解释全称、修订/施行日期、具体条款项号与逐字原文（仅引用公有领域官方文本）。"
+      placeholder: "例如：《中华人民共和国……法》（2023年修订，2024年7月1日施行）第XX条第X款：……"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "具体触发场景或反例 / Concrete Trigger Scenario or Counterexample"
+      description: "越具体越好，例如精确到金额、工龄、投票人数、日期或亲属顺位。"
+    validations:
+      required: true
+  - type: textarea
+    id: norms_checked
+    attributes:
+      label: "已核对的配套司法解释、行政法规或部门规章 / Related Judicial Interpretations & Rules Checked"
+      description: "请说明现行司法解释、实施条例、部门规章或指导性案例是否已解决或部分回应上述情形；未查到时请写明检索范围。"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "建议的修法或解释补丁方向（选填）/ Candidate Amendment or Clarification (Optional)"
+      description: "如您能给出具体措辞建议，社区可尝试在 Lean 4 中为您做全称验证。"
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: "隐私脱敏与版权确认 / Privacy & Copyright Confirmation"
+      options:
+        - label: "已确认所有案例与数据均已完成隐私脱敏，且仅引用公有领域官方规范文本（未附受版权保护的商业书籍扫描件/全文）。"
+          required: true

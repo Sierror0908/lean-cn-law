@@ -1025,7 +1025,7 @@
 
 ## 刑法第65、66、99条与假释禁止
 
-`CnLaw.Semantics.CriminalRecidivism` 的 `general_iff` 核对一般累犯要件，`parole_window` 与 `five_year_boundary` 证明假释期满起算及五年含本数。`listed_pair` 覆盖成年故意犯罪三类之间的任意组合，`unresolved_iff` 标明保留待核的范围，`parole_bar` 接入第81条。时间尺度和法源见 `docs/criminal-recidivism.md`。
+`CnLaw.Semantics.CriminalRecidivism` 的 `general_iff` 核对一般累犯要件，`parole_window` 与 `five_year_boundary` 证明假释期满起算及五年含本数。`listed_pair` 覆盖成年故意犯罪三类之间的任意组合，`unresolved_iff` 标明保留待核的范围，`parole_bar` 接入第81条。时间尺度和法源见 `docs/topics/criminal/criminal-recidivism.md`。
 
 ## 破产清算中的补充申报与已完成分配
 
@@ -1240,11 +1240,11 @@
 
 ## 增值税法第12、13条的税率边界
 
-[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第10、12、13条与[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第10条；只处理两个已核定且不同的普通正税率。分别核算指不同适用税率的销售额，不是分开发票；主要业务由外部事实认定。 [模型边界 / Scope](vat-rate-edges.md)
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第10、12、13条与[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第10条；只处理两个已核定且不同的普通正税率。分别核算指不同适用税率的销售额，不是分开发票；主要业务由外部事实认定。 [模型边界 / Scope](topics/economic/vat-rate-edges.md)
 
 ## 普通正税率境内销项额的精确复算
 
-在税率已核定、无附表额外扣除的正向一般项目中，精确复算人民币不含税销售额乘 6%、9% 或 13%。不核定商品归类、不规定舍入，也不把乘法结果直接写入 0B01。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
+在税率已核定、无附表额外扣除的正向一般项目中，精确复算人民币不含税销售额乘 6%、9% 或 13%。不核定商品归类、不规定舍入，也不把乘法结果直接写入 0B01。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean) · [模型边界 / Scope](topics/economic/vat-domestic-output.md)
 
 ## 增值税法第16、22条：已核定专票与主表 0B02
 
@@ -1629,7 +1629,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 增值税正式新表加计抵减明细衔接
 
-[国家税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件1、2：一般项目 2D01 第7列进入主表 0B09。已确认的 0B07、扣减项及计算后可抵减额须非负；起始余额可有符号。不判定主体资格。 [模型边界 / Scope](vat-additional-credit.md)
+[国家税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件1、2：一般项目 2D01 第7列进入主表 0B09。已确认的 0B07、扣减项及计算后可抵减额须非负；起始余额可有符号。不判定主体资格。 [模型边界 / Scope](topics/economic/vat-additional-credit.md)
 
 ## 增值税混合用途设备购进与后续调整边界
 
@@ -1637,7 +1637,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 增值税正式新表一般项目的应补税额
 
-核验主表一般项目本期数 0B07、0B09、0B11、0B20、0C01 至 0C02，仅适用于 0B10 整栏为零且金额已核定的非负切片。拒绝超过可用税额的抵减行，不判资格或退税。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)
+核验主表一般项目本期数 0B07、0B09、0B11、0B20、0C01 至 0C02，仅适用于 0B10 整栏为零且金额已核定的非负切片。拒绝超过可用税额的抵减行，不判资格或退税。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean) · [模型边界 / Scope](topics/economic/vat-current-settlement.md)
 
 ### 增值税一般计税与留抵换表
 
@@ -1646,7 +1646,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 增值税法第14、16、21、22条及旧表表样 | 一般项目第17、18、20栏；合计非负且第15、16栏为零。第19栏仅在实际加计抵减为零时等于模型的抵减前税额 | `VatCreditTransition.split_conserves`、`split_branches` |
 | 国家税务总局公告2026年第24号第四条及官方解读第七节 | 仅一般项目，旧表第20栏到首次新表第0B03行，不推断退税资格 | `VatCreditTransition.migrate_preserves_ending` |
 
-适用条件及官方表样见[换表映射](vat-credit-transition.md)。
+适用条件及官方表样见[换表映射](topics/economic/vat-credit-transition.md)。
 
 ## 国家赔偿精神损害抚慰金的通常比例与例外
 
@@ -1953,11 +1953,11 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 增值税正式新表的跨期留抵
 
-国家税务总局公告2026年第24号附件1主表、附件2主表填写说明（七）至（十二）：一般项目 0B03 取上一所属期 0B08；0B05、0B06 按表内有符号算式计算。只核验同一纳税人连续两个正式新表所属期，0B01、0B02、0B04 及起始 0B03 须为非负整数分。不判定抵扣资格或最终应纳税额。 [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html) · [模型边界 / Model scope](vat-credit-carryforward.md)
+国家税务总局公告2026年第24号附件1主表、附件2主表填写说明（七）至（十二）：一般项目 0B03 取上一所属期 0B08；0B05、0B06 按表内有符号算式计算。只核验同一纳税人连续两个正式新表所属期，0B01、0B02、0B04 及起始 0B03 须为非负整数分。不判定抵扣资格或最终应纳税额。 [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html) · [模型边界 / Model scope](topics/economic/vat-credit-carryforward.md)
 
 ## 非居民企业股权转让分期收款的成本回收
 
-国家税务总局公告2017年第37号第三条、第七条第三款、第十七条。仅对已确认适用源泉扣缴且已选择先回收成本的同一笔直接股权转让，复算分期收款的应税所得基数。不判断扣缴义务或适用税率。 [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194755/content.html) · [模型边界 / Model scope](nonresident-equity-installments.md)
+国家税务总局公告2017年第37号第三条、第七条第三款、第十七条。仅对已确认适用源泉扣缴且已选择先回收成本的同一笔直接股权转让，复算分期收款的应税所得基数。不判断扣缴义务或适用税率。 [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194755/content.html) · [模型边界 / Model scope](topics/economic/nonresident-equity-installments.md)
 
 ## 阆中河滩地租金案的救济范围
 
@@ -2455,7 +2455,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 `exhausted_benefit_boundary` 固定利益全部不存在这一事实，仅改变知情认定，分别得出免除返还，以及具备第 987 条返还和损失赔偿的请求依据。`existing_benefit_pending_knowledge` 核验利益仍存且知情事实待查时，返还依据成立，损失赔偿路径仍待核验。全称定理覆盖这两项判断的已确认、已排除和待核状态。[Lean 模型](../CnLaw/Semantics/CivilCommercial/Contracts/UnjustEnrichment.lean) · [认领 #387](https://github.com/lean-cn-law/lean-cn-law/issues/387)
 ### 居民企业所得税年度汇算
 
-依据[国家税务总局公告2025年第1号](https://12366.chinatax.gov.cn/bzds/common/common01.html)采用的 A100000 行次与相关附表。具体政策依据、表式版本和适用限制见[年度汇算验收](domestic-annual-tax-acceptance.md)；下列形式化均位于 `CnLaw.Semantics.DomesticAnnualTaxPipeline`。
+依据[国家税务总局公告2025年第1号](https://12366.chinatax.gov.cn/bzds/common/common01.html)采用的 A100000 行次与相关附表。具体政策依据、表式版本和适用限制见[年度汇算验收](topics/economic/domestic-annual-tax-acceptance.md)；下列形式化均位于 `CnLaw.Semantics.DomesticAnnualTaxPipeline`。
 
 | 申报位置 | 本模型核验内容 | Lean 声明 |
 | --- | --- | --- |
@@ -3986,7 +3986,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 民事二审独任审理与转合议庭
 
-[民事诉讼法（2023 年修正，2024 年 1 月 1 日起施行）](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/civil-appeal-panel.md) · `CnLaw/Semantics/Procedural/CivilProcedure/AppealPanel.lean`
+[民事诉讼法（2023 年修正，2024 年 1 月 1 日起施行）](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/topics/procedural/civil-appeal-panel.md) · `CnLaw/Semantics/Procedural/CivilProcedure/AppealPanel.lean`
 
 | 条款 | 建模范围 | 证明 |
 | --- | --- | --- |
@@ -4654,7 +4654,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 自动化营销选择与重大决定的拒绝对象
 
-[《中华人民共和国个人信息保护法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html)（2021 年 8 月 20 日通过，11 月 1 日施行）第 24 条第 2、3 款。模块 `CnLaw.Semantics.AutomatedDecision` 的 `source_locations` 核对全国库 `Economic.S064` 的 `i_34`、`i_35` 款位及效力。
+[《中华人民共和国个人信息保护法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html)（2021 年 8 月 20 日通过，11 月 1 日施行）第 24 条第 2、3 款。模块 `CnLaw.Semantics.AutomatedDecision` 的 `source_locations` 通过位置无关的 `items` 检索核对全国库 `Economic.S064` 中第 24 条第 2、3 款的款位与现行效力。
 
 假定已按第 3、72 条确认本法适用，排除自然人个人或家庭事务，并另行处理政府统计、档案管理的特别规定。是否符合第 73 条第 1 款第 2 项的自动化决策定义、拒绝是否便捷、对个人权益的影响是否重大均由外部认定。每个 `Outreach` 只检查一次活动，独立渠道分别检查。
 
@@ -6040,7 +6040,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 破产受理后的续营借款
 
-[《企业破产法规定（三）》第 2 条第 1 款（2020 年修正）](https://www.court.gov.cn/fabu/xiangqing/282631.html)参照[企业破产法第 42 条第 4 项](../corpus/enterprise_bankruptcy_law.md)。`ContinuationLoan.eligible_iff` 核对主体、用途及借款前的会议决议或首次会议召开前的法院许可。`relative_priority` 区分普通债权与既存特定财产担保。另设抵押适用第 2 款，详见[模型边界](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/continuation-loan.md)。
+[《企业破产法规定（三）》第 2 条第 1 款（2020 年修正）](https://www.court.gov.cn/fabu/xiangqing/282631.html)参照[企业破产法第 42 条第 4 项](../corpus/enterprise_bankruptcy_law.md)。`ContinuationLoan.eligible_iff` 核对主体、用途及借款前的会议决议或首次会议召开前的法院许可。`relative_priority` 区分普通债权与既存特定财产担保。另设抵押适用第 2 款，详见[模型边界](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/topics/civil-commercial/continuation-loan.md)。
 
 ---
 
@@ -6063,7 +6063,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 死亡保险的本人认可与书面双通知
 
-[DeathInsuranceConsent](../CnLaw/Semantics/CivilCommercial/Insurance/DeathInsuranceConsent.lean) · [法源、版本与例外](death-insurance-consent.md)
+[DeathInsuranceConsent](../CnLaw/Semantics/CivilCommercial/Insurance/DeathInsuranceConsent.lean) · [法源、版本与例外](topics/civil-commercial/death-insurance-consent.md)
 
 | 条款 | 核验内容 | 定理 |
 |---|---|---|
@@ -6211,7 +6211,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 人身安全保护令代申请与发令
 
-[专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/protection-order.md) · [Lean 模型](../CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean)
+[专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/topics/civil-commercial/protection-order.md) · [Lean 模型](../CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean)
 
 | 依据 | 核验内容 | 定理 |
 |---|---|---|
@@ -6282,7 +6282,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 民法典第 923 条转委托的两项效果
 
-[条文与适用边界](submandate.md) · [Lean 模型](../CnLaw/Semantics/CivilCommercial/Contracts/Submandate.lean)
+[条文与适用边界](topics/civil-commercial/submandate.md) · [Lean 模型](../CnLaw/Semantics/CivilCommercial/Contracts/Submandate.lean)
 
 | 第九百二十三条 | `Submandate.evaluate` 的输出 | 全称定理 |
 |---|---|---|
@@ -6645,7 +6645,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 罚金分期执行与困难救济
 
-[模型](../CnLaw/Semantics/Criminal/Sentencing/CriminalFine.lean) · [法源和输入边界](criminal-fine.md)
+[模型](../CnLaw/Semantics/Criminal/Sentencing/CriminalFine.lean) · [法源和输入边界](topics/criminal/criminal-fine.md)
 
 | 条款 | 核验内容 | 定理 |
 |---|---|---|
@@ -6685,7 +6685,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 行政诉讼法第八十六、八十七条的二审程序
 
-[AdminAppealHearing](../CnLaw/Semantics/Procedural/AdministrativeLitigation/AdminAppealHearing.lean) 复用三值事实状态，限于依法受理的行政上诉。[法源和适用边界](admin-appeal-hearing.md)
+[AdminAppealHearing](../CnLaw/Semantics/Procedural/AdministrativeLitigation/AdminAppealHearing.lean) 复用三值事实状态，限于依法受理的行政上诉。[法源和适用边界](topics/procedural/admin-appeal-hearing.md)
 
 | 条款与核验内容 | 函数 | 定理 |
 |---|---|---|

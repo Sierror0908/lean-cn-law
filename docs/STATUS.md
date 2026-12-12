@@ -36,7 +36,7 @@
 
 可认领工作见[四阶段路线图](ROADMAP.md)，最新讨论与贡献见 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 和 [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls)。**第三阶段优先招募认领**：① **300 部现行法律语义扫雷分部门法学复核（[`reports/national_300_semantic_audit/`](../reports/national_300_semantic_audit/README.md)）与静态定义评审包（[`reports/expert_review_packets/`](../reports/expert_review_packets/)）**；② **M3.5 两高司法解释深度形式化与指导性案例/裁判文书反演校准（[`scripts/judgments/`](../scripts/judgments/)）**；③ **M3.6 高频部门规章与跨省市地方性法规专题对照**及 **M3.3–M3.4 全量 `Norm` IR / Z3 数值断崖扩展**。
 
-第三阶段财税专题：[税款追征期限与十万元边界](tax-recovery.md)。
+第三阶段财税专题：[税款追征期限与十万元边界](topics/economic/tax-recovery.md)。
 
 ## 三、仓库文档体系分工
 

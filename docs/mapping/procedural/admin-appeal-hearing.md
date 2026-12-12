@@ -1,6 +1,6 @@
 ## 行政诉讼法第八十六、八十七条的二审程序
 
-[AdminAppealHearing](../../../CnLaw/Semantics/Procedural/AdministrativeLitigation/AdminAppealHearing.lean) 复用三值事实状态，限于依法受理的行政上诉。[法源和适用边界](../../admin-appeal-hearing.md)
+[AdminAppealHearing](../../../CnLaw/Semantics/Procedural/AdministrativeLitigation/AdminAppealHearing.lean) 复用三值事实状态，限于依法受理的行政上诉。[法源和适用边界](../../topics/procedural/admin-appeal-hearing.md)
 
 | 条款与核验内容 | 函数 | 定理 |
 |---|---|---|

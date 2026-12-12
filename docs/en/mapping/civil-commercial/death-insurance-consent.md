@@ -1,6 +1,6 @@
 ## Consent to death cover and written notice to both parties
 
-[DeathInsuranceConsent](../../../../CnLaw/Semantics/CivilCommercial/Insurance/DeathInsuranceConsent.lean) · [Sources, editions and exceptions](../../death-insurance-consent.md)
+[DeathInsuranceConsent](../../../../CnLaw/Semantics/CivilCommercial/Insurance/DeathInsuranceConsent.lean) · [Sources, editions and exceptions](../../topics/civil-commercial/death-insurance-consent.md)
 
 | Provision | Scope | Theorems |
 |---|---|---|

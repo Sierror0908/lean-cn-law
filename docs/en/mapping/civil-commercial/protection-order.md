@@ -1,6 +1,6 @@
 ## Personal safety protection orders — filing for another person and issuance
 
-[Scope and examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/protection-order.md) · [Lean model](../../../../CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean)
+[Scope and examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/topics/civil-commercial/protection-order.md) · [Lean model](../../../../CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean)
 
 | Source | Verified scope | Theorems |
 |---|---|---|

@@ -1,0 +1,49 @@
+name: "📚 整部法规 / 跨省专题赛道提案（Statute & Topic Track）"
+description: "发起整部法律、成套司法解释、行政法规或跨省地方规则对照的合批验证赛道（不用于单条法条认领）"
+title: "[专题赛道] 《法规或专题名称》"
+labels: ["statute-track"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **重要提示**：本表单仅用于**整部法规、完整章节或跨省/跨法成套专题**的批量规划；**请勿为单个法条开设认领 Issue**。
+        若您想认领现有任务，请直接使用 [GitHub Projects 认领看板](https://github.com/orgs/lean-cn-law/projects/1)。
+  - type: dropdown
+    id: department
+    attributes:
+      label: "所属法律部门 / Legal Department"
+      options:
+        - "宪法与宪法相关法（Constitutional）"
+        - "民法商法（Civil & Commercial）"
+        - "行政法（Administrative）"
+        - "经济法（Economic）"
+        - "社会法（Social）"
+        - "生态环境法（Ecological）"
+        - "刑法（Criminal）"
+        - "诉讼与非诉讼程序法（Procedural）"
+        - "跨省市地方性法规对照（M3.6 Cross-Province）"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "目标法规清单与权威公有领域来源 / Target Instruments & Official Public-Domain Sources"
+      description: "列明法规全称、效力层级、现行生效版本日期与国家法律法规数据库/全国人大/两高/国务院官网链接。"
+    validations:
+      required: true
+  - type: textarea
+    id: batch_plan
+    attributes:
+      label: "合批建模与验收计划 / Batching & Acceptance Plan"
+      description: "说明如何按章或按主题合并为 1 个专题 PR 或 Stacked PR 链，并列出核心拟验证的规则、算式、顺位或跨法衔接点。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "粒度与版权确认 / Scope & Copyright Confirmation"
+      options:
+        - label: "已确认本提案覆盖整部法规、完整章节或成套跨法/跨省专题，而非单条法条认领。"
+          required: true
+        - label: "已确认所有目标文本均为公有领域官方规范文本（《著作权法》第 5 条第（一）项）。"
+          required: true

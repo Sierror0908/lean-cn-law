@@ -64,7 +64,7 @@ Following Round 1 remediation, three new independent auditors sharing no context
 
 ## Stage II (v0.2) PR #6 Review & Convergence Log (26 *Civil Code* & Related Civil Judicial Interpretations)
 
-- **Scope Reviewed**: Community contributor `Albert` submitted PR #6 ingesting 26 officially promulgated *Civil Code* and related civil judicial interpretations and provisions (753 numbered articles, retaining Book VI *Interpretation (I)* without duplication and excluding the draft *Interpretation (II)* on Succession, bringing cumulative repository coverage to 39 official texts, 1,269 numbered articles plus 1 unnumbered reply, 240 public theorems, and 53 `.lean` files), paired with `CnLaw/Semantics/CivilProcedureAndCompensation.lean` (strengthened during audit to 25 public theorems).
+- **Scope Reviewed**: Community contributor `Albert` submitted PR #6 ingesting 26 officially promulgated *Civil Code* and related civil judicial interpretations and provisions (753 numbered articles, retaining Book VI *Interpretation (I)* without duplication and excluding the draft *Interpretation (II)* on Succession, bringing cumulative repository coverage to 39 official texts, 1,269 numbered articles plus 1 unnumbered reply, 240 public theorems, and 53 `.lean` files), paired with `CnLaw/Semantics/CivilCommercial/JudicialInterpretations/CivilProcedureAndCompensation.lean` (strengthened during audit to 25 public theorems).
 - **Multi-Perspective Independent Audit & Remediation**: Prior to merge, three independent read-only subagent tracks (**Statutory Fidelity**, **Formalization & Engineering**, and **Legislative & Bilingual Site**) performed adversarial audits and verified unanimous convergence after the following closed-loop fixes:
   1. **Cross-Reference Extraction**: Added `最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释` and `最高人民法院关于审理人身损害赔偿案件适用法律问题的解释` to `CROSS_STATUTE_PREFIXES` and `CLAUSE_GROUP_RE` in `scripts/parsers.py` (capturing 5 live cross-interpretation edges from *Contract General Provisions Interpretation* Arts. 28 & 30 and *Traffic Interpretation (II)* Art. 7, increasing verified live in-corpus references from 269 to 274 alongside 1 historical repealed location and 329 external *Civil Code* references).
   2. **Timeline Guard, Universal Theorems & Unit Tests**: Added a `retrialFinal < factEnd` timeline-consistency check returning `.needsReview` in `ordinaryTimeBasis`; proved 12 additional universally quantified theorems across temporal effect and transitional cutoffs, 10-day purchase-money registration gates, strict registration-order priority, Traffic II receipt saturation, and personal-injury age antitonicity & `deathCompensationBaseline` bounds (bringing `CivilProcedureAndCompensation.lean` from 13 to 25 public theorems); replaced raw `KeyError` with explicit `ValueError` in `scripts/civil_sources.py` and added unit tests covering `verify_civil_corpus` fail-closed guards and list self-scopes in `scripts/tests/test_court_sources.py` (10 Python regression tests total passing); and verified localized `set_option maxRecDepth 4096 in` strictly on `all_resolved_refs_ok` with kernel `by decide` and clean `#print axioms` audit.
@@ -159,7 +159,7 @@ The engineering review independently checked 210 boundary cases, including all c
 
 The counts below describe the original review snapshot at `af330b3`.
 
-On 2026-12-11, `CnLaw/Semantics/MortgagePriority.lean` added 22 public theorems for two mortgages under Article 414(1): chronological registration order, registered-over-unregistered priority and proportional distribution between unregistered claims. The proofs cover exact conservation, per-claim caps, strict priority, monotonicity in proceeds and proportional symmetry. Equal sequence numbers, unconfirmed applicability and zero claims return `none`; no legal-defect finding or amendment proposal is added. The repository audit now covers 440 public theorems across 67 `.lean` files, with 22 cataloged findings unchanged.
+On 2026-12-11, `CnLaw/Semantics/CivilCommercial/Property/MortgagePriority.lean` added 22 public theorems for two mortgages under Article 414(1): chronological registration order, registered-over-unregistered priority and proportional distribution between unregistered claims. The proofs cover exact conservation, per-claim caps, strict priority, monotonicity in proceeds and proportional symmetry. Equal sequence numbers, unconfirmed applicability and zero claims return `none`; no legal-defect finding or amendment proposal is added. The repository audit now covers 440 public theorems across 67 `.lean` files, with 22 cataloged findings unchanged.
 
 All three independent read-only reviewers were initially blocked by unavailable file-reading tools in their review environment; those blocked attempts were not counted as approval. The same three reviewers then received read-only material tailored to their review tracks: the statutory reviewer received the frozen statutory text, legal definitions and entry points, examples and new bilingual explanations, with arithmetic proofs omitted; the formal reviewer received the complete line-numbered module; and the bilingual reviewer received the Chinese and English prose, mappings, implementation constraints and generated-page excerpts. Each reviewed the supplied material within that scope, and all three returned `VERDICT: CONVERGED` (0 critical / 0 major / 0 substantive minor). Statutory review confirmed the three rules, Paragraph 1 versus Paragraph 2 boundary, external applicability premises and treatment of excess proceeds. Formal review checked all four registration combinations, every `none` branch, natural-number truncated subtraction, positive denominators, conservation and non-vacuity. Bilingual review checked the 22-theorem mapping, the RMB 6,000/4,000/5,000 and 3,000 examples, the one-third-fen boundary, the 440/67 metrics and consistency of the generated Chinese and English pages.
 
@@ -231,7 +231,7 @@ An independent reviewer compared Civil Code Articles 1153, 1159 and 1161–1163 
 
 ## Eligibility and remainders across employers
 
-The checks separate continuous service, credited service and annual exclusions. A 151/214-day split gives 4 and 5 days in the 10-day band, and 6 and 8 in the 15-day band. Across the three statutory bands, splits at 73, 146, 219 and 292 days retain the whole-year total. Transferring the old remainder once restores the arithmetic total. If the former employer arranged 8 against its prorated 6, adding the 9 in the hypothetical second segment gives 17. [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#annual-leave-bands-and-remainders-across-employers) · [Lean proofs](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeaveTransfer.lean)
+The checks separate continuous service, credited service and annual exclusions. A 151/214-day split gives 4 and 5 days in the 10-day band, and 6 and 8 in the 15-day band. Across the three statutory bands, splits at 73, 146, 219 and 292 days retain the whole-year total. Transferring the old remainder once restores the arithmetic total. If the former employer arranged 8 against its prorated 6, adding the 9 in the hypothetical second segment gives 17. [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#annual-leave-bands-and-remainders-across-employers) · [Lean proofs](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/LaborContract/AnnualLeaveTransfer.lean)
 
 An independent review checked the statutes, proved agreement with the formulas in the community's five-day contribution for all three bands, and rechecked a midyear band change, leave already arranged in excess, first and last cuts and both archived language editions. The review returned `VERDICT: CONVERGED`.
 
@@ -248,7 +248,7 @@ Post-correction validation includes 12 new regressions, the full pipeline, 878 p
 
 ## Owner registers and unreturned ballots
 
-Checks cover ownership grouping, priority of area evidence, abstention and silence under Dongguan rules, locally adopted Shanghai options and both Article 278 thresholds. The 100-owner roll yields participation/approval counts of 60/35, 100/75 and 100/35. A split among headcount, area and original paper-ballot majorities leaves a majority-following result unresolved. Missing identity, area, ballot or delivery evidence for a silent owner anywhere in the roll blocks the count. [Issue #174](https://github.com/lean-cn-law/lean-cn-law/issues/174) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#owner-registers-and-unreturned-ballots) · [Lean proofs](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/OwnersBallots.lean)
+Checks cover ownership grouping, priority of area evidence, abstention and silence under Dongguan rules, locally adopted Shanghai options and both Article 278 thresholds. The 100-owner roll yields participation/approval counts of 60/35, 100/75 and 100/35. A split among headcount, area and original paper-ballot majorities leaves a majority-following result unresolved. Missing identity, area, ballot or delivery evidence for a silent owner anywhere in the roll blocks the count. [Issue #174](https://github.com/lean-cn-law/lean-cn-law/issues/174) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#owner-registers-and-unreturned-ballots) · [Lean proofs](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean)
 
 An independent review checked the legal sources, the 2–3 paper count opposing the two other majorities and the proof covering missing evidence anywhere in the roll. All 31 archived metrics were reproduced, and the two research reports in both languages matched the originals byte for byte. The review returned `VERDICT: CONVERGED`.
 
@@ -296,7 +296,7 @@ Independent initial review checked the version, both paragraphs, adjustment auth
 
 ## Employee enterprise annuity deduction (#596)
 
-Checked Article 1 items 2–4 of [Cai Shui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html) for employee contributions to enterprise annuities. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean) covers the triple-wage cap, the 4% limit, whole-fen boundaries, zero payment, zero personal average and conservation of the contribution. This is a rule check.
+Checked Article 1 items 2–4 of [Cai Shui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html) for employee contributions to enterprise annuities. [Lean](../../CnLaw/Semantics/Economic/Taxation/EnterpriseAnnuityDeduction.lean) covers the triple-wage cap, the 4% limit, whole-fen boundaries, zero payment, zero personal average and conservation of the contribution. This is a rule check.
 
 ## The 15-day objection period for enterprise annuity plans
 
@@ -316,7 +316,7 @@ All four paragraphs of Article 43 of the Work Injury Insurance Regulations were 
 
 ## Basic medical insurance advances after a third-party tort
 
-Article 30 rule check covering third-party payment, self-payment, actual disbursement and the alternative refund and recovery routes. No new defect classification. [#649](https://github.com/lean-cn-law/lean-cn-law/issues/649) · [Lean](../../CnLaw/Semantics/MedicalAdvance.lean)
+Article 30 rule check covering third-party payment, self-payment, actual disbursement and the alternative refund and recovery routes. No new defect classification. [#649](https://github.com/lean-cn-law/lean-cn-law/issues/649) · [Lean](../../CnLaw/Semantics/Social/MedicalInsurance/Advance.lean)
 
 ## Monthly pay after return to a dispatch agency
 
@@ -340,7 +340,7 @@ An independent read-only review compared Articles 51, 53, 57 and 67–70 of the 
 
 ## LLC contribution shortfalls at formation
 
-Article 50 rule check. The model fixes membership at formation, distinguishes unresolved significance from a negative finding, and caps total recovery across all payment sequences. The example checks the same balance after another founder pays. No defect is asserted. [Lean](../../CnLaw/Semantics/CivilCommercial/Company/CompanyFormation.lean)
+Article 50 rule check. The model fixes membership at formation, distinguishes unresolved significance from a negative finding, and caps total recovery across all payment sequences. The example checks the same balance after another founder pays. No defect is asserted. [Lean](../../CnLaw/Semantics/CivilCommercial/Company/Formation.lean)
 
 ## Phase 3 · Suspension, resumption and termination of administrative enforcement
 
@@ -364,7 +364,7 @@ The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-l
 
 ## Lump-sum early retirement subsidy (#608)
 
-[Formula checks](../../CnLaw/Semantics/EarlyRetirementTax.lean) cover Caishui [2018] No. 164, V(2). They compare quick deductions with marginal rates and check allocation remainders, zero tax and zero years. No new defect is claimed.
+[Formula checks](../../CnLaw/Semantics/Economic/Taxation/EarlyRetirementTax.lean) cover Caishui [2018] No. 164, V(2). They compare quick deductions with marginal rates and check allocation remainders, zero tax and zero years. No new defect is claimed.
 
 ## Assignment and employment terms (Article 5)
 
@@ -396,7 +396,7 @@ The independent read-only review for [issue #767](https://github.com/lean-cn-law
 
 ## Occupational health checks on departure (Art. 17)
 
-Against [Labor Disputes Interpretation (II), Arts. 17 and 21](https://www.court.gov.cn/fabu/xiangqing/472691.html), the [model](../../CnLaw/Semantics/ExitHealthCheck.lean) separates commencement from the close of first-instance oral argument. Holding the arrangement fixed, the proofs place the result before, at and after the close and compare justified and unjustified refusals followed by a late check. This review concerns the rule alone.
+Against [Labor Disputes Interpretation (II), Arts. 17 and 21](https://www.court.gov.cn/fabu/xiangqing/472691.html), the [model](../../CnLaw/Semantics/Social/LaborContract/ExitHealthCheck.lean) separates commencement from the close of first-instance oral argument. Holding the arrangement fixed, the proofs place the result before, at and after the close and compare justified and unjustified refusals followed by a late check. This review concerns the rule alone.
 
 ## Disability employment fund relief and deferral limits
 
@@ -434,7 +434,7 @@ Checked Criminal Procedure Law Art. 286, Criminal Law Arts. 99–100 and the joi
 
 ## Phase 3 · Cancellation of social insurance registration (#581)
 
-[Article 10 verification](../../CnLaw/Semantics/SocialRegistration.lean) separates the three balances before employer cancellation from the processing deadline for all four applications. Regression cases cover a CNY 100 fine alone and working days 10 and 11. No new defect classification.
+[Article 10 verification](../../CnLaw/Semantics/Social/SocialInsurance/Registration.lean) separates the three balances before employer cancellation from the processing deadline for all four applications. Regression cases cover a CNY 100 fine alone and working days 10 and 11. No new defect classification.
 
 ## Migrant workers’ wage arrears before a merger or division
 
@@ -468,7 +468,7 @@ Checked the pre-rest threshold against Articles 2, 19, 26 and 58 of the Shenzhen
 
 The Article 16 check under the fourth amendment to the Shenzhen Employee Wage Payment Regulations compares the same spouse as cash collector and as bank account holder. It separately checks the employee’s signature, the identity of the authorized collector and eligibility after death. No new defect was registered.
 
-## Shenzhen arbitration hearings and paid time for witnesses（`CnLaw/Semantics/ShenzhenWitnessPay.lean`）
+## Shenzhen arbitration hearings and paid time for witnesses（`CnLaw/Semantics/Social/WagePayment/ShenzhenWitnessPay.lean`）
 
 Checked the intersection of activity and working hours under Article 27(3). The comparison of 120 minutes for an arbitration witness with 0 for an observer concerns this item alone. No new defect is claimed. [#679](https://github.com/lean-cn-law/lean-cn-law/issues/679)
 
@@ -540,7 +540,7 @@ The independent read-only review for [issue 485](https://github.com/lean-cn-law/
 
 [Issue #587](https://github.com/lean-cn-law/lean-cn-law/issues/587). Checked both paragraphs against the gazette HTML and PDF following the fourth amendment. The rule check covers source priority, unresolved facts and exact proration, separating cycle expiry from work performed. No defect is claimed.
 
-[Gazette](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [Article 14](../../corpus/shenzhen_wage_payment.md) · [Lean](../../CnLaw/Semantics/ShenzhenBonus.lean)
+[Gazette](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [Article 14](../../corpus/shenzhen_wage_payment.md) · [Lean](../../CnLaw/Semantics/Social/WagePayment/ShenzhenBonus.lean)
 
 ## Fines and provider measures for fraudulent social insurance fund expenditure
 
@@ -552,7 +552,7 @@ The calculation uses Article 23 of the fourth amended edition of the Shenzhen Re
 
 ## Phase 3 · Vocational training subsidy certificates
 
-The three paragraphs of Article 24 were checked against [the official text](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html). Paragraph 3 governs the certificates. The model separates provision, review and completion, and checks both sides of the ten-working-day limit from receipt. No new defect is registered. [Article 24(3)](../../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../../CnLaw/Semantics/TrainingSubsidy.lean)
+The three paragraphs of Article 24 were checked against [the official text](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html). Paragraph 3 governs the certificates. The model separates provision, review and completion, and checks both sides of the ten-working-day limit from receipt. No new defect is registered. [Article 24(3)](../../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../../CnLaw/Semantics/Social/Employment/TrainingSubsidy.lean)
 
 ## Identification for purchases of medicine by proxy (#619)
 
@@ -571,7 +571,7 @@ Independent review found that the numbering and strict increase proofs were miss
 
 ## Public institution contracts through retirement (Article 14)
 
-[Rule check](../../CnLaw/Semantics/PublicInstitutionRetirement.lean) covers both ten-year boundaries, the specific request and the exclusion of cases at or beyond statutory retirement age. The [excerpt](../../corpus/public_institution_personnel_article_14.md) matches the [official text](https://xzfg.moj.gov.cn/front/law/detail?LawID=414).
+[Rule check](../../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/ContractUntilRetirement.lean) covers both ten-year boundaries, the specific request and the exclusion of cases at or beyond statutory retirement age. The [excerpt](../../corpus/public_institution_personnel_article_14.md) matches the [official text](https://xzfg.moj.gov.cn/front/law/detail?LawID=414).
 
 ## Unauthorized absence at public institutions
 

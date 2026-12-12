@@ -1,24 +1,43 @@
 # Code Ownership & Automated Review Routing for lean-cn-law
-# See GOVERNANCE.md and docs/maintainer-playbook.md for review standards.
+# See GOVERNANCE.md and docs/maintainer-playbook.md for domain-matched review standards.
+# Substantive doctrinal triage routes to legally trained maintainers/reviewers; engineering
+# maintainers handle infrastructure, site rendering, and clean verified builds.
 
 # Default repository maintainers (engineering & workflow triage)
 * @YinkaiYu @crazywoola
 
-# Constitutional & Governance files
-/AGENTS.md @YinkaiYu @taohuang1998th-droid @crazywoola
-/GOVERNANCE.md @YinkaiYu @taohuang1998th-droid @crazywoola
-/docs/decisions.md @YinkaiYu @taohuang1998th-droid @Penryn-wu
+# Constitutional, Governance & Strategic Decision files
+/AGENTS.md @YinkaiYu @taohuang1998th-droid @crazywoola @Penryn-wu
+/GOVERNANCE.md @YinkaiYu @taohuang1998th-droid @crazywoola @alexfanzong
+/docs/decisions.md @YinkaiYu @taohuang1998th-droid @Penryn-wu @alexfanzong
+/docs/ROADMAP.md @YinkaiYu @taohuang1998th-droid @alexfanzong
+/docs/en/ROADMAP.md @YinkaiYu @taohuang1998th-droid @alexfanzong
 
-# Core Lean 4 kernel, compiler tooling, and CI infrastructure
-/CnLaw/Kernel/ @YinkaiYu @zaenzhang @crazywoola @Penryn-wu
-/scripts/ @YinkaiYu @zaenzhang @crazywoola
-/.github/ @YinkaiYu @crazywoola
+# Core Lean 4 kernel, generated skeletons, compiler tooling, and CI infrastructure
+/CnLaw/Kernel/ @YinkaiYu @zaenzhang @crazywoola @Penryn-wu @maix00 @Sierror0908
+/CnLaw/Generated/ @YinkaiYu @zaenzhang @maix00 @mengmengjiang1999
+/CnLaw/Examples/ @YinkaiYu @zaenzhang @maix00
+/CnLaw/Findings/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @tongkeliu @King-ty @ripple-zhu
+/scripts/ @YinkaiYu @zaenzhang @crazywoola @mengmengjiang1999 @King-ty
+/.github/ @YinkaiYu @crazywoola @zaenzhang
 
-# Statutory corpora, legal semantics, and doctrinal reviews (routed to legal-domain maintainers)
-/corpus/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny
-/CnLaw/Semantics/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny @maix00 @WenjieChenfromChina
-/reports/national_300_semantic_audit/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny @maix00
-/docs/ @YinkaiYu @Penryn-wu @taohuang1998th-droid
+# Statutory corpora & semantic audit review packets
+/corpus/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny @ripple-zhu @mengmengjiang1999
+/reports/national_300_semantic_audit/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny @maix00 @ripple-zhu
 
-# Bilingual web portal & public/research reports
+# Legal Semantics — default & all 8 post-#1248 departmental subtrees
+/CnLaw/Semantics/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny @maix00 @WenjieChenfromChina @ripple-zhu
+/CnLaw/Semantics/Constitutional/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Sierror0908 @ripple-zhu
+/CnLaw/Semantics/CivilCommercial/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @weartem13 @tongkeliu @WenjieChenfromChina @ripple-zhu
+/CnLaw/Semantics/CivilCommercial/Bankruptcy/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @weartem13 @ripple-zhu
+/CnLaw/Semantics/Administrative/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Nimm0ny @King-ty @alexfanzong @ripple-zhu
+/CnLaw/Semantics/Economic/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @Luminous50 @alexfanzong @ripple-zhu
+/CnLaw/Semantics/Economic/Taxation/ @YinkaiYu @Penryn-wu @Luminous50 @ripple-zhu
+/CnLaw/Semantics/Social/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @laazy @WenjieChenfromChina @King-ty @ripple-zhu
+/CnLaw/Semantics/Criminal/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @weartem13 @tongkeliu @Nimm0ny @ripple-zhu
+/CnLaw/Semantics/Procedural/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @tongkeliu @King-ty @ripple-zhu
+/CnLaw/Semantics/Shared/ @YinkaiYu @zaenzhang @maix00 @Sierror0908 @Penryn-wu
+
+# Documentation system & bilingual web portal
+/docs/ @YinkaiYu @Penryn-wu @taohuang1998th-droid @ripple-zhu @alexfanzong
 /site/ @YinkaiYu @LianghongMo @crazywoola

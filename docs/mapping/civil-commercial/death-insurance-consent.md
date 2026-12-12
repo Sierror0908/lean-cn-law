@@ -1,6 +1,6 @@
 ## 死亡保险的本人认可与书面双通知
 
-[DeathInsuranceConsent](../../../CnLaw/Semantics/CivilCommercial/Insurance/DeathInsuranceConsent.lean) · [法源、版本与例外](../../death-insurance-consent.md)
+[DeathInsuranceConsent](../../../CnLaw/Semantics/CivilCommercial/Insurance/DeathInsuranceConsent.lean) · [法源、版本与例外](../../topics/civil-commercial/death-insurance-consent.md)
 
 | 条款 | 核验内容 | 定理 |
 |---|---|---|

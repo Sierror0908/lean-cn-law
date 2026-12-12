@@ -1,6 +1,6 @@
 ## Administrative Litigation Law, Articles 86 and 87 on appeal proceedings
 
-[AdminAppealHearing](../../../../CnLaw/Semantics/Procedural/AdministrativeLitigation/AdminAppealHearing.lean) uses three-valued facts for lawfully accepted administrative appeals. [Sources and scope](../../admin-appeal-hearing.md)
+[AdminAppealHearing](../../../../CnLaw/Semantics/Procedural/AdministrativeLitigation/AdminAppealHearing.lean) uses three-valued facts for lawfully accepted administrative appeals. [Sources and scope](../../topics/procedural/admin-appeal-hearing.md)
 
 | Provision and question | Function | Theorems |
 |---|---|---|

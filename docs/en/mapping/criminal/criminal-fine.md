@@ -1,6 +1,6 @@
 ## Fine instalments and hardship relief
 
-[Model](../../../../CnLaw/Semantics/Criminal/Sentencing/CriminalFine.lean) · [Sources and input boundaries](../../criminal-fine.md)
+[Model](../../../../CnLaw/Semantics/Criminal/Sentencing/CriminalFine.lean) · [Sources and input boundaries](../../topics/criminal/criminal-fine.md)
 
 | Provisions | Scope | Theorems |
 |---|---|---|

@@ -1,0 +1,43 @@
+name: "🛠️ 架构缺陷 / 编译器 / CI 问题（Architecture & Tooling Bug）"
+description: "报告 Lean 4 通用内核、解析器、批量编译器、Z3 求解器、站点生成器或校验流水线的技术故障"
+title: "[技术故障] "
+labels: ["bug", "architecture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本表单用于报告**可复现的技术 Bug 或工程故障**。如果是开放式架构方案探讨或功能建议，请前往 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)。
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: "受影响子系统 / Affected Subsystem"
+      options:
+        - "Lean 4 通用内核（CnLaw/Kernel/）"
+        - "语料解析与骨架生成（scripts/parsers.py, build_skeleton.py）"
+        - "全国 300 部法律编译与扫描（CnLawNational/, national_*.py）"
+        - "自动化注册表与站点构建（sync_registry.py, build_site.py, sync_contributors.py）"
+        - "校验脚本与 CI 工作流（verify.py, .github/workflows/）"
+        - "文档链接或双语一致性（docs/, site/）"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: "复现步骤与运行命令 / Reproduction Steps & Command"
+      placeholder: |
+        1. 检出提交：...
+        2. 运行命令：python scripts/...
+        3. 观察到的错误输出：...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "预期行为与修复思路 / Expected Behavior & Suggested Fix"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: "运行环境（选填）/ Environment (Optional)"
+      placeholder: "例如：Windows 11 + WSL2 Ubuntu / Lean v4.36.0 / Python 3.12"

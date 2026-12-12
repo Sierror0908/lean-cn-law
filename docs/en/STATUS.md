@@ -55,4 +55,4 @@ To keep long-term standards cleanly separated from fast-moving milestone counts,
 - **Versioning**: Group milestone deliverables in GitHub Milestones and tag verified `main` commits with semantic versions—`v0.x.0` for new statutory domains or capabilities, `v0.x.y` for doctrinal errata or model fixes, leading to `v1.0.0` once the core foundation matures (initial tag and compatibility guarantees are decided by human maintainers).
 - **Academic Reproducibility**: Cite both the exact Git commit hash and pinned corpus edition when reproducing or referencing results.
 
-Phase III fiscal case study: [Tax recovery deadlines and the CNY 100,000 boundary](tax-recovery.md).
+Phase III fiscal case study: [Tax recovery deadlines and the CNY 100,000 boundary](topics/economic/tax-recovery.md).

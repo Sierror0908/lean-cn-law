@@ -1,0 +1,44 @@
+name: "⚖️ 法条忠实性与法学复核（Doctrinal Legal Review）"
+description: "零代码门槛：指出仓库中的误报、条文翻译遗漏、已被司法解释填补的情形，或某项结论其实属于立法有意留白"
+title: "[法学复核] "
+labels: ["legal-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎律师、法官、法学研究者与法学院师生用纯自然语言对仓库结论把关！您完全不需要懂 Lean 4 或编程。
+        如需对全网 300 部法律扫雷队列逐条评论，也可直接前往 [`legal-review` 队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review)。
+  - type: input
+    id: target
+    attributes:
+      label: "涉及的文件路径、发现编号或定理名 / Target File, Finding ID, or Theorem"
+      placeholder: "例如：docs/findings-for-public.md 或 CnLaw/Semantics/CivilCommercial/Succession/Basic.lean"
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict_type
+    attributes:
+      label: "您判断该问题的性质 / Doctrinal Assessment"
+      options:
+        - "现行司法解释 / 行政法规 / 部门规章已明确填补或澄清"
+        - "属于立法者有意保留给法官衡平的有意留白（constructiveLeave）"
+        - "确属待补司法解释或实施细则的规范空白（interpretiveGap）"
+        - "确属立法技术瑕疵、算术断崖或逻辑矛盾（legislativeDefect）"
+        - "Lean 模型翻译遗漏法定但书、前提或条文版本过时"
+        - "修法建议草案存在立法技术或实务副作用问题"
+    validations:
+      required: true
+  - type: textarea
+    id: analysis
+    attributes:
+      label: "详细法学说明与权威依据 / Doctrinal Analysis & Authoritative Sources"
+      description: "请附上相关法律条文、现行司法解释文号及条号、部门规章、行政规范性文件或最高法指导性案例说明理由。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: copyright
+    attributes:
+      label: "版权合规确认 / Copyright Hygiene"
+      options:
+        - label: "已确认本反馈为原创法学分析与公有领域官方引文，未粘贴受版权保护的商业出版专著或第三方商业数据库全文。"
+          required: true

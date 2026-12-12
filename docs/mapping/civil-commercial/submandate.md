@@ -1,6 +1,6 @@
 ## 民法典第 923 条转委托的两项效果
 
-[条文与适用边界](../../submandate.md) · [Lean 模型](../../../CnLaw/Semantics/CivilCommercial/Contracts/Submandate.lean)
+[条文与适用边界](../../topics/civil-commercial/submandate.md) · [Lean 模型](../../../CnLaw/Semantics/CivilCommercial/Contracts/Submandate.lean)
 
 | 第九百二十三条 | `Submandate.evaluate` 的输出 | 全称定理 |
 |---|---|---|

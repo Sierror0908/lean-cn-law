@@ -40,10 +40,10 @@ Explore upcoming tracks and claimable review queues in the [Evolution Roadmap](d
 
 In plain terms, we translate the rigid rules of active PRC statutes into machine-checkable logic so a theorem prover can do four things:
 
-- **Health-check the statute book**: Automatically verify article numbering, catch broken or outdated cross-references across laws and judicial interpretations, and check whether lower-level rules conflict with higher-level laws.
-- **Uncover hidden traps**: Check eligibility rules, payment priorities, voting thresholds, and tax or severance formulas across all possible inputs to catch procedural deadlocks, missing branches, and "earn 1 RMB more, lose hundreds of thousands" cliffs.
-- **Test draft amendments before they take effect**: Mathematically verify whether a proposed statutory change or judicial interpretation truly fixes the problem without breaking settled cases.
-- **Build a reliable rule layer for Legal AI**: Keep machine-checkable hard rules cleanly separate from human judicial discretion, giving future Legal AI a foundation that never miscalculates or invents citations.
+- **Health-check the statute book & uncover hidden traps (Near-Term Flagship Output)**: Automatically verify article numbering, catch stale cross-references and hierarchy conflicts, and check eligibility rules, payment priorities, voting thresholds, and tax or severance formulas across all possible inputs to expose procedural deadlocks, missing branches, and "earn 1 RMB more, lose hundreds of thousands" cliffs.
+- **Test draft amendments before they take effect (Legislative Pre-Flight)**: Mathematically verify whether a proposed statutory amendment or judicial interpretation truly eliminates a defect without breaking settled cases.
+- **Build a zero-hallucination deterministic rule kernel for Legal AI (Mid-Term Public Foundation)**: Keep machine-checkable hard rules cleanly separate from human judicial discretion, giving future Legal AI a verifiable rule backbone that never miscalculates, drops statutory provisos, or invents citations.
+- **Power a separate derivative ecosystem of lawyer & public tools (Stage IV Sub-Repos)**: Practical practitioner and citizen tools—such as MCP servers, workflow skills, and interactive calculators—are incubated in separate derivative repositories under the `lean-cn-law` organization (e.g., `lean-cn-law/legal-mcp`) consuming this verified kernel, keeping the main repository strictly pure and research-grade.
 
 ### A Real Example: Unsecured Creditors Unanimously Vote "No," Yet a Bankruptcy Resolution Passes at "150%"
 
@@ -89,13 +89,13 @@ For more machine-verified findings and draft proposals, see the [Phase-2 Researc
 
 ## 4. How to Contribute
 
-Legal scholars, lawmakers, practitioners, and interested readers can contribute in two ways:
+Legal scholars, lawmakers, practitioners, and interested readers can contribute in three ways (see the [3-Minute No-Code Lawyer Guide](CONTRIBUTING_EN.md) for full details):
 
-1. **Submit a Legal Lead or Doctrinal Review**: Open an issue using our [Legal Loophole Template](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-loophole.md), [Legal Review Template](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal-review.md), or [New Statute Proposal Template](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=new-statute.md).
-2. **Contribute via an AI Assistant**: Copy and paste the prompt below to your AI assistant (e.g., Qwen Office / 千问办公, Workbuddy, Doubao, DeepSeek Harness, Claude Code, Codex, or Cursor)—if you already have a specific statute or idea in mind, just append it at the end:
+1. **Zero-Coding Doctrinal Review or Lead Submission (3 Minutes)**: Pick any item in the [`legal-review` queue](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) and leave a plain-language legal comment, or submit via our [Statutory Defect Lead Form](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=defect_lead.yml), [Legal Review Form](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml), or [Statute Track Form](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=statute_track.yml). Claim work on the [GitHub Projects Board](https://github.com/orgs/lean-cn-law/projects/1) and discuss architecture in [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions).
+2. **Contribute Batched Formalizations via an AI Assistant**: Copy and paste the prompt below to your AI assistant (e.g., Qwen Office / 千问办公, Workbuddy, Doubao, DeepSeek Harness, Claude Code, Codex, or Cursor)—if you already have a specific statute or legal insight in mind, just append it at the end:
 
 ```text
-Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone the repository and read AGENTS.md, docs/en/STATUS.md, and docs/en/ROADMAP.md first. Avoid overlapping with work already under review, pick one high-value, concrete incremental contribution from the roadmap (such as formalizing a new statute, checking a provision's boundary logic, or reviewing an existing finding), confirm the choice with me briefly, then implement it following repository standards, pass all verification checks, and open a PR.
+Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone the repository and read AGENTS.md, CONTRIBUTING_EN.md, and docs/en/ROADMAP.md first. Check the GitHub Projects board to avoid duplicate claims, propose one high-value doctrinal review or batched statute/chapter formalization, confirm the legal reading and applicable judicial interpretations with me first, then place modules under CnLaw/Semantics/<Dept>/ and sharded mappings under docs/mapping/<dept>/ (without hand-editing global generated files), pass all --check-topic and verify.py checks, and open a focused topic PR.
 ```
 
 3. **Join the Community WeChat Group (Legal Specialists & Maintainers Welcome)**: Community contributions are growing rapidly, and we warmly welcome legal scholars, practitioners, and open-source maintainers to join doctrinal review, PR audits, and Stage III pipeline work via the **Lean CN Law Community** WeChat group:
@@ -147,7 +147,27 @@ Yes—very naturally. The hierarchy of laws set out in China's *Legislation Law*
 
 **Q6: Can I contribute if I don't know Lean or coding—or if I don't have a legal background?**
 
-Absolutely. Readers with legal backgrounds can review whether our models match statutory intent, catch false positives, and nominate new laws; engineers and mathematicians can build parsers and proofs; and even with no coding background, you can paste the prompt in Section 4 into your AI assistant to make your first contribution.
+Absolutely. Readers with legal backgrounds can review whether our models match statutory intent, catch false positives, and nominate new laws; engineers and mathematicians can build parsers and proofs; and even with no coding background, you can follow our [3-Minute No-Code Participation Guide](CONTRIBUTING_EN.md) or paste the prompt in Section 4 into your AI assistant to make your first contribution.
+
+**Q7: Legal expert systems in the 1980s largely failed. How is this project fundamentally different?**
+
+Last century's legal expert systems ran into three structural walls: hand-coding statutes took years and could never keep up with amendments, brittle case-by-case `if-else` trees broke on edge cases, and ambitious attempts to automate judicial value judgments collided with legal open texture. Today's architecture differs on all three fronts:
+
+- **Batch LLM compilation behind fail-closed gates**: Large language models compile structured drafts across hundreds of statutes in days instead of years, while deterministic fail-closed gates (valid structural path, verbatim statutory quote, and indexed citation closure) automatically reject hallucinations before anything reaches the proof layer.
+- **Universal theorem proving instead of case-by-case branching**: Lean 4 proves universal mathematical properties over all valid inputs rather than patching individual `if-else` scenarios, exposing counterexamples hidden in narrow numerical or procedural crevices.
+- **Explicit reservation of open texture for human judges**: Evaluative standards ("serious circumstances", "reasonable period") stay explicit human inputs by design—the prover checks formulas, deadlines, priority waterfalls, and cross-statute logic without ever trying to replace judges.
+
+**Q8: Why use Lean 4 instead of writing plain Python scripts?**
+
+Plain Python scripts only run finite test samples: even ten thousand test cases can miss a cliff hiding at an unexpected salary, shareholding, or voting threshold. Lean 4 provides three guarantees that ordinary scripts cannot:
+
+- **Universal proofs over infinitely many inputs**: Lean 4 proves that an amendment patch eliminates severance or tax cliffs for *every* possible wage, tenure, equity split, or vote count—and proves discrete integer-ratio impossibility results (such as *Election Law* Article 31 differential candidate-ratio boundaries) across all natural numbers.
+- **Static cross-statute citation closure**: Every internal and cross-statute reference across the corpus is verified at compile time rather than relying on whichever execution path a test suite happens to visit.
+- **Type-level separation of binding vs. non-binding authority**: Statutes, administrative regulations, judicial interpretations, and non-binding commentary carry distinct authority types in the kernel, preventing lower rules or scholarly notes from silently overriding binding statutory law.
+
+**Q9: Isn't legal practice mostly about human execution, evidence, and judicial discretion? What practical value does statutory formalization bring?**
+
+Statutory formalization never replaces judicial discretion, advocacy, or human enforcement. Instead, it gives lawyers, legislators, and Legal AI a **zero-hallucination deterministic rule kernel** for the rigid backbone of the law. Standalone LLMs routinely give contradictory answers on the same statute, drop statutory provisos, miscalculate tax or severance formulas, or fabricate article numbers. Grounding legal tools in a theorem-prover-verified kernel eliminates those failures whenever checking claims, limitation periods, priority waterfalls, or statutory calculations. Over the longer horizon, formalizing evidence law, burdens of proof, and factual uncertainty through formal epistemology also opens an exciting research frontier.
 
 ---
 

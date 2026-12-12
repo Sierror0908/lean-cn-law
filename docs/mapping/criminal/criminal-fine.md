@@ -1,6 +1,6 @@
 ## 罚金分期执行与困难救济
 
-[模型](../../../CnLaw/Semantics/Criminal/Sentencing/CriminalFine.lean) · [法源和输入边界](../../criminal-fine.md)
+[模型](../../../CnLaw/Semantics/Criminal/Sentencing/CriminalFine.lean) · [法源和输入边界](../../topics/criminal/criminal-fine.md)
 
 | 条款 | 核验内容 | 定理 |
 |---|---|---|

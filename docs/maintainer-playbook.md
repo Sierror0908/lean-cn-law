@@ -7,12 +7,12 @@
 1. **Draft PR 边界原则**
    - 严禁擅自合入、关闭或强行接管仍处于 `Draft` 状态的 PR。
    - 若发现规范偏差，应在 PR 评论区一次性给出具体、可执行的修订建议（例如拆分公众报告、消除全局 `maxRecDepth` 等），等待作者将其转为 `Ready for review` 后再启动审查与协同修订。
-2. **开发 PR 与公众报告严格分离**
-   - 面向语料收录、语义建模与技术文档的常规开发 PR（改动 `corpus/`、`CnLaw/`、`scripts/`、`docs/findings-for-public.md`、`docs/legal-mapping.md`、`docs/amendment-proposals.md` 等）**不得顺带撰写或改动图文公众报告**（`site/public/`）。
-   - 公众科普长文应使用独立 PR 或 Issue 协同打磨，确保技术核验进度不被文字排版阻滞。
-3. **第一期归档纯度红线**
-   - 涉及第二阶段（v0.2）及后续增量更新时，在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及对应 `docs/en/` 英文版）中的所有新增内容**必须置于 `<!-- phase:v0.2 -->` 标记下方**。
-   - 合入前须检查 `site/research/phase-1.html` 与 `site/en/research/phase-1.html` 对 `main` 保持零预期外差异。
+2. **开发 PR 与公众报告严格分离、保持批量粒度与热点隔离**
+   - 面向语料收录、语义建模与技术文档的常规开发 PR（改动 `corpus/`、`CnLaw/`、`scripts/`、`docs/mapping/` 等）**不得顺带撰写或改动图文公众报告**（`site/public/`）。公众科普长文应使用独立 PR 或 Issue 协同打磨，确保技术核验进度不被文字排版阻滞。
+   - **按法/按章合批与零冲突隔离**：引导贡献者将同一法律、同一章节或同一专题的规则合批为一个专题 PR 或 Stacked PR（除非系证成独立法定缺陷或定向修补）；任务认领引导至 [GitHub Projects](https://github.com/orgs/lean-cn-law/projects/1) 与 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)，不新开单条认领 Issue；专题 PR 只写自身模块与 `docs/{,en/}mapping/<dept>/` 分片，不手改全仓自动生成文件，由 `--check-topic` 离线验收并在合入后自动刷新。
+3. **历史归档纯度红线**
+   - 涉及增量更新时，在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及对应 `docs/en/` 英文版）中的所有新增内容**必须置于最新分期标记下方**（专题映射优先写入 `docs/{,en/}mapping/<dept>/` 分片）。
+   - 合入前须检查已冻结的一、二期研究与公众报告归档 HTML 对 `main` 保持零预期外差异。
 4. **堆叠 PR（Stacked PR）安全合并策略**
    - 若开放中的后续 PR（如 PR #B）以先发 PR 的分支（如 PR #A）为 `base`，**先合入 PR #A 时严禁传递 `--delete-branch`**。
    - 合入 PR #A 之前，先将 PR #B 的 base 重新指向 `main`（`gh pr edit <B> --base main`），合入后在 PR #B 上合并最新 `main` 并清理无关历史提交，再推进 PR #B。
@@ -66,7 +66,7 @@
    ```sh
    python scripts/build_skeleton.py --check
    python scripts/sync_registry.py --check-topic
-   python scripts/build_site.py --check
+   python scripts/build_site.py --check-topic
    python scripts/sync_contributors.py --check
    python scripts/check_department_builds.py
    python scripts/verify.py
@@ -116,8 +116,8 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 
 ## 六、角色分工与公众报告极简审美红线
 
-1. **按专业背景移交审查**：
-   - 涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，**仅移交给法学背景维护者/Owner（如 `@Penryn-wu`、`@taohuang1998th-droid`、`@Nimm0ny`、`@maix00`）与部门法专家**，不得派发给物理/工程背景维护者（如 `@LianghongMo` 等）。
+1. **按专业背景移交审查（以 `.github/CODEOWNERS` 为准）**：
+   - 涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue（如带 `legal-review` / `defect-lead` 标签），**仅依据 [`.github/CODEOWNERS`](../.github/CODEOWNERS) 移交给具备法学专业背景的维护者与各部门法领域专家**，不得向物理或纯软件工程背景维护者派发实质法学裁断任务。
    - 纯工程基础设施 PR，以及条文明确、有官方司法解释佐证且通过独立三维审查的建模 PR，由工程维护者直接解冲突、验证并合入。
 2. **公众报告与在线配图审美标准（严格对齐原站点书卷风格）**：
    - **视觉克制**：沿用 `Noto Serif SC` + `Cormorant Garamond` 书卷排版，禁止堆砌 AIGC 式大字宣传卡片；图表严禁把标题画进图片内部（标题置于正文 `<figcaption>`），严禁在图片或正文中塞入大段小字说明书（参考 [`site/figures/labor-severance-cliff.svg`](../site/figures/labor-severance-cliff.svg)）。

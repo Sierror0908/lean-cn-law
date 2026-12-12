@@ -1,6 +1,6 @@
 ## Two effects of subdelegation under Civil Code Article 923
 
-[Text and scope](../../submandate.md) · [Lean model](../../../../CnLaw/Semantics/CivilCommercial/Contracts/Submandate.lean)
+[Text and scope](../../topics/civil-commercial/submandate.md) · [Lean model](../../../../CnLaw/Semantics/CivilCommercial/Contracts/Submandate.lean)
 
 | Article 923 | Outputs of `Submandate.evaluate` | Universal theorems |
 |---|---|---|

@@ -1470,11 +1470,11 @@ Rule check under Article 26(1). Four employer representatives, three employee re
 
 ## VAT rate treatment under Articles 12 and 13
 
-For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)
+For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatRateEdges.lean) · [模型边界 / Scope](../topics/economic/vat-rate-edges.md)
 
 ## Exact output-tax calculation at ordinary positive rates
 
-RMB 100 at 13% gives RMB 13 of mathematical output tax. A fractional-fen line is not rounded by this check. Actual 0B01 remains linked to the after-deduction rows of the schedule. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
+RMB 100 at 13% gives RMB 13 of mathematical output tax. A fractional-fen line is not rounded by this check. Actual 0B01 remains linked to the after-deduction rows of the schedule. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean) · [模型边界 / Scope](../topics/economic/vat-domestic-output.md)
 
 ## How do verified domestic special VAT invoices feed 0B02?
 
@@ -1644,7 +1644,7 @@ Two people are injured in one collision. One sues. The other receives notice, ha
 
 ## Additional VAT credit: detail-to-main return
 
-With 8 fen of available credit and 6 fen of tax before credit, the model applies 6 fen and retains 2. A negative adjustment amount such as −12 fen is routed outside the verified slice, not turned into extra credit. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatAdditionalCredit.lean) · [模型边界 / Scope](../vat-additional-credit.md)
+With 8 fen of available credit and 6 fen of tax before credit, the model applies 6 fen and retains 2. A negative adjustment amount such as −12 fen is routed outside the verified slice, not turned into extra credit. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatAdditionalCredit.lean) · [模型边界 / Scope](../topics/economic/vat-additional-credit.md)
 
 ## VAT mixed-use equipment: acquisition and subsequent adjustment boundary
 
@@ -1652,13 +1652,13 @@ If qualifying single items of mixed-use equipment have original values of RMB 5 
 
 ## Current VAT due for the general-items column
 
-RMB 10 before adjustments, RMB 1 of additional credit, RMB 2 of reduction and RMB 3 of prepayment credit give RMB 7 in row 0B20 and RMB 4 in 0C02. A reported prepayment credit beyond the cap is outside this model, not silently truncated. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
+RMB 10 before adjustments, RMB 1 of additional credit, RMB 2 of reduction and RMB 3 of prepayment credit give RMB 7 in row 0B20 and RMB 4 in 0C02. A reported prepayment credit beyond the cap is outside this model, not silently truncated. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCurrentSettlement.lean) · [模型边界 / Scope](../topics/economic/vat-current-settlement.md)
 
 ## Can a court exempt an offender from punishment after wages are paid during trial?
 
 A Shenzhen appellate court upheld a conviction for refusing to pay wages and granted an exemption under the Criminal Law's general provisions. The court considered voluntary surrender, repayment, the circumstances of the offence and letters from the workers requesting leniency. In a Shaoxing case with voluntary surrender and full payment before judgment, the court imposed a suspended sentence. The Lean model separates the special routes based on when payment and compensation were completed from the independent grounds for exemption under Articles 37 and 67. [Cases and discussion #237](https://github.com/lean-cn-law/lean-cn-law/issues/237) · [Sources and model](legal-mapping.md#special-leniency-and-general-exemption-in-unpaid-wage-cases)
 
-- **VAT credit is preserved across the applicable return-form transition.** The bounded general-method model verifies the boundary between tax before additional credit and carryforward and the rollover from legacy row 20 to new row 0B03. Carryforward is not a refund determination. See the [scope and worked examples](../vat-credit-transition.md). This verifies the rule rather than alleging a defect.
+- **VAT credit is preserved across the applicable return-form transition.** The bounded general-method model verifies the boundary between tax before additional credit and carryforward and the rollover from legacy row 20 to new row 0B03. Carryforward is not a refund determination. See the [scope and worked examples](../topics/economic/vat-credit-transition.md). This verifies the rule rather than alleging a defect.
 
 ## Why did the mental-distress award rise when the detention period stayed the same?
 
@@ -1716,7 +1716,7 @@ The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model se
 
 ## Credit carryforward between consecutive official VAT returns
 
-With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCreditCarryforward.lean) · [模型边界 / Model scope](../vat-credit-carryforward.md)
+With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatCreditCarryforward.lean) · [模型边界 / Model scope](../topics/economic/vat-credit-carryforward.md)
 
 ## Can the investment manager stop setting aside reserves when the trustee reaches 5%?
 
@@ -1738,7 +1738,7 @@ A public-sector retiree chose monthly payments based on the divisor applicable a
 
 ## Cost recovery for nonresident equity-transfer installments
 
-For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no taxable gain. A second receipt of 60 still creates none; a receipt of 61 creates taxable gain 1. Once the cost-first method has been elected and the same transfer’s total receipts are unchanged, Lean verifies that changing the installment partition does not change the cumulative gain. The entry rejects mismatched identifiers after external verification of transaction identity. [Lean](../../CnLaw/Semantics/Economic/Taxation/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](../nonresident-equity-installments.md)
+For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no taxable gain. A second receipt of 60 still creates none; a receipt of 61 creates taxable gain 1. Once the cost-first method has been elected and the same transfer’s total receipts are unchanged, Lean verifies that changing the installment partition does not change the cumulative gain. The entry rejects mismatched identifiers after external verification of transaction identity. [Lean](../../CnLaw/Semantics/Economic/Taxation/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](../topics/economic/nonresident-equity-installments.md)
 
 ## Legacy acceptance and parties to proceedings
 
@@ -1799,7 +1799,7 @@ Counting from the day after delivery, notice on day seven can be timely. After r
 
 Each clock uses its own holiday adjustment and closing time. A preselected box does not establish an active choice by the consumer for this order. [Implementing Regulations, Article 19](https://app.www.gov.cn/govdata/gov/202403/19/513111/article.html)
 
-- **Annual corporate income tax reconciliation boundary.** The bounded model connects adjustments, loss offsets, tax relief, and prepayment credits. For example, the modeled full project-income exemption on line 25 requires sufficient positive income on line 24 and cannot create or increase a loss. See the [policy version, scope, and acceptance examples](../domestic-annual-tax-acceptance.md). This is a formalization of filing rules, not a finding of legislative defect or an individual tax determination.
+- **Annual corporate income tax reconciliation boundary.** The bounded model connects adjustments, loss offsets, tax relief, and prepayment credits. For example, the modeled full project-income exemption on line 25 requires sufficient positive income on line 24 and cannot create or increase a loss. See the [policy version, scope, and acceptance examples](../topics/economic/domestic-annual-tax-acceptance.md). This is a formalization of filing rules, not a finding of legislative defect or an individual tax determination.
 
 ### How does a VAT-inclusive price split into sales and output VAT?
 
@@ -3137,7 +3137,7 @@ Suppose a trustee of a valid, subsisting trust personally owes CNY 1 million. Th
 
 ## Can a court skip a hearing when an administrative appeal raises only new grounds?
 
-Under Article 86 of the Administrative Litigation Law, new grounds alone require a hearing even without new facts or evidence. If none of the three is raised, the court has reviewed the file, investigated and questioned the parties, and the panel considers a hearing unnecessary, the court may omit the hearing or still hold one. In either mode, Article 86 requires a collegial panel and Article 87 requires full review of both the original decision and the challenged administrative act. For two categories of appeal, see [Article 16 of the streamlining opinion and the model’s limits](admin-appeal-hearing.md).
+Under Article 86 of the Administrative Litigation Law, new grounds alone require a hearing even without new facts or evidence. If none of the three is raised, the court has reviewed the file, investigated and questioned the parties, and the panel considers a hearing unnecessary, the court may omit the hearing or still hold one. In either mode, Article 86 requires a collegial panel and Article 87 requires full review of both the original decision and the challenged administrative act. For two categories of appeal, see [Article 16 of the streamlining opinion and the model’s limits](topics/procedural/admin-appeal-hearing.md).
 
 ## Is both parties’ consent enough for judicial confirmation?
 
@@ -3371,7 +3371,7 @@ See [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.h
 
 ## Does a fine survive completion of the principal sentence?
 
-Under Criminal Law Article 53 and Criminal Procedure Law Interpretation Articles 523–524, outstanding fines survive completion of the principal sentence. Suppose the entire CNY 30,000 is overdue without justification. Payments after compulsory collection total CNY 10,000, with no remission. Recovering CNY 8,000 in newly discovered net executable assets leaves CNY 12,000 due. Applying for hardship relief alone does not reduce the balance. [Scope and instalment examples](criminal-fine.md)
+Under Criminal Law Article 53 and Criminal Procedure Law Interpretation Articles 523–524, outstanding fines survive completion of the principal sentence. Suppose the entire CNY 30,000 is overdue without justification. Payments after compulsory collection total CNY 10,000, with no remission. Recovering CNY 8,000 in newly discovered net executable assets leaves CNY 12,000 due. Applying for hardship relief alone does not reduce the balance. [Scope and instalment examples](topics/criminal/criminal-fine.md)
 
 ## Can a defendant address the merits after objecting to jurisdiction?
 
@@ -3459,7 +3459,7 @@ The omission alone cannot support damages under [Civil Code Article 1177](https:
 
 ## Oral ratification and withdrawal of consent to death cover
 
-A policyholder with an insurable interest at formation insures another fully capable adult. The insured later orally ratifies the cover and accepts the agreed CNY 200,000, then gives written notice of withdrawal only to the insurer. Consent was established. That notice alone does not support termination on this ground. Even written notice to both parties leaves the decision to the court. [Rule and scope](death-insurance-consent.md)
+A policyholder with an insurable interest at formation insures another fully capable adult. The insured later orally ratifies the cover and accepts the agreed CNY 200,000, then gives written notice of withdrawal only to the insurer. Consent was established. That notice alone does not support termination on this ground. Even written notice to both parties leaves the decision to the court. [Rule and scope](topics/civil-commercial/death-insurance-consent.md)
 
 ## Can the court find foreign law unascertainable if neither party provides it?
 
@@ -3483,7 +3483,7 @@ Assume packing is auxiliary and machining is principal work under one contract. 
 
 ## How does emergency subdelegation differ from later ratification?
 
-Under [Civil Code Article 923](submandate.md), ratification after subdelegation without consent lets the principal instruct the third party directly on the entrusted matter. The mandatary answers only for selection and the instructions the mandatary gives that party. Without consent or ratification, emergency delegation necessary to protect the principal’s interests excludes the default liability for the third party’s acts. That exception alone establishes neither direct authority to instruct nor blanket immunity.
+Under [Civil Code Article 923](topics/civil-commercial/submandate.md), ratification after subdelegation without consent lets the principal instruct the third party directly on the entrusted matter. The mandatary answers only for selection and the instructions the mandatary gives that party. Without consent or ratification, emergency delegation necessary to protect the principal’s interests excludes the default liability for the third party’s acts. That exception alone establishes neither direct authority to instruct nor blanket immunity.
 
 ## Does one first-instance appearance count on appeal?
 

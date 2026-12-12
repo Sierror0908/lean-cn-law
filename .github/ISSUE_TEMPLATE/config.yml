@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 架构设计、方法论与法理讨论 / Architecture & Ideas (GitHub Discussions)"
+    url: "https://github.com/lean-cn-law/lean-cn-law/discussions"
+    about: "请勿用 Issue 讨论开放式构想或架构提案；所有方向探讨与法学交流统一前往 GitHub Discussions。"
+  - name: "📋 任务认领与复核看板 / Task Claiming Board (请勿开单条认领 Issue)"
+    url: "https://github.com/orgs/lean-cn-law/projects/1"
+    about: "认领待形式化法条、司法解释或复核任务请直接使用组织级 GitHub Projects 看板，严禁为单条法条开设认领 Issue 刷屏。"
+  - name: "⚖️ 零代码法学复核队列 / Zero-Coding Legal Review Queue"
+    url: "https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review"
+    about: "律师、法官与法学院师生无需写代码，挑选任意部门法复核主题并在评论区留下纯中文法学意见即可参与贡献。"
+  - name: "📖 3 分钟零代码参与指南 / 3-Minute Human-in-the-Loop Guide"
+    url: "https://github.com/lean-cn-law/lean-cn-law/blob/main/CONTRIBUTING.md"
+    about: "查看零代码法学复核步骤、AI 助手合批提示词与社区协作规范。"
