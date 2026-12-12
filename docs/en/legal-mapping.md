@@ -6948,3 +6948,17 @@ Read Articles 207–208 of the [Civil Procedure Law](https://ipc.court.gov.cn/zh
 
 The screen covers only these conditions. It excludes from its input domain the retrial route following rejection of an enforcement objection under Art. 301(2). It decides neither docketing under Art. 291 nor merits under Art. 298 and identifies no legislative defect.
 <!-- mapping-shards:end -->
+
+---
+
+## Medical Damage Judicial Interpretation Compensation & Causation Allocation (`CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean`)
+
+External official statute: *SPC Interpretation on Medical Damage Liability Disputes (2020 Revision)* (Fa Shi [2020] No. 17, effective 2021-01-01; verified against Jufa, not yet in `corpus/`), Arts. 12, 17, 21–24 quoted verbatim. Positive rule verification (17 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 12, 17: six-tier causation ordering and no-injury bar | `CausationDegree`, `causationRank`, `disclosureDamagesSupported` | `art12_causation_six_tiers_ordered`, `art12_has_causation_iff`, `art17_no_injury_no_damages`, `art17_missing_loss_returns_none` |
+| Arts. 21–22: pure recourse direction, joint causation conservation, and blood isomorphism | `PureDefectRecourse`, `JointCausationCase`, `hospitalShareScaled`, `hospitalJointRecourseScaled` | `art21_pure_recourse_direction`, `art22_joint_shares_conserved`, `art22_overpayment_equals_underpayment`, `art22_joint_recourse_mutually_exclusive`, `art22_unqualified_blood_isomorphic` |
+| Arts. 23–24: 2x punitive cap, cross-region higher standard, and concrete examples | `PunitiveClaim`, `supportedPunitiveFen`, `selectCrossRegionStandard` | `art23_punitive_cap_and_total_bound`, `art23_missing_element_no_punitive`, `art23_missing_amount_returns_none`, `art24_single_external_hospital_standard`, `art24_two_external_hospitals_higher_standard`, `art24_no_liable_hospital_returns_none`, `art12_17_23_concrete`, `art21_22_24_concrete` |
+
+**Orthogonality & scope boundaries:** Orthogonal to Batch 4 `MedicalThreeImmunities.lean` (Civil Code Art. 1224). Not modeled: factual fault appraisal, Arts. 13–15 expert witness procedure, or judicial damage valuation.
