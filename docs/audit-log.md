@@ -178,6 +178,8 @@
 
 独立复核覆盖四类法定除外、单次购买确认、必要查验和两个期限。另以寄件及签收次序颠倒的反例验证订单回放。 `VERDICT: CONVERGED`. [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
 
+审查指出原模型把通知和退款在末日的动作一律判为及时。本轮逐一核验截止前、恰在截止、截止后、时间缺证和休假日顺延，并核验默认勾选与逐单主动确认。 [PR #259](https://github.com/lean-cn-law/lean-cn-law/pull/259)
+
 ## 《民法典》第1121条第2款社区勘误
 
 [反馈 #19](https://github.com/YinkaiYu/lean-cn-law/issues/19) 指出，一期“先死亡”谓词忽略了另一方。[PR #25](https://github.com/YinkaiYu/lean-cn-law/pull/25) 保留原定理供重现误报，用新模型核对双方有无其他继承人的四种组合。双方均无时，该读法下的模型不作推定。三人事故算例验证“其他继承人”的两种范围会改变夫妻间的成对推定，遗产分配仍须补充事实。登记项 `a74b04053355` 保留编号，现行定性待复核，后续须核实未决分支的解释依据。[现行报告](findings-for-public.md) · [发现登记](../results/faults.json)

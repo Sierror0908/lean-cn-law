@@ -1097,6 +1097,8 @@ The model and its 17 public theorems are in [`TortLiabilityBoundaries.lean`](../
 
 Counting from the day after delivery, notice on day seven can be timely. After receiving accurate return information the consumer must promptly dispatch the goods. Receipt of the intact return starts the seller’s separate seven-day refund clock. The single-item cash example uses the amount actually paid. [Legal source](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [Interim Measures, Articles 10–13](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
 
+Each clock uses its own holiday adjustment and closing time. A preselected box does not establish an active choice by the consumer for this order. [Implementing Regulations, Article 19](https://app.www.gov.cn/govdata/gov/202403/19/513111/article.html)
+
 - **Annual corporate income tax reconciliation boundary.** The bounded model connects adjustments, loss offsets, tax relief, and prepayment credits. For example, the modeled full project-income exemption on line 25 requires sufficient positive income on line 24 and cannot create or increase a loss. See the [policy version, scope, and acceptance examples](../domestic-annual-tax-acceptance.md). This is a formalization of filing rules, not a finding of legislative defect or an individual tax determination.
 
 ### How does a VAT-inclusive price split into sales and output VAT?

@@ -1428,12 +1428,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.OnlineReturns.four_statutory_exclusions
 #print axioms CnLaw.Semantics.OnlineReturns.generic_terms_do_not_exclude
 #print axioms CnLaw.Semantics.OnlineReturns.per_order_confirmation
+#print axioms CnLaw.Semantics.OnlineReturns.default_does_not_confirm
 #print axioms CnLaw.Semantics.OnlineReturns.inspection_preserves_eligibility
 #print axioms CnLaw.Semantics.OnlineReturns.seventh_and_eighth
 #print axioms CnLaw.Semantics.OnlineReturns.missing_calendar
+#print axioms CnLaw.Semantics.OnlineReturns.adjusted_last_day
 #print axioms CnLaw.Semantics.OnlineReturns.no_seller_receipt
 #print axioms CnLaw.Semantics.OnlineReturns.refund_price_clock_and_freight
 #print axioms CnLaw.Semantics.OnlineReturns.two_clocks_example
+#print axioms CnLaw.Semantics.OnlineReturns.holiday_and_independent_clocks
 
 #print axioms CnLaw.Semantics.PortraitLicence.fixed_term_iff
 #print axioms CnLaw.Semantics.PortraitLicence.indefinite_either_party

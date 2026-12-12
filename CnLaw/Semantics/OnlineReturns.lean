@@ -1,6 +1,7 @@
-import Init.Omega
+import CnLaw.Semantics.CivilTimeLimits
 
-/-! Online purchases, Consumer Protection Law art. 25, SAMR return rules arts. 6–11,
+/-! Online purchases, Consumer Protection Law art. 25, its Implementing Regulations
+art. 19 (effective 1 July 2024), SAMR return rules arts. 6–11,
 13, 17, 18 and 20, SPC online consumer interpretation (I) arts. 2–3.
 Ordinals are calendar days. Facts concerning the nature, condition and seller's
 promise are established outside the model. Amounts are fen for a single cash purchase. -/
@@ -14,8 +15,9 @@ inductive Product where
 inductive Scope where | covered | excluded | establishFacts
   deriving DecidableEq, Repr
 
-/-- Explicit confirmation is conspicuous in the mandatory purchase flow for this specific order. -/
-inductive Confirmation where | explicitPerOrder | genericOnly | absent | unknown
+/-- Only an active choice following conspicuous notice for this order is explicit.
+A preselected box records the seller's default, even on an order-specific screen. -/
+inductive Confirmation where | explicitPerOrder | defaultSelected | genericOnly | absent | unknown
   deriving DecidableEq, Repr
 
 /-- The digital class means downloaded online or unsealed by the consumer.
@@ -26,7 +28,7 @@ def scope (product : Product) (promised : Option Bool) (confirm : Confirmation) 
   | .ordinary => .covered
   | .unknown => .establishFacts
   | .natureException => match confirm with
-    | .absent | .genericOnly => .covered
+    | .absent | .defaultSelected | .genericOnly => .covered
     | .unknown => .establishFacts
     | .explicitPerOrder => if promised.isNone then .establishFacts else .excluded
   | .custom | .freshPerishable | .qualifyingDigital | .deliveredPeriodical =>
@@ -43,15 +45,20 @@ def conditionMet : Condition → Option Bool
 inductive Timing where | timely | late | invalid | unknown
   deriving DecidableEq, Repr
 
-/-- The regular last day is receipt + 7, counting the following day as day 1.
-The optional later endpoint incorporates any independently confirmed holiday adjustment. -/
-def timing (receipt action : Nat) (last : Option Nat) : Timing :=
+/-- Count from the following day. A verified endpoint includes any applicable holiday
+extension. If the calendar is missing, the regular seventh day gives a lower bound:
+an action already late against that bound might still fall inside an extension. -/
+def timing (receipt action : Nat) (last : Option Nat) (afterClosing : Option Bool := none) : Timing :=
   if action < receipt then .invalid else
-  match last with
-  | some d => if d < receipt + 7 then .invalid else if action ≤ d then .timely else .late
-  | none => if action ≤ receipt + 7 then .timely else .unknown
+  let endpoint := last.getD (receipt + 7)
+  if endpoint < receipt + 7 then .invalid else
+  match CivilTimeLimits.afterCutoff receipt endpoint action afterClosing with
+  | some false => .timely
+  | some true => if last.isSome then .late else .unknown
+  | none => .unknown
 
-def noticeTiming (signed sent last : Nat) : Timing := timing signed sent (some last)
+def noticeTiming (signed sent last : Nat) (afterClosing : Option Bool := none) : Timing :=
+  timing signed sent (some last) afterClosing
 
 inductive Entitlement where | eligible | outsideRule | investigate
   deriving DecidableEq, Repr
@@ -77,10 +84,10 @@ agreement is distinct from no agreement. Mixed tenders, group discounts and
 the possible loss of a promotional outward-shipping waiver require separate accounting. -/
 def refund (claim : Entitlement) (returnedIntact : Option Bool) (paidFen : Nat)
     (sellerReceipt : Option Nat) (paymentDay : Nat) (last : Option Nat)
-    (agreement : Option Freight) : Option Refund := do
+    (agreement : Option Freight) (afterClosing : Option Bool := none) : Option Refund := do
   guard (claim == .eligible && returnedIntact == some true)
   let received ← sellerReceipt
-  let clock := timing received paymentDay last
+  let clock := timing received paymentDay last afterClosing
   guard (clock != .invalid)
   return ⟨paidFen, agreement.getD .consumer, clock⟩
 
@@ -94,15 +101,16 @@ structure ReturnShipment where
 /-- An order-level replay validates the sequence. Dispatch is recorded separately
 from notice. It is not substituted into the consumer's seven-day test. -/
 def refundForShipment (product : Scope) (condition : Condition) (s : ReturnShipment)
-    (noticeEnd refundEnd : Option Nat) (paid paidOn : Nat) (freight : Option Freight) :
+    (noticeEnd refundEnd : Option Nat) (paid paidOn : Nat) (freight : Option Freight)
+    (noticeAfterClosing refundAfterClosing : Option Bool := none) :
     Option Refund := do
   guard (s.notified ≤ s.dispatched ∧ s.dispatched ≤ s.receivedBySeller)
-  let claim := returnClaim product condition (timing s.signed s.notified noticeEnd)
-  refund claim (conditionMet condition) paid (some s.receivedBySeller) paidOn refundEnd freight
+  let claim := returnClaim product condition (timing s.signed s.notified noticeEnd noticeAfterClosing)
+  refund claim (conditionMet condition) paid (some s.receivedBySeller) paidOn refundEnd freight refundAfterClosing
 
 theorem shipment_sequence (p : Scope) (c : Condition) (s : ReturnShipment) (n f : Option Nat)
-    (paid day : Nat) (freight : Option Freight) (r : Refund)
-    (h : refundForShipment p c s n f paid day freight = some r) :
+    (paid day : Nat) (freight : Option Freight) (nc fc : Option Bool) (r : Refund)
+    (h : refundForShipment p c s n f paid day freight nc fc = some r) :
     s.notified ≤ s.dispatched ∧ s.dispatched ≤ s.receivedBySeller := by
   by_cases seq : s.notified ≤ s.dispatched ∧ s.dispatched ≤ s.receivedBySeller
   · exact seq
@@ -110,7 +118,7 @@ theorem shipment_sequence (p : Scope) (c : Condition) (s : ReturnShipment) (n f 
 
 theorem dispatch_after_notice_deadline :
     refundForShipment .covered .necessaryInspectionIntact ⟨100, 107, 109, 111⟩
-      (some 107) (some 118) 8800 118 none = some ⟨8800, .consumer, .timely⟩ ∧
+      (some 107) (some 118) 8800 118 none (some false) (some false) = some ⟨8800, .consumer, .timely⟩ ∧
     refundForShipment .covered .intact ⟨100, 107, 109, 105⟩
       (some 107) (some 112) 8800 110 none = none := by decide
 
@@ -131,38 +139,67 @@ theorem per_order_confirmation :
     scope .natureException (some false) .unknown = .establishFacts ∧
     scope .natureException (some false) .absent = .covered := by decide
 
+theorem default_does_not_confirm (promise : Option Bool) :
+    scope .natureException promise .defaultSelected = .covered := by
+  cases promise with | none => rfl | some b => cases b <;> rfl
+
 theorem inspection_preserves_eligibility :
     returnClaim .covered .necessaryInspectionIntact .timely = .eligible ∧
     returnClaim .covered .excessUseCausingMajorDepreciation .timely = .outsideRule ∧
     returnClaim .covered .disputed .timely = .investigate := by decide
 
 theorem seventh_and_eighth (d : Nat) :
-    noticeTiming d (d+7) (d+7) = .timely ∧ noticeTiming d (d+8) (d+7) = .late := by
-  simp [noticeTiming, timing]
+    noticeTiming d (d+7) (d+7) (some false) = .timely ∧ noticeTiming d (d+8) (d+7) = .late := by
+  simp [noticeTiming, timing, CivilTimeLimits.afterCutoff, show ¬ d + 7 < d by omega,
+    show ¬ d + 8 < d by omega, show ¬ d + 7 ≤ d by omega]
 
 theorem missing_calendar (d : Nat) :
-    timing d (d+7) none = .timely ∧ timing d (d+8) none = .unknown := by simp [timing]
+    timing d (d+6) none = .timely ∧ timing d (d+7) none (some false) = .timely ∧
+    timing d (d+7) none = .unknown ∧ timing d (d+7) none (some true) = .unknown ∧
+    timing d (d+8) none = .unknown := by
+  simp [timing, CivilTimeLimits.afterCutoff, show ¬ d + 6 < d by omega,
+    show ¬ d + 7 < d by omega, show ¬ d + 8 < d by omega, show ¬ d + 7 ≤ d by omega]
+
+theorem adjusted_last_day (receipt last : Nat) (valid : receipt + 7 ≤ last) :
+    timing receipt last (some last) (some false) = .timely ∧
+    timing receipt last (some last) (some true) = .late ∧
+    timing receipt last (some last) none = .unknown := by
+  have later : receipt < last := by omega
+  simp [timing, CivilTimeLimits.afterCutoff, Nat.not_lt.mpr valid,
+    Nat.not_lt.mpr (Nat.le_of_lt later), Nat.not_le.mpr later]
 
 theorem no_seller_receipt (c : Entitlement) (intact : Option Bool) (paid day : Nat)
-    (last : Option Nat) (agreement : Option Freight) :
-    refund c intact paid none day last agreement = none := by
+    (last : Option Nat) (agreement : Option Freight) (clock : Option Bool) :
+    refund c intact paid none day last agreement clock = none := by
   cases c <;> cases intact with
   | none => rfl
   | some b => cases b <;> rfl
 
 theorem refund_price_clock_and_freight (n r : Nat) :
-    refund .eligible (some true) n (some r) (r+7) (some (r+7)) none =
+    refund .eligible (some true) n (some r) (r+7) (some (r+7)) none (some false) =
       some ⟨n, .consumer, .timely⟩ ∧
     refund .eligible (some true) n (some r) (r+8) (some (r+7)) (some .seller) =
       some ⟨n, .seller, .late⟩ := by
-  have h₇ : ¬ r + 7 < r := by omega
-  have h₈ : ¬ r + 8 < r := by omega
-  simp [refund, timing, guard, h₇, h₈]
+  simp [refund, timing, CivilTimeLimits.afterCutoff, guard, show ¬ r + 7 < r by omega,
+    show ¬ r + 8 < r by omega, show ¬ r + 7 ≤ r by omega]
 
 theorem two_clocks_example :
     returnClaim (scope .natureException (some false) .absent) .necessaryInspectionIntact
-      (noticeTiming 100 107 107) = .eligible ∧
-    refund .eligible (some true) 8800 (some 111) 118 (some 118) none =
+      (noticeTiming 100 107 107 (some false)) = .eligible ∧
+    refund .eligible (some true) 8800 (some 111) 118 (some 118) none (some false) =
       some ⟨8800, .consumer, .timely⟩ := by decide
+
+/-- Both endpoints have a certified holiday extension and an 18:00 closing time. -/
+theorem holiday_and_independent_clocks :
+    let order : ReturnShipment := ⟨100, 109, 110, 111⟩
+    let replay := fun nc fc => refundForShipment .covered .intact order (some 109) (some 120) 8800 120 none nc fc
+    let before := CivilTimeLimits.afterClosing 1079 1080
+    let atClose := CivilTimeLimits.afterClosing 1080 1080
+    let after := CivilTimeLimits.afterClosing 1081 1080
+    replay before atClose = some ⟨8800, .consumer, .timely⟩ ∧
+    replay atClose before = some ⟨8800, .consumer, .timely⟩ ∧
+    replay after atClose = none ∧ replay none atClose = none ∧
+    replay atClose after = some ⟨8800, .consumer, .late⟩ ∧
+    replay atClose none = some ⟨8800, .consumer, .unknown⟩ := by decide
 
 end CnLaw.Semantics.OnlineReturns

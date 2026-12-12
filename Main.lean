@@ -468,7 +468,7 @@ def main : IO Unit := do
     | throw (IO.userError "第71条35年跨档算例应当适用")
   IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（按本口径，新罪累计总服刑上限低48个月）"
   IO.println ""
-  IO.println s!"网购退货：第 100 日签收，未顺延时第 107 日与第 108 日通知的结果分别为 {repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 107 107)}、{repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 108 107)}。"
+  IO.println s!"网购退货：第 100 日签收，未顺延时，第 107 日恰在截止时刻通知为 {repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 107 107 (some false))}，当日时刻待查为 {repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 107 107)}，第 108 日通知为 {repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 108 107)}。"
   IO.println "[15] 《民法典》第414条第1款：两笔抵押权清偿顺位与精确分配"
   let some earlierRegistered := distribute true 500_000 ⟨600_000, .registered 20⟩ ⟨400_000, .registered 10⟩
     | throw (IO.userError "第414条不同登记时间算例应当确定顺位")

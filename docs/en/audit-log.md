@@ -177,6 +177,8 @@ The main agent actually ran the complete `python scripts/verify.py`: SHA-256 che
 
 Review checked four statutory exclusions, per-order confirmation, necessary inspection and both clocks. A replay with seller receipt preceding dispatch was rejected. `VERDICT: CONVERGED`. [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
 
+Review identified both clocks treating every action on the last day as timely. The new regressions cover before, exactly at and after closing, missing time evidence, holiday extensions and preselected versus actively confirmed choices. [PR #259](https://github.com/lean-cn-law/lean-cn-law/pull/259)
+
 ## Civil Code Article 1121(2) · correction following community review
 
 [Issue #19](https://github.com/YinkaiYu/lean-cn-law/issues/19) identified that the Phase 1 precedence predicate ignored the other person. [PR #25](https://github.com/YinkaiYu/lean-cn-law/pull/25) preserves the earlier theorem to reproduce the error and checks all four paired inputs in the revised model. If neither person has another heir, this textual reading produces no order. Other-heir scopes in a three-decedent family lead to different presumptions for the spouses; the example does not distribute their estates. Finding `a74b04053355` retains its ID and is under legal review. The next review concerns the interpretive basis for the unresolved branch. [Current report](findings-for-public.md) · [Finding registry](../../results/faults.json)
