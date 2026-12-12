@@ -193,6 +193,7 @@ import CnLaw.Semantics.CivilCommercial.Company.ForfeitureLifecycle
 import CnLaw.Semantics.CivilCommercial.Company.Formation
 import CnLaw.Semantics.CivilCommercial.Company.Meeting
 import CnLaw.Semantics.CivilCommercial.Company.ReservesWaterfall
+import CnLaw.Semantics.CivilCommercial.Company.ResolutionRemedies
 import CnLaw.Semantics.CivilCommercial.Company.ShareholderInspection
 import CnLaw.Semantics.CivilCommercial.Company.Transactions
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Defect

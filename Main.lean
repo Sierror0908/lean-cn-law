@@ -1360,6 +1360,7 @@ def main : IO Unit := do
   showCompanyAssistance
   CnLaw.Semantics.DirectAdminFiling.demoOutput
   CnLaw.Semantics.CompanyLaw.Absorption.demoOutput
+  CnLaw.Semantics.CompanyLaw.ResolutionRemedies.demoOutput
   CnLaw.Semantics.AdminLitigationEvidence.demoOutput
   showPaymentOrderClaims
   showSpousalProperty

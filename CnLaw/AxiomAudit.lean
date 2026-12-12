@@ -4624,6 +4624,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.BeijingFundReward.cumulative
 #print axioms CnLaw.Semantics.BeijingFundReward.crossing
 
+-- Company Law, Articles 25–28.
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.unformed_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.article25_independent
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.procedural_exception
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.no_procedural_breach
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.premature
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.notified_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.notified_cutoff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omitted_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.invalid_dates
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.missing_knowledge
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.annual_cutoff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.cancellation_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.protection_iff
+
 -- Company Law, Articles 188–189
 #print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.liability_iff
 #print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.llc_request
