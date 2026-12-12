@@ -535,6 +535,13 @@
 - 第七条前两句。双方约定日是工作日就当日支付（`agreed_workday`）。遇节假日或休息日须提前（`advance`）。`due_iff` 证明，日历经核定且约定日已知时，`dueDate` 返回某日当且仅当该日是正序号工作日、不晚于约定日，且其后直到约定日没有一天未经确认或属于工作日（`Nearest`）。
 - 日期用可跨月的连续自然日正序号。外部核实日历来源、适用性和一致性，`isWorkday` 按实际安排标注，调休上班记真，节假日或休息日记假。日历无效或未经核定、约定日缺失或为零、回溯中遇未知日别或找不到工作日均待核（`pending_iff`、`zero_date`、`missing_day`）。仅核应付日，不判断支付频率或是否实际支付。
 
+## 异议登记失效后的确权与第三人受让
+
+`CnLaw/Semantics/CivilCommercial/Property/ObjectionRemedies.lean` 复用 `RegistryProtectionBonaFide`。依据《民法典》第 220 条第二款、第 311 条第一、二款（`corpus/civil_code_property.md`）及[物权编解释（一）](https://www.court.gov.cn/zixun/xiangqing/282101.html)（法释〔2020〕24 号，2021 年 1 月 1 日起施行）。
+
+- 解释第 1–3 条：`expiry_does_not_bar_review` 证明无顺延时逾十五日起诉不恢复登记，但失效本身不妨碍确权审理。`joinder_iff` 仅在当事人已在行政诉讼中申请一并解决且法院一并审理时分流，仅申请不够。假设其他受理条件齐备；`support_route_iff` 仅刻画第 2 条双证明路径，不满足不等于败诉。
+- 解释第 14、15、17、20 条：`knowledge_cutoff`、`late_claim_transfer_iff` 在转移登记完成时审查第 15 条第 4、5 项知情及第二款应知证据。真实权利人负非善意举证责任，证据评价外置；同日须区分完成前后。保留原有预告登记、查封、合同等限制。仅标记善意取得后原所有权人对无处分权人的赔偿请求基础，不排除其他请求权，不处理仲裁。
+
 ## 三类丧葬补助金的择一领取
 
 [《社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 `corpus/social_insurance_law.md` 和 `CnLaw.Semantics.FuneralAllowanceChoice`。`article_pinned` 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。

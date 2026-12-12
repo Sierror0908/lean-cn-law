@@ -1009,6 +1009,14 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.
 
+## Does an expired objection end a property claim?
+
+An objection is registered on day 100. With no deadline extension, filing on day 116 does not revive it. A civil title suit otherwise admissible must still be heard. Success under Article 2 requires proof both that the register is wrong and that the claimant currently holds the right.
+
+Suppose an unauthorized seller transfers a home on day 116 under a valid contract at a reasonable price, with no other barriers. A buyer who knew the registered holder was wrong on day 115 cannot acquire in good faith. A buyer who learns only on day 117 and was not grossly negligent at registration can. In the latter case the former owner may claim damages from the unauthorized seller. Proof that the buyer should have known of the lack of authority at registration establishes gross negligence even if actual knowledge is denied.
+
+The [paired cases](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Property/ObjectionRemedies.lean) do not decide whether arbitration preserves an objection or quantify damages.
+
 ## Does copyright change two years after delivery?
 
 An employee writes an ordinary manuscript as part of their duties. The organization prints it in a handbook. At 23 months after delivery, the author needs the organization's consent to license a third party to use it in the same way. With consent, the parties share the proceeds in agreed proportions. Once the two-year period has expired (input 24) and at 25 months, this restriction under Article 18(1) has ended. Copyright remains with the author. Other licensing conditions require separate review. For works under Article 18(2), the author retains attribution alone and expiry does not transfer the remaining rights to the author. [Rule check](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/EmploymentWork.lean)

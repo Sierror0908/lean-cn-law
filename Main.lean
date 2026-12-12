@@ -1202,6 +1202,8 @@ private def showCoreReport : IO Unit := do
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"
   IO.println "《民法典》第220-221/311条异议登记15日与预告登记90日失效及善意取得阻断"
   let obj100 : CnLaw.Semantics.RegistryProtectionBonaFide.ObjectionReg := ⟨some 100, none⟩
+  let deal116 := CnLaw.Semantics.ObjectionRemedies.sampleDeal 116
+  IO.println s!"    - 第116日过户，受让人第115日 vs 第117日才知权属记载错误，原所有权人第311条第二款请求基础: {CnLaw.Semantics.ObjectionRemedies.art311Claim deal116 ⟨some 115, none, false⟩} vs {CnLaw.Semantics.ObjectionRemedies.art311Claim deal116 ⟨some 117, none, false⟩}"
   let pn100 : CnLaw.Semantics.RegistryProtectionBonaFide.PreNoticeReg := ⟨some 50, false, some 100, none⟩
   IO.println s!"    - 异议登记(第100日未起诉) 第115日 vs 第116日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 115} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 116}"
   IO.println s!"    - 预告登记(第100日可本登) 第190日 vs 第191日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 190} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 191}"

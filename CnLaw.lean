@@ -262,6 +262,7 @@ import CnLaw.Semantics.CivilCommercial.Property.LostPropertyAcquisition
 import CnLaw.Semantics.CivilCommercial.Property.MixedJointGuarantee
 import CnLaw.Semantics.CivilCommercial.Property.MortgagePriority
 import CnLaw.Semantics.CivilCommercial.Property.MortgageTransfer
+import CnLaw.Semantics.CivilCommercial.Property.ObjectionRemedies
 import CnLaw.Semantics.CivilCommercial.Property.OwnersBallots
 import CnLaw.Semantics.CivilCommercial.Property.OwnersVoting
 import CnLaw.Semantics.CivilCommercial.Property.PurchaseMoneyPriority

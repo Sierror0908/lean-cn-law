@@ -2864,6 +2864,16 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 
 -- 《民法典》第 220、221、311 条及《物权编解释（一）》第 4、5、14、15、20 条异议/预告登记与善意取得阻断
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art220_objection_15day_cliff_concrete
+#print axioms CnLaw.Semantics.ObjectionRemedies.late_filing_no_revival
+#print axioms CnLaw.Semantics.ObjectionRemedies.expiry_does_not_bar_review
+#print axioms CnLaw.Semantics.ObjectionRemedies.support_route_iff
+#print axioms CnLaw.Semantics.ObjectionRemedies.joinder_iff
+#print axioms CnLaw.Semantics.ObjectionRemedies.acquisition_iff
+#print axioms CnLaw.Semantics.ObjectionRemedies.existing_bar_preserved
+#print axioms CnLaw.Semantics.ObjectionRemedies.knowledge_cutoff
+#print axioms CnLaw.Semantics.ObjectionRemedies.other_right_or_negligence_blocks
+#print axioms CnLaw.Semantics.ObjectionRemedies.late_claim_transfer_iff
+#print axioms CnLaw.Semantics.ObjectionRemedies.day_sixteen_comparison
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art221_prenotice_90day_cliff_concrete
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art15_valid_objection_blocks_bona_fide
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art221_valid_prenotice_unconsented_blocks_both

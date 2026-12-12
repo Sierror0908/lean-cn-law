@@ -62,6 +62,10 @@
       </header>
       <section id="findings"><h2>研究发现与复核</h2><h3>约定周日发薪，周六调休上班会改变应付日吗？</h3>
 <p>按《工资支付暂行规定》第七条，假设约定每月 15 日发薪，本月 15 日是休息的周日。若 14 日周六也休息、13 日周五上班，应在 13 日支付。若 14 日调休上班，应在 14 日支付。若 14 日安排不明，即使确定 13 日上班，也要先核实 14 日。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/WagePayment/Payday.lean" target="_blank" rel="noopener">两种安排的证明</a>见 <code>sunday_payday</code>，资料缺失见 <code>missing_day</code>。</p>
+<h3>房屋异议登记过期，原权利人就没办法了吗？</h3>
+<p>第 100 日办理异议登记，无期间顺延，第 116 日才起诉。迟诉不能恢复登记，但在没有其他受理障碍的普通民事确权案中，法院仍应受理。受理不等于胜诉：还要看能否证明登记有误且自己现在仍享有物权。</p>
+<p>假设无处分权人卖房，第 116 日完成过户，价格合理、合同有效且无其他阻碍。买家第 115 日已知登记的权利人有误，就不能善意取得；若第 117 日才知道，过户时也没有重大过失，则可善意取得，原所有权人可向无处分权人请求赔偿。即使买家否认知情，若有证据证明其过户时应当知道卖方无处分权，仍会被认定有重大过失。</p>
+<p>这组<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Property/ObjectionRemedies.lean" target="_blank" rel="noopener">对照证明</a>区分登记效力、确权和赔偿请求，不判定仲裁能否维持登记，也不预测赔偿金额。</p>
 <h3>职务文稿交付两年后，著作权会变吗？</h3>
 <p>一名职员按职责撰写普通文稿，单位用它印发手册。交付后 23 个月，作者要许可第三人以相同方式使用，须经单位同意。经同意取得的许可报酬，由作者与单位按约定比例分配。两年已经届满（模型输入 24）及交付后 25 个月，第十八条第一款的这项限制已解除。著作权始终归作者，其他许可条件仍须另查。若属于第二款的特殊职务作品，作者仅享有署名权，届满也不会取得其余权利。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/IntellectualProperty/EmploymentWork.lean" target="_blank" rel="noopener">规则核验</a></p>
 <h3>平台没审核资质，就一定要和商家连带赔偿吗？</h3>
@@ -724,6 +728,9 @@
 <section id="mapping"><h2>法条与证明映射</h2><h3>《工资支付暂行规定》第七条，连续休息时哪天发薪</h3>
 <p><a href="https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=2" target="_blank" rel="noopener">人社部原文第 2 页</a>（劳部发〔1994〕489号，1994-12-06 公布，1995-01-01 起施行） · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/wage_payment.md#L27" target="_blank" rel="noopener">语料</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/WagePayment/Payday.lean" target="_blank" rel="noopener">Lean</a></p>
 <ul><li>第七条前两句。双方约定日是工作日就当日支付（<code>agreed_workday</code>）。遇节假日或休息日须提前（<code>advance</code>）。<code>due_iff</code> 证明，日历经核定且约定日已知时，<code>dueDate</code> 返回某日当且仅当该日是正序号工作日、不晚于约定日，且其后直到约定日没有一天未经确认或属于工作日（<code>Nearest</code>）。</li><li>日期用可跨月的连续自然日正序号。外部核实日历来源、适用性和一致性，<code>isWorkday</code> 按实际安排标注，调休上班记真，节假日或休息日记假。日历无效或未经核定、约定日缺失或为零、回溯中遇未知日别或找不到工作日均待核（<code>pending_iff</code>、<code>zero_date</code>、<code>missing_day</code>）。仅核应付日，不判断支付频率或是否实际支付。</li></ul>
+<h3>异议登记失效后的确权与第三人受让</h3>
+<p><code>CnLaw/Semantics/CivilCommercial/Property/ObjectionRemedies.lean</code> 复用 <code>RegistryProtectionBonaFide</code>。依据《民法典》第 220 条第二款、第 311 条第一、二款（<code>corpus/civil_code_property.md</code>）及<a href="https://www.court.gov.cn/zixun/xiangqing/282101.html" target="_blank" rel="noopener">物权编解释（一）</a>（法释〔2020〕24 号，2021 年 1 月 1 日起施行）。</p>
+<ul><li>解释第 1–3 条：<code>expiry_does_not_bar_review</code> 证明无顺延时逾十五日起诉不恢复登记，但失效本身不妨碍确权审理。<code>joinder_iff</code> 仅在当事人已在行政诉讼中申请一并解决且法院一并审理时分流，仅申请不够。假设其他受理条件齐备；<code>support_route_iff</code> 仅刻画第 2 条双证明路径，不满足不等于败诉。</li><li>解释第 14、15、17、20 条：<code>knowledge_cutoff</code>、<code>late_claim_transfer_iff</code> 在转移登记完成时审查第 15 条第 4、5 项知情及第二款应知证据。真实权利人负非善意举证责任，证据评价外置；同日须区分完成前后。保留原有预告登记、查封、合同等限制。仅标记善意取得后原所有权人对无处分权人的赔偿请求基础，不排除其他请求权，不处理仲裁。</li></ul>
 <h3>三类丧葬补助金的择一领取</h3>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《社会保险法》</a>（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 <code>corpus/social_insurance_law.md</code> 和 <code>CnLaw.Semantics.FuneralAllowanceChoice</code>。<code>article_pinned</code> 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。</p>
 <p>死亡事实、遗属身份和基本养老、工伤、失业三项资格均由外部核定。任一事实缺失时传入 <code>none</code>，返回待核。事实齐备但前提不成立时返回范围外，包括仅具备两项资格的情况。前提成立但尚未选择时也待核（<code>pending_iff</code>、<code>outside_scope</code>）。</p>
