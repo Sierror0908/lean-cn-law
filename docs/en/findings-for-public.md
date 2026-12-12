@@ -938,6 +938,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
 
+## Pay RMB 800, get RMB 200 in bonus credit and use RMB 900. Is another RMB 100 due on termination?
+
+Assume a single-purpose salon card charged per visit, a terminated contract and no more favorable valuation agreement. Under Arts. 15(1) and 18–20 of the [interpretation on prepaid consumption](https://www.court.gov.cn/zixun/xiangqing/459321.html) (Fa Shi [2025] No. 4, effective 1 May 2025), a refund for trader reasons values the visits at 80% of RMB 900, or RMB 720, leaving RMB 80 in principal. For consumer reasons at original prices, no principal remains. In both cases RMB 720 falls within the RMB 800 paid, so the court denies the trader’s claim for another RMB 100. Even at exactly RMB 1,000 in visits, the promotional value equals the amount paid and the claim for another RMB 200 still fails.
+
 ## Do eight years before a transfer count toward economic compensation?
 
 Under the [joint conditions of the two provisions](legal-mapping.md), a worker is transferred from A to B for reasons unrelated to the worker and serves eight and four years respectively. B initiates lawful rescission and owes compensation. Count twelve years if A paid nothing and four if A fully compensated the earlier period. Partial or uncertain payment needs review. This checks service before rounding and makes no finding of legislative defect.

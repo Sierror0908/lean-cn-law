@@ -7,6 +7,19 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Prepaid consumption, Fa Shi [2025] No. 4, Arts. 15 and 18–20.
+#print axioms CnLaw.Semantics.PrepaidRefund.scale_pos
+#print axioms CnLaw.Semantics.PrepaidRefund.agreement_refund
+#print axioms CnLaw.Semantics.PrepaidRefund.consumer_refund
+#print axioms CnLaw.Semantics.PrepaidRefund.market_refund
+#print axioms CnLaw.Semantics.PrepaidRefund.discount_refund
+#print axioms CnLaw.Semantics.PrepaidRefund.credit_refund
+#print axioms CnLaw.Semantics.PrepaidRefund.denial_iff
+#print axioms CnLaw.Semantics.PrepaidRefund.undecided_iff
+#print axioms CnLaw.Semantics.PrepaidRefund.discount_denial
+#print axioms CnLaw.Semantics.PrepaidRefund.credit_denial
+#print axioms CnLaw.Semantics.PrepaidRefund.credit_endpoint
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff
