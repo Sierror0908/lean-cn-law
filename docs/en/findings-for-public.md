@@ -2341,6 +2341,10 @@ Assume a local base rate of 2%. After depositing funds or submitting a bank guar
 
 Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)
 
+## Must a buyer first pursue a carrier that caused a product defect?
+
+If the carrier's fault caused a defect that injured someone, the injured person can claim against the seller or producer. A seller who pays can then seek recourse against the carrier. Danger alone can justify preventive relief. Even a prompt and effective recall after distribution leaves producers and sellers responsible for necessary expenses the injured person incurred because of the recall, down to one fen. See Civil Code Articles 1202–1206 and `carrier_fault`, `danger_only` and `prompt_recall` in [ProductDefect.lean](../../CnLaw/Semantics/CivilCommercial/Tort/ProductDefect.lean).
+
 ## Does a sufficient account balance count as payment of social insurance contributions?
 
 After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in its account and has provided no security. Both the balance test in Article 63(2) of the Social Insurance Law and the application conditions in paragraph 3 are met. The collection agency may require security and agree to deferred payment. It may also apply for court enforcement if other procedural requirements are satisfied. Valid security defeats the no-security condition in paragraph 3. Raising the balance to CNY 10,000 alone eliminates the balance shortfall but leaves the contributions unpaid.

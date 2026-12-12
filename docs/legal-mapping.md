@@ -5054,6 +5054,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 缺陷产品的索赔、追偿和召回费用
+
+[《民法典》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)第1202至1206条（2021年1月1日起施行）由 [ProductDefect.lean](../CnLaw/Semantics/CivilCommercial/Tort/ProductDefect.lean) 核验。缺陷、致损因果关系和危险均由外部认定。第1202、1203条的初次索赔对象不依赖缺陷成因。第1205条的预防请求独立判断，危险和损害可同时存在。
+
+- 第1203条第2款及第1204条的 `producer_iff`、`seller_iff`、`third_party_iff` 分别刻画三种追偿方向。生产者造成缺陷与销售者过错致缺陷适用不同条件。实际赔偿后仍未查清成因的，保留复核。仅处理单一成因、一方赔偿，不分摊多因责任，也不判断重复受偿。
+- 第1206条的 `expanded_iff` 要求补救迟延或不力且由此扩大损害。`necessary_cost_iff` 单列召回所致的必要支出，区分未召回、金额待核和已核定金额（分）。两项均适用于生产者、销售者，不计算惩罚性赔偿。
+
 ## 《民法典》饲养动物致害三层归责体系与严格单调性（`CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean`）
 
 语料依据：`corpus/civil_code_tort.md`（第一千二百四十五条至第一千二百四十七条，第 255–259 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。

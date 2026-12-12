@@ -5030,6 +5030,13 @@ Corpus source: `corpus/civil_code_tort.md` (Art. 1230 line 211, Art. 1233 line 2
 
 ---
 
+## Product defects, recourse and recall costs
+
+[ProductDefect.lean](../../CnLaw/Semantics/CivilCommercial/Tort/ProductDefect.lean) covers Articles 1202–1206 of the [Civil Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html), effective 1 January 2021. The defect, causation of injury and danger are external findings. The choice of whom to claim against under Articles 1202–1203 is independent of who caused the defect. Preventive relief under Article 1205 can coexist with compensation.
+
+- Under Articles 1203(2) and 1204, `producer_iff`, `seller_iff` and `third_party_iff` characterize recourse after payment. The producer must have caused the defect for the first route. The other two require fault. Unresolved causation calls for review. The model assumes one cause and one payer and leaves allocation and double recovery open.
+- For both producers and sellers, Article 1206 requires a causal link between delayed or inadequate measures and additional harm (`expanded_iff`). The separate `necessary_cost_iff` result distinguishes no recall, expenses awaiting assessment and verified necessary recall expenses in fen. Punitive damages are outside scope.
+
 ## Civil Code Three-Tier Animal Damage Liability and Strict Monotonicity (`CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean`)
 
 Corpus source: `corpus/civil_code_tort.md` (Arts. 1245-1247, lines 255-259, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.

@@ -315,6 +315,7 @@ import CnLaw.Semantics.CivilCommercial.Tort.MultipleTortfeasors
 import CnLaw.Semantics.CivilCommercial.Tort.OnlineInfringeNoticeLoop
 import CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDamages
 import CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryYears
+import CnLaw.Semantics.CivilCommercial.Tort.ProductDefect
 import CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficCompensationOrder
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficPropertyCompulsory

@@ -6437,6 +6437,24 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.MedicalThreeImmunities.art1222_art1224_immunity_boundaries_concrete
 #print axioms CnLaw.Semantics.MedicalThreeImmunities.art1222_presumed_fault_and_none_concrete
 
+-- ProductDefect
+#print axioms CnLaw.Semantics.ProductDefect.source_paragraphs_live
+#print axioms CnLaw.Semantics.ProductDefect.compensation_iff
+#print axioms CnLaw.Semantics.ProductDefect.both_targets
+#print axioms CnLaw.Semantics.ProductDefect.danger_only
+#print axioms CnLaw.Semantics.ProductDefect.coexist
+#print axioms CnLaw.Semantics.ProductDefect.before_payment
+#print axioms CnLaw.Semantics.ProductDefect.producer_iff
+#print axioms CnLaw.Semantics.ProductDefect.seller_iff
+#print axioms CnLaw.Semantics.ProductDefect.third_party_iff
+#print axioms CnLaw.Semantics.ProductDefect.payment_review
+#print axioms CnLaw.Semantics.ProductDefect.duty_iff
+#print axioms CnLaw.Semantics.ProductDefect.expanded_iff
+#print axioms CnLaw.Semantics.ProductDefect.necessary_cost_iff
+#print axioms CnLaw.Semantics.ProductDefect.prompt_recall
+#print axioms CnLaw.Semantics.ProductDefect.recall_boundaries
+#print axioms CnLaw.Semantics.ProductDefect.carrier_fault
+
 -- 《民法典》侵权责任编环境污染与生态破坏举证责任倒置及第三人过错追偿权（第 1230 条、第 1233 条）
 #print axioms CnLaw.Semantics.EnvironmentalThreeImmunities.art1230_three_defenses_conserved
 #print axioms CnLaw.Semantics.EnvironmentalThreeImmunities.art1230_defense_partition_conserved

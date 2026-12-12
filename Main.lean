@@ -1434,6 +1434,7 @@ def main : IO Unit := do
   CnLaw.Semantics.EmployerLiabilityMatrix.demoOutput
   CnLaw.Semantics.OnlineInfringeNoticeLoop.demoOutput
   CnLaw.Semantics.SchoolLiabilityDualTrack.demoOutput
+  CnLaw.Semantics.ProductDefect.demoOutput
   CnLaw.Semantics.MedicalThreeImmunities.demoOutput
   CnLaw.Semantics.EnvironmentalThreeImmunities.demoOutput
   CnLaw.Semantics.AnimalLiabilityLadder.demoOutput
