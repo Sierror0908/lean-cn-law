@@ -6,7 +6,7 @@ import CnLawNational.S.Social.S013
 /-!
 # CnLawNational.N.Social.S013 — 中华人民共和国预防未成年人犯罪法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：85 款规范节点，共 120 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：86 款规范节点，共 121 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Social.S013
@@ -97,25 +97,26 @@ def i_81 : Item := ⟨⟨CnLawNational.S.Social.S013.s_64, "1", some 0⟩, [⟨.
 def i_82 : Item := ⟨⟨CnLawNational.S.Social.S013.s_65, "1", some 0⟩, [⟨.penalty, "公安机关", "对教唆、胁迫、引诱未成年人实施不良行为或者严重不良行为，构成违反治安管理行为的，依法予以治安管理处罚", ["教唆、胁迫、引诱未成年人实施不良行为或者严重不良行为", "构成违反治安管理行为"], [], "", "", "", [], "教唆、胁迫、引诱未成年人实施不良行为或者严重不良行为，构成违反治安管理行为的，由公安机关依法予以治安管理处罚"⟩], true⟩
 def i_83 : Item := ⟨⟨CnLawNational.S.Social.S013.s_66, "1", some 0⟩, [⟨.penalty, "有关机关", "对直接负责的主管人员和其他直接责任人员依法给予处分", ["国家机关及其工作人员在预防未成年人犯罪工作中滥用职权、玩忽职守、徇私舞弊"], [], "", "", "", [], "国家机关及其工作人员在预防未成年人犯罪工作中滥用职权、玩忽职守、徇私舞弊的，对直接负责的主管人员和其他直接责任人员，依法给予处分"⟩], true⟩
 def i_84 : Item := ⟨⟨CnLawNational.S.Social.S013.s_67, "1", some 0⟩, [⟨.penalty, "司法机关", "依法追究刑事责任", ["违反本法规定，构成犯罪"], [], "", "", "", [], "违反本法规定，构成犯罪的，依法追究刑事责任"⟩], true⟩
+def i_85 : Item := ⟨⟨CnLawNational.S.Social.S013.s_68, "1", some 0⟩, [⟨.effect, "本法", "自2021年6月1日起施行", [], [], "2021年6月1日", "", "", [], "本法自2021年6月1日起施行。"⟩], true⟩
 
 def items_chunk_0 : List Item :=
   [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58, i_59, i_60, i_61, i_62, i_63]
 
 def items_chunk_1 : List Item :=
-  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84]
+  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85]
 
 def items : List Item := items_chunk_0 ++ items_chunk_1
 
-theorem item_count : items.length = 85 := by
+theorem item_count : items.length = 86 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
-  have h1 : items_chunk_1.length = 21 := by decide
+  have h1 : items_chunk_1.length = 22 := by decide
   simp only [List.length_append, h0, h1]
 
-theorem norm_count : normCount items = 120 := by
+theorem norm_count : normCount items = 121 := by
   unfold items
   have h0 : normCount items_chunk_0 = 88 := by decide
-  have h1 : normCount items_chunk_1 = 32 := by decide
+  have h1 : normCount items_chunk_1 = 33 := by decide
   simp only [normCount_append, h0, h1]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by

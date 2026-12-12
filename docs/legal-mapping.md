@@ -1660,6 +1660,19 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 每个专有部分有一张纸票。“随多数”仅在同一意见按已表态的业主人数、专有面积及原始纸票张数都严格过半时给出结果。一位业主的三套房各1面积单位并均投反对，另两位各10面积单位并投赞成。赞成在人头和面积上占优，票张却为2比3，随多数返回待核。平票、三种口径分歧或其他未明条件均须依实际规则解释。该限定是计算的适用范围。第278条的数量结果不能证明决议效力。在假设算例中，所有明示票均有效，所有未回票均已有效送达，续聘事项不涉特别程序。原议题另列的海悦花园案涉及2021年业主表决，上海二中院案号为（2022）沪02民初16号。2026年市级示范文本仅供依法采用其选项的小区使用。[东莞条例（2024年6月1日施行）](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [沪房物业〔2026〕85号及附件](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html) · [模型](../CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean) · [原议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174)
 
+## 共有部分经营净收益、分配与用途请求
+
+适用于2021年1月1日起施行的[《民法典》物权编](../corpus/civil_code_property.md)和[建筑物区分所有权司法解释（2020年修正）](../corpus/condominium_ownership_interp.md)。共有范围、相关权利人、实际收入、成本及分配决定效力均须外部核定。[模型与算例](../CnLaw/Semantics/CivilCommercial/Property/CommonIncome.lean) · [专题 #1404](https://github.com/lean-cn-law/lean-cn-law/issues/1404)
+
+| 依据 | 核验边界 | Lean 声明 |
+| --- | --- | --- |
+| 第282条 | 以分计，收入恰等于核定合理成本与共有净收益之和。成本等于收入时净额为零，成本待核或超过收入时留待审查。 | `net_income_iff`、`net_review_iff`、`cost_boundaries` |
+| 第283条（仅收益分配） | 仅对已依法确定的可分配额使用明确有效的比例约定。确认没有约定或约定不明确时，按各业主专有部分面积占比。约定待查、无法用比例表达或权重数据错误时不擅自改按面积分配。 | `agreed_allocation`、`area_fallback`、`pending_blocks` |
+| 第283条的计算实现 | 名册非空且业主编号互不重复，权重逐人对应，总和为正。面积须均为正，约定可含个别零权重。各份额共用权重总和作分母，分子为可分配额乘以各自权重。合计等于可分配额，每份不超额，加入留存额和合理成本后还原总收入。 | `allocation_iff`、`invalid_inputs_block`、`conservation`、`one_fen_example` |
+| 司法解释第14条第2款 | 擅自经营时，权利人请求将净收益补充专项维修资金或用于业主共同决定的其他用途，法院应予支持。行为人对成本支出及其合理性举证。金额待核时保留举证责任，前提不齐时不判断其他救济。 | `use_claim_iff`、`unassessed_cost_claim` |
+
+名册完整性、编号与权重的顺序对应、同一单位的面积证据（参见解释第8条）以及分以下尾差结算均留给外部核实。用途须结合[《物业管理条例》第54条](https://www.huaihua.gov.cn/cgzfj/c108776/202609/85a37ed204d24ae496f6f45d2f8684d5.shtml)等另行审查。模型不推定全额派现，不审查第278条的决议效力，也不处理条例第63条的行政责任。
+
 ## 离职竞业限制补偿
 
 离职竞业义务的效力、已履行的月份及劳动者的支付请求由事实认定。全国解释（一）第36条适用于约定竞业而未约定离职补偿的情形，月额取离职前十二个月平均工资的30%与履行地最低工资中的较高者。第37条下有效的金额约定经核定后按约执行，另有约定需先审查。仅有低额比例时可保留待裁判状态。只有补偿条款被认定无效且裁判采纳第36条补充计算时，才进入该金额分支。已约定补偿但金额待查时，仍须查明约定。解释（二）第13条自2025年9月1日施行，现行审查所需的秘密接触和限制相称性判断作为前提，上海案例的裁判早于该解释。
@@ -5276,3 +5289,214 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 2 条、第 7 条第 2 款：具体算例（两档、缺失、不适用与拆算守恒） | `evalAbortionLeave`, `splitTakenRemaining` | `art7_2_concrete_tiers_and_none`, `art7_2_concrete_split_conservation` |
 
 **建模边界：**本模块不建模第 8 条生育津贴及医疗费用、地方延长产假及流产与孕周医学事实认定。与既有 `MaternityLeave.lean`（第 7 条第 1 款生育产假）条文不重叠、分工互补。
+
+---
+
+## 《工伤保险条例》丧葬补助金与一次性工亡补助金（`CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean`）
+
+语料依据：`corpus/work_injury_regulation_articles_39_41.md`（第 39 条第 1 款第（一）（三）项，第 9、11、15 行，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 39 条第 1 款第（一）（三）项：6 倍丧葬补助金、20 倍一次性工亡补助金及合并总额守恒无重算 | `funeralGrantFen`, `oneTimeDeathGrantFen`, `DeathLumpSumResult`, `evalDeathLumpSum` | `art39_funeral_exact`, `art39_one_time_exact`, `art39_combined_total_conserved`, `art39_no_double_counting` |
+| 第 39 条第 1 款第（一）（三）项：单调性、线性增量与严格正性 | `funeralGrantFen`, `oneTimeDeathGrantFen` | `art39_funeral_monotone`, `art39_one_time_monotone`, `art39_combined_monotone`, `art39_funeral_linear_increment`, `art39_one_time_linear_increment`, `art39_positive_params_yield_positive_grants` |
+| 第 39 条第 1 款：因工死亡认定与年度统计参数 `Option` 缺失保留及非因工死亡不适用 | `DeathLumpSumInput`, `DeathLumpSumOutcome`, `evalDeathLumpSum` | `art39_missing_death_fact_returns_none`, `art39_non_work_death_not_applicable`, `art39_missing_wage_returns_none`, `art39_missing_income_returns_none` |
+| 第 39 条第 1 款第（一）（三）项：具体金额算例与负例见证 | `evalDeathLumpSum`, `evalFuneralGrantOnly`, `evalOneTimeDeathGrantOnly` | `art39_concrete_lump_sum_example`, `art39_concrete_negative_none_and_increment` |
+
+**建模边界：**年度统计参数全部外置输入，金额单位为分；本模块不建模第（二）项供养亲属抚恤金、第 39 条第 2 款与第 3 款伤残职工死亡转待遇、第 41 条下落不明预支及因工死亡认定事实。与既有 `SurvivorPension.lean` 条文分项不重叠、分工互补。
+
+---
+
+## 《社会保险法》第 60 条缴费义务与外置上下限参数化基数核定（`CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean`）
+
+语料依据：`corpus/social_insurance_law.md`（第 60 条，第 291、293 行，逐字引用）；缴费基数 60%/300% 上下限明确标注为经办核定参数外置输入，非第 60 条字面文本。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 60 条第 1–2 款：不可抗力缓缴限制、灵活就业直接缴费路径与用人单位四项义务核定 | `ContributorCategory`, `PaymentChannel`, `statutoryPaymentChannel`, `evalDeferralPermission`, `Art60EmployerDutyInput`, `evalEmployerDuties` | `art60_deferral_prohibited_without_statutory_ground`, `art60_deferral_permitted_with_statutory_ground`, `art60_deferral_none_returns_none`, `art60_flexible_workers_direct_channel`, `art60_missing_any_duty_fact_returns_none`, `art60_full_performance_compliant`, `art60_unpaid_without_ground_noncompliant`, `art60_missing_withholding_or_disclosure_noncompliant` |
+| 外置经办参数（60%/300% 一般化）：精确整数交叉相乘基数上下限闭区间守恒、分段精确性与单调性 | `BaseBoundsParams`, `BaseZone`, `floorScaled100`, `ceilingScaled100`, `wageScaled100`, `classifyBaseZone`, `effectiveBaseScaled100`, `evalContributionBase` | `base_invalid_bounds_returns_none`, `base_missing_wage_returns_none`, `base_clamped_within_floor_and_ceiling`, `base_below_floor_lifts_to_floor`, `base_within_bounds_preserves_wage`, `base_above_ceiling_caps_at_ceiling`, `base_monotone_in_wage` |
+| 第 60 条与外置 60%/300% 参数具体算例 | `evalContributionBase`, `evalEmployerDuties` | `base_concrete_60_300_boundaries`, `art60_concrete_compliance_and_deferral` |
+
+**建模边界：**本模块明确将 60%/300% 标注为经办核定外置参数输入，不伪造为第 60 条字面；不建模各险种具体费率、省级社平工资取值及不可抗力个案认定。与既有 `Arrears.lean`（第 86 条）及 `Assessment.lean`（第 62 条）条文不重叠、分工互补。
+
+---
+
+## 《道路交通事故损害赔偿解释》第 12、14、15 条财产损失清单与交强险赔付追偿（`CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean`）
+
+语料依据：`corpus/traffic_accident_interp1.md`（第 12、14、15 条，第 49–57、65、67–75 行，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 12 条：四项财产损失清单编号单射、总额守恒、经营/非经营互斥、维修费单调性与缺失保留 | `PropertyLossCategory`, `categoryNumber`, `allPropertyLossCategories`, `Art12PropertyInput`, `PropertyLossBreakdown`, `evalArt12PropertyLoss` | `art12_four_categories_conserved`, `art12_category_number_injective`, `art12_total_conserved`, `art12_commercial_excludes_substitute`, `art12_noncommercial_excludes_downtime`, `art12_missing_commercial_status_returns_none`, `art12_total_monotone_in_repair` |
+| 第 14 条：允许驾驶人致投保人损害交强险限额内赔付、本车上人员除外与缺失保留 | `Art14PolicyholderDamageInput`, `Art14Outcome`, `evalArt14` | `art14_onboard_policyholder_excluded`, `art14_unpermitted_driver_excluded`, `art14_permitted_offboard_capped`, `art14_missing_facts_returns_none` |
+| 第 15 条：三类特定违法情形第三人人身损害限额内赔付、追偿权等额封顶与实际赔偿日起算时效 | `Art15Misconduct`, `Art15SpecialAdvanceInput`, `Art15Result`, `Art15Outcome`, `evalArt15` | `art15_no_personal_injury_not_covered`, `art15_missing_injury_or_misconduct_returns_none`, `art15_subrogation_equals_payable_and_capped`, `art15_subrogation_start_day_matches_actual_payout` |
+| 第 12、14、15 条：具体算例 | `evalArt12PropertyLoss`, `evalArt14`, `evalArt15` | `art12_art14_concrete_examples`, `art15_concrete_three_misconducts_and_subrogation` |
+
+**建模边界：**金额统一以整数分计量，交强险责任限额为外置参数；本模块不建模伤残等级评定、交警事故责任比例认定、合理停运损失或替代交通费数额裁量及诉讼时效中止中断。与既有 `TrafficCompensationOrder.lean`、`TrafficRecovery.lean`、`TrafficVictimReservation.lean` 条文不重叠、分工互补。
+
+---
+
+## 生态环境侵权惩罚性赔偿构成要件、二倍一般上限与清偿顺位（`CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千二百三十二条，第 215 行）及 `corpus/ecological_punitive_interp.md`（第三条、第四条、第八条至第十一条，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 解释第 3 条第 2 款：前案未提请求诉讼终结后另行起诉不予受理 | `PunitiveElements`, `evaluatePunitive` | `art3_subsequent_suit_inadmissible` |
+| 民法典第 1232 条、解释第 4 条：违法、故意、严重后果三项要件齐备性 | `elementsSatisfied`, `evaluatePunitive` | `art4_all_three_elements_required`, `art4_missing_any_element_not_eligible` |
+| 解释第 8 条第 1 款、第 11 条：私益与公益双轨计算基数及未核定 `Option Nat` 保留 | `ClaimTrack`, `BaseLoss`, `calcBaseFen` | `art8_private_base_exact`, `art8_private_missing_loss_pending`, `art11_public_interest_base_exact` |
+| 解释第 9 条第 1 款、第 2 款：二倍一般上限及行政罚款、刑事罚金不免责但可综合考虑 | `generalCapFen`, `withinGeneralCap`, `adminOrCriminalFineExempts`, `canConsiderPriorFine` | `art9_general_cap_is_double_base`, `art9_fine_never_exempts_punitive`, `art9_fine_recorded_for_consideration` |
+| 解释第 10 条第 1 款、第 2 款：财产不足时“其他民事责任 → 惩罚性赔偿 → 行政刑事责任”顺位与金额守恒 | `WaterfallResult`, `allocateExecutionAssets` | `art10_waterfall_asset_conservation`, `art10_other_civil_priority_over_punitive`, `art10_civil_priority_over_admin_criminal`, `art10_waterfall_no_overpayment`, `art10_sufficient_assets_full_satisfaction` |
+| 解释第 3–4、8–10 条：二倍上限两侧 1 分分化、罚款不免责及三段清偿顺位具体算例 | `evaluatePunitive`, `allocateExecutionAssets` | `art9_cap_and_fine_concrete`, `art10_waterfall_priority_concrete` |
+
+**建模边界：**本模块不建模生态环境修复费用评估与鉴定事实，不建模解释第 5 条法律、法规与规章的规范检索、第 6 条故意与第 7 条严重后果的综合事实判断、第 9 条二倍一般上限以内的酌定倍数与罚金综合考量幅度，亦不建模第 12 条海洋生态环境侵权另行规定。
+
+---
+
+## 生态环境数人侵权责任分担、总额守恒与内部追偿（`CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean`）
+
+语料依据：`corpus/ecological_tort_interp.md`（第五条至第十一条、第二十三条、第二十四条，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 5–7、9–11 条：数人侵权人数前提及分别侵权、物质相互作用、帮助行为责任形态分流 | `ConcurrentPattern`, `AssistanceFault`, `LiabilityRegime`, `classifyRegime` | `single_actor_not_concurrent`, `art5_each_sufficient_joint`, `art6_each_insufficient_proven_proportionate`, `art6_unproven_insufficiency_joint`, `art7_mixed_regime`, `art9_chemical_interaction_joint`, `art10_11_assistance_fault_ladder` |
+| 第 7 条第 2 款：混合情形共同损害与独占损害守恒及被侵权人受偿上限 | `art7OverlapExposureFen`, `art7ExclusiveHarmFen`, `art7VictimCappedRecoveryFen` | `art7_overlap_exclusive_conservation`, `art7_recovery_capped_by_total_harm` |
+| 第 8 条：先行损害举证减免守恒、未举证不减免及未核定 `Option Nat` 保留 | `art8RemainingLiabilityFen` | `art8_proven_prior_harm_conservation`, `art8_unproven_no_reduction`, `art8_proven_unspecified_prior_preserves_none` |
+| 第 23、24 条：按份交叉相乘核验、补偿性连带追偿归位与惩罚性赔偿禁止追偿 | `proportionalShareExact`, `recourseAmountFen` | `art23_punitive_recourse_barred`, `art23_compensatory_recourse_restores_shares` |
+| 第 5–11、23–24 条：多场景分流、受偿封顶、先行减免与追偿对比具体算例 | `classifyRegime`, `art7VictimCappedRecoveryFen`, `art8RemainingLiabilityFen`, `recourseAmountFen` | `art5_to_11_regime_and_art7_8_concrete`, `art23_recourse_and_punitive_bar_concrete` |
+
+**建模边界：**与既有 `Tort/MultipleTortfeasors.lean`（《民法典》一般数人侵权第 1168、1170–1172 条）条文正交、分工互补；不建模生态环境修复方案选择、污染物种类浓度排放量鉴定与第 24 条各裁量因素的具体权重。
+
+---
+
+## 《企业破产法》重整/和解减免债务豁免与破产程序终结（`CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean`）
+
+语料依据：`corpus/enterprise_bankruptcy_law.md`（第四十三条第四款、第九十四条、第一百零六条、第一百二十条，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 94 条、第 106 条：重整计划与和解协议执行完毕免责、未完毕不免责及双轨对称 | `DebtReliefTrack`, `PlanExecutionStatus`, `DebtReliefCase`, `evaluateDebtDischarge` | `art94_reorg_completed_discharges_reduced`, `art106_compromise_completed_discharges_reduced`, `art94_art106_incomplete_no_discharge`, `art94_art106_track_symmetry` |
+| 第 94 条、第 106 条：减免债务守恒、原债务总额守恒及未核定 `Option Nat` 保留 | `DischargeBreakdown`, `evaluateDebtDischarge` | `art94_art106_reduction_conservation`, `art94_art106_total_debt_conservation`, `art94_art106_unspecified_amount_preserves_none` |
+| 第 43 条第 4 款、第 120 条第 1、2 款：财产不足破产费用、无财产可供分配、最后分配完结且提交报告提请终结 | `TerminationPetitionInput`, `isInsufficientForExpenses`, `administratorMustPetitionTermination` | `art43_insufficient_for_expenses_triggers_termination`, `art43_exact_expenses_not_insufficient`, `art120_no_distributable_assets_triggers_termination`, `art120_final_distribution_requires_report` |
+| 第 43 条第 4 款、第 120 条第 3 款：十五日裁定期间（次日起算闭区间）与终结公告义务 | `courtRulingWithin15Days`, `announcementRequiredOnTermination` | `art43_120_ruling_deadline_excludes_request_day`, `art43_120_ruling_deadline_bounds`, `art43_120_termination_requires_announcement` |
+| 第 43、94、106、120 条：减免豁免、费用不足 1 分分化与十五日闭区间具体算例 | `evaluateDebtDischarge`, `administratorMustPetitionTermination`, `courtRulingWithin15Days` | `art94_art106_discharge_concrete`, `art43_120_termination_and_15day_concrete` |
+
+**建模边界：**与既有 `Bankruptcy/Basic.lean`、`Compromise.lean`、`ReorganizationPlan.lean` 及 `SupplementaryFiling.lean` 条文正交、分工互补；不建模未申报债权补充分配（第 56 条）、破产程序终结后二年内追加分配（第 123 条）及保证人和其他连带债务人继续承担清偿责任的例外（第 92 条第 3 款、第 101 条、第 124 条）；个案适用的十五日期间末日休假日顺延须另行核定。
+
+---
+
+## 《企业破产法》破产无效行为与管理人追回权（`CnLaw/Semantics/CivilCommercial/Bankruptcy/VoidActs.lean`）
+
+语料依据：`corpus/enterprise_bankruptcy_law.md`（第三十三条、第三十四条、第一百二十八条，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 33 条：涉及债务人财产要件、逃避债务隐匿转移、虚构或承认不真实债务及无追溯期限限制 | `DebtorPropertyActKind`, `VoidActRecord`, `isVoidAct` | `art33_requires_debtor_property`, `art33_item1_conceal_transfer_evasion_void`, `art33_item1_without_evasion_not_void`, `art33_item2_fabricated_debt_void`, `art33_item2_untrue_debt_void`, `art33_no_lookback_period_limit` |
+| 第 34 条：管理人追回权、可追回金额核定、未核定 `Option Nat` 保留及破产财产回填守恒 | `administratorHasRecoveryRight`, `recoverableAmountFen`, `EstateRestoration`, `applyRecovery` | `art34_void_act_triggers_recovery`, `art34_non_void_no_art33_recovery`, `art34_recovery_amount_exact`, `art34_non_void_recovery_zero`, `art34_unspecified_property_preserves_none`, `art34_estate_restoration_conservation` |
+| 第 128 条：损害债权人利益时法定代表人和其他直接责任人员赔偿责任 | `responsiblePersonnelLiable` | `art128_responsible_personnel_liability`, `art128_no_harm_no_personal_liability` |
+| 第 33、34、128 条：受理日前 1,000 日转移财产追回、财产回填与责任人员赔偿具体算例 | `isVoidAct`, `recoverableAmountFen`, `applyRecovery`, `responsiblePersonnelLiable` | `art33_34_evasion_and_no_lookback_concrete`, `art34_128_restoration_and_liability_concrete` |
+
+**建模边界：**与既有 `Bankruptcy/Basic.lean`（第 31、32 条可撤销行为）条文正交、分工互补；不建模“为逃避债务”主观恶意的举证责任与事实认定、虚构债务的会计审计事实、第 123 条破产程序终结后二年内追加分配及执行回转程序。
+
+---
+
+## 《企业破产法》涉外破产域外效力与承认执行要件（`CnLaw/Semantics/CivilCommercial/Bankruptcy/CrossBorder.lean`）
+
+语料依据：`corpus/enterprise_bankruptcy_law.md`（第五条，第 19–21 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 5 条第 1 款：我国破产程序域外效力、未开始/境外财产 `none` 保留与总财产守恒 | `DomesticBankruptcyEstate`, `extraterritorialEffectApplies`, `totalEffectiveEstateFen` | `art5_para1_extraterritorial_iff`, `art5_para1_uncommenced_no_estate`, `art5_para1_unknown_foreign_preserves_none`, `art5_para1_total_estate_conserved` |
+| 第 5 条第 2 款：程序前提、国际条约或互惠依据及四项否决事由计数守恒与充要条件 | `ReviewBasis`, `VetoAssessment`, `ForeignRulingCase`, `RecognitionOutcome`, `triggeredVetoCount`, `clearVetoCount`, `evalForeignRuling` | `art5_para2_veto_partition_conserved`, `art5_para2_no_veto_iff_count_zero`, `art5_para2_procedural_missing_unrecognized`, `art5_para2_no_treaty_no_reciprocity_refused`, `art5_para2_treaty_satisfies_basis`, `art5_para2_reciprocity_satisfies_basis`, `art5_para2_each_veto_refuses`, `art5_para2_recognized_iff` |
+| 第 5 条第 2 款：涉及境内财产纳入执行与留存守恒及 `none` 保留 | `enforcedDomesticPropertyFen`, `retainedDomesticPropertyFen` | `art5_para2_unknown_domestic_property_preserves_none`, `art5_para2_domestic_property_conserved` |
+| 第 5 条：域外效力与外国破产裁判承认执行具体算例 | `totalEffectiveEstateFen`, `evalForeignRuling`, `enforcedDomesticPropertyFen` | `art5_para1_concrete`, `art5_para2_concrete` |
+
+**建模边界：**本模块不建模外国破产程序事实审查细则、互惠关系认定的司法政策演变与具体司法协助文书送达程序。与既有 `Bankruptcy/Basic.lean`、`Procedure.lean`、`ReorganizationPlan.lean`、`Compromise.lean` 等国内破产模块条文不重叠、分工互补。
+
+---
+
+## 《个人所得税法》年度汇算清缴窗口与补退税守恒（`CnLaw/Semantics/Economic/Taxation/ComprehensiveIncomeReconciliation.lean`）
+
+语料依据：`corpus/income_tax_law.md`（第十一条、第十二条，第 143–150 行，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 11、12 条：纳税主体汇算义务区分、综合所得（3 月 1 日至 6 月 30 日）与经营所得（3 月 31 日前）法定窗口及 `none` 保留 | `MonthDay`, `isValidMonthDay`, `IncomeReconciliationType`, `requiresReconciliation`, `inComprehensiveWindow`, `inBusinessWindow` | `art11_nonresident_no_reconciliation`, `art12_business_always_requires_reconciliation`, `art11_comprehensive_window_iff`, `art11_comprehensive_missing_date_none`, `art11_comprehensive_invalid_date_none`, `art12_business_window_iff`, `art12_business_missing_date_none`, `art12_business_window_subsumes_march` |
+| 第 11、12 条：多退少补精确守恒、补退互斥、少缴/多缴/等额三态及缺失核定 `none` 保留 | `SettlementInput`, `SettlementDirection`, `supplementFen`, `refundFen`, `evalSettlementAmount` | `reconciliation_tax_balance_conserved`, `reconciliation_supplement_refund_exclusive`, `reconciliation_underpaid_yields_supplement`, `reconciliation_overpaid_yields_refund`, `reconciliation_exact_prepaid_balanced`, `reconciliation_missing_due_or_prepaid_none` |
+| 第 11、12 条：平闰年窗口两侧与 12,000 元应纳税额补退具体算例 | `inComprehensiveWindow`, `inBusinessWindow`, `evalSettlementAmount`, `evalFilingTimeliness` | `art11_art12_window_concrete`, `art11_art12_settlement_concrete` |
+
+**建模边界：**年度应纳税额与已预缴税额作为外部核定输入（分），不重复建模七级税率表、年终奖单独计税、专项附加扣除及部门规章汇算豁免标准，亦不建模法定节假日末日顺延调整。与既有 `Economic/Taxation/IncomeTax.lean` 正交互补。
+
+---
+
+## 《个人所得税法》免税清单与减征授权规则（`CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean`）
+
+语料依据：`corpus/income_tax_law.md`（第四条、第五条，第 57–88 行，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 4 条：十项免征清单项号守恒、互斥性、第十项备案义务及免征优先全额免税 | `ExemptItem`, `exemptItemNumber`, `allExemptItems`, `requiresNpcStandingCommitteeFiling`, `evalTaxRelief`, `outcomePayableFen` | `art4_ten_exempt_items_conserved`, `art4_exempt_item_number_injective`, `art4_only_tenth_item_requires_npc_filing`, `art4_exempt_overrides_reduction`, `art4_exempt_zero_tax` |
+| 第 5 条：省级/国务院分级授权与备案、未核定保留、超期恢复全额纳税、减征守恒与精确整数交叉相乘上界 | `ReductionGround`, `AuthorizingBody`, `FilingBody`, `reductionAuthorization`, `calcReductionFen`, `calcPayableAfterReductionFen`, `evalTaxRelief` | `art5_provincial_grounds_authorization`, `art5_state_council_ground_authorization`, `art5_missing_rate_pending`, `art5_missing_term_pending`, `art5_outside_term_standard_tax`, `art5_invalid_rate_over_10000_pending`, `art5_reduction_conserved`, `art5_reduction_cross_mul_bound`, `art5_zero_rate_no_reduction`, `art5_full_rate_zero_payable` |
+| 第 4、5 条：备案分级与 10,000 元原应纳税额免征/减征具体算例 | `requiresNpcStandingCommitteeFiling`, `reductionAuthorization`, `evalTaxRelief` | `art4_art5_exempt_and_filing_concrete`, `art5_reduction_calculation_concrete` |
+
+**建模边界：**本模块不建模具体补贴津贴是否属国家统一规定的事实认定、自然灾害重大损失评估及年终奖优惠衔接。与既有 `Economic/Taxation/IncomeTax.lean` 正交互补。
+
+---
+
+## 《民法典》离婚家务劳动经济补偿要件与资产守恒（`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第一千零八十八条，第 231 行，全条逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1088 条：三项明文举示例项计数守恒、补偿请求权充要要件及未请求排除 | `ExtraDutyProfile`, `enumeratedDutyCount`, `untriggeredEnumeratedCount`, `hasHeavierDuty`, `compensationRightArises`, `compensationDutyTriggered` | `art1088_enumerated_duty_partition_conserved`, `art1088_each_duty_establishes_right`, `art1088_right_iff`, `art1088_not_divorcing_no_right`, `art1088_no_extra_duty_no_right`, `art1088_unrequested_no_duty` |
+| 第 1088 条：协议优先、协议不成人民法院判决兜底及 `Option Nat` 未决保留 | `CompensationPath`, `DivorceCompensationCase`, `compensationPath`, `determinedCompFen` | `art1088_no_duty_path_and_none`, `art1088_agreement_precedence_path`, `art1088_agreement_fixes_amount`, `art1088_court_fallback_path`, `art1088_unfixed_court_preserves_none`, `art1088_court_fixes_amount` |
+| 第 1088 条：支付上限、双方总资产守恒与增减等额对称 | `actualPaidFen`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_paid_le_obligor_assets`, `art1088_both_parties_assets_conserved`, `art1088_transfer_symmetry` |
+| 第 1088 条：要件两态与协议/判决/未决资产守恒具体算例 | `compensationDutyTriggered`, `compensationPath`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_prerequisites_concrete`, `art1088_agreement_court_conservation_concrete` |
+
+**建模边界：**本模块不建模家务劳动价值裁量细则、负担较多义务的程度认定及分期/实物折抵方式。与第四批 `DivorceEconomicAid.lean`（第 1090 条经济帮助）及 `DivorceDamagesList.lean`（第 1091 条损害赔偿）正交分工。
+
+---
+
+## 《民法典》离婚时夫妻共同财产分割原则与总额守恒（`CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1087 条，第 227、229 行，全条逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1087 条第 1 款前段：协议优先处理原则与协议分割总额守恒 | `evalDivorceDivision` | `art1087_agreement_priority_over_care_tilt`, `art1087_agreement_conserved` |
+| 第 1087 条第 1 款后段：照顾子女、女方和无过错方权益倾斜、计分上界与方向互斥 | `CareFactors`, `careScore`, `respectsCarePrinciple` | `art1087_care_tilt_favoring_A_requires_more`, `art1087_care_tilt_favoring_B_requires_more`, `art1087_care_score_bounded`, `art1087_care_tilt_antireflexive`, `art1087_single_care_factor_grants_advantage` |
+| 共同财产总额分配守恒、总额不守恒拦截与第 1087 条第 2 款家庭土地承包经营权益保护 | `DivisionVerdict`, `evalDivorceDivision` | `art1087_judgment_conserved`, `art1087_any_approved_conserved`, `art1087_mismatch_sum_rejected`, `art1087_land_right_unprotected_rejected` |
+| `Option Nat` 未查明数额隔离与 100 万元共同财产 1 分精度具体算例 | `DivorceDivisionCase` | `art1087_total_none_undetermined`, `art1087_agreement_missing_shares_undetermined`, `art1087_judgment_missing_shares_undetermined`, `art1087_agreement_and_conservation_concrete`, `art1087_court_tilt_and_land_right_concrete` |
+
+**建模边界：**本模块与既有 `HiddenCommonPropertyPenalty.lean`（第 1092 条隐藏转移少分不分）及 `SpousalProperty.lean`（第 1062、1063、1065 条财产归属）正交；不建模具体倾斜比例的酌定幅度、离婚财产分割协议可撤销事由（《婚姻家庭编解释（一）》第 70 条）以及土地承包经营权折价补偿的具体评估方法。
+
+---
+
+## 《婚姻家庭编解释（一）》子女请求增加抚养费法定情形与增额守恒（`CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean`）
+
+语料依据：`corpus/civil_code_family_interp1.md`（第 58 条，第 211、213、215、217 行，全条逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 58 条首句：父或母负担能力前提、有效增额要件与支持必要条件 | `evalSupportModification` | `art58_lacks_ability_not_supported`, `art58_non_increase_rejected`, `art58_supported_implies_ability_and_increase` |
+| 第 58 条第 1–3 项：三类法定增额情形择一充分性、精确相等不触发与无事由拦截 | `ground1Met`, `ground2Met` | `art58_ground1_sufficient`, `art58_ground2_sufficient`, `art58_ground3_sufficient`, `art58_no_ground_not_supported`, `art58_illness_flag_false_blocks_ground2`, `art58_ground1_exact_equality_insufficient` |
+| 增额差额守恒与当地实际生活水平缺口守恒不变量 | `increaseDeltaFen`, `livingShortfallFen` | `art58_increase_delta_conserved`, `art58_living_shortfall_conserved` |
+| `Option` 未查明事实隔离与 2,000 元两侧各差 1 分具体算例 | `SupportModCase`, `SupportModVerdict` | `art58_ability_none_undetermined`, `art58_original_none_undetermined`, `art58_requested_none_undetermined`, `art58_ground1_and_ground2_concrete`, `art58_ability_ground3_and_none_concrete` |
+
+**建模边界：**本模块与既有 `ChildSupportRatio.lean`（第 49 条抚养费 20%–30%/50% 比例）正交；不建模父或母负担能力的资产核实、第 58 条第 3 项其他正当理由的个案裁量，以及具体增加幅度的酌定。
+
+---
+
+## 《民法典》与《婚姻家庭编解释（一）》探望权单独起诉、中止恢复与执行边界（`CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1086 条，第 221、223、225 行）与 `corpus/civil_code_family_interp1.md`（第 65–68 条，第 233、235、237、239 行，逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 解释（一）第 65 条：生效离婚判决未涉及探望权时单独起诉受理及 `none` 隔离 | `evalStandaloneSuit`, `StandaloneSuitVerdict` | `art65_unaddressed_effective_admissible`, `art65_addressed_not_reopened`, `art65_unknown_addressed_undetermined` |
+| 解释（一）第 66、67 条与民法典第 1086 条第 3 款：中止请求权主体、征询双方意见与身心健康不利审查 | `hasSuspensionStanding`, `evalSuspension` | `art67_standing_iff`, `art67_non_statutory_applicant_rejected`, `art66_requires_consultation`, `art1086_harmful_none_undetermined`, `art1086_suspend_when_harmful`, `art1086_keep_active_when_not_harmful` |
+| 民法典第 1086 条第 3 款后段与解释（一）第 66 条后段：恢复探望要件与中止-恢复状态闭环 | `evalRestoration`, `nextStateAfterSuspension`, `nextStateAfterRestoration` | `art66_restore_requires_party_request`, `art66_restore_cause_none_undetermined`, `art1086_art66_restore_when_cause_ended`, `art1086_art66_suspend_restore_roundtrip` |
+| 解释（一）第 68 条：强制执行对象禁区全称不变量与具体算例 | `enforcementPermitted`, `EnforcementTarget` | `art68_never_enforce_child_or_act`, `art65_art67_art1086_suspension_concrete`, `art66_art68_restoration_and_enforcement_concrete` |
+
+**建模边界：**本模块不建模“不利于子女身心健康”的医学或心理评估标准、子女真实意愿查明程序，以及第 68 条下拘留期限与罚款数额等强制执行措施裁量。

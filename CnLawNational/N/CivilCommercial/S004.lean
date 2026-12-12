@@ -6,7 +6,7 @@ import CnLawNational.S.CivilCommercial.S004
 /-!
 # CnLawNational.N.CivilCommercial.S004 — 中华人民共和国著作权法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：113 款规范节点，共 173 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：116 款规范节点，共 176 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.CivilCommercial.S004
@@ -121,29 +121,32 @@ def i_105 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_59, "2", some 1
 def i_106 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_60, "1", some 0⟩, [⟨.permission, "著作权纠纷当事人", "可以调解，也可以根据书面仲裁协议或仲裁条款向仲裁机构申请仲裁", ["存在著作权纠纷"], [], "", "", "", [], "著作权纠纷可以调解，也可以根据当事人达成的书面仲裁协议或者著作权合同中的仲裁条款，向仲裁机构申请仲裁。"⟩], true⟩
 def i_107 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_60, "2", some 1⟩, [⟨.permission, "著作权纠纷当事人", "可以直接向人民法院起诉", ["没有书面仲裁协议", "也没有在著作权合同中订立仲裁条款"], [], "", "", "", [], "当事人没有书面仲裁协议，也没有在著作权合同中订立仲裁条款的，可以直接向人民法院起诉。"⟩], true⟩
 def i_108 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_61, "1", some 0⟩, [⟨.other, "当事人", "因不履行合同义务或者履行合同义务不符合约定而承担民事责任，以及行使诉讼权利、申请保全等，适用有关法律的规定", [], [], "", "", "", [], "当事人因不履行合同义务或者履行合同义务不符合约定而承担民事责任，以及当事人行使诉讼权利、申请保全等，适用有关法律的规定。"⟩], true⟩
-def i_109 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_64, "1", some 0⟩, [⟨.power, "国务院", "另行规定计算机软件、信息网络传播权的保护办法", [], [], "", "", "", [], "计算机软件、信息网络传播权的保护办法由国务院另行规定。"⟩], true⟩
-def i_110 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_65, "1", some 0⟩, [⟨.effect, "摄影作品著作权人", "发表权及本法第十条第一款第五项至第十七项规定的权利不再保护", ["保护期在2021年6月1日前已经届满", "依据本法第二十三条第一款的规定仍在保护期内"], [], "2021年6月1日前", "", "", [], "摄影作品，其发表权、本法第十条第一款第五项至第十七项规定的权利的保护期在2021年6月1日前已经届满，但依据本法第二十三条第一款的规定仍在保护期内的，不再保护。"⟩], true⟩
-def i_111 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_66, "1", some 0⟩, [⟨.effect, "著作权人和出版者、表演者、录音录像制作者、广播电台、电视台", "权利在本法施行之日尚未超过本法规定的保护期的，依照本法予以保护", ["本法施行之日尚未超过本法规定的保护期"], [], "本法施行之日", "", "", [], "本法规定的著作权人和出版者、表演者、录音录像制作者、广播电台、电视台的权利，在本法施行之日尚未超过本法规定的保护期的，依照本法予以保护。"⟩], true⟩
-def i_112 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_67, "1", some 0⟩, [⟨.effect, "本法", "自1991年6月1日起施行", [], [], "1991年6月1日", "", "", [], "本法自1991年6月1日起施行。"⟩], true⟩
+def i_109 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_62, "1", some 0⟩, [⟨.definition, "本法", "著作权即版权", [], [], "", "", "", [], "本法所称的著作权即版权。"⟩], true⟩
+def i_110 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_63, "1", some 0⟩, [⟨.definition, "本法", "界定本法第二条所称的出版为作品的复制、发行", [], [], "", "", "本法第二条所称的出版", [], "本法第二条所称的出版，指作品的复制、发行。"⟩], true⟩
+def i_111 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_64, "1", some 0⟩, [⟨.power, "国务院", "另行规定计算机软件、信息网络传播权的保护办法", [], [], "", "", "", [], "计算机软件、信息网络传播权的保护办法由国务院另行规定。"⟩], true⟩
+def i_112 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_65, "1", some 0⟩, [⟨.effect, "摄影作品著作权人", "发表权及本法第十条第一款第五项至第十七项规定的权利不再保护", ["保护期在2021年6月1日前已经届满", "依据本法第二十三条第一款的规定仍在保护期内"], [], "2021年6月1日前", "", "", [], "摄影作品，其发表权、本法第十条第一款第五项至第十七项规定的权利的保护期在2021年6月1日前已经届满，但依据本法第二十三条第一款的规定仍在保护期内的，不再保护。"⟩], true⟩
+def i_113 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_66, "1", some 0⟩, [⟨.effect, "著作权人和出版者、表演者、录音录像制作者、广播电台、电视台", "权利在本法施行之日尚未超过本法规定的保护期的，依照本法予以保护", ["本法施行之日尚未超过本法规定的保护期"], [], "本法施行之日", "", "", [], "本法规定的著作权人和出版者、表演者、录音录像制作者、广播电台、电视台的权利，在本法施行之日尚未超过本法规定的保护期的，依照本法予以保护。"⟩], true⟩
+def i_114 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_66, "2", some 1⟩, [⟨.effect, "本法", "本法施行前发生的侵权或者违约行为，依照行为发生时的有关规定处理", ["侵权行为或违约行为发生在本法施行前"], [], "本法施行前", "", "侵权或者违约行为", [], "本法施行前发生的侵权或者违约行为，依照侵权或者违约行为发生时的有关规定处理。"⟩], true⟩
+def i_115 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S004.s_67, "1", some 0⟩, [⟨.effect, "本法", "自1991年6月1日起施行", [], [], "1991年6月1日", "", "", [], "本法自1991年6月1日起施行。"⟩], true⟩
 
 def items_chunk_0 : List Item :=
   [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58, i_59, i_60, i_61, i_62, i_63]
 
 def items_chunk_1 : List Item :=
-  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106, i_107, i_108, i_109, i_110, i_111, i_112]
+  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106, i_107, i_108, i_109, i_110, i_111, i_112, i_113, i_114, i_115]
 
 def items : List Item := items_chunk_0 ++ items_chunk_1
 
-theorem item_count : items.length = 113 := by
+theorem item_count : items.length = 116 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
-  have h1 : items_chunk_1.length = 49 := by decide
+  have h1 : items_chunk_1.length = 52 := by decide
   simp only [List.length_append, h0, h1]
 
-theorem norm_count : normCount items = 173 := by
+theorem norm_count : normCount items = 176 := by
   unfold items
   have h0 : normCount items_chunk_0 = 110 := by decide
-  have h1 : normCount items_chunk_1 = 63 := by decide
+  have h1 : normCount items_chunk_1 = 66 := by decide
   simp only [normCount_append, h0, h1]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by
