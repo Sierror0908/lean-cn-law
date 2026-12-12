@@ -3379,3 +3379,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Code Article 545
+#print axioms CnLaw.Semantics.AssignmentRestriction.independentBar_iff
+#print axioms CnLaw.Semantics.AssignmentRestriction.outsideScope_iff
+#print axioms CnLaw.Semantics.AssignmentRestriction.noRestriction_iff
+#print axioms CnLaw.Semantics.AssignmentRestriction.cannotInvoke_iff
+#print axioms CnLaw.Semantics.AssignmentRestriction.noProtection_iff
+#print axioms CnLaw.Semantics.AssignmentRestriction.pending_iff
+#print axioms CnLaw.Semantics.AssignmentRestriction.money_cannotInvoke
+#print axioms CnLaw.Semantics.AssignmentRestriction.faith_changes_result_iff

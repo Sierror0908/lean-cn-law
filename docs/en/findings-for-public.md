@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## What if the assignee knew of the restriction?
+
+Assume that neither the nature of the claim nor the law bars assignment and all other requirements are met. C knew of the restriction agreed between A and B and was found to lack good faith. If A assigns a CNY 100,000 purchase price claim against B to C, Article 545(2) of the Civil Code prevents B from invoking that restriction against C. If A instead assigns a claim for delivery by B, C lacks that protection. A good-faith assignee of the delivery claim would be protected.
+
+This distinction concerns only the contractual restriction. Whether B received notice and whether A is liable to B for breach remain separate questions.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

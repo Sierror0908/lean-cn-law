@@ -2079,6 +2079,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 《特种设备安全法》第 72 条 × 第 90、91 条 | 第 72 条明定四级事故，但第 90、91 条本法罚则档位均漏列特别重大事故（实务须援引《安全生产法》补救）；补齐第四档后四级严格递增。 | `specialEquip_art90_art91_omit_extraordinary`、`specialEquip_patched_all_four_levels_strictly_increasing` |
 ---
 
+## 禁止转让约定能否对抗受让人（`CnLaw/Semantics/AssignmentRestriction.lean`）
+
+[《中华人民共和国民法典》](https://www.court.gov.cn/zixun/xiangqing/233181.html)第 545 条第 1、2 款（2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行，见 `corpus/civil_code_contracts.md`）适用于全部或部分转让。这里将第三人限定为受让人。
+
+`assess` 先检查债权性质或法律是否禁止转让（第 1 款第 1、3 项）。任一成立，即使另有禁转约定，也不能用第 2 款排除该障碍。其余要件未确认齐备时停止判断。没有适用的禁转约定（第 2 项）时，单列为无此限制。
+
+仅剩约定禁转时，`money_cannotInvoke` 证明任何正整数分金额的金钱债权均不得以该约定对抗受让人，即使善意待核。受让人明知约定且已认定非善意，受让 10 万元货款债权（10,000,000 分）仍受保护。换成原本可转让的交货请求权，同一受让人不受第 2 款保护，善意受让人则受保护，善意待核时保留判断。善意由外部核定。`faith_changes_result_iff` 证明只有此类仅受约定限制的非金钱债权才会随善意状态改变结果。
+
+不受保护不等于转让无效。不得对抗受让人也不免除可能的违约责任。第 546 条通知效力另见 `DebtAssignmentNotice`。本专题不登记缺陷。
+
+---
+
 ## 《民法典》债权转让通知效力与债务人抵销权（`CnLaw/Semantics/DebtAssignmentNotice.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 546–549 条）。本专题为现行规则正面实现核验（19 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
