@@ -133,6 +133,7 @@ import CnLaw.Semantics.CivilCodeSupplement
 import CnLaw.Semantics.CivilCodeTimeEffect
 import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CivilTimeLimits
+import CnLaw.Semantics.ClaimObjection
 import CnLaw.Semantics.CoOwnershipPreemption
 import CnLaw.Semantics.CollectiveDistributionRemedies
 import CnLaw.Semantics.CompanyBoardRecusal

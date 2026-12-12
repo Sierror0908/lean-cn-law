@@ -3379,3 +3379,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- SPC Bankruptcy Interpretation III, arts. 8–9
+#print axioms CnLaw.Semantics.ClaimObjection.ready_iff
+#print axioms CnLaw.Semantics.ClaimObjection.within_iff
+#print axioms CnLaw.Semantics.ClaimObjection.boundaries
+#print axioms CnLaw.Semantics.ClaimObjection.debtor_iff_own
+#print axioms CnLaw.Semantics.ClaimObjection.other_defendant
+#print axioms CnLaw.Semantics.ClaimObjection.plaintiff_iff
+#print axioms CnLaw.Semantics.ClaimObjection.arbitration_iff
+#print axioms CnLaw.Semantics.ClaimObjection.undetermined_iff
+#print axioms CnLaw.Semantics.ClaimObjection.court_iff
+#print axioms CnLaw.Semantics.ClaimObjection.court_parties
+#print axioms CnLaw.Semantics.ClaimObjection.review_iff
+#print axioms CnLaw.Semantics.ClaimObjection.joint_example
