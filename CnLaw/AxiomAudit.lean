@@ -3627,6 +3627,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PaymentOrderClaims.empty
 #print axioms CnLaw.Semantics.PaymentOrderClaims.two_claims
 
+-- 核验法院调解书最后签收与协议签章生效的分流
+#print axioms CnLaw.Semantics.CourtMediation.sources_live
+#print axioms CnLaw.Semantics.CourtMediation.both_missing_iff
+#print axioms CnLaw.Semantics.CourtMediation.parties_symmetric
+#print axioms CnLaw.Semantics.CourtMediation.both_by
+#print axioms CnLaw.Semantics.CourtMediation.all_four
+#print axioms CnLaw.Semantics.CourtMediation.missing_mark
+#print axioms CnLaw.Semantics.CourtMediation.must_judge
+#print axioms CnLaw.Semantics.CourtMediation.last_receipt
+#print axioms CnLaw.Semantics.CourtMediation.pending_receipt
+#print axioms CnLaw.Semantics.CourtMediation.omitted_iff
+#print axioms CnLaw.Semantics.CourtMediation.agreed_iff
+#print axioms CnLaw.Semantics.CourtMediation.later_refusal
+#print axioms CnLaw.Semantics.CourtMediation.annex_difference
+#print axioms CnLaw.Semantics.CourtMediation.example_dates
+
 -- Integrated from PR #381
 #print axioms CnLaw.Generated.women_workers_protection_numbering_ok
 #print axioms CnLaw.Generated.women_workers_protection_increasing_ok

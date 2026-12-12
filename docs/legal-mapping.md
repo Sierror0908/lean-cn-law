@@ -2916,6 +2916,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 不涉及第 2 款流产假、地方延长假或生育津贴。
 
+## 法院调解何时生效
+
+[民事诉讼法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html)第 99–102 条（2023 年修正，2024 年 1 月 1 日施行）与[民诉法解释](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)第 149、151 条（2022 年修正，2022 年 4 月 10 日施行）。[Lean 模型](../CnLaw/Semantics/Procedural/CivilProcedure/CourtMediation.lean)限法院调解的双方当事人，协议的自愿性与合法性已核定。统一日期基准，尚未完成的签收或签章与第 0 日完成分开。法条锚点由 `sources_live` 核对，司法解释另核官方文本。
+
+| 依据 | 条件与结论 | 定理 |
+|---|---|---|
+| 法第 100 条，解释第 149 条 | 调解书已依法制作且须签收生效。缺任一签收即待定，双方签收后取较晚日，交换双方不影响结果。 | `pending_receipt`、`last_receipt`、`parties_symmetric` |
+| 法第 101 条 | 离婚和好、维持收养关系、即时履行或其他已确认可免制的情形，法院实际选择免制时须记入笔录。双方、审判人员和书记员均签名或盖章才生效。 | `omitted_iff`、`all_four`、`missing_mark` |
+| 解释第 151 条 | 各方约定签章生效，法院先审查确认，可入笔录或将协议附卷。签章齐备后即生效，后来拒收依请求另制的调解书不影响原效力。 | `agreed_iff`、`annex_difference`、`later_refusal` |
+| 法第 102 条 | 未达成协议或普通签收路径向任何一方送达之前反悔，应及时判决。 | `must_judge` |
+
+签章日期仅录入完成所需先行程序后的事实。所选路径的前提欠缺时提示另核，模型不推断协议无效。单方已经签收后发生反悔、诉外调解协议的司法确认均在范围外。
+
 ## 支付令多项请求的异议与申请执行
 
 [《中华人民共和国民事诉讼法》](https://ipc.court.gov.cn/zh-cn/news/view-6231.html)（2023 年修正，[2024 年 1 月 1 日起施行](https://www.court.gov.cn/xinshidai/xiangqing/410562.html)）与[《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)（2022 年修正，[2022 年 4 月 10 日起施行](https://www.court.gov.cn/zixun/xiangqing/353731.html)）。[Lean 模型](../CnLaw/Semantics/Procedural/CivilProcedure/PaymentOrderClaims.lean)限同一申请、同一债权债务关系、单一债务人、已送达且可逐项处理的请求。可分性是模型限制。解释第 433 条另涉多个债务人。

@@ -2896,6 +2896,19 @@ State Council Document Guo Fa [2005] No. 38 was issued and took effect on 3 Dece
 
 For the same RMB 139,000 balance, age 60 gives a divisor of 139 months and RMB 1,000 per month. Age 62 gives a divisor of 125 months and RMB 1,112 per month. Both cases are checked by `same_balance_examples`. The caller verifies schedule applicability and approved age. The model does not determine retirement eligibility or timing under the gradual or flexible retirement arrangements in force from 1 January 2025, compute basic or transitional pension components, or determine the duration of payments. It does not characterize an unresolved case as a defect. [Gradual retirement decision](../../corpus/gradual_retirement_decision.md) · [Payment months are not benefit duration](https://www.cqspb.gov.cn/bm/qrlsbj_63800/bmzn_63827/sbfw_63828/202112/t20211201_10058898.html) · [Lean model](../../CnLaw/Semantics/Social/Pension/EmployeePensionPaymentMonths.lean)
 
+## Effective dates in court mediation
+
+[PRC Civil Procedure Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html), Arts. 99–102 (2023 revision, effective 1 January 2024) and [SPC Interpretation](https://ipc.court.gov.cn/zh-cn/news/view-6228.html), Arts. 149 and 151 (2022 revision, effective 10 April 2022). The [Lean model](../../CnLaw/Semantics/Procedural/CivilProcedure/CourtMediation.lean) covers two parties to court mediation. Voluntariness and legality of any agreement are established inputs. All dates use a common origin. An outstanding act differs from completion on day zero. `sources_live` checks the statutory anchors. The interpretation was checked against the official text separately.
+
+| Authority | Conditions and effect | Theorems |
+|---|---|---|
+| Law Art. 100, Interpretation Art. 149 | For a duly prepared mediation statement requiring signed receipts, both receipts are necessary. The later date controls regardless of party order. | `pending_receipt`, `last_receipt`, `parties_symmetric` |
+| Law Art. 101 | Where the court opts to omit the statement following reconciliation in a divorce case, preservation of adoption, immediate performance or another established ground, the minutes and signatures or seals of both parties, adjudicators and clerk are required. | `omitted_iff`, `all_four`, `missing_mark` |
+| Interpretation Art. 151 | All parties agree on effectiveness upon signing or sealing. Following judicial review and confirmation, either minutes or annexation to the file suffices. Refusal of a subsequently requested statement leaves the completed agreement effective. | `agreed_iff`, `annex_difference`, `later_refusal` |
+| Law Art. 102 | Prompt judgment follows failure to agree or withdrawal before service on either party under the ordinary route. | `must_judge` |
+
+Signature dates follow the required preliminary steps. Missing prerequisites call for further review. The model draws no conclusion on invalidity, withdrawal after partial service or judicial confirmation of out-of-court settlements.
+
 ## Objections and applications to enforce individual payment claims
 
 [PRC Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) (2023 revision, [effective 1 January 2024](https://www.court.gov.cn/xinshidai/xiangqing/410562.html)) and the [Supreme People's Court Interpretation on the Application of the PRC Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 revision, [effective 10 April 2022](https://www.court.gov.cn/zixun/xiangqing/353731.html)). The [Lean model](../../CnLaw/Semantics/Procedural/CivilProcedure/PaymentOrderClaims.lean) covers a served order on one application against one debtor under the same debt relationship. Separability limits the model. Interpretation Art. 433 separately addresses multiple debtors.
