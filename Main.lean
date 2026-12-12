@@ -866,4 +866,8 @@ def main : IO Unit := do
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.ShenzhenWagePayment.demoOutput
   showCivilDemos
+  let papers : CnLaw.Semantics.DefenseMeeting.Papers := ⟨true, true, false, true⟩
+  for hours in [48, 49] do
+    let result := CnLaw.Semantics.DefenseMeeting.assess .custody papers .ordinary .investigating false (hours * 3600)
+    IO.println s!"刑诉法第39条 普通案件法援会见，计入 {hours} 小时 → {repr result}"
   IO.println "======================================================================"

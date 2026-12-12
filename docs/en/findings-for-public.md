@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can a legal aid letter replace permission to meet a detained suspect?
+
+Under [Article 39 of the Criminal Procedure Law (2018 amendment)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html), the letter can replace the authorization letter. The lawyer still needs a practicing certificate and proof from the law firm. During investigation of crimes endangering national security or involving terrorist activities, the defense lawyer must also obtain the investigating authority’s permission to meet the detained suspect. Lawyers can verify evidence from the day of transfer for review for prosecution.
+
+In ordinary cases with complete papers, 48 counted hours is within the cap and 49 exceeds it. Promptness requires separate assessment. Paragraph 5 excludes this cap for residential surveillance. The `DefenseMeeting` model checks these boundaries without finding a defect.

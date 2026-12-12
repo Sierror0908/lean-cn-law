@@ -3379,3 +3379,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 刑事诉讼法第三十九条
+#print axioms CnLaw.Semantics.DefenseMeeting.article39_live
+#print axioms CnLaw.Semantics.DefenseMeeting.complete_iff
+#print axioms CnLaw.Semantics.DefenseMeeting.permission_iff
+#print axioms CnLaw.Semantics.DefenseMeeting.evidence_boundary
+#print axioms CnLaw.Semantics.DefenseMeeting.surveillance_excluded
+#print axioms CnLaw.Semantics.DefenseMeeting.aid_substitution
+#print axioms CnLaw.Semantics.DefenseMeeting.aid_still_needs_permission
+#print axioms CnLaw.Semantics.DefenseMeeting.missing_papers_iff
+#print axioms CnLaw.Semantics.DefenseMeeting.missing_permission_iff
+#print axioms CnLaw.Semantics.DefenseMeeting.within_iff
+#print axioms CnLaw.Semantics.DefenseMeeting.over_iff
+#print axioms CnLaw.Semantics.DefenseMeeting.ordinary_boundaries

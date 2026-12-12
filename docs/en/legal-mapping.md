@@ -2272,3 +2272,24 @@ Corpus source: `corpus/civil_code_contracts.md` (Art. 591; actual location line 
 | Art. 591(2): reasonable mitigation costs borne by the breaching party, `Option Nat` fallback, and breacher-burden conservation | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **Scope boundaries:** The determination of what counts as appropriate measures, the proof and finding of causation between the omission and the expansion, the factual fixing of loss and expansion amounts, and the reasonableness and amount of mitigation costs remain external factual determinations not modeled here. Division of labor with the same-batch `UnforeseeableDamagesCap` (Art. 584 foreseeability cap): Art. 584 sets the ceiling of the breaching party's liability, and this module performs the mitigation split within that ceiling; the two are sequential and do not overlap. Division of labor with the existing `ContractTermination` (Arts. 563-566): termination-right formation and consequences are modeled elsewhere, while this module presupposes that a breach has occurred and does not model termination. Art. 592 (both parties in breach / victim fault) is likewise outside this module. Amounts are in fen; dates are natural-day ordinals; Art. 591 contains no period rule, the period convention follows `CivilTimeLimits.lean` (Art. 201 next-day start, closed interval), and the Arts. 200-204 end-day rules are parameterized there as a `Calendar` input with no overlap here.
+
+## When may defense lawyers verify evidence during a meeting? (`CnLaw/Semantics/DefenseMeeting.lean`)
+
+The model follows [Article 39(1)–(5) of the Criminal Procedure Law of the People's Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html), as amended for the third time on 26 October 2018 and [effective that day](https://www.spp.gov.cn/spp/zdgz/201810/t20181026_396789.shtml). It uses the national skeleton entry `cn_09_001#art39` and covers defense lawyers meeting suspects or defendants. Other defenders and correspondence are outside its scope.
+
+- **Evidence**. Starting on the day the case is transferred for review for prosecution, lawyers may verify relevant evidence with the suspect or defendant during a meeting. Before that day, paragraph 4's timing condition is unmet. Lawyers may still learn about the case and give legal advice. Meetings are free from monitoring. `evidence_boundary` assumes a forward sequence and excludes returns for supplementary investigation.
+- **Custody**. Lawyers need both their practicing certificate and proof from their law firm, plus a letter of authorization or an official legal aid letter or both. During investigation of crimes endangering national security or involving terrorist activities, meeting a detained suspect also requires the investigating authority's permission. A legal aid letter cannot replace it. The authority separately owes advance notice to the detention center.
+- **Scheduling cap**. `assess` reports missing papers first, then checks required permission. For a complete request, supply the externally determined number of whole seconds counted toward the cap. The model leaves the applicability of Article 105, the starting point and holiday adjustments to external assessment. In an ordinary case, 48 hours (172800 seconds) is within the cap. One second later and 49 hours are both over it. Staying within the cap alone does not establish promptness. The model leaves open how to count time awaiting papers or permission and excludes requests still awaiting arrangements.
+- **Residential surveillance**. Paragraph 5 incorporates paragraphs 1, 3 and 4. Use `needsPermission` and `mayVerifyEvidence` separately. The result from `assess` only excludes paragraph 2. It grants no exemption from approval. Approval by the executing authority under other provisions is outside scope.
+
+These proofs check rule boundaries and make no finding of a legislative defect.
+
+Proofs by paragraph
+
+| § | Lean |
+|---|---|
+| 1–5 | `article39_live` |
+| 2 | `complete_iff`, `aid_substitution`, `missing_papers_iff`, `within_iff`, `over_iff`, `ordinary_boundaries` |
+| 3 | `permission_iff`, `aid_still_needs_permission`, `missing_permission_iff` |
+| 4 | `evidence_boundary` |
+| 5 | `surveillance_excluded` |

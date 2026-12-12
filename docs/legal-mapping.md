@@ -2278,3 +2278,24 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
+
+## 辩护律师何时能在会见中核实证据？ (`CnLaw/Semantics/DefenseMeeting.lean`)
+
+依据[《中华人民共和国刑事诉讼法》第三十九条第一至五款](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)，采用 2018 年 10 月 26 日第三次修正、[同日施行](https://www.spp.gov.cn/spp/zdgz/201810/t20181026_396789.shtml)的文本。模型复用全国法骨架 `cn_09_001#art39`，只讨论辩护律师会见犯罪嫌疑人、被告人，不处理其他辩护人或通信。
+
+- **核实证据**。在会见中，自案件移送审查起诉当日起可以向犯罪嫌疑人、被告人核实有关证据。此前尚未达到第四款的时间条件，律师仍可了解案情、提供法律咨询。会见不被监听。`evidence_boundary` 采用通常单向流程，不判定退回补充侦查。
+- **在押会见**。律师执业证书和律师事务所证明均必需，委托书、法律援助公函至少持有一项。危害国家安全犯罪、恐怖活动犯罪案件，在侦查期间会见在押犯罪嫌疑人另须侦查机关许可。公函不能替代许可。侦查机关事先通知看守所的义务独立于律师材料。
+- **安排上限**。`assess` 先报材料不全，再查必要许可。仅对手续齐备的请求输入经外部核定计入第二款上限的整数秒数。模型不处理第一百零五条的适用、起算与节假日换算。普通案件在 48 小时（172800 秒）安排未超上限，再过 1 秒或到 49 小时均超限。未超限不能单独证明已及时安排。模型不判定补件或待许可期间如何计时，也不处理尚未安排的请求。
+- **监视居住**。第五款援引第一、三、四款。`needsPermission` 和 `mayVerifyEvidence` 仍分别判断许可与核实证据的条件。`assess` 仅返回第二款不适用，不能据此推断会见无需批准。其他条款下的执行机关审批另论。
+
+这些证明核对规则边界，不作漏洞认定。
+
+各款对应证明
+
+| § | Lean |
+|---|---|
+| 1–5 | `article39_live` |
+| 2 | `complete_iff`, `aid_substitution`, `missing_papers_iff`, `within_iff`, `over_iff`, `ordinary_boundaries` |
+| 3 | `permission_iff`, `aid_still_needs_permission`, `missing_permission_iff` |
+| 4 | `evidence_boundary` |
+| 5 | `surveillance_excluded` |
