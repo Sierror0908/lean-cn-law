@@ -12,10 +12,78 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from corpus_sources import verify_official_corpus
 from fetch_corpus import SPECS
-from retirement_appendices import CORPUS_ID, _Tables, _rows, lean_appendix_checks
+from retirement_appendices import (
+    AGE_COLUMNS, APPENDIX_START, CORPUS_ID, MINIMUM_COLUMNS, _Tables, _rows, _table_rows,
+    extract_appendices, lean_appendix_checks,
+)
 
 
 class RetirementAppendicesTests(unittest.TestCase):
+    def test_table_boundary_matters_even_when_normalized_appendix_matches_pin(self):
+        def table(rows):
+            return "<table>" + "".join(
+                "<tr>" + "".join(f"<td>{value}</td>" for value in row) + "</tr>" for row in rows
+            ) + "</table>"
+
+        # Recreate the seven-table layout offline from the pinned Markdown.
+        text = (ROOT / "corpus" / f"{CORPUS_ID}.md").read_text(encoding="utf-8")
+        html = '<div class="printArea"><table></table>'
+        for i, part in enumerate(text.split("## 附件")[1:], 1):
+            html += f"<p>附件{i}:</p><p>{part.splitlines()[2]}</p>"
+            if i == 4:
+                html += table([MINIMUM_COLUMNS, *_table_rows(part, MINIMUM_COLUMNS)])
+            else:
+                rows = _table_rows(part, AGE_COLUMNS)
+                paired = [a + b for a, b in zip(rows[::2], rows[1::2])]
+                size = len(paired) if i == 2 else len(paired) // 2
+                for start in range(0, len(paired), size):
+                    html += table([AGE_COLUMNS * 2, *paired[start:start + size]])
+        html += "</div>"
+        self.assertEqual(extract_appendices(html), text[text.index(APPENDIX_START):])
+
+        # Move the closing tag before the last row, preserving all cell values.
+        last = html.rindex("<tr>")
+        orphan = html[:last] + "</table>" + html[last:].replace("</table>", "")
+        with self.assertRaisesRegex(ValueError, "outside a retirement table"):
+            extract_appendices(orphan)
+
+    def test_adjacent_tables_and_optional_row_and_cell_end_tags(self):
+        parser = _Tables()
+        parser.feed('''<div class="printArea">
+            <table><thead><tr><th>甲<th>乙</thead>
+            <tbody><tr><td>一<td>二<tr><td>三<td>四</tbody></table>
+            <table><tr><td><div>五</div></td></tr></table></div>
+            <table><tr><td>旁栏</td></tr></table>''')
+        parser.close()
+        self.assertEqual([_rows(table) for table in parser.tables], [
+            [("甲", "乙"), ("一", "二"), ("三", "四")], [("五",)],
+        ])
+
+    def test_rejects_orphan_rows_and_cells_instead_of_reusing_previous_table(self):
+        for html in (
+            "<tr><td>甲</td></tr>",
+            "<table><tr><td>甲</td></tr></table><tr><td>乙</td></tr>",
+            "<table><td>甲</td></table>",
+            "<table><tr><td>甲</td></tr><td>乙</td></table>",
+            "<table><thead><tr><th>甲</thead><th>乙</th></table>",
+        ):
+            with self.subTest(html=html), self.assertRaisesRegex(ValueError, "outside"):
+                parser = _Tables()
+                parser.feed(f'<div class="printArea">{html}</div>')
+                parser.close()
+
+    def test_rejects_ambiguous_table_boundaries(self):
+        for html in (
+            "<table><tr><td>甲<table></table></td></tr></table></div>",
+            "<table><tr><th>甲</td></tr></table></div>",
+            "<table><tr><td>甲</td></tr></div>",
+            "<table><tr><td>甲",
+        ):
+            with self.subTest(html=html), self.assertRaisesRegex(ValueError, "retirement table"):
+                parser = _Tables()
+                parser.feed('<div class="printArea">' + html)
+                parser.close()
+
     def test_expands_rowspans_and_drops_only_layout_blanks(self):
         parser = _Tables()
         parser.feed('''<div><table><tr><td>旁栏</td></tr></table></div>

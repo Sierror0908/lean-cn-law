@@ -14,9 +14,10 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from corpus_checksums import read_verified_corpus
 from corpus_sources import BODY_MARKER, BODY_SEPARATOR, verify_official_corpus
 from court_sources import OfficialSource
-from fetch_corpus import CorpusSpec, SPECS
+from fetch_corpus import CorpusSpec, SPECS, fetch_markdown
 import verify
 
 
@@ -46,7 +47,11 @@ class OfficialCorpusTests(unittest.TestCase):
         self.specs = [self.current, self.old, self.mirror]
         self.manifest = {"corpora": [], "historical_editions": []}
         for spec in self.specs:
-            raw = b"# Fixture\n\n" + BODY_SEPARATOR + self.body
+            if spec.official_source:
+                with patch("fetch_corpus.fetch_official_text", return_value=self.body.decode("utf-8")):
+                    raw = fetch_markdown(spec, None)[0].encode("utf-8")
+            else:
+                raw = b"# Fixture\n\n" + BODY_SEPARATOR + self.body
             (self.root / "corpus" / spec.local_file).write_bytes(raw)
             entry = {
                 "id": spec.id, "local_file": f"corpus/{spec.local_file}",
@@ -74,6 +79,24 @@ class OfficialCorpusTests(unittest.TestCase):
         expected = sum(spec.official_source is not None or spec.pinned_source is not None for spec in SPECS)
         self.assertGreater(expected, 0)
         self.assertEqual(verify_official_corpus(ROOT, manifest), expected)
+
+    def test_rehashed_header_drift_is_rejected_for_current_and_historical_editions(self):
+        for group in ("corpora", "historical_editions"):
+            entry = self.manifest[group][0]
+            path = self.root / entry["local_file"]
+            original = path.read_bytes()
+            for field in ("title_zh", "source_url", "document_number", "amended_date", "effective_date"):
+                with self.subTest(group=group, field=field):
+                    changed = original.replace(entry[field].encode("utf-8"), b"changed", 1)
+                    self.assertNotEqual(changed, original)
+                    self.assertEqual(changed.partition(BODY_SEPARATOR)[2], self.body)
+                    path.write_bytes(changed)
+                    entry["sha256"] = hashlib.sha256(changed).hexdigest()
+                    read_verified_corpus(self.root, entry)
+                    with self.assertRaisesRegex(ValueError, f"{entry['id']}: official Markdown header"):
+                        self.check()
+            path.write_bytes(original)
+            entry["sha256"] = hashlib.sha256(original).hexdigest()
 
     def test_rehashed_body_drift_is_rejected_in_both_manifest_groups(self):
         for group in ("corpora", "historical_editions"):
@@ -136,7 +159,7 @@ class OfficialCorpusTests(unittest.TestCase):
 
     def test_raw_body_bytes_are_not_newline_normalized(self):
         path = self.root / "corpus/example.md"
-        path.write_bytes(b"# Fixture\n\n" + BODY_SEPARATOR + self.body.replace(b"\n", b"\r\n"))
+        path.write_bytes(path.read_bytes().replace(self.body, self.body.replace(b"\n", b"\r\n")))
         with self.assertRaisesRegex(ValueError, "pinned official body"):
             self.check()
 

@@ -162,6 +162,8 @@
           <li><a href="#sec-111">基本养老保险基金期货套保的用途和日终限额</a></li>
           <li><a href="#sec-112">企业年金理事会的职工代表席位</a></li>
           <li><a href="#sec-113">社保欠费的担保与法院执行申请</a></li>
+          <li><a href="#sec-114">预付式消费七日退款（议题 #1178）</a></li>
+          <li><a href="#sec-115">预付式消费解约结算（议题 #1135）</a></li>
       </ul>
     </aside>
 
@@ -234,6 +236,7 @@
 <ul><li><strong>法条忠实度</strong>。对照 2023 年修订文本第116条及第144–146条，核查同一减资议案、恰有一个类别的权利可能受影响及票权已核定的前提。两场会议分别以出席表决权为分母。已记录的零出席与缺少会议记录有不同结果。</li><li><strong>形式化与工程</strong>。用 Lean 独立证明共用门槛的重构对原第116条函数的所有输入保持等价。另用精确有理数比较生成并核验 1,369 组双会计票，361 组达标、600 组未达标、408 组资料不足或票数矛盾。六条新增定理均已登记，提交 <code>40c0581</code> 的全库审计覆盖 473 条公开定理。</li><li><strong>立法技术与双语站点</strong>。核对两场分别为 210/300 与 59/90、类别股会议恰好 60/90，以及错误合计为 269/390 的示例。两种语言的文档、演示输出及站点数字一致，第一期中英文研究报告与主干逐字节相同。三路独立审查均为 <code>VERDICT: CONVERGED</code>。</li></ul>
 <h3>第三阶段复核 · 第七天通知退货后，何时应当退款</h3>
 <p>独立复核覆盖四类法定除外、单次购买确认、必要查验和两个期限。另以寄件及签收次序颠倒的反例验证订单回放。 <code>VERDICT: CONVERGED</code>. <a href="https://github.com/lean-cn-law/lean-cn-law/issues/229" target="_blank" rel="noopener">#229</a></p>
+<p>审查指出原模型把通知和退款在末日的动作一律判为及时。本轮逐一核验截止前、恰在截止、截止后、时间缺证和休假日顺延，并核验默认勾选与逐单主动确认。 <a href="https://github.com/lean-cn-law/lean-cn-law/pull/259" target="_blank" rel="noopener">PR #259</a></p>
 <h2 id="sec-19">《民法典》第1121条第2款社区勘误</h2>
 <p><a href="https://github.com/YinkaiYu/lean-cn-law/issues/19" target="_blank" rel="noopener">反馈 #19</a> 指出，一期“先死亡”谓词忽略了另一方。<a href="https://github.com/YinkaiYu/lean-cn-law/pull/25" target="_blank" rel="noopener">PR #25</a> 保留原定理供重现误报，用新模型核对双方有无其他继承人的四种组合。双方均无时，该读法下的模型不作推定。三人事故算例验证“其他继承人”的两种范围会改变夫妻间的成对推定，遗产分配仍须补充事实。登记项 <code>a74b04053355</code> 保留编号，现行定性待复核，后续须核实未决分支的解释依据。<a href="../research/phase-1.html#findings">现行报告</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/faults.json" target="_blank" rel="noopener">发现登记</a></p>
 <h3>第三阶段复核 · 谁发起抵销决定通知如何生效</h3>
@@ -443,6 +446,10 @@
 <p>独立复核以精确分数逐一比对三类人数各为 0 至 30 时的 29,791 组组合，最低席位、双方代表要求和增聘一名外聘理事的临界条件均与模型一致。</p>
 <h2 id="sec-113">社保欠费的担保与法院执行申请</h2>
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/657" target="_blank" rel="noopener">议题 #657</a> 核对《社会保险法》第 63 条第 2、3 款。分别检验余额不足与未足额缴费且未担保，覆盖部分缴费、相差一分和事实不明。限于规则核验，不推断法院裁定。</p>
+<h2 id="sec-114">预付式消费七日退款（<a href="https://github.com/lean-cn-law/lean-cn-law/issues/1178" target="_blank" rel="noopener">议题 #1178</a>）</h2>
+<p>对照最高法法释〔2025〕4号第1、14、26、27条，分别核验订约时的两种既往来源、付款后的请求期限和优待约定。仅核验规则，不认定漏洞。</p>
+<h2 id="sec-115">预付式消费解约结算（<a href="https://github.com/lean-cn-law/lean-cn-law/issues/1135" target="_blank" rel="noopener">议题 #1135</a>）</h2>
+<p>法释〔2025〕4号第15条第1款、第18—20条。合同已解除时，分别核验折扣与赠额的本金折算及原价差额追收限制。第20条保护区间外不推定消费者应补款。第14条的请求资格由另一模块判断。</p>
     </article>
   </main>
 

@@ -139,12 +139,10 @@ def extract_json_object(raw: str) -> dict[str, Any]:
         return {}
 
 
-def clean_str_list(val: Any) -> list[str]:
-    if isinstance(val, list):
-        return [str(x).strip() for x in val if isinstance(x, (str, int, float)) and str(x).strip()]
-    if isinstance(val, str) and val.strip():
-        return [val.strip()]
-    return []
+def clean_str_list(val: str | list[str] | None) -> list[str]:
+    """Normalize whitespace after checking the entire field in validate_norm."""
+    values = [val] if isinstance(val, str) else val or []
+    return [item.strip() for item in values if item.strip()]
 
 
 def normalize_article_key(raw_art: Any) -> str | None:
@@ -245,6 +243,15 @@ def validate_norm(
     scope_s, ok_s = _optional_str(raw_norm, "scope", 120)
     if not (ok_w and ok_a and ok_s):
         return None, "invalid_qualifier"
+
+    # Dropping one malformed condition or exception can change the rule.
+    # Keep the legacy single-string form, but check every member before slicing.
+    for key in ("cond", "exc"):
+        value = raw_norm.get(key, [])
+        if isinstance(value, str):
+            continue
+        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+            return None, f"invalid_{key}"
 
     n_ptext = norm_ws(ptext)
     n_quote = norm_ws(quote)

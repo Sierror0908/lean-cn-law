@@ -140,13 +140,22 @@ def section(p):
     return f"Generated.{MODULE_NAMES[p.corpus]}.sec_{p.article}{suffix}"
 
 
-def owner_loc(p):
-    """Norm.Loc supports an article or paragraph. Keep the full path alongside it."""
-    path, idx = (str(p.path[0]), f"some {p.path[0] - 1}") if p.path else ("", "none")
-    return f"⟨{section(p)}, {literal(path)}, {idx}⟩"
+def owner_loc(p, index):
+    """Keep the printed paragraph label, but index Sec.subs in skeleton order."""
+    if not p.path:
+        return f'⟨{section(p)}, "", none⟩'
+    # Excerpts may start at a later printed number. Item and subitem paths
+    # stay intact in TextPosition and share their paragraph's Loc.
+    article = index.articles[p.corpus, p.article, p.suffix]
+    for slot, paragraph in enumerate(article.paragraphs):
+        if paragraph.para_no == p.path[0]:
+            return f'⟨{section(p)}, "{p.path[0]}", some {slot}⟩'
+    raise ValueError(f"Missing owner paragraph for {p}")
 
 
-def render_lean(result):
+def render_lean(result, index=None):
+    if index is None and result["accepted"]:
+        index = CorpusIndex()
     out = ["import CnLaw.Kernel.Norm", "import CnLaw.Semantics.Shared.LookupProvisionGenerated", "",
            "namespace CnLaw.OfflineNormBatch",
            "/-- A candidate with checked provenance; its legal interpretation is pending review.",
@@ -162,14 +171,14 @@ def render_lean(result):
         rule = [f"kind := .{row['kind']}"]
         rule.extend(f"{key} := {literal(row.get(key, ''))}" for key in (*TEXT_FIELDS, *QUALIFIERS))
         rule.extend(f"{key} := {lean_list(map(literal, row.get(key, [])))}" for key in ("cond", "exc"))
-        rule.append("refs := " + lean_list(owner_loc(p) for p in ps[1:]))
+        rule.append("refs := " + lean_list(owner_loc(p, index) for p in ps[1:]))
         out.extend([f"def {name} : Record := {{", "  rule := { " + ", ".join(rule) + " }",
                     "  source := " + lean_position(ps[0]),
                     "  targets := " + lean_list(lean_position(p) for p in ps[1:]),
                     f"  asOf := {day}"])
         out.extend(f"  {key} := {literal(row[key])}" for key in ("schema", "model", "prompt"))
         out.append("  externalFacts := " + lean_list(map(literal, row.get("external_facts", []))) + " }")
-        loc = owner_loc(ps[0])
+        loc = owner_loc(ps[0], index)
         out.append(f"example : (Coverage.mk {section(ps[0])} [⟨{loc}, [{name}.rule], true⟩] []).ok = true := by decide")
         for i, p in enumerate(ps):
             expr = name + ".source" if i == 0 else f"({name}.targets[{i-1}]'(by decide))"
@@ -192,7 +201,7 @@ def main():
     with args.input.open("rb") as source:
         result = compile_lines(source, index)
     if args.emit == "lean":
-        sys.stdout.write(render_lean(result))
+        sys.stdout.write(render_lean(result, index))
     else:
         print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
     return 1 if result["rejected"] else 0

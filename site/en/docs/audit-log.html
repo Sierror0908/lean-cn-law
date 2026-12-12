@@ -162,6 +162,8 @@
           <li><a href="#sec-111">Futures hedging by basic pension insurance funds</a></li>
           <li><a href="#sec-112">Employee seats on an enterprise annuity council</a></li>
           <li><a href="#sec-113">Security and applications for court enforcement of social insurance arrears</a></li>
+          <li><a href="#sec-114">Seven-day prepaid refunds (issue #1178)</a></li>
+          <li><a href="#sec-115">Settlement after termination of prepaid contracts (issue #1135)</a></li>
       </ul>
     </aside>
 
@@ -234,6 +236,7 @@
 <ul><li><strong>Statutory fidelity</strong>. The review checked Articles 116 and 144–146 of the 2023 revision. Both tallies concern the same reduction, the rights of exactly one class may be affected, and applicable voting weights have already been established. Each meeting uses its own voting rights present as its denominator. A recorded zero attendance and a missing tally produce distinct outcomes.</li><li><strong>Formalization and engineering</strong>. An independent Lean proof established that extracting the shared threshold preserves the original Article 116 function for all inputs. A separate exact rational comparison generated 1,369 pairs of meeting tallies. Both thresholds were met in 361 cases, 600 fell short and 408 had missing or inconsistent data. All six new theorems were registered in the repository-wide audit, which covered 473 public theorems at commit <code>40c0581</code>.</li><li><strong>Legislative drafting and bilingual site</strong>. The review checked the 210/300 general vote, the 59/90 and 60/90 class votes and the misleading pooled result of 269/390 against the executable example and both language editions. Both Phase-1 research reports match the main branch byte for byte. All three independent reviews returned <code>VERDICT: CONVERGED</code>.</li></ul>
 <h3>Stage III review · When the refund is due after notice on day seven</h3>
 <p>Review checked four statutory exclusions, per-order confirmation, necessary inspection and both clocks. A replay with seller receipt preceding dispatch was rejected. <code>VERDICT: CONVERGED</code>. <a href="https://github.com/lean-cn-law/lean-cn-law/issues/229" target="_blank" rel="noopener">#229</a></p>
+<p>Review identified both clocks treating every action on the last day as timely. The new regressions cover before, exactly at and after closing, missing time evidence, holiday extensions and preselected versus actively confirmed choices. <a href="https://github.com/lean-cn-law/lean-cn-law/pull/259" target="_blank" rel="noopener">PR #259</a></p>
 <h2 id="sec-19">Civil Code Article 1121(2) · correction following community review</h2>
 <p><a href="https://github.com/YinkaiYu/lean-cn-law/issues/19" target="_blank" rel="noopener">Issue #19</a> identified that the Phase 1 precedence predicate ignored the other person. <a href="https://github.com/YinkaiYu/lean-cn-law/pull/25" target="_blank" rel="noopener">PR #25</a> preserves the earlier theorem to reproduce the error and checks all four paired inputs in the revised model. If neither person has another heir, this textual reading produces no order. Other-heir scopes in a three-decedent family lead to different presumptions for the spouses; the example does not distribute their estates. Finding <code>a74b04053355</code> retains its ID and is under legal review. The next review concerns the interpretive basis for the unresolved branch. <a href="../research/phase-1.html#findings">Current report</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/faults.json" target="_blank" rel="noopener">Finding registry</a></p>
 <h3>Stage III review · Who initiated an insolvency set-off matters</h3>
@@ -443,6 +446,10 @@
 <p>An independent review used exact fractions to check all 29,791 combinations with each role count from 0 to 30. The minimum, the requirement for both sides to be represented and the boundary for adding one outside member agreed with the model.</p>
 <h2 id="sec-113">Security and applications for court enforcement of social insurance arrears</h2>
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/657" target="_blank" rel="noopener">Issue #657</a> checks Social Insurance Law Art. 63(2)–(3). Separate tests for an insufficient balance and for underpayment without security cover partial payment, a one-fen difference and unknown facts. This rule check makes no prediction about court decisions.</p>
+<h2 id="sec-114">Seven-day prepaid refunds (<a href="https://github.com/lean-cn-law/lean-cn-law/issues/1178" target="_blank" rel="noopener">issue #1178</a>)</h2>
+<p>Checked Articles 1, 14, 26 and 27 of SPC Fa Shi [2025] No. 4 for both sources of prior receipt at signing, the period from payment and more favourable terms. This rule check makes no defect finding.</p>
+<h2 id="sec-115">Settlement after termination of prepaid contracts (<a href="https://github.com/lean-cn-law/lean-cn-law/issues/1135" target="_blank" rel="noopener">issue #1135</a>)</h2>
+<p>Under SPC Fa Shi [2025] No. 4, Articles 15(1) and 18–20, we checked the principal balance and limits on recovery at original prices for discounts and bonus credit after termination. Outside Article 20’s protected range, the model leaves liability open. A separate module assesses eligibility under Article 14.</p>
     </article>
   </main>
 

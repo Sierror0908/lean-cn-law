@@ -1009,6 +1009,14 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/Social/WagePayment/Payday.lean) `sunday_payday` and `missing_day`.
 
+## Does an expired objection end a property claim?
+
+An objection is registered on day 100. With no deadline extension, filing on day 116 does not revive it. A civil title suit otherwise admissible must still be heard. Success under Article 2 requires proof both that the register is wrong and that the claimant currently holds the right.
+
+Suppose an unauthorized seller transfers a home on day 116 under a valid contract at a reasonable price, with no other barriers. A buyer who knew the registered holder was wrong on day 115 cannot acquire in good faith. A buyer who learns only on day 117 and was not grossly negligent at registration can. In the latter case the former owner may claim damages from the unauthorized seller. Proof that the buyer should have known of the lack of authority at registration establishes gross negligence even if actual knowledge is denied.
+
+The [paired cases](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Property/ObjectionRemedies.lean) do not decide whether arbitration preserves an objection or quantify damages.
+
 ## Does copyright change two years after delivery?
 
 An employee writes an ordinary manuscript as part of their duties. The organization prints it in a handbook. At 23 months after delivery, the author needs the organization's consent to license a third party to use it in the same way. With consent, the parties share the proceeds in agreed proportions. Once the two-year period has expired (input 24) and at 25 months, this restriction under Article 18(1) has ended. Copyright remains with the author. Other licensing conditions require separate review. For works under Article 18(2), the author retains attribution alone and expiry does not transfer the remaining rights to the author. [Rule check](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/EmploymentWork.lean)
@@ -1039,6 +1047,12 @@ The [proof](../../CnLaw/Semantics/Procedural/CivilProcedure/EnforcementObjection
 Count publication as day 0 and suppose payment is due on day 55. Day 60 is only five days after payment falls due. Without extensions, day 70 is the earliest expiry satisfying both limits. If the court sets day 75, a claim on day 71 is still within time. If it sets day 70, the claim is late. While proceedings remain open and before judgment, a valid claim by an interested party presenting the same bill still requires a ruling terminating proceedings and notice to the applicant and payer, even if the applicant has already timely requested judgment.
 
 The court must notify the claimant to produce the bill and the applicant to inspect it within a specified period. A mismatch requires a ruling rejecting that claim. Expiry alone does not invalidate the bill. If nobody claims or the claim is rejected, the applicant must request judgment within one month from expiry. Failure to apply in time ends proceedings. Invalidation requires judgment, and the applicant may demand payment from publication of the judgment. This analysis identifies procedural boundaries without alleging a legislative defect.
+
+## Can a mortgagee demand payment again after the insurer paid the mortgagor?
+
+Suppose property covered by a second-ranking mortgage is lost during the security period. The insurer pays the mortgagor in full at time 8. If it receives the mortgagee's demand for payment to the mortgagee only at time 9, the court rejects the claim for repeat payment. Receipt at time 7 triggers an exception if the insurer still pays the mortgagor. Whether the insurer must pay again then requires separate review. If both events are recorded at time 8, their order remains uncertain.
+
+In all three scenarios the mortgagee claims priority in the insurance proceeds at the original second rank. The law also permits a deposit of the proceeds before the debt falls due. [Security Interpretation, Article 42](https://www.court.gov.cn/zixun/xiangqing/282721.html) · [Model and proofs](../../CnLaw/Semantics/CivilCommercial/Property/MortgageProceeds.lean)
 
 ## Does a transfer restriction affect the contract and title in the same way?
 
@@ -1134,6 +1148,12 @@ An employer with a union satisfies Article 39 of the Labor Contract Law but omit
 
 Both cities initially have territorial jurisdiction over the same dispute. When the parties file separately in the two cities, Shanghai takes priority as the sole place of performance. For workplaces in multiple jurisdictions, the model compares when the workplace commissions accepted the case. A move alone leaves jurisdiction unchanged after lawful acceptance. [Beijing–Shanghai example](../../CnLaw/Semantics/Procedural/LaborArbitration/Jurisdiction.lean)
 
+## Must a case stay in Shanghai after arbitration there?
+
+The employer is based in Beijing and the worker works only in Shanghai. Separate arbitration applications in the two cities give Shanghai's commission jurisdiction. Suppose both parties can sue and challenge the same award in different competent primary courts in the two cities. If Beijing accepts first, Shanghai must transfer its case to Beijing. Even if both parties file on the same day, the order of acceptance still matters.
+
+If both sue in the same competent court, the court must consolidate the cases. If one party withdraws, the court continues to hear the other party's claims. [Labor Dispute Interpretation (I), Articles 3 and 4](../../corpus/labor_dispute_interp1.md#L45-L51)
+
 ## Can a worker seek review after the reassessment deadline?
 
 Suppose an injured worker applied for assessment, received the city committee’s finding on the day it was made, disputes it and believes the disability has changed. Under Articles 26 and 28 of the Regulation on Work Injury Insurance (State Council Order No. 586 revision, effective 1 January 2011), at 11 months the 15 days from receipt have elapsed and review is still premature. At 13 months the worker may seek review. The waiting period runs from issuance. Review does not reopen the original reassessment window.
@@ -1220,6 +1240,10 @@ Assume the revised regulations effective 1 July 2026 apply, only the amount is d
 
 No. Suppose a beneficiary allegedly concealed a person’s loss of eligibility, failed to give the required notice and continued to collect basic pension payments unlawfully. A verified real-name reporter requests notice on a first report identifying the subject and providing effective leads. Even if the competent authority reviews it on working day five, acceptance dates back to receipt. Counting from receipt, notice of the decision on working day ten is timely and on day eleven is late. If only jurisdiction is lacking, the authority must transfer the report to the competent human resources and social security authority and tell the real-name reporter where it went, even without a request. [Order 49, arts. 7(4), 21–22](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html) · [Rule check](../../CnLaw/Semantics/Social/SocialInsurance/FundReportIntake.lean)
 
+## Does an unnotified shareholder always get sixty days after learning of a resolution?
+
+Take the resolution as day 0. The shareholder first knew or should have known of it on day 320. In this example, the one-year period ends on day 365. A request for annulment on day 365 is in time. Day 366 is late even though just 46 days have elapsed since knowledge. Grounds for annulment require separate review. [Company Law Article 26](../../CnLaw/Semantics/CivilCommercial/Company/ResolutionRemedies.lean)
+
 ## Must a shareholder wait thirty days to bring a derivative suit?
 
 A shareholder has held exactly 1% of a company limited by shares for 180 consecutive days when its board of supervisors receives a proper written demand concerning a director whose unlawful conduct in office caused the company loss. The stake remains unchanged. The board neither refuses nor sues, and there is no emergency. After 29 full days the shareholder cannot yet sue on this basis in their own name for the company. After 30 full days without suit they can. Refusal ends the wait immediately. An eligible shareholder can skip the demand if the situation is urgent and delay would cause hard-to-remedy harm to the company. Urgency cannot cure deficient standing. [Lean proof](../../CnLaw/Semantics/CivilCommercial/Company/DerivativeSuit.lean)
@@ -1239,6 +1263,12 @@ Two defendants are tried together for a joint crime. All other conditions are me
 ## Can an applicant request review after learning which document the authority relied on?
 
 An applicant unaware at filing that an act relied on a county government normative document later considers the document unlawful. The applicant may request incidental review before the reconsideration decision is made. An authority lacking power must refer the matter to a competent administrative authority within seven working days from suspension. An authority with power cannot discharge its duty by referral even on the same day. Departmental rules instead follow the review procedures specified by laws and administrative regulations.
+
+## Does a timely hearing request mean everyone had enough notice?
+
+An authority proposes revoking a permit. If the party requests a hearing on the fifth working day after being informed of that right, the authority must organize one. A request on working day six falls outside this period. That alone does not prohibit a hearing.
+
+The party and all other required recipients learn the hearing time seven working days in advance. All but one receive the location at the same time. The last person learns the location only six working days ahead. Notice falls short. Giving that person the location seven working days ahead instead meets the notice condition in this example. [The two checks](../../CnLaw/Semantics/Administrative/AdministrativePenalty/Hearing.lean) count forward from notice of the right and backward from the hearing, respectively. Both exclude statutory holidays.
 
 ## Can an officer refuse to hear a defence after giving notice of a proposed 500 yuan fine?
 
@@ -1293,6 +1323,12 @@ Article 7(ii) of the [Measures for the Administration of Employment Subsidy Fund
 ## Can a training completion certificate support both subsidies?
 
 A registered unemployed urban resident who completes qualifying employment skills training can meet the certificate requirement in point 1 with a training completion certificate alone. Even after a first assessment pass in that trade, point 4 still requires an appropriate assessment certificate. Two prior vocational training subsidies leave room for one more. Three exhaust the personal limit. Each claim also requires checks for duplicate benefits for the same project and staffed establishment posts in government organs or public institutions. [Employment Subsidy Fund Measures, Articles 6(I), 9 and 10](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)
+
+## Must an interpreter stop working during reconsideration of recusal?
+
+A party gives reasons for seeking an interpreter's recusal. With no need for urgent measures, the interpreter must pause participation before the initial decision. The applicant challenges a rejection once upon receipt. The interpreter continues during reconsideration. The same decision cannot be challenged a second time through this procedure.
+
+Assume neither deadline shifts for holidays. For a request on day 0, the initial decision on day 3 is timely. If reconsideration is requested upon receipt on day 5, the court must decide by day 8. Day 9 is one day late. [Civil Procedure Law Articles 47–50 and 85](legal-mapping.md#participation-during-civil-recusal-requests-and-reconsideration)
 
 ## Can agreement bring RMB 200,000.01 within small claims?
 
@@ -1466,6 +1502,12 @@ In a separate example, two insurers cover the same property, interest and event.
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)
 - **Cross-provision conflicts and false positives.** A protective extension of an employment contract tests how a general rule interacts with its exception. A succession example reproduces a false positive caused by a missing assumption and verifies that the corrected model rules it out. [Reproducible examples](rule-pairs.md)
 
+## Does it matter who gives notice of set-off when A’s claim is time-barred?
+
+A and B owe each other ordinary debts, both due. Only A’s claim against B is time-barred. Assume that B has not agreed to perform after expiry and that all other requirements for set-off are met. If A gives notice and B properly raises the limitation defence, the court should uphold that defence. If B gives notice instead, the expired period concerns the debt B owes. The court should uphold B’s set-off.
+
+Now change just one fact. B owes damages for infringing the personal rights of A, a natural person. The court should reject set-off by B as the tortfeasor. [The model](../../CnLaw/Semantics/CivilCommercial/Contracts/SetoffDefences.lean) checks these two restrictions separately under Articles 57 and 58 of the SPC interpretation on the general provisions of the Contracts Book.
+
 ## Who initiated an insolvency set-off matters
 
 When a court dismisses the administrator’s action challenging a creditor-initiated set-off, it takes effect from receipt of the creditor’s notice. An administrator-initiated set-off requires a benefit to the debtor’s estate and has its own procedure. [Legal source](../../corpus/bankruptcy_interp2.md) · [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)
@@ -1532,9 +1574,23 @@ A covered Hong Kong, Macao or Taiwan resident works successively in A, B and C u
 
 After a court upholds subrogation, the debtor’s counterparty pays the creditor. If the two claims are CNY 80,000 and 50,000, receiving 30,000 leaves 50,000 and 20,000. Subsequent receipts count toward the same award. [Legal source](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)
 
+## Can a good-faith counterparty revoke the act after the ratification letter has been sent?
+
+A person with limited capacity for civil conduct performs an act that requires ratification by their legal representative. The counterparty acts in good faith, has made no demand for ratification and has not revoked the act. The representative has not refused ratification. A ratification letter is in transit and reaches the counterparty at time 12. The counterparty can still revoke by notice at time 11. That window closes at time 12 when ratification takes effect.
+
+No ratification is needed for a purely beneficial act, an act found appropriate to the person's capacity or one covered by prior consent. The [model](../../CnLaw/Semantics/CivilCommercial/GeneralProvisions/LimitedCapacityRatification.lean) distinguishes silence without a demand from uncertainty about when a ratification letter arrived. The latter calls for verification before deciding whether the window is open.
+
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## How much of the RMB 4,000 withheld after an installment sale ends can the buyer recover?
+
+The buyer agreed to pay the price in three installments over a year. The seller received RMB 6,000. The contract allowed the seller to retain payments upon termination. After lawful termination the seller withheld RMB 4,000. The buyer requested a refund of the entire excess. The assessed fee for using the item was RMB 1,200 and compensation for damage to it was RMB 300.
+
+Under [Article 28 of the SPC interpretation on sales contracts](https://cicc.court.gov.cn/html/1/218/62/84/12840.html), the court should uphold the claim for **RMB 4,000 − 1,200 − 300 = 2,500**. The calculation starts with the RMB 4,000 actually withheld. The other RMB 2,000 requires separate accounting.
+
+Withholding RMB 1,500 leaves no excess. At RMB 1,500.01 the refund is one fen. If the fee for use still awaits assessment, the calculation stops. The seller’s figure alone cannot establish the fee. [Model and examples](../../CnLaw/Semantics/CivilCommercial/Contracts/InstallmentRefund.lean) · [Issue #1462](https://github.com/lean-cn-law/lean-cn-law/issues/1462)
 
 ## Can a rehired pensioner keep paying for employee medical insurance individually?
 
@@ -1608,6 +1664,12 @@ A Shenzhen appellate court upheld a conviction for refusing to pay wages and gra
 
 The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Supreme People's Court Compensation Committee kept the award for loss of liberty and raised the mental-distress award to RMB 1.2 million. It applied the interpretation effective on 1 April 2021 and considered the conviction, detention and mental harm. The Lean replay checks the transition for the pending case, the grounds for exceeding the ordinary 50% benchmark, and the amount recorded in the decision as separate facts. [SPC case 1](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [Issue #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [Sources and model](legal-mapping.md#ordinary-benchmarks-and-exceptions-for-mental-distress-awards)
 
+## Does the first buyer to pay always have the better claim for delivery?
+
+Both sale contracts are valid, A and B both seek actual performance, and neither has received the item. For ordinary equipment, A pays first and can seek delivery. For a motor vehicle, A still pays first but B registers the transfer first. B can seek delivery.
+
+Now suppose the seller has already delivered the vehicle to A and then registers it to B. A can seek registration in A's name. See [Articles 6 and 7 of the sale contract interpretation](https://www.court.gov.cn/fabu/xiangqing/282621.html) and the [worked example](../../CnLaw/Semantics/CivilCommercial/Contracts/MultipleSales.lean) in `different_buyers`. If the order of receipt is unclear, the model cannot simply defer to registration.
+
 ## Must a refrigerator buyer sue within six months?
 
 Under Article 23(3) of the Consumer Rights Protection Law, the six-month test turns on the discovery date. A consumer receives a refrigerator from a trader for household use on 10 January 2025. The parties dispute an alleged defect. Assuming no extension, the period ends on 10 July. If the consumer discovers the problem on 20 May and sues on 20 August, the trader still bears the burden of proof concerning the defect. Discovery on 20 July falls outside the period. Article 23(3) then leaves the burden unallocated and creates no presumption that the refrigerator was sound. Limitation periods are a separate question.
@@ -1615,6 +1677,10 @@ Under Article 23(3) of the Consumer Rights Protection Law, the six-month test tu
 ## Consumer-fraud additional compensation (phase 3)
 
 Once Art. 55(1) applies, additional compensation is the greater of triple the price/service fee and RMB 500. Prices of RMB 166.66 and RMB 166.67 produce RMB 500 and RMB 500.01; the amount never decreases with price. Regulations Art. 49 limits its material-defect exception to claims based solely on that defect, with both unaffected quality and no misdirection, and separately excludes established abusive extraction/extortion. Special laws require a separate regime. Fraud, request and the statutory base are external determinations; missing evidence stays unresolved. Refunds are separate. This is rule verification, with no new defect finding or amendment proposal. [Scope, editions and proofs](legal-mapping.md#consumer-fraud-triple-additional-compensation-and-the-rmb-500-floor-phase-3).
+
+## What is the punitive damages ceiling for knowingly supplying a defective product or service?
+
+Suppose a business knowingly supplied something defective to a consumer and thereby caused serious harm to health. Under Article 55(2) of the Consumer Rights Protection Law, RMB 20,000 in assessed loss gives a punitive damages ceiling of RMB 40,000. RMB 40,000.01 exceeds it. If the harm is confirmed to fall below the statutory threshold, the provision is inapplicable. If knowledge or loss remains to be established, the model leaves the result open. [Lean examples](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/DefectPunitiveCap.lean)
 
 ## How should a below-average employee supervisor's wage arrears be treated in bankruptcy?
 
@@ -1717,9 +1783,21 @@ The model and its 17 public theorems are in [`LiabilityBoundaries.lean`](../../C
 
 ---
 
+## Pay RMB 800, get RMB 200 in bonus credit and use RMB 900. Is another RMB 100 due on termination?
+
+Assume a single-purpose salon card charged per visit, a terminated contract and no more favorable valuation agreement. Under Arts. 15(1) and 18–20 of the [interpretation on prepaid consumption](https://www.court.gov.cn/zixun/xiangqing/459321.html) (Fa Shi [2025] No. 4, effective 1 May 2025), a refund for trader reasons values the visits at 80% of RMB 900, or RMB 720, leaving RMB 80 in principal. For consumer reasons at original prices, no principal remains. In both cases RMB 720 falls within the RMB 800 paid, so the court denies the trader’s claim for another RMB 100. Even at exactly RMB 1,000 in visits, the promotional value equals the amount paid and the claim for another RMB 200 still fails.
+
+## Does taking the first class after signing defeat a seven-day refund claim?
+
+For a covered series of classes under [Article 14 of the prepaid consumption interpretation](https://www.court.gov.cn/zixun/xiangqing/459321.html), first receiving the same service after signing does not trigger the prior receipt exception. A claim for prepaid principal by the cutoff on day seven, counting from the day after payment, qualifies. If the consumer had already received the same service elsewhere when signing, the statutory seven-day rule alone gives no basis. Even then, an unconditional ten-day refund promise from payment covers day eight. Settlement is a separate question.
+
+---
+
 ## When the refund is due after notice on day seven
 
 Counting from the day after delivery, notice on day seven can be timely. After receiving accurate return information the consumer must promptly dispatch the goods. Receipt of the intact return starts the seller’s separate seven-day refund clock. The single-item cash example uses the amount actually paid. [Legal source](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [Interim Measures, Articles 10–13](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
+
+Each clock uses its own holiday adjustment and closing time. A preselected box does not establish an active choice by the consumer for this order. [Implementing Regulations, Article 19](https://app.www.gov.cn/govdata/gov/202403/19/513111/article.html)
 
 - **Annual corporate income tax reconciliation boundary.** The bounded model connects adjustments, loss offsets, tax relief, and prepayment credits. For example, the modeled full project-income exemption on line 25 requires sufficient positive income on line 24 and cannot create or increase a loss. See the [policy version, scope, and acceptance examples](../domestic-annual-tax-acceptance.md). This is a formalization of filing rules, not a finding of legislative defect or an individual tax determination.
 
@@ -1738,6 +1816,13 @@ For one confirmed full-price ordinary domestic goods transaction, with a qualify
 ### What if monthly small-scale sales exactly reach the VAT threshold?
 
 For confirmed monthly 2026–27 ordinary domestic goods sales with eligibility confirmed and no waiver, tax-exclusive monthly sales of RMB 99,999.99 are below the exemption threshold. At RMB 100,000 the 1% rate applies to the full qualifying base, yielding RMB 1,000. Unresolved evidence gives no decision; fractional fen are not rounded. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatMonthlySmallPolicy.lean)
+
+### VAT territorial nexus for goods, real estate and natural resources
+
+Goods located abroad with an unknown dispatch origin leave the nexus unresolved. A confirmed domestic origin establishes it. Confirmed absence of transport with goods abroad fails this test. None of these results alone determines liability. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatLocationNexus.lean)
+### VAT Law Article 5: three grounds for deemed taxable transactions
+
+An entity’s internal use of purchased goods for collective welfare does not meet item (1). A separately confirmed gratuitous transfer of purchased goods by the entity meets item (2). An individual acting outside the household business capacity does not meet item (2) by giving away goods but meets item (3) by transferring a financial product for free. An ordinary free service without a listed asset transfer matches none of the three. `some .noMatch` is limited to this inquiry: it does not establish exemption or non-taxability. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatDeemedTransaction.lean)
 
 ### VAT monthly and quarterly period and filing baseline
 
@@ -1799,9 +1884,21 @@ A participant withdrew personal pension funds while receiving minimum living ass
 
 Yes. If the presiding arbitrator proposes CNY 10,000 and both others propose CNY 20,000, the award is CNY 20,000. The dissent must be recorded even if the presiding arbitrator chooses to sign. If the last proposal changes to CNY 30,000, no majority remains and the award is CNY 10,000. [Rule verification and scope](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#split-opinions-in-a-three-member-labor-arbitration-tribunal)
 
+## Does a labor tribunal’s refusal on jurisdictional grounds take the case straight to court?
+
+Under Article 5 of [Labor Dispute Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html), the court first checks jurisdiction. If the tribunal had jurisdiction, the court directs the party to seek arbitration and sends the tribunal its opinion in writing. A continued refusal then requires the court to accept a fresh suit on the same matter. A different claim cannot rely on that refusal alone.
+
+Article 7 covers a written refusal for lack of party eligibility. If the court confirms the defect, it declines the suit or dismisses it by ruling if already accepted. That ruling leaves the merits of any wage claim undecided.
+
 ## Labor Arbitration Finality Uses a Per-Item Cap
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)
+
+## Can a party sue after a final ruling sets aside a labor award?
+
+An employer asks the intermediate court to set aside a final labor arbitration award. The collegiate panel may dispense with a hearing only after reviewing the file, investigating and questioning the parties, with no new facts, evidence or reasons and a panel determination that a hearing is unnecessary. New evidence alone requires a hearing.
+
+Both dismissal of the application and setting aside the award are final rulings. Only the latter gives each party 15 days from its own receipt of that ruling to sue over the original labor dispute. With no extension, day 15 is in time and day 16 is late. [The model](../../CnLaw/Semantics/Procedural/LaborArbitration/SetAsideReview.lean) distinguishes a suit over the dispute from an appeal against the ruling.
 
 ## When only some workers challenge a single award
 
@@ -1818,6 +1915,12 @@ Verification of existing rules. If the project owner's late disbursement caused 
 ## Ten years of combined work at height and underground in Shanghai
 
 Under Shanghai’s rule, 60 months working at height followed by 59 months underground total 119 months. Combining the periods leaves the worker one month short of the longer 120-month requirement for work at height. One more month underground satisfies the service condition. Other eligibility criteria require separate checks. [Provisions, proofs and scope](legal-mapping.md#combining-service-in-special-occupations-in-shanghai)
+
+## Does it matter who proposes ending the employment contract by agreement?
+
+A worker was previously ineligible for unemployment benefits with only 11 months of contributions. One further insured month after reemployment brings the total to 12. The worker has registered as unemployed and is seeking work. With other statutory grounds excluded, an agreed termination proposed by the employer qualifies for a new award. The same agreement proposed by the worker does not.
+
+Termination by the worker under Labor Contract Law Article 38 also counts as involuntary job loss. The retained 11 months count toward contributions and cannot be added again as months of benefits. [Implementing provisions, Articles 13 and 14](../../corpus/social_insurance_law_implementation.md#L53-L67)
 
 ## Who pays the medical insurance premium while unemployment benefits are being paid?
 
@@ -1874,6 +1977,10 @@ Yes. Under Article 24(3) of the Regulations on Social Insurance Administration, 
 ## Processing deadlines for maternity expenses and maternity allowance
 
 An agency receives two complete applications on the same day. One is for manual reimbursement of maternity medical expenses in special circumstances. The other is an insured individual’s maternity allowance claim. Under [Article 20(2)–(3)](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693), if both remain pending, neither is overdue during working day 10. Only the allowance claim is overdue on working days 11 through 30. Once working day 30 ends, both are overdue. This checks processing deadlines only. Eligibility and payment dates are separate questions.
+
+## Whose signature determines when a court settlement takes effect?
+
+A mediation statement requiring signed receipts takes effect on day 5 if one party signs for it on day 2 and the other on day 5. In another case, both parties agree on effectiveness upon signing or sealing. The court confirms the agreement and attaches it to the case file. Both parties and the adjudicators sign on day 2. The clerk completes the signatures on day 3, when the agreement takes effect. Refusing a statement issued later on request leaves that effect intact. Without the clerk's signature or seal, the second route remains incomplete. [Civil Procedure Law, Arts. 100–101](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [SPC Interpretation, Arts. 149 and 151](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)
 
 ## What happens when an objection succeeds on only one payment claim?
 
@@ -1975,6 +2082,12 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 When the court accepts a bankruptcy application, assume that one account of the debtor is already frozen as a civil preservation measure, an enforcement proceeding against the debtor’s property is pending and an ordinary arbitration concerning the debtor is underway. Under Articles 19 and 20 of the Enterprise Bankruptcy Law, the freeze must be lifted and both proceedings suspended. If the administrator takes over the debtor’s property the next day, arbitration continues. Enforcement remains suspended and takeover alone does not reinstate the freeze. The next day is illustrative. Appointment alone does not establish takeover.
 
 The same continuation rule covers pending civil actions concerning the debtor where no special rule applies. This check addresses legal duties. The actual release date and any separate grounds for reinstatement require further facts.
+
+## When is an incomplete license application accepted if the agency stays silent?
+
+A competent agency receives an incomplete application on working-day index 10. A single notice listing all required supplements on the fifth working day (index 15) is timely. The agency must accept once the applicant supplies everything requested. For another application still without any notice on the sixth working day (index 16), acceptance dates back to receipt at index 10. The licensing decision remains subject to review of the application.
+
+A timely notice omitting some required items is flagged as incomplete. Its effect on acceptance remains open. [Administrative Licensing Law Articles 32 and 82](legal-mapping.md#supplement-notices-and-the-date-of-acceptance-for-administrative-licensing)
 
 ## What happens after three years of suspended administrative enforcement?
 
@@ -2244,6 +2357,12 @@ Under [Company Law Article 163(2)](../../corpus/company_law.md#L939), splitting 
 
 Suppose a direct challenge is available and the authority gave no notice of the filing period. You knew the contents and the implementing authority on the day of the act. You learned of the filing period ten months later and had no reason to know it earlier. Six more months would take you to month 16, but the one-year cap comes first. Within the ordinary five-year limit, filing at 11 months is timely and at 13 months is late. This checks time alone and assumes no special period, excluded time, extension or holiday adjustment. [Rules and scope](legal-mapping.md#knowledge-and-outer-limits-for-direct-administrative-actions)
 
+## Is publication on day 31 late for both capital reduction and liquidation?
+
+Assume no holiday extensions. Publication on day 31 after the shareholders resolve to reduce capital misses the 30-day deadline for both an ordinary reduction and a qualifying reduction to cover losses. Publication on day 31 after the liquidation committee forms falls within its 60-day limit.
+
+In that liquidation, A receives notice on day 10 and has until day 40 to file a claim. B is confirmed to have received no notice, so the deadline runs from publication on day 31 to day 76. Both file on day 41. A is late and B is on time. If the only evidence is that notice was sent, the [model](../../CnLaw/Semantics/CivilCommercial/Company/CreditorNotice.lean) leaves timing unresolved. Whether a late filing can be accepted requires separate review.
+
 ## If the parent pays one more yuan, who can still omit a shareholder resolution?
 
 A parent owns 90% of a subsidiary and has net assets of CNY 10 million. Its articles of association allow the statutory shortcut. At a price of CNY 1 million for the absorption, both companies qualify. At CNY 1,000,001, only the subsidiary qualifies. Conversely, if the stake falls to 89% while the parent relationship and the CNY 1 million price remain unchanged, only the parent qualifies.
@@ -2275,6 +2394,12 @@ By `manager_only_band`, given those qualitative conditions and sufficient net as
 Two co-owners by shares agree to keep the property undivided for five years to preserve co-ownership. In year two, either may request partition if a serious reason makes it necessary. Even if the property is divisible, when division would reduce its value and the parties cannot agree on a method, they must divide the monetary equivalent or the proceeds of auction or sale. Without a serious reason, the restriction still binds the requesting party.
 
 `CoOwnershipPartition` verifies eligibility and the conditions for the statutory methods. The model imposes no fallback method while negotiations continue or once a method has been agreed. This example verifies existing rules and adds no defect entry.
+
+## Does collateral one fen below the claim make a payment avoidable?
+
+An enterprise already meeting the insolvency conditions pays one creditor 50 fen on a 100-fen claim one day before bankruptcy acceptance. If the enterprise's own collateral was worth 100 fen at payment, the administrator's Article 32 request fails. At 99 fen the collateral still covers the payment, but this security alone no longer bars avoidance.
+
+An ordinary direct payment with no other exception can be challenged successfully. The request still fails for a payment through arbitration without malicious collusion harming other creditors, or for a payment of wages. See [Articles 14–16 of Bankruptcy Interpretation II](https://www.court.gov.cn/fabu/xiangqing/282631.html) and the [worked example](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/PaymentAvoidance.lean) in `overlapping_exceptions`.
 
 ## Rule check — Does a bankruptcy compromise still need a court ruling after the vote?
 
@@ -2348,6 +2473,10 @@ Assume a local base rate of 2%. After depositing funds or submitting a bank guar
 ## Can one legal basis cover a second social insurance document automatically?
 
 Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)
+
+## Must a buyer first pursue a carrier that caused a product defect?
+
+If the carrier's fault caused a defect that injured someone, the injured person can claim against the seller or producer. A seller who pays can then seek recourse against the carrier. Danger alone can justify preventive relief. Even a prompt and effective recall after distribution leaves producers and sellers responsible for necessary expenses the injured person incurred because of the recall, down to one fen. See Civil Code Articles 1202–1206 and `carrier_fault`, `danger_only` and `prompt_recall` in [ProductDefect.lean](../../CnLaw/Semantics/CivilCommercial/Tort/ProductDefect.lean).
 
 ## Does a sufficient account balance count as payment of social insurance contributions?
 

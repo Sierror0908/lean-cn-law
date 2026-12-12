@@ -40,6 +40,19 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.jurisdiction_stable
 #print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.beijing_shanghai
 
+-- 劳动争议解释（一）第3、4条。
+#print axioms CnLaw.Semantics.LaborCourtVenue.provisions_pinned
+#print axioms CnLaw.Semantics.LaborCourtVenue.ordinary_venues
+#print axioms CnLaw.Semantics.LaborCourtVenue.uncovered
+#print axioms CnLaw.Semantics.LaborCourtVenue.same_court
+#print axioms CnLaw.Semantics.LaborCourtVenue.unclear_iff
+#print axioms CnLaw.Semantics.LaborCourtVenue.one_withdraws
+#print axioms CnLaw.Semantics.LaborCourtVenue.earlier_acceptance
+#print axioms CnLaw.Semantics.LaborCourtVenue.time_pending_iff
+#print axioms CnLaw.Semantics.LaborCourtVenue.swap
+#print axioms CnLaw.Semantics.LaborCourtVenue.transfer_only_between_distinct_courts
+#print axioms CnLaw.Semantics.LaborCourtVenue.different_stage_priorities
+
 -- Work injury administrative cases, Article 3(1)(1).
 #print axioms CnLaw.Semantics.WorkInjuryMultipleEmployers.source_exists
 #print axioms CnLaw.Semantics.WorkInjuryMultipleEmployers.responsible_iff
@@ -818,6 +831,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.UnemploymentBenefitDuration.target_provisions_pinned
 #print axioms CnLaw.Semantics.UnemploymentBenefitDuration.acceptance_examples
 
+-- 失业保险非自愿中断就业与缴费留存。
+#print axioms CnLaw.Semantics.UnemploymentContributions.provisions_pinned
+#print axioms CnLaw.Semantics.UnemploymentContributions.mutual_proposal
+#print axioms CnLaw.Semantics.UnemploymentContributions.unresolved_reason_iff
+#print axioms CnLaw.Semantics.UnemploymentContributions.worker_termination
+#print axioms CnLaw.Semantics.UnemploymentContributions.excluded_iff
+#print axioms CnLaw.Semantics.UnemploymentContributions.prior_paths
+#print axioms CnLaw.Semantics.UnemploymentContributions.eligible_iff
+#print axioms CnLaw.Semantics.UnemploymentContributions.ineligible_iff
+#print axioms CnLaw.Semantics.UnemploymentContributions.unresolved_credit
+#print axioms CnLaw.Semantics.UnemploymentContributions.retained_threshold
+#print axioms CnLaw.Semantics.UnemploymentContributions.threshold_crossing
+#print axioms CnLaw.Semantics.UnemploymentContributions.no_double_count
+
 #print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_tiers
 #print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_monotone
 #print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_max_iff
@@ -1170,6 +1197,18 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LaborAwardRemedies.asymmetric_interval_iff
 #print axioms CnLaw.Semantics.LaborAwardRemedies.day_twenty
 #print axioms CnLaw.Semantics.LaborAwardRemedies.new_suit_window
+-- 劳动仲裁终局裁决的撤销审查，调解仲裁法第 49 条、解释（一）第 22、23 条。
+#print axioms CnLaw.Semantics.LaborSetAsideReview.sources_exist
+#print axioms CnLaw.Semantics.LaborSetAsideReview.no_hearing_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.panel_always_required
+#print axioms CnLaw.Semantics.LaborSetAsideReview.new_material_requires_hearing
+#print axioms CnLaw.Semantics.LaborSetAsideReview.verified_ground_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.hearing_and_merits
+#print axioms CnLaw.Semantics.LaborSetAsideReview.final_rulings_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.new_suit_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.expired_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.ruling_boundary
+
 #print axioms CnLaw.Semantics.LaborArbitrationAttendance.withdrawal_iff
 #print axioms CnLaw.Semantics.LaborArbitrationAttendance.default_iff
 #print axioms CnLaw.Semantics.LaborArbitrationAttendance.notice_bar
@@ -1237,6 +1276,16 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LaborAwardEnforcement.termination_iff
 #print axioms CnLaw.Semantics.LaborAwardEnforcement.defenseBarred_iff
 #print axioms CnLaw.Semantics.LaborAwardEnforcement.withdrawal_vs_rejection
+
+#print axioms CnLaw.Semantics.LaborRefusal.initial_instructions
+#print axioms CnLaw.Semantics.LaborRefusal.acceptance_iff
+#print axioms CnLaw.Semantics.LaborRefusal.later_review_iff
+#print axioms CnLaw.Semantics.LaborRefusal.unknown_competence
+#print axioms CnLaw.Semantics.LaborRefusal.classification_iff
+#print axioms CnLaw.Semantics.LaborRefusal.party_iff
+#print axioms CnLaw.Semantics.LaborRefusal.award_iff
+#print axioms CnLaw.Semantics.LaborRefusal.award_review_iff
+#print axioms CnLaw.Semantics.LaborRefusal.refused_vs_arbitrated
 
 #print axioms CnLaw.Semantics.LaborDispute.education_service_outside_scope_all
 #print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
@@ -1790,6 +1839,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CompulsoryMedical.release_iff
 #print axioms CnLaw.Semantics.CompulsoryMedical.assessment_only_triggers_report
 
+-- 民法典第390条与担保制度解释第42条第1、2款
+#print axioms CnLaw.Semantics.MortgageProceeds.sources
+#print axioms CnLaw.Semantics.MortgageProceeds.excluded_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.rank_preserved
+#print axioms CnLaw.Semantics.MortgageProceeds.deposit_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.exception_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.prior_payment_bar_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.no_payment_iff
+#print axioms CnLaw.Semantics.MortgageProceeds.paid_too_early
+#print axioms CnLaw.Semantics.MortgageProceeds.timing_unresolved
+#print axioms CnLaw.Semantics.MortgageProceeds.missing_evidence
+#print axioms CnLaw.Semantics.MortgageProceeds.receipt_boundary
+#print axioms CnLaw.Semantics.MortgageProceeds.insurance_example
+
 -- 民法典第406条与担保制度解释第43条
 #print axioms CnLaw.Semantics.MortgageTransfer.source_paragraphs_live
 #print axioms CnLaw.Semantics.MortgageTransfer.outside_iff
@@ -2054,12 +2117,15 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.OnlineReturns.four_statutory_exclusions
 #print axioms CnLaw.Semantics.OnlineReturns.generic_terms_do_not_exclude
 #print axioms CnLaw.Semantics.OnlineReturns.per_order_confirmation
+#print axioms CnLaw.Semantics.OnlineReturns.default_does_not_confirm
 #print axioms CnLaw.Semantics.OnlineReturns.inspection_preserves_eligibility
 #print axioms CnLaw.Semantics.OnlineReturns.seventh_and_eighth
 #print axioms CnLaw.Semantics.OnlineReturns.missing_calendar
+#print axioms CnLaw.Semantics.OnlineReturns.adjusted_last_day
 #print axioms CnLaw.Semantics.OnlineReturns.no_seller_receipt
 #print axioms CnLaw.Semantics.OnlineReturns.refund_price_clock_and_freight
 #print axioms CnLaw.Semantics.OnlineReturns.two_clocks_example
+#print axioms CnLaw.Semantics.OnlineReturns.holiday_and_independent_clocks
 
 #print axioms CnLaw.Semantics.PortraitLicence.fixed_term_iff
 #print axioms CnLaw.Semantics.PortraitLicence.indefinite_either_party
@@ -2376,6 +2442,31 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ConsumerDefect.cutoff
 #print axioms CnLaw.Semantics.ConsumerDefect.crossing_iff
 
+-- Prepaid consumption, Fa Shi [2025] No. 4, Arts. 15 and 18–20.
+#print axioms CnLaw.Semantics.PrepaidSettlement.scale_pos
+#print axioms CnLaw.Semantics.PrepaidSettlement.agreement_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.consumer_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.market_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.discount_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.credit_refund
+#print axioms CnLaw.Semantics.PrepaidSettlement.denial_iff
+#print axioms CnLaw.Semantics.PrepaidSettlement.undecided_iff
+#print axioms CnLaw.Semantics.PrepaidSettlement.discount_denial
+#print axioms CnLaw.Semantics.PrepaidSettlement.credit_denial
+#print axioms CnLaw.Semantics.PrepaidSettlement.credit_endpoint
+
+-- SPC prepaid consumption interpretation, Article 14.
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.scope_iff
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.invalid_iff
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.swap_sources
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.later_first_receipt
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.valid_cases
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.statutory_iff
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.better_term
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.seventh_day
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.other_operator_before
+#print axioms CnLaw.Semantics.PrepaidRefundEligibility.eighth_day
+
 -- Consumer Rights Protection Law Art. 55(1), Regulations Art. 49 (phase 3).
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_floor
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_triple_lower_bound
@@ -2396,6 +2487,14 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ConsumerFraud.evaluate_no_fraud
 #print axioms CnLaw.Semantics.ConsumerFraud.evaluate_not_requested
 #print axioms CnLaw.Semantics.ConsumerFraud.acceptance_examples
+
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.sources_exist
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.inapplicable_iff
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.unresolved_iff
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.cap_iff
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.zero_loss_cap
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.inclusive_boundary
+#print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.acceptance_example
 #print axioms CnLaw.Generated.consumer_protection_law_numbering_ok
 #print axioms CnLaw.Generated.consumer_protection_law_increasing_ok
 #print axioms CnLaw.Generated.administrative_penalty_law_numbering_ok
@@ -2539,6 +2638,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.VatInputCredit.accepted_matches_form
 #print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_eq
 #print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_rejects
+
+#print axioms CnLaw.Semantics.VatLocationNexus.missing_year
+#print axioms CnLaw.Semantics.VatLocationNexus.prior_year
+#print axioms CnLaw.Semantics.VatLocationNexus.unsupported_refused
+#print axioms CnLaw.Semantics.VatLocationNexus.goods_refused_iff
+#print axioms CnLaw.Semantics.VatLocationNexus.goods_met_iff
+#print axioms CnLaw.Semantics.VatLocationNexus.goods_not_met_iff
+#print axioms CnLaw.Semantics.VatLocationNexus.goods_unresolved_iff
+#print axioms CnLaw.Semantics.VatLocationNexus.situs_only
+#print axioms CnLaw.Semantics.VatDeemedTransaction.refused_iff
+#print axioms CnLaw.Semantics.VatDeemedTransaction.item_one_iff
+#print axioms CnLaw.Semantics.VatDeemedTransaction.item_two_iff
+#print axioms CnLaw.Semantics.VatDeemedTransaction.item_three_iff
+#print axioms CnLaw.Semantics.VatDeemedTransaction.free_service
+#print axioms CnLaw.Semantics.VatDeemedTransaction.no_match_iff
 
 #print axioms CnLaw.Semantics.VatFilingBaseline.invalid_refused
 #print axioms CnLaw.Semantics.VatFilingBaseline.unknown_refused
@@ -2880,6 +2994,16 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 
 -- 《民法典》第 220、221、311 条及《物权编解释（一）》第 4、5、14、15、20 条异议/预告登记与善意取得阻断
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art220_objection_15day_cliff_concrete
+#print axioms CnLaw.Semantics.ObjectionRemedies.late_filing_no_revival
+#print axioms CnLaw.Semantics.ObjectionRemedies.expiry_does_not_bar_review
+#print axioms CnLaw.Semantics.ObjectionRemedies.support_route_iff
+#print axioms CnLaw.Semantics.ObjectionRemedies.joinder_iff
+#print axioms CnLaw.Semantics.ObjectionRemedies.acquisition_iff
+#print axioms CnLaw.Semantics.ObjectionRemedies.existing_bar_preserved
+#print axioms CnLaw.Semantics.ObjectionRemedies.knowledge_cutoff
+#print axioms CnLaw.Semantics.ObjectionRemedies.other_right_or_negligence_blocks
+#print axioms CnLaw.Semantics.ObjectionRemedies.late_claim_transfer_iff
+#print axioms CnLaw.Semantics.ObjectionRemedies.day_sixteen_comparison
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art221_prenotice_90day_cliff_concrete
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art15_valid_objection_blocks_bona_fide
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art221_valid_prenotice_unconsented_blocks_both
@@ -3643,6 +3767,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PaymentOrderClaims.empty
 #print axioms CnLaw.Semantics.PaymentOrderClaims.two_claims
 
+-- 核验法院调解书最后签收与协议签章生效的分流
+#print axioms CnLaw.Semantics.CourtMediation.sources_live
+#print axioms CnLaw.Semantics.CourtMediation.both_missing_iff
+#print axioms CnLaw.Semantics.CourtMediation.parties_symmetric
+#print axioms CnLaw.Semantics.CourtMediation.both_by
+#print axioms CnLaw.Semantics.CourtMediation.all_four
+#print axioms CnLaw.Semantics.CourtMediation.missing_mark
+#print axioms CnLaw.Semantics.CourtMediation.must_judge
+#print axioms CnLaw.Semantics.CourtMediation.last_receipt
+#print axioms CnLaw.Semantics.CourtMediation.pending_receipt
+#print axioms CnLaw.Semantics.CourtMediation.omitted_iff
+#print axioms CnLaw.Semantics.CourtMediation.agreed_iff
+#print axioms CnLaw.Semantics.CourtMediation.later_refusal
+#print axioms CnLaw.Semantics.CourtMediation.annex_difference
+#print axioms CnLaw.Semantics.CourtMediation.example_dates
+
 -- Integrated from PR #381
 #print axioms CnLaw.Generated.women_workers_protection_numbering_ok
 #print axioms CnLaw.Generated.women_workers_protection_increasing_ok
@@ -3733,6 +3873,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.GuangdongAcutePoisoning.countyCanteen
 #print axioms CnLaw.Semantics.GuangdongAcutePoisoning.outpatientOnly
 
+-- 行政处罚法第 63 条第 1 款、第 64 条第（一）（二）项及第 85 条。
+#print axioms CnLaw.Semantics.PenaltyHearing.sources_exist
+#print axioms CnLaw.Semantics.PenaltyHearing.inform_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.combined_penalties
+#print axioms CnLaw.Semantics.PenaltyHearing.other_grounds
+#print axioms CnLaw.Semantics.PenaltyHearing.before_request
+#print axioms CnLaw.Semantics.PenaltyHearing.outside_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.organize_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.late_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.timely_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.notices_iff
+#print axioms CnLaw.Semantics.PenaltyHearing.missing_blocks
+#print axioms CnLaw.Semantics.PenaltyHearing.shortfall
+#print axioms CnLaw.Semantics.PenaltyHearing.two_deadlines
+#print axioms CnLaw.Semantics.PenaltyHearing.notice_boundary
+
 -- Administrative Penalty Law, Articles 44, 45 and 62.
 #print axioms CnLaw.Semantics.AdministrativePenaltyDefence.sources_exist
 #print axioms CnLaw.Semantics.AdministrativePenaltyDefence.notice_complete_iff
@@ -3767,6 +3923,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.track_predicates_disjoint
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.conclude_mutually_exclusive
 
+-- 买卖合同司法解释第6、7条，普通与特殊动产的多重买卖。
+#print axioms CnLaw.Semantics.MultipleSales.neither_iff
+#print axioms CnLaw.Semantics.MultipleSales.strict_priority
+#print axioms CnLaw.Semantics.MultipleSales.missing_order
+#print axioms CnLaw.Semantics.MultipleSales.outside_iff
+#print axioms CnLaw.Semantics.MultipleSales.delivery_iff
+#print axioms CnLaw.Semantics.MultipleSales.receipt_controls
+#print axioms CnLaw.Semantics.MultipleSales.delivery_order_unresolved
+#print axioms CnLaw.Semantics.MultipleSales.competing_priorities
+#print axioms CnLaw.Semantics.MultipleSales.second_order_unresolved
+#print axioms CnLaw.Semantics.MultipleSales.contract_fallback
+#print axioms CnLaw.Semantics.MultipleSales.no_contract_priority
+#print axioms CnLaw.Semantics.MultipleSales.tie_stops
+#print axioms CnLaw.Semantics.MultipleSales.irrelevant_facts
+#print axioms CnLaw.Semantics.MultipleSales.different_buyers
+
 -- 《民法典》合同编买卖章分期付款买卖五分之一解除悬崖、催告规则与双选择权（第 634 条）
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_one_fifth_cliff_boundary_concrete
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_grace_period_boundary_concrete
@@ -3784,6 +3956,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_use_fee_claim_passthrough
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_acceleration_keeps_contract_alive
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_dual_remedy_mutually_exclusive
+
+-- 分期买卖解除后的超扣价金返还（民法典第634条、买卖合同解释第27、28条）
+#print axioms CnLaw.Semantics.InstallmentRefund.invalid_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.outside_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.pending_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.no_excess_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_iff
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_accounting
+#print axioms CnLaw.Semantics.InstallmentRefund.installments_boundary
+#print axioms CnLaw.Semantics.InstallmentRefund.one_fen_boundary
+#print axioms CnLaw.Semantics.InstallmentRefund.zero_charges
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_minimum
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_increases
+#print axioms CnLaw.Semantics.InstallmentRefund.refund_example
 
 -- 《民法典》合同编提存成立、通知义务、风险负担与领取权五年悬崖（第 570–574 条）
 #print axioms CnLaw.Semantics.PerformanceDeposit.art570_five_scenarios_all_branches_concrete
@@ -3821,6 +4007,18 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.StatutoryOffset.art569_consensual_offset_iff
 #print axioms CnLaw.Semantics.StatutoryOffset.art569_no_consensus_no_offset
 #print axioms CnLaw.Semantics.StatutoryOffset.art569_different_kind_consensus_enables
+
+-- 《民法典》第 192、193、568 条与合同编通则解释第 57、58 条，抵销方向与抗辩
+#print axioms CnLaw.Semantics.SetoffDefences.protected_iff
+#print axioms CnLaw.Semantics.SetoffDefences.limitation_iff
+#print axioms CnLaw.Semantics.SetoffDefences.passes_iff
+#print axioms CnLaw.Semantics.SetoffDefences.other_party
+#print axioms CnLaw.Semantics.SetoffDefences.no_plea
+#print axioms CnLaw.Semantics.SetoffDefences.post_expiry_agreement
+#print axioms CnLaw.Semantics.SetoffDefences.reverse_notice
+#print axioms CnLaw.Semantics.SetoffDefences.protected_debt_blocks
+#print axioms CnLaw.Semantics.SetoffDefences.preserves_base
+#print axioms CnLaw.Semantics.SetoffDefences.direction_examples
 
 -- National 300-Statute Semantic Sweep Verified Discoveries (10 dual-model CONFIRMED_HIGH discoveries, 27 theorems)
 #print axioms CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_all_four_refs_shifted
@@ -4029,6 +4227,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
 
+-- 《民法典》第 137、145 条与总则编解释第 5、29 条，追认前的善意撤销权
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.sources
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.no_ratification_needed
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.may_revoke_iff
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.needs_review_iff
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.no_demand_silence
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.effective_boundary
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.paper_arrival
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.conversation_knowledge
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.data_agreement
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.designated_entry
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.undesignated_knowledge
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.missing_time
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.examples
+
 -- 《民法典》总则编无权代理的三十日催告期、追认前善意撤销与赔偿上限（第 171 条）
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.effectiveAgainstPrincipal_eq_timely
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_three_defects_all_unauthorized_concrete
@@ -4149,6 +4362,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CompanyFormation.credit_exact
 #print axioms CnLaw.Semantics.CompanyFormation.shared_balance
 #print axioms CnLaw.Semantics.CompanyFormation.formation_example
+
+-- 行政许可法第 32、82 条。受理、补正与工作日期限。
+#print axioms CnLaw.Semantics.LicenseIntake.initial_routes
+#print axioms CnLaw.Semantics.LicenseIntake.on_site_and_next
+#print axioms CnLaw.Semantics.LicenseIntake.ready_acceptance
+#print axioms CnLaw.Semantics.LicenseIntake.invalid_iff
+#print axioms CnLaw.Semantics.LicenseIntake.submission_order
+#print axioms CnLaw.Semantics.LicenseIntake.acceptance_origin
+#print axioms CnLaw.Semantics.LicenseIntake.silence_iff
+#print axioms CnLaw.Semantics.LicenseIntake.notice_due_iff
+#print axioms CnLaw.Semantics.LicenseIntake.uncertain
+#print axioms CnLaw.Semantics.LicenseIntake.incomplete_effect_unresolved
+#print axioms CnLaw.Semantics.LicenseIntake.awaiting_iff
+#print axioms CnLaw.Semantics.LicenseIntake.supplied_iff
+#print axioms CnLaw.Semantics.LicenseIntake.late_notice_preserves_origin
+#print axioms CnLaw.Semantics.LicenseIntake.fifth_and_sixth
 
 -- 行政强制法第39、40条
 #print axioms CnLaw.Semantics.EnforcementSuspension.stay_iff
@@ -4639,6 +4868,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.BeijingFundReward.overlap_distinct_iff
 #print axioms CnLaw.Semantics.BeijingFundReward.cumulative
 #print axioms CnLaw.Semantics.BeijingFundReward.crossing
+
+-- Company Law, Articles 25–28.
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.unformed_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.article25_independent
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.procedural_exception
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.no_procedural_breach
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.premature
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.notified_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.notified_cutoff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.omitted_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.invalid_dates
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.missing_knowledge
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.annual_cutoff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.cancellation_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ResolutionRemedies.protection_iff
 
 -- Company Law, Articles 188–189
 #print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.liability_iff
@@ -5216,6 +5460,23 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.FundReportClock.due_and_late
 #print axioms CnLaw.Semantics.FundReportClock.fifteen_left
 
+-- 民事诉讼法第 47–50、85 条。当事人申请回避与复议。
+#print axioms CnLaw.Semantics.CivilRecusal.filing_iff
+#print axioms CnLaw.Semantics.CivilRecusal.late_discovery
+#print axioms CnLaw.Semantics.CivilRecusal.authority_split
+#print axioms CnLaw.Semantics.CivilRecusal.reconsider_iff
+#print axioms CnLaw.Semantics.CivilRecusal.suspend_iff
+#print axioms CnLaw.Semantics.CivilRecusal.urgent_only
+#print axioms CnLaw.Semantics.CivilRecusal.review_continues_iff
+#print axioms CnLaw.Semantics.CivilRecusal.no_repeat
+#print axioms CnLaw.Semantics.CivilRecusal.reversed_iff
+#print axioms CnLaw.Semantics.CivilRecusal.timely_iff
+#print axioms CnLaw.Semantics.CivilRecusal.late_iff
+#print axioms CnLaw.Semantics.CivilRecusal.due_date
+#print axioms CnLaw.Semantics.CivilRecusal.review_before_rejection
+#print axioms CnLaw.Semantics.CivilRecusal.both_timely
+#print axioms CnLaw.Semantics.CivilRecusal.independent_clocks
+
 -- 民事诉讼法第 165、166、169 条及民诉法解释的小额诉讼规则
 #print axioms CnLaw.Semantics.SmallClaims.published_first
 #print axioms CnLaw.Semantics.SmallClaims.fallback
@@ -5309,6 +5570,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.DirectAdminFiling.outer_bar
 #print axioms CnLaw.Semantics.DirectAdminFiling.knowledge_too_late
 #print axioms CnLaw.Semantics.DirectAdminFiling.outer_binds
+
+-- 公司法第 224、225、235 条，减资和清算的债权人通知、公告与行权期间
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.sources
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.notice_excluded_iff
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.notice_ten_days
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.publication_timely_iff
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.publication_gap
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.reduction_exception
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.receipt_controls
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.receipt_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.publication_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.missing_evidence
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.receipt_unresolved_iff
+#print axioms CnLaw.Semantics.CompanyLaw.CreditorNotice.two_clocks
 
 -- 公司法第218–220条 母子公司吸收合并
 #print axioms CnLaw.Semantics.CompanyLaw.Absorption.recombine
@@ -5408,6 +5683,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LostBillNotice.no_automatic_judgment
 #print axioms CnLaw.Semantics.LostBillNotice.request_window
 #print axioms CnLaw.Semantics.LostBillNotice.day71
+
+-- 企业破产法第2、32条及破产法规定（二）第9、10、14至16条，个别清偿撤销。
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.invalid_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.missing_facts
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.missing_window
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.insolvent_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.support_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.window_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.security_threshold
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.one_fen
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.proceeding_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.protected_purpose
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.partial_payment
+#print axioms CnLaw.Semantics.Bankruptcy.PaymentAvoidance.overlapping_exceptions
 
 -- Enterprise Bankruptcy Law, Arts. 59, 61(1)(7), 97–99.
 #print axioms CnLaw.Semantics.Bankruptcy.Compromise.total_eq_unsecured
@@ -6452,6 +6741,24 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.MedicalThreeImmunities.art1224_unspecified_loss_preserved_none
 #print axioms CnLaw.Semantics.MedicalThreeImmunities.art1222_art1224_immunity_boundaries_concrete
 #print axioms CnLaw.Semantics.MedicalThreeImmunities.art1222_presumed_fault_and_none_concrete
+
+-- ProductDefect
+#print axioms CnLaw.Semantics.ProductDefect.source_paragraphs_live
+#print axioms CnLaw.Semantics.ProductDefect.compensation_iff
+#print axioms CnLaw.Semantics.ProductDefect.both_targets
+#print axioms CnLaw.Semantics.ProductDefect.danger_only
+#print axioms CnLaw.Semantics.ProductDefect.coexist
+#print axioms CnLaw.Semantics.ProductDefect.before_payment
+#print axioms CnLaw.Semantics.ProductDefect.producer_iff
+#print axioms CnLaw.Semantics.ProductDefect.seller_iff
+#print axioms CnLaw.Semantics.ProductDefect.third_party_iff
+#print axioms CnLaw.Semantics.ProductDefect.payment_review
+#print axioms CnLaw.Semantics.ProductDefect.duty_iff
+#print axioms CnLaw.Semantics.ProductDefect.expanded_iff
+#print axioms CnLaw.Semantics.ProductDefect.necessary_cost_iff
+#print axioms CnLaw.Semantics.ProductDefect.prompt_recall
+#print axioms CnLaw.Semantics.ProductDefect.recall_boundaries
+#print axioms CnLaw.Semantics.ProductDefect.carrier_fault
 
 -- 《民法典》侵权责任编环境污染与生态破坏举证责任倒置及第三人过错追偿权（第 1230 条、第 1233 条）
 #print axioms CnLaw.Semantics.EnvironmentalThreeImmunities.art1230_three_defenses_conserved
