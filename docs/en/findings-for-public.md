@@ -1532,6 +1532,12 @@ A covered Hong Kong, Macao or Taiwan resident works successively in A, B and C u
 
 After a court upholds subrogation, the debtor’s counterparty pays the creditor. If the two claims are CNY 80,000 and 50,000, receiving 30,000 leaves 50,000 and 20,000. Subsequent receipts count toward the same award. [Legal source](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)
 
+## Can a good-faith counterparty revoke the act after the ratification letter has been sent?
+
+A person with limited capacity for civil conduct performs an act that requires ratification by their legal representative. The counterparty acts in good faith, has made no demand for ratification and has not revoked the act. The representative has not refused ratification. A ratification letter is in transit and reaches the counterparty at time 12. The counterparty can still revoke by notice at time 11. That window closes at time 12 when ratification takes effect.
+
+No ratification is needed for a purely beneficial act, an act found appropriate to the person's capacity or one covered by prior consent. The [model](../../CnLaw/Semantics/CivilCommercial/GeneralProvisions/LimitedCapacityRatification.lean) distinguishes silence without a demand from uncertainty about when a ratification letter arrived. The latter calls for verification before deciding whether the window is open.
+
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)

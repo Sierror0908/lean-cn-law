@@ -328,6 +328,7 @@ private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.ShamContractHiddenAct.demoOutput
   CnLaw.Semantics.DuressRevocableWindow.demoOutput
   CnLaw.Semantics.ConditionsFabricated.demoOutput
+  CnLaw.Semantics.LimitedCapacityRatification.demoOutput
   CnLaw.Semantics.UnauthorizedAgencyTriple.demoOutput
   CnLaw.Semantics.SelfDealingAgency.demoOutput
   CnLaw.Semantics.DamageMitigationSplit.demoOutput

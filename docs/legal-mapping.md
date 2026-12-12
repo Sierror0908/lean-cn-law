@@ -3258,6 +3258,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **建模边界：**本模块不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效，本模块仅以条件成就状态为输入，两者互补不重叠）；不建模第 146 条通谋虚伪表示与隐藏行为（同批 `ShamContractHiddenAct` 模块核验，条件拟制与双行为效力结构不同制度）；不建模第 563–566 条合同解除规则（`Contracts/Termination.lean` 核验，本模块的“解除条件”仅指条件成就时法律行为失效，与合同解除权不同）；不建模第 158 条附条件/附期限分类及生效失效一般规则本身，仅衔接其效果方向；不建模“为自己的利益”与“不正当”的动机与裁量认定、条件成就与否的事实查明、拟制适用时点的具体核定，以及条件成就后当事人之间的返还与损害赔偿。日期以日序号表示，金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。
 ---
 
+## 限制民事行为能力人实施的行为与追认前撤销权
+
+[《民法典》第 137、145 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)自 2021 年 1 月 1 日施行，[总则编解释第 5、29 条](https://www.court.gov.cn/zixun/xiangqing/347221.html)自 2022 年 3 月 1 日施行。[LimitedCapacityRatification.lean](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/LimitedCapacityRatification.lean)通过 `sources` 核验六个款位，复用 `ContractFormationTiming.effectiveDay` 选择追认生效事件。时点为行为后同一时间轴上的序号。
+
+| 核验内容 | 证明 |
+|---|---|
+| 第 145 条第一款、解释第 5 条。纯获利益或与本人能力相适应时可以独立实施。其他行为已有法定代理人事先同意也无需追认，适应性由外部核定 | `no_ratification_needed` |
+| 第 137 条、解释第 29 条。对话看相对人知悉内容，普通非对话看表示到达。数据电文有约定从约定，否则指定系统看进入，未指定看知道或应当知道电文进入其系统 | `paper_arrival`、`conversation_knowledge`、`data_agreement`、`designated_entry`、`undesignated_knowledge` |
+| 第 145 条第二款。仅善意相对人对尚待追认的行为有权通知撤销。未催告时单纯沉默不产生拟制拒绝。追认函时点 12 到达，时点 11 尚可撤销，12 已不可 | `may_revoke_iff`、`no_demand_silence`、`effective_boundary`、`examples` |
+| 须依赖追认时点却缺少关键事实，或未指定系统且无另约时知悉早于已知进入时点，`mayRevokeByNotice` 返回 `none` 待查 | `missing_time`、`needs_review_iff` |
+
+限本人已实施行为、尚未催告、未明确拒绝或先行撤销、没有其他效力障碍。善意及通知事实由外部核定。单纯沉默排除第 140 条允许将沉默视为意思表示的情形。数据电文的 `agreedEffectiveDay = none` 表示确无另约，有另约但约定时点未明的情形不在输入范围。不计算催告后期限，不推断已行使撤销的效果或追认的溯及力。
+
 ## 《民法典》无权代理三段悬崖（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean`）
 
 语料依据：`corpus/civil_code_general.md`（第 171 条，第 629–635 行，全条四款逐字引用）。本专题为现行规则正面实现核验（21 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。

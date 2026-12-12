@@ -4013,6 +4013,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
 
+-- 《民法典》第 137、145 条与总则编解释第 5、29 条，追认前的善意撤销权
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.sources
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.no_ratification_needed
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.may_revoke_iff
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.needs_review_iff
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.no_demand_silence
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.effective_boundary
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.paper_arrival
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.conversation_knowledge
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.data_agreement
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.designated_entry
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.undesignated_knowledge
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.missing_time
+#print axioms CnLaw.Semantics.LimitedCapacityRatification.examples
+
 -- 《民法典》总则编无权代理的三十日催告期、追认前善意撤销与赔偿上限（第 171 条）
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.effectiveAgainstPrincipal_eq_timely
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_three_defects_all_unauthorized_concrete
