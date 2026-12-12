@@ -60,7 +60,9 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>债权人提议金额达标，能否少留一天通知时间？</h3>
+      <section id="findings"><h2>研究发现与复核</h2><h3>一审出庭一次，二审还能沿用吗？</h3>
+<p>不能。<a href="https://www.court.gov.cn/fabu/xiangqing/238121.html" target="_blank" rel="noopener">最高人民法院关于行政机关负责人出庭应诉若干问题的规定</a>（法释〔2020〕3号，自 2020 年 7 月 1 日施行）第二、七条区分两种情况。假设本机关副职参加一审首次庭审，同案同一审理程序第二次开庭时，法院未通知负责人再次出庭，一般可以认定已履行。若法院要求再次出庭，单靠前一次记录就不够。二审通知后仅下级机关负责人到庭，既不能代替被诉机关负责人，也不能沿用一审记录。正当缺席的理由与证明另由法院审查。</p>
+<h3>债权人提议金额达标，能否少留一天通知时间？</h3>
 <p>债权总额 400 万元，债权人向会议主席提议召开后续会议，合计 100 万元恰好达标。同一群体把这笔金额拆成 40 万和 60 万元，资格不变。普通程序下，管理人即使只对一名已知债权人提前 14 日通知，也未满足提前 15 日的要求。增加提议金额无法补足这一天。快速审理中全体已知债权人同意缩期的情况另计。这里只核验召开与通知条件，不判断决议效力。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/BankruptcyMeeting.lean" target="_blank" rel="noopener">Lean</a></p>
 <h3>责任保险中，第三者能向保险人要多少？</h3>
 <p>普通责任保险下，被保险人对一名第三者的赔偿责任已确定为 8 万元，全部属于承保风险，合同限额 5 万元，无免赔或其他调整。被保险人一分钱也没赔，保险人就不得先把保险金付给被保险人。若被保险人请求直付，保险人应直接向第三者支付 5 万元。</p>
@@ -318,7 +320,10 @@
 <p>假设原单位出具一份同一年度的余数记录，以1/365天为单位。后段覆盖前段之后的全部日历日。前段整天仍留在原单位，后段仅计入该记录一次。<code>carry_conserves</code> 证明三个法定档位的整天合计均能恢复全年份额。以10天档151/214日为例，余数为50/365天，后段由5天变为6天。在15天档中，原单位折算6天、新单位假设承接后9天，6+9=15。原单位若已安排8天，依法保留8天，两段为8+9=17。守恒等式只约束法定折算份额。这是议题所提制度方案的算术检验。现行责任、记录载体、跨单位成本及重复申领的管理机制均须另行研究。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a></p>
 <h3>破产普通欠薪的法学复核</h3>
 <p>第 113 条第 3 款低薪算例暂列待复核。原稿保留改用平均工资封顶的方案供比较。正式修订建议还需核对普通欠薪在实务中如何计算及其是否与返还工资形成的债权适用同一处理。二审稿第 156 条现有措辞的比较随案保留。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">复核 #239</a></p></section>
-<section id="mapping"><h2>法条与证明映射</h2><h3>三类丧葬补助金的择一领取</h3>
+<section id="mapping"><h2>法条与证明映射</h2><h3>行政机关负责人出庭资格与跨审级履行</h3>
+<p><a href="https://www.court.gov.cn/fabu/xiangqing/238121.html" target="_blank" rel="noopener">最高人民法院关于行政机关负责人出庭应诉若干问题的规定</a>（法释〔2020〕3号，依第十五条自 2020 年 7 月 1 日施行）对应 <code>CnLaw.Semantics.AdminHeadAppearance</code>。以下是该版本的规则验证，未作漏洞认定。</p>
+<ul><li>第二、三条。以被诉机关为参照，正职、副职均可。副职级别及其他负责人须参与分管被诉行为实施工作。受委托组织或下级机关负责人不能替代。<code>selectionRoutes</code> 列出共同被告协商、法院确定两条途径，<code>joint_routes</code> 证明两者适用相同资格标准。输入限已确定人选并核清实际参庭身份的情形。第一条独立授权组织以自身身份应诉、第六条身份证明补正及第十条工作人员资格另论。</li><li>第四条。<code>duty_iff</code> 覆盖重大公共利益（如食品药品安全、生态环境和资源保护、公共卫生安全）、社会高度关注、可能引发群体性事件等情形，应当通知优先。其余须有出庭需要，且涉及重大人身或财产权益、行政公益诉讼、上级机关规范性文件要求或法院认为需要通知的其他情形之一，才进入 <code>permission_iff</code>。开放性判断由外部提供。未触发本条不免除一般义务。实际通知单独输入。</li><li>第七条。<code>recognition_iff</code> 要求本庭无适格者、未通知再次出庭，并在同一义务主体或共同被告组、同案同审级同程序内找到更早的适格参庭记录。各标识须稳定，庭次从零递增。<code>renewed_notice</code> 排除再次通知时沿用旧记录，<code>other_proceedings</code> 覆盖任意多条外部记录。即使首次到庭出于自愿，法院到第二次开庭才首次通知出庭，也应排除沿用（<code>first_call_after_voluntary</code>）。<code>deputy_then_appeal</code> 核验一审副职首次到庭、第二次未通知或再次通知、二审首次通知后仅下级负责人到庭。无可计入记录不直接推定违法。</li><li>第八、九条。<code>review</code> 以法院查明的不可抗力、意外事件、不可替代公务、其他正当事由导致不能出庭或理由不成立为输入。法院应审查理由和材料。正当缺席应提交相关材料，机关盖章与主要负责人签字认可任选其一即可满足形式要求（<code>evidence_iff</code>）。法院可准许机关的延期申请，也可依职权决定延期（<code>postponement</code>）。形式齐全不决定理由成立，延期裁量不计作到庭。</li></ul>
+<h3>三类丧葬补助金的择一领取</h3>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《社会保险法》</a>（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 <code>corpus/social_insurance_law.md</code> 和 <code>CnLaw.Semantics.FuneralAllowanceChoice</code>。<code>article_pinned</code> 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。</p>
 <p>死亡事实、遗属身份和基本养老、工伤、失业三项资格均由外部核定。任一事实缺失时传入 <code>none</code>，返回待核。事实齐备但前提不成立时返回范围外，包括仅具备两项资格的情况。前提成立但尚未选择时也待核（<code>pending_iff</code>、<code>outside_scope</code>）。</p>
 <p><code>accept_iff</code> 与 <code>reject_iff</code> 证明单选保留原选项，兼领两项或三项均拒绝。<code>free_choice</code> 对任意整数分金额表成立，金额仅供展示。本模型不核定金额，也不处理第 1 款的抚恤金。</p>

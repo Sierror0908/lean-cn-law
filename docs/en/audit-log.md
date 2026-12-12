@@ -355,3 +355,7 @@ The independent read-only review for [issue #1010](https://github.com/lean-cn-la
 ## Direct claims under liability insurance
 
 The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-law/issues/987) checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.
+
+## Notice to appear again as an agency head
+
+Independent read-only review of [issue #1190](https://github.com/lean-cn-law/lean-cn-law/issues/1190) identified an Article 7 case under Fa Shi [2020] No. 3. A court’s first notice can require a second appearance if the first was voluntary. The model now checks whether the court called for attendance at the current hearing. The revision adds `first_call_after_voluntary` and updates both language versions of the mapping. Recognition of performance remains discretionary.

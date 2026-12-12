@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does one first-instance appearance count on appeal?
+
+No. Under Articles 2 and 7 of the [Supreme People’s Court provisions on appearances by heads of administrative agencies](https://www.court.gov.cn/fabu/xiangqing/238121.html) (Fa Shi [2020] No. 3, effective 1 July 2020), suppose the defendant agency’s deputy head attends the first hearing. At a second hearing in that same proceeding, the court may generally recognize performance unless it has called for another appearance. On appeal, if only the head of a subordinate agency attends after notice, neither that person nor the first-instance record supplies the required appearance. The court reviews reasons and evidence for absence separately.
+
 ## Can a qualifying proposal make up for a day of missing notice?
 
 Creditors proposing a later meeting to the chair hold exactly RMB 1 million out of RMB 4 million. Splitting the same group's amount into RMB 400,000 and RMB 600,000 preserves eligibility. In ordinary proceedings, if even one known creditor gets only 14 days’ notice from the administrator, increasing the proponents’ claims cannot satisfy the 15-day requirement. Expedited proceedings with unanimous consent of known creditors to a shorter period are treated separately. The check does not decide the validity of resolutions. [Lean](../../CnLaw/Semantics/BankruptcyMeeting.lean)

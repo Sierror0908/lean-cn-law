@@ -3637,3 +3637,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible
+
+-- Administrative agency heads in court, SPC Interpretation No. 3 of 2020.
+#print axioms CnLaw.Semantics.AdminHeadAppearance.eligible_iff
+#print axioms CnLaw.Semantics.AdminHeadAppearance.joint_selection_iff
+#print axioms CnLaw.Semantics.AdminHeadAppearance.joint_routes
+#print axioms CnLaw.Semantics.AdminHeadAppearance.outsiders_irrelevant
+#print axioms CnLaw.Semantics.AdminHeadAppearance.duty_iff
+#print axioms CnLaw.Semantics.AdminHeadAppearance.permission_iff
+#print axioms CnLaw.Semantics.AdminHeadAppearance.no_notice_ground_iff
+#print axioms CnLaw.Semantics.AdminHeadAppearance.present_iff
+#print axioms CnLaw.Semantics.AdminHeadAppearance.recognition_iff
+#print axioms CnLaw.Semantics.AdminHeadAppearance.no_credit_iff
+#print axioms CnLaw.Semantics.AdminHeadAppearance.renewed_notice
+#print axioms CnLaw.Semantics.AdminHeadAppearance.unrelated_irrelevant
+#print axioms CnLaw.Semantics.AdminHeadAppearance.other_proceedings
+#print axioms CnLaw.Semantics.AdminHeadAppearance.evidence_iff
+#print axioms CnLaw.Semantics.AdminHeadAppearance.postponement
+#print axioms CnLaw.Semantics.AdminHeadAppearance.deputy_then_appeal
+#print axioms CnLaw.Semantics.AdminHeadAppearance.first_call_after_voluntary
