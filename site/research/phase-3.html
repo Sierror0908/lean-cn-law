@@ -122,6 +122,8 @@
 <p>另举一例，两家保险人承保同一标的、利益和事故，保险价值100万元，完整名单上的有效保额分别为80万元和40万元。已核定的应赔总额为60万元，无其他分摊约定时，各赔40万元和20万元。若还可能有第三家承保，已知的120万元已经越过100万元门槛，最终分母和各家份额仍须等名单查全。合计赔款不得超过保险价值，即使合同另有分摊约定也受此约束。各合同有效保额须先按第五十五条等规定核定，海上保险须按其适用制度另行审查。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/insurance_law_2015_article_56.md" target="_blank" rel="noopener">《保险法》第五十六条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/DoubleInsurance.lean" target="_blank" rel="noopener">模型与算例</a></p>
 <h3>已开始的第三阶段核验</h3>
 <ul><li><strong>跨版本条文定位。</strong> 《劳动合同法》已经用 2007 年原文本和 2012 年修正版验证 2013 年 7 月 1 日的版本切换。<a href="https://github.com/lean-cn-law/lean-cn-law/pull/54" target="_blank" rel="noopener">案例与证明</a></li><li><strong>跨条文冲突与误报复核。</strong> 劳动合同保护性续延用于检验一般规则与例外能否正确衔接。继承模型的对照用例复现了遗漏前提产生的误报，并验证修订后的模型排除了该结果。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/rule-pairs.md" target="_blank" rel="noopener">两组可复现实例</a></li></ul>
+<h3>误付给破产企业后还要再付吗？</h3>
+<p>法院受理破产申请后，某公司故意违反向管理人清偿的要求，把应付的 30 万元付给破产企业。款项流失并因此使债权人受损时，按《企业破产法》第十七条第二款，该公司仍负原清偿义务。若管理人全额收回且确认债权人没有受损，不能仅凭该款要求重复给付，也不能由此断定已经免责。交付财产同理。<a href="#mapping">核验条件</a></p>
 <h3>谁发起抵销决定通知如何生效</h3>
 <p>债权人通知到达后，若法院最终驳回管理人要求确认抵销无效的请求，抵销效力回到通知到达日。管理人主动抵销须使债务人财产受益，这一程序另行核验。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/bankruptcy_interp2.md" target="_blank" rel="noopener">法条依据</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/228" target="_blank" rel="noopener">#228</a></p>
 <h3>第三阶段（v0.3）规则核验</h3>
@@ -679,6 +681,10 @@
 <h4>4. 跨条边界</h4>
 <p><code>fault_blocks_self_risk_and_ride_leniency</code> 证明：故意或重大过失同时阻断第1176条免责与第1217条减责。第1176条第2款的组织者责任、第1198条的场所/活动安全保障义务与第1217条的好意同乘是三条独立入口，不能互相替代；组织者是否承担责任仍须另依第1198—1201条判断。</p>
 <p>本专题不判断活动风险程度、故意/重大过失、因果关系、场所性质、营运/无偿属性及“相应”“减轻”的具体幅度；上述事实与裁量均由外部认定。原文以2020年5月28日通过、2021年1月1日起施行的《民法典》公布本为准，见<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_tort.md" target="_blank" rel="noopener">侵权责任编语料</a>。</p>
+<h3>破产受理后向谁履行</h3>
+<p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html" target="_blank" rel="noopener">《中华人民共和国企业破产法》</a>（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/enterprise_bankruptcy_law.md#L103-L105" target="_blank" rel="noopener">第十七条两款</a>分别规定履行方向和错误履行的后果。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/BankruptcyPerformance.lean" target="_blank" rel="noopener">模型</a>按履行时点核对法院是否已受理。管理人负责受领时，债务人的债务人应向管理人清偿，财产持有人应向管理人交付。第七十三条下经法院批准由债务人自行管理、行使管理人职权等情形另查。</p>
+<p>每次核验一笔正额债务（分）或一项特定财产。受理阶段、主体及受领身份须先查明。只有故意违反第一款向债务人履行并因此使债权人受到损失，第二款才保留同一清偿或交付义务。未履行、交给第三人等均不触发该款。故意违反与因果损失由外部认定，任一被否定即不触发，无否定但仍待查时保留未决。模型不计算另行追偿额。</p>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/bankruptcy_interp2.md#L165-L169" target="_blank" rel="noopener">最高人民法院企业破产法规定（二）</a>（2020 年修正，2021 年 1 月 1 日起施行）第三十六条第一款涉及出卖人破产、管理人解除所有权保留买卖合同时请求交付标的物。该交付请求本身不能证明故意违反或因果损失。</p>
 <h3>企业破产中的债务抵销</h3>
 <p>按 2006 年《企业破产法》第 40 条，核对受理前是否负有债务、受理后是否取得他人债权，以及明知后负债、取债的两种情形。法定原因和破产申请一年前的原因分别检验；日期按公历，恰在周年界线的法律判断留作已核实输入。解释（二）第 41 条限定管理人主动抵销，第 42 条区分约定期限和收到通知起三个月。2025 年 1 月 31 日收到通知，未顺延时三个月对应 4 月 30 日。管理人起诉后的实体结果由法院决定，驳回抵销无效请求时效力回到通知到达日。第 43 条列出的未届期和标的不同，与第 46 条股东欠缴、抽逃出资等异议有不同后果。受理前已实际清偿的撤销及第 45 条特定优先权需依各自规则另查。 明知指在负债或取债时已知债务人不能清偿到期债务或已有破产申请。对债权人主张核验通知效力。管理人主动抵销须使债务人财产受益；受益已证时进入独立程序，后续效力另行认定。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/enterprise_bankruptcy_law.md" target="_blank" rel="noopener">企业破产法</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/bankruptcy_interp2.md" target="_blank" rel="noopener">破产法解释（二）</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/InsolvencySetoff.lean" target="_blank" rel="noopener">模型</a></p>
 <h3>网购无理由退货的商品、通知和退款</h3>

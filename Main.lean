@@ -414,6 +414,8 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[5] 专题四：《企业破产法》清偿顺位守恒与表决门槛核验"
+  let payment := CnLaw.Semantics.BankruptcyPerformance.paymentExample
+  IO.println s!"    - 第17条受理后故意误付30万元，致损时 {repr (payment .established)}，未致损时 {repr (payment .negated)}"
   let classes : ClaimClasses :=
     { feesFen := 50_000_000, commonBenefitFen := 30_000_000, employeeFen := 120_000_000
       taxSocialFen := 80_000_000, ordinaryFen := 1_000_000_000 }

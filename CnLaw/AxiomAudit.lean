@@ -154,6 +154,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.performance_cutoffs
 #print axioms CnLaw.Semantics.CompanyLaw.subscription_cutoff
 #print axioms CnLaw.Semantics.CompanyLaw.review_thresholds_and_finding
+#print axioms CnLaw.Semantics.BankruptcyPerformance.duty_iff
+#print axioms CnLaw.Semantics.BankruptcyPerformance.outside_duty_iff
+#print axioms CnLaw.Semantics.BankruptcyPerformance.notReleased_iff
+#print axioms CnLaw.Semantics.BankruptcyPerformance.notTriggered_iff
+#print axioms CnLaw.Semantics.BankruptcyPerformance.unresolved_iff
+#print axioms CnLaw.Semantics.BankruptcyPerformance.loss_boundary
+#print axioms CnLaw.Semantics.BankruptcyPerformance.payment_example
+
 #print axioms CnLaw.Semantics.InsolvencySetoff.after_acceptance_bars
 #print axioms CnLaw.Semantics.InsolvencySetoff.statutory_cause_exception
 #print axioms CnLaw.Semantics.InsolvencySetoff.older_cause_exception
