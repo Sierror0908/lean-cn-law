@@ -606,6 +606,7 @@ import CnLaw.Semantics.Social.WorkInjury.Assessment
 import CnLaw.Semantics.Social.WorkInjury.DeathLumpSum
 import CnLaw.Semantics.Social.WorkInjury.DecisionPeriod
 import CnLaw.Semantics.Social.WorkInjury.DependentChild
+import CnLaw.Semantics.Social.WorkInjury.DisabilityAllowanceRates
 import CnLaw.Semantics.Social.WorkInjury.DisabilityGrant
 import CnLaw.Semantics.Social.WorkInjury.FilingPeriod
 import CnLaw.Semantics.Social.WorkInjury.FortyEightHours

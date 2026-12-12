@@ -5553,3 +5553,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 232、235 条：五项法定期间起算日/次日/届满日/届满次日及禁止清偿具体算例 | `isCommitteeTimelyFormed`, `isNoticeTimely`, `isAnnouncementTimely`, `isNotifiedDeclarationTimely`, `isUnnotifiedDeclarationTimely`, `isPaymentPermitted` | `art232_art235_committee_periods_concrete`, `art235_creditor_declaration_and_payment_bar_concrete` |
 
 **建模边界：**本模块不建模清算方案表决、清算义务人赔偿责任裁量及休假日顺延（须结合 `Calendar` 参数另行核定），与既有 `Company/Basic.lean`（第 236–237 条）正交互补。
+
+---
+
+## 《工伤保险条例》伤残津贴比例、支付主体与最低工资补差（`CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean`）
+
+外部官本依据：《工伤保险条例（2010修订）》（中华人民共和国国务院令第586号，2011年1月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`），第 35 条第 1 款第（二）项、第 36 条第 1 款第（二）项逐字引用。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 35 条第 1 款第（二）项、第 36 条第 1 款第（二）项：一至六级比例递减与支付主体分流 | `DisabilityGrade`, `AllowancePayer`, `allowanceRatePct`, `allowancePayer` | `art35_36_rates_strictly_decreasing`, `art35_grades1to4_fund_pays`, `art36_grades5to6_unable_employer_pays`, `art36_grades5to6_arranged_no_allowance`, `art37_grade7to10_no_allowance`, `art35_retired_stops_allowance` |
+| 第 35 条、第 36 条：百分之一分精确算术、最低工资补差守恒、下限保障与单调性 | `rawAllowanceCentiFen`, `isBelowLocalMinWage`, `minWageSupplementCentiFen`, `payableAllowanceCentiFen` | `art35_36_allowance_supplement_conserved`, `art35_36_payable_meets_both_floors`, `art35_36_supplement_positive_iff`, `art35_36_no_supplement_when_at_least_min_wage`, `art35_36_topped_up_to_min_wage_when_below`, `art35_36_payable_monotone_in_wage` |
+| `Option Nat` 零静默归零与具体算例 | `AllowanceCase` | `art35_36_missing_wage_returns_none`, `art35_36_missing_min_wage_returns_none`, `art35_36_rates_and_payer_concrete`, `art35_36_min_wage_supplement_concrete` |
+
+**正交与建模边界：**与既有 `WorkInjury/RetirementSupplement.lean`（第 35 条第 3 款退休衔接）、`WorkInjury/DisabilityGrant.lean`（第 37 条一次性补助金）正交；不建模伤残等级鉴定、本人工资上下限核定（第 64 条）及地方最低工资动态调整。

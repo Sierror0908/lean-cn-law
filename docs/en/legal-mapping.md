@@ -5529,3 +5529,17 @@ Corpus source: `corpus/company_law.md` (Arts. 232, 234, and 235, lines 1247-1275
 | Concrete `decide` examples covering all five periods and payment bar | `isCommitteeTimelyFormed`, `isNoticeTimely`, `isAnnouncementTimely`, `isNotifiedDeclarationTimely`, `isUnnotifiedDeclarationTimely`, `isPaymentPermitted` | `art232_art235_committee_periods_concrete`, `art235_creditor_declaration_and_payment_bar_concrete` |
 
 **Scope boundaries:** Not modeled: liquidation plan voting, obligor liability damages assessment, or holiday end-day adjustments (handled separately via `Calendar`). Orthogonal to `Company/Basic.lean` (Arts. 236-237).
+
+---
+
+## Work Injury Insurance Regulation Monthly Disability Allowance Rates (`CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean`)
+
+External official statute: *Work Injury Insurance Regulation (2010 Revision)* (State Council Decree No. 586, effective 2011-01-01; verified against the current effective text on Jufa, not yet in repository `corpus/`), Arts. 35(1)(2) and 36(1)(2) quoted verbatim. Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 35(1)(2), 36(1)(2): six-tier rates and fund vs. employer payer split | `DisabilityGrade`, `AllowancePayer`, `allowanceRatePct`, `allowancePayer` | `art35_36_rates_strictly_decreasing`, `art35_grades1to4_fund_pays`, `art36_grades5to6_unable_employer_pays`, `art36_grades5to6_arranged_no_allowance`, `art37_grade7to10_no_allowance`, `art35_retired_stops_allowance` |
+| Arts. 35–36: exact 1/100-fen minimum-wage supplement conservation, floor guarantee, and monotonicity | `rawAllowanceCentiFen`, `isBelowLocalMinWage`, `minWageSupplementCentiFen`, `payableAllowanceCentiFen` | `art35_36_allowance_supplement_conserved`, `art35_36_payable_meets_both_floors`, `art35_36_supplement_positive_iff`, `art35_36_no_supplement_when_at_least_min_wage`, `art35_36_topped_up_to_min_wage_when_below`, `art35_36_payable_monotone_in_wage` |
+| `Option Nat` non-zeroing and concrete examples | `AllowanceCase` | `art35_36_missing_wage_returns_none`, `art35_36_missing_min_wage_returns_none`, `art35_36_rates_and_payer_concrete`, `art35_36_min_wage_supplement_concrete` |
+
+**Orthogonality & scope boundaries:** Orthogonal to `WorkInjury/RetirementSupplement.lean` (Art. 35(1)(3) retirement transition) and `WorkInjury/DisabilityGrant.lean` (Art. 37 lump-sum grants). Not modeled: disability grade appraisal, Art. 64 wage-base caps, or local minimum-wage updates.
