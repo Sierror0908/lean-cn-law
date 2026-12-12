@@ -6034,3 +6034,48 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_trichotomy
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_mutex
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_consistency
+
+-- 《民法典》总则编不适用诉讼时效的四类请求权清单与时效期间约定无效（第 196、197 条）
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_category_sizes_conserved
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_injunction_like_always_exempt
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_support_always_exempt
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_property_return_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_property_return_cliff_concrete
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_unregistered_movable_not_exempt
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_other_statutory_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_other_statutory_no_basis_not_exempt
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_exemption_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_exemption_decision_concrete
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_agreement_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_extension_invalid
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_shortening_invalid
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_extension_shortening_cliff_concrete
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_effective_period_conserved
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_effective_period_invariant
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_agreement_exhaustive
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_concrete
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_exempt_independent_of_period_agreement
+
+-- 《民法典》第190/191条诉讼时效特殊起算点：法定代理终止之日与年满十八周岁之日（第190条、第191条）
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_start_none_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_start_some_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_start_cliffs_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_deadline_determined_by_termination
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_correct_anchor_not_earlier_than_harm
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_termination_cliff_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_harm_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_unstarted_none_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_unstarted_not_extinguished
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_status_consistency
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_window_length_conserved
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_start_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_start_none_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_start_cliffs_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_deadline_determined_by_birthday
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_correct_anchor_not_earlier_than_harm
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_birthday_cliff_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_harm_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_inapplicable_none_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_status_consistency
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_window_length_conserved

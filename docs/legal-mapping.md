@@ -4696,3 +4696,40 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 届满日与中止状态一致、状态三态互斥且穷尽 | `SuspensionStatus`, `suspensionStatus`, `suspensionActive` | `art194_effective_expiry_consistency`, `art194_suspension_active_iff`, `art194_status_trichotomy`, `art194_status_mutex`, `art194_status_consistency` |
 
 **建模边界：**本模块仅建模第 194 条的中止门槛（最后六个月内）与满六个月宽限；不建模第 188 条三年普通期间与二十年最长期间、第 189 条分期履行起算、第 190–191 条特殊起算、第 192 条抗辩、第 193 条法院不得主动适用、第 195 条中断、第 196–197 条不适用时效与约定无效、第 198 条仲裁时效、第 199 条除斥期间不适用中止（`CivilTimeLimits.lean` 已建模第 188、192、195(1)、199 条，两者互补）；不建模第 200–204 条末日（节假日顺延）日历规则（已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入）；不建模中止障碍的事实认定。六个月按 180 日（每月 30 日）近似。
+
+---
+
+## 《民法典》不适用诉讼时效的四类请求权清单与时效期间约定无效（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 196 条，第 781–789 行；第 197 条，第 791–793 行，全条逐字引用）。**条文编号更正（三处声明之三）**：任务书将约定无效表述为第 195 条第 2 款，经核语料实际位置，约定无效与预先放弃无效规定于**第 197 条**；第 195 条为中断规定，已由 `CivilTimeLimits.lean`（第 195 条第 1 款）建模，本模块不重复。本专题为现行规则正面实现核验（20 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 196 条：四类请求权清单（侵害防止/返还财产/身份给付/其他依法）与八项请求权归类 | `ExemptClaim`, `ExemptCategory`, `categoryOf`, `categorySize` | `art196_category_sizes_conserved` |
+| 第 196 条第（一）（三）项：停止侵害、排除妨碍、消除危险与抚养费、赡养费、扶养费一律不适用时效 | `exemptFromLimitation`, `exemptionCase` | `art196_injunction_like_always_exempt`, `art196_support_always_exempt` |
+| 第 196 条第（二）项：不动产物权或登记的动产物权返还请求的登记要件四种情形 | `ExemptionCase.isRealPropertyRight`, `ExemptionCase.isRegisteredMovableRight` | `art196_property_return_iff`, `art196_property_return_cliff_concrete`, `art196_unregistered_movable_not_exempt` |
+| 第 196 条第（四）项：其他依法请求权的「依法」要件（兜底条款） | `ExemptionCase.statutoryBasis` | `art196_other_statutory_iff`, `art196_other_statutory_no_basis_not_exempt` |
+| 第 196 条：不适用诉讼时效的全称充要条件与四类逐个判定算例 | `exemptFromLimitation` | `art196_exemption_iff`, `art196_exemption_decision_concrete` |
+| 第 197 条第 1 款：约定延长/缩短的无效与未约定有效；实际期间恒等于法定期间 | `AgreementCase`, `isExtension`, `isShortening`, `periodAgreementValid`, `effectivePeriod`, `agreementCase` | `art197_agreement_iff`, `art197_extension_invalid`, `art197_shortening_invalid`, `art197_extension_shortening_cliff_concrete`, `art197_effective_period_conserved`, `art197_effective_period_invariant`, `art197_agreement_exhaustive` |
+| 第 197 条第 2 款：预先放弃时效利益的无效 | `advanceWaiverValid` | `art197_advance_waiver_iff`, `art197_advance_waiver_concrete` |
+| 第 196 条与第 197 条衔接：豁免定性不因期间约定而改变 | `PrescriptionCase` | `art196_exempt_independent_of_period_agreement` |
+
+**建模边界：**本模块不建模侵害、妨碍、危险是否存在的个案事实认定，不动产物权与登记的动产物权的登记效力与权利认定，抚养费/赡养费/扶养费的数额与给付期间，第（四）项「依法」所指其他法律规范的具体内容，以及约定无效后的缔约过失或返还后果。本模块不重复 `CivilTimeLimits.lean` 已建模的第 188、192、195(1)、199 条；法定期间长度以 `CivilTimeLimits.lean` 的日历口径（第 201 条次日起算、闭区间）输入，本模块仅就第 197 条约定无效作衔接核验。与同批 `prescription-suspension-window`（第 194 条中止）、`prescription-special-start`（第 190–191 条起算）分工互补。
+
+---
+
+## 《民法典》诉讼时效的两个特殊起算点（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 188 条、第 190 条、第 191 条、第 201 条第 1 款）。本专题为现行规则正面实现核验（21 条公开定理，与 `CivilTimeLimits.lean`（第 188 条普通起算、第 200–204 条末日规则参数化）互补，与同批 `prescription-suspension-window`（第 194 条）、`prescription-enum-lists`（第 196–197 条）不重叠），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 190 条：起算日 = 法定代理终止之日；行为日不晚于终止日方适用，终止日缺失（`none`）时期间不起算 | `RepresentationClaim`, `representationStart`, `representationDeadline`, `representationDeadlineOf` | `art190_start_some_iff`, `art190_start_none_iff`, `art190_start_cliffs_concrete`, `art190_unstarted_none_iff` |
+| 第 190 条：届满日仅由终止日决定，不早于以行为日起算的届满日 | `representationDeadline`, `representationDeadlineOf` | `art190_deadline_determined_by_termination`, `art190_correct_anchor_not_earlier_than_harm` |
+| 第 190 条起算时点差异：终止第 50 日与第 100 日（届满第 1145/1195 日），同一请求日第 1150 日存续与否相反 | `representationStatus`, `representationDeadlineOf` | `art190_termination_cliff_concrete`, `art190_harm_anchor_wrong_concrete` |
+| 第 191 条：起算日 = 年满十八周岁之日；行为日早于生日方适用，生日当天或之后不适用 | `MinorAssaultClaim`, `minorAssaultStart`, `minorAssaultDeadline`, `minorAssaultDeadlineOf` | `art191_start_iff`, `art191_start_none_iff`, `art191_start_cliffs_concrete`, `art191_inapplicable_none_iff` |
+| 第 191 条：届满日仅由生日决定，严格晚于以行为日起算的届满日 | `minorAssaultDeadlineOf` | `art191_deadline_determined_by_birthday`, `art191_correct_anchor_not_earlier_than_harm` |
+| 第 191 条起算三态：第 99/100/101 月满十八周岁（第 2970/3000/3030 日），届满第 4065/4095/4125 日 | `minorAssaultStart`, `minorAssaultStatus`, `minorAssaultDeadlineOf` | `art191_birthday_cliff_concrete`, `art191_harm_anchor_wrong_concrete` |
+| 期间长度守恒（届满日 − 起算日 ≡ 1095 日）与状态一致性、`Option Nat` 兜底 | `threeYearDays`, `SpecialPeriodStatus`, `representationStatus`, `minorAssaultStatus`, `representationBarred`, `minorAssaultBarred` | `art190_window_length_conserved`, `art191_window_length_conserved`, `art190_status_consistency`, `art191_status_consistency`, `art190_unstarted_not_extinguished` |
+
+**建模边界：**本模块仅建模第 190、191 条的两个特殊起算点与三年期间长度口径（`1095` 日平年整日近似，依第 201 条第 1 款次日起算、闭区间）；第 188 条普通起算、第 192–195 条、第 199 条与第 200–204 条末日规则由 `CivilTimeLimits.lean` 建模，本模块不重复。不建模法定代理终止事由的事实认定、性侵害事实认定与损害赔偿数额、请求权本身的成立与抗辩；三年按 `1095` 日平年整日近似，个案闰年日历核算与节假日顺延属外部核定。
