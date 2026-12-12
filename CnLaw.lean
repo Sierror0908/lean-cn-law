@@ -116,6 +116,7 @@ import CnLaw.Generated.WorkInjuryRegulationArticles26To28
 import CnLaw.Generated.WorkInjuryRegulationArticles39To41
 import CnLaw.Generated.WorkTimeWageConversion2025
 import CnLaw.CivilCode
+import CnLaw.Semantics.AdminAppealHearing
 import CnLaw.Semantics.AdministrativePenaltyLimitation
 import CnLaw.Semantics.AdvertisingCarryforward
 import CnLaw.Semantics.AnnualLeave

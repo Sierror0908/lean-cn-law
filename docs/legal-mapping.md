@@ -2278,3 +2278,12 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
+
+## 行政诉讼法第八十六、八十七条的二审程序
+
+[AdminAppealHearing](../CnLaw/Semantics/AdminAppealHearing.lean) 复用三值事实状态，限于依法受理的行政上诉。[法源和适用边界](admin-appeal-hearing.md)
+
+| 条款与核验内容 | 函数 | 定理 |
+|---|---|---|
+| 第八十六条的不开庭许可、任一新增事项阻断与仅新增理由 | `mayOmit` | `mayOmit_iff`、`hearingRequired_iff`、`newMatter_requires_hearing`、`groundsOnly` |
+| 第八十六、八十七条的合议、全面审查与两种审理方式 | `check` | `check_iff`、`missingDuty_rejected`、`bothModes_iff`、`unresolved_iff` |

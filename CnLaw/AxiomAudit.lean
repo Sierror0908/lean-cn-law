@@ -3379,3 +3379,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Administrative Litigation Law, Articles 86–87
+#print axioms CnLaw.Semantics.AdminAppealHearing.mayOmit_iff
+#print axioms CnLaw.Semantics.AdminAppealHearing.hearingRequired_iff
+#print axioms CnLaw.Semantics.AdminAppealHearing.newMatter_requires_hearing
+#print axioms CnLaw.Semantics.AdminAppealHearing.check_iff
+#print axioms CnLaw.Semantics.AdminAppealHearing.missingDuty_rejected
+#print axioms CnLaw.Semantics.AdminAppealHearing.bothModes_iff
+#print axioms CnLaw.Semantics.AdminAppealHearing.unresolved_iff
+#print axioms CnLaw.Semantics.AdminAppealHearing.groundsOnly

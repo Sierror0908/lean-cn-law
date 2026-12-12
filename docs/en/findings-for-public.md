@@ -1352,3 +1352,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can a court skip a hearing when an administrative appeal raises only new grounds?
+
+Under Article 86 of the Administrative Litigation Law, new grounds alone require a hearing even without new facts or evidence. If none of the three is raised, the court has reviewed the file, investigated and questioned the parties, and the panel considers a hearing unnecessary, the court may omit the hearing or still hold one. In either mode, Article 86 requires a collegial panel and Article 87 requires full review of both the original decision and the challenged administrative act. For two categories of appeal, see [Article 16 of the streamlining opinion and the model’s limits](admin-appeal-hearing.md).
