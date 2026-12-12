@@ -145,6 +145,7 @@ import CnLaw.Semantics.ConstructionPricePriority
 import CnLaw.Semantics.ConstructionTerminationPrice
 import CnLaw.Semantics.ConstructionWageAdvance
 import CnLaw.Semantics.ConsumerFraud
+import CnLaw.Semantics.ContinuationLoan
 import CnLaw.Semantics.ContractDebtAllocation
 import CnLaw.Semantics.ContractDeposit
 import CnLaw.Semantics.ContractFormationTiming

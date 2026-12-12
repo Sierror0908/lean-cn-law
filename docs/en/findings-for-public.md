@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## How much can an operating lender recover from the only collateral?
+
+After acceptance of the petition and before the first creditors' meeting, the administrator obtains court permission and borrows 30 fen to continue operations. In liquidation the sole asset sells for 100 fen and the earlier secured creditor exercises its right to recover 80 fen. With no expenses, new security or competing priorities, the lender can recover at most 20 fen and ordinary creditors receive zero. `ContinuationLoan.maximal_recovery` proves the general bound.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

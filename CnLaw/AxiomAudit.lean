@@ -3379,3 +3379,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 企业破产法规定（三）第2条第1款
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.eligible_iff
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.late_permission
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.permission_window
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.relative_priority
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.outside_scope
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.payments_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.payments_exact
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.maximal_recovery
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.before_meeting_example
+#print axioms CnLaw.Semantics.Bankruptcy.ContinuationLoan.resolution_example
