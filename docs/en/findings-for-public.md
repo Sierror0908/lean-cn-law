@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can proceeds earmarked for restitution also be confiscated?
+
+Under the general rule in [Article 28 of the Administrative Penalty Law](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html), if unlawful receipts total CNY 10,000 and the law requires restitution of CNY 6,500, the authority must confiscate the remaining CNY 3,500. The calculation uses the amount legally due regardless of how much has already been paid. If restitution covers the entire amount, confiscation falls to zero. When imposing a penalty, the authority must still order correction of the violation, with or without a specified deadline.
+
+This check assumes the extent of restitution is established. Any applicable special calculation rule in a law, administrative regulation or departmental rule takes precedence.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

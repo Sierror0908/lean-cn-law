@@ -7,6 +7,19 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Administrative Penalty Law Art. 28.
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.article28_source
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.correction_required
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.special_priority
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.invalid_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.due_le_gross
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.allocated_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.valid_conserves
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.no_restitution
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.regroup
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.zero_iff_all_due
+#print axioms CnLaw.Semantics.AdministrativePenaltyProceeds.one_fen_left
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff
