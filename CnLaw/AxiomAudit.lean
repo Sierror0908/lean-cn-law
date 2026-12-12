@@ -6982,3 +6982,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.AdoptionAgeGap.art1104_under_8_no_consent_needed
 #print axioms CnLaw.Semantics.AdoptionAgeGap.art1098_art1102_age_boundaries_concrete
 #print axioms CnLaw.Semantics.AdoptionAgeGap.art1104_consent_and_none_concrete
+
+-- 《民法典》遗赠扶养协议主体适格、对价联动与遗嘱竞合（第 1158 条、继承编解释（一）第 3、40 条）
+#print axioms CnLaw.Semantics.BequestSupportAgreement.art1158_eligible_iff_not_heir
+#print axioms CnLaw.Semantics.BequestSupportAgreement.art1158_statutory_heir_invalid
+#print axioms CnLaw.Semantics.BequestSupportAgreement.art1158_org_and_individual_eligible
+#print axioms CnLaw.Semantics.BequestSupportAgreement.art1158_performed_missing_legacy_none
+#print axioms CnLaw.Semantics.BequestSupportAgreement.art1158_performed_entitled_to_legacy
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp40_supporter_breach_forfeits_legacy_no_comp
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp40_testator_breach_missing_cost_none
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp40_testator_breach_reimburses_paid_cost
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp40_support_cost_partition_conserved
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp40_reimburse_and_forfeit_mutually_exclusive
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp3_no_conflict_separate_execution
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp3_conflict_agreement_prevails
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp3_missing_agreement_or_will_none
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp3_estate_allocation_conserved
+#print axioms CnLaw.Semantics.BequestSupportAgreement.art1158_interp40_eligibility_and_breach_concrete
+#print axioms CnLaw.Semantics.BequestSupportAgreement.interp3_will_coordination_concrete
