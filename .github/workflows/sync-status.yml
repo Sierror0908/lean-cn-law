@@ -1,8 +1,8 @@
-name: Sync Status Dashboard & Module Registry
+name: Prepare status snapshot patch
 
 on:
-  push:
-    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,6 @@ concurrency:
 
 jobs:
   sync:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
@@ -29,20 +28,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate CnLaw.lean registry and bilingual STATUS snapshots
+      - name: Refresh the six dashboard blocks from main
         run: |
-          python3 scripts/sync_registry.py --all
+          printf 'Source `%s` · %s UTC\n' "$(git rev-parse HEAD)" "$(date -u '+%F %T')" >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/sync_registry.py --sync-imports --check
+          python3 scripts/sync_registry.py --sync-status
           python3 scripts/sync_registry.py --all --check
 
       - name: Prepare status sync patch
         id: patch
         run: |
           patch="$RUNNER_TEMP/status-sync.patch"
-          git diff --binary -- CnLaw.lean docs/STATUS.md docs/en/STATUS.md README.md README_EN.md site/index.html site/en/index.html > "$patch"
+          git diff --binary -- docs/STATUS.md docs/en/STATUS.md README.md README_EN.md site/index.html site/en/index.html > "$patch"
           if [ -s "$patch" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Status dashboard and CnLaw.lean are already up to date."
+            echo "Dashboard snapshots are already up to date."
           fi
 
       - name: Upload status sync patch

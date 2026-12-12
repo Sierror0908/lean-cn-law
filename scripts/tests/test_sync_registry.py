@@ -6,6 +6,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -14,6 +15,65 @@ import sync_registry  # noqa: E402
 
 
 class SyncRegistryTests(unittest.TestCase):
+    def test_bad_snapshot_markers_fail_closed(self) -> None:
+        start, end = sync_registry.PORTAL_PROGRESS_START, sync_registry.PORTAL_PROGRESS_END
+        for text in (start, end, end + start, start + start + end, start + end + end):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                sync_registry.replace_marker_block(text, start, end, "new", "index.html")
+
+    def test_topic_and_snapshot_lifecycle(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            for rel in ("corpus/manifest.json", "reports/skeleton_audit.json", "results/summary.json"):
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("{}", encoding="utf-8")
+            lean = root / "CnLaw"
+            lean.mkdir()
+            audit = lean / "AxiomAudit.lean"
+            audit.touch()
+            registry = root / "CnLaw.lean"
+            registry.write_text(sync_registry.render_cnlaw_root(root), encoding="utf-8")
+            files = ("README.md", "README_EN.md", "docs/STATUS.md", "docs/en/STATUS.md",
+                     "site/index.html", "site/en/index.html")
+            original = {}
+            for rel in files:
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / rel).read_bytes())
+                original[rel] = path.read_bytes()
+
+            # Two independent contributions before the next snapshot refresh.
+            for name in ("First", "Second"):
+                (lean / f"{name}.lean").touch()
+                audit.write_text(audit.read_text() + f"#print axioms {name}\n", encoding="utf-8")
+                self.assertEqual(sync_registry.check_topic(root), 1)
+                registry.write_text(sync_registry.render_cnlaw_root(root), encoding="utf-8")
+                self.assertEqual(sync_registry.check_topic(root), 0)
+                self.assertEqual({rel: (root / rel).read_bytes() for rel in files}, original)
+
+            def base_file(args, cwd):
+                return original[args[-1].split(":", 1)[1]]
+
+            with patch.object(sync_registry.subprocess, "check_output", side_effect=base_file):
+                portal = root / "site/index.html"
+                portal.write_bytes(b"intro\n" + original["site/index.html"])
+                self.assertEqual(sync_registry.check_topic(root, base="base"), 0)
+                marker = sync_registry.PORTAL_PROGRESS_START.encode()
+                portal.write_bytes(portal.read_bytes().replace(marker, marker + b"bad"))
+                with self.assertRaisesRegex(ValueError, "Restore"):
+                    sync_registry.check_topic(root, base="base")
+                self.assertEqual(sync_registry.run_sync(sync_imports=False, sync_status=True,
+                                                        check=False, root=root), 0)
+                self.assertTrue(portal.read_bytes().startswith(b"intro\n"))
+                self.assertEqual(sync_registry.check_topic(root, base="base"), 0)
+                self.assertEqual(sync_registry.run_sync(sync_imports=True, sync_status=True,
+                                                        check=True, root=root), 0)
+                self.assertIn("5 / 2**", (root / "docs/en/STATUS.md").read_text(encoding="utf-8"))
+                portal.unlink()
+                with self.assertRaises(FileNotFoundError):
+                    sync_registry.check_topic(root)
+
     def test_discover_cnlaw_modules_excludes_axiom_audit_and_part_shards(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             base = pathlib.Path(tmp)

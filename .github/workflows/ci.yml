@@ -17,11 +17,17 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Check module imports and isolated dashboard generation
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/sync_registry.py --check-topic ${BASE_SHA:+--base "$BASE_SHA"}
 
       - name: Regenerate Lean skeleton, reports and bilingual site
         id: regenerate

@@ -65,7 +65,7 @@
 5. **标准核验命令顺序**：
    ```sh
    python scripts/build_skeleton.py --check
-   python scripts/sync_registry.py --all --check
+   python scripts/sync_registry.py --check-topic
    python scripts/build_site.py --check
    python scripts/sync_contributors.py --check
    python scripts/check_department_builds.py
@@ -78,6 +78,7 @@
    - 组织官网从项目仓库的 `site/` 发布；核对生产部署结果请查看[官网发布记录](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml)。
 
 7. **维护项目状态页与语义化发版**：
+   - `sync-status.yml` 在 UTC 每小时第 17 分钟检查最新 `main`，也可手动触发。任务摘要记录来源 SHA 和 UTC 时间。如有统计变化，只读任务上传 `status-sync-patch`。维护者在最新主干的独立分支应用补丁，执行 `python scripts/sync_registry.py --all --check` 后提快照 PR。补丁过期时用 `--sync-status` 重新生成。每小时调度的是补丁生成，实际发布时间取决于审查和合入。PR 核验允许保留原统计块或完整刷新到当前值，标记外的手写内容可独立编辑。
    - 在里程碑交付、公开发现勘误或阶段发布时，更新 [`docs/STATUS.md`](STATUS.md)（及英文版 [`docs/en/STATUS.md`](en/STATUS.md)）：锚定已通过核验的 `main` 提交，按该提交的语料清单、骨架统计与公理审计刷新数字，链接在审 Issue/PR，并勾选路线图中已验收的待办。
    - 阶段发版使用 GitHub Milestone 汇集验收项，在已核验提交上打语义化标签（`v0.x.0` 标记新法域/新能力增量，`v0.x.y` 标记勘误修复）；首个正式标签与兼容性承诺由人类维护者拍板。
 

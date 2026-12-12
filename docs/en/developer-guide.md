@@ -199,7 +199,7 @@ This repository supports two parallel engineering tracks: the **5-step single-st
 
 ### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.6)
 
-- **Zero-Conflict Registry & Status Sync**: After adding any module under `CnLaw/`, run `python scripts/sync_registry.py --all` to regenerate `CnLaw.lean`, bilingual `STATUS.md`, and README progress tables deterministically rather than hand-editing shared import lists.
+- **Topic PRs** — After adding a Lean module, run `python scripts/sync_registry.py --sync-imports` and commit the updated `CnLaw.lean`. Run `python scripts/sync_registry.py --check-topic` to verify imports and regenerate the six dashboard blocks twice in isolation. Keep the existing counters in both READMEs, both STATUS pages and both portal homepages. Continue to update the corpus, axiom audit, bilingual research text and generated research pages with the topic.
 
 For automated batch compilation across national laws, administrative regulations, and SPC/SPP judicial interpretations (see [`ROADMAP.md`](ROADMAP.md)), enforce four architectural rules:
 

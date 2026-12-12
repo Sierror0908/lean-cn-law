@@ -19,7 +19,7 @@ Briefly describe the scope of this PR (e.g., statute skeleton addition, bounded 
 - [ ] **换行与本地全量核验（LF）**：文件均为 LF (`\n`) 换行；以下命令已在本地全部通过：
   - `python scripts/build_skeleton.py --check`
   - `python scripts/build_site.py --check`
-  - `python scripts/sync_registry.py --all --check`
+  - `python scripts/sync_registry.py --check-topic`（专题保留统计块，快照 PR 另跑 `--all --check` / Keep counters unchanged for topic work. Snapshot PRs also run `--all --check`.)
   - `python scripts/sync_contributors.py --check`
   - `python scripts/verify.py`
 - [ ] **文档与审计日志同步**：涉及新增模型或规则边界时，已同步更新 `docs/findings-for-public.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）并纳入同步生成的 HTML（审查收敛后将一并计入 `docs/audit-log.md`）

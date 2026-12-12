@@ -1888,3 +1888,64 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | `Option Nat` 终止日兜底：胁迫未终止时期间未起算、撤销权恒存续不消灭 | `RevocationWindow.coercionEndDay`, `evaluateRevocation`, `revocationAlive`, `revocationExtinguished` | `art150_unterminated_alive_iff`, `art150_unterminated_not_extinguished` |
 
 **建模边界：**本模块仅建模第 150 条的起算点“自胁迫行为终止之日”与第 152 条第 1 款第（二）项的一年期间长度口径；一年按 `365` 日平年整日近似（依第 201 条第 1 款次日起算、闭区间），第 200–204 条末日规则已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，本模块不重复建模，两者互补。不建模撤销裁决的实体审查（胁迫认定、举证、管辖与仲裁机构选择）、撤销效力（第 155 条）、五年绝对除斥上限（第 152 条第 2 句，由 `CivilTimeLimits.lean` 建模）、第 152 条第 1 款第（一）（三）项事由以及第 148 条欺诈与第 149 条第三人欺诈（由同批 `third-party-fraud-voidable` 建模）。
+---
+
+## 《民法典》附条件法律行为双向拟制（`CnLaw/Semantics/ConditionsFabricated.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 158、159 条；第 159 条位于总则编，专题菜单标注的 `corpus/civil_code_contracts.md` 实未收录本条）。本专题为现行规则正面实现核验（24 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 159 条：为自己利益不正当阻止条件成就（条件未成就）→ 视为条件已经成就；不正当促成条件成就（条件已成就）→ 视为条件不成就；四象限行为矩阵 | `Conduct`, `PartyConduct`, `distortionCore`, `distortion`, `deemedFulfilled` | `art159_four_quadrants_concrete`, `art159_improper_prevention_deems_achieved`, `art159_improper_promotion_deems_unachieved` |
+| 第 159 条：拟制适用三要件（为自己利益 × 不正当 × 行为与真实成就状态相衔接）的充要刻画 | `distortionCore`, `distortion` | `art159_distortion_core_iff`, `art159_distortion_iff` |
+| 第 159 条：拟制结果与真实成就状态必然相反（守恒/不变量） | `deemedFulfilled`, `distortion` | `art159_deemed_opposite_iff`, `art159_distortion_flips_actual`, `art159_no_distortion_preserves_actual`, `art159_deemed_iff` |
+| 第 159 条：正当行为、非为自己利益、未实施行为、阻止/促成未奏效均不拟制 | `distortion`, `deemedFulfilled` | `art159_proper_conduct_no_fiction`, `art159_not_for_own_benefit_no_fiction`, `art159_neither_conduct_no_fiction`, `art159_incoherent_prevention_no_fiction`, `art159_incoherent_promotion_no_fiction` |
+| 第 159 条：视为成就日 `Option Nat` 与视为成就状态一致；不正当阻止以拟制适用日填充；视为不成就/未成就返回 `none` | `deemedFulfillmentDay`, `actualFulfilled` | `art159_deemed_day_some_iff_deemed`, `art159_unachieved_day_none`, `art159_actual_unfulfilled_iff_day_none`, `art159_improper_prevention_day`, `art159_promotion_deemed_day_none` |
+| 第 159 条衔接第 158 条分类：附生效条件视为成就即生效、附解除条件视为成就即失效的效果切换 | `ConditionKind`, `actEffective` | `art159_efficacy_switch_concrete`, `art159_efficacy_iff` |
+| 第 159 条：已实现利益数额的 `none` 分支不静默归零 | `realizedBenefitFen` | `art159_benefit_none_not_zero`, `art159_realized_benefit_some_iff`, `art159_benefit_preserved_when_effective` |
+
+**建模边界：**本模块不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效，本模块仅以条件成就状态为输入，两者互补不重叠）；不建模第 146 条通谋虚伪表示与隐藏行为（同批 `ShamContractHiddenAct` 模块核验，条件拟制与双行为效力结构不同制度）；不建模第 563–566 条合同解除规则（`ContractTermination.lean` 核验，本模块的“解除条件”仅指条件成就时法律行为失效，与合同解除权不同）；不建模第 158 条附条件/附期限分类及生效失效一般规则本身，仅衔接其效果方向；不建模“为自己的利益”与“不正当”的动机与裁量认定、条件成就与否的事实查明、拟制适用时点的具体核定，以及条件成就后当事人之间的返还与损害赔偿。日期以日序号表示，金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。
+---
+
+## 《民法典》无权代理三段悬崖（`CnLaw/Semantics/UnauthorizedAgencyTriple.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 171 条，第 629–635 行，全条四款逐字引用）。本专题为现行规则正面实现核验（21 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 171 条第 1 款：没有代理权、超越代理权、代理权终止后三种形态同一规则；未经追认对被代理人不发生效力 | `AuthorityDefect`, `unauthorizedAgency`, `effectiveAgainstPrincipal` | `art171_three_defects_all_unauthorized_concrete`, `art171_three_defects_same_outcome` |
+| 第 171 条第 2 款：自收到通知之日起三十日内追认（第 129/130 日有效、第 131 日无效）；未作表示视为拒绝追认 | `lastRatificationDay`, `withinRatificationWindow`, `classifyRatification`, `silenceDeemedRefusalAt` | `art171_ratification_window_cliffs_concrete`, `art171_within_window_iff`, `art171_effective_iff_timely_ratification`, `art171_silence_deemed_refusal_cliffs_concrete`, `art171_explicit_refusal_never_effective`, `art171_late_ratification_is_refusal` |
+| 第 171 条第 2 款后段：追认前善意相对人的撤销权与追认/撤销竞合（先到先得、三态互斥穷尽） | `timelyRatificationDay`, `validRevocationDay`, `resolveEffect`, `AgencyEffect` | `art171_revocation_before_ratification_wins_concrete`, `art171_ratification_before_revocation_wins_concrete`, `art171_no_revocation_means_effective_concrete`, `art171_ratification_revocation_mutually_exclusive`, `art171_effect_trichotomy`, `art171_bad_faith_no_revocation` |
+| 第 171 条第 3 款：未被追认时善意相对人的履行/赔偿选择权及履行利益上限 | `recoverableDamages`, `goodFaithReliefAvailable` | `art171_damages_cap_concrete`, `art171_recoverable_damages_capped`, `art171_recoverable_none_when_expected_none`, `art171_recoverable_none_when_claimed_none`, `art171_bad_faith_bars_good_faith_relief` |
+| 第 171 条第 4 款：相对人知道或应当知道时无权代理的过错分担（份额和恒等于 100%） | `actorFaultShare` | `art171_fault_shares_conserved`, `art171_fault_liability_iff` |
+
+**建模边界：**本模块不建模相对人善意的事实认定、催告与撤销通知的形式及到达时点、三十日窗口的闰年与休假日日历调整、履行利益与赔偿额的事实核算及过错比例裁量。日期按绝对整日在同一时间轴上比较，三十日窗口以“收到日加 30 日为最后可追认日”建模，期间的起算（第 200–201 条）与节假日顺延（第 203 条）已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，由该模块另行核定，个案末日调整须另行核定。与同批 `self-dealing-agency`（第 168 条自我交易）分工互补；与 `ContractTermination.lean`（第 563–566 条合同解除）条文不重叠。
+---
+
+## 《民法典》自己代理与双方代理的同意/追认除外（`CnLaw/Semantics/SelfDealingAgency.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 168 条，第 615–617 行，全条两款逐字引用）。**语料卷册更正（三处声明之三）**：第四批菜单标注 `civil_code_contracts`，但第 168 条属总则编代理节，实际收录于 `corpus/civil_code_general.md`，本模块按语料实际归属逐字引用。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 168 条第 1 款：自己代理禁止；经被代理人同意或者追认的除外 | `AgencyShape.selfDealing`, `PrincipalApproval`, `approved`, `approvalsSufficient` | `art168_self_consent_exception_iff`, `art168_self_prohibited_without_approval` |
+| 第 168 条第 2 款：双方代理禁止；经被代理的双方同意或者追认的除外 | `AgencyShape.dualAgency`, `counterpartyApproved`, `approvalsSufficient` | `art168_dual_both_required_iff`, `art168_dual_one_sided_ineffective` |
+| 同意与追认等值；追认日 `Option Nat`（`none` 未追认 / `some d` 已追认） | `approved`, `effectOf`, `resolveEffect` | `art168_consent_ratification_equivalent`, `art168_consent_alone_sufficient`, `art168_ratification_alone_sufficient`, `art168_ratification_none_not_approval`, `art168_ratification_some_is_approval` |
+| 效力与交易对价独立（500,000 分算例，含 `none` 缺省） | `SelfDealingCase.consideration`, `resolveEffect` | `art168_consideration_independent`, `art168_consideration_independence_concrete` |
+| 效力二态穷尽、互斥与批准数守恒（自己 1 方 / 双方 2 方） | `TransactionEffect`, `requiredApprovals`, `presentApprovalCount`, `approvalCount`, `counterpartyApprovalCount` | `art168_effect_trichotomy`, `art168_effect_mutex`, `art168_effect_iff_approval_count_conserved` |
+| 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
+
+**建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+---
+
+## 《民法典》减损义务的损失切割与合理费用负担（`CnLaw/Semantics/DamageMitigationSplit.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 591 条，语料实际位置第 539 行）。本专题为现行规则正面实现核验（17 条公开定理），与既有 `ContractTermination`（第 563–566 条解除规则）及同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工互补、条文不重叠，不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 591 条第 1 款：未采取适当措施且致使损失扩大时不得就扩大部分请求赔偿的构成要件与损失切割 | `MitigationFacts`, `disallowedLossFen`, `compensableLossFen`, `totalLossFen` | `art591_loss_split_concrete`, `art591_disallowed_eq_expanded_iff`, `art591_disallowed_pos_iff`, `art591_no_causation_no_disallowance`, `art591_omission_without_causation_concrete`, `art591_zero_expansion_concrete` |
+| 第 591 条第 1 款：采取适当措施不发生切割、切割额锁定与单调边界 | `compensableLossFen`, `disallowedLossFen` | `art591_mitigated_full_compensation`, `art591_mitigated_expansion_concrete`, `art591_mitigation_taken_increases_compensable`, `art591_cut_equals_expanded_when_omission`, `art591_disallowed_monotone`, `art591_compensable_le_total`, `art591_compensable_eq_total_iff_no_disallowance` |
+| 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
+
+**建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。

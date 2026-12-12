@@ -7,7 +7,7 @@ Eliminates manual merge-conflict hotspots on:
   - README.md & README_EN.md (auto-generated live metrics summary line)
 
 Usage:
-  python scripts/sync_registry.py --all
+  python scripts/sync_registry.py --check-topic
   python scripts/sync_registry.py --sync-imports
   python scripts/sync_registry.py --sync-status
   python scripts/sync_registry.py --all --check
@@ -18,7 +18,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -568,15 +570,59 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
     return "\n".join(out)
 
 
+def split_block(text: str, start_marker: str, end_marker: str, label: str) -> tuple[str, str, str]:
+    if text.count(start_marker) != 1 or text.count(end_marker) != 1:
+        raise ValueError(f"Expected exactly one marker pair {start_marker} .. {end_marker} in {label}")
+    before, _, tail = text.partition(start_marker)
+    body, end, after = tail.partition(end_marker)
+    if not end:
+        raise ValueError(f"Reversed markers in {label}")
+    return before, body, after
+
+
 def replace_marker_block(text: str, start_marker: str, end_marker: str, replacement: str, label: str) -> str:
-    pattern = re.compile(
-        re.escape(start_marker) + r".*?" + re.escape(end_marker),
-        flags=re.DOTALL,
-    )
-    if not pattern.search(text):
-        raise ValueError(f"Missing marker pair {start_marker} .. {end_marker} in {label}")
-    new_block = f"{start_marker}\n{replacement}\n{end_marker}"
-    return pattern.sub(lambda _: new_block, text, count=1)
+    before, _, after = split_block(text, start_marker, end_marker, label)
+    return f"{before}{start_marker}\n{replacement}\n{end_marker}{after}"
+
+
+def render_snapshots(root: Path, metrics: dict[str, Any], *, base: str | None = None) -> dict[str, str]:
+    targets = [
+        ("docs/STATUS.md", STATUS_START, STATUS_END, render_status_table_zh(metrics)),
+        ("docs/en/STATUS.md", STATUS_START, STATUS_END, render_status_table_en(metrics)),
+        ("README.md", SUMMARY_START, SUMMARY_END, render_readme_summary_zh(metrics)),
+        ("README_EN.md", SUMMARY_START, SUMMARY_END, render_readme_summary_en(metrics)),
+        ("site/index.html", PORTAL_PROGRESS_START, PORTAL_PROGRESS_END, render_portal_progress_html(metrics, lang="zh")),
+        ("site/en/index.html", PORTAL_PROGRESS_START, PORTAL_PROGRESS_END, render_portal_progress_html(metrics, lang="en")),
+    ]
+    snapshots = {}
+    changed = False
+    stale = False
+    for rel, start, end, block in targets:
+        text = (root / rel).read_text(encoding="utf-8")
+        snapshots[rel] = replace_marker_block(text, start, end, block, rel)
+        if base:
+            previous = subprocess.check_output(["git", "show", f"{base}:{rel}"], cwd=root).decode("utf-8")
+            changed |= split_block(previous, start, end, rel)[1] != split_block(text, start, end, rel)[1]
+            stale |= text != snapshots[rel]
+    if changed and stale:
+        raise ValueError("Restore the base snapshot blocks or regenerate the complete dashboard snapshot")
+    return snapshots
+
+
+def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
+    """Require current imports, but test the dashboard refresh off the working tree."""
+    if run_sync(sync_imports=True, sync_status=False, check=True, root=root):
+        return 1
+    snapshots = render_snapshots(root, collect_live_metrics(root), base=base)
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = Path(tmp)
+        for rel, text in snapshots.items():
+            (stage / rel).parent.mkdir(parents=True, exist_ok=True)
+            (stage / rel).write_text(text, encoding="utf-8", newline="\n")
+        if render_snapshots(stage, collect_live_metrics(root)) != snapshots:
+            raise ValueError("Non-deterministic status snapshots")
+    print("Status snapshots regenerate cleanly in isolation.")
+    return 0
 
 
 def sync_file(path: Path, expected: str, *, check: bool) -> bool:
@@ -584,10 +630,10 @@ def sync_file(path: Path, expected: str, *, check: bool) -> bool:
     if current == expected:
         return True
     if check:
-        print(f"OUT OF SYNC: {path.relative_to(ROOT).as_posix()}", file=sys.stderr)
+        print(f"OUT OF SYNC: {path}", file=sys.stderr)
         return False
     path.write_text(expected, encoding="utf-8", newline="\n")
-    print(f"Updated {path.relative_to(ROOT).as_posix()}")
+    print(f"Updated {path}")
     return True
 
 
@@ -597,34 +643,12 @@ def run_sync(*, sync_imports: bool, sync_status: bool, check: bool, root: Path =
         ok &= sync_file(root / "CnLaw.lean", render_cnlaw_root(root), check=check)
 
     if sync_status:
-        m = collect_live_metrics(root)
-        targets = [
-            (root / "docs" / "STATUS.md", STATUS_START, STATUS_END, render_status_table_zh(m)),
-            (root / "docs" / "en" / "STATUS.md", STATUS_START, STATUS_END, render_status_table_en(m)),
-            (root / "README.md", SUMMARY_START, SUMMARY_END, render_readme_summary_zh(m)),
-            (root / "README_EN.md", SUMMARY_START, SUMMARY_END, render_readme_summary_en(m)),
-        ]
-        for path, start_m, end_m, block in targets:
-            text = path.read_text(encoding="utf-8")
-            updated = replace_marker_block(text, start_m, end_m, block, path.name)
-            ok &= sync_file(path, updated, check=check)
-
-        for portal_path, lang in (
-            (root / "site" / "index.html", "zh"),
-            (root / "site" / "en" / "index.html", "en"),
-        ):
-            if portal_path.exists():
-                ptext = portal_path.read_text(encoding="utf-8")
-                if PORTAL_PROGRESS_START in ptext and PORTAL_PROGRESS_END in ptext:
-                    pblock = render_portal_progress_html(m, lang=lang)
-                    pupdated = replace_marker_block(
-                        ptext, PORTAL_PROGRESS_START, PORTAL_PROGRESS_END, pblock, portal_path.name
-                    )
-                    ok &= sync_file(portal_path, pupdated, check=check)
+        for rel, text in render_snapshots(root, collect_live_metrics(root)).items():
+            ok &= sync_file(root / rel, text, check=check)
 
     if check:
         if ok:
-            print("Registry & status sync check passed.")
+            print("Requested sync checks passed.")
             return 0
         return 1
     return 0
@@ -636,7 +660,15 @@ def main() -> int:
     parser.add_argument("--sync-status", action="store_true", help="Regenerate STATUS.md and README metric blocks")
     parser.add_argument("--all", action="store_true", help="Run both --sync-imports and --sync-status")
     parser.add_argument("--check", action="store_true", help="Fail without writing if any file is out of sync")
+    parser.add_argument("--check-topic", action="store_true", help="Check imports and regenerate snapshots in isolation")
+    parser.add_argument("--base", help="Base commit SHA for detecting edits to snapshot blocks in PRs")
     args = parser.parse_args()
+    if args.base and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
+        parser.error("--base requires --check-topic and a full commit SHA")
+    if args.check_topic:
+        if args.all or args.sync_status or args.sync_imports or args.check:
+            parser.error("--check-topic must be used alone")
+        return check_topic(base=args.base)
     do_imports = args.all or args.sync_imports or (not args.sync_status)
     do_status = args.all or args.sync_status or (not args.sync_imports)
     return run_sync(sync_imports=do_imports, sync_status=do_status, check=args.check)

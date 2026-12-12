@@ -199,7 +199,7 @@ python scripts/verify.py
 
 ### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.6）
 
-- **零冲突注册与状态自动同步**：新增任何 `CnLaw/**/*.lean` 模块后，直接运行 `python scripts/sync_registry.py --all` 自动刷新 `CnLaw.lean`、`docs/STATUS.md`、`docs/en/STATUS.md` 与双语 `README` 进度条，严禁手工调整全局模块 import 排序。
+- **专题 PR**：新增 Lean 模块后执行 `python scripts/sync_registry.py --sync-imports`，提交更新后的 `CnLaw.lean`。用 `python scripts/sync_registry.py --check-topic` 检查注册并在隔离环境验证六处统计可重复生成。双语 README、STATUS 和门户首页沿用原统计块。语料、公理审计、双语研究内容及生成的研究页仍随专题更新。
 
 面向全国性法律全集、行政法规与两高司法解释的自动化批量工程（详见 [`docs/ROADMAP.md`](ROADMAP.md)），须遵守四条架构红线：
 

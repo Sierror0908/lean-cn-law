@@ -65,7 +65,7 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
 5. **Standard local verification sequence**:
    ```sh
    python scripts/build_skeleton.py --check
-   python scripts/sync_registry.py --all --check
+   python scripts/sync_registry.py --check-topic
    python scripts/build_site.py --check
    python scripts/sync_contributors.py --check
    python scripts/check_department_builds.py
@@ -78,6 +78,7 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
    - The organization website publishes the project repository’s `site/` directory. Check the [website deployment history](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml) to verify publication.
 
 7. **Status Page & Semantic Releases**:
+   - At minute 17 of each UTC hour, `sync-status.yml` checks the latest `main`. Manual runs are also available. The job summary records the source SHA and UTC time. If counters changed, the read-only job uploads `status-sync-patch`. Apply it on a separate branch from current `main` and run `python scripts/sync_registry.py --all --check` before submitting a snapshot PR. Regenerate with `--sync-status` if the patch is stale. The hourly schedule targets patch generation. Publication depends on review and merge. PR CI accepts unchanged snapshot blocks or a complete current refresh. Handwritten text outside the blocks remains editable.
    - On milestone deliveries, public errata, or research releases, refresh [`STATUS.md`](STATUS.md) and its [Chinese edition](../STATUS.md): pin the verified `main` commit, verify counts against its corpus manifest, skeleton audit, and `AxiomAudit.lean`, link active Issues/PRs, and check off completed roadmap items.
    - Group release deliverables in GitHub Milestones and tag verified commits semantically (`v0.x.0` for new domains/capabilities, `v0.x.y` for errata fixes); human maintainers decide the initial formal tag and compatibility commitment.
 

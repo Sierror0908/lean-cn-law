@@ -48,9 +48,11 @@ As our contributor base and statutory corpus grow, please follow these standards
    - GitHub Actions regenerates the Lean skeleton, reports, and bilingual site in that order. If CI reports out-of-date files, download `generated-files-patch` from the run summary, extract it, and use `git apply` to apply `generated-files.patch` from the repository root on your PR branch. Commit the generated changes. If the patch fails to apply, update your branch from `main` and download the patch from the new CI run.
    - Update `CnLaw/Generated/`, `reports/`, `results/`, and generated HTML pages only through the generators.
    - Ensure the pinned Lean toolchain (`v4.36.0` in [`lean-toolchain`](lean-toolchain)) and Python 3.10+ are installed.
-   - Run all four checks cleanly before requesting review:
+   - Regenerate `CnLaw.lean` with `python scripts/sync_registry.py --sync-imports`. Leave global dashboard counters to the scheduled snapshot workflow.
+   - Run all checks cleanly before requesting review:
      ```sh
      python scripts/build_skeleton.py --check
+     python scripts/sync_registry.py --check-topic
      python scripts/build_site.py --check
      python scripts/sync_contributors.py --check
      python scripts/verify.py

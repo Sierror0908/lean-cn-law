@@ -28,7 +28,7 @@ All contributors are equal members of the open-source community; role titles ref
 
 As community participation scales across 300+ PRC statutes, contributors and maintainers follow three modern open-source practices:
 
-1. **Automated Registry & Status Sync**: Never hand-resolve ordering in `CnLaw.lean` or volatile metrics in `docs/STATUS.md`. Run `python scripts/sync_registry.py --all` to regenerate them cleanly.
+1. **Automated Registry & Status Sync**: Never hand-resolve ordering in `CnLaw.lean` or volatile metrics in `docs/STATUS.md`. Use `python scripts/sync_registry.py --sync-imports` for topic PRs. The scheduled status workflow prepares dashboard patches for separate review.
 2. **Thematic Batching & Stacked PRs**: When formalizing multiple provisions of the same statute or legal topic (e.g., VAT articles or Labor Contract rules), group related provisions into a single thematic PR or a **Stacked PR** chain rather than opening dozens of parallel single-article PRs that collide on shared index files.
 3. **Directory Hygiene**: Place new standalone domain case-study notes under `docs/topics/<department>/` rather than flat in `docs/` root; keep `docs/README.md` updated as the central index.
 

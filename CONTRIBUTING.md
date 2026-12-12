@@ -48,9 +48,11 @@
    - GitHub Actions 会依次重新生成 Lean 骨架、报表和双语站点。若 CI 提示生成文件未同步，从该次运行的摘要下载 `generated-files-patch`，解压后在 PR 分支的仓库根目录用 `git apply` 应用 `generated-files.patch`，再提交生成的变更。若补丁无法应用，先同步 `main`，再下载新一轮 CI 生成的补丁。
    - `CnLaw/Generated/`、`reports/`、`results/` 与自动生成的 HTML 页面只通过生成脚本更新。
    - 确保已安装与 [`lean-toolchain`](lean-toolchain) 一致的 Lean `v4.36.0` 与 Python 3.10+。
+   - 使用 `python scripts/sync_registry.py --sync-imports` 更新模块注册。专题 PR 保留全仓统计块，交由定时快照流程统一刷新。
    - 在提交审查或由 `Draft` 转为 `Ready for review` 前，请在本地依次跑通：
      ```sh
      python scripts/build_skeleton.py --check
+     python scripts/sync_registry.py --check-topic
      python scripts/build_site.py --check
      python scripts/sync_contributors.py --check
      python scripts/verify.py
