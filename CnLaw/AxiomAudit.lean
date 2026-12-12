@@ -5200,6 +5200,23 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.FundReportClock.due_and_late
 #print axioms CnLaw.Semantics.FundReportClock.fifteen_left
 
+-- 民事诉讼法第 47–50、85 条。当事人申请回避与复议。
+#print axioms CnLaw.Semantics.CivilRecusal.filing_iff
+#print axioms CnLaw.Semantics.CivilRecusal.late_discovery
+#print axioms CnLaw.Semantics.CivilRecusal.authority_split
+#print axioms CnLaw.Semantics.CivilRecusal.reconsider_iff
+#print axioms CnLaw.Semantics.CivilRecusal.suspend_iff
+#print axioms CnLaw.Semantics.CivilRecusal.urgent_only
+#print axioms CnLaw.Semantics.CivilRecusal.review_continues_iff
+#print axioms CnLaw.Semantics.CivilRecusal.no_repeat
+#print axioms CnLaw.Semantics.CivilRecusal.reversed_iff
+#print axioms CnLaw.Semantics.CivilRecusal.timely_iff
+#print axioms CnLaw.Semantics.CivilRecusal.late_iff
+#print axioms CnLaw.Semantics.CivilRecusal.due_date
+#print axioms CnLaw.Semantics.CivilRecusal.review_before_rejection
+#print axioms CnLaw.Semantics.CivilRecusal.both_timely
+#print axioms CnLaw.Semantics.CivilRecusal.independent_clocks
+
 -- 民事诉讼法第 165、166、169 条及民诉法解释的小额诉讼规则
 #print axioms CnLaw.Semantics.SmallClaims.published_first
 #print axioms CnLaw.Semantics.SmallClaims.fallback

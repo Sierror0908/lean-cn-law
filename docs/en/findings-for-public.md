@@ -1294,6 +1294,12 @@ Article 7(ii) of the [Measures for the Administration of Employment Subsidy Fund
 
 A registered unemployed urban resident who completes qualifying employment skills training can meet the certificate requirement in point 1 with a training completion certificate alone. Even after a first assessment pass in that trade, point 4 still requires an appropriate assessment certificate. Two prior vocational training subsidies leave room for one more. Three exhaust the personal limit. Each claim also requires checks for duplicate benefits for the same project and staffed establishment posts in government organs or public institutions. [Employment Subsidy Fund Measures, Articles 6(I), 9 and 10](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)
 
+## Must an interpreter stop working during reconsideration of recusal?
+
+A party gives reasons for seeking an interpreter's recusal. With no need for urgent measures, the interpreter must pause participation before the initial decision. The applicant challenges a rejection once upon receipt. The interpreter continues during reconsideration. The same decision cannot be challenged a second time through this procedure.
+
+Assume neither deadline shifts for holidays. For a request on day 0, the initial decision on day 3 is timely. If reconsideration is requested upon receipt on day 5, the court must decide by day 8. Day 9 is one day late. [Civil Procedure Law Articles 47–50 and 85](legal-mapping.md#participation-during-civil-recusal-requests-and-reconsideration)
+
 ## Can agreement bring RMB 200,000.01 within small claims?
 
 Assume a local annual average wage of RMB 100,000 for employed persons and an otherwise eligible simple monetary claim before a basic people's court or its dispatched tribunal. Small claims procedure applies by law at RMB 50,000 and requires both parties' agreement at RMB 200,000. Both routes give finality at first instance. One more fen exceeds the ceiling even with agreement.
