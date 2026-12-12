@@ -3000,3 +3000,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Procedure Law, arts. 253–255 (2023 amendment).
+#print axioms CnLaw.Semantics.CivilIncomeExecution.cap_iff
+#print axioms CnLaw.Semantics.CivilIncomeExecution.assess_none_iff
+#print axioms CnLaw.Semantics.CivilIncomeExecution.assess_ready
+#print axioms CnLaw.Semantics.CivilIncomeExecution.assess_zero_iff
+#print axioms CnLaw.Semantics.CivilIncomeExecution.accepts_iff
+#print axioms CnLaw.Semantics.CivilIncomeExecution.append_income_iff
