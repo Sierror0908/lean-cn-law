@@ -1352,3 +1352,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What happens to family cash when all property is confiscated?
+
+In this single-debt example under Criminal Law Articles 59–60, the offender owns CNY 200,000 and the family separately owns CNY 100,000. Assessed living expenses for the offender and dependent family members are CNY 30,000. A creditor requests payment of a lawful CNY 50,000 debt incurred before the judgment took effect. Payment from this property is necessary. With no competing claims, CNY 120,000 remains for confiscation. Increasing only the family's cash leaves that amount unchanged. This example verifies statutory protections and makes no finding of legislative defect.

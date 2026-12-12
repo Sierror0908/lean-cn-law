@@ -48,6 +48,13 @@ private def showUnemploymentMedicalInsurance : IO Unit := do
     | throw (IO.userError "领金期间已核定医保费，应能确定缴费分担")
   IO.println s!"    - 参加职工基本医疗保险并享受基本医疗保险待遇。当月应缴 {formatFen premium}，失业保险基金支付 {formatFen fund}，个人缴纳 {formatFen personal}。"
 
+private def showConfiscation : IO Unit := do
+  IO.println ""
+  let cash := Semantics.CriminalConfiscation.allocate Semantics.CriminalConfiscation.sample
+  IO.println "《刑法》第59、60条 没收全部财产（单笔既存债务）"
+  IO.println s!"    家属财产 {formatFen cash.excluded}，保留 {formatFen cash.reserved}，先偿 {formatFen cash.paid}，没收 {formatFen cash.confiscated}"
+  IO.println ""
+
 open CnLaw.Semantics.EmployeePensionPaymentMonths in
 private def showEmployeePensionPaymentMonths : IO Unit := do
   IO.println "国发〔2005〕38号第六部分及附件：职工个人账户养老金月标准"
@@ -639,7 +646,7 @@ def main : IO Unit := do
   IO.println s!"      * 第110日(恰满10日)登记: {repr ord10}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord10)}"
   IO.println s!"      * 第111日(晚1日)登记:   {repr ord11}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord11)}"
   IO.println s!"    - 留置权 vs 第110日超级优先权: {repr (CnLaw.Semantics.SecurityPriority.pairwisePriority .lien spDay10)}"
-  IO.println ""
+  showConfiscation
   IO.println "《刑法》第78、81条减刑与假释最低实际执行刑期及禁止假释边界"
   IO.println s!"    - 原判15个月，二分之一为7.5个月；达到底线的第一个整月采样值={CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths 15}个月, 连减[4,5,6]后锁定={CnLaw.Semantics.CriminalCommutationParole.applyCommutationRounds 15 [4, 5, 6]}个月"
   IO.println s!"    - 暴力重罪假释10年红线: 119个月(已服60月)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 119, some 60, false, true, false⟩)} vs 120个月(已服119月+最高法核准)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 120, some 119, false, true, true⟩)}"

@@ -3379,3 +3379,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+#print axioms CnLaw.Semantics.CriminalConfiscation.provisions_live
+#print axioms CnLaw.Semantics.CriminalConfiscation.family_isolated
+#print axioms CnLaw.Semantics.CriminalConfiscation.conserved
+#print axioms CnLaw.Semantics.CriminalConfiscation.living_exhausts_cash
+#print axioms CnLaw.Semantics.CriminalConfiscation.paid_positive_iff
+#print axioms CnLaw.Semantics.CriminalConfiscation.at_or_after_effective
+#print axioms CnLaw.Semantics.CriminalConfiscation.missing_condition
+#print axioms CnLaw.Semantics.CriminalConfiscation.before_effective
+#print axioms CnLaw.Semantics.CriminalConfiscation.confiscated_positive_iff
+#print axioms CnLaw.Semantics.CriminalConfiscation.reclassification
+#print axioms CnLaw.Semantics.CriminalConfiscation.sample_allocation
