@@ -1762,3 +1762,7 @@ With a 61-month sentence or an age of 18 at the offence, neither protection appl
 ## What changes from age 17 to 18 with the same partial impairment?
 
 Under Articles 30–31 of the Administrative Penalty Law (2021 revision), consider a person with an intellectual disability whose ability to recognize their conduct was partly impaired but whose control was intact at the time of the violation. Assume all other penalty prerequisites are met and no special rules or independent grounds apply. At 17, a lighter or mitigated penalty is mandatory. Discretion under Article 31 cannot displace Article 30. At 18, the same relief is discretionary under these articles. Complete loss of control rules out a penalty at either age. Anyone under 14 is also exempt. This verifies a reading of the two rules together.
+
+## When can compulsory deregistration restart after a last-day objection?
+
+A creditor objects on day 90. If the authority upholds the objection, it must end the proceedings. Even if the business licence was revoked years ago, two years and eleven months after termination is still too early. After three full years from termination, the authority may restart if the Measures apply and the company still has not applied for deregistration. Subsequent compulsory deregistration leaves existing liabilities of former shareholders and persons obliged to liquidate intact. [Company Law Art. 241 and Measures Arts. 2–7 and 9](legal-mapping.md#objections-and-restart-in-compulsory-company-deregistration)

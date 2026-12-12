@@ -4527,3 +4527,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.JuvenileRecord.confidential_query_iff
 #print axioms CnLaw.Semantics.JuvenileRecord.withhold_iff
 #print axioms CnLaw.Semantics.JuvenileRecord.boundaries
+
+-- 公司强制注销（公司法第241条、市场监管总局令第105号）
+#print axioms CnLaw.Semantics.CompanyDeregistration.decision_status
+#print axioms CnLaw.Semantics.CompanyDeregistration.unknown_blocks
+#print axioms CnLaw.Semantics.CompanyDeregistration.start_iff
+#print axioms CnLaw.Semantics.CompanyDeregistration.notice_meets_floor
+#print axioms CnLaw.Semantics.CompanyDeregistration.invalid_filing
+#print axioms CnLaw.Semantics.CompanyDeregistration.rejection_notice
+#print axioms CnLaw.Semantics.CompanyDeregistration.decision_iff
+#print axioms CnLaw.Semantics.CompanyDeregistration.unresolved_blocks
+#print axioms CnLaw.Semantics.CompanyDeregistration.termination_iff
+#print axioms CnLaw.Semantics.CompanyDeregistration.deadlines
+#print axioms CnLaw.Semantics.CompanyDeregistration.service_iff
+#print axioms CnLaw.Semantics.CompanyDeregistration.restart_iff
+#print axioms CnLaw.Semantics.CompanyDeregistration.last_day_reset
+#print axioms CnLaw.Semantics.CompanyDeregistration.termination_preserves_liability

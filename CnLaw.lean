@@ -150,6 +150,7 @@ import CnLaw.Semantics.CoOwnershipPreemption
 import CnLaw.Semantics.CollectiveDistributionRemedies
 import CnLaw.Semantics.CompanyBoardRecusal
 import CnLaw.Semantics.CompanyCapitalIncrease
+import CnLaw.Semantics.CompanyDeregistration
 import CnLaw.Semantics.CompanyDerivativeSuit
 import CnLaw.Semantics.CompanyEquityPreemption
 import CnLaw.Semantics.CompanyEquityTransfer
