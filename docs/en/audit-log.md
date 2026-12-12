@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Sentencing recommendations in guilty plea cases ([Issue #1039](https://github.com/lean-cn-law/lean-cn-law/issues/1039))
+
+Checked Criminal Procedure Law Art. 201 and Arts. 353–354 of the Supreme People’s Court Interpretation. Separate checks cover exceptions to adoption, permission to revise and the judgment rule following the procuratorate’s response. In the one-year example only counsel objects and the defendant accepts the facts. The mapping separately describes the procedures in points 47–49 of Gao Jian Fa [2026] No. 5.

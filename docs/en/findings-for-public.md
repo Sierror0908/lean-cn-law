@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does counsel’s objection require a different sentence?
+
+In ordinary first-instance proceedings, the defendant accepts the alleged facts, pleads guilty and accepts punishment. Only defence counsel objects to a recommendation of one year in prison. Assume no exception to general adoption applies and the court has found no manifest impropriety. Article 201(2) of the Criminal Procedure Law permits the procuratorate to revise the recommendation. Counsel’s objection alone establishes neither a denial of the facts by the defendant nor a particular sentence. If the procuratorate makes no change, the court must decide according to law. A one-year sentence remains possible. This verifies a procedural rule without alleging a legislative defect.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

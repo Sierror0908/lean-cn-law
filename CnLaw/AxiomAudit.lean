@@ -3379,3 +3379,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 刑诉法第201条：认罪认罚案件量刑建议
+#print axioms CnLaw.Semantics.PleaSentencingReview.exception_iff
+#print axioms CnLaw.Semantics.PleaSentencingReview.general_adoption_iff
+#print axioms CnLaw.Semantics.PleaSentencingReview.permission_iff
+#print axioms CnLaw.Semantics.PleaSentencingReview.no_adjustment_inference_iff
+#print axioms CnLaw.Semantics.PleaSentencingReview.no_automatic_duty
+#print axioms CnLaw.Semantics.PleaSentencingReview.judgment_iff
+#print axioms CnLaw.Semantics.PleaSentencingReview.revision_boundary
+#print axioms CnLaw.Semantics.PleaSentencingReview.outside_iff
+#print axioms CnLaw.Semantics.PleaSentencingReview.counsel_alone
