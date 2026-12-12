@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## If the seller misses batch 2, can termination reach batch 1 already delivered?
+
+Consider four batches delivered in order. Under Civil Code Article 633, if failure to deliver batch 2 defeats the contractual purpose of that batch alone, the buyer may terminate as to batch 2. If the breach also defeats the purpose of both remaining deliveries, termination can cover batches 2–4. Neither route reaches batch 1 when the batches are independent. Paragraph 3 allows termination across all four if the buyer has terminated as to batch 2 and that batch is interdependent with all the others.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

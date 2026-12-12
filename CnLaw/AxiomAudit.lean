@@ -3074,6 +3074,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_acceleration_keeps_contract_alive
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_dual_remedy_mutually_exclusive
 
+-- Civil Code, Article 633: buyer termination across delivery batches.
+#print axioms CnLaw.Semantics.BatchDelivery.laterLost_iff
+#print axioms CnLaw.Semantics.BatchDelivery.excluded
+#print axioms CnLaw.Semantics.BatchDelivery.mem_covered
+#print axioms CnLaw.Semantics.BatchDelivery.earlier_iff
+#print axioms CnLaw.Semantics.BatchDelivery.independent_suffix
+#print axioms CnLaw.Semantics.BatchDelivery.single_iff
+#print axioms CnLaw.Semantics.BatchDelivery.all_batches
+#print axioms CnLaw.Semantics.BatchDelivery.last_no_suffix
+#print axioms CnLaw.Semantics.BatchDelivery.surviving_later_blocks
+#print axioms CnLaw.Semantics.BatchDelivery.four_batches
+
 -- 《民法典》合同编提存成立、通知义务、风险负担与领取权五年悬崖（第 570–574 条）
 #print axioms CnLaw.Semantics.PerformanceDeposit.art570_five_scenarios_all_branches_concrete
 #print axioms CnLaw.Semantics.PerformanceDeposit.art570_may_deposit_iff_ground_and_difficulty
