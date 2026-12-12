@@ -191,6 +191,7 @@ import CnLaw.Semantics.CivilCommercial.Company.BoardRecusal
 import CnLaw.Semantics.CivilCommercial.Company.CapitalIncrease
 import CnLaw.Semantics.CivilCommercial.Company.CreditorNotice
 import CnLaw.Semantics.CivilCommercial.Company.DerivativeSuit
+import CnLaw.Semantics.CivilCommercial.Company.DissolutionSuit
 import CnLaw.Semantics.CivilCommercial.Company.EquityPreemption
 import CnLaw.Semantics.CivilCommercial.Company.EquityTransfer
 import CnLaw.Semantics.CivilCommercial.Company.ForfeitureLifecycle
@@ -314,6 +315,7 @@ import CnLaw.Semantics.CivilCommercial.Property.SecurityLiquidationAndLimits
 import CnLaw.Semantics.CivilCommercial.Property.SecurityPriority
 import CnLaw.Semantics.CivilCommercial.Property.UsufructHabitationPossession
 import CnLaw.Semantics.CivilCommercial.Succession.Basic
+import CnLaw.Semantics.CivilCommercial.Succession.BequestSupportAgreement
 import CnLaw.Semantics.CivilCommercial.Succession.EstateAdministrator
 import CnLaw.Semantics.CivilCommercial.Succession.EstateDebts
 import CnLaw.Semantics.CivilCommercial.Succession.EstatePartitionFirst

@@ -5718,3 +5718,32 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 30 岁、40 岁年龄差与 8 岁同意两侧各差 1 岁具体算例 | `evalAdoptionAgeAndConsent` | `art1098_art1102_age_boundaries_concrete`, `art1104_consent_and_none_concrete` |
 
 **建模边界：**本模块不建模收养能力评估（第 1098 条第 1–4 项）、收养三代以内旁系同辈血亲子女例外（第 1099 条）、继父母收养继子女例外（第 1103 条）及民政部门收养登记程序（第 1105 条）。
+
+---
+
+## 《民法典》遗赠扶养协议主体适格、对价联动与遗嘱竞合（`CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean`）
+
+语料依据：`corpus/civil_code_succession.md`（第一千一百五十八条，第 189 行）与 `corpus/civil_code_succession_interp1.md`（第三条、第四十条，第 19 行、第 111 行），逐字引用。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1158 条：继承人以外的组织或个人适格性、依约履行享有受遗赠权及金额 `Option Nat` 缺失保留 | `CounterpartyStatus`, `isEligibleCounterparty`, `AgreementInput`, `AgreementOutcome`, `evalBequestSupport` | `art1158_eligible_iff_not_heir`, `art1158_statutory_heir_invalid`, `art1158_org_and_individual_eligible`, `art1158_performed_missing_legacy_none`, `art1158_performed_entitled_to_legacy` |
+| 继承编解释（一）第 40 条：双方无正当理由不履行致解除之受遗赠权丧失、供养费偿还、互斥与守恒 | `PerformanceStatus`, `supportCostReimbursed`, `supportCostUncompensated`, `evalBequestSupport` | `interp40_supporter_breach_forfeits_legacy_no_comp`, `interp40_testator_breach_missing_cost_none`, `interp40_testator_breach_reimburses_paid_cost`, `interp40_support_cost_partition_conserved`, `interp40_reimburse_and_forfeit_mutually_exclusive` |
+| 继承编解释（一）第 3 条：协议与遗嘱无抵触分别处理、有抵触按协议处理及遗产份额守恒 | `WillCoordinationEffect`, `evalWillCoordination`, `residualStatutoryShare` | `interp3_no_conflict_separate_execution`, `interp3_conflict_agreement_prevails`, `interp3_missing_agreement_or_will_none`, `interp3_estate_allocation_conserved` |
+| 第 1158 条、继承编解释（一）第 3、40 条：具体算例 | `evalBequestSupport`, `evalWillCoordination`, `residualStatutoryShare` | `art1158_interp40_eligibility_and_breach_concrete`, `interp3_will_coordination_concrete` |
+
+**建模边界：**本模块不建模“无正当理由”的个案事实认定、扶养义务履行程度酌情折抵、一般不予补偿之例外酌定及协议意思表示瑕疵，与既有 `Succession/Basic.lean`（第 1123 条）正交互补。
+
+---
+
+## 《公司法》股东请求解散公司之诉（`CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean`）
+
+语料依据：`corpus/company_law.md`（第二百三十一条，第 1245 行，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 231 条：百分之十表决权精确整数交叉相乘校验、单调性、表决权守恒与联合起诉可加性 | `meetsTenPercentVoting`, `remainingVotes`, `jointHeldVotes` | `art231_ten_percent_iff`, `art231_zero_total_votes_false`, `art231_ten_percent_monotone`, `art231_voting_partition_conserved`, `art231_joint_votes_additive` |
+| 第 231 条：表决权 `Option Nat` 缺失保留、无效数额排除、不足百分之十及三项实体要件充要联立 | `DissolutionSuitInput`, `DissolutionSuitStanding`, `evalDissolutionSuit` | `art231_missing_total_votes_none`, `art231_missing_held_votes_none`, `art231_invalid_votes_rejected`, `art231_below_ten_percent_barred`, `art231_missing_difficulty_barred`, `art231_missing_major_loss_barred`, `art231_other_means_available_barred`, `art231_all_conditions_met_standing`, `art231_standing_iff_all_four` |
+| 第 231 条：整数与非整除比例、实体要件缺一与联合起诉具体算例 | `evalDissolutionSuit`, `meetsTenPercentVoting`, `jointHeldVotes` | `art231_ten_percent_boundary_concrete`, `art231_substantive_and_joint_concrete` |
+
+**建模边界：**本模块不建模“经营管理发生严重困难”“股东利益受到重大损失”“通过其他途径不能解决”的个案事实认定，亦不建模解散后清算程序。
