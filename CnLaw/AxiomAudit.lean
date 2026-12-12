@@ -4527,3 +4527,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.JuvenileRecord.confidential_query_iff
 #print axioms CnLaw.Semantics.JuvenileRecord.withhold_iff
 #print axioms CnLaw.Semantics.JuvenileRecord.boundaries
+
+-- 网络司法拍卖规定第二十四条
+#print axioms CnLaw.Semantics.AuctionDefault.conservation
+#print axioms CnLaw.Semantics.AuctionDefault.bounds
+#print axioms CnLaw.Semantics.AuctionDefault.priority
+#print axioms CnLaw.Semantics.AuctionDefault.first_fen
+#print axioms CnLaw.Semantics.AuctionDefault.withheld_spec
+#print axioms CnLaw.Semantics.AuctionDefault.barred_iff
+#print axioms CnLaw.Semantics.AuctionDefault.settle_none_iff
+#print axioms CnLaw.Semantics.AuctionDefault.settle_some_iff
+#print axioms CnLaw.Semantics.AuctionDefault.gap_paid_iff

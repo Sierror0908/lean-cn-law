@@ -425,3 +425,7 @@ Checked both paragraphs of Regulations Art. 53 for lack of knowledge at filing, 
 ## Juvenile record sealing and reporting
 
 Checked Criminal Procedure Law Art. 286, Criminal Law Arts. 99–100 and the joint sealing measures. Review points include the inclusive 60-month limit, age at offence versus judgment, and confidentiality after query approval. Absence of a sealing duty does not authorize disclosure to recruiters.
+
+## Buyer default after an online judicial auction
+
+The independent read-only review for [issue #1179](https://github.com/lean-cn-law/lean-cn-law/issues/1179) checked the four uses of the deposit, the unapplied balance and the bar on the original buyer against [Article 24 of the online judicial auction provisions](https://www.court.gov.cn/zixun/xiangqing/24391.html). The revision distinguishes a pending decision from a reauction in progress. The arithmetic example now specifies the opening price and a separate example meets the Article 17 percentage limit. The reviewer rechecked all nine theorems, their audit entries and the bilingual pages.

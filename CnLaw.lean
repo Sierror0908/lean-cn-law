@@ -128,6 +128,7 @@ import CnLaw.Semantics.AnnualLeaveTransfer
 import CnLaw.Semantics.AnnuityAccountFee
 import CnLaw.Semantics.AnnuityFundRoles
 import CnLaw.Semantics.AssignedClaimSetoff
+import CnLaw.Semantics.AuctionDefault
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.BankruptcyContracts
 import CnLaw.Semantics.BankruptcyDeposit

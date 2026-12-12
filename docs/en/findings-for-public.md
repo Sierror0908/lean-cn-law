@@ -1762,3 +1762,9 @@ With a 61-month sentence or an age of 18 at the offence, neither protection appl
 ## What changes from age 17 to 18 with the same partial impairment?
 
 Under Articles 30–31 of the Administrative Penalty Law (2021 revision), consider a person with an intellectual disability whose ability to recognize their conduct was partly impaired but whose control was intact at the time of the violation. Assume all other penalty prerequisites are met and no special rules or independent grounds apply. At 17, a lighter or mitigated penalty is mandatory. Discretion under Article 31 cannot displace Article 30. At 18, the same relief is discretionary under these articles. Complete loss of control rules out a penalty at either age. Anyone under 14 is also exempt. This verifies a reading of the two rules together.
+
+## How much of the deposit reaches creditors when the buyer backs out?
+
+Under [Article 24 of the online judicial auction provisions](https://www.court.gov.cn/zixun/xiangqing/24391.html) (Fa Shi [2016] No. 18, effective 1 January 2017), a buyer who backs out after the sale forfeits the deposit and cannot bid at that reauction. In fen, suppose the opening and original sale prices are both 150 and the deposit is 30. Auction expenses and losses take 5. A resale at 130 absorbs another 20 to cover the price shortfall. Only 5 goes toward the case debt of 10. The separate property-related debt of 8 receives nothing and no balance remains.
+
+Setting both the opening and original sale prices to 100 and the resale price to 80 still yields 5, 20, 5 and 0. This tests arithmetic alone because 30 exceeds the usual Article 17 cap of 20 fen (20% of the opening price). This rule check makes no finding of a legislative defect.
