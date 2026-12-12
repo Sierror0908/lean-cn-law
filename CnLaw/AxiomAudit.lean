@@ -3379,3 +3379,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Code Arts. 832, 834–835
+#print axioms CnLaw.Semantics.ThroughFreight.articles_live
+#print axioms CnLaw.Semantics.ThroughFreight.outside_iff
+#print axioms CnLaw.Semantics.ThroughFreight.in_scope
+#print axioms CnLaw.Semantics.ThroughFreight.liable_iff
+#print axioms CnLaw.Semantics.ThroughFreight.segment_preserves
+#print axioms CnLaw.Semantics.ThroughFreight.no_duplicate
+#print axioms CnLaw.Semantics.ThroughFreight.joint_iff
+#print axioms CnLaw.Semantics.ThroughFreight.exempt_iff
+#print axioms CnLaw.Semantics.ThroughFreight.freight_scope
+#print axioms CnLaw.Semantics.ThroughFreight.special_controls
+#print axioms CnLaw.Semantics.ThroughFreight.zero_freight
+#print axioms CnLaw.Semantics.ThroughFreight.payment_alternatives
+#print axioms CnLaw.Semantics.ThroughFreight.force_loss
+#print axioms CnLaw.Semantics.ThroughFreight.located_loss

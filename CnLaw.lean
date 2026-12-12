@@ -284,6 +284,7 @@ import CnLaw.Semantics.SurvivorPension
 import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.ThirdPartyFraudVoidable
 import CnLaw.Semantics.ThirdPartyWorkInjury
+import CnLaw.Semantics.ThroughFreight
 import CnLaw.Semantics.TortLiabilityBoundaries
 import CnLaw.Semantics.TrafficCompensationOrder
 import CnLaw.Semantics.TrafficVictimReservation

@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Segment liability and freight in single-mode through carriage
+
+[PRC Civil Code](https://ipc.court.gov.cn/zh-cn/news/view-371.html), adopted on 28 May 2020 and effective from 1 January 2021, [Articles 832, 834 and 835](../../corpus/civil_code_contracts.md#L1261-L1267) govern the [model](../../CnLaw/Semantics/ThroughFreight.lean). It covers damage to or loss of goods in transit. Article 834 requires at least two carriers engaged in through carriage by the same mode. Each distinct carrier has one index. The segment input identifies the carrier on the affected leg. Other arrangements fall outside this combined inquiry. Articles 832 and 835 may still apply separately.
+
+Ordinary cargo liability rules apply and the proof outcome is assumed common to the carriers concerned. Under Article 832 the compensation list is empty if the carriers prove a cause sufficient for full exemption, namely force majeure, the inherent nature of the goods, reasonable wastage, or fault of the consignor or consignee. Otherwise the contracting carrier answers for the entire journey. Locating the harm on another carrier’s leg makes both jointly and severally liable for the same harm. Only the contracting carrier is listed if the leg is unknown or it operated that leg itself. Quantum, mixed causes and recourse require separate analysis.
+
+Article 835 turns on loss caused by force majeure. The model distinguishes this established causal fact from the carrier discharging its burden for exemption. Fact finding must be complete. Any other governing statute takes precedence. Under the default rule the carrier cannot demand a wholly unpaid positive freight charge. For a fully collected charge the consignor may seek its return. A zero charge leaves no amount at stake. Partial payment requires separate analysis. Article 835 does not resolve freight for damage alone or loss from another cause.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

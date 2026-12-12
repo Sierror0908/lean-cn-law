@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does A remain liable when goods are lost on B’s leg?
+
+A contracts with the consignor. A and B carry the goods by the same mode under a through arrangement. Under ordinary cargo rules, absent proof of exemption, A remains jointly and severally liable with B even after the loss is traced to B’s leg. If the carriers establish force majeure as the cause and are exempt, freight remains a separate question. Unless another statute provides otherwise, the consignor may seek return of the CNY 60 collected (6,000 fen). If wholly unpaid, the carrier cannot demand payment. A right to seek repayment does not establish actual receipt. [Civil Code Articles 832, 834 and 835](https://ipc.court.gov.cn/zh-cn/news/view-371.html) · [Rule check](../../CnLaw/Semantics/ThroughFreight.lean)
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
