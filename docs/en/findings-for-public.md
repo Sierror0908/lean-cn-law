@@ -1192,6 +1192,12 @@ Rule verification. With the schedule confirmed to apply and the same RMB 139,000
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## Does collective discussion dispense with legal review of a penalty?
+
+Suppose a proposed penalty under the ordinary procedure directly affects a third party’s major rights or interests and no other review ground applies. Under [the Administrative Penalty Law](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) (2021 revision, effective 15 July 2021), Art. 58(1)(ii), that connection alone does not trigger review before a hearing. Once the hearing procedure is complete, the decision is barred if review is missing or failed, even after collective discussion by the heads of the authority.
+
+Conversely, for complex circumstances or a major violation, successful review cannot replace the collective discussion and decision required by Art. 57(2). This check leaves open whether a hearing may be omitted. [Rules and proofs](legal-mapping.md#collective-decisions-and-legal-review-of-administrative-penalties)
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):

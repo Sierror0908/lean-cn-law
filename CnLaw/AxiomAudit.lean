@@ -2653,6 +2653,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_unqualified_none
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_amounts_concrete
 
+-- 《行政处罚法》第 57 条第 2 款、第 58 条
+#print axioms CnLaw.Semantics.AdministrativePenaltyReview.qualification_violation_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyReview.collective_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyReview.review_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyReview.hearing_changes_review_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyReview.procedures_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyReview.review_required
+#print axioms CnLaw.Semantics.AdministrativePenaltyReview.collective_required
+#print axioms CnLaw.Semantics.AdministrativePenaltyReview.third_party_hearing_boundary
+
 -- 《行政处罚法》追责时效分档、一事不再罚款与从旧兼从轻（第 29、36、37 条）
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_two_year_discovery_cliff_concrete
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_five_year_tier_discovery_cliff_concrete
