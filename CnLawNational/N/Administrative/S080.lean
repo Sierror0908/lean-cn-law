@@ -8,7 +8,7 @@ import CnLawNational.N.Administrative.S080.Part002
 /-!
 # CnLawNational.N.Administrative.S080 — 中华人民共和国学前教育法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：150 款规范节点，共 180 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：151 款规范节点，共 181 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Administrative.S080
@@ -21,22 +21,22 @@ def items_chunk_1 : List Item :=
   [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106, i_107, i_108, i_109, i_110, i_111, i_112, i_113, i_114, i_115, i_116, i_117, i_118, i_119, i_120, i_121, i_122, i_123, i_124, i_125, i_126, i_127]
 
 def items_chunk_2 : List Item :=
-  [i_128, i_129, i_130, i_131, i_132, i_133, i_134, i_135, i_136, i_137, i_138, i_139, i_140, i_141, i_142, i_143, i_144, i_145, i_146, i_147, i_148, i_149]
+  [i_128, i_129, i_130, i_131, i_132, i_133, i_134, i_135, i_136, i_137, i_138, i_139, i_140, i_141, i_142, i_143, i_144, i_145, i_146, i_147, i_148, i_149, i_150]
 
 def items : List Item := items_chunk_0 ++ (items_chunk_1 ++ items_chunk_2)
 
-theorem item_count : items.length = 150 := by
+theorem item_count : items.length = 151 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
   have h1 : items_chunk_1.length = 64 := by decide
-  have h2 : items_chunk_2.length = 22 := by decide
+  have h2 : items_chunk_2.length = 23 := by decide
   simp only [List.length_append, h0, h1, h2]
 
-theorem norm_count : normCount items = 180 := by
+theorem norm_count : normCount items = 181 := by
   unfold items
   have h0 : normCount items_chunk_0 = 71 := by decide
   have h1 : normCount items_chunk_1 = 83 := by decide
-  have h2 : normCount items_chunk_2 = 26 := by decide
+  have h2 : normCount items_chunk_2 = 27 := by decide
   simp only [normCount_append, h0, h1, h2]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by

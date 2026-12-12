@@ -14,7 +14,7 @@ import CnLawNational.N.Procedural
 # CnLawNational.N.Index — 全国 300 部现行法律 Layer-2 霍菲尔德规范语义层总索引
 
 锚点：`lexifina/china-law@8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f` · 基准日：`2026-12-12`
-经 Lean 4.36.0 内核端到端证明：共 300 部现行法律，37707 个有效规范款节点，48329 条经原文引证校验的霍菲尔德规范。
+经 Lean 4.36.0 内核端到端证明：共 300 部现行法律，37893 个有效规范款节点，48546 条经原文引证校验的霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Index
@@ -27,11 +27,11 @@ def totalItems : Nat :=
 def totalNorms : Nat :=
   CnLawNational.N.Constitution.deptNorms + CnLawNational.N.Constitutional.deptNorms + CnLawNational.N.CivilCommercial.deptNorms + CnLawNational.N.Administrative.deptNorms + CnLawNational.N.Economic.deptNorms + CnLawNational.N.Social.deptNorms + CnLawNational.N.Ecology.deptNorms + CnLawNational.N.Criminal.deptNorms + CnLawNational.N.Procedural.deptNorms
 
-theorem national_total_items : totalItems = 37707 := by
+theorem national_total_items : totalItems = 37893 := by
   unfold totalItems
   simp only [CnLawNational.N.Constitution.total_items, CnLawNational.N.Constitutional.total_items, CnLawNational.N.CivilCommercial.total_items, CnLawNational.N.Administrative.total_items, CnLawNational.N.Economic.total_items, CnLawNational.N.Social.total_items, CnLawNational.N.Ecology.total_items, CnLawNational.N.Criminal.total_items, CnLawNational.N.Procedural.total_items]
 
-theorem national_total_norms : totalNorms = 48329 := by
+theorem national_total_norms : totalNorms = 48546 := by
   unfold totalNorms
   simp only [CnLawNational.N.Constitution.total_norms, CnLawNational.N.Constitutional.total_norms, CnLawNational.N.CivilCommercial.total_norms, CnLawNational.N.Administrative.total_norms, CnLawNational.N.Economic.total_norms, CnLawNational.N.Social.total_norms, CnLawNational.N.Ecology.total_norms, CnLawNational.N.Criminal.total_norms, CnLawNational.N.Procedural.total_norms]
 

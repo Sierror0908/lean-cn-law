@@ -5,8 +5,10 @@ import CnLawNational.S.Ecology.S007
 namespace CnLawNational.N.Ecology.S007
 open CnLaw
 
-def i_128 : Item := ⟨⟨CnLawNational.S.Ecology.S007.s_81, "1", some 0⟩, [⟨.other, "从事防洪活动", "依照防洪法的规定执行", [], [], "", "", "防洪活动", [], "从事防洪活动，依照防洪法的规定执行。"⟩], true⟩
-def i_129 : Item := ⟨⟨CnLawNational.S.Ecology.S007.s_81, "2", some 1⟩, [⟨.other, "水污染防治", "依照水污染防治法的规定执行", [], [], "", "", "水污染防治", [], "水污染防治，依照水污染防治法的规定执行。"⟩], true⟩
-def i_130 : Item := ⟨⟨CnLawNational.S.Ecology.S007.s_82, "1", some 0⟩, [⟨.effect, "本法", "自2002年10月1日起施行", [], [], "2002年10月1日", "", "", [], "本法自2002年10月1日起施行。"⟩], true⟩
+def i_128 : Item := ⟨⟨CnLawNational.S.Ecology.S007.s_79, "1", some 0⟩, [⟨.definition, "本法", "界定水工程为在江河、湖泊和地下水源上开发、利用、控制、调配和保护水资源的各类工程", [], [], "", "", "江河、湖泊和地下水源上开发、利用、控制、调配和保护水资源的各类工程", [], "本法所称水工程，是指在江河、湖泊和地下水源上开发、利用、控制、调配和保护水资源的各类工程。"⟩], true⟩
+def i_129 : Item := ⟨⟨CnLawNational.S.Ecology.S007.s_80, "1", some 0⟩, [⟨.other, "海水的开发、利用、保护和管理活动", "依照有关法律的规定执行", [], [], "", "", "海水的开发、利用、保护和管理", [], "海水的开发、利用、保护和管理，依照有关法律的规定执行。"⟩], true⟩
+def i_130 : Item := ⟨⟨CnLawNational.S.Ecology.S007.s_81, "1", some 0⟩, [⟨.other, "从事防洪活动", "依照防洪法的规定执行", [], [], "", "", "防洪活动", [], "从事防洪活动，依照防洪法的规定执行。"⟩], true⟩
+def i_131 : Item := ⟨⟨CnLawNational.S.Ecology.S007.s_81, "2", some 1⟩, [⟨.other, "水污染防治", "依照水污染防治法的规定执行", [], [], "", "", "水污染防治", [], "水污染防治，依照水污染防治法的规定执行。"⟩], true⟩
+def i_132 : Item := ⟨⟨CnLawNational.S.Ecology.S007.s_82, "1", some 0⟩, [⟨.effect, "本法", "自2002年10月1日起施行", [], [], "2002年10月1日", "", "", [], "本法自2002年10月1日起施行。"⟩], true⟩
 
 end CnLawNational.N.Ecology.S007
