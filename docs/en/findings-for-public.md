@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Civil Code Arts. 889, 897 and 898 — Safekeeping fees and declarations of valuables
+
+An undeclared valuable is damaged during safekeeping because the custodian failed to care for it properly. The custodian proves only ordinary negligence occurred. If the fee term is unclear and Art. 510 leaves it unresolved, the arrangement is deemed gratuitous and the custodian is exempt. With an agreed fee of RMB 50 (5,000 fen), the custodian is liable and may compensate as for an ordinary item. The fee does not determine the damages.
+
+Even in gratuitous safekeeping the custodian must establish both absence of intent and absence of gross negligence. If either remains unproved when evidence closes, the Art. 897 exception fails. That failure alone establishes neither intent nor gross negligence. This is a check of existing rules and makes no finding of a legislative defect.

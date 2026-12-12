@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 民法典第889、897、898条
+#print axioms CnLaw.Semantics.Safekeeping.agreed_priority
+#print axioms CnLaw.Semantics.Safekeeping.supplement_priority
+#print axioms CnLaw.Semantics.Safekeeping.terms_or_default
+#print axioms CnLaw.Semantics.Safekeeping.gratuitous_iff
+#print axioms CnLaw.Semantics.Safekeeping.outside_iff
+#print axioms CnLaw.Semantics.Safekeeping.exempt_iff
+#print axioms CnLaw.Semantics.Safekeeping.liable_iff
+#print axioms CnLaw.Semantics.Safekeeping.item_independent
+#print axioms CnLaw.Semantics.Safekeeping.ordinary_option_iff
+#print axioms CnLaw.Semantics.Safekeeping.fee_switch_iff
+#print axioms CnLaw.Semantics.Safekeeping.ordinary_negligence_example

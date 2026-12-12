@@ -2278,3 +2278,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
+
+## 民法典保管合同（`CnLaw/Semantics/Safekeeping.lean`）
+
+[《中华人民共和国民法典》](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020年5月28日通过，2021年1月1日起施行），对照 `corpus/civil_code_contracts.md`。以有效保管合同为前提，排除第893条未告知致损等独立事由。
+
+| 条文 | 输入与结论 | 证明 |
+|---|---|---|
+| 第889条两款、第510条 | `feeFen` 以分计。没有约定或约定不明时，先看补充协议，不能达成再按相关条款或交易习惯确定。用零表示明确无偿，三步穷尽仍不能确定才视为无偿。未核实的资料不能当作穷尽。 | `agreed_priority`、`supplement_priority`、`terms_or_default`、`gratuitous_iff` |
+| 第897条 | `liability` 限保管期内因保管不善造成毁损或灭失，缺一则不作判断。无偿且保管人对无故意、无重大过失两项均举证成功才免责。固定事故和举证结果，从法定无偿改为任意正额约定，恰在上述范围内且两项均证明时改变责任。 | `outside_iff`、`exempt_iff`、`liable_iff`、`fee_switch_iff` |
+| 第898条 | 货币、有价证券或其他贵重物品应由寄存人声明，保管人验收或者封存。`assess` 仅在应赔且贵重物品未声明时标记可按一般物品赔偿，声明不改变第897条的责任判断。验收、封存履行情况与估价另行认定。 | `item_independent`、`ordinary_option_iff`、`ordinary_negligence_example` |
