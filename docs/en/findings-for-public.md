@@ -1608,6 +1608,12 @@ A Shenzhen appellate court upheld a conviction for refusing to pay wages and gra
 
 The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Supreme People's Court Compensation Committee kept the award for loss of liberty and raised the mental-distress award to RMB 1.2 million. It applied the interpretation effective on 1 April 2021 and considered the conviction, detention and mental harm. The Lean replay checks the transition for the pending case, the grounds for exceeding the ordinary 50% benchmark, and the amount recorded in the decision as separate facts. [SPC case 1](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [Issue #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [Sources and model](legal-mapping.md#ordinary-benchmarks-and-exceptions-for-mental-distress-awards)
 
+## Does the first buyer to pay always have the better claim for delivery?
+
+Both sale contracts are valid, A and B both seek actual performance, and neither has received the item. For ordinary equipment, A pays first and can seek delivery. For a motor vehicle, A still pays first but B registers the transfer first. B can seek delivery.
+
+Now suppose the seller has already delivered the vehicle to A and then registers it to B. A can seek registration in A's name. See [Articles 6 and 7 of the sale contract interpretation](https://www.court.gov.cn/fabu/xiangqing/282621.html) and the [worked example](../../CnLaw/Semantics/CivilCommercial/Contracts/MultipleSales.lean) in `different_buyers`. If the order of receipt is unclear, the model cannot simply defer to registration.
+
 ## Must a refrigerator buyer sue within six months?
 
 Under Article 23(3) of the Consumer Rights Protection Law, the six-month test turns on the discovery date. A consumer receives a refrigerator from a trader for household use on 10 January 2025. The parties dispute an alleged defect. Assuming no extension, the period ends on 10 July. If the consumer discovers the problem on 20 May and sues on 20 August, the trader still bears the burden of proof concerning the defect. Discovery on 20 July falls outside the period. Article 23(3) then leaves the burden unallocated and creates no presumption that the refrigerator was sound. Limitation periods are a separate question.

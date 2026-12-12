@@ -2254,6 +2254,14 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**确切证据证明标准、四类经营/信用恶化事实、适当担保与合理期限长短均由外部事实认定；解除生效时点与解除后果衔接第 565、566 条。
 ---
 
+## 一物多卖时的交付、付款与转移登记
+
+[最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释](https://www.court.gov.cn/fabu/xiangqing/282621.html)（2020 年修正，2021 年 1 月 1 日起施行）第 6、7 条对应[语料](../corpus/sale_contract_interp.md)与 [MultipleSales](../CnLaw/Semantics/CivilCommercial/Contracts/MultipleSales.lean)。限同一出卖人将同一动产分别卖给甲乙，两合同均有效，两人均请求实际履行。后两项有一项不具备，返回范围外（`outside_iff`）。
+
+- 第 6 条第（一）至（三）项。普通动产先受领者可请求确认所有权已经转移。两人均未受领才查谁先付款，均未付款再查哪份合同依法成立在先。后两层支持请求交付等合同义务。
+- 第 7 条第（一）至（四）项。船舶、航空器、机动车等特殊动产先受领者可请求办转移登记，已交付甲又给乙登记时也支持甲请求登记到自己名下。均未受领时先办转移登记者可请求交付，均未登记才按合同成立先后支持交付和登记（`receipt_controls`、`delivery_iff`、`contract_fallback`）。
+- 交付、付款及登记事实分别核定。`compareEvents` 仅在同类事件内比较序号，越小越早。并列或情况不明均待核，只有两边均未发生才查下一层（`neither_iff`、`tie_stops`、`second_order_unresolved`）。合同先后无法区分也待核。部分付款是否构成支付价款等由外部判断。仅列相应请求的支持路径，不裁断合同效力、损害赔偿或其他权利。
+
 ## 《民法典》买卖合同检验期间、质量保证期与二年通知期限（`CnLaw/Semantics/CivilCommercial/Contracts/SaleInspectionPeriod.lean`）
 
 语料依据：`corpus/civil_code_contracts.md`（第 620–623 条）。本专题为现行规则正面实现核验（10 条公开定理，未引用 `corpus/sale_contract_interp.md`），不新增 `SEMANTIC_FAULTS` 或修法草案。

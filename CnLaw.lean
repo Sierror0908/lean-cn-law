@@ -215,6 +215,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.InstallmentSaleTermination
 import CnLaw.Semantics.CivilCommercial.Contracts.JointDebtRecourse
 import CnLaw.Semantics.CivilCommercial.Contracts.LeaseTerms
 import CnLaw.Semantics.CivilCommercial.Contracts.LiquidatedDamagesAdjustment
+import CnLaw.Semantics.CivilCommercial.Contracts.MultipleSales
 import CnLaw.Semantics.CivilCommercial.Contracts.OfferWithdrawalPriority
 import CnLaw.Semantics.CivilCommercial.Contracts.Payment
 import CnLaw.Semantics.CivilCommercial.Contracts.PerformanceDeposit

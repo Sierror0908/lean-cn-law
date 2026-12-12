@@ -2248,6 +2248,14 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 527–528). Positive rule
 **Scope boundaries:** Evidentiary sufficiency, deterioration facts, appropriateness of security, and grace-period length remain external factual determinations; post-termination notice and consequences connect to Arts. 565–566.
 ---
 
+## Delivery, payment and transfer registration in competing sales
+
+Articles 6 and 7 of the [Supreme People's Court interpretation on sale contracts](https://www.court.gov.cn/fabu/xiangqing/282621.html) (2020 revision, effective 1 January 2021) correspond to the [corpus](../../corpus/sale_contract_interp.md) and [MultipleSales](../../CnLaw/Semantics/CivilCommercial/Contracts/MultipleSales.lean). One seller sells the same movable to A and B. Both contracts must be valid and both buyers must seek actual performance. Failure of either prerequisite places the case outside scope (`outside_iff`).
+
+- Article 6(1)–(3). For ordinary movables the first recipient may seek confirmation that title has passed. If neither buyer took delivery, look to first payment. Only if neither paid does the earlier lawfully formed contract control. Both alternatives support a request for delivery and related performance.
+- Article 7(1)–(4). For special movables such as vessels, aircraft and motor vehicles, the first recipient may seek transfer registration. Even if the seller delivers to A and then registers to B, A may seek registration in A's name. If neither took delivery, the first to register may seek delivery. If neither registered either, the earlier contract supports delivery and registration (`receipt_controls`, `delivery_iff`, `contract_fallback`).
+- Receipt, payment and registration are verified separately. `compareEvents` compares ranks within each event type, with lower ranks earlier. Ties or missing evidence require review. Only confirmed absence on both sides opens the next tier (`neither_iff`, `tie_stops`, `second_order_unresolved`). Unresolved formation order also requires review when reached. Whether partial payment counts is determined externally. The model identifies supported requests without deciding validity, damages or other rights.
+
 ## Civil Code Sale Inspection Periods, Quality Warranty & Two-Year Notice Limit (`CnLaw/Semantics/CivilCommercial/Contracts/SaleInspectionPeriod.lean`)
 
 Corpus source: `corpus/civil_code_contracts.md` (Arts. 620–623). Positive rule verification (10 public theorems, without citing `corpus/sale_contract_interp.md`); adds no `SEMANTIC_FAULTS` or amendment proposals.

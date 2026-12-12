@@ -3751,6 +3751,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.track_predicates_disjoint
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.conclude_mutually_exclusive
 
+-- 买卖合同司法解释第6、7条，普通与特殊动产的多重买卖。
+#print axioms CnLaw.Semantics.MultipleSales.neither_iff
+#print axioms CnLaw.Semantics.MultipleSales.strict_priority
+#print axioms CnLaw.Semantics.MultipleSales.missing_order
+#print axioms CnLaw.Semantics.MultipleSales.outside_iff
+#print axioms CnLaw.Semantics.MultipleSales.delivery_iff
+#print axioms CnLaw.Semantics.MultipleSales.receipt_controls
+#print axioms CnLaw.Semantics.MultipleSales.delivery_order_unresolved
+#print axioms CnLaw.Semantics.MultipleSales.competing_priorities
+#print axioms CnLaw.Semantics.MultipleSales.second_order_unresolved
+#print axioms CnLaw.Semantics.MultipleSales.contract_fallback
+#print axioms CnLaw.Semantics.MultipleSales.no_contract_priority
+#print axioms CnLaw.Semantics.MultipleSales.tie_stops
+#print axioms CnLaw.Semantics.MultipleSales.irrelevant_facts
+#print axioms CnLaw.Semantics.MultipleSales.different_buyers
+
 -- 《民法典》合同编买卖章分期付款买卖五分之一解除悬崖、催告规则与双选择权（第 634 条）
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_one_fifth_cliff_boundary_concrete
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_grace_period_boundary_concrete
