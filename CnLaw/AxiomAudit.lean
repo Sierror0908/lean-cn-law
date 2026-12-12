@@ -3379,3 +3379,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Procedure Law Arts. 207–208 and SPC Interpretation Art. 370
+#print axioms CnLaw.Semantics.SecurityRealization.invalid_iff
+#print axioms CnLaw.Semantics.SecurityRealization.full_dispute_iff
+#print axioms CnLaw.Semantics.SecurityRealization.conditions_failed
+#print axioms CnLaw.Semantics.SecurityRealization.conditions_unknown
+#print axioms CnLaw.Semantics.SecurityRealization.mandatory_iff
+#print axioms CnLaw.Semantics.SecurityRealization.discretionary_iff
+#print axioms CnLaw.Semantics.SecurityRealization.partial_ceiling
+#print axioms CnLaw.Semantics.SecurityRealization.ceiling_change

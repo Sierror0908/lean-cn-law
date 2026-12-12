@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Partial disputes in special proceedings to realize a security interest
+
+Read Articles 207–208 of the [Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) (2023 revision effective 1 January 2024) with Articles 359–370 of the [SPC Interpretation](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (revision effective 10 April 2022). Former Article 203 cited in Article 359 corresponds to current Article 207. The model assumes a divisible monetary claim, standing, proper jurisdiction and lawful acceptance. External review covers jurisdiction for pledges of rights, specialized courts and any agreed order of realization in mixed security arrangements. Arbitration cases are excluded, particularly where the respondent seeks dismissal based on an arbitration clause in the security contract under [Article 45, paragraph 2 of the SPC Security Interpretation](https://www.court.gov.cn/zixun/xiangqing/282721.html) (effective 1 January 2021), which provides for notice of arbitration for disputed claims.
+
+`SecurityRealization.review` takes the total and the amount in substantive dispute in fen as determined after Article 369 review. An objection alone does not establish that amount. A zero total or dispute exceeding the total yields `none`. A dispute covering the entire claim requires dismissal and notice to the applicant to sue under Article 370(3). Any undisputed balance must admit a uniform assessment of realization conditions and other legal requirements. Unknown facts suspend the model’s assessment. Confirmed noncompliance entails dismissal under Article 208 and the parties may sue. When conditions are met, Article 370(1) requires authorization of auction or sale for a wholly undisputed claim. Article 370(2) permits authorization only for the undisputed portion of a partially disputed claim.
+
+`discretionary_iff` proves that the positive ceiling and positive disputed amount exactly partition the claim. `partial_ceiling` rules out any excess. Between two partial disputes at a fixed total, `ceiling_change` proves that the ceiling falls by exactly the increase in the disputed amount. This arithmetic consequence of divisibility preserves judicial discretion and makes no finding of a legislative defect.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

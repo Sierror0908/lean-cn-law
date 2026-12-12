@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## If CNY 200,000 of a CNY 1 million secured claim is disputed, can the court address the balance first?
+
+Yes. Assume the court has properly accepted the application, the claim is divisible and no arbitration exception applies. After review, the court finds a substantive dispute over only CNY 200,000 and all conditions for realization met for the remaining CNY 800,000. Under [Article 370(2) of the SPC Interpretation of the Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 revision), the court may authorize auction or sale of the collateral for that balance. A partial dispute alone does not compel dismissal of the entire application. Nor must the court grant the balance.
+
+CNY 800,000 is the ceiling on the claim covered by this special procedure in the example. Sale proceeds and ultimate recovery require separate determinations.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
