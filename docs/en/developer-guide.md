@@ -199,7 +199,7 @@ This repository supports two parallel engineering tracks: the **5-step single-st
 
 ### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.6)
 
-- **Topic PRs** — After adding a Lean module, run `python scripts/sync_registry.py --sync-imports` and commit the updated `CnLaw.lean`. Run `python scripts/sync_registry.py --check-topic` to verify imports and regenerate the six dashboard blocks twice in isolation. Keep the existing counters in both READMEs, both STATUS pages and both portal homepages. Continue to update the corpus, axiom audit, bilingual research text and generated research pages with the topic.
+- **Topic PRs (zero global hotspot conflicts)** — Add your module under `CnLaw/Semantics/<Dept>/...` and its sharded bilingual mapping under `docs/mapping/<dept>/<topic>.md` and `docs/en/mapping/<dept>/<topic>.md` (or the department file `docs/{,en/}mapping/<dept>.md`). Topic PRs do **not** need to hand-edit `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `docs/{,en/}legal-mapping.md`, `site/{,en/}research/phase-3.html`, or the six dashboard snapshot blocks in the READMEs, STATUS pages, and portal homepages. Run `python scripts/sync_registry.py --check-topic`, `python scripts/build_site.py --check-topic`, and `python scripts/verify.py` locally to verify full kernel axioms and isolated generation; post-merge automation refreshes all generated global files centrally.
 
 For automated batch compilation across national laws, administrative regulations, and SPC/SPP judicial interpretations (see [`ROADMAP.md`](ROADMAP.md)), enforce four architectural rules:
 

@@ -15,6 +15,7 @@ Runs:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import pathlib
@@ -274,16 +275,55 @@ def check_no_sorry_or_custom_axiom(replays: list[pathlib.Path] | None = None) ->
     print(f"Verified {len(lean_files)} Lean files: 0 sorry/admit, 0 custom axiom declarations.")
 
 
+def verify_scanner_matches_native_inventory(
+    public_theorems: list[str],
+    root: pathlib.Path = ROOT,
+) -> None:
+    """Fail closed if the fast Python theorem scanner in sync_registry diverges from Lean's native inventory."""
+    import sync_registry
+
+    scanned = set(sync_registry.discover_public_theorems(root))
+    native = set(public_theorems)
+    if scanned != native:
+        missing = sorted(native - scanned)[:20]
+        extra = sorted(scanned - native)[:20]
+        raise RuntimeError(
+            "sync_registry.discover_public_theorems diverged from Lean's native theorem inventory "
+            f"(missing={missing!r}, extra={extra!r})"
+        )
+
+
+def render_live_audit_source(
+    modules: list[str],
+    public_theorems: list[str],
+    file_to_theorems: dict[str, set[str]],
+) -> str:
+    """Build a self-contained Lean audit script covering every live explicit public theorem."""
+    import_mods = [
+        mod for mod in modules
+        if file_to_theorems.get(mod.replace(".", "/") + ".lean")
+    ]
+    if not import_mods:
+        import_mods = [mod for mod in modules if mod != "Main"]
+    lines = [f"import {mod}" for mod in sorted(import_mods)]
+    lines.append("")
+    for decl in sorted(public_theorems):
+        lines.append(f"#print axioms {decl}")
+    return "\n".join(lines) + "\n"
+
+
 def verify_axiom_audit_and_fault_decls(
     public_theorems: list[str],
     file_to_theorems: dict[str, set[str]],
     audited: set[str] | None = None,
+    *,
+    require_manifest_coverage: bool = True,
 ) -> set[str]:
     if audited is None:
         audited = read_active_audit_declarations(ROOT / "CnLaw" / "AxiomAudit.lean")
 
     missing_audit = [thm for thm in public_theorems if thm not in audited]
-    if missing_audit:
+    if missing_audit and require_manifest_coverage:
         raise RuntimeError(
             "Public theorems missing from CnLaw/AxiomAudit.lean:\n  " + "\n  ".join(missing_audit)
         )
@@ -301,10 +341,17 @@ def verify_axiom_audit_and_fault_decls(
             "SEMANTIC_FAULTS declarations missing from declared Lean files:\n  "
             + "\n  ".join(missing_fault_decls)
         )
-    print(
-        f"Verified AxiomAudit.lean coverage ({len(public_theorems)} public theorems) "
-        f"and {len(SEMANTIC_FAULTS)} SEMANTIC_FAULTS declarations."
-    )
+    if missing_audit:
+        print(
+            f"Note: CnLaw/AxiomAudit.lean has {len(audited)} manifest entries vs {len(public_theorems)} "
+            f"live public theorems ({len(missing_audit)} pending post-merge --sync-audit refresh); "
+            f"all {len(public_theorems)} live theorems will be kernel-audited directly."
+        )
+    else:
+        print(
+            f"Verified AxiomAudit.lean coverage ({len(public_theorems)} public theorems) "
+            f"and {len(SEMANTIC_FAULTS)} SEMANTIC_FAULTS declarations."
+        )
     return audited
 
 
@@ -362,10 +409,19 @@ def verify_axiom_output_allowlist(audit_out: str, expected_decls: set[str]) -> N
         raise RuntimeError("Declarations missing from axiom audit output:\n  " + "\n  ".join(sorted(missing)))
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Unified end-to-end verification suite for lean-cn-law.")
+    parser.add_argument(
+        "--strict-audit-manifest",
+        action="store_true",
+        help="Require CnLaw/AxiomAudit.lean on disk to match the auto-generated full manifest byte-for-byte.",
+    )
+    args = parser.parse_args(argv)
+
     from tax_schedules import comprehensive_schedule_check
     from norm_batch import CorpusIndex, compile_lines, render_lean
     from retirement_appendices import CORPUS_ID, lean_appendix_checks
+    import sync_registry
 
     verify_corpus_checksums()
     from income_tax_tables import verify_income_tax_tables
@@ -380,7 +436,13 @@ def main() -> int:
     modules = project_lean_modules()
     run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
     public_theorems, file_to_theorems, audited_decls = collect_native_theorems(modules, replays)
-    verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems, audited_decls)
+    verify_scanner_matches_native_inventory(public_theorems, ROOT)
+    verify_axiom_audit_and_fault_decls(
+        public_theorems,
+        file_to_theorems,
+        audited_decls,
+        require_manifest_coverage=args.strict_audit_manifest,
+    )
     index = CorpusIndex()
     with (ROOT / "scripts/tests/fixtures/norm_candidates.jsonl").open("rb") as candidates:
         batch = compile_lines(candidates, index)
@@ -394,12 +456,33 @@ def main() -> int:
     run_cmd(lean_cmd("lake env lean --stdin"), input_text=lean_appendix_checks(retirement))
     print("Verified all four retirement appendices against the Lean retirement formulas.")
     run_cmd(lean_cmd("lake exe cnlaw-audit"))
-    audit_out = run_cmd(lean_cmd("lake env lean CnLaw/AxiomAudit.lean"))
+    if args.strict_audit_manifest:
+        expected_manifest = sync_registry.render_axiom_audit(ROOT)
+        actual_manifest = (ROOT / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8").replace("\r\n", "\n")
+        if actual_manifest != expected_manifest:
+            raise RuntimeError(
+                "CnLaw/AxiomAudit.lean is out of sync with auto-generated manifest; "
+                "run `python scripts/sync_registry.py --sync-audit`."
+            )
+        audit_out = run_cmd(lean_cmd("lake env lean CnLaw/AxiomAudit.lean"), display_output=False)
+        expected_set = audited_decls
+    else:
+        live_audit_source = render_live_audit_source(modules, public_theorems, file_to_theorems)
+        audit_out = run_cmd(
+            lean_cmd("lake env lean --stdin"),
+            input_text=live_audit_source,
+            display_output=False,
+        )
+        expected_set = set(public_theorems)
     if "sorryAx" in audit_out:
         raise RuntimeError("Axiom audit detected sorryAx!")
     if "error:" in audit_out:
         raise RuntimeError("Axiom audit reported errors!")
-    verify_axiom_output_allowlist(audit_out, audited_decls)
+    verify_axiom_output_allowlist(audit_out, expected_set)
+    print(
+        f"Verified kernel axiom allowlist {{propext, Classical.choice, Quot.sound}} "
+        f"for all {len(expected_set)} public theorems."
+    )
     run_judgment_replays(replays)
     print("\nALL VERIFICATION CHECKS PASSED SUCCESSFULLY.")
     return 0

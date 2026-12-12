@@ -7,27 +7,41 @@ on:
     types: [opened]
   issue_comment:
     types: [created]
+  pull_request_review:
+    types: [submitted]
   pull_request_review_comment:
+    types: [created]
+  discussion:
+    types: [created]
+  discussion_comment:
     types: [created]
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: read
-  pull-requests: read
+  pull-requests: write
+  discussions: read
 
 concurrency:
-  group: sync-contributors
+  group: main-writeback
   cancel-in-progress: false
 
 jobs:
   sync:
-    # Fork inline-comment events have a read-only token. Main pushes and the
-    # scheduled scan also collect their comments from the repository-wide API.
+    # Fork review events have a read-only token; main pushes and the daily
+    # scheduled scan still collect their contributions via the repository API.
     if: >-
       github.actor != 'github-actions[bot]' &&
+      (github.event_name != 'push' || (
+        !contains(github.event.head_commit.message, '[skip ci]') &&
+        !startsWith(github.event.head_commit.message, 'chore(sync):') &&
+        !startsWith(github.event.head_commit.message, 'chore(contributors):')
+      )) &&
+      (github.event_name != 'pull_request_review' ||
+       github.event.pull_request.head.repo.full_name == github.repository) &&
       (github.event_name != 'pull_request_review_comment' ||
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
@@ -36,8 +50,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 1
-          persist-credentials: false
+          fetch-depth: 20
+          token: ${{ secrets.SYNC_WRITE_TOKEN || secrets.GITHUB_TOKEN }}
+          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -46,35 +61,104 @@ jobs:
 
       - name: Sync contributors.json and bilingual README tables
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.SYNC_WRITE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           python3 scripts/sync_contributors.py
           python3 scripts/sync_contributors.py --check
 
-      - name: Prepare contributor wall patch
-        id: patch
+      - name: Enforce strict contributor file allowlist and stage changes
+        id: changes
         run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          allow = {
+              "site/assets/contributors.json",
+              "README.md",
+              "README_EN.md",
+          }
+          status = subprocess.check_output(["git", "status", "--porcelain", "-uall"], text=True)
+          changed = []
+          for line in status.splitlines():
+              if not line.strip():
+                  continue
+              path = line[3:].strip()
+              if path not in allow:
+                  print(f"::error::Refusing to auto-write unexpected path outside allowlist: {path}", file=sys.stderr)
+                  sys.exit(1)
+              changed.append(path)
+          print(f"Allowlist check passed ({len(changed)} changed files).")
+          PY
+
+          git add -- site/assets/contributors.json README.md README_EN.md
           patch="$RUNNER_TEMP/contributor-wall.patch"
-          git diff --binary -- site/assets/contributors.json README.md README_EN.md > "$patch"
+          git diff --cached --binary > "$patch"
           if [ -s "$patch" ]; then
+            git diff --cached --name-only
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "Contributor wall already up to date."
           fi
 
-      - name: Upload contributor wall patch
-        if: steps.patch.outputs.changed == 'true'
+      - name: Write back to main (with protected-branch rolling PR fallback)
+        if: steps.changes.outputs.changed == 'true'
+        id: writeback
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_WRITE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(contributors): sync equal contributor wall [skip ci]"
+
+          git pull --rebase origin main
+          if git push origin HEAD:main; then
+            echo "pushed_main=true" >> "$GITHUB_OUTPUT"
+            printf '\nCommitted and pushed refreshed equal contributor wall directly to `main`.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "pushed_main=false" >> "$GITHUB_OUTPUT"
+          echo "Direct push to protected main was rejected; falling back to rolling sync PR."
+          git commit --amend -m "chore(contributors): sync equal contributor wall"
+          git push --force origin HEAD:refs/heads/bot/sync-contributors
+
+          existing_pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head bot/sync-contributors --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing_pr" ]; then
+            gh pr edit "$existing_pr" --repo "$GITHUB_REPOSITORY" \
+              --title "chore(contributors): sync equal contributor wall" \
+              --body "Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering all equal contribution forms (commits, Co-authored-by, PRs, PR reviews, issues, comments, and GitHub Discussions)."
+            pr_num="$existing_pr"
+          else
+            pr_url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head bot/sync-contributors \
+              --title "chore(contributors): sync equal contributor wall" \
+              --body "Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering all equal contribution forms (commits, Co-authored-by, PRs, PR reviews, issues, comments, and GitHub Discussions).")"
+            pr_num="${pr_url##*/}"
+          fi
+          gh pr merge "$pr_num" --repo "$GITHUB_REPOSITORY" --auto --squash || true
+          printf '\nProtected `main` required status checks; updated rolling contributor PR #%s (`bot/sync-contributors`).\n' "$pr_num" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Dispatch org website publish (Publish community website)
+        if: steps.writeback.outputs.pushed_main == 'true'
+        env:
+          ORG_DISPATCH_TOKEN: ${{ secrets.ORG_PAGES_DISPATCH_TOKEN || secrets.SYNC_WRITE_TOKEN }}
+        run: |
+          if [ -z "$ORG_DISPATCH_TOKEN" ]; then
+            printf '\nOrg Pages dispatch token (`ORG_PAGES_DISPATCH_TOKEN`) is not configured; `lean-cn-law/lean-cn-law.github.io` (`Publish community website`) will pick up the updated `site/assets/contributors.json` on its scheduled 30-minute run.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if GH_TOKEN="$ORG_DISPATCH_TOKEN" gh api --method POST \
+            /repos/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml/dispatches \
+            -f ref=main; then
+            printf '\nDispatched `Publish community website` on `lean-cn-law/lean-cn-law.github.io`.\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '\n::warning::Could not dispatch `Publish community website` (insufficient cross-repo token scope); org Pages scheduled sync will publish automatically.\n'
+          fi
+
+      - name: Upload contributor wall patch artifact (fallback)
+        if: steps.changes.outputs.changed == 'true' && steps.writeback.outputs.pushed_main != 'true'
         id: upload
         uses: actions/upload-artifact@v4
         with:
           name: contributor-wall-patch
           path: ${{ runner.temp }}/contributor-wall.patch
           if-no-files-found: error
-
-      - name: Link the patch for maintainers
-        if: steps.patch.outputs.changed == 'true'
-        env:
-          PATCH_URL: ${{ steps.upload.outputs.artifact-url }}
-        run: |
-          printf 'Download [contributor-wall-patch](%s), extract it, and apply "contributor-wall.patch" with "git apply" on a branch. Run "python scripts/sync_contributors.py --check" and submit the changes through a pull request.\n' \
-            "$PATCH_URL" >> "$GITHUB_STEP_SUMMARY"
+          overwrite: true

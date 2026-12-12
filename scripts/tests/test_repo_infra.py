@@ -67,6 +67,18 @@ class RepoInfraTests(unittest.TestCase):
                     for name in ("findings-for-public.md", "amendment-proposals.md", "legal-mapping.md"):
                         self.assertIn(f"Stage III {name} ({lang})", rendered)
 
+                # Sharded docs/{,en/}mapping/<dept>/<topic>.md entries render automatically in phase-3.html
+                for lang, mdir in (("zh", sandbox / "docs/mapping/civil-commercial"), ("en", sandbox / "docs/en/mapping/civil-commercial")):
+                    mdir.mkdir(parents=True, exist_ok=True)
+                    (mdir / "demo.md").write_text(
+                        f"# Shard Header\n\n## Sharded Civil Entry ({lang})\n\nBody text.\n",
+                        encoding="utf-8",
+                    )
+                for lang in ("zh", "en"):
+                    rendered = build_site.render_phase3_research(lang)
+                    self.assertIn(f"Sharded Civil Entry ({lang})", rendered)
+                    self.assertNotIn("Shard Header", rendered)
+
     def test_bilingual_governance_and_dev_docs_generated(self) -> None:
         for rel in (
             "docs/developer-guide.md",
@@ -89,6 +101,21 @@ class RepoInfraTests(unittest.TestCase):
         self.assertNotIn("xhs_promo", agents)
         self.assertIn("docs/developer-guide.md", agents)
         self.assertIn("docs/maintainer-playbook.md", agents)
+
+    def test_standard_apache_2_0_license_and_notice(self) -> None:
+        license_raw = (ROOT / "LICENSE").read_bytes()
+        self.assertNotIn(b"\r\n", license_raw)
+        self.assertFalse(license_raw.startswith(b"\xef\xbb\xbf"))
+        license_text = license_raw.decode("utf-8")
+        self.assertEqual(len(license_text.splitlines()), 201)
+        self.assertIn("Version 2.0, January 2004", license_text)
+        self.assertIn("END OF TERMS AND CONDITIONS", license_text)
+        self.assertIn("APPENDIX: How to apply the Apache License to your work.", license_text)
+        self.assertIn("limitations under the License.", license_text)
+
+        notice_text = (ROOT / "NOTICE").read_text(encoding="utf-8")
+        self.assertIn("Apache License", notice_text)
+        self.assertIn("《中华人民共和国著作权法》第五条第（一）项", notice_text)
 
 
 if __name__ == "__main__":

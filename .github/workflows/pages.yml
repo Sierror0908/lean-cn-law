@@ -11,7 +11,9 @@ on:
       - "CONTRIBUTING_EN.md"
       - ".github/workflows/pages.yml"
   workflow_run:
-    workflows: ["Sync Contributors Wall"]
+    workflows:
+      - "Sync Status & Generated Registries"
+      - "Sync Contributors Wall"
     types: [completed]
   workflow_dispatch:
 
@@ -54,15 +56,15 @@ jobs:
           run_ts = int(datetime.datetime.fromisoformat(started.replace("Z", "+00:00")).timestamp()) if started else 0
           commit_ts = int(subprocess.check_output(["git", "log", "-1", "--format=%ct"], text=True).strip())
           changed = subprocess.check_output(["git", "show", "--name-only", "--pretty=", "HEAD"], text=True).splitlines()
-          should = commit_ts >= run_ts and "site/assets/contributors.json" in changed
+          should = commit_ts >= run_ts and any(p.startswith("site/") for p in changed)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"should_deploy={'true' if should else 'false'}\n")
           print(f"workflow_run deploy check: commit_ts={commit_ts}, run_ts={run_ts}, should_deploy={should}")
           PY
 
-      - name: Verify generated online doc pages are synced
+      - name: Verify archives and refresh generated online pages
         if: steps.check_deploy.outputs.should_deploy == 'true'
-        run: python3 scripts/build_site.py --check
+        run: python3 scripts/build_site.py
 
       - name: Stage GitHub Pages site
         if: steps.check_deploy.outputs.should_deploy == 'true'

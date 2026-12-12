@@ -199,7 +199,7 @@ python scripts/verify.py
 
 ### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.6）
 
-- **专题 PR**：新增 Lean 模块后执行 `python scripts/sync_registry.py --sync-imports`，提交更新后的 `CnLaw.lean`。用 `python scripts/sync_registry.py --check-topic` 检查注册并在隔离环境验证六处统计可重复生成。双语 README、STATUS 和门户首页沿用原统计块。语料、公理审计、双语研究内容及生成的研究页仍随专题更新。
+- **专题 PR（零全局热点冲突）**：新增 `CnLaw/Semantics/<Dept>/...` 模块及分片映射（推荐写入 `docs/mapping/<dept>/<topic>.md` 与 `docs/en/mapping/<dept>/<topic>.md`，或对应的 `docs/mapping/<dept>.md`）即可，**无需**手工编辑 `CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`docs/{,en/}legal-mapping.md`、`site/{,en/}research/phase-3.html`，也无需改写双语 README、STATUS 与门户首页的统计块。本地运行 `python scripts/sync_registry.py --check-topic`、`python scripts/build_site.py --check-topic` 与 `python scripts/verify.py` 即可在隔离状态下验证全量注册、公理依赖与页面渲染；合入 `main` 后，自动化流水线统一刷新全部自动生成文件。
 
 面向全国性法律全集、行政法规与两高司法解释的自动化批量工程（详见 [`docs/ROADMAP.md`](ROADMAP.md)），须遵守四条架构红线：
 

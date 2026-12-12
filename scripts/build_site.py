@@ -28,10 +28,12 @@ import hashlib
 import html
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 SITE_DIR = ROOT / "site"
 EN_SITE_DIR = SITE_DIR / "en"
 GITHUB_BLOB = "https://github.com/lean-cn-law/lean-cn-law/blob/main"
@@ -369,7 +371,7 @@ def markdown_to_html(
         line = lines[i]
         stripped = line.strip()
 
-        if not stripped:
+        if not stripped or re.fullmatch(r"<!--.*?-->", stripped):
             i += 1
             continue
 
@@ -498,6 +500,7 @@ def markdown_to_html(
             s = cur.strip()
             if (
                 not s
+                or re.fullmatch(r"<!--.*?-->", s)
                 or re.fullmatch(r"-{3,}", s)
                 or re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", s)
                 or s.startswith(("```", "#", ">"))
@@ -996,7 +999,7 @@ def compute_repo_metrics() -> dict[str, int]:
     external_refs = int(totals.get("external_refs", 0))
 
     audit_text = (ROOT / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8")
-    audited_decls = re.findall(r"^\s*#print axioms\s+([A-Za-z0-9_.']+)", audit_text, flags=re.MULTILINE)
+    audited_decls = re.findall(r"^\s*#print\s+axioms\s+(\S+)", audit_text, flags=re.MULTILINE)
     total_theorems = len(audited_decls)
     bankruptcy_semantic = sum(1 for d in audited_decls if d.startswith("CnLaw.Semantics.Bankruptcy."))
     bankruptcy_stems = ("enterprise_bankruptcy_law", "bankruptcy_interp2", "bankruptcy_pending_cases")
@@ -1062,6 +1065,8 @@ def compute_repo_metrics() -> dict[str, int]:
 
 
 def render_phase3_research(lang: str) -> str:
+    import sync_registry
+
     zh = lang == "zh"
     doc_dir = ROOT / "docs" if zh else ROOT / "docs" / "en"
     sections = [
@@ -1073,7 +1078,11 @@ def render_phase3_research(lang: str) -> str:
     toc = []
     for anchor, filename, label in sections:
         src = doc_dir / filename
-        _, md = split_by_phase(src.read_text(encoding="utf-8"), "<!-- phase:v0.3 -->")
+        if filename == "legal-mapping.md":
+            raw_md = sync_registry.render_legal_mapping(ROOT, lang=lang)
+        else:
+            raw_md = src.read_text(encoding="utf-8")
+        _, md = split_by_phase(raw_md, "<!-- phase:v0.3 -->")
         if md:
             _, content, _ = markdown_to_html(
                 md, src, lang=lang, in_research_page=True,
@@ -1162,10 +1171,55 @@ ARCHIVE_DIGESTS = {
 }
 
 
-def main() -> int:
+def check_phase3_isolated(root: Path = ROOT, *, base: str | None = None) -> list[str]:
+    """Render Phase-3 research pages in isolation and reject stale partial edits against base."""
+    phase3_targets = [
+        (root / "site" / "research" / "phase-3.html", "site/research/phase-3.html", render_phase3_research("zh")),
+        (root / "site" / "en" / "research" / "phase-3.html", "site/en/research/phase-3.html", render_phase3_research("en")),
+    ]
+    errors: list[str] = []
+    for path, rel, rendered in phase3_targets:
+        if not path.is_file():
+            errors.append(f"Missing {rel}")
+            continue
+        if base:
+            try:
+                prev = subprocess.check_output(["git", "show", f"{base}:{rel}"], cwd=root).decode("utf-8")
+            except subprocess.CalledProcessError:
+                prev = None
+            if prev is not None:
+                cur = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+                prev_norm = prev.replace("\r\n", "\n")
+                if cur != prev_norm and cur != rendered:
+                    errors.append(
+                        f"Restore base {rel} or regenerate the complete Phase-3 page with scripts/build_site.py"
+                    )
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build synchronized bilingual site pages (ZH & EN)")
     parser.add_argument("--check", action="store_true", help="Verify generated HTML files are up to date")
-    args = parser.parse_args()
+    parser.add_argument(
+        "--exclude-phase3",
+        action="store_true",
+        help="Skip writing/checking site/{,en/}research/phase-3.html (for isolated topic PR checks)",
+    )
+    parser.add_argument(
+        "--check-topic",
+        action="store_true",
+        help="Check frozen archives, non-Phase-3 doc pages on disk, and Phase-3 research pages in isolation",
+    )
+    parser.add_argument(
+        "--base",
+        help="Base commit SHA for detecting partial edits to site/{,en/}research/phase-3.html in PRs",
+    )
+    args = parser.parse_args(argv)
+
+    if args.base and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
+        parser.error("--base requires --check-topic and a full commit SHA")
+    if args.check_topic and (args.check or args.exclude_phase3):
+        parser.error("--check-topic cannot be combined with --check or --exclude-phase3")
 
     archives_changed = []
     for rel, expected in ARCHIVE_DIGESTS.items():
@@ -1185,14 +1239,38 @@ def main() -> int:
     ]:
         d.mkdir(parents=True, exist_ok=True)
 
-    outputs: list[tuple[Path, str]] = [
-        (SITE_DIR / "research" / "phase-3.html", render_phase3_research("zh")),
-        (EN_SITE_DIR / "research" / "phase-3.html", render_phase3_research("en")),
-    ]
+    outputs: list[tuple[Path, str]] = []
+    if not args.exclude_phase3 and not args.check_topic:
+        outputs.extend(
+            [
+                (SITE_DIR / "research" / "phase-3.html", render_phase3_research("zh")),
+                (EN_SITE_DIR / "research" / "phase-3.html", render_phase3_research("en")),
+            ]
+        )
     for spec in ZH_DOC_SPECS + EN_DOC_SPECS:
         outputs.append((spec["out"], render_doc_page(spec)))
     for out_path, target, label in REDIRECT_SPECS:
         outputs.append((out_path, render_redirect(target, label)))
+
+    if args.check_topic:
+        phase3_errors = check_phase3_isolated(ROOT, base=args.base)
+        if phase3_errors:
+            for err in phase3_errors:
+                print(err, file=sys.stderr)
+            return 1
+        mismatches = [
+            str(out_path.relative_to(ROOT))
+            for out_path, rendered in outputs
+            if not out_path.exists() or out_path.read_text(encoding="utf-8") != rendered
+        ]
+        if mismatches:
+            print("Out-of-date generated doc pages:", ", ".join(mismatches), file=sys.stderr)
+            return 1
+        print(
+            f"Topic bilingual site check passed ({len(outputs)} doc/redirect pages synced; "
+            "Phase-3 research pages verified in isolation)."
+        )
+        return 0
 
     mismatches: list[str] = []
     for out_path, rendered in outputs:
