@@ -104,6 +104,23 @@
           <li><a href="#sec-53">Compulsory medical treatment and release</a></li>
           <li><a href="#sec-54">Burden of proof for disputed defects in durable goods and covered services</a></li>
           <li><a href="#sec-55">Direct claims under liability insurance</a></li>
+          <li><a href="#sec-56">Lump-sum early retirement subsidy (#608)</a></li>
+          <li><a href="#sec-57">Assignment and employment terms (Article 5)</a></li>
+          <li><a href="#sec-58">Social insurance for cross-regional labor dispatch (Articles 18–19) (#672)</a></li>
+          <li><a href="#sec-59">Suits and applications to set aside labour arbitration awards</a></li>
+          <li><a href="#sec-60">Employee insurance for residents of Hong Kong, Macao and Taiwan</a></li>
+          <li><a href="#sec-61">Employment traineeship subsidy (#739)</a></li>
+          <li><a href="#sec-62">Concurrent enforcement and set-aside applications for a final labor award</a></li>
+          <li><a href="#sec-63">Impossibility of continued performance after unlawful dismissal or termination</a></li>
+          <li><a href="#sec-64">Occupational health checks on departure (Art. 17)</a></li>
+          <li><a href="#sec-65">Disability employment fund relief and deferral limits</a></li>
+          <li><a href="#sec-66">Monthly pay for workers past retirement age</a></li>
+          <li><a href="#sec-67">Counting direct hires with disabilities across regions</a></li>
+          <li><a href="#sec-68">Disputes involving workers past retirement age</a></li>
+          <li><a href="#sec-69">Reference years for Guangdong work injury death benefits</a></li>
+          <li><a href="#sec-70">Phase 3 · Debt transfer and accession</a></li>
+          <li><a href="#sec-71">Incidental review in administrative reconsideration</a></li>
+          <li><a href="#sec-72">Juvenile record sealing and reporting</a></li>
       </ul>
     </aside>
 
@@ -265,6 +282,41 @@
 <p>The independent read-only review for <a href="https://github.com/lean-cn-law/lean-cn-law/issues/1010" target="_blank" rel="noopener">issue #1010</a> checked Arts. 2, 23 and 62 of the Consumer Rights Protection Law, the Civil Code period rules, eight theorems and their audit entries, bilingual notes and rendered pages. Review prompted clearer identification of the statutory basis in the example and the assumption for same-day discovery after acceptance. Late discovery only excludes this allocation. No legislative defect is claimed.</p>
 <h2 id="sec-55">Direct claims under liability insurance</h2>
 <p>The independent review for <a href="https://github.com/lean-cn-law/lean-cn-law/issues/987" target="_blank" rel="noopener">issue #987</a> checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.</p>
+<h2 id="sec-56">Lump-sum early retirement subsidy (#608)</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EarlyRetirementTax.lean" target="_blank" rel="noopener">Formula checks</a> cover Caishui [2018] No. 164, V(2). They compare quick deductions with marginal rates and check allocation remainders, zero tax and zero years. No new defect is claimed.</p>
+<h2 id="sec-57">Assignment and employment terms (Article 5)</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/675" target="_blank" rel="noopener">Issue 675</a> checks Article 5 of Ministry Order No. 22. For a six-month assignment, shortening the written fixed-term employment contract from 24 to 23 months changes the result from meeting the minimum to falling short. Varying the assignment duration never changes the result. Unresolved facts, excluded cases and zero-month inputs are handled explicitly.</p>
+<h2 id="sec-58">Social insurance for cross-regional labor dispatch (Articles 18–19) (<a href="https://github.com/lean-cn-law/lean-cn-law/issues/672" target="_blank" rel="noopener">#672</a>)</h2>
+<p>Checked the enrollment location, contribution rules and handler under Article 18 and both paragraphs of Article 19. Six universally quantified theorems distinguish unresolved scope from uncertain local branch status.</p>
+<h2 id="sec-59">Suits and applications to set aside labour arbitration awards</h2>
+<p>Review of Articles 48–50 distinguished the award, a ruling on dismissal or withdrawal of the worker’s suit, and a ruling setting the award aside. Independent review clarified that a party who originally accepted the award may also sue after annulment. The revised mapping distinguishes denial of a procedural challenge under paragraph 17 of Coordination Opinion I from refusal to accept an application under Article 21 of Interpretation I.</p>
+<h2 id="sec-60">Employee insurance for residents of Hong Kong, Macao and Taiwan</h2>
+<p>Checked the employee route under Order No. 41, Articles 1, 2(1), 11 and 12. The proofs distinguish a terminated relationship from missing information and restrict the election to two schemes. This is a rule check with no defect claim. <a href="https://github.com/lean-cn-law/lean-cn-law/issues/741" target="_blank" rel="noopener">#741</a></p>
+<h2 id="sec-61">Employment traineeship subsidy (#739)</h2>
+<p>Independent review covered Articles 5(i), 9 and 10 of Cai She (2026) No. 1 and eight theorems. Following review, the bilingual mapping lists the three uses in Article 5 and limits the exception for subsequent use of funds to Article 10. Meeting the retention threshold permits a discretionary increase.</p>
+<h2 id="sec-62">Concurrent enforcement and set-aside applications for a final labor award</h2>
+<p>Checked all three paragraphs of Article 25 of Labor Dispute Interpretation (I) against <code>LaborAwardEnforcement</code>. After suspension, withdrawal and rejection of the employer's application both require resumption. Only rejection satisfies the prior rejection condition in paragraph 3. The check also covers termination when the award is set aside and leaves different grounds undecided under paragraph 3. This is a procedural rule check only.</p>
+<h2 id="sec-63">Impossibility of continued performance after unlawful dismissal or termination</h2>
+<p>The independent read-only review for <a href="https://github.com/lean-cn-law/lean-cn-law/issues/767" target="_blank" rel="noopener">issue #767</a> checked Articles 16 and 21 of <a href="https://www.court.gov.cn/fabu/xiangqing/472691.html" target="_blank" rel="noopener">SPC Interpretation No. 12 of 2025</a>, ten public theorems and the bilingual pages. Mandatory renewal or extension and dissolution required for a merger or division each affect only their respective ground. Lawful commencement of basic pension benefits remains an independent ground for a discretionary finding. This check adds no defect finding.</p>
+<h2 id="sec-64">Occupational health checks on departure (Art. 17)</h2>
+<p>Against <a href="https://www.court.gov.cn/fabu/xiangqing/472691.html" target="_blank" rel="noopener">Labor Disputes Interpretation (II), Arts. 17 and 21</a>, the <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/ExitHealthCheck.lean" target="_blank" rel="noopener">model</a> separates commencement from the close of first-instance oral argument. Holding the arrangement fixed, the proofs place the result before, at and after the close and compare justified and unjustified refusals followed by a late check. This review concerns the rule alone.</p>
+<h2 id="sec-65">Disability employment fund relief and deferral limits</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/795" target="_blank" rel="noopener">Issue #795</a> checks Article 17 of Cai Shui [2015] No. 72. The model tests the event, resulting major direct economic loss and separate application limits, including an annual assessment of CNY 80,000 and a six-month deferral. It makes no prediction of local approval and records no new defect.</p>
+<h2 id="sec-66">Monthly pay for workers past retirement age</h2>
+<p>Independent review of <a href="https://github.com/lean-cn-law/lean-cn-law/issues/805" target="_blank" rel="noopener">issue #805</a> found that checking only the final month could include earlier months before commencement in the frequency test. The complete series must now fall within the applicable period starting in July 2026. The model also distinguishes unpriced goods used in lieu of pay from the absence of substitution. Follow-up review confirmed both corrections.</p>
+<h2 id="sec-67">Counting direct hires with disabilities across regions</h2>
+<p>Independent review against Articles 4, 7 and 12 of Cai Shui [2015] No. 72 distinguished contractual eligibility, double credit and filing review. The pay field and bilingual notes now clarify that Luoding includes employee social insurance contributions under section IV(1) of its 2026 notice. Using take-home pay alone could change the result at the minimum wage threshold.</p>
+<h2 id="sec-68">Disputes involving workers past retirement age</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/806" target="_blank" rel="noopener">Issue #806</a> checks Arts. 19–21 of joint Order No. 56 within the scope of Arts. 2, 23 and 24. A combined pay and termination example tests claim independence. The rule check distinguishes worker complaints from regulators' duties.</p>
+<p>Following independent review, the model documentation specifies that flags concern breaches by the employer relevant to each claim and clarifies the scope of supervision under Art. 21.</p>
+<h2 id="sec-69">Reference years for Guangdong work injury death benefits</h2>
+<p>Initial review of <a href="https://github.com/lean-cn-law/lean-cn-law/issues/823" target="_blank" rel="noopener">Article 35, #823</a> identified an equal-wage assumption. Following checks against <a href="https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html" target="_blank" rel="noopener">粤人社规〔2025〕21号</a>, Articles 147 and 149, the theorem now takes separate wages for the years preceding injury and death. The mapping also explains the monthly disability allowance condition and the choice between overlapping schemes.</p>
+<h2 id="sec-70">Phase 3 · Debt transfer and accession</h2>
+<p>The independent initial review for <a href="https://github.com/lean-cn-law/lean-cn-law/issues/853" target="_blank" rel="noopener">Issue #853</a> checked Civil Code Arts. 140, 518, 520, 551, 552 and 697, two related judicial interpretations, the audit entries for ten theorems and both language versions. The review concerns the creditor’s claims and discharge of the joint portion. It makes no defect finding.</p>
+<h2 id="sec-71">Incidental review in administrative reconsideration</h2>
+<p>Checked both paragraphs of Regulations Art. 53 for lack of knowledge at filing, the strict pre-decision cutoff and periods running from suspension. Checked Law Arts. 13, 56, 58, 59 and 88 for rule exclusions, competence and the separate triggers for notice and reply. This procedural verification records no defect.</p>
+<h2 id="sec-72">Juvenile record sealing and reporting</h2>
+<p>Checked Criminal Procedure Law Art. 286, Criminal Law Arts. 99–100 and the joint sealing measures. Review points include the inclusive 60-month limit, age at offence versus judgment, and confidentiality after query approval. Absence of a sealing duty does not authorize disclosure to recruiters.</p>
     </article>
   </main>
 

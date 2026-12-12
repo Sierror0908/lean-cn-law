@@ -63,6 +63,47 @@ private def showDispatchPay : IO Unit := do
   IO.println "《劳务派遣暂行规定》第12条第2款：退回后合同存续、整月无工作"
   IO.println s!"    - 每月标准 2500 元，分月实付 2400、2600 元，首月差额 {formatFen first}，次月差额 {formatFen second}"
 
+open CnLaw.Semantics.DispatchDiagnosis in
+private def showDispatchDiagnosis : IO Unit := do
+  let expected : Report := ⟨false, [.workplaceTest], [], []⟩
+  unless assess true .diagnosis fourItems == some expected do
+    throw <| IO.userError "职业病诊断材料分工核验失败"
+  IO.println "《劳务派遣暂行规定》第10条第2款：派遣单位已交齐其他材料，用工单位仅缺工作场所职业病危害因素检测结果。"
+
+open CnLaw.Semantics.LaborDispatchContract in
+private def showDispatchContract : IO Unit := do
+  for months in [24, 23] do
+    let result := assess (.covered .ordinary (.writtenFixed months)) 6
+    let label := match result with
+      | .meets => "满足"
+      | .tooShort => "不足两年"
+      | other => reprStr other
+    IO.println s!"《劳务派遣暂行规定》第5条：派遣任务6个月，书面固定期限劳动合同{months}个月，{label}"
+
+open CnLaw.Semantics.LaborDispatchInsurance in
+private def showDispatchInsurance : IO Unit := do
+  IO.println "《劳务派遣暂行规定》第18、19条：甲市向乙市跨地区派遣"
+  for (branch, fact) in [(LocalBranch.absent, "未设"), (.established, "已设"), (.unknown, "待核")] do
+    let .enrollAndPayUnderLocalRules city handler := assess (.crossRegional "乙市") branch
+      | throw (IO.userError "跨地区派遣应确定参保地")
+    let who := match handler with
+      | .localBranch => "当地分支机构办理"
+      | .hostForDispatchAgency => "用工单位代派遣单位办理"
+      | .pending => "经办主体待核"
+    IO.println s!"    - 当地分支机构{fact}：在{city}参保，按{city}规定缴费，{who}"
+
+open CnLaw.Semantics.LaborRedispatch in
+private def showRedispatch : IO Unit := do
+  let describe := fun (result : Outcome) => match result with
+    | .outsideArt15 => "不适用第15条"
+    | .agencyMayTerminate => "派遣单位可以据此解除"
+    | .agencyMayNotTerminate => "派遣单位不得据此解除"
+    | .workerRequestException => "适用第二款但书"
+  let checkPay := payOnly ⟨600000, by decide⟩
+  IO.println "《劳务派遣暂行规定》第15条：依第12条合法退回后拒绝重新派遣，原月薪6000元，其他条件不变"
+  IO.println s!"    - 劳动者未提出解除，降至5999元：{describe (checkPay ⟨599900, by decide⟩ false)}；维持6000元：{describe (checkPay ⟨600000, by decide⟩ false)}；提高至6000.01元：{describe (checkPay ⟨600001, by decide⟩ false)}"
+  IO.println s!"    - 降至5999元且劳动者提出解除：{describe (checkPay ⟨599900, by decide⟩ true)}"
+
 open CnLaw.Semantics.LaborDispatchRatio in
 private def showDispatchRatio : IO Unit := do
   let atCap : Counts := ⟨90, 10, 0, 0⟩
@@ -341,6 +382,9 @@ def main : IO Unit := do
   let employerShare := fun w : CnLaw.Semantics.EnterpriseAnnuity.WorkerEquity =>
     formatExactFen w.employerNum w.den
   IO.println s!"    - 企业年金第19–22条：示例方案每满一年归属八分之一。满6年普通主动离职，企业缴费及收益归属 {employerShare resigned.worker}；非因职工过错由企业解除，归属 {employerShare dismissed.worker}。"
+  let installments := fun loss =>
+    CnLaw.Semantics.EnterpriseAnnuityWithdrawal.mayReceive (-24) loss .notSettledAbroad .installments
+  IO.println s!"    - 企业年金第24、25条：距规定退休年龄还有24个月，无其他领取事由，能否分次领取？部分丧失劳动能力 {installments .partialLoss}，完全丧失劳动能力 {installments .complete}。"
 
   for months in [60, 120, 240] do
     let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2
@@ -385,6 +429,8 @@ def main : IO Unit := do
   let taxSep := totalTaxSeparateFen 5_000_000 8_400_000 3_000_000
   let taxComb := totalTaxCombinedFen 5_000_000 8_400_000 3_000_000
   IO.println s!"    - 低薪“负税基陷阱”（年薪5万、扣除8.4万、年终奖3万）: 单独计税={formatFen taxSep} vs 合并计税={formatFen taxComb}"
+  let subsidy := CnLaw.Semantics.EarlyRetirementTax.assess .earlyRetirement 2025 24_000_000 3
+  IO.println s!"    - 提前退休一次性补贴24万元、3年（百分之一分）: {repr subsidy}"
 
   IO.println ""
   IO.println "[4] 专题三：《民法典》继承编（第1119–1163条）漏洞与守恒验证"
@@ -765,8 +811,12 @@ def main : IO Unit := do
   IO.println s!"    - 经书面告知并由本人书面确认：{describeAccount (assessAccount confirmed)}。"
 
   showEmployeePensionPaymentMonths
+  showDispatchContract
   showDispatchRatio
   showDispatchPay
+  showDispatchDiagnosis
+  showDispatchInsurance
+  showRedispatch
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"

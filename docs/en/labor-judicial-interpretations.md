@@ -18,6 +18,7 @@ The trade-union interpretation retains its printed references. For an independen
 ## What the executable rules verify
 
 - **Version status:** Interpretation (II), Art. 21 repeals only Interpretation (I), Art. 32(1) on 2025-09-01. The original text remains locatable, and that express repeal is classified separately from references proved live in the current corpus snapshot. The second paragraph is not included in the express repeal. These dates describe the instruments, not which rule governs a particular pending case.
+- **Exit checks** — When the prerequisites of [Interpretation (II), Art. 17](../../corpus/labor_dispute_interp2.md#L93-L97) hold, the [model](../../CnLaw/Semantics/ExitHealthCheck.lean) checks both exceptions before the close of first-instance oral argument. An employer-organized check establishes no occupational disease, or the worker refuses such a check without justification.
 - **Wages on continued performance:** Art. 18 tests a total in fen from normal wages independently supplied for the legally determined period. For shared fault under Art. 18(2), it routes to judicial apportionment (`apportionMutualFault`) without calculating or prorating an award, and neither decides the period nor denies all pay.
 - **Social insurance:** Art. 19(1) distinguishes invalidity of a waiver from termination compensation under Art. 38(1)(3) of the *Labor Contract Law*. Under Art. 19(2) (“under the circumstances of the preceding paragraph”), return of previously paid contribution compensation requires both the Paragraph 1 prerequisites, lawful payment of arrears, and verified prior payment of such compensation; back payment does not trigger automatic recovery of arbitrary sums.
 - **Limitation defense:** Art. 20 separates rejection of a late first- or second-instance defense omitted for the party's own reasons, the exception where new evidence proves expiry (supported in first/second instance regardless of prior omission reason), and the bar on an unpreserved retrial defense. The evaluator does not calculate limitation periods or weigh evidence.
@@ -29,6 +30,20 @@ See the [Lean model](../../CnLaw/Semantics/LaborDispute.lean) and [axiom audit](
 Article 8(1) examines why the department refused to accept an application or recognize an injury. An established suit against the third party or receipt of civil compensation by the employee or a close relative cannot by itself justify either refusal. An assertion disproved by evidence contradicts the record, and an unresolved assertion requires proof. Paragraph 2 concerns an injury already recognized and a benefits action brought against the agency by the employee or a close relative. If either the absence of a suit against the third party or the absence of civil compensation is established, the court supports the request. Benefit items and amounts still require assessment.
 
 Paragraph 3 addresses a refusal based on an alleged suit against the third party. When the suit is established, the exception covers only medical costs actually paid by the third party. A disproved suit, an unverified suit and a genuinely different reason for refusal have distinct outcomes. Payment directly to a hospital by the third party or an insurer acting on its behalf can fall within the exception when matched to the relevant bill. The hospital’s receipt alone does not establish that the employee or relative received civil compensation. [Article 8](../../corpus/work_injury_admin_interp.md) · [Model](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+
+## What did the worker request after the contract expired?
+
+Check statutory extensions, including those under Article 8 of Labor Dispute Interpretation II, before confirming actual expiry and continued work for the same employer. Within that setting, assess each request separately under [Interpretation II, Article 11](https://www.court.gov.cn/fabu/xiangqing/472691.html).
+
+| Worker’s request | Condition for support under the relevant paragraph |
+|---|---|
+| Renewal on the original terms | The employer raised no objection for more than one month (paragraph 1) |
+| An open-ended contract on the original terms | The worker qualifies for an open-ended contract (paragraph 2) |
+| The employer bears the legal consequences of termination | The employer terminated the contract (paragraph 3) |
+
+For example, with no other basis for contracting, exactly one month without objection falls short under paragraph 1. If work continues without objection beyond one month, the same renewal request should be supported. The model assesses actual requests and infers no automatic renewal. Paragraphs 2 and 3 impose no additional wait under paragraph 1. Paragraph 3 alone determines neither unlawfulness nor an amount payable.
+
+Under Article 21, Fa Shi [2025] No. 12 took effect on 1 September 2025. [Interpretation I](https://www.court.gov.cn/zixun/xiangqing/282121.html), Article 34(1), addresses continued performance on the original terms and was not expressly repealed in full. Interpretation II prevails over inconsistent earlier judicial interpretations. Continued performance under the earlier rule cannot dispense with the threshold for renewal under Article 11(1).
 
 ## Reproducibility and cross-check
 
