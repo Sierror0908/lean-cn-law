@@ -5723,3 +5723,17 @@ Corpus source: `corpus/company_law.md` (Art. 231, line 1245, quoted verbatim). P
 | Art. 231: concrete `decide` examples covering divisible/non-divisible ratios and joint standing | `evalDissolutionSuit`, `meetsTenPercentVoting`, `jointHeldVotes` | `art231_ten_percent_boundary_concrete`, `art231_substantive_and_joint_concrete` |
 
 **Scope boundaries:** Not modeled: factual standards for severe management difficulty, major shareholder loss, or exhaustion of other remedies, nor post-dissolution liquidation.
+
+---
+
+## Company Law Employee Representative Director Rules (`CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean`)
+
+Corpus source: `corpus/company_law.md` (Art. 68(1), line 385; Art. 120(1)-(2), lines 669-671, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 68(1): 300-employee mandatory rule, supervisory-board exemption, and non-exemption of audit committees | `SupervisoryStructure`, `isExemptBySupervisoryBoard`, `EmployeeDirectorRequirement`, `evalEmployeeDirectorRequirement` | `art68_exempt_iff_supervisory_board_with_rep`, `art68_audit_committee_not_exempt`, `art68_missing_employee_count_req_none`, `art68_below_300_optional`, `art68_300_or_more_exempt_optional`, `art68_300_or_more_non_exempt_mandatory`, `art68_mandatory_iff` |
+| Arts. 68(1) & 120(2): 3-member board minimum, compliance evaluation, joint-stock equivalence, and seat conservation | `CompanyForm`, `BoardEmployeeRepInput`, `BoardComplianceStatus`, `evalBoardCompliance`, `nonEmployeeDirectorCount` | `art68_missing_board_or_emp_compliance_none`, `art68_board_below_three_noncompliant`, `art68_mandatory_zero_emp_director_noncompliant`, `art68_mandatory_with_emp_director_compliant`, `art68_optional_board_at_least_three_compliant`, `art120_joint_stock_same_as_llc`, `art68_board_seat_partition_conserved` |
+| Concrete `decide` examples | `evalEmployeeDirectorRequirement`, `evalBoardCompliance` | `art68_300_employee_boundary_concrete`, `art68_art120_exemption_and_form_concrete` |
+
+**Scope boundaries:** Not modeled: employee assembly democratic election procedures or Art. 128 small joint-stock board exceptions. Orthogonal to `Company/BoardRecusal.lean`.

@@ -192,6 +192,7 @@ import CnLaw.Semantics.CivilCommercial.Company.CapitalIncrease
 import CnLaw.Semantics.CivilCommercial.Company.CreditorNotice
 import CnLaw.Semantics.CivilCommercial.Company.DerivativeSuit
 import CnLaw.Semantics.CivilCommercial.Company.DissolutionSuit
+import CnLaw.Semantics.CivilCommercial.Company.EmployeeRepresentativeDirector
 import CnLaw.Semantics.CivilCommercial.Company.EquityPreemption
 import CnLaw.Semantics.CivilCommercial.Company.EquityTransfer
 import CnLaw.Semantics.CivilCommercial.Company.ForfeitureLifecycle
