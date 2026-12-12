@@ -7000,3 +7000,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.BequestSupportAgreement.interp3_estate_allocation_conserved
 #print axioms CnLaw.Semantics.BequestSupportAgreement.art1158_interp40_eligibility_and_breach_concrete
 #print axioms CnLaw.Semantics.BequestSupportAgreement.interp3_will_coordination_concrete
+
+-- 《公司法》股东请求解散公司之诉百分之十表决权与四要件联动（第 231 条）
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_ten_percent_iff
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_zero_total_votes_false
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_ten_percent_monotone
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_voting_partition_conserved
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_missing_total_votes_none
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_missing_held_votes_none
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_invalid_votes_rejected
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_below_ten_percent_barred
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_missing_difficulty_barred
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_missing_major_loss_barred
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_other_means_available_barred
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_all_conditions_met_standing
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_standing_iff_all_four
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_joint_votes_additive
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_ten_percent_boundary_concrete
+#print axioms CnLaw.Semantics.CompanyDissolutionSuit.art231_substantive_and_joint_concrete

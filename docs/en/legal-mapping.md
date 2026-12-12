@@ -5486,3 +5486,17 @@ Corpus source: `corpus/civil_code_succession.md` (Art. 1158, line 189) and `corp
 | Concrete `decide` examples | `evalBequestSupport`, `evalWillCoordination`, `residualStatutoryShare` | `art1158_interp40_eligibility_and_breach_concrete`, `interp3_will_coordination_concrete` |
 
 **Scope boundaries:** Not modeled: factual standards for unjustified non-performance, proportional reduction, exceptions to non-compensation, or validity defects. Orthogonal to `Succession/Basic.lean` (Art. 1123).
+
+---
+
+## Company Law Judicial Dissolution Suit (`CnLaw/Semantics/CivilCommercial/Company/DissolutionSuit.lean`)
+
+Corpus source: `corpus/company_law.md` (Art. 231, line 1245, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 231: exact integer cross-multiplication for 10% voting power, monotonicity, conservation, and joint additivity | `meetsTenPercentVoting`, `remainingVotes`, `jointHeldVotes` | `art231_ten_percent_iff`, `art231_zero_total_votes_false`, `art231_ten_percent_monotone`, `art231_voting_partition_conserved`, `art231_joint_votes_additive` |
+| Art. 231: `Option Nat` preservation, invalid/insufficient vote bars, three substantive conditions, and full biconditional | `DissolutionSuitInput`, `DissolutionSuitStanding`, `evalDissolutionSuit` | `art231_missing_total_votes_none`, `art231_missing_held_votes_none`, `art231_invalid_votes_rejected`, `art231_below_ten_percent_barred`, `art231_missing_difficulty_barred`, `art231_missing_major_loss_barred`, `art231_other_means_available_barred`, `art231_all_conditions_met_standing`, `art231_standing_iff_all_four` |
+| Art. 231: concrete `decide` examples covering divisible/non-divisible ratios and joint standing | `evalDissolutionSuit`, `meetsTenPercentVoting`, `jointHeldVotes` | `art231_ten_percent_boundary_concrete`, `art231_substantive_and_joint_concrete` |
+
+**Scope boundaries:** Not modeled: factual standards for severe management difficulty, major shareholder loss, or exhaustion of other remedies, nor post-dissolution liquidation.
