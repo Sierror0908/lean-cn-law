@@ -3000,3 +3000,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Code, Arts. 979, 980 and 984
+#print axioms CnLaw.Semantics.ManagementExpenses.duty_excludes
+#print axioms CnLaw.Semantics.ManagementExpenses.ratification_routes
+#print axioms CnLaw.Semantics.ManagementExpenses.full_iff
+#print axioms CnLaw.Semantics.ManagementExpenses.limited_iff
+#print axioms CnLaw.Semantics.ManagementExpenses.no_basis_iff
+#print axioms CnLaw.Semantics.ManagementExpenses.limited_greatest
+#print axioms CnLaw.Semantics.ManagementExpenses.limited_boundary

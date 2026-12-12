@@ -1220,3 +1220,12 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can a manager recover RMB 800 when the benefit is only RMB 500?
+
+Assume someone manages another person's affairs without a statutory or agreed duty. The beneficiary has not ratified the management. The manager seeks only reimbursement of necessary expenses already incurred.
+
+- Under Civil Code Article 979, the manager may claim RMB 800 if acting to prevent loss to another's interests and in accordance with the beneficiary's true wishes. A departure from those wishes does not bar recovery if the wishes violate the law or offend public order or good morals.
+- Suppose instead that the preventive purpose is absent and only Article 980 is independently found to apply. An actual benefit of RMB 500 caps the claim at RMB 500. The benefit amount alone cannot establish applicability.
+
+Under Article 984, subsequent ratification by the beneficiary makes the relevant mandate contract provisions applicable from the start of management unless the manager expresses a different intention. This example tests the rules and excludes appropriate compensation for the manager's own losses.
