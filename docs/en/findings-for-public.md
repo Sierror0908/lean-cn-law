@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does the next tier receive anything when one beneficiary dies first?
+
+A personal insurance policy pays CNY 100,000. A, B and C hold 50%, 30% and 20% in the first tier. D is next in line. A dies before the insured event and the policy is silent on how to handle A’s share. B and C remain eligible and split A’s CNY 50,000 in a 3 to 2 ratio. They gain CNY 30,000 and 20,000 respectively. Including their original shares, B receives CNY 60,000, C receives CNY 40,000 and D receives zero. If nobody in the first tier remained eligible and D alone qualified in the next tier, D would take all CNY 100,000.
+
+This illustrates Article 12(4) of Insurance Law Interpretation III. Without specified shares, Article 12(3) would give B and C CNY 50,000 each.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

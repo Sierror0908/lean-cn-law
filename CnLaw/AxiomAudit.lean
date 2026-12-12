@@ -3379,3 +3379,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Insurance Law Interpretation III, Article 12
+#print axioms CnLaw.Semantics.BeneficiaryShares.rejected_iff
+#print axioms CnLaw.Semantics.BeneficiaryShares.same_order
+#print axioms CnLaw.Semantics.BeneficiaryShares.next_order
+#print axioms CnLaw.Semantics.BeneficiaryShares.successor_excluded
+#print axioms CnLaw.Semantics.BeneficiaryShares.allocation
+#print axioms CnLaw.Semantics.BeneficiaryShares.conservation
+#print axioms CnLaw.Semantics.BeneficiaryShares.original_plus_increment
+#print axioms CnLaw.Semantics.BeneficiaryShares.zero_pool

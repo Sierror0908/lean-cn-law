@@ -126,6 +126,7 @@ import CnLaw.Semantics.AssignedClaimSetoff
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.BankruptcyDraft20260828
 import CnLaw.Semantics.BeneficialOwnership
+import CnLaw.Semantics.BeneficiaryShares
 import CnLaw.Semantics.BreastfeedingProtection
 import CnLaw.Semantics.BridePriceRules
 import CnLaw.Semantics.BusinessEntertainmentAdjustment

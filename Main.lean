@@ -580,6 +580,8 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
+  IO.println "人身保险受益份额（解释三第12条）：首序甲乙丙50:30:20，甲事故前死亡，后一序丁；10万元分配（共同分母、编号与分子，单位分）"
+  IO.println (repr (Semantics.BeneficiaryShares.divide 10_000_000 Semantics.BeneficiaryShares.sample))
   let sharedRisk : CnLaw.Semantics.DoubleInsurance.Risk := ⟨1, 1, some ⟨1, .ownership⟩, 1⟩
   let insured : CnLaw.Semantics.DoubleInsurance.Portfolio :=
     ⟨[⟨1, sharedRisk, 80_000_000⟩, ⟨2, sharedRisk, 40_000_000⟩], 100_000_000, some 2⟩
