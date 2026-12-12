@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Harm in performing duties and instructions from controllers
+
+[Issue #1050](https://github.com/lean-cn-law/lean-cn-law/issues/1050) checks Arts. 191 and 192 of the Company Law (2023 revision, effective 1 July 2024). The proofs cover changes in fault, instructions concerning another person or act, and losses confined to a customer. This records rule verification without a new defect finding.

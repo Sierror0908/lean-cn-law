@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Who pays when a director harms a customer while performing duties?
+
+Under Art. 191 of the [2023 Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (effective 1 July 2024), ordinary negligence in this example leaves only the company liable under that article. With gross negligence or intent, the director also owes compensation. That alone does not establish joint and several liability. The same rule covers senior managers.
+
+Art. 192 asks who instructed whom to do what. If an actual controller instructs that director to engage in conduct harming shareholder interests, both bear joint and several liability. The same applies to a controlling shareholder giving such instructions. Customer loss alone does not establish harm to company or shareholder interests.

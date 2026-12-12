@@ -136,6 +136,7 @@ import CnLaw.Semantics.CivilTimeLimits
 import CnLaw.Semantics.CoOwnershipPreemption
 import CnLaw.Semantics.CollectiveDistributionRemedies
 import CnLaw.Semantics.CompanyBoardRecusal
+import CnLaw.Semantics.CompanyDutyLiability
 import CnLaw.Semantics.CompanyForfeitureLifecycle
 import CnLaw.Semantics.CompanyLaw
 import CnLaw.Semantics.CompanyReservesWaterfall
