@@ -1660,6 +1660,19 @@ The example is a December 2026 single-issue paper vote to renew a property manag
 
 Each private unit carries one paper ballot. The example resolves the expressed majority only when the same position exceeds half by owner headcount, area and original paper ballots. One owner opposes with three one-area units, while two other owners each approve with a ten-area unit. Approval leads by headcount and area but loses the paper count 2–3, so the majority remains unresolved. Ties, divergence or unresolved criteria go back to the adopted rules. This limits the calculation. Article 278 quantities alone cannot establish the validity of a resolution. The example assumes valid express ballots, effective delivery to the silent owners and an ordinary renewal motion. The Haiyue Garden case cited in the issue concerned a 2021 vote, Shanghai No. 2 Intermediate People's Court case (2022) Hu 02 Min Chu No. 16. The 2026 municipal template supplies options that a compound may lawfully adopt. [Dongguan ordinance effective 1 June 2024](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [Shanghai notice 85 of 2026 and attachment](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html) · [Model](../../CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean) · [Issue #174](https://github.com/lean-cn-law/lean-cn-law/issues/174)
 
+## Net income from common areas, allocation and claims over its use
+
+The [Civil Code property book](../../corpus/civil_code_property.md) and the [2020 revision of the SPC condominium interpretation](../../corpus/condominium_ownership_interp.md) apply here from 1 January 2021. External findings establish common ownership, the relevant owners, actual receipts, costs and the validity of the distribution decision. [Model and examples](../../CnLaw/Semantics/CivilCommercial/Property/CommonIncome.lean) · [Issue #1404](https://github.com/lean-cn-law/lean-cn-law/issues/1404)
+
+| Provision | Scope of verification | Lean declarations |
+| --- | --- | --- |
+| Art. 282 | In fen, gross receipts equal established reasonable costs plus net income held in common. Equal costs and receipts give zero. Unresolved or excess costs require review. | `net_income_iff`, `net_review_iff`, `cost_boundaries` |
+| Art. 283 (income only) | Apply a clear, valid proportional agreement to the amount lawfully available for distribution. Use private unit areas if there is no agreement or its terms are unclear. An unverified agreement, terms outside this proportional model or invalid agreed weights cannot trigger the area fallback. | `agreed_allocation`, `area_fallback`, `pending_blocks` |
+| Art. 283 implementation | Require a nonempty register of distinct owner IDs and one weight per owner with a positive sum. Each area must be positive. Individual agreed weights may be zero. Each numerator is the distributable amount times the corresponding weight, over the common sum of weights. Shares total the distributable amount and none exceeds it. Adding the retained balance and costs recovers gross receipts. | `allocation_iff`, `invalid_inputs_block`, `conservation`, `one_fen_example` |
+| Interpretation Art. 14(2) | For unauthorized business use, the court must uphold a right holder’s request to apply net income to the special maintenance fund or another use jointly decided by the owners. The operator bears the burden of proving expenditure and reasonableness even while the amount is unresolved. The model makes no finding on other remedies. | `use_claim_iff`, `unassessed_cost_claim` |
+
+External checks cover completeness, matching IDs and weights in order, consistent area units and evidence (see Art. 8 of the interpretation), and settlement of fractional fen. The use of proceeds calls for separate review under [Art. 54 of the Property Management Regulation](https://www.huaihua.gov.cn/cgzfj/c108776/202609/85a37ed204d24ae496f6f45d2f8684d5.shtml). The model assumes no automatic payout and leaves the validity of resolutions under Art. 278 and administrative liability under Art. 63 of the Regulation outside its scope.
+
 ## Post-employment non-compete compensation
 
 Eligibility includes a valid post-employment restriction, actual performance for the month and a request for payment. Under Article 36 of Interpretation I the absence of an agreement to pay post-employment compensation gives the higher of 30% of the preceding twelve-month average wage and the minimum wage at the place of performance. A valid agreed amount is respected under Article 37 after resolving any special arrangements. An unresolved low amount leaves the outcome open. The national fallback after partial invalidity requires a finding setting aside the amount clause and applying that fallback. An undertaking to pay with an unsettled rate requires further findings. The confidentiality and proportionality inquiry under Interpretation II Article 13 took effect on 1 September 2025, after the Shanghai judgment.
@@ -5382,3 +5395,77 @@ Corpus source: `corpus/income_tax_law.md` (Arts. 11-12, lines 143-150, quoted ve
 | Arts. 11-12: concrete `decide` examples for calendar windows and settlement balances | `inComprehensiveWindow`, `inBusinessWindow`, `evalSettlementAmount`, `evalFilingTimeliness` | `art11_art12_window_concrete`, `art11_art12_settlement_concrete` |
 
 **Scope boundaries:** Annual tax due and prepaid tax are external assessed inputs (fen); rate brackets, annual bonus rules, itemized deductions, departmental filing waivers, and holiday deadline extensions are not modeled. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean`.
+
+---
+
+## Individual Income Tax Law Exempt Items and Reduction Rules (`CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean`)
+
+Corpus source: `corpus/income_tax_law.md` (Arts. 4-5, lines 57-88, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 4: ten exempt items numbering conservation, injectivity, item-10 filing duty, and exemption precedence | `ExemptItem`, `exemptItemNumber`, `allExemptItems`, `requiresNpcStandingCommitteeFiling`, `evalTaxRelief`, `outcomePayableFen` | `art4_ten_exempt_items_conserved`, `art4_exempt_item_number_injective`, `art4_only_tenth_item_requires_npc_filing`, `art4_exempt_overrides_reduction`, `art4_exempt_zero_tax` |
+| Art. 5: provincial/State Council authorization and filing, pending preservation, expired-term restoration, reduction conservation, and cross-multiplication bound | `ReductionGround`, `AuthorizingBody`, `FilingBody`, `reductionAuthorization`, `calcReductionFen`, `calcPayableAfterReductionFen`, `evalTaxRelief` | `art5_provincial_grounds_authorization`, `art5_state_council_ground_authorization`, `art5_missing_rate_pending`, `art5_missing_term_pending`, `art5_outside_term_standard_tax`, `art5_invalid_rate_over_10000_pending`, `art5_reduction_conserved`, `art5_reduction_cross_mul_bound`, `art5_zero_rate_no_reduction`, `art5_full_rate_zero_payable` |
+| Arts. 4-5: concrete `decide` examples for filing tiers and 10,000 CNY reduction calculations | `requiresNpcStandingCommitteeFiling`, `reductionAuthorization`, `evalTaxRelief` | `art4_art5_exempt_and_filing_concrete`, `art5_reduction_calculation_concrete` |
+
+**Scope boundaries:** Not modeled: factual qualification of specific state subsidies/allowances, disaster loss valuation, or annual bonus preferential rules. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean`.
+
+---
+
+## Civil Code Divorce Economic Compensation and Asset Conservation (`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1088, line 231, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1088: three enumerated duties count conservation, compensation right iff characterization, and unrequested exclusion | `ExtraDutyProfile`, `enumeratedDutyCount`, `untriggeredEnumeratedCount`, `hasHeavierDuty`, `compensationRightArises`, `compensationDutyTriggered` | `art1088_enumerated_duty_partition_conserved`, `art1088_each_duty_establishes_right`, `art1088_right_iff`, `art1088_not_divorcing_no_right`, `art1088_no_extra_duty_no_right`, `art1088_unrequested_no_duty` |
+| Art. 1088: agreement precedence, court judgment fallback, and `Option Nat` unfixed preservation | `CompensationPath`, `DivorceCompensationCase`, `compensationPath`, `determinedCompFen` | `art1088_no_duty_path_and_none`, `art1088_agreement_precedence_path`, `art1088_agreement_fixes_amount`, `art1088_court_fallback_path`, `art1088_unfixed_court_preserves_none`, `art1088_court_fixes_amount` |
+| Art. 1088: payment ceiling, bilateral total asset conservation, and transfer symmetry | `actualPaidFen`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_paid_le_obligor_assets`, `art1088_both_parties_assets_conserved`, `art1088_transfer_symmetry` |
+| Art. 1088: concrete `decide` examples for prerequisites, two-stage paths, and asset conservation | `compensationDutyTriggered`, `compensationPath`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_prerequisites_concrete`, `art1088_agreement_court_conservation_concrete` |
+
+**Scope boundaries:** Not modeled: valuation formulas for housework labor, factual intensity thresholds, or installment/in-kind settlement forms. Orthogonal to `DivorceEconomicAid.lean` (Art. 1090) and `DivorceDamagesList.lean` (Art. 1091).
+
+---
+
+## Civil Code: Divorce Common-Property Division Principles (`CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1087, lines 227 and 229; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1087(1), first clause: agreement priority and agreement total conservation | `evalDivorceDivision` | `art1087_agreement_priority_over_care_tilt`, `art1087_agreement_conserved` |
+| Art. 1087(1), second clause: care-principle tilt (children, female spouse, innocent spouse), score bound, and mutual exclusion | `CareFactors`, `careScore`, `respectsCarePrinciple` | `art1087_care_tilt_favoring_A_requires_more`, `art1087_care_tilt_favoring_B_requires_more`, `art1087_care_score_bounded`, `art1087_care_tilt_antireflexive`, `art1087_single_care_factor_grants_advantage` |
+| Common-property total conservation, mismatch rejection, and Art. 1087(2) rural land contract right protection | `DivisionVerdict`, `evalDivorceDivision` | `art1087_judgment_conserved`, `art1087_any_approved_conserved`, `art1087_mismatch_sum_rejected`, `art1087_land_right_unprotected_rejected` |
+| `Option Nat` isolation and 1-fen-precision concrete examples | `DivorceDivisionCase` | `art1087_total_none_undetermined`, `art1087_agreement_missing_shares_undetermined`, `art1087_judgment_missing_shares_undetermined`, `art1087_agreement_and_conservation_concrete`, `art1087_court_tilt_and_land_right_concrete` |
+
+**Scope boundaries:** Orthogonal to `HiddenCommonPropertyPenalty.lean` (Art. 1092) and `SpousalProperty.lean` (Arts. 1062/1063/1065). Not modeled: discretionary tilt percentages, revocation of divorce property agreements (Family Interp 1 Art. 70), or valuation methods for rural land contract management rights.
+
+---
+
+## Civil Code Family Interpretation (I): Child-Support Increase Grounds (`CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean`)
+
+Corpus source: `corpus/civil_code_family_interp1.md` (Art. 58, lines 211, 213, 215, and 217; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 58 lead-in: ability-to-pay prerequisite, strict increase requirement, and necessary conditions for support | `evalSupportModification` | `art58_lacks_ability_not_supported`, `art58_non_increase_rejected`, `art58_supported_implies_ability_and_increase` |
+| Art. 58(1)-(3): disjunctive sufficiency of three statutory grounds, exact-equality non-trigger, and event-flag requirement | `ground1Met`, `ground2Met` | `art58_ground1_sufficient`, `art58_ground2_sufficient`, `art58_ground3_sufficient`, `art58_no_ground_not_supported`, `art58_illness_flag_false_blocks_ground2`, `art58_ground1_exact_equality_insufficient` |
+| Increase-delta conservation and local living shortfall conservation invariants | `increaseDeltaFen`, `livingShortfallFen` | `art58_increase_delta_conserved`, `art58_living_shortfall_conserved` |
+| `Option` isolation and 1-fen-precision concrete examples | `SupportModCase`, `SupportModVerdict` | `art58_ability_none_undetermined`, `art58_original_none_undetermined`, `art58_requested_none_undetermined`, `art58_ground1_and_ground2_concrete`, `art58_ability_ground3_and_none_concrete` |
+
+**Scope boundaries:** Orthogonal to `ChildSupportRatio.lean` (Art. 49). Not modeled: asset verification of parental ability to pay, case-by-case determination of other justified reasons under Art. 58(3), or discretionary sizing of the increase amount.
+
+---
+
+## Civil Code & Family Interpretation (I): Visitation Suspension, Restoration, and Enforcement Bounds (`CnLaw/Semantics/CivilCommercial/Family/VisitationRightEnforcement.lean`)
+
+Corpus sources: `corpus/civil_code_family.md` (Art. 1086, lines 221, 223, 225) and `corpus/civil_code_family_interp1.md` (Arts. 65-68, lines 233, 235, 237, 239; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Interp 1 Art. 65: standalone visitation suit admissibility and `none` isolation | `evalStandaloneSuit`, `StandaloneSuitVerdict` | `art65_unaddressed_effective_admissible`, `art65_addressed_not_reopened`, `art65_unknown_addressed_undetermined` |
+| Interp 1 Arts. 66-67 & Art. 1086(3): suspension standing, consultation requirement, and harm review | `hasSuspensionStanding`, `evalSuspension` | `art67_standing_iff`, `art67_non_statutory_applicant_rejected`, `art66_requires_consultation`, `art1086_harmful_none_undetermined`, `art1086_suspend_when_harmful`, `art1086_keep_active_when_not_harmful` |
+| Art. 1086(3) & Interp 1 Art. 66: restoration requirements and suspend-restore state round-trip | `evalRestoration`, `nextStateAfterSuspension`, `nextStateAfterRestoration` | `art66_restore_requires_party_request`, `art66_restore_cause_none_undetermined`, `art1086_art66_restore_when_cause_ended`, `art1086_art66_suspend_restore_roundtrip` |
+| Interp 1 Art. 68: universal prohibition against enforcing on child's person or visitation act and concrete examples | `enforcementPermitted`, `EnforcementTarget` | `art68_never_enforce_child_or_act`, `art65_art67_art1086_suspension_concrete`, `art66_art68_restoration_and_enforcement_concrete` |
+
+**Scope boundaries:** Not modeled: clinical assessment of harm to a child's physical or mental health, ascertainment of the child's true wishes, or judicial discretion over detention duration and fine amounts under Art. 68.
