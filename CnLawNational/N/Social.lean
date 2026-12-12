@@ -32,7 +32,7 @@ import CnLawNational.N.Social.S029
 import CnLawNational.N.Social.S030
 
 /-!
-# CnLawNational.N.Social — 社会法部门 Layer-2 规范语义层汇总（30 部法律，3299 款，4187 条规范）
+# CnLawNational.N.Social — 社会法部门 Layer-2 规范语义层汇总（30 部法律，3307 款，4195 条规范）
 -/
 
 namespace CnLawNational.N.Social
@@ -44,11 +44,11 @@ def deptItems : Nat :=
 def deptNorms : Nat :=
   normCount CnLawNational.N.Social.S001.items + normCount CnLawNational.N.Social.S002.items + normCount CnLawNational.N.Social.S003.items + normCount CnLawNational.N.Social.S004.items + normCount CnLawNational.N.Social.S005.items + normCount CnLawNational.N.Social.S006.items + normCount CnLawNational.N.Social.S007.items + normCount CnLawNational.N.Social.S008.items + normCount CnLawNational.N.Social.S009.items + normCount CnLawNational.N.Social.S010.items + normCount CnLawNational.N.Social.S011.items + normCount CnLawNational.N.Social.S012.items + normCount CnLawNational.N.Social.S013.items + normCount CnLawNational.N.Social.S014.items + normCount CnLawNational.N.Social.S015.items + normCount CnLawNational.N.Social.S016.items + normCount CnLawNational.N.Social.S017.items + normCount CnLawNational.N.Social.S018.items + normCount CnLawNational.N.Social.S019.items + normCount CnLawNational.N.Social.S020.items + normCount CnLawNational.N.Social.S021.items + normCount CnLawNational.N.Social.S022.items + normCount CnLawNational.N.Social.S023.items + normCount CnLawNational.N.Social.S024.items + normCount CnLawNational.N.Social.S025.items + normCount CnLawNational.N.Social.S026.items + normCount CnLawNational.N.Social.S027.items + normCount CnLawNational.N.Social.S028.items + normCount CnLawNational.N.Social.S029.items + normCount CnLawNational.N.Social.S030.items
 
-theorem total_items : deptItems = 3299 := by
+theorem total_items : deptItems = 3307 := by
   unfold deptItems
   simp only [CnLawNational.N.Social.S001.item_count, CnLawNational.N.Social.S002.item_count, CnLawNational.N.Social.S003.item_count, CnLawNational.N.Social.S004.item_count, CnLawNational.N.Social.S005.item_count, CnLawNational.N.Social.S006.item_count, CnLawNational.N.Social.S007.item_count, CnLawNational.N.Social.S008.item_count, CnLawNational.N.Social.S009.item_count, CnLawNational.N.Social.S010.item_count, CnLawNational.N.Social.S011.item_count, CnLawNational.N.Social.S012.item_count, CnLawNational.N.Social.S013.item_count, CnLawNational.N.Social.S014.item_count, CnLawNational.N.Social.S015.item_count, CnLawNational.N.Social.S016.item_count, CnLawNational.N.Social.S017.item_count, CnLawNational.N.Social.S018.item_count, CnLawNational.N.Social.S019.item_count, CnLawNational.N.Social.S020.item_count, CnLawNational.N.Social.S021.item_count, CnLawNational.N.Social.S022.item_count, CnLawNational.N.Social.S023.item_count, CnLawNational.N.Social.S024.item_count, CnLawNational.N.Social.S025.item_count, CnLawNational.N.Social.S026.item_count, CnLawNational.N.Social.S027.item_count, CnLawNational.N.Social.S028.item_count, CnLawNational.N.Social.S029.item_count, CnLawNational.N.Social.S030.item_count]
 
-theorem total_norms : deptNorms = 4187 := by
+theorem total_norms : deptNorms = 4195 := by
   unfold deptNorms
   simp only [CnLawNational.N.Social.S001.norm_count, CnLawNational.N.Social.S002.norm_count, CnLawNational.N.Social.S003.norm_count, CnLawNational.N.Social.S004.norm_count, CnLawNational.N.Social.S005.norm_count, CnLawNational.N.Social.S006.norm_count, CnLawNational.N.Social.S007.norm_count, CnLawNational.N.Social.S008.norm_count, CnLawNational.N.Social.S009.norm_count, CnLawNational.N.Social.S010.norm_count, CnLawNational.N.Social.S011.norm_count, CnLawNational.N.Social.S012.norm_count, CnLawNational.N.Social.S013.norm_count, CnLawNational.N.Social.S014.norm_count, CnLawNational.N.Social.S015.norm_count, CnLawNational.N.Social.S016.norm_count, CnLawNational.N.Social.S017.norm_count, CnLawNational.N.Social.S018.norm_count, CnLawNational.N.Social.S019.norm_count, CnLawNational.N.Social.S020.norm_count, CnLawNational.N.Social.S021.norm_count, CnLawNational.N.Social.S022.norm_count, CnLawNational.N.Social.S023.norm_count, CnLawNational.N.Social.S024.norm_count, CnLawNational.N.Social.S025.norm_count, CnLawNational.N.Social.S026.norm_count, CnLawNational.N.Social.S027.norm_count, CnLawNational.N.Social.S028.norm_count, CnLawNational.N.Social.S029.norm_count, CnLawNational.N.Social.S030.norm_count]
 
