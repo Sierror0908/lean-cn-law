@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CompanyLaw
+import CnLaw.Semantics.CivilCommercial.Company.CompanyLaw
 
 /-! 《公司法》（2023 年修订）第 163 条第 1、2 款。
 股份有限公司为他人取得本公司或其母公司股份提供资助，排除员工持股计划。

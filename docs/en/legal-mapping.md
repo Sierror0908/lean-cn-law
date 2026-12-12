@@ -147,7 +147,7 @@ Not modeled: collective-agreement wage scales, factual determination of position
 
 ---
 
-## IX. *Company Law of the PRC* (2023 Revision) Skeleton & Semantic Mapping (`CnLaw/Semantics/CompanyLaw.lean`, Stage II v0.2 Increment)
+## IX. *Company Law of the PRC* (2023 Revision) Skeleton & Semantic Mapping (`CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean`, Stage II v0.2 Increment)
 
 [Share capital, repurchases and the six reorganization conditions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/commercial-rules.md)
 
@@ -182,7 +182,7 @@ Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 c
 
 ---
 
-## X. *Criminal Law of the PRC* (Part I: General Provisions) Skeleton & Article 69 Mapping (`CnLaw/Semantics/CriminalLaw.lean`, Stage II v0.2 Increment)
+## X. *Criminal Law of the PRC* (Part I: General Provisions) Skeleton & Article 69 Mapping (`CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean`, Stage II v0.2 Increment)
 
 ### 1. Corpus Skeleton & Inserted Article Numbering
 
@@ -206,7 +206,7 @@ Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 c
 
 Art. 12 refers to commencement on 1 October 1997. For conduct after the founding of the PRC and before that date, `temporalRule` checks prior noncriminality, later decriminalization, prosecutability and the relative severity of the laws. Judgments already effective under the law then applicable remain valid. Compare the maximum of the range applicable to the conduct, then its minimum if the maxima tie. For expired transitional cases under Art. 1 of SPC Interpretation No. 5 (1997), `extraordinaryGround` applies the 1979 Art. 77 requirement of evasion after a compulsory measure. The model records these events independently. A measure alone fails the test. A qualifying timely complaint alone leads to different results under the two editions. [SPC Interpretation No. 12 (1997)](https://lawdb.cncourt.org/show.php?fid=29455) · [SPC Interpretation No. 5 (1997)](https://jiwei.yantai.gov.cn/art/2015/11/28/art_5737_151619.html) · [1979 Art. 77](https://www.spp.gov.cn/spp/zdgz/201507/t20150709_101031.shtml)
 
-[CriminalPenaltyCombination.lean](../../CnLaw/Semantics/CriminalPenaltyCombination.lean) validates sentences on separate counts in one judgment. Capital and life sentences respectively absorb lesser principal penalties. Criminal detention and public surveillance have combined ceilings of 12 and 36 months respectively. Fixed-term imprisonment uses the existing 35-year bracket. Imprisonment absorbs detention, and public surveillance follows the custodial term. Ancillary orders of the same kind are grouped and different kinds executed separately, preserving each order's identity. The court selects a term in the returned interval. Property amounts and assets are determined under the particular orders and enforcement rules. [Criminal Law Arts. 33–35, 38, 42, 45 and 69](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) · [Reported examples of absorption](https://www.ccdi.gov.cn/toutiaon/201911/t20191127_96370.html)
+[CriminalPenaltyCombination.lean](../../CnLaw/Semantics/Criminal/Sentencing/CriminalPenaltyCombination.lean) validates sentences on separate counts in one judgment. Capital and life sentences respectively absorb lesser principal penalties. Criminal detention and public surveillance have combined ceilings of 12 and 36 months respectively. Fixed-term imprisonment uses the existing 35-year bracket. Imprisonment absorbs detention, and public surveillance follows the custodial term. Ancillary orders of the same kind are grouped and different kinds executed separately, preserving each order's identity. The court selects a term in the returned interval. Property amounts and assets are determined under the particular orders and enforcement rules. [Criminal Law Arts. 33–35, 38, 42, 45 and 69](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) · [Reported examples of absorption](https://www.ccdi.gov.cn/toutiaon/201911/t20191127_96370.html)
 
 ## Civil Code: payment demand and the duration of a power to revoke
 
@@ -321,7 +321,7 @@ The model computes individual annual claims at rates effective from 2023. Actual
 
 Explicit assumptions & not modeled: Art. 27 explicitly assumes equal-length compounding periods with a uniform per-period rate; Art. 29 assumes liquidated damages and other fees are converted to annualized basis points externally. Not modeled: the two interest periods in first-instance cases newly accepted after August 20, 2020 on contracts formed before that date (Art. 31(2)), interest during the loan term where the agreement is silent or unclear (Art. 24), overdue interest where the default rate is unspecified or unclear (Art. 28(2)), prepayment exceptions (Art. 30), multi-period partial-payment appropriation order, and factual adjudications such as contract invalidity or unlicensed professional lending.
 
-## Incremental Topic: PRC Criminal Law Arts. 70–71 Sentence Merging (`CnLaw/Semantics/CriminalSentenceMerge.lean`)
+## Incremental Topic: PRC Criminal Law Arts. 70–71 Sentence Merging (`CnLaw/Semantics/Criminal/Sentencing/CriminalSentenceMerge.lean`)
 
 Based on the archived [Criminal Law (General Part)](../../corpus/criminal_law_general.md) Arts. 69(1), 70, and 71, `art70OmittedCrimeMerge` and `art71NewCrimeMerge` model integer-month sentencing intervals over `priorMonths ∈ [6, 240]`, `additionalMonths ∈ [6, 180]`, and `served < priorMonths` (using `Option Nat` for `servedMonths` and returning `none` outside valid bounds), with 11 public theorems. Each row uses the prior term ordered for execution and the same time served at discovery (Art. 70) or commission (Art. 71) and at sentence calculation. Selecting the cap from the sentences on individual prior counts requires those additional inputs.
 
@@ -340,7 +340,7 @@ The [source-by-source cross-check](interpretation-crosscheck.md) covers the six 
 | Finding and primary provision | Scope of the interpretation | Verification and remaining work |
 |---|---|---|
 | `54190c21107c` Labor Contract Law Art. 14(2)(3) | [Labor Dispute Interpretation (II), Art. 10](../../corpus/labor_dispute_interp2.md) lists four grounds for recognizing two consecutive fixed-term contracts. | The count is now verified alongside the renewal conditions. The employee’s choice and statutory exclusions require separate findings. [Model and proofs #33](https://github.com/lean-cn-law/lean-cn-law/pull/33) |
-| `7656e5a94321` Company Law Art. 15(3) | Under [Security Interpretation Art. 10](../../corpus/civil_code_security_interp.md), a single-member limited liability company that guarantees its shareholder’s obligation cannot avoid liability by invoking defects in its resolution procedure. | The [model](../../CnLaw/Semantics/CompanyLaw.lean) distinguishes external liability from internal voting after recusal. Applicability to single-shareholder joint-stock companies requires separate review. |
+| `7656e5a94321` Company Law Art. 15(3) | Under [Security Interpretation Art. 10](../../corpus/civil_code_security_interp.md), a single-member limited liability company that guarantees its shareholder’s obligation cannot avoid liability by invoking defects in its resolution procedure. | The [model](../../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) distinguishes external liability from internal voting after recusal. Applicability to single-shareholder joint-stock companies requires separate review. |
 | `5a5903d5a125` Enterprise Bankruptcy Law Art. 113(3) | [Bankruptcy Interpretation (II), Art. 24(3)](../../corpus/bankruptcy_interp2.md) addresses claims arising from the return of abnormal income under Art. 24(1)(2). The portion above the enterprise’s average employee wage may be paid as an ordinary bankruptcy claim. | Exclude this scenario from the statement that the excess is unaddressed. The current interpretation and [transitional Article 15](../../corpus/bankruptcy_pending_cases.md) are pinned. `art24_returned_wages_iff`, `art24_other_bases` and `art15_scope_iff` connect the Act’s wage reference to these two cases. [Review #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) |
 | `58844d14a402` Enterprise Bankruptcy Law Arts. 31–32 | [Bankruptcy Interpretation (II), Art. 10](../../corpus/bankruptcy_interp2.md) sets a specific reference date for avoidance periods when administrative or compulsory liquidation leads into bankruptcy. | `art10_anchors` distinguishes the three procedural paths. `art10_window_iff` checks acts preceding the resulting reference date. |
 
@@ -415,7 +415,7 @@ Not modeled: evidentiary determination of time of death, factual determination o
 
 ---
 
-## Criminal Law Commutation & Parole Floors and Hard Bars (`CnLaw/Semantics/CriminalCommutationParole.lean`)
+## Criminal Law Commutation & Parole Floors and Hard Bars (`CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean`)
 
 Article 79 supplies the procedural background. The Article 81 model checks time and statutory bars for a verified fixed or life sentence still in execution. The 6–300 month outer range includes combined terms; the judgment, credits and ongoing execution must be established externally. A served term equal to or beyond the original fixed term is outside this model. The two converted restricted death-reprieve categories enter only the Article 78 floor model; both parole queries return out of scope for them.
 
@@ -723,7 +723,7 @@ Inputs are established facts. Notice effectiveness and equivalent methods requir
 
 [Civil Code](https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/) (effective 1 January 2021), Art. 520(1). Record each verified payment on this principal once, in fen, regardless of payer. The model excludes damages, other modes of discharge and internal recourse. Zero joint exposure for a sole founder leaves that founder's own payment duty open.
 
-[Lean](../../CnLaw/Semantics/CompanyFormation.lean) · `CnLaw.Semantics.CompanyFormation`
+[Lean](../../CnLaw/Semantics/CivilCommercial/Company/CompanyFormation.lean) · `CnLaw.Semantics.CompanyFormation`
 
 - Sources — `sources`
 - Shortfall — `charter_positive` · `property_positive` · `pending_iff` · `excluded`
@@ -825,7 +825,7 @@ Article 77 sets the effective date of 1 July 2026. Applicability of the revised 
 
 ## Shareholder derivative suits under Company Law Articles 188 and 189
 
-[Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024 under Article 266) maps to [CompanyDerivativeSuit.lean](../../CnLaw/Semantics/CompanyDerivativeSuit.lean).
+[Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024 under Article 266) maps to [CompanyDerivativeSuit.lean](../../CnLaw/Semantics/CivilCommercial/Company/CompanyDerivativeSuit.lean).
 
 - Articles 188 and 189(1), (4). A director, supervisor or senior executive breaches a law, administrative regulation or the articles of association in office and thereby causes company loss (`liability_iff`). Address demands concerning directors or executives to the board of supervisors and those concerning supervisors to the board of directors. For a wholly owned subsidiary use standing in the parent and the subsidiary’s boards (`routes`, `parent_cannot_receive`).
 - Limited liability company members face no stake or duration threshold. In a company limited by shares, count shares continuously held individually or jointly without duplication for at least 180 days. The count times 100 must reach total shares. Zero and excessive holdings fail (`llc_request`, `stock_iff`, `exact_percent`, `one_share_short`).
@@ -880,7 +880,7 @@ The [Administrative Reconsideration Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdg
 
 ## Shareholder inspection, copying and the company’s duty to explain a refusal
 
-The [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) was revised on 29 December 2023 and took effect on 1 July 2024 under art. 266. [ShareholderInspection](../../CnLaw/Semantics/ShareholderInspection.lean) covers current shareholders of unlisted companies where this version applies. Art. 110(4) subjects listed companies’ shareholders to additional securities rules. [Company Law Interpretation IV](https://www.court.gov.cn/zixun/xiangqing/57402.html), arts. 7–8, addresses an exception for former shareholders bringing suit and findings of improper purpose in limited liability companies. See the [2020 amendments](https://www.court.gov.cn/fabu/xiangqing/282631.html). Standing and evidence are outside the model.
+The [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) was revised on 29 December 2023 and took effect on 1 July 2024 under art. 266. [ShareholderInspection](../../CnLaw/Semantics/CivilCommercial/Company/ShareholderInspection.lean) covers current shareholders of unlisted companies where this version applies. Art. 110(4) subjects listed companies’ shareholders to additional securities rules. [Company Law Interpretation IV](https://www.court.gov.cn/zixun/xiangqing/57402.html), arts. 7–8, addresses an exception for former shareholders bringing suit and findings of improper purpose in limited liability companies. See the [2020 amendments](https://www.court.gov.cn/fabu/xiangqing/282631.html). Standing and evidence are outside the model.
 
 - Arts. 57(1), (5) and 110(1), (3) allow inspection and copying of the articles, shareholder register, shareholder meeting minutes, resolutions of the board of directors and of the board of supervisors, and financial and accounting reports. The same distinctions apply to a wholly owned subsidiary, using the parent’s rules and holdings in the parent.
 - Under arts. 57(2)–(4) and 110(2)–(3), inspecting books and vouchers requires a written request stating the purpose. For joint stock companies the input is the verified minimum individual or aggregate percentage held continuously over the last 180 days, expressed as an exact rational. Shorter periods fail. Zero is a mathematical endpoint for the charter threshold. The model leaves the validity of such a clause open. Lowering the threshold to p% in the articles newly qualifies exactly those with at least 180 continuous days and a minimum in [p%, 3%). Shareholders may entrust inspection to intermediaries such as accounting or law firms. Shareholders and agents remain subject to protections for state secrets, trade secrets, privacy and personal information. Delegation and confidentiality are checked separately outside the model.
@@ -890,11 +890,11 @@ The [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.h
 
 Under [the Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised 29 December 2023, effective 1 July 2024), Article 227(1) gives limited liability company shareholders priority on equal terms in proportion to paid-in contributions. If all shareholders agree to depart from proportional priority, consult the agreement. Paragraph 2 concerns new shares issued by a company limited by shares to increase registered capital. Shareholders have no priority by default. The model identifies grants under the articles of association, a shareholders’ meeting resolution or both, without inferring quantities.
 
-[Lean](../../CnLaw/Semantics/CompanyCapitalIncrease.lean) function `assess` assumes a verified complete register with one row per shareholder. Subscribed capital equals paid plus unpaid contributions. Both branches restrict the study to equal terms, no special issuance restrictions, a positive increase and a positive paid-in total. Other inputs yield `none`. These limits do not all constitute statutory conditions under paragraph 2. Document validity and content are verified externally. In rational fen, `individual_quota` proves that each quota times the paid-in total equals the increase times that shareholder’s paid-in amount. By `quotas_conserved`, quotas sum to the increase. By `unpaid_invariant`, any change in unpaid amounts preserves the result given the same ordered paid-in amounts. Exercise, rounding and payment are outside scope.
+[Lean](../../CnLaw/Semantics/CivilCommercial/Company/CompanyCapitalIncrease.lean) function `assess` assumes a verified complete register with one row per shareholder. Subscribed capital equals paid plus unpaid contributions. Both branches restrict the study to equal terms, no special issuance restrictions, a positive increase and a positive paid-in total. Other inputs yield `none`. These limits do not all constitute statutory conditions under paragraph 2. Document validity and content are verified externally. In rational fen, `individual_quota` proves that each quota times the paid-in total equals the increase times that shareholder’s paid-in amount. By `quotas_conserved`, quotas sum to the increase. By `unpaid_invariant`, any change in unpaid amounts preserves the result given the same ordered paid-in amounts. Exercise, rounding and payment are outside scope.
 
 ## Who convenes and chairs an extraordinary LLC shareholders’ meeting?
 
-[Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html), 2023 revision effective 1 July 2024, arts. 61–63. The [Lean model](../../CnLaw/Semantics/CompanyMeeting.lean) covers multi-shareholder LLCs with both boards. Article 61 assigns the first meeting to the largest capital contributor, who convenes and chairs it. We exclude that meeting. Under the scope assumptions drawn from arts. 60, 68, 69, 75 and 83, `rejected_iff` excludes other structures, fewer than three directors, zero total voting rights and out-of-range counts. Lawful corporate structure, proposals and performance of duties are verified externally.
+[Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html), 2023 revision effective 1 July 2024, arts. 61–63. The [Lean model](../../CnLaw/Semantics/CivilCommercial/Company/CompanyMeeting.lean) covers multi-shareholder LLCs with both boards. Article 61 assigns the first meeting to the largest capital contributor, who convenes and chairs it. We exclude that meeting. Under the scope assumptions drawn from arts. 60, 68, 69, 75 and 83, `rejected_iff` excludes other structures, fewer than three directors, zero total voting rights and out-of-range counts. Lawful corporate structure, proposals and performance of duties are verified externally.
 
 - Article 62(2). A proposal by shareholders representing at least one tenth of voting rights after accounting for the articles of association under art. 65, by at least one third of directors or by the supervisory board requires a meeting (`triggered_iff`). A negative result concerns this trigger alone.
 - Article 63(1). The board of directors convenes and its chair presides. Inability or failure to act passes the chairing role to the vice-chair and then to a director jointly selected by a strict majority of all directors. The model treats an optional vice-chair absent under art. 68 as unavailable. Selection remains pending without a majority.
@@ -1242,7 +1242,7 @@ For property valued at RMB 1 million with cover of RMB 800,000 and RMB 400,000, 
 
 Identify the facts, date, jurisdiction and any findings reserved for the competent authority. `Candidate.eligibleAt` checks the interpretation's review status, the source's effective dates and its applicability to the case. `ConclusionAt` requires at least one eligible interpretation and checks that **every** eligible interpretation yields the stated conclusion. A local rule or exception enters the comparison for the cases it covers.
 
-The first real regression comes from Company Law issues #160 and #169. The model selects the registration specification by the date the registration authority processes the change. That date can differ from the date of the shareholders’ resolution. For registrations processed before May 1, 2026, this candidate set leaves the conclusion open. From that date, the same candidates reproduce the voting result after excluding forfeited equity, using the verified articles of association when they provide otherwise. The proof addresses the voting condition under those sources and facts. [Company Law proof](../../CnLaw/Semantics/CompanyLaw.lean) · [Generic comparison](../../CnLaw/Kernel/Interpretation.lean) [SAMR notice, section II(1)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [Annex 2, p. 9](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
+The first real regression comes from Company Law issues #160 and #169. The model selects the registration specification by the date the registration authority processes the change. That date can differ from the date of the shareholders’ resolution. For registrations processed before May 1, 2026, this candidate set leaves the conclusion open. From that date, the same candidates reproduce the voting result after excluding forfeited equity, using the verified articles of association when they provide otherwise. The proof addresses the voting condition under those sources and facts. [Company Law proof](../../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) · [Generic comparison](../../CnLaw/Kernel/Interpretation.lean) [SAMR notice, section II(1)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [Annex 2, p. 9](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
 
 ## Work-injury fund advances when the employer has not paid required premiums
 
@@ -1469,7 +1469,7 @@ In the SPC retrial example, company staff received the decision on 16 October 20
 
 Under [Criminal Law Articles 41, 44 and 47](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7) (2023 amendment effective 1 March 2024), the term runs from the day execution of the judgment begins. Each prior day in custody counts for two days of public surveillance (管制), or one day of criminal detention (拘役) or fixed-term imprisonment (有期徒刑).
 
-[CriminalCustodyCredit](../../CnLaw/Semantics/CriminalCustodyCredit.lean) takes one penalty and the confirmed term in days before this credit. The caller verifies the dates, attribution and completeness of the records. The model neither converts months nor combines sentences. For this calculation alone, `assess` counts distinct custody dates strictly before execution, excluding dates marked as residential surveillance or already credited. Resolve conflicting records separately. Residential surveillance at a designated residence has its own credit rule under [Criminal Procedure Law Article 76, 2018 revision](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html).
+[CriminalCustodyCredit](../../CnLaw/Semantics/Criminal/Sentencing/CriminalCustodyCredit.lean) takes one penalty and the confirmed term in days before this credit. The caller verifies the dates, attribution and completeness of the records. The model neither converts months nor combines sentences. For this calculation alone, `assess` counts distinct custody dates strictly before execution, excluding dates marked as residential surveillance or already credited. Resolve conflicting records separately. Residential surveillance at a designated residence has its own credit rule under [Criminal Procedure Law Article 76, 2018 revision](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html).
 
 For any day counts, applied credit plus remaining days equals the input term, and applied credit plus excess equals the converted days. Adding custody dates with exclusions fixed cannot increase the remainder. For a term of t days of public surveillance, the remainder reaches zero at ⌈t/2⌉ custody days and excess starts at ⌊t/2⌋ + 1. Zero is an arithmetic boundary. Excess calls for review and carries no automatic legal consequence in this model.
 
@@ -1670,7 +1670,7 @@ Article 2 limits the Shenzhen regulation to the protection of enterprise technic
 
 [NoncompeteCompensation](../../CnLaw/Semantics/NoncompeteCompensation.lean) · [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175)
 
-## *Company Law* Ordinary Board Double-Majority & Listed-Company Related-Director Recusal (`CnLaw/Semantics/CompanyBoardRecusal.lean`, 24 Semantic Public Theorems)
+## *Company Law* Ordinary Board Double-Majority & Listed-Company Related-Director Recusal (`CnLaw/Semantics/CivilCommercial/Company/CompanyBoardRecusal.lean`, 24 Semantic Public Theorems)
 
 | Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
 |---|---|---|---|
@@ -1800,6 +1800,16 @@ Related administration rules checked through December 11, 2026 include Art. 69 o
 
 This is a check of existing rules, not a reported legislative defect.
 
+## Employee seats on an enterprise annuity council
+
+[Measures for Enterprise Annuities](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html), Order No. 36 of 18 December 2017, Articles 5 and 26(1). The check covers an enterprise that establishes a council as trustee. Corporate trustees, application by reference under Article 31 and the one-year adjustment of existing inconsistent plans under Article 32 fall outside it. The Measures took effect on 1 February 2018 and repealed the 2004 trial measures that day.
+
+Under [Articles 16–18 of the fund management measures](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=5) (Order No. 11, revised in 2015), employee representatives and outside professionals on the council are democratically elected. The enterprise appoints its own representatives. Selection and qualifications are assumed verified. We read the fraction as a share of the entire membership. Count each member once in one of the three roles, excluding non-member advisers and staff. Attendance and resolution voting under Article 20 are separate.
+
+Both employer and employee representatives must be present on the roster. Outside members are optional. For a fixed size N, the minimum is ⌈N/3⌉. For every N ≥ 2 it is attainable and one fewer fails. Adding one outside member to a compliant council causes failure exactly when employees held exactly one third of the original seats.
+
+Four employer representatives, three employee representatives and two outside professionals serving as members fill nine seats. Three employee representatives meet the minimum exactly. Adding a third outside member raises the minimum to four for ten seats. At ten seats, a split of 4, 4 and 2 meets the rule. [Art. 26(1)](../../corpus/enterprise_annuity_measures.md#L133) · [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
 ## Enterprise annuity withdrawals under Articles 24 and 25
 
 The model applies Order No. 36 of the Ministry of Human Resources and Social Security and the Ministry of Finance, issued on 18 December 2017 and effective from 1 February 2018. It covers direct payments to a living employee from their own enterprise annuity account. The applicable retirement age and loss of capacity for work are established externally. The signed offset is negative before that age and zero at it. Use exact units to preserve the sign.
@@ -1898,7 +1908,7 @@ Counting begins on the following day. A final statutory holiday shifts the closi
 
 [LegacyAcceptance](../../CnLaw/Semantics/LegacyAcceptance.lean) · [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172)
 
-## *Company Law* Statutory Reserves, Loss-Coverage Waterfall & Post-Simple-Reduction Dividend Restrictions (`CnLaw/Semantics/CompanyReservesWaterfall.lean`, 37 Semantic Public Theorems)
+## *Company Law* Statutory Reserves, Loss-Coverage Waterfall & Post-Simple-Reduction Dividend Restrictions (`CnLaw/Semantics/CivilCommercial/Company/CompanyReservesWaterfall.lean`, 37 Semantic Public Theorems)
 
 | Statutory Provision | Normative Topic | Lean 4 Symbols | Core Theorems |
 |---|---|---|---|
@@ -1971,7 +1981,7 @@ The acceptance case has resident contributions from January through June 2024 an
 
 Duplicate months, duplicate resident years, empty resident-year entries, and a resident balance insufficient to cover the refund return `none`. This calls for record reconciliation, not a legal eligibility denial. If the month records are valid and the resident balance exactly covers the refund, settlement succeeds and leaves precisely the original employee balance (`exact_resident_balance_accepted`). The model does not determine the contribution months themselves, retirement eligibility, benefit location, pension amounts, or recovery of overlapping benefits under Article 8. This is a rule check, not a defect finding.
 
-## *Company Law* Capital-Call, Forfeiture Lifecycle State Machine & Reduction Window Squeeze (`CnLaw/Semantics/CompanyForfeitureLifecycle.lean`, 32 Semantic Public Theorems)
+## *Company Law* Capital-Call, Forfeiture Lifecycle State Machine & Reduction Window Squeeze (`CnLaw/Semantics/CivilCommercial/Company/CompanyForfeitureLifecycle.lean`, 32 Semantic Public Theorems)
 
 | Statutory Provision | Normative Topic | Lean 4 Symbols | Core Theorems |
 |---|---|---|---|
@@ -2729,6 +2739,14 @@ The periods, reference years and facts require external verification. Months out
 The [Work Injury Insurance Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=610), amended by State Council Order No. 586 effective 1 January 2011, map to `CnLaw.Semantics.WorkInjuryDisabilityGrant` at Article 37 item (1) `[1, 1]` and Article 64 paragraph 2 `[2]`. The work injury and grade must be established externally. Under `month_schedule`, the fund pays 13, 11, 9 or 7 months of the statutory wage for grades 7, 8, 9 or 10 respectively. Medical and employment subsidies under item (2) are outside scope.
 
 `assess` takes the grade, the average monthly contribution wage w over the 12 months before the accident or occupational disease, and the pooling area's average monthly employee wage a. Wages are in fen. Missing facts or zero wages trigger review (`pending_iff`, with zero treated as a data validation flag). In fifths of a fen, `baseFifths` computes min(15a, max(3a, 5w)) before multiplication by the month count, without rounding. `floor_grant`, `middle_grant` and `capped_grant` include equality at both thresholds. At fixed grade and area average, the grant never decreases as w rises (`wage_monotone`). At fixed positive wages, a lower grade number yields a strictly higher grant (`grade_strict`).
+
+## Panel size and time to issue a work capacity assessment
+
+[Article 25](../../corpus/work_injury_regulation_article_25.md) of the [Work Injury Insurance Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610), amended by State Council Order No. 586 effective 1 January 2011, governs the municipal committee in a city divided into districts. Paragraph 1 requires a random draw of three or five relevant experts from its own pool. Only the distinct headcount is tested. The panel gives an opinion. Paragraph 2 times the committee’s conclusion from receipt of the application, independently of the opinion and service dates.
+
+For cases under the [Measures for the Administration of Work Capacity Assessments](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202507/t20250702_4139790.html) (Order No. 55, effective 1 July 2025), Articles 10–12 and 14 inform the inputs. Assume complete materials at receipt and no deemed withdrawal or termination. Article 10 addresses complex conditions involving many medical specialties. Necessity and actual exercise of the 30-day extension must both be established. Enter any verified postponement for a rescheduled examination under Article 12 separately, where the examinee cannot attend on time for cause and the committee agrees to the change.
+
+With no postponement, day 60 passes. Days 61–90 pass only with both extension facts, fail if either is disproved and otherwise remain pending. Day 91 fails. A verified postponement shifts both limits equally. Use zero for confirmed absence of postponement and an unknown period for missing or reversed dates or uncertain postponement. Unknown headcount leaves only that check pending. Four experts on day 55 fail the size check alone. This is a rule check with no defect claim. [Model and proofs](../../CnLaw/Semantics/WorkInjuryAssessment.lean)
 
 ## Retirement benefit supplement for workers with grade 1–4 work injuries
 
@@ -3685,7 +3703,7 @@ Article 12 of the [Beijing Interim Measures on Rewards for Reporting Social Insu
 
 ## Capital contributions after an equity transfer under Company Law Article 88
 
-[Lean model](../../CnLaw/Semantics/CompanyEquityTransfer.lean) · [Corpus](../../corpus/company_law.md#L483-L485)
+[Lean model](../../CnLaw/Semantics/CivilCommercial/Company/CompanyEquityTransfer.lean) · [Corpus](../../corpus/company_law.md#L483-L485)
 
 The [PRC Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html), revised on 29 December 2023, took effect on 1 July 2024 under Article 266. The transfer date controls under Article 1 of [SPC Interpretation 7 of 2024](https://www.court.gov.cn/fabu/xiangqing/436481.html) and [SPC Reply 15 of 2024](https://www.court.gov.cn/zixun/xiangqing/450831.html), effective 24 December 2024. The reply addresses non-retroactivity of Article 88(1) specifically. Article 4(1) of the earlier interpretation no longer applies to the extent of inconsistency. The model covers one contribution in a single limited liability company equity transfer on or after 1 July 2024, excluding acceleration and forfeiture.
 
@@ -3738,7 +3756,7 @@ By `noStay_iff`, enforcement continues if only the plaintiff applies and the cou
 
 ### Pre-emption on transfers of equity in a limited liability company
 
-[Company Law, Articles 84 and 85](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024) · [Corpus](../../corpus/company_law.md#L469) · [Lean model](../../CnLaw/Semantics/CompanyEquityPreemption.lean)
+[Company Law, Articles 84 and 85](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024) · [Corpus](../../corpus/company_law.md#L469) · [Lean model](../../CnLaw/Semantics/CivilCommercial/Company/CompanyEquityPreemption.lean)
 
 | Scenario | Model treatment | Proofs |
 |---|---|---|
@@ -4175,7 +4193,7 @@ The model assumes the interpretation applies and the court can reach the merits 
 
 ## Company Law Article 163 and cumulative financial assistance
 
-[Article 163(1)–(2), 2023 revision](../../corpus/company_law.md#L937) (effective 1 July 2024) maps to [CompanyAssistance.lean](../../CnLaw/Semantics/CompanyAssistance.lean). The model covers a joint-stock company assisting another person to acquire shares in the company or its parent. It excludes employee share ownership plans and director recusals.
+[Article 163(1)–(2), 2023 revision](../../corpus/company_law.md#L937) (effective 1 July 2024) maps to [CompanyAssistance.lean](../../CnLaw/Semantics/CivilCommercial/Company/CompanyAssistance.lean). The model covers a joint-stock company assisting another person to acquire shares in the company or its parent. It excludes employee share ownership plans and director recusals.
 
 | Check | Theorems |
 |---|---|
@@ -4201,7 +4219,7 @@ Knowledge includes constructive knowledge as determined externally for each clai
 
 ## Separate shareholder resolution exemptions in a parent–subsidiary absorption
 
-[Company Law of the PRC](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised 29 December 2023, effective 1 July 2024), `corpus/company_law.md` lines 1183–1193. See `CnLaw/Semantics/CompanyAbsorption.lean`.
+[Company Law of the PRC](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised 29 December 2023, effective 1 July 2024), `corpus/company_law.md` lines 1183–1193. See `CnLaw/Semantics/CivilCommercial/Company/CompanyAbsorption.lean`.
 
 | Provision | Inputs and result | Proofs |
 |---|---|---|
@@ -4337,7 +4355,7 @@ Articles 109–111 of the [Civil Procedure Law (2023 amendment effective 1 Janua
 
 This rule check excludes nonmonetary relief, labor arbitration, compensation for property loss if the applicant loses, and the time limits, review outcomes and interested-party procedure covered by Interpretation Articles 171–172.
 
-## Criminal Law Articles 76–77 and revocation of probation (`CnLaw/Semantics/CriminalProbation.lean`)
+## Criminal Law Articles 76–77 and revocation of probation (`CnLaw/Semantics/Criminal/Sentencing/CriminalProbation.lean`)
 
 This rule check covers Articles 76–77 of the [PRC Criminal Law as amended on 29 December 2023](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf) (effective 1 March 2024, pp. 10–12). It makes no finding of legislative defect.
 
@@ -4552,3 +4570,28 @@ Article 31 links laws, regulations and State Council decisions with 和 (and). R
 The [model](../../CnLaw/Semantics/SocialInsuranceProof.lean) records sources per request. One applicable basis establishes support. Without one, even with an empty source list, the result stays pending until review is complete. An empty request list yields no flags. Combining lists preserves order and repeated labels. For example, when special circumstances lead an individual to apply for manual reimbursement, Article 20(2) expressly lists a diagnostic certificate (A). Only B is flagged if it appears solely on an internal checklist and all other bases have been ruled out.
 
 Where Article 44 applies, paragraphs 2 and 3 also require checking necessity, alternative means and the published list of proof requirements. Documents outside that list may not be demanded. [Article 7 of the State Council Provisions on Online Government Services](https://xzfg.moj.gov.cn/front/law/detail?LawID=445) (effective 26 April 2019) bars separate requests for information obtainable through data sharing in online procedures. This model does not decide whether a repeat request is permissible, benefit eligibility or liability.
+
+## Security and applications for court enforcement of social insurance arrears
+
+`CnLaw.Semantics.SocialInsuranceArrears` covers [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html) Art. 63(2)–(3), as amended effective 29 December 2018. It considers employers after the payment deadline ordered under paragraph 1. Amounts in fen refer to the same liability at the same time. Under Art. 60, the amount due excludes lawful reductions, exemptions and deferrals still in effect. Payments include transfers already credited.
+
+- Paragraph 2, final sentence. If the account balance falls strictly below the outstanding amount, the collection agency may require security and enter into a deferred payment agreement. Equivalently, `security_iff` compares payments plus balance with the total due. This test alone does not determine whether security may be requested again.
+- Paragraph 3. `court_iff` requires a shortfall in payment and confirmed absence of security. The paragraph lists no further balance test. The agency may ask the people's court to seize, seal and auction property equivalent in value to the contributions due and apply the proceeds towards payment. Procedural requirements need separate review, including time limits and prior demand where [Administrative Compulsion Law Arts. 53–54](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_3dacc237ebea4f4083529f4b20141266.html) apply. The model makes no prediction about court approval.
+
+`balance_boundary` covers a one-fen shortfall, equality and surplus. Full payment defeats both tests. While arrears remain, an unknown balance or security status yields `none` only for the corresponding test. Validity of security is assessed externally. [MOHRSS Order 13, Arts. 21–22](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html) distinguish approved force majeure deferral from secured deferral. Security alone establishes neither an agreement nor a late fee waiver. [Order 46](https://chinajob.mohrss.gov.cn/h5/c/2022-01-30/340877.shtml) repealed Order 20 on 22 December 2021.
+---
+
+## Civil Code Foreseeable-Loss Damages Cap (`CnLaw/Semantics/UnforeseeableDamagesCap.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Art. 584, line 513). Positive rule verification (21 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 584: the award takes the lower of the actual loss (incl. lost profits) and the foreseeable-at-contracting loss | `foreseeabilityStandard`, `awardAmountFen`, `foreseeableCappedDamages` | `art584_award_amount_eq_min`, `art584_cap_iff`, `art584_cap_cliff_concrete`, `art584_boundary_identity` |
+| Art. 584: an undetermined (`none`) cap is not presumed; the composite award is `none` iff the cap is undetermined | `foreseeableCappedDamages`, `damagesAwardFen` | `art584_cap_none_no_award`, `art584_total_award_none_iff_cap_none`, `art584_total_award_none_concrete` |
+| Art. 584: the award never exceeds the actual loss or the foreseeable amount (conservation/consistency) | `awardAmountFen` | `art584_award_le_actual`, `art584_award_le_foreseeable`, `art584_award_monotone_in_actual`, `art584_award_monotone_in_cap` |
+| Art. 584: "including the benefits obtainable after performance" - lost profits enter the base, never silently back-filled when undetermined | `BreachLoss`, `lossBaseFen` | `art584_lost_profit_included`, `art584_lost_profit_none_base_direct`, `art584_lost_profit_raises_base`, `art584_base_includes_direct` |
+| Art. 584: disjunctive foreseeability standard ("foreseen or ought to have been foreseen") | `foreseeabilityStandard` | `art584_foreseeability_standard_iff`, `art584_foreseeability_standard_concrete` |
+| Art. 584: the composite award never exceeds the loss base or the foreseeable amount | `damagesAwardFen` | `art584_total_award_some_iff`, `art584_total_award_le_base`, `art584_total_award_le_cap`, `art584_total_award_concrete` |
+
+**Scope boundaries:** This module does not model Art. 585 liquidated-damages adjustment (`LiquidatedDamagesAdjustment.lean` covers increase/reduction and takes the established actual loss as a parameter, citing Art. 584 only as the basis of actual loss; this module does not duplicate Art. 585); it does not model Arts. 563-566 contract termination and its consequences (`ContractTermination.lean` covers them - this module only addresses the damages cap, a different institution); it does not model Art. 591 mitigation or Art. 590 force majeure (other same-batch topics); nor the case-specific discretion on the foreseeability standard, the concrete computation of lost profits, causation between breach and loss, or punitive damages (Art. 584 is compensatory). Amounts are in fen; the module computes no periods, and its period convention follows `CivilTimeLimits.lean`.

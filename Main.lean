@@ -697,6 +697,18 @@ private def showPensionFutures : IO Unit := do
   IO.println "《基本养老保险基金投资管理办法》第38条 股指期货，对冲标的账面价值100万元"
   IO.println s!"    - 日终等额 / 超1元 / 90万元纯投机: {repr (review .established .established 100000000)} / {repr (review .established .established 100000100)} / {repr (review .negated .undetermined 90000000)}"
 
+private def showEnterpriseAnnuityCouncil : IO Unit := do
+  let minimumSeats := Semantics.EnterpriseAnnuity.Council.minimumWorkers
+  let meetsSeats := Semantics.EnterpriseAnnuity.Council.meetsComposition
+  IO.println s!"    - 企业年金第26条第1款：企业代表4人、职工代表3人，外聘理事从2人增至3人。9席至少{minimumSeats 9}名职工代表，达标 {meetsSeats ⟨4, 3, 2⟩}；10席至少{minimumSeats 10}名，达标 {meetsSeats ⟨4, 3, 3⟩}。"
+
+private def showSocialInsuranceArrears : IO Unit := do
+  let unpaid : CnLaw.Semantics.SocialInsuranceArrears.Payment := ⟨1000000, 0⟩
+  let court := CnLaw.Semantics.SocialInsuranceArrears.courtTest unpaid
+  IO.println "社会保险法第63条（期限届满仍欠10000元，余额9999元）"
+  IO.println s!"    - 担保余额条件 {repr (CnLaw.Semantics.SocialInsuranceArrears.securityTest unpaid (some 999900))}"
+  IO.println s!"    - 申请法院执行条件（未担保／已担保）{repr (court (some false))} / {repr (court (some true))}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 private def showCoreReport : IO Unit := do
   CnLaw.Semantics.MedicalAdvance.demoOutput
@@ -1393,4 +1405,7 @@ def main : IO Unit := do
   IO.println s!"《社会保险经办条例》第31条 缺乏依据的证明要求（甲有行政法规依据，乙仅有内部清单）{repr CnLaw.Semantics.SocialInsuranceProof.demo}"
   CnLaw.Semantics.PensionFundReserves.demoOutput
   showPensionFutures
+  showEnterpriseAnnuityCouncil
+  showSocialInsuranceArrears
+  CnLaw.Semantics.UnforeseeableDamagesCap.demoOutput
   IO.println "======================================================================"

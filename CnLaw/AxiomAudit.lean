@@ -2845,6 +2845,13 @@ import CnLaw.Semantics.LaborInspectionPeriod
 #print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.barred_excludes_payment
 #print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.partial_before_age
 #print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.two_years_before
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.minimum_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.minimum_tight
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.meets_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.fails_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.minimum_attainable
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.extra_outside_breaks_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.nine_to_ten
 
 -- 《民法典》第 301、305–306 条及《物权编解释（一）》第 9、11–13 条按份共有处分与优先购买权
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.art301_two_thirds_and_joint_concrete
@@ -5868,3 +5875,51 @@ import CnLaw.Semantics.LaborInspectionPeriod
 #print axioms CnLaw.Semantics.PensionFundReserves.independent_at_threshold
 #print axioms CnLaw.Semantics.PensionFundReserves.one_fen
 #print axioms CnLaw.Semantics.PensionFundReserves.acceptance
+-- 《工伤保险条例》第25条
+#print axioms CnLaw.Generated.work_injury_regulation_article_25_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_25_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.source_paragraphs
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.panel_pass_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.panel_fail_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.panel_pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.extension_pass_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.extension_fail_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.missing_period
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.ordinary
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.extension_window
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.overdue
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.four_on_day_55
+
+-- 社会保险法第63条第2、3款
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.sources_valid
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.security_iff
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.court_iff
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.unknown_balance_iff
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.unknown_security_iff
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.paid_in_full
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.secured_blocks_court
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.balance_boundary
+
+-- 《民法典》违约损失赔偿的可预见性上限（额度参数化取低结构，第 584 条）
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_foreseeability_standard_iff
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_foreseeability_standard_concrete
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_amount_eq_min
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_cap_iff
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_le_actual
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_le_foreseeable
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_monotone_in_actual
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_monotone_in_cap
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_boundary_identity
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_cap_cliff_concrete
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_cap_none_no_award
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_lost_profit_included
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_lost_profit_none_base_direct
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_lost_profit_raises_base
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_base_includes_direct
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_none_iff_cap_none
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_some_iff
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_le_base
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_le_cap
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_concrete
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_none_concrete

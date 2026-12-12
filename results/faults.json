@@ -284,7 +284,7 @@
     "explanation_zh": "2023年修法将控股股东绝对持股门槛由2018年第216条第（二）项“50%以上”收紧为“超过50%”，后段则将“不足50%”改写为“低于50%”（仍为严格小于50%）。按严格字面文义，持股恰好50%且对股东会决议具重大影响的股东在两段之间落空（算例：49%构成、50%不构成、51%恢复）。",
     "explanation_en": "The 2023 revision tightened Art. 265(2)'s first prong from '>=50%' (2018 Art. 216(2)) to '>50%' while rewriting 'less than 50%' as 'below 50%' (still strictly '<50%'). Literally read, an exact 50% stake with material voting influence fits neither prong (49% qualifies, 50% drops out, 51% qualifies again).",
     "lean_decl": "CnLaw.Semantics.CompanyLaw.art265_non_monotone_at_half",
-    "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+    "lean_file": "CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean",
     "featured": true,
     "reviewStatus": "confirmed"
   },
@@ -301,7 +301,7 @@
     "explanation_zh": "一般情形罚款为5万至20万元（用“可以”），情节严重改按未出资额5%至15%处罚而未设保底额，形成法定区间顺位倒挂：未出资低于333,333.34元时，情节严重上限低于一般下限（算例：10万元对应5,000–1.5万元 < 5万元）；低于1,333,333.34元时，上限仍低于一般上限。",
     "explanation_en": "Art. 252 sets a 50,000–200,000 RMB range (with 'may') for ordinary defaults but switches to an unfloored 5%–15% range for 'serious' cases, creating a statutory range inversion below 1,333,333.34 RMB (and below 333,333.34 RMB the serious ceiling lies strictly below the ordinary 50k floor).",
     "lean_decl": "CnLaw.Semantics.CompanyLaw.art252_disjoint_penalty_inversion",
-    "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+    "lean_file": "CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean",
     "featured": true,
     "reviewStatus": "confirmed"
   },
@@ -318,7 +318,7 @@
     "explanation_zh": "原条件定理证明：若失权股权仍留在第66条第3款分母内，失权超1/3时其余股东全票也达不到2/3。经社区法学复核（#160、#169），国家市场监管总局国市监注发〔2026〕5号附件2《经营主体登记提交材料规范（2026年版）》第9页第3项（7）③已明确自2026年5月1日起，失权减资决议扣除失权股权、以剩余有效表决权计三分之二（章程另有规定的从其规定），多解释模型已证明该死锁在现行登记口径下不稳健（art52_art66_deadlock_not_robust），故本项移入待复核；第52条第2款按比例补缴的分母重归一化与按分最大余数法尾差规则仍留待后续司法解释与案例复核。",
     "explanation_en": "The original conditional theorem proved that if forfeited equity remained in the Art. 66(3) denominator, >1/3 forfeiture would block unanimous consent. Following doctrinal review (#160, #169), SAMR Notice GuoshijianzhuFa [2026] No. 5 Annex 2 (p. 9, item 3(7)③, effective 1 May 2026) specifies excluding forfeited equity and computing the 2/3 threshold over remaining voting rights unless the articles provide otherwise; the multi-interpretation model proves the deadlock is not robust under current registration practice (art52_art66_deadlock_not_robust), so this entry is moved to underReview while the Art. 52(2) pro-rata backfill denominator and fen-remainder rules remain open for judicial review.",
     "lean_decl": "CnLaw.Semantics.CompanyLaw.art52_art66_reduction_deadlock_if_unadjusted",
-    "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+    "lean_file": "CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean",
     "featured": false,
     "reviewStatus": "underReview"
   },
@@ -335,7 +335,7 @@
     "explanation_zh": "公司为唯一股东（含第92条一人股份公司）担保，或为实际控制人担保且全部股东均受该实际控制人支配时，全体股东均须回避，“其他股东”为空集，内部表决规则恒无法通过（对外合同效力另受善意规则约束）；2020年《担保制度解释》第10条仅覆盖一人有限责任公司，尚未涵盖一人股份公司与上述全员回避的实际控制人担保情形。",
     "explanation_en": "When a company guarantees its sole shareholder (including a one-person JSC under Art. 92) or guarantees its actual controller while all shareholders are controlled by that controller, all holders must recuse and 'other shareholders' is empty, so internal voting never passes (external validity remains governed by good-faith rules); Art. 10 of the 2020 Security Interpretation covers only one-person LLCs.",
     "lean_decl": "CnLaw.Semantics.CompanyLaw.art15_empty_eligible_impossible",
-    "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+    "lean_file": "CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean",
     "featured": false,
     "reviewStatus": "confirmed"
   },
@@ -352,7 +352,7 @@
     "explanation_zh": "授权发行“不超过已发行股份百分之五十”未明定是以授权时股本为静态累计上限，还是每次发行前滚动计算。在普通股总股本数量比例模型下（不含类别股），静态累计口径保底不低于2/3；若按逐轮滚动计算，两轮发行（100→150→225股）即可使原股份占比跌破50%。",
     "explanation_en": "Art. 152(1) does not specify whether the 50% ceiling is static at authorization or rolling before each tranche. In an ordinary share-count model (excluding class shares), a static cap preserves at least 2/3, whereas two rolling tranches (100 -> 150 -> 225) reduce the original share-count ratio below 50%.",
     "lean_decl": "CnLaw.Semantics.CompanyLaw.art152_dynamic_two_tranches_dilutes_below_half",
-    "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+    "lean_file": "CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean",
     "featured": false,
     "reviewStatus": "confirmed"
   },
@@ -369,7 +369,7 @@
     "explanation_zh": "在依法通知、章程未设门槛且无特别表决规则时，股份公司股东会仅依出席表决权计票、未设最低出席门槛（对比第103条成立大会过半出席、第66条有限公司总表决权分母），极端情形下1亿股中1股出席即可通过2/3特别决议；属非对称制度设计，可由章程自治增设出席门槛。",
     "explanation_en": "Given lawful notice, no charter quorum floor, and no special voting rules, JSC general meetings count attending voting rights without a statutory attendance quorum (unlike Art. 66 LLCs or >50% founding-meeting quorums under Art. 103), allowing even 1 attending share out of 100M to meet the 2/3 threshold—an institutional asymmetry customizable by charter.",
     "lean_decl": "CnLaw.Semantics.CompanyLaw.art116_zero_quorum_single_share_passes",
-    "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+    "lean_file": "CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean",
     "featured": false,
     "reviewStatus": "confirmed"
   }

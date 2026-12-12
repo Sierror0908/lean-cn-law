@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CriminalPenaltyCombination
+import CnLaw.Semantics.Criminal.Sentencing.CriminalPenaltyCombination
 
 /-! Criminal Law Arts. 76–77. See docs/legal-mapping.md for input assumptions. -/
 namespace CnLaw.Semantics.CriminalProbation

@@ -5,8 +5,8 @@ import CnLaw.Kernel.Basic
 
 基于国家法律法规数据库现行逐字文本（2023年12月29日修订，2024年7月1日起施行）及财政部
 《关于公司法、外商投资法施行后有关财务处理问题的通知》（财资〔2025〕101号，2025年6月9日印发），
-在既有 `CnLaw/Semantics/CompanyLaw.lean`（第214条第3款 25% 转增留存底线等）与
-`CnLaw/Semantics/CompanyTransactions.lean` 之外，独立核验三条互不重叠的刚性财务算术规则：
+在既有 `CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean`（第214条第3款 25% 转增留存底线等）与
+`CnLaw/Semantics/CivilCommercial/Company/CompanyTransactions.lean` 之外，独立核验三条互不重叠的刚性财务算术规则：
 
 1. **第210条（法定公积金 10% 提取、50% 停提临界双口径对照与年度利润分配守恒）**：
    - 第210条第2款：先用当年税后利润弥补以前年度亏损；

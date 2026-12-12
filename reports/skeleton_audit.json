@@ -1965,15 +1965,30 @@
         "publicOrderGoodMorals": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_regulation_article_25",
+      "title_zh": "工伤保险条例（第二十五条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 128,
-    "articles": 4841,
+    "corpora_count": 129,
+    "articles": 4842,
     "unnumbered_sections": 10,
-    "paragraphs": 7313,
+    "paragraphs": 7315,
     "items": 2538,
-    "open_texture_articles": 1655,
+    "open_texture_articles": 1656,
     "open_texture_unnumbered_sections": 4,
     "resolved_refs": 1199,
     "in_scope_resolved_refs": 1199,

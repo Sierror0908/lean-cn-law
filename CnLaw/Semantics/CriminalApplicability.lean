@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CriminalLaw
+import CnLaw.Semantics.Criminal.Sentencing.CriminalLaw
 
 /-! Criminal Law in the 2023 consolidated edition (effective 1 March 2024).
 The age bands use the applicable Art. 17 text introduced on 1 March 2021.

@@ -1,6 +1,6 @@
 # From two offenses to the parole bar
 
-[中文](../criminal-recidivism.md) · [Lean rules and proofs](../../CnLaw/Semantics/CriminalRecidivism.lean)
+[中文](../criminal-recidivism.md) · [Lean rules and proofs](../../CnLaw/Semantics/Criminal/Sentencing/CriminalRecidivism.lean)
 
 Consider two ordinary offenses committed intentionally by the same adult. The first sentence imposed was fixed-term imprisonment and the later offense warrants fixed-term imprisonment. Parole supervision ended successfully after two years. A new offense six years after release on parole falls only four years after expiry, so general recidivism applies. Six years after expiry, neither form applies. This clears only the recidivism flag for this pair. Other parole bars still require review.
 

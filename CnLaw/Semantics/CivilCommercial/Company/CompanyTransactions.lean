@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CompanyLaw
+import CnLaw.Semantics.CivilCommercial.Company.CompanyLaw
 import CnLaw.Kernel.DatedReference
 
 /-! 《公司法》第116、124、146、162、266条，国务院令第784号第2–3条与总局令第95号第8–10条。 -/

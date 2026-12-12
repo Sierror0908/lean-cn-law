@@ -147,7 +147,7 @@
 
 ---
 
-## 九、《中华人民共和国公司法》（2023 修订）骨架与语义映射（`CnLaw/Semantics/CompanyLaw.lean`，第二阶段 v0.2 增量）
+## 九、《中华人民共和国公司法》（2023 修订）骨架与语义映射（`CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean`，第二阶段 v0.2 增量）
 
 [公司资本、股份回购和破产重整六项条件](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/commercial-rules.md)
 
@@ -182,7 +182,7 @@
 
 ---
 
-## 十、《中华人民共和国刑法》（第一编 总则）骨架与第 69 条映射（`CnLaw/Semantics/CriminalLaw.lean`，第二阶段 v0.2 增量）
+## 十、《中华人民共和国刑法》（第一编 总则）骨架与第 69 条映射（`CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean`，第二阶段 v0.2 增量）
 
 ### 1. 语料骨架与增设条号定位
 
@@ -206,7 +206,7 @@
 
 第 12 条的施行日为 1997 年 10 月 1 日。行为发生在中华人民共和国成立以后、该日以前时，`temporalRule` 核验旧法不入罪、新法出罪、追诉时效及新旧法轻重；施行前已依当时法律生效的判决继续有效。比较具体行为适用的法定刑幅度，先比最高刑，相同再比最低刑。对法释〔1997〕5 号第一条指定的过渡案件，`extraordinaryGround` 依 1979 年刑法第 77 条分别记录有权机关的强制措施和在后的逃避行为。只有措施且没有逃避的案件不触发该条。依法成立的及时控告单独就能满足现行第 88 条第 2 款的情形，在旧法下得出不同结果。[法释〔1997〕12 号](https://lawdb.cncourt.org/show.php?fid=29455) · [法释〔1997〕5 号](https://jiwei.yantai.gov.cn/art/2015/11/28/art_5737_151619.html) · [1979 年刑法第 77 条](https://www.spp.gov.cn/spp/zdgz/201507/t20150709_101031.shtml)
 
-第 69 条的异种组合见 [CriminalPenaltyCombination.lean](../CnLaw/Semantics/CriminalPenaltyCombination.lean)。同次判决的单罪宣告刑经校验后，死刑、无期徒刑依次吸收较轻主刑；同种拘役或管制的上限为 12 或 36 个月，有期徒刑沿用 35 年分档。数罪分处有期徒刑和拘役时执行有期徒刑，两者中任一与管制并存均先执行羁束刑再执行管制。同种附加刑归组执行，异种分别执行，每项裁判保留原记录供核对。模型给出执行区间与顺序，法院选择区间内刑期，财产刑的实际金额或标的按具体裁判与执行规则确定。[刑法第 33–35、38、42、45、69 条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) · [吸收原则的裁判实例](https://www.ccdi.gov.cn/toutiaon/201911/t20191127_96370.html)
+第 69 条的异种组合见 [CriminalPenaltyCombination.lean](../CnLaw/Semantics/Criminal/Sentencing/CriminalPenaltyCombination.lean)。同次判决的单罪宣告刑经校验后，死刑、无期徒刑依次吸收较轻主刑；同种拘役或管制的上限为 12 或 36 个月，有期徒刑沿用 35 年分档。数罪分处有期徒刑和拘役时执行有期徒刑，两者中任一与管制并存均先执行羁束刑再执行管制。同种附加刑归组执行，异种分别执行，每项裁判保留原记录供核对。模型给出执行区间与顺序，法院选择区间内刑期，财产刑的实际金额或标的按具体裁判与执行规则确定。[刑法第 33–35、38、42、45、69 条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) · [吸收原则的裁判实例](https://www.ccdi.gov.cn/toutiaon/201911/t20191127_96370.html)
 
 ## 民法典专题：债款催收与撤销权期限
 
@@ -321,7 +321,7 @@
 
 显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日之后新受理、且合同成立于该日之前的一审民间借贷案件的分段计息（第31条第2款）、借期内利息未约定或约定不明（第24条）、逾期利率未约定或约定不明（第28条第2款）、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
 
-## 专题增量：《刑法》第 70、71 条漏罪先并后减与新罪先减后并（`CnLaw/Semantics/CriminalSentenceMerge.lean`）
+## 专题增量：《刑法》第 70、71 条漏罪先并后减与新罪先减后并（`CnLaw/Semantics/Criminal/Sentencing/CriminalSentenceMerge.lean`）
 
 依据已收录的[《中华人民共和国刑法》（第一编 总则）](../corpus/criminal_law_general.md)第六十九条第一款、第七十条、第七十一条，在 `priorMonths ∈ [6, 240]`、`additionalMonths ∈ [6, 180]` 且 `served < priorMonths` 的整月范围内建立 `art70OmittedCrimeMerge` 与 `art71NewCrimeMerge`（已执行刑期参数采用 `Option Nat`，越界一律返回 `none`），共 11 条公开定理。下表均以原判既定执行刑为输入，按发现漏罪或实施新罪之时与刑期核算时相同的已服月数计算。若按原判各罪的宣告刑重新分档，还需输入这些刑期。
 
@@ -340,7 +340,7 @@
 | 发现与主法条 | 配套解释回应了什么 | 核验进度与剩余问题 |
 |---|---|---|
 | `54190c21107c` 劳动合同法第14条第2款第（三）项 | [劳动争议解释（二）第10条](../corpus/labor_dispute_interp2.md)规定四种认定“连续订立二次”的情形。 | 次数条件已与续订条件联验。劳动者意愿及法定排除情形仍须分别核定。[模型与证明 #33](https://github.com/lean-cn-law/lean-cn-law/pull/33) |
-| `7656e5a94321` 公司法第15条第3款 | [担保制度解释第10条](../corpus/civil_code_security_interp.md)明确一人有限责任公司为股东担保时，公司以违反决议程序为由否认担保责任的抗辩不能成立。 | [现有模型](../CnLaw/Semantics/CompanyLaw.lean)区分该对外责任规则与内部回避表决；一人股份公司的适用仍需核对。 |
+| `7656e5a94321` 公司法第15条第3款 | [担保制度解释第10条](../corpus/civil_code_security_interp.md)明确一人有限责任公司为股东担保时，公司以违反决议程序为由否认担保责任的抗辩不能成立。 | [现有模型](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)区分该对外责任规则与内部回避表决；一人股份公司的适用仍需核对。 |
 | `5a5903d5a125` 企业破产法第113条第3款 | [破产法规定（二）第24条第3款](../corpus/bankruptcy_interp2.md)处理返还第1款第（二）项非正常收入形成的债权，其中高于职工平均工资的部分可作为普通破产债权清偿。 | 该情形应从“超额部分去向未规定”的表述中剔除。已入库现行解释与[未结案件过渡规定第15条](../corpus/bankruptcy_pending_cases.md)。`art24_returned_wages_iff`、`art24_other_bases` 和 `art15_scope_iff` 联核主法的平均工资基准与过渡案件范围。[复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) |
 | `58844d14a402` 企业破产法第31、32条 | [破产法规定（二）第10条](../corpus/bankruptcy_interp2.md)对行政清理、强制清算转入破产程序另定撤销期间起算点。 | `art10_anchors` 分别核验普通申请、行政清理和强制清算的参照日；`art10_window_iff` 联核参照日前行为的回溯窗口。 |
 
@@ -415,7 +415,7 @@
 
 ---
 
-## 《刑法》减刑与假释最低实际执行刑期及禁止假释边界（`CnLaw/Semantics/CriminalCommutationParole.lean`）
+## 《刑法》减刑与假释最低实际执行刑期及禁止假释边界（`CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean`）
 
 第 79 条是办理程序背景。本模块在第 81 条下只判断已经核实且仍在执行的有期或无期徒刑的时间与禁止条件。有期徒刑的 6 至 300 月涵盖普通及数罪并罚刑期的外部界限，具体判决、刑期折抵及正在执行的状态由调用方核定；已服月数达到或超过原判值返回未适用。两项限制减刑死缓转换情形只核验第 78 条执行底线；假释入口与禁止条件查询对这两类输入均返回未适用。
 
@@ -723,7 +723,7 @@
 
 [《民法典》](https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/)（2021年1月1日起施行）第五百二十条第一款。对同一缺口本金，各方已核实的每笔清偿只录入一次，单位为分。不处理赔偿、其他消灭事由及内部追偿。一人公司无其他设立股东，连带额度为零不免除本人出资义务。
 
-[Lean](../CnLaw/Semantics/CompanyFormation.lean) · `CnLaw.Semantics.CompanyFormation`
+[Lean](../CnLaw/Semantics/CivilCommercial/Company/CompanyFormation.lean) · `CnLaw.Semantics.CompanyFormation`
 
 - 条款定位 — `sources`
 - 缺口 — `charter_positive` · `property_positive` · `pending_iff` · `excluded`
@@ -825,7 +825,7 @@
 
 ## 公司法第188、189条的股东代表诉讼
 
-[公司法](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，第266条规定自 2024 年 7 月 1 日起施行）与 [CompanyDerivativeSuit.lean](../CnLaw/Semantics/CompanyDerivativeSuit.lean) 对照如下。
+[公司法](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，第266条规定自 2024 年 7 月 1 日起施行）与 [CompanyDerivativeSuit.lean](../CnLaw/Semantics/CivilCommercial/Company/CompanyDerivativeSuit.lean) 对照如下。
 
 - 第188条及第189条第1、4款。董监高履职违反法律、行政法规或章程并因此造成公司损失（`liability_iff`）。针对董事或高管向监事会请求，针对监事向董事会请求。全资子公司受损时用母公司股东资格和子公司机关（`routes`、`parent_cannot_receive`）。
 - 有限责任公司股东无持股比例和期间门槛。股份有限公司按单独或去重合计的连续持股量，要求连续至少 180 日且股数乘 100 不小于总股数，排除零值和超额（`llc_request`、`stock_iff`、`exact_percent`、`one_share_short`）。
@@ -880,7 +880,7 @@
 
 ## 股东查账资格、复制权与公司拒绝查阅时的答复义务
 
-[《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)于 2023 年 12 月 29 日修订，依第 266 条自 2024 年 7 月 1 日起施行。[ShareholderInspection](../CnLaw/Semantics/ShareholderInspection.lean)限适用该版本的非上市公司现股东。第 110 条第 4 款涉及的上市公司另受证券法等约束。[公司法司法解释（四）](https://www.court.gov.cn/zixun/xiangqing/57402.html)第 7、8 条涉及原股东起诉例外和有限责任公司不正当目的认定，参见[2020 年修正决定](https://www.court.gov.cn/fabu/xiangqing/282631.html)。模型不裁断诉讼资格或证据。
+[《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)于 2023 年 12 月 29 日修订，依第 266 条自 2024 年 7 月 1 日起施行。[ShareholderInspection](../CnLaw/Semantics/CivilCommercial/Company/ShareholderInspection.lean)限适用该版本的非上市公司现股东。第 110 条第 4 款涉及的上市公司另受证券法等约束。[公司法司法解释（四）](https://www.court.gov.cn/zixun/xiangqing/57402.html)第 7、8 条涉及原股东起诉例外和有限责任公司不正当目的认定，参见[2020 年修正决定](https://www.court.gov.cn/fabu/xiangqing/282631.html)。模型不裁断诉讼资格或证据。
 
 - 第 57 条第 1、5 款和第 110 条第 1、3 款。章程、股东名册、股东会会议记录、董事会会议决议、监事会会议决议和财务会计报告均可查阅、复制。全资子公司按母公司的规则分层，持股针对母公司。
 - 第 57 条第 2 至 4 款和第 110 条第 2、3 款。查阅会计账簿、会计凭证须书面请求并说明目的。股份公司取单独或合计持股最近 180 日内的连续期最低百分比，未满 180 日即不合格。输入由事实层核定，使用精确有理数。章程比例取零仅作数学边界，不判断条款效力。章程降低至 p% 时，新增合格者恰为连续满 180 日且最低比例在 [p%, 3%) 的股东。可以委托会计师事务所、律师事务所等中介查阅，股东与受托机构仍须遵守国家秘密、商业秘密、个人隐私和个人信息等保护规定。委托与保密合规另核。
@@ -890,11 +890,11 @@
 
 [《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年 12 月 29 日修订，2024 年 7 月 1 日起施行）第 227 条第 1 款以实缴比例为有限公司同等条件下的默认优先认缴比例。全体股东约定不按出资比例优先认缴时，转查约定。第 2 款限股份有限公司为增资发行新股，默认无优先认购权。章程另有规定、股东会决议赋权或两者均赋权时，分别标记来源，不推算额度。
 
-[Lean](../CnLaw/Semantics/CompanyCapitalIncrease.lean) 的 `assess` 接受核实完整、按股东一人一行的名册，认缴额为实缴与未缴之和。两款共用研究范围，要求同等条件、无特别发行限制、增资额和实缴总额均为正。范围外返回 `none`，这些限制不一概作为第 2 款法定要件。文件效力与内容由外部核定。`individual_quota` 和 `quotas_conserved` 证明逐人额度乘实缴总额等于增资额乘个人实缴额，且额度合计等于增资额（有理数分）。`unpaid_invariant` 覆盖同序实缴不变的任意未缴额变化。仅核验优先机会，不涉及行权、尾差处理或实际缴款。
+[Lean](../CnLaw/Semantics/CivilCommercial/Company/CompanyCapitalIncrease.lean) 的 `assess` 接受核实完整、按股东一人一行的名册，认缴额为实缴与未缴之和。两款共用研究范围，要求同等条件、无特别发行限制、增资额和实缴总额均为正。范围外返回 `none`，这些限制不一概作为第 2 款法定要件。文件效力与内容由外部核定。`individual_quota` 和 `quotas_conserved` 证明逐人额度乘实缴总额等于增资额乘个人实缴额，且额度合计等于增资额（有理数分）。`unpaid_invariant` 覆盖同序实缴不变的任意未缴额变化。仅核验优先机会，不涉及行权、尾差处理或实际缴款。
 
 ## 有限公司临时股东会由谁召集和主持？
 
-[《公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，2024 年 7 月 1 日施行）第 61–63 条。[Lean 模型](../CnLaw/Semantics/CompanyMeeting.lean)限设董事会及监事会的多股东有限公司。首次会议适用第 61 条，由出资最多的股东召集和主持，排除在外。结合第 60、68、69、75、83 条，`rejected_iff` 排除范围外组织形式、董事不足三人、总表决权为零或计数越界。组织设置是否合法、提议及履职事实均由外部核实。
+[《公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，2024 年 7 月 1 日施行）第 61–63 条。[Lean 模型](../CnLaw/Semantics/CivilCommercial/Company/CompanyMeeting.lean)限设董事会及监事会的多股东有限公司。首次会议适用第 61 条，由出资最多的股东召集和主持，排除在外。结合第 60、68、69、75、83 条，`rejected_iff` 排除范围外组织形式、董事不足三人、总表决权为零或计数越界。组织设置是否合法、提议及履职事实均由外部核实。
 
 - 第 62 条第 2 款。按第 65 条计入章程安排后的表决权达到十分之一的股东、至少三分之一的董事、监事会，任一方提议即应召开（`triggered_iff`）。未触发仅指未满足这项提议规则。
 - 第 63 条第 1 款。董事会召集，董事长主持。不能履职或不履职时依次转至副董事长、由过半数董事共同推举的一名董事。依第 68 条可不设副董事长，模型将未设视为无可用副职。推举未过半时仍待推举。
@@ -1242,7 +1242,7 @@
 
 先确定待比较的事实、日期、适用地区和需要由有权机关确认的条件。`Candidate.eligibleAt` 同时检查候选解释的复核状态、依据的生效区间及对该案的适用性。`ConclusionAt` 要求至少有一条可适用的解释，并检查**所有**这类解释对该案是否给出同一结论。适用面只覆盖一部分案件的地方规则或特别规则，也会参与它所覆盖的个案。
 
-首个实际回归来自公司法 #160、#169。模型按登记机关办理变更登记的日期选取材料规范。该日期与股东会作出决议的日期可以不同。对 2026 年 5 月 1 日前办理的登记，这组候选保留待查。自该日起，用同一组候选可复验扣除失权股权后的表决结果，章程另有规定时沿用已核实的章程输入。核验的是给定依据与事实下的表决条件。[公司法证明](../CnLaw/Semantics/CompanyLaw.lean) · [通用比较](../CnLaw/Kernel/Interpretation.lean) [总局通知第二部分第（一）项](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [附件二第 9 页](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
+首个实际回归来自公司法 #160、#169。模型按登记机关办理变更登记的日期选取材料规范。该日期与股东会作出决议的日期可以不同。对 2026 年 5 月 1 日前办理的登记，这组候选保留待查。自该日起，用同一组候选可复验扣除失权股权后的表决结果，章程另有规定时沿用已核实的章程输入。核验的是给定依据与事实下的表决条件。[公司法证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) · [通用比较](../CnLaw/Kernel/Interpretation.lean) [总局通知第二部分第（一）项](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [附件二第 9 页](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
 
 ## 单位未依法缴纳工伤保险费时的基金先行支付
 
@@ -1469,7 +1469,7 @@
 
 按[《刑法》第四十一、四十四、四十七条](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7)（2023 年修正，2024 年 3 月 1 日起施行），三种刑期均从判决执行之日起计算。先行羁押一日，管制折抵二日，拘役、有期徒刑折抵一日。
 
-[CriminalCustodyCredit](../CnLaw/Semantics/CriminalCustodyCredit.lean) 输入单一刑种和本次折抵前已核定的刑期日数。日期、归属和记录完整性由外部核实，不换算月数，不处理并罚。`assess` 仅计判决执行日之前的羁押日期，按日去重，排除标为监视居住或已经折抵的日期。冲突记录须另核。指定居所监视居住另按[《刑事诉讼法》（2018 年修正）第七十六条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)折抵。
+[CriminalCustodyCredit](../CnLaw/Semantics/Criminal/Sentencing/CriminalCustodyCredit.lean) 输入单一刑种和本次折抵前已核定的刑期日数。日期、归属和记录完整性由外部核实，不换算月数，不处理并罚。`assess` 仅计判决执行日之前的羁押日期，按日去重，排除标为监视居住或已经折抵的日期。冲突记录须另核。指定居所监视居住另按[《刑事诉讼法》（2018 年修正）第七十六条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)折抵。
 
 任意日数下，有效折抵加剩余等于输入刑期，有效折抵加超额等于换算日数。排除清单不变时，补录羁押日期不会增加余刑。管制刑期为 t 日时，羁押满 ⌈t/2⌉ 日余刑归零，满 ⌊t/2⌋ + 1 日开始超额。零值仅作算术边界，超额只提示核验，不推断法律后果。
 
@@ -1670,7 +1670,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 [NoncompeteCompensation](../CnLaw/Semantics/NoncompeteCompensation.lean) · [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175)
 
-## 《公司法》董事会双过半与上市公司关联董事回避（`CnLaw/Semantics/CompanyBoardRecusal.lean`，共 24 条公开语义定理）
+## 《公司法》董事会双过半与上市公司关联董事回避（`CnLaw/Semantics/CivilCommercial/Company/CompanyBoardRecusal.lean`，共 24 条公开语义定理）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -1806,6 +1806,16 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 这是现行规则核验，不登记为立法缺陷。
 
+## 企业年金理事会的职工代表席位
+
+[《企业年金办法》](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html)（2017 年 12 月 18 日公布的人力资源社会保障部、财政部令第 36 号）第 5 条、第 26 条第 1 款。仅核验企业成立理事会作为受托人的情形。法人受托机构、第 31 条的参照执行和第 32 条对不一致的存量方案规定的一年变更期均不在模型内。办法自 2018 年 2 月 1 日起施行，2004 年《企业年金试行办法》同时废止。
+
+对照[《企业年金基金管理办法》第 16–18 条](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=5)（第 11 号令，2015 年修订），职工代表和理事会中的外聘专业人员由民主选举产生，企业代表由企业方聘任。输入以产生程序和资格已经核实为前提。模型将比例理解为占全体理事的比例，按三类身份逐人计一次。未任理事的顾问和工作人员不计入。第 20 条的出席和决议表决另论。
+
+企业和职工双方均须有代表，外聘理事可以为零。固定总席位 N 时，职工代表下限为 ⌈N/3⌉。对任意 N ≥ 2，该下限可实现，少一席即不足。原已达标时，增加一名外聘理事后不再达标，当且仅当原职工代表恰占三分之一。
+
+企业代表 4 人、职工代表 3 人、外聘专业理事 2 人，共 9 席，3 名职工代表恰好达标。再增加 1 名外聘理事后，10 席至少需要 4 名职工代表，原有 3 名不足。同为 10 席，三类人数分别为 4、4、2 时达标。 [Art. 26(1)](../corpus/enterprise_annuity_measures.md#L133) · [Lean](../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
 ## 《企业年金办法》第 24、25 条的本人领取条件
 
 人力资源社会保障部、财政部令第 36 号于 2017 年 12 月 18 日公布，自 2018 年 2 月 1 日起施行。模型仅核验在世职工本人从其企业年金个人账户直接领取的条件。适用的国家规定退休年龄和劳动能力丧失程度由外部核定。距该年龄的时间差在到龄前为负，恰好到龄为零，须用精确单位保留正负号。
@@ -1904,7 +1914,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 [LegacyAcceptance](../CnLaw/Semantics/LegacyAcceptance.lean) · [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172)
 
-## 《公司法》公积金提取、补亏顺位与简易减资分红限制（`CnLaw/Semantics/CompanyReservesWaterfall.lean`，共 37 条公开语义定理）
+## 《公司法》公积金提取、补亏顺位与简易减资分红限制（`CnLaw/Semantics/CivilCommercial/Company/CompanyReservesWaterfall.lean`，共 37 条公开语义定理）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -1977,7 +1987,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 重复月份、重复居保年度、空的居保年度记录和居保余额不足清退均返回 `none`，表示台账须复核，不是法律上的资格否决。月册有效且居保余额恰好等于清退额时可完成对账，清退后只余职保账户原有储存额（`exact_resident_balance_accepted`）。模型不核定缴费月本身、退休资格、领取地、养老金金额或第 8 条重复领取待遇的追退。此处是规则核验，不登记缺陷。
 
-## 《公司法》股东催缴失权生命周期状态机与减资窗口挤压（`CnLaw/Semantics/CompanyForfeitureLifecycle.lean`，共 32 条公开语义定理）
+## 《公司法》股东催缴失权生命周期状态机与减资窗口挤压（`CnLaw/Semantics/CivilCommercial/Company/CompanyForfeitureLifecycle.lean`，共 32 条公开语义定理）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -2735,6 +2745,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 [《工伤保险条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=610)（国务院令第586号修订，自2011年1月1日起施行）第37条第（一）项 `[1, 1]`、第64条第2款 `[2]` 对应 `CnLaw.Semantics.WorkInjuryDisabilityGrant`。工伤及等级由外部核定。`month_schedule` 核对七、八、九、十级分别由工伤保险基金按13、11、9、7个月本人工资支付。第37条第（二）项的医疗和就业补助不在计算范围内。
 
 `assess` 接收等级、事故伤害或患职业病前12个月平均月缴费工资 w、统筹地区职工平均工资月额 a。两项工资以分输入，缺项或零值待核（`pending_iff`，零值是数据校验约定）。`baseFifths` 以五分之一分为单位取 min(15a, max(3a, 5w))，再乘月数，不设舍入规则。`floor_grant`、`middle_grant`、`capped_grant` 覆盖两端等号。`wage_monotone` 固定地区均资与等级证明金额随 w 不减，`grade_strict` 固定两项正工资证明等级数字越小金额越高。
+
+## 劳动能力鉴定专家组人数与作出结论的期限
+
+[《工伤保险条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)（国务院令第586号修订，2011年1月1日起施行）[第25条](../corpus/work_injury_regulation_article_25.md)第1款要求设区的市级劳动能力鉴定委员会从自建医疗卫生专家库中随机抽取3名或5名相关专家。这里只核不同专家的人数。专家组提出意见，第2款的计时区间是委员会收到申请至作出结论，与提出意见、送达的日期分开。
+
+对适用[《劳动能力鉴定管理办法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202507/t20250702_4139790.html)（第55号令，2025年7月1日起施行）的案件，依第10至12、14条核实输入。限收件时材料完整、未视为放弃且未终止的情形。第10条列明伤病情复杂、涉及医疗卫生专业较多的情形。须分别查明延长是否必要、是否实际延长30日。被鉴定人因故不能按时参加鉴定，经委员会同意调整现场鉴定时间的，依第12条另计已核实的顺延日数。
+
+无顺延时，第60日仍及时。第61至90日须两项延长事实均成立才及时，任一已否定即逾期，其余待核。第91日逾期。顺延使两道上限同量后移。确认无顺延填零，日期缺失、倒置或顺延不明则期间待核。人数未知只使人数一项待核。抽4名专家、第55日作出结论，仅人数不合规。此为规则核验，不作缺陷认定。 [模型与证明](../CnLaw/Semantics/WorkInjuryAssessment.lean)
 
 ## 一级至四级工伤职工退休后的待遇差额
 
@@ -3693,7 +3711,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 公司法第八十八条的股权转让出资责任
 
-[Lean 模型](../CnLaw/Semantics/CompanyEquityTransfer.lean) · [库内原文](../corpus/company_law.md#L483-L485)
+[Lean 模型](../CnLaw/Semantics/CivilCommercial/Company/CompanyEquityTransfer.lean) · [库内原文](../corpus/company_law.md#L483-L485)
 
 [《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)于 2023 年 12 月 29 日修订，依第二百六十六条自 2024 年 7 月 1 日起施行。依据[法释〔2024〕7号](https://www.court.gov.cn/fabu/xiangqing/436481.html)第一条及[法释〔2024〕15号](https://www.court.gov.cn/zixun/xiangqing/450831.html)（2024 年 12 月 24 日施行），以转让行为发生日划界。后者专就第八十八条第一款明确不溯及，前者第四条第一项与批复不一致的部分不再适用。模型只处理施行日及以后有限责任公司单次转让的一笔出资，排除加速到期和失权。
 
@@ -3746,7 +3764,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ### 有限责任公司股权转让中的优先购买权
 
-[《公司法》第八十四、八十五条](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，2024 年 7 月 1 日起施行） · [库内原文](../corpus/company_law.md#L469) · [Lean 模型](../CnLaw/Semantics/CompanyEquityPreemption.lean)
+[《公司法》第八十四、八十五条](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，2024 年 7 月 1 日起施行） · [库内原文](../corpus/company_law.md#L469) · [Lean 模型](../CnLaw/Semantics/CivilCommercial/Company/CompanyEquityPreemption.lean)
 
 | 场景 | 模型如何处理 | 证明 |
 |---|---|---|
@@ -4199,7 +4217,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 《公司法》第 163 条财务资助累计额
 
-[2023 年修订，第 163 条第 1、2 款](../corpus/company_law.md#L937)（2024 年 7 月 1 日起施行）对应 [CompanyAssistance.lean](../CnLaw/Semantics/CompanyAssistance.lean)。限股份有限公司为他人取得本公司或母公司股份提供资助，排除员工持股计划和董事回避情形。
+[2023 年修订，第 163 条第 1、2 款](../corpus/company_law.md#L937)（2024 年 7 月 1 日起施行）对应 [CompanyAssistance.lean](../CnLaw/Semantics/CivilCommercial/Company/CompanyAssistance.lean)。限股份有限公司为他人取得本公司或母公司股份提供资助，排除员工持股计划和董事回避情形。
 
 | 核验对象 | 定理 |
 |---|---|
@@ -4225,7 +4243,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 母子公司吸收合并中的两项股东会决议豁免
 
-[《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年 12 月 29 日修订，2024 年 7 月 1 日起施行），`corpus/company_law.md` 第 1183–1193 行。模型见 `CnLaw/Semantics/CompanyAbsorption.lean`。
+[《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年 12 月 29 日修订，2024 年 7 月 1 日起施行），`corpus/company_law.md` 第 1183–1193 行。模型见 `CnLaw/Semantics/CivilCommercial/Company/CompanyAbsorption.lean`。
 
 | 条款 | 输入与结论 | 证明 |
 |---|---|---|
@@ -4361,7 +4379,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 本项为规则核验。非金钱措施、劳动仲裁、申请人败诉后的财产损失赔偿，以及解释第 171–172 条涉及的复议期限、审查结果与利害关系人程序均在模型之外。
 
-## 《刑法》第七十六、七十七条缓刑撤销后果 (`CnLaw/Semantics/CriminalProbation.lean`)
+## 《刑法》第七十六、七十七条缓刑撤销后果 (`CnLaw/Semantics/Criminal/Sentencing/CriminalProbation.lean`)
 
 依据[《中华人民共和国刑法》2023 年 12 月 29 日修正本](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf)（2024 年 3 月 1 日起施行，第 10–12 页）第七十六条、第七十七条。这里只核验规则，不认定立法缺陷。
 
@@ -4576,3 +4594,28 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 [模型](../CnLaw/Semantics/SocialInsuranceProof.lean)按要求记录来源。已有适用依据即通过本项检查。没有合格来源时，核查未完成则待查，已完成才标记缺乏依据。空来源表也按此处理。空申请清单无标记，合并清单保留顺序和重名记录。例见条例第20条第2款，因特殊情况个人申请手工报销时，甲为该款列明的诊断证明，乙假设仅见于窗口清单且已排除其他依据，只标记乙。
 
 有依据仍须另核能否索要。适用《优化营商环境条例》第44条时，还须按第2、3款核查设定的必要性及替代途径，并检查公布的证明事项清单，清单外不得索要。[《国务院关于在线政务服务的若干规定》第7条](https://xzfg.moj.gov.cn/front/law/detail?LawID=445)（2019年4月26日起施行）禁止在线办理时另行索取通过数据共享能够获得的信息。本模型不判断能否重复索取、待遇资格或法律责任。
+
+## 社保欠费的担保与法院执行申请
+
+[《中华人民共和国社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)（2018 年 12 月 29 日修正施行）第 63 条第 2、3 款对应 `CnLaw.Semantics.SocialInsuranceArrears`。模型限于第 1 款责令期限已过的用人单位。按同一时点、同一笔费款以分计，应缴额依第 60 条排除依法减免和缓缴未到期的部分，已缴含已实际划拨入账的金额。
+
+- 第 2 款后句。账户余额严格少于尚应缴费额时，征收机构可以要求担保、签订延期缴费协议。`security_iff` 等价地比较已缴额加余额与应缴额。余额门槛本身不决定是否重复要求担保。
+- 第 3 款。`court_iff` 核验未足额且确认未提供担保。该款未另列余额不足。征收机构可以申请人民法院扣押、查封、拍卖价值与应缴费额相当的财产，以拍卖所得抵缴。申请还需另核适用程序，包括[《行政强制法》第 53、54 条](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_3dacc237ebea4f4083529f4b20141266.html)适用时的期限与催告。模型不推断法院准予执行。
+
+`balance_boundary` 核验差一分、相等及超额。缴足后两项均不成立。仍欠费时，余额或担保事实不明只令对应判断返回 `none`。担保效力由外部核实。依[人社部令第 13 号第 21、22 条](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)，应区分不可抗力获批缓缴与担保缓缴，不能仅凭担保推出已签协议或免收滞纳金。人社部令第 20 号已于 2021 年 12 月 22 日由[第 46 号令](https://chinajob.mohrss.gov.cn/h5/c/2022-01-30/340877.shtml)废止。
+---
+
+## 《民法典》违约损失赔偿可预见性上限（`CnLaw/Semantics/UnforeseeableDamagesCap.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 584 条，第 513 行）。本专题为现行规则正面实现核验（21 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 584 条：损失赔偿额以实际损失（含可得利益）为基数、以订约时可预见损失为上限，取低 | `foreseeabilityStandard`, `awardAmountFen`, `foreseeableCappedDamages` | `art584_award_amount_eq_min`, `art584_cap_iff`, `art584_cap_cliff_concrete`, `art584_boundary_identity` |
+| 第 584 条：可预见额度未认定（`none`）不推定，综合入口 `none` 当且仅当上限未认定 | `foreseeableCappedDamages`, `damagesAwardFen` | `art584_cap_none_no_award`, `art584_total_award_none_iff_cap_none`, `art584_total_award_none_concrete` |
+| 第 584 条：赔偿额恒不越实际损失与可预见额度（守恒/一致性） | `awardAmountFen` | `art584_award_le_actual`, `art584_award_le_foreseeable`, `art584_award_monotone_in_actual`, `art584_award_monotone_in_cap` |
+| 第 584 条：“包括合同履行后可以获得的利益”——可得利益计入赔偿基数，未确定不静默填补 | `BreachLoss`, `lossBaseFen` | `art584_lost_profit_included`, `art584_lost_profit_none_base_direct`, `art584_lost_profit_raises_base`, `art584_base_includes_direct` |
+| 第 584 条：“预见到或者应当预见到”的可预见性标准之析取 | `foreseeabilityStandard` | `art584_foreseeability_standard_iff`, `art584_foreseeability_standard_concrete` |
+| 第 584 条：综合赔偿额恒不越损失基数与可预见额度 | `damagesAwardFen` | `art584_total_award_some_iff`, `art584_total_award_le_base`, `art584_total_award_le_cap`, `art584_total_award_concrete` |
+
+**建模边界：**本模块不建模第 585 条违约金调整（`LiquidatedDamagesAdjustment.lean` 已建模违约金的增加与适当减少，并把经认定的实际损失作为参数输入，其注释仅引用第 584 条为实际损失基础；本模块不重复 585）；不建模第 563–566 条合同解除与解除后果（`ContractTermination.lean` 核验，本模块仅处理违约损失赔偿额度的上限，与解除制度不同）；不建模第 591 条减损义务、第 590 条不可抗力免责（同批其他专题）；不建模可预见性标准的个案裁量认定、可得利益的具体计算、违约与损失间因果关系的认定，以及惩罚性赔偿（本条为补偿性赔偿）。金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。

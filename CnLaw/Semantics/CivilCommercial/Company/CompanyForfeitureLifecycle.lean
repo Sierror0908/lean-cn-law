@@ -1,12 +1,12 @@
-import CnLaw.Semantics.CompanyLaw
+import CnLaw.Semantics.CivilCommercial.Company.CompanyLaw
 import CnLaw.Semantics.CivilTimeLimits
 
 /-!
 # CnLaw.Semantics.CompanyForfeitureLifecycle — 《中华人民共和国公司法》第47、51、52、98、107、224条第2款催缴失权生命周期状态机与期限链核验
 
 基于国家法律法规数据库现行逐字文本（2023年12月29日修订，2024年7月1日起施行），在既有
-`CnLaw/Semantics/CompanyLaw.lean`（第52条第2款+第66条第3款失权减资表决权分母多解释复核及
-按分最大余数法补缴分摊）与 `CnLaw/Semantics/CompanyTransactions.lean`（第266条第2款存量公司
+`CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean`（第52条第2款+第66条第3款失权减资表决权分母多解释复核及
+按分最大余数法补缴分摊）与 `CnLaw/Semantics/CivilCommercial/Company/CompanyTransactions.lean`（第266条第2款存量公司
 认缴过渡）之外，独立核验股东出资催缴失权程序的状态机约束与跨条文期限链：
 
 1. **第47条第1款、第98条第1款与第107条（认缴与实缴制度基线）**：

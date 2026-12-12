@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CompanyLaw
+import CnLaw.Semantics.CivilCommercial.Company.CompanyLaw
 
 /-!
 《公司法》（2023 年修订，2024-07-01 施行）第188条、第189条第1、2、4款。

@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CriminalPenaltyCombination
+import CnLaw.Semantics.Criminal.Sentencing.CriminalPenaltyCombination
 
 /-!
 刑事诉讼法第222、223、225、226条（2018年第三次修正）及最高法刑诉解释

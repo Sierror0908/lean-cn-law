@@ -122,6 +122,7 @@
     "women_workers_protection": {"law_id": "women_workers_protection", "title_zh": "女职工劳动保护特别规定", "archived": false, "articles": {"1": [1], "2": [1], "3": [1], "4": [1, 2], "5": [1], "6": [1, 2, 3], "7": [1, 2], "8": [1, 2], "9": [1, 2], "10": [1], "11": [1], "12": [1, 2], "13": [1, 2], "14": [1], "15": [1], "16": [1]}},
     "work_injury_admin_interp": {"law_id": "work_injury_admin_interp", "title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定", "archived": false, "articles": {"1": [1, 2, 3], "2": [1], "3": [1, 2], "4": [1], "5": [1, 2], "6": [1], "7": [1, 2], "8": [1, 2, 3], "9": [1, 2], "10": [1]}},
     "work_injury_regulation_article_17": {"law_id": "work_injury_regulation_article_17", "title_zh": "工伤保险条例（第十七条节录）", "archived": false, "articles": {"17": [1, 2, 3, 4]}},
+    "work_injury_regulation_article_25": {"law_id": "work_injury_regulation_article_25", "title_zh": "工伤保险条例（第二十五条节录）", "archived": false, "articles": {"25": [1, 2]}},
     "work_injury_regulation_article_34": {"law_id": "work_injury_regulation_article_34", "title_zh": "工伤保险条例（第三十四条节录）", "archived": false, "articles": {"34": [1, 2]}},
     "work_injury_regulation_article_35": {"law_id": "work_injury_regulation_article_35", "title_zh": "工伤保险条例（第三十五条节录）", "archived": false, "articles": {"35": [1, 2]}},
     "work_injury_regulation_article_37": {"law_id": "work_injury_regulation_article_37", "title_zh": "工伤保险条例（第三十七条节录）", "archived": false, "articles": {"37": [1]}},

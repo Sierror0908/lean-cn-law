@@ -82,6 +82,27 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="work_injury_regulation_article_25",
+        local_file="work_injury_regulation_article_25.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="工伤保险条例（第二十五条节录）",
+        title_en="Work Injury Insurance Regulations (Article 25 excerpt)",
+        norm_level="adminRegulation",
+        enacted_date="2003-04-27",
+        amended_date="2010-12-20",
+        effective_date="2011-01-01",
+        expected_start_article=25,
+        document_number="中华人民共和国国务院令第586号（修改决定）",
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=610",
+            body_selector="class:law-chapter",
+            start_marker="第二十五条 设区的市级劳动能力鉴定委员会",
+            end_marker="设区的市级劳动能力鉴定委员会应当自收到劳动能力鉴定申请之日起60日内",
+            expected_text_sha256="7f42491db77f547b559888c236552bcdea43101820e0e79b88f579a6ff474af6",
+        ),
+    ),
+    CorpusSpec(
         id="social_insurance_administration_article_46",
         local_file="social_insurance_administration_article_46.md",
         lawrefbook_path="",

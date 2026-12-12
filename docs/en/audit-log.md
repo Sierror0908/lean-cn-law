@@ -340,7 +340,7 @@ An independent read-only review compared Articles 51, 53, 57 and 67–70 of the 
 
 ## LLC contribution shortfalls at formation
 
-Article 50 rule check. The model fixes membership at formation, distinguishes unresolved significance from a negative finding, and caps total recovery across all payment sequences. The example checks the same balance after another founder pays. No defect is asserted. [Lean](../../CnLaw/Semantics/CompanyFormation.lean)
+Article 50 rule check. The model fixes membership at formation, distinguishes unresolved significance from a negative finding, and caps total recovery across all payment sequences. The example checks the same balance after another founder pays. No defect is asserted. [Lean](../../CnLaw/Semantics/CivilCommercial/Company/CompanyFormation.lean)
 
 ## Phase 3 · Suspension, resumption and termination of administrative enforcement
 
@@ -588,3 +588,13 @@ Checked Article 16 of State Council Order No. 652 against Article 30(5) of MOHRS
 ## Futures hedging by basic pension insurance funds
 
 Checked Article 38 of Guo Fa [2015] No. 48 against both official texts. The model separates purpose, exchange rules and the closing cap. It covers equality, one fen over, zero and unresolved facts. Rule verification only. [#685](https://github.com/lean-cn-law/lean-cn-law/issues/685)
+
+## Employee seats on an enterprise annuity council
+
+Article 26(1) rule check covering required roles, the tight integer minimum and the effect of one additional outside member. Seven theorems registered for axiom audit. [#641](https://github.com/lean-cn-law/lean-cn-law/issues/641)
+
+An independent review used exact fractions to check all 29,791 combinations with each role count from 0 to 30. The minimum, the requirement for both sides to be represented and the boundary for adding one outside member agreed with the model.
+
+## Security and applications for court enforcement of social insurance arrears
+
+[Issue #657](https://github.com/lean-cn-law/lean-cn-law/issues/657) checks Social Insurance Law Art. 63(2)–(3). Separate tests for an insufficient balance and for underpayment without security cover partial payment, a one-fen difference and unknown facts. This rule check makes no prediction about court decisions.

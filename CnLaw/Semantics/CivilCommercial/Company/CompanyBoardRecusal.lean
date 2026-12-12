@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CompanyLaw
+import CnLaw.Semantics.CivilCommercial.Company.CompanyLaw
 
 /-!
 # CnLaw.Semantics.CompanyBoardRecusal — 《公司法》第68、73、120、124、125、139条董事会表决与关联董事回避

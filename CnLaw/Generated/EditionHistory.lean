@@ -128,6 +128,7 @@ def versions : List Version := [
   ⟨"women_workers_protection", "women_workers_protection", "7f576b888c1ff7594d547043c0e8a9a37baf5a4884ee60e9aa4333ce1ff07f34", 20120428, none⟩,
   ⟨"work_injury_admin_interp", "work_injury_admin_interp", "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84", 20140901, none⟩,
   ⟨"work_injury_regulation_article_17", "work_injury_regulation_article_17", "429ea1612e91e36ef1640ccafe7b6c4853ccb7cdda99d01c43abf32590cd87d3", 20110101, none⟩,
+  ⟨"work_injury_regulation_article_25", "work_injury_regulation_article_25", "1c8e830b2ccaf873badfa59ac15562937d9e492337425efd6286a09262de30fc", 20110101, none⟩,
   ⟨"work_injury_regulation_article_34", "work_injury_regulation_article_34", "17fbe576c631dfcc6f9c366bb83c3b6344a14dca25fa1c2413c4fc5359c2ebf3", 20110101, none⟩,
   ⟨"work_injury_regulation_article_35", "work_injury_regulation_article_35", "3c7e8c23e29633d1bac89b48a0173ff1a1c7221e3439a772f3a90ac51b6b4014", 20110101, none⟩,
   ⟨"work_injury_regulation_article_37", "work_injury_regulation_article_37", "472d8165a942477869ced728b63b6709d65dccca18affe3eaff81a79c43a4a5f", 20110101, none⟩,

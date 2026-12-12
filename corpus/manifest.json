@@ -2619,6 +2619,25 @@
       "bytes": 25612,
       "lines": 357,
       "document_number": "国发〔2015〕48号"
+    },
+    {
+      "id": "work_injury_regulation_article_25",
+      "local_file": "corpus/work_injury_regulation_article_25.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=610",
+      "title_zh": "工伤保险条例（第二十五条节录）",
+      "title_en": "Work Injury Insurance Regulations (Article 25 excerpt)",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2003-04-27",
+      "amended_date": "2010-12-20",
+      "effective_date": "2011-01-01",
+      "expected_start_article": 25,
+      "parent_law_id": null,
+      "sha256": "1c8e830b2ccaf873badfa59ac15562937d9e492337425efd6286a09262de30fc",
+      "bytes": 965,
+      "lines": 11,
+      "document_number": "中华人民共和国国务院令第586号（修改决定）"
     }
   ],
   "historical_editions": [

@@ -284,10 +284,10 @@
 > **版本说明**：本专题以国家法律法规数据库现行逐字文本——2023 年 12 月 29 日修订通过、2024 年 7 月 1 日起施行的《中华人民共和国公司法》（266 条）——为对象，并对照本仓库已收录的 2020 年《民法典担保制度解释》。最高法 2025 年 9 月发布的公司法司法解释（征求意见稿）尚未正式施行，本专题不对征求意见稿作形式化或评价；各项结论均为各节明确前提下的模型性质，司法实践中的目的解释与个案裁量仍以有权机关认定为准。
 
 > ✅ **先说没有问题的部分（四项已证明成立的正面性质）**：
-> 1. **第214条第3款（法定公积金转增 25% 底线，任意有限轮次抗分拆）**：单轮及按新注册资本基数拆分为任意有限多轮转增，股东权益内部总额恒守恒，且累计转增无法绕过初始 25% 留存底线（[`art214_conversion_equity_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art214_arbitrary_rounds_cannot_exceed_single_round`](../CnLaw/Semantics/CompanyLaw.lean)）。
-> 2. **第142条第3款、第213条（无面额股入账守恒）**：至少二分之一股款计入注册资本、其余列为资本公积金，两项合计恒等于总股款，资本公积金占比永不超过二分之一（[`art142_no_par_conserved`](../CnLaw/Semantics/CompanyLaw.lean)）。
-> 3. **第236条第2款、第237条（非破产清算顺位与转破产分流）**：按清算费用、职工债权与社保补偿、税款、公司债务依次分配时总分配额恒守恒，股东受偿一分钱即意涵前序各项已全额清偿，并显式刻画资不抵债时依第 237 条转入破产清算的条件（[`art236_liquidation_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art236_shareholders_paid_implies_all_creditors_full`](../CnLaw/Semantics/CompanyLaw.lean)、[`art237_insolvent_leaves_zero_for_shareholders`](../CnLaw/Semantics/CompanyLaw.lean)）。
-> 4. **第116条第3款、第146条第1款（减资议案的类别股表决）**。假设减资可能影响一个类别的股东权利，股东会出席表决权为 300 票，其中 210 票赞成。该类别股会议有 90 票出席表决权，59 票赞成时，合并计算的 269/390 看似达标，类别股会议本身却差一票。改为 60 票赞成，两场才都达到各自门槛。若缺少该类别股会议记录，则资料不足。[官方法条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html) · [Lean 证明](../CnLaw/Semantics/CompanyLaw.lean)
+> 1. **第214条第3款（法定公积金转增 25% 底线，任意有限轮次抗分拆）**：单轮及按新注册资本基数拆分为任意有限多轮转增，股东权益内部总额恒守恒，且累计转增无法绕过初始 25% 留存底线（[`art214_conversion_equity_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art214_arbitrary_rounds_cannot_exceed_single_round`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）。
+> 2. **第142条第3款、第213条（无面额股入账守恒）**：至少二分之一股款计入注册资本、其余列为资本公积金，两项合计恒等于总股款，资本公积金占比永不超过二分之一（[`art142_no_par_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）。
+> 3. **第236条第2款、第237条（非破产清算顺位与转破产分流）**：按清算费用、职工债权与社保补偿、税款、公司债务依次分配时总分配额恒守恒，股东受偿一分钱即意涵前序各项已全额清偿，并显式刻画资不抵债时依第 237 条转入破产清算的条件（[`art236_liquidation_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art236_shareholders_paid_implies_all_creditors_full`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art237_insolvent_leaves_zero_for_shareholders`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）。
+> 4. **第116条第3款、第146条第1款（减资议案的类别股表决）**。假设减资可能影响一个类别的股东权利，股东会出席表决权为 300 票，其中 210 票赞成。该类别股会议有 90 票出席表决权，59 票赞成时，合并计算的 269/390 看似达标，类别股会议本身却差一票。改为 60 票赞成，两场才都达到各自门槛。若缺少该类别股会议记录，则资料不足。[官方法条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html) · [Lean 证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)
 
 #### 17. 【立法技术瑕疵】第265条第（二）项：“超过 50%”与“低于 50%”之间，恰好 50% 在字面上落空
 - **法条原文**（《公司法》第二百六十五条第（二）项）：
@@ -297,7 +297,7 @@
   - 持股 **49%** → 落入后段“低于 50% + 重大影响”，**构成**控股股东；
   - 增持至 **50%** → 既不“超过 50%”也不“低于 50%”，按严格字面模型**反而不构成**；
   - 再增持至 **51%** → 落入前段“超过 50%”，**恢复构成**控股股东。
-- **Lean 4 证明**：[`art265_exact_half_excluded`](../CnLaw/Semantics/CompanyLaw.lean)、[`art265_non_monotone_at_half`](../CnLaw/Semantics/CompanyLaw.lean) 与历史对照 [`art265_2018_had_no_half_gap`](../CnLaw/Semantics/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art265_exact_half_excluded`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art265_non_monotone_at_half`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与历史对照 [`art265_2018_had_no_half_gap`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
 
 #### 18. 【立法技术瑕疵】第252条：小额未出资时，“情节严重”的法定罚款区间反而低于一般情形
 - **法条原文**（《公司法》第二百五十二条）：
@@ -306,7 +306,7 @@
 - **具体算例**（含按“分”取整精确校验，101 分下限为 6 分）：
   - 未按期实缴 **10 万元**：一般情形法定区间 **5 万–20 万元**；情节严重法定区间仅 **5,000 元–1.5 万元**，上限甚至不及一般情形下限的三分之一；
   - 未按期实缴 **100 万元**：情节严重法定区间为 **5 万–15 万元**，上限仍低于一般情形的 **20 万元**。只要未出资额低于 **1,333,333.34 元**，法定区间上限倒挂就持续存在。
-- **Lean 4 证明**：[`art252_discrete_bounds_iff`](../CnLaw/Semantics/CompanyLaw.lean)、[`art252_disjoint_penalty_inversion`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art252_ceiling_inversion`](../CnLaw/Semantics/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art252_discrete_bounds_iff`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art252_disjoint_penalty_inversion`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art252_ceiling_inversion`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
 
 #### 19. 【定性待复核 · 登记口径已回应】第52条第2款、第66条第3款：失权减资表决分母多解释复核与补缴分摊边界
 - **法条原文**（《公司法》第五十二条第二款、第六十六条第三款）：
@@ -315,29 +315,29 @@
 - **复核更正与余留边界**：
   1. **减资表决权分母（已由 2026 年登记规范明确，原条件定理留作对照）**：原有定理证明的是一个条件命题——**若**将已失权股权留在第 66 条第 3 款表决权分母中，一旦失权超过三分之一（如 **40%**），其余 **60%** 守约股东全票赞成仍达不到 `2/3`。经 [#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169) 社区法学复核，国家市场监管总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③自 2026 年 5 月 1 日起已明确：有限责任公司因股东失权减少注册资本的决议，**扣除失权股权、以剩余有效表决权计三分之二，章程另有规定的从其规定**。修订模型已在 `CnLaw.Kernel.Interpretation` 框架下区分注册资本与表决权权重、施行日前后及章程例外，证明该单分支死锁在现行登记口径下不再构成跨解释稳健结论（`art52_art66_deadlock_not_robust`），故 `98879a7ec5f6` 移入待复核统计；
   2. **按出资比例补缴的分母与按“分”尾差分配规则（仍待后续司法解释与案例复核）**：若按原总资本比例计算（例如甲 30 万、乙 30 万、丙 40 万且丙失权，甲乙各按 30% 合计仅缴 24 万元），必然与“足额缴纳”矛盾；且无其他有效出资股东时（`others.sum = 0`）无法补缴。在存在其他有出资股东（`others.sum > 0`）的前提下，按其相对出资比例重归一化时，精确有理数总和等于应补缴总额；按“分”向下取整后采用**最大余数法（Hamilton 方法，余数相等按原列表顺序）**分配 1 分尾差，可以同时保证：**零权重股东分得 0 分**（`[0, 1, 1]` 分 1 分得 `[0, 1, 0]`）、**每户实缴额位于其精确比例份额向下取整与向上取整的闭区间内（含端点）**（`[2, 1, 1]` 分 2 分得 `[1, 1, 0]`、`[1, 2]` 分 1 分得 `[0, 1]`），且**全公司实缴总额精确守恒**（`[1, 1, 1]` 分 100 分得 `[34, 33, 33]`）。
-- **Lean 4 证明**：[`art52_art66_reduction_deadlock_if_unadjusted`](../CnLaw/Semantics/CompanyLaw.lean)（条件对照）、[`art52_art66_effective_unanimous_passes`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_art66_deadlock_not_robust`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_art66_charter_override_controls`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_backfill_empty_others_impossible`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_raw_ratio_shortfall`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_renormalized_rational_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_pointwise_bracket`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_zero_weight_pays_zero`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art52_backfill_concrete`](../CnLaw/Semantics/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art52_art66_reduction_deadlock_if_unadjusted`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)（条件对照）、[`art52_art66_effective_unanimous_passes`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_art66_deadlock_not_robust`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_art66_charter_override_controls`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_backfill_empty_others_impossible`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_raw_ratio_shortfall`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_renormalized_rational_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_exact_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_exact_fen_pointwise_bracket`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_exact_fen_zero_weight_pays_zero`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art52_backfill_concrete`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
 
 #### 20. 【司法解释待填补空白】第15条第3款：全员回避时“出席会议的其他股东”为空集，一人股份公司尚无衔接条款
 - **法条原文**（《公司法》第十五条第三款）：
   > “前款规定的股东或者受前款规定的实际控制人支配的股东，不得参加前款规定事项的表决。该项表决由出席会议的其他股东所持表决权的过半数通过。”
 - **问题所在**：当公司为其唯一股东（含 2023 年第 92 条新设的一人股份有限公司）提供担保，或者**为其实际控制人提供担保且全部股东均受该实际控制人支配**（或为全体股东提供担保）时，全部股东均属本次担保事项的回避对象，“出席会议的其他股东”为空集，第 15 条第 3 款的内部表决程序在字面上恒无法通过（注：仅有全部股东受同一人控制而不涉及为该控制人或股东提供担保时，不触发全员回避；对外担保效力另受《民法典担保制度解释》第 7 条善意规则约束）。与此同时，2020 年《民法典担保制度解释》第 10 条仅明确对“一人有限责任公司”不予支持程序违法的抗辩，尚未覆盖一人股份有限公司与上述全员回避的实际控制人担保情形。
-- **Lean 4 证明**：[`art15_empty_eligible_impossible`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art15_security_interp_gap_for_one_person_jsc`](../CnLaw/Semantics/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art15_empty_eligible_impossible`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art15_security_interp_gap_for_one_person_jsc`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
 
 #### 21. 【司法解释待填补空白】第152条第1款：授权发行“不超过 50%”按静态累计还是逐轮滚动计算未明
 - **法条原文**（《公司法》第一百五十二条第一款）：
   > “公司章程或者股东会可以授权董事会在三年内决定发行不超过已发行股份百分之五十的股份。但以非货币财产作价出资的应当经股东会决议。”
 - **问题所在**：条文未说明 50% 上限是以授权时的已发行股份为静态累计上限，还是以每次发行前当时的已发行股份为基数滚动计算。在普通股总股本数量比例模型下（不含第 144–146 条差异表决权类别股，亦不将持股数量比例直接等同于单一控制权集团），按静态累计口径，原股份总数占比在三年内保底不低于 `2/3`；若按逐轮滚动口径计算，初始 **100 股**经过两轮发行 `[+50, +75]` 即增至 **225 股**，原股份总数占总股本的比例便跌破 **50%**（`100 / 225`）。我们同时全称刻画了动态逐轮模型的股本守恒、分段错误传播与超限拒否充要边界。
-- **Lean 4 证明**：[`art152_dynamic_two_tranches_dilutes_below_half`](../CnLaw/Semantics/CompanyLaw.lean)、[`art152_dynamic_tranches_some_eq`](../CnLaw/Semantics/CompanyLaw.lean)、[`art152_dynamic_tranches_append`](../CnLaw/Semantics/CompanyLaw.lean)、[`art152_dynamic_tranches_none_iff`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art152_static_preserves_two_thirds_share_ratio`](../CnLaw/Semantics/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art152_dynamic_two_tranches_dilutes_below_half`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art152_dynamic_tranches_some_eq`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art152_dynamic_tranches_append`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art152_dynamic_tranches_none_iff`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art152_static_preserves_two_thirds_share_ratio`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
 
 #### 22. 【制度性差异设计】第116条第2、3款：股份公司股东会不设法定最低出席门槛（对比第103条与第66条）
 - **法条原文**（《公司法》第一百一十六条第二款、第三款）：
   > “股东会作出决议，应当经出席会议的股东所持表决权过半数通过。”
   > “股东会作出修改公司章程、增加或者减少注册资本的决议，以及公司合并、分立、解散或者变更公司形式的决议，应当经出席会议的股东所持表决权的三分之二以上通过。”
 - **性质甄别与对比**：在依法合规通知、章程未另设门槛且不涉及类别股或回避表决等特别规则的前提下，股份公司股东会仅以出席会议的表决权为分母，未像第 66 条有限责任公司那样以总表决权为分母，也未像第 103 条第 1 款与第 104 条第 2 款成立大会那样要求过半数认股人出席（成立大会双重过半意味着赞成票恒超过总表决权的 25%）。极端情形下，1 亿股中只有 1 股出席并投赞成票也能达到 2/3 门槛。这属于条文设定的非对称规则，股权分散或对出席率敏感的非公众股份公司可在公司章程中自行加设出席门槛。
-- **Lean 4 证明**：[`art116_zero_quorum_single_share_passes`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art103_founding_meeting_exceeds_quarter`](../CnLaw/Semantics/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art116_zero_quorum_single_share_passes`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art103_founding_meeting_exceeds_quarter`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
 
 > 💡 **附注：第115条第1款与第159条第2款的临时股东会排期窗口观察（不计入缺陷表）**  
-> 第 115 条第 1 款要求临时股东会至少提前 **15 日**通知，第 159 条第 2 款前句要求非上市股份公司在股东会召开前 **20 日内**不得变更股东名册。15 日是最短通知期限——公司主动提前 **20 日以上**通知即可同时满足两条（例如第 30 日开会、第 10 日通知、第 9 日过户互不重叠，[`art159_egm_20day_notice_avoids_overlap`](../CnLaw/Semantics/CompanyLaw.lean)）；若恰好提前 15 日通知，则通知前第 1 至 5 日与名册冻结窗口在时间上重合（[`art159_egm_15day_overlaps_freeze_window`](../CnLaw/Semantics/CompanyLaw.lean)）。通知义务与名册冻结各自承担不同程序功能，窗口重合本身不足以推出立法错误，故不列为 `legislativeDefect`。
+> 第 115 条第 1 款要求临时股东会至少提前 **15 日**通知，第 159 条第 2 款前句要求非上市股份公司在股东会召开前 **20 日内**不得变更股东名册。15 日是最短通知期限——公司主动提前 **20 日以上**通知即可同时满足两条（例如第 30 日开会、第 10 日通知、第 9 日过户互不重叠，[`art159_egm_20day_notice_avoids_overlap`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）；若恰好提前 15 日通知，则通知前第 1 至 5 日与名册冻结窗口在时间上重合（[`art159_egm_15day_overlaps_freeze_window`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）。通知义务与名册冻结各自承担不同程序功能，窗口重合本身不足以推出立法错误，故不列为 `legislativeDefect`。
 
 ---
 
@@ -346,7 +346,7 @@
 - **法条原文**（《刑法》第六十九条第一款，结合第四十五条、第九十九条）：
   > “判决宣告以前一人犯数罪的，除判处死刑和无期徒刑的以外，应当在总和刑期以下、数刑中最高刑期以上，酌情决定执行的刑期，但是管制最高不能超过三年，拘役最高不能超过一年，有期徒刑总和刑期不满三十五年的，最高不能超过二十年，总和刑期在三十五年以上的，最高不能超过二十五年。”
 - **核验结论与算例**：针对一次判决中数罪均宣告普通有期徒刑（单项介于第 45 条规定的 6 个月至 180 个月）的情形，我们证明了合法执行区间始终非空、与各罪输入顺序无关，且精确对应法定上下限。例如同次判决的三项有期徒刑分别为 15 年、10 年、9 年 11 个月（合计 419 个月）时，第 69 条给出的执行区间为 **15 至 20 年**；若第三项增至 10 年，三项正好合计 35 年（420 个月），区间变为 **15 至 25 年**。增加五年的是法院可选的上限，具体执行刑期仍由法院依法酌定。同时给出软件实现反例：若系统逐对归并并提前截断上限，原始总和丢失会导致同一组宣告刑 `[180, 120, 120]`（单位：月，即 15 年、10 年、10 年）按不同分组顺序分别算出 240 个月（20 年）或 300 个月（25 年），既破坏排列不变性，又可能错误丢失 25 年法定上限。
-- **Lean 4 证明**：[`art69_supported_iff`](../CnLaw/Semantics/CriminalLaw.lean)、[`art69_range_spec`](../CnLaw/Semantics/CriminalLaw.lean)、[`art69_range_nonempty`](../CnLaw/Semantics/CriminalLaw.lean)、[`art69_range_perm`](../CnLaw/Semantics/CriminalLaw.lean)、[`art69_35_year_boundary`](../CnLaw/Semantics/CriminalLaw.lean) 与 [`art69_pairwise_cap_loses_total`](../CnLaw/Semantics/CriminalLaw.lean)（[法条原文](../corpus/criminal_law_general.md)）。
+- **Lean 4 证明**：[`art69_supported_iff`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_range_spec`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_range_nonempty`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_range_perm`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_35_year_boundary`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean) 与 [`art69_pairwise_cap_loses_total`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)（[法条原文](../corpus/criminal_law_general.md)）。
 
 #### 刑法第87、89条：追诉期限如何分档，何时重新起算？
 
@@ -354,7 +354,7 @@
 
 一般从犯罪之日起算；犯罪行为有连续或者继续状态的，从行为终了之日起算。对每个起点和法定年数，调用者按适用的日历核定**最后一个仍在期限内的日期**，输入该日与起点的日序差。后罪发生在这一天，前罪的期限从该后罪日起重新计算；晚一天则无法触发本次重新起算。多起后罪先按日期排序，每次重新起算都重新读取日历期限。各段期限均为正时，可以构造一条有限的后罪链，让前罪的最后期限超过任意给定日期。
 
-这里核验追诉期限这一项条件。第88条不受追诉期限限制的例外、分档之外的拘役和管制等刑种，以及后罪是否成立，均需另行审查。[法条](../corpus/criminal_law_general.md) · [模型与证明](../CnLaw/Semantics/CriminalLaw.lean)
+这里核验追诉期限这一项条件。第88条不受追诉期限限制的例外、分档之外的拘役和管制等刑种，以及后罪是否成立，均需另行审查。[法条](../corpus/criminal_law_general.md) · [模型与证明](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)
 
 ### 专题八：担保制度解释第 57 条动产价款优先权：同一天登记，谁先受偿？
 
@@ -559,10 +559,10 @@
 第 79 条是办理程序背景。本模块在第 81 条下只判断已经核实且仍在执行的有期或无期徒刑的时间与禁止条件。有期徒刑的 6 至 300 月涵盖普通及数罪并罚刑期的外部界限，具体判决、刑期折抵及正在执行的状态由调用方核定；已服月数达到或超过原判值返回未适用。两项限制减刑死缓转换情形只核验第 78 条执行底线；假释入口与禁止条件查询对这两类输入均返回未适用。
 
 
-在 `CnLaw/Semantics/CriminalCommutationParole.lean` 中，本专题对《刑法》第 78 条减刑底线与第 81 条假释门槛进行了 Lean 4 正面核验（12 条公开定理，不新增立法缺陷记录，不修改 `CriminalLaw.lean`）。
+在 `CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean` 中，本专题对《刑法》第 78 条减刑底线与第 81 条假释门槛进行了 Lean 4 正面核验（12 条公开定理，不新增立法缺陷记录，不修改 `CriminalLaw.lean`）。
 
-- **奇数月向上取整与多轮减刑抗击穿**：证明整月算术下“不少于原判刑期二分之一”精确等价于 `ceilHalfMonths orig = (orig + 1) / 2`（如原判 15 个月，二分之一为 7.5 个月；达到门槛的第一个整月采样值为 8，[`ceilHalfMonths_exact_iff`](../CnLaw/Semantics/CriminalCommutationParole.lean)），并通过列表结构归纳证明无论经过多少轮减刑均无法击穿二分之一底线（[`multi_round_commutation_never_breaches_half_floor`](../CnLaw/Semantics/CriminalCommutationParole.lean)）。
-- **重刑底线阶梯与暴力重罪 10 年假释红线**：核验无期徒刑（13 年 = 156 月）< 限制减刑死缓减为 25 年有期（20 年 = 240 月）< 限制减刑死缓减为无期（25 年 = 300 月）的法定阶梯（[`art78_heavy_sentence_floor_ladder`](../CnLaw/Semantics/CriminalCommutationParole.lean)）；证明第 81 条第 2 款对累犯及 10 年以上有期/无期暴力重罪的绝对禁止假释红线凌驾于第 1 款最高人民法院特殊核准之上（[`art81_hard_bar_overrides_spc_approval`](../CnLaw/Semantics/CriminalCommutationParole.lean)）——列举暴力犯罪判 119 个月（9 年 11 月）已服 60 个月可满足时间门槛，仅加重 1 个月至 120 个月（10 年整）即永久禁止假释（[`art81_violent_10y_cliff_concrete`](../CnLaw/Semantics/CriminalCommutationParole.lean)）。
+- **奇数月向上取整与多轮减刑抗击穿**：证明整月算术下“不少于原判刑期二分之一”精确等价于 `ceilHalfMonths orig = (orig + 1) / 2`（如原判 15 个月，二分之一为 7.5 个月；达到门槛的第一个整月采样值为 8，[`ceilHalfMonths_exact_iff`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)），并通过列表结构归纳证明无论经过多少轮减刑均无法击穿二分之一底线（[`multi_round_commutation_never_breaches_half_floor`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)）。
+- **重刑底线阶梯与暴力重罪 10 年假释红线**：核验无期徒刑（13 年 = 156 月）< 限制减刑死缓减为 25 年有期（20 年 = 240 月）< 限制减刑死缓减为无期（25 年 = 300 月）的法定阶梯（[`art78_heavy_sentence_floor_ladder`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)）；证明第 81 条第 2 款对累犯及 10 年以上有期/无期暴力重罪的绝对禁止假释红线凌驾于第 1 款最高人民法院特殊核准之上（[`art81_hard_bar_overrides_spc_approval`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)）——列举暴力犯罪判 119 个月（9 年 11 月）已服 60 个月可满足时间门槛，仅加重 1 个月至 120 个月（10 年整）即永久禁止假释（[`art81_violent_10y_cliff_concrete`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)）。
 
 ---
 
@@ -933,6 +933,20 @@
 - **切割额锁定与单调边界**：不得请求额大于零当且仅当未采取适当措施、致使损失扩大且扩大部分为正三者同时成立，且随扩大部分增大而不减；可赔损失恒不超过损失总额，且等于损失总额当且仅当不得请求额为零（[`art591_disallowed_pos_iff`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_disallowed_monotone`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_le_total`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_eq_total_iff_no_disallowance`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
 - **第 591 条第 2 款合理费用归属与违约方负担守恒**：防止损失扩大支出的合理费用由违约方负担，费用额以 `Option Nat` 承载——支出 5,000 元即负担 5,000 元，未支出（`none`）时负担额为零且不静默填补；违约方总负担与守约方自担的不得请求额之和恒等于损失总额与合理费用之和（[`art591_cost_some_passthrough`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_cost_none_zero`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_total_burden_conserved`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
 
+
+---
+
+### 《民法典》违约损失赔偿可预见性上限增补核验：额度参数化取低结构、两侧悬崖与全额赔偿边界（第 584 条）
+
+本专题在 `CnLaw/Semantics/UnforeseeableDamagesCap.lean` 中对《民法典》第 584 条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_contracts.md` 第 513 行，专题菜单标注语料与实际位置一致）。与 `LiquidatedDamagesAdjustment.lean`（第 585 条违约金调整，以经认定的实际损失为参数输入，其注释仅引用第 584 条为实际损失基础）分工互补、条文不重叠；与 `ContractTermination.lean`（第 563–566 条解除规则）不同制度。
+
+- **可预见性上限与额度参数化取低结构**（第 584 条）：以因违约造成的损失（含可得利益）为基数、以订约时预见或应当预见的损失为上限，赔偿额取二者中较低者，`min` 精确建模，无浮点近似（[`art584_cap_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_amount_eq_min`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **两侧悬崖与边界恒等**（第 584 条）：预见 80 万元 vs 实际损失 100 万元 → 赔 80 万元（上限捆绑侧）；预见 120 万元 vs 损失 100 万元 → 赔 100 万元（全额赔偿侧）；额度恰为 100,000,000 分时赔 100,000,000 分，99,999,999 分与 100,000,001 分在边界两侧 1 分之差分别赔 99,999,999 分与 100,000,000 分（[`art584_cap_cliff_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_boundary_identity`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **守恒/一致性定理**（第 584 条）：赔偿额恒不超过实际损失、恒不超过可预见额度，且实际损失或可预见额度增加均不减损赔偿额（[`art584_award_le_actual`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_le_foreseeable`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_monotone_in_actual`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_monotone_in_cap`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **可得利益计入赔偿基数**（第 584 条“包括合同履行后可以获得的利益”）：可得利益确定时基数为直接损失与可得利益之和，未确定（`none`）时基数仅由直接损失构成，不静默填补（[`art584_lost_profit_included`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_lost_profit_none_base_direct`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_lost_profit_raises_base`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_base_includes_direct`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **可预见性标准之析取与 `Option Nat` 上限未认定不推定**（第 584 条“预见到或者应当预见到”）：实际预见与应当预见任一成立即满足标准；可预见额度未认定（`none`）时赔偿额返回 `none`，不推定为 0 或实际损失（[`art584_foreseeability_standard_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_foreseeability_standard_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_cap_none_no_award`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_none_iff_cap_none`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_none_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **综合赔偿额一致性**（第 584 条）：综合入口 `damagesAwardFen` 的赔偿额恒不超过损失基数与可预见额度，`none` 当且仅当上限未认定（[`art584_total_award_some_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_le_base`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_le_cap`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
@@ -998,7 +1012,7 @@
 
 ## 认缴一样多，增资时能优先认缴的金额也一样吗？
 
-甲乙各认缴 100 万元，分别实缴 30 万元和 70 万元。有限公司增资 20 万元，同等条件下，若无特别发行限制且全体股东未约定偏离比例规则，甲可优先认缴 6 万元，乙可优先认缴 14 万元。只改变未缴部分，额度不变。若换成股份有限公司为增资发行新股，同样的数字不会自动给两人优先认购权，还要看章程或股东会决议是否赋权。[公司法第 227 条规则核验](../CnLaw/Semantics/CompanyCapitalIncrease.lean)
+甲乙各认缴 100 万元，分别实缴 30 万元和 70 万元。有限公司增资 20 万元，同等条件下，若无特别发行限制且全体股东未约定偏离比例规则，甲可优先认缴 6 万元，乙可优先认缴 14 万元。只改变未缴部分，额度不变。若换成股份有限公司为增资发行新股，同样的数字不会自动给两人优先认购权，还要看章程或股东会决议是否赋权。[公司法第 227 条规则核验](../CnLaw/Semantics/CivilCommercial/Company/CompanyCapitalIncrease.lean)
 
 ## 债权人提议金额达标，能否少留一天通知时间？
 
@@ -1022,7 +1036,7 @@
 
 ## 有限责任公司设立时的出资缺口
 
-甲按章程在公司设立时应缴100万元，实际缴了60万元。乙、丙与甲共同设立公司，丁后来才入股。依《公司法》第五十条，甲、乙、丙对同一笔40万元缺口承担连带责任。乙补了15万元后，公司再向三人中的任何人请求补缴，合计最多还能收回25万元。丁不会仅因后来入股而承担本条责任。 [Lean](../CnLaw/Semantics/CompanyFormation.lean)
+甲按章程在公司设立时应缴100万元，实际缴了60万元。乙、丙与甲共同设立公司，丁后来才入股。依《公司法》第五十条，甲、乙、丙对同一笔40万元缺口承担连带责任。乙补了15万元后，公司再向三人中的任何人请求补缴，合计最多还能收回25万元。丁不会仅因后来入股而承担本条责任。 [Lean](../CnLaw/Semantics/CivilCommercial/Company/CompanyFormation.lean)
 
 ## 货到了管理人手中，出卖人还能取回吗？
 
@@ -1116,7 +1130,7 @@
 
 ## 先行羁押 61 日，能折抵多少天？
 
-假设刑期已核定为 120 日，判决执行前可折抵的羁押日期去重后共 61 日。若判管制，前 60 日已经抵满，再多一日就换算到 122 日，余刑为零，另列 2 个刑期日供核验。若判拘役，折抵 61 日，还剩 59 日。这是对[《刑法》第四十一、四十四、四十七条](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7)的算术核验，不能单凭超额认定法律漏洞或违法羁押。[Lean 模型](../CnLaw/Semantics/CriminalCustodyCredit.lean)
+假设刑期已核定为 120 日，判决执行前可折抵的羁押日期去重后共 61 日。若判管制，前 60 日已经抵满，再多一日就换算到 122 日，余刑为零，另列 2 个刑期日供核验。若判拘役，折抵 61 日，还剩 59 日。这是对[《刑法》第四十一、四十四、四十七条](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7)的算术核验，不能单凭超额认定法律漏洞或违法羁押。[Lean 模型](../CnLaw/Semantics/Criminal/Sentencing/CriminalCustodyCredit.lean)
 
 ## 漏报社保缴费额后，补办申报时怎么算差额？
 
@@ -1156,7 +1170,7 @@
 
 ## 股东代表诉讼要等满三十日吗？
 
-股份有限公司的股东连续持有恰好 1% 股份满 180 日时，监事会收到其针对董事履职违法致公司损失的适格书面请求。股东维持持股，监事会既未拒绝也未起诉，且没有紧急情形。收件后满 29 日，股东还不能据此为公司利益以自己名义起诉。满 30 日仍未诉，就可以。若已拒诉，无须等满 30 日。情况紧急且不立即起诉将使公司利益受到难以弥补的损害时，适格股东可跳过请求。紧急不能补足持股资格。[Lean 证明](../CnLaw/Semantics/CompanyDerivativeSuit.lean)
+股份有限公司的股东连续持有恰好 1% 股份满 180 日时，监事会收到其针对董事履职违法致公司损失的适格书面请求。股东维持持股，监事会既未拒绝也未起诉，且没有紧急情形。收件后满 29 日，股东还不能据此为公司利益以自己名义起诉。满 30 日仍未诉，就可以。若已拒诉，无须等满 30 日。情况紧急且不立即起诉将使公司利益受到难以弥补的损害时，适格股东可跳过请求。紧急不能补足持股资格。[Lean 证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyDerivativeSuit.lean)
 
 ## 债权人一直沉默，谁来还这十万元？
 
@@ -1362,6 +1376,10 @@
 
 距国家规定的退休年龄还有 2 年（24 个月），无其他领取事由。部分丧失劳动能力时不得提前提取，核定为完全丧失劳动能力后即可分次领取。恰好达到规定退休年龄时，即使只部分丧失劳动能力，也可凭年龄条件分次领取。这是对《企业年金办法》第 24 条第（一）项及第 25 条的规则核验。[Lean](../CnLaw/Semantics/EnterpriseAnnuityWithdrawal.lean)
 
+## 企业年金理事会的职工代表席位
+
+《企业年金办法》第 26 条第 1 款规则核验。企业代表 4 人、职工代表 3 人、外聘专业理事 2 人，共 9 席，3 名职工代表恰好达标。再增加 1 名外聘理事后，10 席至少需要 4 名职工代表，原有 3 名不足。同为 10 席，三类人数分别为 4、4、2 时达标。 [Lean](../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
 ## 增值税法第12、13条的税率边界
 
 同样涉及 9% 和 13%，已核实为一项交易且 9% 业务为主时用 9%；核实为多项且销售额未分别核算时用 13%。只缺核算证据时不自动从高。 [Lean](../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](vat-rate-edges.md)
@@ -1431,6 +1449,10 @@
 ### 十级工伤的补助金按多少工资计算？
 
 按《工伤保险条例》第37条第（一）项和第64条第2款，若统筹地区职工月平均工资为10,000元，十级工伤按7个月计发。伤前12个月平均月缴费工资为4,000元时，按6,000元保底，补助42,000元；为10,000元时，补助70,000元；为35,000元时，按30,000元封顶，补助210,000元。两端恰好等于限额时也是同一结果。
+
+### 按时作出结论，专家组人数就一定合规吗？
+
+设区的市级劳动能力鉴定委员会抽取4名专家，收到申请后第55日作出结论。按《工伤保险条例》第25条，结论在60日内作出，但4人不符合3人或5人的要求。反过来，抽取5名专家，在没有延长或顺延时第61日才作出结论，人数合规，期限却已超过。这两项核验不能单独决定鉴定结论的效力。 [模型与证明](../CnLaw/Semantics/WorkInjuryAssessment.lean)
 
 ### 一级至四级工伤职工退休后的待遇差额
 
@@ -2268,3 +2290,7 @@
 ## 社保窗口要求两份证明，一份有依据就够了吗？
 
 每份都要单独核对。假设甲有适用的行政法规依据，乙只在窗口内部清单上，且已查明确无其他依据。《社会保险经办条例》第31条的核验只标记乙。若乙还没查完，就保留为待查。身份证件不参加这项检查。[规则与算例](legal-mapping.md#社会保险经办中每份证明的依据)
+
+## 社保欠费时，账户余额够不够与是否已经缴足有何区别？
+
+责令期限届满后，用人单位仍欠 10,000 元，账户有 9,999 元，确认未提供担保。《社会保险法》第 63 条第 2 款的余额条件和第 3 款的申请条件同时满足。征收机构可以要求担保、签订延期缴费协议，也可以在符合其他法定程序时申请法院执行。提供有效担保后，第 3 款的无担保条件不再成立。若只把余额补到 10,000 元，余额不足的条件消失，钱仍在账户里并不代表已经缴费。

@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CompanyLaw
+import CnLaw.Semantics.CivilCommercial.Company.CompanyLaw
 
 /-! 《中华人民共和国公司法》（2023年修订，2024年7月1日起施行）第218–220条。
 母公司付费吸收非全资子公司，子公司解散。双方净资产为正，均设股东会和董事会，

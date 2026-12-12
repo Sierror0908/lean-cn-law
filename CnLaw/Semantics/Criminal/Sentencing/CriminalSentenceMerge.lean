@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CriminalLaw
+import CnLaw.Semantics.Criminal.Sentencing.CriminalLaw
 
 /-!
 # 刑法总则：漏罪“先并后减”与新罪“先减后并”并罚区间核验（第 70、71 条）

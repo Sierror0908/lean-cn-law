@@ -1,9 +1,9 @@
 import Init.Omega
 
 /-!
-# 企业年金方案生效、权益归属与换岗账户处理
+# 企业年金方案生效、权益归属、换岗账户处理与理事会席位
 
-人力资源社会保障部、财政部令第36号（2018年2月1日起施行）第10条、第19—22条。
+人力资源社会保障部、财政部令第36号（2018年2月1日起施行）第10条、第19—22条及第26条第1款。
 第10条核验本次报送的无异议生效路径。以下归属与换岗规则另行适用。
 输入是已核定的企业年金方案、本企业工龄、归属事由和账户事实。
 本模型计算归属及法定账户去向，不裁定解除原因，不执行转账或待遇领取。
@@ -320,5 +320,65 @@ theorem six_year_resignation_vs_employer_termination :
 theorem illustrative_vesting_deadline_boundary :
     employerRateNum VestingPlan.exampleEightYears 95 [] = 7 ∧
     employerRateNum VestingPlan.exampleEightYears 96 [] = 8 := by decide
+
+/-! ## 第 26 条第 1 款：企业成立理事会担任受托人时的席位核验 -/
+
+namespace Council
+
+/-- All members counted once by verified role. Outside professionals must hold seats. -/
+structure Seats where
+  employer : Nat
+  workers : Nat
+  outside : Nat
+
+def total (s : Seats) : Nat := s.employer + s.workers + s.outside
+
+/-- Arithmetic threshold for a fixed council size, independent of the two required roles. -/
+def minimumWorkers (size : Nat) : Nat := (size + 2) / 3
+
+def meetsComposition (s : Seats) : Bool :=
+  decide (0 < s.employer ∧ 0 < s.workers ∧ minimumWorkers (total s) ≤ s.workers)
+
+theorem minimum_iff (size workers : Nat) :
+    minimumWorkers size ≤ workers ↔ size ≤ 3 * workers := by
+  unfold minimumWorkers
+  omega
+
+theorem minimum_tight (size : Nat) (h : 0 < size) :
+    3 * (minimumWorkers size - 1) < size ∧ size ≤ 3 * minimumWorkers size := by
+  unfold minimumWorkers
+  omega
+
+theorem meets_iff (s : Seats) :
+    meetsComposition s = true ↔
+      0 < s.employer ∧ 0 < s.workers ∧ total s ≤ 3 * s.workers := by
+  simp [meetsComposition, minimum_iff]
+
+theorem fails_iff (s : Seats) :
+    meetsComposition s = false ↔
+      s.employer = 0 ∨ s.workers = 0 ∨ 3 * s.workers < total s := by
+  rw [← Bool.not_eq_true, meets_iff]
+  omega
+
+/-- At every feasible size the minimum can actually be attained without outside members. -/
+theorem minimum_attainable (size : Nat) (h : 2 ≤ size) :
+    let s : Seats := ⟨size - minimumWorkers size, minimumWorkers size, 0⟩
+    total s = size ∧ meetsComposition s = true := by
+  simp only [meets_iff, total, minimumWorkers]
+  omega
+
+theorem extra_outside_breaks_iff (s : Seats) (h : meetsComposition s = true) :
+    meetsComposition { s with outside := s.outside + 1 } = false ↔
+      total s = 3 * s.workers := by
+  rw [meets_iff] at h
+  simp only [fails_iff, total] at *
+  omega
+
+theorem nine_to_ten :
+    minimumWorkers 9 = 3 ∧ meetsComposition ⟨4, 3, 2⟩ = true ∧
+    minimumWorkers 10 = 4 ∧ meetsComposition ⟨4, 3, 3⟩ = false ∧
+    meetsComposition ⟨4, 4, 2⟩ = true := by decide
+
+end Council
 
 end CnLaw.Semantics.EnterpriseAnnuity
