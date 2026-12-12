@@ -5456,3 +5456,18 @@ Corpus sources: `corpus/civil_code_family.md` (Art. 1086, lines 221, 223, 225) a
 | Interp 1 Art. 68: universal prohibition against enforcing on child's person or visitation act and concrete examples | `enforcementPermitted`, `EnforcementTarget` | `art68_never_enforce_child_or_act`, `art65_art67_art1086_suspension_concrete`, `art66_art68_restoration_and_enforcement_concrete` |
 
 **Scope boundaries:** Not modeled: clinical assessment of harm to a child's physical or mental health, ascertainment of the child's true wishes, or judicial discretion over detention duration and fine amounts under Art. 68.
+
+---
+
+## Civil Code: Adoption Age Gap and Adoptee Consent (`CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1098(5), Art. 1102, Art. 1104, lines 277, 287, 299, 303; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1098(5): minimum adopter age 30 and `Option Nat` age isolation | `evalAdoptionAgeAndConsent` | `art1098_adopter_age_none_undetermined`, `art1098_adoptee_age_none_undetermined`, `art1098_under_30_rejected` |
+| Art. 1102: 40-year age gap for single opposite-sex adoption, conservation, subsumption of age 30, and married/same-sex exemptions | `meetsAgeGap40`, `evalAdoptionAgeAndConsent` | `art1102_gap_iff`, `art1102_gap_implies_adopter_ge_40_and_30`, `art1102_gap_conservation`, `art1102_single_opposite_under_40_rejected`, `art1102_married_not_subject_to_40_gap`, `art1102_same_sex_not_subject_to_40_gap` |
+| Art. 1104: mutual voluntariness and consent requirement for adoptees aged 8+ | `AdoptionCase`, `AdoptionVerdict` | `art1104_requires_mutual_voluntariness`, `art1104_age8_consent_none_undetermined`, `art1104_age8_consent_false_rejected`, `art1104_age8_consent_true_compliant`, `art1104_under_8_no_consent_needed` |
+| 1-year-difference concrete examples at ages 29/30, 44/45, and 7/8 | `evalAdoptionAgeAndConsent` | `art1098_art1102_age_boundaries_concrete`, `art1104_consent_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: adoption capacity evaluation (Art. 1098(1)-(4)), collateral blood-relative exception within three generations (Art. 1099), stepchild adoption exception (Art. 1103), or civil affairs registration procedure (Art. 1105).

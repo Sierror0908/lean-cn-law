@@ -6964,3 +6964,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.VisitationRightEnforcement.art68_never_enforce_child_or_act
 #print axioms CnLaw.Semantics.VisitationRightEnforcement.art65_art67_art1086_suspension_concrete
 #print axioms CnLaw.Semantics.VisitationRightEnforcement.art66_art68_restoration_and_enforcement_concrete
+
+-- 《民法典》第 1098、1102、1104 条收养人三十周岁要件、无配偶收养异性四十周岁年龄差与八周岁被收养人同意
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1098_adopter_age_none_undetermined
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1098_adoptee_age_none_undetermined
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1104_requires_mutual_voluntariness
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1098_under_30_rejected
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1102_gap_iff
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1102_gap_implies_adopter_ge_40_and_30
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1102_gap_conservation
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1102_single_opposite_under_40_rejected
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1102_married_not_subject_to_40_gap
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1102_same_sex_not_subject_to_40_gap
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1104_age8_consent_none_undetermined
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1104_age8_consent_false_rejected
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1104_age8_consent_true_compliant
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1104_under_8_no_consent_needed
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1098_art1102_age_boundaries_concrete
+#print axioms CnLaw.Semantics.AdoptionAgeGap.art1104_consent_and_none_concrete

@@ -5480,3 +5480,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 解释（一）第 68 条：强制执行对象禁区全称不变量与具体算例 | `enforcementPermitted`, `EnforcementTarget` | `art68_never_enforce_child_or_act`, `art65_art67_art1086_suspension_concrete`, `art66_art68_restoration_and_enforcement_concrete` |
 
 **建模边界：**本模块不建模“不利于子女身心健康”的医学或心理评估标准、子女真实意愿查明程序，以及第 68 条下拘留期限与罚款数额等强制执行措施裁量。
+
+---
+
+## 《民法典》收养年龄差与被收养人同意要件（`CnLaw/Semantics/CivilCommercial/Family/AdoptionAgeGap.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1098 条第 5 项、第 1102 条、第 1104 条，第 277、287、299、303 行，逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1098 条第 5 项：收养人年满 30 周岁一般要件及年龄 `none` 隔离 | `evalAdoptionAgeAndConsent` | `art1098_adopter_age_none_undetermined`, `art1098_adoptee_age_none_undetermined`, `art1098_under_30_rejected` |
+| 第 1102 条：无配偶者收养异性子女 40 周岁年龄差、守恒关系、蕴含 30 岁要件及有配偶/同性豁免 | `meetsAgeGap40`, `evalAdoptionAgeAndConsent` | `art1102_gap_iff`, `art1102_gap_implies_adopter_ge_40_and_30`, `art1102_gap_conservation`, `art1102_single_opposite_under_40_rejected`, `art1102_married_not_subject_to_40_gap`, `art1102_same_sex_not_subject_to_40_gap` |
+| 第 1104 条：收养人与送养人双方自愿及 8 周岁以上被收养人同意要件 | `AdoptionCase`, `AdoptionVerdict` | `art1104_requires_mutual_voluntariness`, `art1104_age8_consent_none_undetermined`, `art1104_age8_consent_false_rejected`, `art1104_age8_consent_true_compliant`, `art1104_under_8_no_consent_needed` |
+| 30 岁、40 岁年龄差与 8 岁同意两侧各差 1 岁具体算例 | `evalAdoptionAgeAndConsent` | `art1098_art1102_age_boundaries_concrete`, `art1104_consent_and_none_concrete` |
+
+**建模边界：**本模块不建模收养能力评估（第 1098 条第 1–4 项）、收养三代以内旁系同辈血亲子女例外（第 1099 条）、继父母收养继子女例外（第 1103 条）及民政部门收养登记程序（第 1105 条）。
