@@ -107,6 +107,15 @@ UTF-8 JSON 输出含查询日期 `as_of` 和稳定排序的 `candidates`。每�
 
 需要同时获取全国效力和地域适用时，向 `evaluateProvisionValidityAndApplicabilityWithOrgCerts` 传入版本内地址 `ProvisionAddr` 和查询日。它在同一天核验证书并解析效力，在 `ProvisionEvaluation.textValidity` 中保留 `ValidityAnswer`（含直接或继承的效力窗口），用同一效力答案计算 `caseApplicability`。全国效力未知、冲突或条文未处于施行状态时，地域结果保留相应状态。地域事实未决或案件日期冲突时，全国效力仍可独立读取。调用者已有独立的例外验证器时，可用 `evaluateProvisionValidityAndApplicability`；既有的两个地域查询入口继续返回 `caseApplicability`。地址只用于查询登记的效力档案。需要验证正文结构和语料摘要时，使用 `resolveValidityWithOrgCerts` 的 `TextPosition` 入口。
 
+### 通用法律公历、法定期间与时效／除斥期间内核（Issue #1295）
+
+通用内核 [`CnLaw/Kernel/TimePeriod.lean`](../CnLaw/Kernel/TimePeriod.lean)（仅导入 `CnLaw.Kernel.DatedReference`，零外部依赖）提供三组可复用原语：
+- **精确公历原语与双射定理（`Ymd`）**：提供闰年与月末天数校验、`Ymd ↔ DatedReference.Day (YYYYMMDD)` 及 `Ymd ↔ 格里高利序数日 (0001-01-01 ↦ 1)` 的 O(1) 双向逆与严格保序证明、星期计算及按日／按月／按年加减（区分始日不计入对应日规则与当日计入不二次截断的 `addMonthsInclusive?`）；
+- **Fail-Closed 法定休假日顺延与工作日引擎**：`DayClass` 严格区分 `workday`、`statutoryHoliday`、`unknown` 与 `conflict`；`adjustForHoliday` 与工作日计数在遇到未录入日期（`.missingHolidayData`）、冲突日程（`.scheduleConflict`）或步数耗尽（`.fuelExhausted`）时分别 fail-closed，并证明顺延结果满足首日工作日极小性；配套 `addHours` 与 `checkDeadline` 覆盖按小时期间及末日截止时刻（24:00 或业务停止时间）校验；
+- **时效与除斥期间状态机**：通过 `PeriodRegime` 区分普通诉讼时效（适用中止与中断，不适用延长）、最长保护期（不适用中止与中断，可由法院延长）与除斥期间（不适用中止、中断与延长）；`suspensionTailStart?` 基于未顺延届满日精确计算最后六个月起算日，防止节假日顺延压缩中止窗口或将中止误用于二十年封顶；`replayEventsWithObstacles` 支持跨中断延续的持续障碍与重叠程序推进，并在末日中断时强制核验 `lastDayClock`。
+
+配套语义桥接层位于 [`CnLaw/Semantics/CivilCommercial/GeneralProvisions/StatutoryTimePeriod.lean`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/StatutoryTimePeriod.lean)，将 `CivilTimeLimits.Calendar` 实例化为经证明的真实公历与《民法典》第 200–204 条期间引擎（逐项复算 `CivilTimeLimits.marchCalendar` 并证明 `checkDeadline` 与 `CivilTimeLimits.afterCutoff` / `afterClosing` 一致），提供 `Epistemic ↔ Organization.FactStatus` 无损双射，并锚定《民法典》第 188、194、195、197、199、200–204 条与《民法典总则编解释》第 35、38 条以及国办发明电〔2023〕7号 2024 年 5 月节假日局部窗口回归证明。
+
 ### 历史引用的废止依据
 
 在 `scripts/fetch_corpus.py` 中登记 `ParagraphRepeal` 时，可用 `authority_evidence` 记录依据条内的款号（`paragraph`）、人工核对的完整直接废止声明（`sentence`），以及这次核对所用的整份单文件 Markdown 依据语料的 SHA-256（`source_sha256`）。该指纹固定了人工认定该句属于直接废止声明时核对的来源版本和上下文。复核时须读完整上下文，包括其他款。通过 `scripts/fetch_corpus.py --only <目标语料 ID>` 更新清单，再运行 `scripts/build_skeleton.py`。
