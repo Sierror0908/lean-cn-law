@@ -3000,3 +3000,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- National Social Security Fund, Order 117, Articles 17, 22 and 59.
+#print axioms CnLaw.Semantics.NssfAllocation.combined_costs
+#print axioms CnLaw.Semantics.NssfAllocation.categories_iff
+#print axioms CnLaw.Semantics.NssfAllocation.unavailable_iff
+#print axioms CnLaw.Semantics.NssfAllocation.separate_limits
+#print axioms CnLaw.Semantics.NssfAllocation.passes_iff
+#print axioms CnLaw.Semantics.NssfAllocation.series_iff
+#print axioms CnLaw.Semantics.NssfAllocation.swap_boundary
+#print axioms CnLaw.Semantics.NssfAllocation.acceptance

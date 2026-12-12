@@ -1204,6 +1204,10 @@ Rule verification. With the schedule confirmed to apply and the same RMB 139,000
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## Why both kinds of preferred shares count toward one cap
+
+Under Articles 17, 22 and 59 of [Order 117](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm), from 1 January 2027 while the original ratios apply, the National Social Security Fund counts preferred shares of listed and unlisted companies in separate categories and also tests them together. Suppose domestic and overseas costs total RMB 10 billion and all other ratios pass. RMB 300 million of each kind totals 6%, above the cap. Exchanging RMB 100 million for Treasury bonds at equal cost brings the total to exactly 5%. Bond repo financing is tested separately against each trading day’s net asset value. This example checks the rule and makes no finding of a legislative defect.
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):
