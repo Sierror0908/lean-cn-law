@@ -321,6 +321,7 @@ private def showSocialInsuranceExamples : IO Unit := do
 
 private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.StatutoryOffset.demoOutput
+  CnLaw.Semantics.SetoffDefences.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
   CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
   CnLaw.Semantics.ContractFormationTiming.demoOutput

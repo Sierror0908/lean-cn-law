@@ -3083,6 +3083,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **建模边界：**日期以绝对整日在同一时间轴上比较，期间的起算（第 200–201 条）与节假日顺延（第 203 条）属外部核定；抵销通知应采取的形式、通知效力争议的举证、超过诉讼时效债务或自然债务的抵销限制、约定抵销中协商一致的个案认定及法定与约定抵销竞合的选择属外部范围；`AssignedClaimSetoff.lean` 第 549 条转让场景中由外部核定的一般抵销要件由本模块第 568、569 条的核验补足。
 
+## 法定抵销中的侵权赔偿与时效抗辩
+
+[《民法典》第 192、193、568 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)自 2021 年 1 月 1 日施行。[合同编通则解释第 57、58 条](https://www.court.gov.cn/zixun/xiangqing/419382.html)自 2023 年 12 月 5 日施行，假定已按解释第 69 条确定适用。[SetoffDefences.lean](../CnLaw/Semantics/CivilCommercial/Contracts/SetoffDefences.lean)在通知到达时分别检查通知人所欠的债务和通知人享有的债权。
+
+| 问题 | 规则与证明 |
+|---|---|
+| 通知人是否以侵权人身份主张抵销 | `tortBar` 检查相对方享有的赔偿债权。侵害自然人人身权益，或故意、重大过失侵害他人财产权益时，第 57 条阻断抵销。一般过失造成的财产损害本身不触发本条。见 `protected_iff`、`protected_debt_blocks` |
+| 时效届满的是哪一笔债权 | `limitationBar` 复用 `CivilTimeLimits.afterExpiry`。通知人债权时效届满、相对方在届满后未同意履行且依法提出抗辩，三者缺一不可。法院不得主动适用。见 `limitation_iff`、`no_plea`、`post_expiry_agreement`、`other_party` |
+| 换一方发通知能否通过 | `passes` 沿用 `StatutoryOffset` 的双方均届期范围，另排除附条件或附期限的通知。见 `passes_iff`、`preserves_base`、`reverse_notice` 和 `direction_examples` |
+
+双方各有一笔未清偿债权，至多一笔时效届满。侵权性质、时效和抗辩事实由外部核定。原接口的禁抵字段仅填其他禁抵事由。通过只表示所列限制未阻断，不计算消灭金额，不涉及约定抵销或破产抵销。
+
 ## 全国 300 部现行法律语义扫雷的 10 项新发现
 
 2026 年 12 月针对 300 部现行全国性法律（23,257 条，锁定 `lexifina/china-law@8cfb75cfc5`）开展双推理模型通读、逐字原文校验与跨模型盲审后，对首批全部通过反方盲审且均为双模型独立共识（`CONFIRMED_HIGH` + `dual_model_consensus`）的 10 项跨部门规范缺陷建立纯 Lean 4.36.0 模型与修法补丁证明（共 27 条公开定理，均纳入 `CnLaw/AxiomAudit.lean` 全量审计）。[Lean 模型](../CnLaw/Findings/NationalSweepDiscoveries.lean) · [分部门核查清单](../reports/national_300_semantic_audit/README.md)

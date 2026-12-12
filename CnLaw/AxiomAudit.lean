@@ -3806,6 +3806,18 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.StatutoryOffset.art569_no_consensus_no_offset
 #print axioms CnLaw.Semantics.StatutoryOffset.art569_different_kind_consensus_enables
 
+-- 《民法典》第 192、193、568 条与合同编通则解释第 57、58 条，抵销方向与抗辩
+#print axioms CnLaw.Semantics.SetoffDefences.protected_iff
+#print axioms CnLaw.Semantics.SetoffDefences.limitation_iff
+#print axioms CnLaw.Semantics.SetoffDefences.passes_iff
+#print axioms CnLaw.Semantics.SetoffDefences.other_party
+#print axioms CnLaw.Semantics.SetoffDefences.no_plea
+#print axioms CnLaw.Semantics.SetoffDefences.post_expiry_agreement
+#print axioms CnLaw.Semantics.SetoffDefences.reverse_notice
+#print axioms CnLaw.Semantics.SetoffDefences.protected_debt_blocks
+#print axioms CnLaw.Semantics.SetoffDefences.preserves_base
+#print axioms CnLaw.Semantics.SetoffDefences.direction_examples
+
 -- National 300-Statute Semantic Sweep Verified Discoveries (10 dual-model CONFIRMED_HIGH discoveries, 27 theorems)
 #print axioms CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_all_four_refs_shifted
 #print axioms CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_ref15_hits_plea_leniency

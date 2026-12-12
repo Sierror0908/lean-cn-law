@@ -1466,6 +1466,12 @@ In a separate example, two insurers cover the same property, interest and event.
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)
 - **Cross-provision conflicts and false positives.** A protective extension of an employment contract tests how a general rule interacts with its exception. A succession example reproduces a false positive caused by a missing assumption and verifies that the corrected model rules it out. [Reproducible examples](rule-pairs.md)
 
+## Does it matter who gives notice of set-off when A’s claim is time-barred?
+
+A and B owe each other ordinary debts, both due. Only A’s claim against B is time-barred. Assume that B has not agreed to perform after expiry and that all other requirements for set-off are met. If A gives notice and B properly raises the limitation defence, the court should uphold that defence. If B gives notice instead, the expired period concerns the debt B owes. The court should uphold B’s set-off.
+
+Now change just one fact. B owes damages for infringing the personal rights of A, a natural person. The court should reject set-off by B as the tortfeasor. [The model](../../CnLaw/Semantics/CivilCommercial/Contracts/SetoffDefences.lean) checks these two restrictions separately under Articles 57 and 58 of the SPC interpretation on the general provisions of the Contracts Book.
+
 ## Who initiated an insolvency set-off matters
 
 When a court dismisses the administrator’s action challenging a creditor-initiated set-off, it takes effect from receipt of the creditor’s notice. An administrator-initiated set-off requires a benefit to the debtor’s estate and has its own procedure. [Legal source](../../corpus/bankruptcy_interp2.md) · [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)

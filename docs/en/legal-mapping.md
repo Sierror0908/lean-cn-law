@@ -3077,6 +3077,18 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 568, 569). Positive rule 
 
 **Scope boundaries:** Dates are compared as absolute whole days on a single timeline; period commencement (Arts. 200–201) and holiday extension (Art. 203) remain externally determined. The required form of the offset notice, allocation of proof in notice-effect disputes, offset restrictions for time-barred or natural obligations, case-by-case determination of consensus, and the choice between statutory and consensual offset remain external. The general offset elements left externally determined in `AssignedClaimSetoff.lean` (Art. 549 assignment scenario) are supplied by this module's Arts. 568/569 verification.
 
+## Tort damages and the limitation defence in statutory set-off
+
+[Civil Code Articles 192, 193 and 568](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) took effect on 1 January 2021. [Articles 57 and 58 of the SPC interpretation on the general provisions of the Contracts Book](https://www.court.gov.cn/zixun/xiangqing/419382.html) took effect on 5 December 2023. Assuming applicability under Article 69, [SetoffDefences.lean](../../CnLaw/Semantics/CivilCommercial/Contracts/SetoffDefences.lean) checks the sender’s debt and the sender’s claim separately at receipt of notice.
+
+| Question | Rule and proof |
+|---|---|
+| Is the sender seeking set-off as a tortfeasor? | `tortBar` examines the recipient’s damages claim. Article 57 bars set-off for infringement of a natural person’s personal rights or intentional or grossly negligent infringement of another’s property rights. Ordinary negligence causing property damage alone does not trigger this article. See `protected_iff` and `protected_debt_blocks` |
+| Whose limitation period has expired? | `limitationBar` reuses `CivilTimeLimits.afterExpiry`. The period must have expired on the sender’s claim and the recipient must properly plead the defence without having agreed to perform after expiry. The court cannot raise it on its own. See `limitation_iff`, `no_plea`, `post_expiry_agreement` and `other_party` |
+| What changes if the sender changes? | `passes` retains the scope of `StatutoryOffset` with both debts due and excludes notices subject to a condition or time limit. See `passes_iff`, `preserves_base`, `reverse_notice` and `direction_examples` |
+
+Each party holds one outstanding claim. At most one limitation period has expired. Tort classification, limitation and pleading facts are established externally. The original exclusion flag covers only other bars. Passing clears the listed checks. The amount extinguished, consensual set-off and insolvency set-off are outside scope.
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 Following the December 2026 dual-model semantic sweep across 300 live PRC national laws (23,257 articles, pinned to `lexifina/china-law@8cfb75cfc5`), deterministic verbatim quote validation, and cross-model adversarial screening, ten representative cross-branch defects—each independently flagged by both reasoning tracks and confirmed as `CONFIRMED_HIGH` in blind screening—are formalized with counterexamples and amendment-patch proofs in Lean 4.36.0 (27 public theorems, all audited in `CnLaw/AxiomAudit.lean`). [Lean model](../../CnLaw/Findings/NationalSweepDiscoveries.lean) · [Departmental review dossiers](../../reports/national_300_semantic_audit/README.md)
