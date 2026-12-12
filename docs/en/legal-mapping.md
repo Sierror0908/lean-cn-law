@@ -802,6 +802,12 @@ Penryn-wu's [review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239)
 
 The fixed-term thresholds use Gregorian day numbers. For Article 718, the caller establishes the deadline from the knowledge time, applying Article 203 on holidays and business closing hours. The observation, first effective objection and deadline must use one time scale with intraday precision where needed. Evidence can establish the first objection, confirm silence through observation, or remain unknown. Missing evidence or inconsistent chronology leaves the result open. [Contracts Book](../../corpus/civil_code_contracts.md) · [General Provisions, Articles 200–204](../../corpus/civil_code_general.md) · [Model and proofs](../../CnLaw/Semantics/LeaseTerms.lean)
 
+### Subtenant payment under Article 719
+
+[Article 719(1)–(2) of the Civil Code](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html) (adopted 28 May 2020, effective 1 January 2021) gives the subtenant an option when the tenant is in rent arrears and the sublease binds the lessor. Under the Article 717 default, `bindingAt` uses `subletTerm` for one period at a time. If eight months remain and the sublet lasts twelve, month eight still requires confirmation of other grounds for binding force. Month nine falls in the excluded portion. A different agreement requires separate assessment. Unknown binding force leaves the calculation open.
+
+[The model](../../CnLaw/Semantics/SubtenantPayment.lean) takes the established arrears and contractual penalty before payment, in fen. It covers payments attributable to those debts up to their sum. Zero payment is a calculation baseline. Neither right is exercised automatically. If the subtenant owes the tenant 6,000 yuan in rent and pays the lessor 6,000 yuan in arrears plus a 500 yuan penalty, the subtenant may credit 6,000 yuan against that rent and recover 500 yuan from the tenant. With full credit taken, the two amounts sum to the payment (`conservation`). Holding the debts and rent fixed, recourse never decreases as payment rises (`recourse_monotone`). This checks the rule and leaves other remedies open.
+
 ## Dividing an estate and paying its taxes and debts
 
 | Article | Model inputs and result | Lean theorems |

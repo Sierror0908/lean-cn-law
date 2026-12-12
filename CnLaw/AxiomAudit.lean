@@ -1637,6 +1637,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.LeaseTerms.silent_sublet
 #print axioms CnLaw.Semantics.LeaseTerms.eight_months_remaining
 
+-- Civil Code Article 719
+#print axioms CnLaw.Semantics.SubtenantPayment.article_paragraphs
+#print axioms CnLaw.Semantics.SubtenantPayment.binding_at_spec
+#print axioms CnLaw.Semantics.SubtenantPayment.excluded_iff
+#print axioms CnLaw.Semantics.SubtenantPayment.excess_term_excluded
+#print axioms CnLaw.Semantics.SubtenantPayment.allocation_spec
+#print axioms CnLaw.Semantics.SubtenantPayment.conservation
+#print axioms CnLaw.Semantics.SubtenantPayment.recourse_monotone
+#print axioms CnLaw.Semantics.SubtenantPayment.zero_boundaries
+#print axioms CnLaw.Semantics.SubtenantPayment.rent_threshold
+#print axioms CnLaw.Semantics.SubtenantPayment.debt_ceiling
+#print axioms CnLaw.Semantics.SubtenantPayment.payment_example
+
 #print axioms CnLaw.Semantics.EstateDebts.ownership_domain
 #print axioms CnLaw.Semantics.EstateDebts.ownership_conserved
 #print axioms CnLaw.Semantics.EstateDebts.default_spouse_half
