@@ -33,8 +33,19 @@ class ShanghaiResidentPensionSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(Rejection, "missing_path"):
             self.index.locate(self.position("implementation", (4, 6)), "source")
 
+    def test_interest_and_rounding_share_the_same_item(self):
+        pos = self.position("implementation", (6, 3))
+        self.index.check_quote(
+            pos,
+            "（三）个人账户储存额按国家规定计息，具体记账利率每年由市人力资源社会保障局会同市财政局制定。"
+            "\n\n个人账户储存额按照自然年度计息；参保人员当年缴纳的养老保险费从记入个人账户的次月起开始计息；"
+            "个人账户储存额存满全年的，根据个人账户记账利率计算年利息；未存满全年的，"
+            "根据实际存续的月份数乘以个人账户记账利率的十二分之一计算利息。个人账户储存额计算利息后见分进角。",
+            20261212,
+        )
+
     def test_two_notices_use_the_same_inclusive_last_day(self):
-        for name, path in (("implementation", (4, 5)), ("subsidy", (1,))):
+        for name, path in (("implementation", (4, 5)), ("implementation", (6, 3)), ("subsidy", (1,))):
             pos = self.position(name, path)
             for day in (20240501, 20290430):
                 self.assertEqual(self.index.evidence(pos, day, "source"), "edition")

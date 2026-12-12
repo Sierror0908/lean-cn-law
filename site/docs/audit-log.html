@@ -84,6 +84,14 @@
           <li><a href="#sec-33">第三阶段 · 异地全日制月最低工资标准</a></li>
           <li><a href="#sec-34">劳动仲裁终局裁决的单项金额门槛</a></li>
           <li><a href="#sec-35">职工个人账户养老金的计发月数</a></li>
+          <li><a href="#sec-36">多地劳动争议仲裁管辖</a></li>
+          <li><a href="#sec-37">企业年金基金管理机构数量与角色冲突</a></li>
+          <li><a href="#sec-38">企业年金基金账户管理费（第 56 条）</a></li>
+          <li><a href="#sec-39">企业年金个人缴费扣除（#596）</a></li>
+          <li><a href="#sec-40">企业年金方案的 15 日异议期</a></li>
+          <li><a href="#sec-41">《企业年金办法》第 16 条补缴上限</a></li>
+          <li><a href="#sec-42">派遣出境工作时，国内工伤保险关系是否中止</a></li>
+          <li><a href="#sec-43">借调期间的工伤保险责任（议题 #590）</a></li>
       </ul>
     </aside>
 
@@ -205,6 +213,22 @@
 <h2 id="sec-35">职工个人账户养老金的计发月数</h2>
 <p>国发〔2005〕38号第六部分第二段与附件的规则复算。国务院原附表与政府转载表格的 31 组数据逐项核对，正文和附表分别锁定 SHA-256。模型核验整岁范围、正除数、缺少事实、精确金额及两组算例，不增加漏洞定性或修法建议。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/361" target="_blank" rel="noopener">议题 #361</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#职工个人账户养老金的计发月数" target="_blank" rel="noopener">第三阶段条文映射</a></p>
 <p>独立复核另用精确分数对照，交由 Lean 内核复查全表 31 项除数、93 项金额和 6 项边界算例。初审发现两项生成骨架定理未登记，已补入公理审计。</p>
+<h2 id="sec-36">多地劳动争议仲裁管辖</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/508" target="_blank" rel="noopener">认领 #508</a> 的独立只读复核对照《劳动争议调解仲裁法》第21条和《劳动人事争议仲裁办案规则》第8条，核查了京沪分别申请、最先受理、地点变更、资料待核、13 条定理的审计登记与双语映射。复核通过。多履行地比较限于履行地仲裁委，管辖恒定以原受理合法为前提。</p>
+<h2 id="sec-37">企业年金基金管理机构数量与角色冲突</h2>
+<p>《企业年金基金管理办法》2015 年修订本第 5–6 条的机构核验。按同一计划内的主体身份区分数量、禁止兼任和法人受托机构资格。人员兼职、投资管理人数量适当性及集合计划特别要求另行核查。</p>
+<h2 id="sec-38">企业年金基金账户管理费（第 56 条）</h2>
+<p>独立初审对照人社部规章文本第 1、22、23、32 页，核实版本、两款收费规则、调整授权和适用例外。复查 7 项定理及其公理审计登记、双语映射和算例。总额上限以每户每月合并计费为前提，不能替代逐户逐月检查。本项为规则核验。</p>
+<h2 id="sec-39">企业年金个人缴费扣除（#596）</h2>
+<p>核对<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html" target="_blank" rel="noopener">财税〔2013〕103号</a>第一条第 2–4 项的企业年金个人缴费口径。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EnterpriseAnnuityDeduction.lean" target="_blank" rel="noopener">Lean</a> 覆盖三倍工资封顶、4% 限额、整分临界点、零缴费、本人均资为零及拆分守恒。仅作规则核验。</p>
+<h2 id="sec-40">企业年金方案的 15 日异议期</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/586" target="_blank" rel="noopener">议题 #586</a> 核验《企业年金办法》第 10 条。独立初审核对了现行条文、报送机关、变更后重新报送及双语算例。补充了从收件计算期满时点的全称证明。第 14 日和第 15 日的异议均阻断本次无异议生效路径。仅核验现行规则，不新增缺陷定性。</p>
+<h2 id="sec-41">《企业年金办法》第 16 条补缴上限</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/592" target="_blank" rel="noopener">第 592 号议题</a>的独立审查指出补缴主体表述有歧义。修订后的映射明确企业和职工双方，并将累计总量、覆盖时段去重标明为模型输入约定。年限与金额分别核验。<a href="https://rbj.jiyuan.gov.cn/14194/14380/20895/20898/t996022.html" target="_blank" rel="noopener">人社部发〔2025〕77号</a>第三项将中止后的补缴指向相关规定。</p>
+<h2 id="sec-42">派遣出境工作时，国内工伤保险关系是否中止</h2>
+<p>对照司法部行政法规库核对《工伤保险条例》第44条全文。证明覆盖中止、不中止、范围外和待复核四种结果，并核验出境18个月的算例。本项为规则核验，未认定立法缺陷。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/584" target="_blank" rel="noopener">Issue #584</a></p>
+<h2 id="sec-43">借调期间的工伤保险责任（<a href="https://github.com/lean-cn-law/lean-cn-law/issues/590" target="_blank" rel="noopener">议题 #590</a>）</h2>
+<p>核对《工伤保险条例》第43条四款，锁定节录正文摘要。第3款模型分别核验借调期间、工伤事故伤害与单位间补偿约定，覆盖前提否定和待查分支。此项为规则核验，未新增缺陷或修法建议。</p>
     </article>
   </main>
 

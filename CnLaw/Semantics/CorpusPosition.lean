@@ -103,7 +103,7 @@ private theorem generatedWindow_unique {a b : DatedReference.ProvisionWindow}
     (hb : b ∈ DatedReference.Generated.provisionWindows) (hs : a.scope = b.scope) : a = b := by
   have checked : DatedReference.Generated.provisionWindows.all (fun a =>
       DatedReference.Generated.provisionWindows.all (fun b => a.scope != b.scope || a == b)) = true :=
-    by decide
+    by decide +kernel
   have hab := (List.all_eq_true.mp ((List.all_eq_true.mp checked) a ha)) b hb
   simpa [hs] using hab
 

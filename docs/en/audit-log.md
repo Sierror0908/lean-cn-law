@@ -275,3 +275,35 @@ An independent read-only review compared Arbitration Law Art. 47(1), Order No. 3
 Rule verification for the second paragraph of Section VI and the appendix of State Council Document Guo Fa [2005] No. 38. All 31 pairs in the original schedule were checked against a government reprint. The body and table have separate SHA-256 pins. The model verifies the whole-age range, positive divisors, missing facts, exact amounts and two worked examples. It adds no defect classification or amendment proposal. [Issue #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#employee-personal-account-pension-payment-months)
 
 The independent reviewer used exact fractions as a separate oracle and checked all 31 divisors, 93 amounts and six boundary cases with the Lean kernel. The initial review found two generated skeleton theorems missing from the audit list. Both are now registered.
+
+## Territorial jurisdiction in labor arbitration
+
+The independent read-only review for [issue #508](https://github.com/lean-cn-law/lean-cn-law/issues/508) checked Article 21 of the Labor Dispute Mediation and Arbitration Law and Article 8 of the Labor and Personnel Dispute Arbitration Case Handling Rules. It covered the separate Beijing and Shanghai filings, earliest acceptance, relocation, missing evidence, audit registration of all 13 theorems and bilingual mapping. The review found no substantive issues. The model compares acceptance times among workplace commissions and assumes lawful acceptance before relocation.
+
+## Enterprise annuity fund managers and conflicting roles
+
+The institutional checks under Articles 5–6 of the 2015 revision distinguish entity counts, prohibited overlaps and corporate trustee qualifications within one plan. Staff appointments, the appropriate number of investment managers and collective plan requirements need separate review.
+
+## Enterprise annuity fund account fees (Article 56)
+
+Independent initial review checked the version, both paragraphs, adjustment authority and scope exceptions against pages 1, 22, 23 and 32 of the ministry text. It covered seven theorems, their axiom audit entries, bilingual mappings and examples. The total ceiling assumes consolidated monthly charges per account and cannot replace individual checks. This is a rule verification.
+
+## Employee enterprise annuity deduction (#596)
+
+Checked Article 1 items 2–4 of [Cai Shui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html) for employee contributions to enterprise annuities. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean) covers the triple-wage cap, the 4% limit, whole-fen boundaries, zero payment, zero personal average and conservation of the contribution. This is a rule check.
+
+## The 15-day objection period for enterprise annuity plans
+
+[Issue #586](https://github.com/lean-cn-law/lean-cn-law/issues/586) checks Article 10 of the Enterprise Annuity Measures. Independent initial review covered the current text, competent recipients, resubmission after amendment and the bilingual examples. An additional universal theorem derives expiry from receipt. Objections on either day 14 or day 15 block effectiveness by silence for that filing. This rule check adds no defect classification.
+
+## Enterprise annuity make-up contributions under Article 16
+
+The independent review of [#592](https://github.com/lean-cn-law/lean-cn-law/issues/592) identified ambiguity about who may make up contributions. The revised mapping names both employer and employees and identifies cumulative totals and counting covered periods once as input conventions. The two caps are checked separately. Item 3 of [MOHRSS et al. Document No. 77 of 2025](https://rbj.jiyuan.gov.cn/14194/14380/20895/20898/t996022.html) refers make-up payments to the applicable rules.
+
+## Domestic work injury insurance during an overseas posting
+
+Checked the full text of Article 44 against the Ministry of Justice database. The proofs cover both domestic outcomes, exclusions, cases requiring review and the 18-month example. This is rule verification without a defect finding. [Issue #584](https://github.com/lean-cn-law/lean-cn-law/issues/584)
+
+## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
+
+All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.

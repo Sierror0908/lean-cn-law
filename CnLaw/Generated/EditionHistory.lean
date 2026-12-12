@@ -44,6 +44,7 @@ def versions : List Version := [
   ⟨"ecological_punitive_interp", "ecological_punitive_interp", "c08b96845875f2b417069feec124525dae9005f472412931c05aceee18bce633", 20260815, none⟩,
   ⟨"ecological_tort_interp", "ecological_tort_interp", "83a825a10a3574030d37295d97e0da71e4f6de586ffaeca7da09e5a67a5b223a", 20260815, none⟩,
   ⟨"employee_pension_decision", "employee_pension_decision", "5bdec477a7154195ccf2c3184946189b1a3079247fa6124a322d072f4e2c9e1b", 20051203, none⟩,
+  ⟨"enterprise_annuity_fund", "enterprise_annuity_fund", "2b76d1e67fff5426ecc94de4dbdb8a12b30397f78d652291924c33e81bea298a", 20150430, none⟩,
   ⟨"enterprise_annuity_measures", "enterprise_annuity_measures", "5aef772159c52fc9be30725616c6ddd8f9e4ca46db5a91dd8feb5be499cec99f", 20180201, none⟩,
   ⟨"enterprise_bankruptcy_law", "enterprise_bankruptcy_law", "1f33e8f164cb67787f6cde3f2912a32db50b60db7425ea087b74a4ea1214a485", 20070601, none⟩,
   ⟨"enterprise_pension_survivor_measures", "enterprise_pension_survivor_measures", "a160bc00e8def74916533f0f4be8da6f92e1016b937eaf2604d5a31ef485d42d", 20210901, none⟩,
@@ -75,6 +76,7 @@ def versions : List Version := [
   ⟨"pension_transfer_measures", "pension_transfer_measures", "e57e8fe39126927ec19951506bc14566cf63151857613f46271ff26bfdb3d26c", 20100101, none⟩,
   ⟨"pension_transfer_opinions", "pension_transfer_opinions", "71dd2d1e183a7c3ad87b125eb8ebfba044ea6dfed3298f338a715ad5f02e3746", 20100926, none⟩,
   ⟨"personal_injury_interp", "personal_injury_interp", "d376c3675ede926f496c6ff69a38c4f49c1b6b2dc912b5081b6ef992e0beb1da", 20220501, none⟩,
+  ⟨"personal_pension_measures", "personal_pension_measures", "75e7db53d86755a34e78d6ecee2c554dca9f7fea9bf6d526757fe0a1230aeb2d", 20221026, none⟩,
   ⟨"personal_pension_withdrawal_notice", "personal_pension_withdrawal_notice", "8259b1d2ddee86eaa0a0ff3fb004aa2f750c277187faeab31c5222a5353aca9a", 20250901, none⟩,
   ⟨"private_lending_interp", "private_lending_interp", "55572d29a91cbc092d11bc4183a7857fbe4187e1cebc3bab0871a4b04dd6bcdc", 20210101, none⟩,
   ⟨"property_service_interp", "property_service_interp", "f9a65c06dfeb9dd1d0cf95657a7c573787d667325c74add1bd6ba7e228b6c90d", 20210101, none⟩,
@@ -86,6 +88,7 @@ def versions : List Version := [
   ⟨"shanghai_enterprise_pension_notice", "shanghai_enterprise_pension_notice", "a14d6a97857d23a6f05310f3750f25408001aef473387b6537edc40d51eb6ef0", 20260816, some (20310816, .expired)⟩,
   ⟨"shanghai_resident_pension_implementation", "shanghai_resident_pension_implementation", "44cddf39f07f9b5a03f1c639e7737b578262e0ddfebe1c7307e2c1b8d356b791", 20240501, some (20290501, .expired)⟩,
   ⟨"shanghai_resident_pension_subsidy", "shanghai_resident_pension_subsidy", "527cf7c5fc213f573ab709dff2700518adca6b2ad1759a00d4d9862d5334f65e", 20240501, some (20290501, .expired)⟩,
+  ⟨"shenzhen_wage_payment", "shenzhen_wage_payment", "7156cf0f8175f09caf83e2daa83e45511df2df7941c597480c8c121fa7000fed", 20251205, none⟩,
   ⟨"social_insurance_fund_advance_measures", "social_insurance_fund_advance_measures", "ae6e24bacbdee72f6e56125c519718d2329c1d7cb549e873e29d81d7b81fbe0d", 20181214, none⟩,
   ⟨"social_insurance_law", "social_insurance_law", "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26", 20181229, none⟩,
   ⟨"social_insurance_law_implementation", "social_insurance_law_implementation", "d3e7d7ddc863ddfa22369f7b346391fc6ad8fd129311381de464d5aa98b67933", 20110701, none⟩,
@@ -97,7 +100,12 @@ def versions : List Version := [
   ⟨"women_workers_protection", "women_workers_protection", "7f576b888c1ff7594d547043c0e8a9a37baf5a4884ee60e9aa4333ce1ff07f34", 20120428, none⟩,
   ⟨"work_injury_admin_interp", "work_injury_admin_interp", "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84", 20140901, none⟩,
   ⟨"work_injury_regulation_article_17", "work_injury_regulation_article_17", "429ea1612e91e36ef1640ccafe7b6c4853ccb7cdda99d01c43abf32590cd87d3", 20110101, none⟩,
+  ⟨"work_injury_regulation_article_34", "work_injury_regulation_article_34", "17fbe576c631dfcc6f9c366bb83c3b6344a14dca25fa1c2413c4fc5359c2ebf3", 20110101, none⟩,
   ⟨"work_injury_regulation_article_35", "work_injury_regulation_article_35", "3c7e8c23e29633d1bac89b48a0173ff1a1c7221e3439a772f3a90ac51b6b4014", 20110101, none⟩,
+  ⟨"work_injury_regulation_article_43", "work_injury_regulation_article_43", "2906195785d9cad05380c9e2480c0c390453dcb2308ca29665bc3579ff5d48f4", 20110101, none⟩,
+  ⟨"work_injury_regulation_article_44", "work_injury_regulation_article_44", "894e97a9237cd149df74ae3e3f10712ec5912ea73b48c0796c52c0575297f370", 20110101, none⟩,
+  ⟨"work_injury_regulation_articles_26_28", "work_injury_regulation_articles_26_28", "e2e70fc6bcf7c62ada333fc06a0c2ec90c67362bfbed9c0b4a75443d0f3ff261", 20110101, none⟩,
+  ⟨"work_injury_regulation_articles_39_41", "work_injury_regulation_articles_39_41", "bd0117bd40c4a83569b4d096b867315a600ac153f6fd0b43c9c66d18ee235291", 20110101, none⟩,
   ⟨"work_time_wage_conversion_2025", "work_time_wage_conversion_2025", "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93", 20250101, none⟩]
 
 def events : List Event := [

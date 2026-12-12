@@ -1,3 +1,5 @@
+import CnLaw.Generated.CorpusDigests
+import CnLaw.Kernel.TextPosition
 import CnLaw.Generated.LaborDisputeInterp1
 import CnLaw.Generated.LaborDisputeInterp2
 import CnLaw.Generated.PublicInstitutionServiceReply
@@ -14,6 +16,58 @@ import CnLaw.Generated.WorkInjuryAdminInterp
 namespace CnLaw.Semantics.LaborDispute
 
 open CnLaw
+
+namespace WageIOU
+
+/- 法释〔2020〕26号第十五条（2021-01-01 施行）。
+限劳动者直接起诉追索欠薪。欠条是否为用人单位的工资欠条且用作证据、
+诉请涉及哪些劳动关系其他争议，均由外部核定。 -/
+theorem article15_source :
+    (TextPosition.ofPath? Generated.corpusDigest? Generated.LaborDisputeInterp1.sec_15
+      [1]).isSome = true := by decide
+
+inductive AdditionalDispute where
+  | confirmEmployment
+  | otherLaborDispute
+  deriving DecidableEq, Repr
+
+inductive Outcome where
+  | acceptAsOrdinaryCivilWageArrears
+  | outsideArticle15
+  deriving DecidableEq, Repr
+
+/-- 以正整数分记录追索额。条文本身没有金额门槛，未适用本条时不判断其他受理途径。 -/
+def route (_claimedFen : { n : Nat // 0 < n }) (usesEmployerWageIOU : Bool)
+    (additional : List AdditionalDispute) : Outcome :=
+  match usesEmployerWageIOU, additional with
+  | true, [] => .acceptAsOrdinaryCivilWageArrears
+  | _, _ => .outsideArticle15
+
+theorem accept_iff (amount evidence additional) :
+    route amount evidence additional = .acceptAsOrdinaryCivilWageArrears ↔
+      evidence = true ∧ additional = [] := by
+  cases evidence <;> cases additional <;> simp [route]
+
+theorem outside_iff (amount evidence additional) :
+    route amount evidence additional = .outsideArticle15 ↔
+      evidence = false ∨ additional ≠ [] := by
+  cases evidence <;> cases additional <;> simp [route]
+
+theorem confirmation_excludes (amount evidence additional)
+    (h : AdditionalDispute.confirmEmployment ∈ additional) :
+    route amount evidence additional = .outsideArticle15 := by
+  apply (outside_iff ..).mpr
+  exact Or.inr (List.ne_nil_of_mem h)
+
+theorem amount_independent (a b evidence additional) :
+    route a evidence additional = route b evidence additional := rfl
+
+theorem wage_iou_examples :
+    route ⟨2_000_000, by decide⟩ true [] = .acceptAsOrdinaryCivilWageArrears ∧
+    route ⟨2_000_000, by decide⟩ true [.confirmEmployment] = .outsideArticle15 ∧
+    route ⟨2_000_000, by decide⟩ false [] = .outsideArticle15 := by decide
+
+end WageIOU
 
 /-- 仅作规范快照的有效状态；`day` 是有效日历日期的 YYYYMMDD 表示，
 不是案件发生日、受理日或裁判日的选择器。2021-01-01 施行前返回 `none`
