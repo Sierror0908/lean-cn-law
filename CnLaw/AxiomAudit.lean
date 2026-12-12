@@ -3379,3 +3379,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Enterprise Bankruptcy Law, Arts. 100, 101 and 106.
+#print axioms CnLaw.Semantics.BankruptcyComposition.outside_iff
+#print axioms CnLaw.Semantics.BankruptcyComposition.barred_iff
+#print axioms CnLaw.Semantics.BankruptcyComposition.rights_preserved
+#print axioms CnLaw.Semantics.BankruptcyComposition.completed_terms
+#print axioms CnLaw.Semantics.BankruptcyComposition.split_exact
+#print axioms CnLaw.Semantics.BankruptcyComposition.equivalent_terms

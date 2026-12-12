@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Unfiled claims in composition ([issue #1155](https://github.com/lean-cn-law/lean-cn-law/issues/1155))
+
+Checked Enterprise Bankruptcy Law Arts. 100–106 and Art. 24 of the SPC Civil Code Security Interpretation. The CNY 100 example separates the bar during performance from the CNY 40 claim and CNY 60 release upon completion. Six theorems cover scope, timing, exact amounts and existing third-party rights.

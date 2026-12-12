@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does an unfiled claim return to face value after composition?
+
+Assume a creditor held an unsecured claim for CNY 100 when the court accepted the bankruptcy application. Filing was required but omitted, and the creditor has received nothing. Under a court-recognized composition providing for 40% payment, the creditor cannot exercise the claim against the debtor during performance. Once performance is complete, the creditor may claim CNY 40 on the agreed terms. The debtor is released from the remaining CNY 60. See [Enterprise Bankruptcy Law, Arts. 100, 101 and 106](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted 27 August 2006, effective 1 June 2007).
+
+The composition itself leaves existing rights against guarantors and other jointly and severally liable debtors intact. This does not permit double recovery. Under [SPC Civil Code Security Interpretation, Art. 24](https://www.court.gov.cn/fabu/xiangqing/282721.html) (effective 1 January 2021), a creditor who knew or should have known of the bankruptcy and neither filed nor notified the security provider may have prevented advance recourse. In that case the provider is discharged to the extent recoverable in bankruptcy, unless its own fault caused the failure to seek recourse. The model takes these independent limits as given.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

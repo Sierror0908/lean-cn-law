@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 《企业破产法》第100、101、106条与和解漏报债权
+
+`CnLaw/Semantics/BankruptcyComposition.lean` 限单笔尚未受偿、按比例清偿的债权，其他清偿条件另行判断。仅核验规则，不作漏洞定性。
+
+- 第100条第1至3款。`outside_iff` 刻画全部排除条件，包括受理时不具备无财产担保债权、已依法申报或无需申报、未经法院裁定认可，以及第103至105条的无效、终止执行和自行协议。原额或分母为零、清偿比例超过一也不进入模型。`barred_iff` 刻画执行期间的行权限制。
+- 第101条。`rights_preserved` 证明两个阶段均保留对保证人和其他连带债务人的两项既有权利范围。输入已考虑民法典担保制度解释第24条等独立抗辩。
+- 第100条第3款、第102及106条。`completed_terms`、`split_exact`、`equivalent_terms` 核验原额 A 分、约定清偿比例 n/d 的情形。执行完毕后可依约主张 A × n/d 分，免责 A × (d − n)/d 分，两项之和恰为原额，不取整。清偿比例为零时可主张额为零，仅在 100% 时等于原额。等值比例给出等值请求额。
+
 ## 三类丧葬补助金的择一领取
 
 [《社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 `corpus/social_insurance_law.md` 和 `CnLaw.Semantics.FuneralAllowanceChoice`。`article_pinned` 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。
