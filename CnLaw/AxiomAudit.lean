@@ -3000,3 +3000,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Administrative Penalty Law, Articles 22–25.
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.ordinary_power_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.department_rule_limit
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.transfer_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.dispute_routes
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.insert_incompetent
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.no_authority
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.single_authority
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.duplicate_rejected
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.no_filing
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.leads_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.first_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.tied_earliest
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.filing_example
+#print axioms CnLaw.Semantics.AdministrativePenaltyJurisdiction.tie_example
