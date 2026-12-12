@@ -6,7 +6,7 @@ import CnLawNational.S.Administrative.S012
 /-!
 # CnLawNational.N.Administrative.S012 — 中国人民解放军军官军衔条例（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：64 款规范节点，共 77 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：65 款规范节点，共 78 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Administrative.S012
@@ -76,14 +76,32 @@ def i_60 : Item := ⟨⟨CnLawNational.S.Administrative.S012.s_31, "1", some 0�
 def i_61 : Item := ⟨⟨CnLawNational.S.Administrative.S012.s_32, "1", some 0⟩, [⟨.power, "国务院和中央军事委员会", "规定士兵军衔制度", [], [], "", "", "", [], "士兵军衔制度，由国务院和中央军事委员会规定。"⟩], true⟩
 def i_62 : Item := ⟨⟨CnLawNational.S.Administrative.S012.s_33, "1", some 0⟩, [⟨.power, "国务院和中央军事委员会", "规定中国人民武装警察部队实行警衔制度的具体办法", ["中国人民武装警察部队实行警衔制度"], [], "", "", "", [], "中国人民武装警察部队实行警衔制度，具体办法由国务院和中央军事委员会规定。"⟩], true⟩
 def i_63 : Item := ⟨⟨CnLawNational.S.Administrative.S012.s_34, "1", some 0⟩, [⟨.procedure, "人民解放军总参谋部、总政治部", "根据本条例制定实施办法，报中央军事委员会批准后施行", [], [], "", "", "", [], "人民解放军总参谋部、总政治部根据本条例制定实施办法，报中央军事委员会批准后施行。"⟩], true⟩
+def i_64 : Item := ⟨⟨CnLawNational.S.Administrative.S012.s_35, "1", some 0⟩, [⟨.effect, "本条例", "自公布之日起施行", [], [], "自公布之日起", "", "", [], "本条例自公布之日起施行。"⟩], true⟩
 
-def items : List Item :=
+def items_chunk_0 : List Item :=
   [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58, i_59, i_60, i_61, i_62, i_63]
 
-theorem item_count : items.length = 64 := by decide
+def items_chunk_1 : List Item :=
+  [i_64]
 
-theorem norm_count : normCount items = 77 := by decide
+def items : List Item := items_chunk_0 ++ items_chunk_1
 
-theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by decide
+theorem item_count : items.length = 65 := by
+  unfold items
+  have h0 : items_chunk_0.length = 64 := by decide
+  have h1 : items_chunk_1.length = 1 := by decide
+  simp only [List.length_append, h0, h1]
+
+theorem norm_count : normCount items = 78 := by
+  unfold items
+  have h0 : normCount items_chunk_0 = 77 := by decide
+  have h1 : normCount items_chunk_1 = 1 := by decide
+  simp only [normCount_append, h0, h1]
+
+theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by
+  unfold items
+  have h0 : items_chunk_0.all (fun it => it.loc.valid) = true := by decide
+  have h1 : items_chunk_1.all (fun it => it.loc.valid) = true := by decide
+  simp only [allValid_append, h0, h1, Bool.and_self]
 
 end CnLawNational.N.Administrative.S012
