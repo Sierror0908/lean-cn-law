@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does a lower security deposit balance defeat priority?
+
+A debtor opens a dedicated account to secure performance. The creditor retains actual control. With 80 yuan of secured debt outstanding, the balance falls from 100 to 50 yuan. Under [Article 70 of the SPC security interpretation](https://www.court.gov.cn/zixun/xiangqing/282721.html) (effective 1 January 2021), fluctuation alone cannot defeat priority. The two coverage limits are 80 and 50 yuan respectively. A zero balance leaves nothing to pay at that time. A deposit made for a non-security purpose gives no priority under this article. Other statutory or contractual claims remain open.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

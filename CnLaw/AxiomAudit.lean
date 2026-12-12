@@ -3379,3 +3379,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Security Interpretation Art. 70 (1)–(3)
+#print axioms CnLaw.Semantics.SecurityDeposit.sources_exist
+#print axioms CnLaw.Semantics.SecurityDeposit.pending_iff
+#print axioms CnLaw.Semantics.SecurityDeposit.supported_iff
+#print axioms CnLaw.Semantics.SecurityDeposit.denied_iff
+#print axioms CnLaw.Semantics.SecurityDeposit.subaccount_same
+#print axioms CnLaw.Semantics.SecurityDeposit.fluctuation_iff
+#print axioms CnLaw.Semantics.SecurityDeposit.every_period
+#print axioms CnLaw.Semantics.SecurityDeposit.within_cap_iff
+#print axioms CnLaw.Semantics.SecurityDeposit.cap_drop_iff

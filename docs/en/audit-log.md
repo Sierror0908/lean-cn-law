@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Fluctuating security deposits ([issue #1136](https://github.com/lean-cn-law/lean-cn-law/issues/1136))
+
+Review of all three paragraphs of Article 70 of the SPC security interpretation clarified that the creditor exercises actual control and distinguished both routes from the fluctuation-only objection. The example converts yuan to fen. A zero cap describes current coverage and leaves survival of rights after repayment open.

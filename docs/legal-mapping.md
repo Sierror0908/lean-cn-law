@@ -528,6 +528,16 @@
 
 <!-- phase:v0.3 -->
 
+## 保证金账户的优先受偿与余额浮动
+
+[《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号，2021 年 1 月 1 日起施行）第七十条对应 `corpus/civil_code_security_interp.md` 和 `CnLaw.Semantics.SecurityDeposit`。`sources_exist` 核对三款位置。假定债权人已主张就账户内款项优先受偿。事实不全时传入 `none`，由 `assess` 返回待核。
+
+- 第一款要求担保债务履行的目的。债务人或第三人设立专门保证金账户，须由债权人实际控制。另一条路径是将自己的资金存入债权人设立的保证金账户，模型不再另加控制条件（`supported_iff`）。仅以款项浮动否认优先权的异议，在符合条件且债权人实际控制时不获支持。未命中该判断不代表异议成立（`fluctuation_iff`）。
+- 第二款对银行账户下设立的保证金分户参照适用，计算只取该分户余额（`subaccount_same`）。
+- 第三款排除非担保用途或不合前两款的情形，保留依法或依约另行主张权利的空间（`denied_iff`）。
+
+设户、入款、用途和控制事实固定时，各期的第七十条条件匹配结果不变（`every_period`）。此处的 `supported` 不判断债务清偿后权利是否存续。以分为单位，余额与担保范围内未偿额的较小值是模型的单期上限。任一为零，上限即为零。未偿额固定时，上限下降当且仅当新余额低于原余额且低于未偿额（`within_cap_iff`、`cap_drop_iff`）。这是算术约束，条文未给出分配公式。各期上限不能累加，模型不裁定实付额、竞合顺位或控制事实。
+
 ## 三类丧葬补助金的择一领取
 
 [《社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 `corpus/social_insurance_law.md` 和 `CnLaw.Semantics.FuneralAllowanceChoice`。`article_pinned` 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。

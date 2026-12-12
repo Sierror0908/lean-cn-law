@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Priority over fluctuating security deposits
+
+[Article 70 of the SPC Interpretation on the Civil Code’s security system](https://www.court.gov.cn/zixun/xiangqing/282721.html) (Fa Shi [2020] No. 28, effective 1 January 2021) maps to `corpus/civil_code_security_interp.md` and `CnLaw.Semantics.SecurityDeposit`. The theorem `sources_exist` checks all three paragraph positions. The creditor has already claimed priority over the funds. For incomplete facts, pass `none` to `assess` for a pending result.
+
+- Paragraph 1 requires a purpose of securing performance. A dedicated deposit account opened by the debtor or a third party requires the creditor’s actual control. Alternatively, the debtor or third party deposits its own funds into a security deposit account opened by the creditor. The model adds no separate control requirement to that route (`supported_iff`). For an eligible creditor with actual control, fluctuation alone cannot defeat priority. Outside this test the model draws no inference that the objection succeeds (`fluctuation_iff`).
+- Paragraph 2 applies the same rules by reference to a security deposit subaccount under a bank account. Use only its own balance (`subaccount_same`).
+- Paragraph 3 denies this priority for a non-security purpose or failure to meet the preceding conditions. Other statutory or contractual claims remain open (`denied_iff`).
+
+With account setup, deposit, purpose and control facts fixed, the Article 70 test gives the same result at each observation (`every_period`). The `supported` outcome leaves open whether rights survive repayment. The model caps coverage in fen at the lesser of the balance and outstanding secured debt. Either can reduce the cap to zero. At fixed debt the cap falls exactly when the new balance is below both the old balance and the debt (`within_cap_iff`, `cap_drop_iff`). This arithmetic bound is a modeling assumption. Article 70 supplies no allocation formula. Caps cannot be summed across dates. Actual payment, competing claims and evidence of control are outside scope.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.
