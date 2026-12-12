@@ -3379,3 +3379,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Administrative Reconsideration Law, Art. 71
+#print axioms CnLaw.Semantics.ReconsiderationAgreement.liability_iff
+#print axioms CnLaw.Semantics.ReconsiderationAgreement.compensation_iff
+#print axioms CnLaw.Semantics.ReconsiderationAgreement.unpaid_iff
+#print axioms CnLaw.Semantics.ReconsiderationAgreement.paid_iff
+#print axioms CnLaw.Semantics.ReconsiderationAgreement.noTrigger_iff
+#print axioms CnLaw.Semantics.ReconsiderationAgreement.paid_noTrigger_iff
+#print axioms CnLaw.Semantics.ReconsiderationAgreement.pending_iff
+#print axioms CnLaw.Semantics.ReconsiderationAgreement.payment_matters_iff

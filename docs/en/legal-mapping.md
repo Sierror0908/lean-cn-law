@@ -2272,3 +2272,19 @@ Corpus source: `corpus/civil_code_contracts.md` (Art. 591; actual location line 
 | Art. 591(2): reasonable mitigation costs borne by the breaching party, `Option Nat` fallback, and breacher-burden conservation | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **Scope boundaries:** The determination of what counts as appropriate measures, the proof and finding of causation between the omission and the expansion, the factual fixing of loss and expansion amounts, and the reasonableness and amount of mitigation costs remain external factual determinations not modeled here. Division of labor with the same-batch `UnforeseeableDamagesCap` (Art. 584 foreseeability cap): Art. 584 sets the ceiling of the breaching party's liability, and this module performs the mitigation split within that ceiling; the two are sequential and do not overlap. Division of labor with the existing `ContractTermination` (Arts. 563-566): termination-right formation and consequences are modeled elsewhere, while this module presupposes that a breach has occurred and does not model termination. Art. 592 (both parties in breach / victim fault) is likewise outside this module. Amounts are in fen; dates are natural-day ordinals; Art. 591 contains no period rule, the period convention follows `CivilTimeLimits.lean` (Art. 201 next-day start, closed interval), and the Arts. 200-204 end-day rules are parameterized there as a `Calendar` input with no overlap here.
+
+## Reconsideration of modification or termination of an administrative agreement (ReconsiderationAgreement)
+
+[Administrative Reconsideration Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html), revised 1 September 2023 and effective 1 January 2024, Article 71 paragraphs 1 and 2, corresponds to national library S036 entries `i_127` and `i_128`. The agreement and scope of reconsideration are established externally. The same function `review` covers a single modification or termination by the respondent.
+
+| External findings | Result and theorem |
+|---|---|
+| Unlawful act, regardless of payment | Impose liability under paragraph 1, leaving the remedy open (`liability_iff`) |
+| Lawful act, compensation legally due but unpaid | Order the respondent to provide reasonable compensation according to law under paragraph 2 (`unpaid_iff`) |
+| Lawful act, payment fails statutory requirements or is unreasonable | Same order. Either finding suffices even if the other remains open (`paid_iff`, `compensation_iff`) |
+| Lawful act, no payment and none due, or lawful and reasonable payment | No trigger on this ground (`noTrigger_iff`, `paid_noTrigger_iff`) |
+| Lawfulness unresolved, or lawful act with unresolved grounds for compensation | Withhold judgment in the model (`pending_iff`) |
+
+`Payment.defect` uses the kernel's `FactStatus`. A wholly unknown payment history remains unresolved. By `payment_matters_iff`, two payment histories can yield different outcomes exactly when lawfulness is established. Neither a pending assessment nor lack of a trigger implies dismissal.
+
+The [Implementing Regulations of the Administrative Reconsideration Law](https://www.beijing.gov.cn/zhengce/gwywj/202611/t20261117_4949299.html) (revised by State Council Order No. 836, effective 1 July 2026) list agreement types in Article 10. Article 62 items 2–5 distinguish performance, revoking the act of modification or termination or declaring it unlawful, revoking or terminating the agreement itself, and remedial measures, damages or reasonable compensation. The model leaves open continued performance, remedial measures, damages and other forms of liability under paragraph 1. It selects no combination or amount. Separate formation or performance disputes require separate review. No defect is registered.

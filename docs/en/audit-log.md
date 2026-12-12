@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Modification and termination of administrative agreements ([issue #1110](https://github.com/lean-cn-law/lean-cn-law/issues/1110))
+
+Checked both paragraphs of Article 71 of the Administrative Reconsideration Law alongside Articles 10 and 62 of its Implementing Regulations. The model separates liability for unlawful acts, compensation review for lawful acts and unresolved external findings. No defect or amendment proposal was added.
