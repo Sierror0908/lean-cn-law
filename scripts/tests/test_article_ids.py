@@ -35,6 +35,17 @@ class ArticleIdTests(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return {a.article_no: a for a in parse_single_markdown(law_id, path, path.name)}
 
+    def test_shanghai_resident_pension_captions_are_not_paragraphs(self):
+        law_id = "shanghai_resident_pension_measures"
+        path = ROOT / "corpus" / f"{law_id}.md"
+        law = {a.article_no: a for a in parse_single_markdown(law_id, path, path.name)}
+        self.assertEqual(len(law), 28)
+        self.assertEqual([p.line_no for p in law[16].paragraphs], [93, 95, 97])
+        self.assertEqual(len(law[20].paragraphs[0].items), 3)
+        self.assertEqual([p.line_no for p in law[28].paragraphs], [179])
+        with self.assertRaisesRegex(ValueError, "missing article caption"):
+            self.parse("第一条 （条名）正文。", law_id)
+
     def test_inserted_headings_and_named_paragraph_references(self):
         law = self.parse(
             "第十七条 基本条。\n## 第十七条之一\n增设条第一款。\n增设条第二款。\n"

@@ -332,6 +332,13 @@ def parse_single_markdown(
                 articles.append(cur_art)
 
             first_body = heading_stripped if enumerated else (m["body"] or "").strip()
+            # The Measures print a parenthesized caption on every article heading.
+            caption = law_id == "shanghai_resident_pension_measures"
+            header = m["label"] + "、" if enumerated else m["label"]
+            if caption:
+                if not re.fullmatch(r"（[^（）]+）", first_body):
+                    raise ValueError(f"{law_id}: missing article caption at line {line_no}")
+                header, first_body = heading_stripped, ""
             paras: List[Paragraph] = []
             cur_para = None
             if first_body:
@@ -340,7 +347,7 @@ def parse_single_markdown(
             cur_art = Article(
                 law_id=law_id,
                 article_no=art_no,
-                header_raw=m["label"] + "、" if enumerated else m["label"],
+                header_raw=header,
                 paragraphs=paras,
                 open_texture=[],
                 source_file=rel_source,
@@ -434,7 +441,7 @@ def parse_unnumbered_sections(
     """Keep explicit 一、二、 blocks without fabricating an official article number.
 
     Notices can span multiple prose blocks and optional （一） items per section.
-    Trailing issuer + date lines (when both match) are omitted from section text.
+    Trailing issuer(s) + date lines (when both match) are omitted from section text.
     """
     lines = path.read_text(encoding="utf-8").splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
@@ -447,13 +454,17 @@ def parse_unnumbered_sections(
         and re.fullmatch(r"[0-9]{4}年[0-9]{1,2}月[0-9]{1,2}日", body[-1][1])
         and re.fullmatch(r"[\u4e00-\u9fff]+", body[-2][1])
     ):
-        body = body[:-2]
+        # The Beijing notice prints its two issuing authorities on separate lines.
+        joint = [line for _, line in body[-3:-1]] == ["北京市人力资源和社会保障局", "北京市财政局"]
+        body = body[:-3] if joint else body[:-2]
     paras: List[Paragraph] = []
     for i, line in body:
         m = re.match(r"^([一二三四五六七八九十]+)、", line)
         if m:
             number = parse_cn_numeral(m.group(1))
-            if number != len(paras) + 1:
+            # The pinned 2018 tax notice is a Part IV excerpt. Keep its original path.
+            first = 4 if law_id == "iit_transition_notice" else 1
+            if number != first + len(paras):
                 raise ValueError(f"Nonconsecutive document section in {path}:{i}")
             paras.append(Paragraph(number, line, line_no=i))
         elif paras:
@@ -619,6 +630,7 @@ SELF_SCOPE_MAP = {
     "labor_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
+    "collective_contract_rules": "本规定",
     "labor_dispatch_interim_rules": "本规定",
     "labor_arbitration_law": "本法",
     "migrant_worker_wage_payment_regulation": "本条例",
@@ -652,6 +664,7 @@ CROSS_STATUTE_PREFIXES = {
     "劳动法": "labor_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
+    "集体合同规定": "collective_contract_rules",
     "劳务派遣暂行规定": "labor_dispatch_interim_rules",
     "劳动争议调解仲裁法": "labor_arbitration_law",
     "调解仲裁法": "labor_arbitration_law",

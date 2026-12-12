@@ -221,6 +221,20 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "work_injury_regulation_article_43",
+      "title_zh": "工伤保险条例（第四十三条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 4,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "income_tax_impl",
       "title_zh": "中华人民共和国个人所得税法实施条例",
       "norm_level": "adminRegulation",
@@ -424,6 +438,23 @@
       "open_texture_breakdown": {
         "reasonableScope": 2,
         "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "enterprise_annuity_fund",
+      "title_zh": "企业年金基金管理办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 88,
+      "paragraphs": 115,
+      "items": 133,
+      "open_texture_articles": 27,
+      "open_texture_breakdown": {
+        "discretionaryMay": 11,
+        "fairnessOrGoodFaith": 2,
+        "indeterminateStandard": 9,
+        "reasonableScope": 7
       },
       "parenthesis_issues": 0
     },
@@ -1329,6 +1360,18 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "work_injury_regulation_article_34",
+      "title_zh": "工伤保险条例（第三十四条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
       "id": "work_injury_regulation_article_35",
       "title_zh": "工伤保险条例（第三十五条节录）",
       "norm_level": "adminRegulation",
@@ -1431,18 +1474,509 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "personal_pension_measures",
+      "title_zh": "个人养老金实施办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 51,
+      "paragraphs": 65,
+      "items": 15,
+      "open_texture_articles": 16,
+      "open_texture_breakdown": {
+        "discretionaryMay": 9,
+        "indeterminateStandard": 2,
+        "reasonableScope": 6,
+        "fairnessOrGoodFaith": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_regulation_articles_39_41",
+      "title_zh": "工伤保险条例（第三十九条至第四十一条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 3,
+      "paragraphs": 5,
+      "items": 3,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_regulation_articles_26_28",
+      "title_zh": "工伤保险条例（第二十六条至第二十八条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 3,
+      "paragraphs": 3,
+      "items": 0,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_regulation_article_44",
+      "title_zh": "工伤保险条例（第四十四条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "shenzhen_wage_payment",
+      "title_zh": "深圳市员工工资支付条例",
+      "norm_level": "localRegulation",
+      "china_law_path": "",
+      "articles": 60,
+      "paragraphs": 81,
+      "items": 41,
+      "open_texture_articles": 18,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "reasonableScope": 1,
+        "discretionaryMay": 16,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "social_insurance_administration_article_46",
+      "title_zh": "社会保险经办条例（第四十六条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "personal_pension_tax_notice",
+      "title_zh": "财政部 税务总局关于在全国范围实施个人养老金个人所得税优惠政策的公告（第一部分节录）",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "labor_inspection_regulation_article_20",
+      "title_zh": "劳动保障监察条例（第二十条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "beijing_social_insurance_bases_2026",
+      "title_zh": "北京市人力资源和社会保障局等单位发布关于2026年度各项社会保险缴费工资基数上下限的通告",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 0,
+      "unnumbered_sections": 1,
+      "paragraphs": 4,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_unnumbered_sections": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "child_labor_prohibition",
+      "title_zh": "禁止使用童工规定",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 14,
+      "paragraphs": 23,
+      "items": 3,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "severityThreshold": 1,
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "beijing_pension_adjustment_2025",
+      "title_zh": "关于2025年调整本市退休人员基本养老金的通知",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 0,
+      "unnumbered_sections": 1,
+      "paragraphs": 4,
+      "items": 10,
+      "open_texture_articles": 0,
+      "open_texture_unnumbered_sections": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "heat_prevention_measures",
+      "title_zh": "防暑降温措施管理办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 25,
+      "paragraphs": 33,
+      "items": 9,
+      "open_texture_articles": 7,
+      "open_texture_breakdown": {
+        "reasonableScope": 5,
+        "severityThreshold": 1,
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "older_unemployed_pension_notice",
+      "title_zh": "人力资源社会保障部 财政部 国家税务总局关于大龄领取失业保险金人员参加企业职工基本养老保险有关问题的通知",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 6,
+      "paragraphs": 8,
+      "items": 0,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "reasonableScope": 2,
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "social_insurance_administration_article_18",
+      "title_zh": "社会保险经办条例（第十八条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "foreign_worker_insurance",
+      "title_zh": "在中国境内就业的外国人参加社会保险暂行办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 12,
+      "paragraphs": 18,
+      "items": 0,
+      "open_texture_articles": 5,
+      "open_texture_breakdown": {
+        "reasonableScope": 1,
+        "discretionaryMay": 4
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_regulation_article_37",
+      "title_zh": "工伤保险条例（第三十七条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 2,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_regulation_article_64",
+      "title_zh": "工伤保险条例（第六十四条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "wage_payment",
+      "title_zh": "工资支付暂行规定",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 20,
+      "paragraphs": 27,
+      "items": 10,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "collective_contract_rules",
+      "title_zh": "集体合同规定",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 57,
+      "paragraphs": 71,
+      "items": 94,
+      "open_texture_articles": 16,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "discretionaryMay": 12,
+        "reasonableScope": 3,
+        "severityThreshold": 1,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "social_insurance_handling_article_26",
+      "title_zh": "社会保险经办条例（第二十六条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "iit_transition_notice",
+      "title_zh": "财政部 税务总局关于个人所得税法修改后有关优惠政策衔接问题的通知（第四部分节录）",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 0,
+      "unnumbered_sections": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_unnumbered_sections": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "social_insurance_handling_article_20",
+      "title_zh": "社会保险经办条例（第二十条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 3,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "social_insurance_handling_article_55",
+      "title_zh": "社会保险经办条例（第五十五条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "social_insurance_administration_article_24",
+      "title_zh": "社会保险经办条例（第二十四条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 3,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "medical_security_fund_regulation",
+      "title_zh": "医疗保障基金使用监督管理条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 50,
+      "paragraphs": 74,
+      "items": 31,
+      "open_texture_articles": 14,
+      "open_texture_breakdown": {
+        "reasonableScope": 7,
+        "discretionaryMay": 7
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "shanghai_resident_pension_measures",
+      "title_zh": "上海市城乡居民基本养老保险办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 28,
+      "paragraphs": 48,
+      "items": 3,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "discretionaryMay": 8,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "public_institution_personnel",
+      "title_zh": "事业单位人事管理条例（第十二条、第十三条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 2,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "public_institution_personnel_article_14",
+      "title_zh": "事业单位人事管理条例（第十四条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "construction_wage_guarantee",
+      "title_zh": "工程建设领域农民工工资保证金规定",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 29,
+      "paragraphs": 52,
+      "items": 2,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "discretionaryMay": 4,
+        "reasonableScope": 5,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "public_institution_absence",
+      "title_zh": "事业单位人事管理条例（第十五条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "public_institution_article_16",
+      "title_zh": "事业单位人事管理条例（第十六条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "labor_inspection_regulation_article_17",
+      "title_zh": "劳动保障监察条例（第十七条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "illegal_employment_compensation",
+      "title_zh": "非法用工单位伤亡人员一次性赔偿办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 9,
+      "paragraphs": 13,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "social_insurance_administration_article_31",
+      "title_zh": "社会保险经办条例（第三十一条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "pension_fund_investment",
+      "title_zh": "基本养老保险基金投资管理办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 72,
+      "paragraphs": 85,
+      "items": 79,
+      "open_texture_articles": 17,
+      "open_texture_breakdown": {
+        "indeterminateStandard": 3,
+        "reasonableScope": 8,
+        "severityThreshold": 4,
+        "fairnessOrGoodFaith": 2,
+        "discretionaryMay": 2,
+        "publicOrderGoodMorals": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
-    "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
-    "open_texture_articles": 1498,
+    "corpora_count": 128,
+    "articles": 4841,
+    "unnumbered_sections": 10,
+    "paragraphs": 7313,
+    "items": 2538,
+    "open_texture_articles": 1655,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1163,
-    "in_scope_resolved_refs": 1163,
+    "resolved_refs": 1199,
+    "in_scope_resolved_refs": 1199,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

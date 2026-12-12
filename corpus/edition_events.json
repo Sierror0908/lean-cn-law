@@ -435,5 +435,45 @@
     ],
     "new_editions": [],
     "changes": []
+  },
+  {
+    "event_id": "older_unemployed_pension_notice_expiry",
+    "kind": "expiry",
+    "decided": "2024-10-26",
+    "effective": "2040-01-01",
+    "source_url": "https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html",
+    "authority_position": [
+      "older_unemployed_pension_notice",
+      6,
+      0,
+      [
+        3
+      ]
+    ],
+    "old_editions": [
+      "older_unemployed_pension_notice"
+    ],
+    "new_editions": [],
+    "changes": []
+  },
+  {
+    "event_id": "shanghai_resident_pension_measures_2029_expiry",
+    "kind": "expiry",
+    "decided": "2023-12-30",
+    "effective": "2029-05-01",
+    "source_url": "https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html",
+    "authority_position": [
+      "shanghai_resident_pension_measures",
+      28,
+      0,
+      [
+        1
+      ]
+    ],
+    "old_editions": [
+      "shanghai_resident_pension_measures"
+    ],
+    "new_editions": [],
+    "changes": []
   }
 ]

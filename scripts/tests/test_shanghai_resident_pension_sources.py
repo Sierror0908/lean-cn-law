@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 from norm_sources import CorpusIndex, Position, Rejection
-from parsers import child_paths, parse_unnumbered_notice, parse_unnumbered_reply
+from parsers import child_paths, parse_single_markdown, parse_unnumbered_notice, parse_unnumbered_reply
 
 
 class ShanghaiResidentPensionSourceTests(unittest.TestCase):
@@ -15,6 +15,29 @@ class ShanghaiResidentPensionSourceTests(unittest.TestCase):
     def position(self, name, path):
         corpus = "shanghai_resident_pension_" + name
         return Position(corpus, self.index.meta[corpus]["sha256"], 0, 0, path)
+
+    def test_measures_captions_and_window(self):
+        corpus = "shanghai_resident_pension_measures"
+        articles = self.index.parsed[corpus]
+        self.assertEqual(list(articles), list(range(1, 29)))
+        self.assertEqual(articles[18].header_raw, "第十八条 （制度内转移接续）")
+        self.assertEqual(len(articles[18].paragraphs), 2)
+        for number, quote in (
+            (1, "可以在迁入地申请转移养老保险关系，一次性转移个人账户全部储存额"),
+            (2, "已经按照规定领取城乡居民养老保险待遇的，无论户籍是否迁移，其养老保险关系不转移。"),
+        ):
+            pos = Position(corpus, self.index.meta[corpus]["sha256"], 18, 0, (number,))
+            for day in (20240501, 20290430):
+                self.index.check_quote(pos, quote, day)
+            for day, error in ((20240430, "not_yet_effective"), (20290501, "no_longer_effective")):
+                with self.assertRaisesRegex(Rejection, error):
+                    self.index.evidence(pos, day, "source")
+
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / "missing.md"
+            p.write_text("<!-- INFO END -->\n\n第一条 正文。\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "missing article caption"):
+                parse_single_markdown(corpus, p, p.name)
 
     def test_sections_and_items_are_not_numbered_articles(self):
         for name, count in (("implementation", 13), ("subsidy", 3)):
@@ -33,8 +56,19 @@ class ShanghaiResidentPensionSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(Rejection, "missing_path"):
             self.index.locate(self.position("implementation", (4, 6)), "source")
 
+    def test_interest_and_rounding_share_the_same_item(self):
+        pos = self.position("implementation", (6, 3))
+        self.index.check_quote(
+            pos,
+            "（三）个人账户储存额按国家规定计息，具体记账利率每年由市人力资源社会保障局会同市财政局制定。"
+            "\n\n个人账户储存额按照自然年度计息；参保人员当年缴纳的养老保险费从记入个人账户的次月起开始计息；"
+            "个人账户储存额存满全年的，根据个人账户记账利率计算年利息；未存满全年的，"
+            "根据实际存续的月份数乘以个人账户记账利率的十二分之一计算利息。个人账户储存额计算利息后见分进角。",
+            20261212,
+        )
+
     def test_two_notices_use_the_same_inclusive_last_day(self):
-        for name, path in (("implementation", (4, 5)), ("subsidy", (1,))):
+        for name, path in (("implementation", (4, 5)), ("implementation", (6, 3)), ("subsidy", (1,))):
             pos = self.position(name, path)
             for day in (20240501, 20290430):
                 self.assertEqual(self.index.evidence(pos, day, "source"), "edition")

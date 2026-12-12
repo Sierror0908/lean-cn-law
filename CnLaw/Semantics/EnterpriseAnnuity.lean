@@ -1,14 +1,81 @@
 import Init.Omega
 
 /-!
-# 企业年金权益归属与换岗账户处理
+# 企业年金方案生效、权益归属与换岗账户处理
 
-人力资源社会保障部、财政部令第36号（2018年2月1日起施行）第19—22条。
+人力资源社会保障部、财政部令第36号（2018年2月1日起施行）第10条、第19—22条。
+第10条核验本次报送的无异议生效路径。以下归属与换岗规则另行适用。
 输入是已核定的企业年金方案、本企业工龄、归属事由和账户事实。
 本模型计算归属及法定账户去向，不裁定解除原因，不执行转账或待遇领取。
 -/
 
 namespace CnLaw.Semantics.EnterpriseAnnuity
+
+/-- One submitted text under Articles 9–11. Times are assessed statutory day boundaries,
+not calendar dates. Receipt means receipt by the competent authority (offset zero).
+The first objection is relative to that receipt, including an immediate objection.
+Its absence means confirmed silence through the observation, not missing evidence. -/
+structure Filing where
+  submitted : Nat
+  received : Option Nat
+  firstObjectionOffset : Option Nat
+
+/-- End of the fifteenth day. Reject an absent receipt or an impossible chronology. -/
+def objectionDeadline (f : Filing) : Option Nat := do
+  let r ← f.received
+  if f.submitted ≤ r then some (r + 15) else none
+
+/-- Article 10 event as of a given observation. This records when the silence route
+took effect, without deciding subsequent validity or any other route. -/
+def effectiveBySilence (f : Filing) (asOf : Nat) : Option Nat := do
+  let due ← objectionDeadline f
+  if due ≤ asOf && f.firstObjectionOffset.all (· > 15) then some due else none
+
+theorem submission_alone (s t : Nat) (o : Option Nat) :
+    objectionDeadline ⟨s, none, o⟩ = none ∧
+    effectiveBySilence ⟨s, none, o⟩ t = none := by
+  exact ⟨rfl, rfl⟩
+
+theorem receipt_before_submission (s r t : Nat) (o : Option Nat) (h : r < s) :
+    objectionDeadline ⟨s, some r, o⟩ = none ∧
+    effectiveBySilence ⟨s, some r, o⟩ t = none := by
+  simp [effectiveBySilence, objectionDeadline, Nat.not_le.mpr h]
+
+theorem deadline_from_receipt (s r : Nat) (o : Option Nat) (h : s ≤ r) :
+    objectionDeadline ⟨s, some r, o⟩ = some (r + 15) := by
+  simp [objectionDeadline, h]
+
+theorem silence_event_iff (s r t event : Nat) (o : Option Nat) :
+    effectiveBySilence ⟨s, some r, o⟩ t = some event ↔
+      s ≤ r ∧ r + 15 ≤ t ∧ (∀ d, o = some d → 15 < d) ∧ r + 15 = event := by
+  cases o <;> by_cases h : s ≤ r <;>
+    simp [effectiveBySilence, objectionDeadline, h, Option.all, and_assoc]
+
+theorem before_deadline (s r t : Nat) (o : Option Nat) (h : t < r + 15) :
+    effectiveBySilence ⟨s, some r, o⟩ t = none := by
+  by_cases hs : s ≤ r <;>
+    simp [effectiveBySilence, objectionDeadline, hs, Nat.not_le.mpr h]
+
+theorem silence_at_expiry (s r : Nat) (h : s ≤ r) :
+    effectiveBySilence ⟨s, some r, none⟩ (r + 15) = some (r + 15) := by
+  simp [silence_event_iff, h]
+
+theorem timely_objection_blocks (s r t d : Nat) (h : d ≤ 15) :
+    effectiveBySilence ⟨s, some r, some d⟩ t = none := by
+  by_cases hs : s ≤ r <;>
+    simp [effectiveBySilence, objectionDeadline, hs, Option.all, Nat.not_lt.mpr h]
+
+theorem late_objection_preserves_event (s r t d : Nat) (h : 15 < d) :
+    effectiveBySilence ⟨s, some r, some d⟩ t =
+      effectiveBySilence ⟨s, some r, none⟩ t := by
+  simp [effectiveBySilence, objectionDeadline, Option.all, h]
+
+-- Submission at 2, receipt at 7. The window closes at 22, not at 17.
+example : effectiveBySilence ⟨2, some 7, none⟩ 17 = none := by decide
+example : effectiveBySilence ⟨2, some 7, none⟩ 22 = some 22 := by decide
+example : effectiveBySilence ⟨2, some 7, some 14⟩ 22 = none := by decide
+example : effectiveBySilence ⟨2, some 7, some 15⟩ 22 = none := by decide
+example : effectiveBySilence ⟨2, some 7, some 16⟩ 23 = some 22 := by decide
 
 /-- Article 19 plan schedule, indexed by assessed completed months with this enterprise.
     One positive denominator covers all rates. The proof fields exclude out-of-range,

@@ -3,16 +3,18 @@ from __future__ import annotations
 
 import hashlib
 import re
+import ssl
 import subprocess
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from html.parser import HTMLParser
 
-OFFICIAL_HOSTS = {"www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn", "jtyst.jl.gov.cn",
+OFFICIAL_HOSTS = {"jdjc.mof.gov.cn", "rsj.beijing.gov.cn", "www.bjdch.gov.cn",
+                   "www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn", "jtyst.jl.gov.cn",
                    "fgk.chinatax.gov.cn", "www.gov.cn", "www.hengqin.gov.cn", "www.sdcourt.gov.cn", "xzfg.moj.gov.cn",
                    "www.ssf.gov.cn", "nync.ln.gov.cn", "www.mee.gov.cn", "chinajob.mohrss.gov.cn",
-                   "www.beijing.gov.cn", "www.guide.gov.cn", "jiangsu.chinatax.gov.cn", "rsj.liaoyuan.gov.cn", "www.mof.gov.cn", "rsj.sh.gov.cn", "app.www.gov.cn", "www.shanghai.gov.cn", "www.mohrss.gov.cn", "www.mct.gov.cn", "hrss.zs.gov.cn"}
+                   "www.beijing.gov.cn", "www.guide.gov.cn", "jiangsu.chinatax.gov.cn", "rsj.liaoyuan.gov.cn", "www.mof.gov.cn", "rsj.sh.gov.cn", "app.www.gov.cn", "www.shanghai.gov.cn", "www.mohrss.gov.cn", "www.mct.gov.cn", "hrss.zs.gov.cn", "www.sz.gov.cn"}
 DEFAULT_BODY_SELECTORS = ("class:txt_txt", "id:zoom", "class:TRS_Editor")
 BLOCKS = {"article", "blockquote", "br", "div", "h1", "h2", "h3", "h4", "h5",
           "h6", "li", "p", "section", "td", "th"}
@@ -36,6 +38,7 @@ class OfficialSource:
     expected_text_sha256: str | None = None
     mark_headings: bool = True
     pdf_running_lines: tuple[str, ...] = ()
+    pdf_paragraph_starts: tuple[str, ...] = ()
 
 
 def _key(value: str) -> str:
@@ -158,7 +161,8 @@ def extract_official_pdf_text(source: OfficialSource, raw: str) -> str:
     for line in lines:
         if line in running or re.fullmatch(r"-[0-9]+-", line):
             continue
-        if ARTICLE.match(line) or re.match(rf"^（{NUMERAL}）", line) or not blocks:
+        if (ARTICLE.match(line) or re.match(rf"^（{NUMERAL}）", line)
+                or line.startswith(source.pdf_paragraph_starts) or not blocks):
             blocks.append(line)
         else:
             blocks[-1] += line
@@ -185,7 +189,13 @@ class _OfficialRedirectHandler(urllib.request.HTTPRedirectHandler):
 def fetch_official_html(url: str) -> str:
     _validate_url(url)
     req = urllib.request.Request(url, headers={"User-Agent": "lean-cn-law corpus fetch"})
-    with urllib.request.build_opener(_OfficialRedirectHandler).open(req, timeout=30) as response:
+    handlers = [_OfficialRedirectHandler]
+    if urllib.parse.urlsplit(url).hostname == "www.sz.gov.cn":
+        # The gazette server fails to negotiate the default X25519 group.
+        context = ssl.create_default_context()
+        context.set_ecdh_curve("prime256v1")
+        handlers.append(urllib.request.HTTPSHandler(context=context))
+    with urllib.request.build_opener(*handlers).open(req, timeout=30) as response:
         _validate_url(response.geturl())
         if response.headers.get_content_type() not in ("text/html", "application/xhtml+xml"):
             raise ValueError(f"Expected official HTML at {url}")

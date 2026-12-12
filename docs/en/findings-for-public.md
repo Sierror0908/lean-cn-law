@@ -934,6 +934,375 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## If payday falls on Sunday, does a working Saturday change the due date?
+
+Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/WagePayday.lean) `sunday_payday` and `missing_day`.
+
+## Does copyright change two years after delivery?
+
+An employee writes an ordinary manuscript as part of their duties. The organization prints it in a handbook. At 23 months after delivery, the author needs the organization's consent to license a third party to use it in the same way. With consent, the parties share the proceeds in agreed proportions. Once the two-year period has expired (input 24) and at 25 months, this restriction under Article 18(1) has ended. Copyright remains with the author. Other licensing conditions require separate review. For works under Article 18(2), the author retains attribution alone and expiry does not transfer the remaining rights to the author. [Rule check](../../CnLaw/Semantics/EmploymentWork.lean)
+
+## Does a missed qualification check always mean joint and several liability?
+
+Consider two cases under [Article 38 of the E-Commerce Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_14453aa523094819aa8f1d4530ce3cc4.html). Both involve covered third-party transactions on a platform with no special liability rule.
+
+- Ordinary goods do not concern life or health. The platform knows of another infringement of lawful consumer rights by the merchant and takes no necessary measures. Paragraph 1 imposes joint and several liability with the merchant.
+- A service concerning life or health fails safety requirements. Assume the platform neither knew nor should have known this and there was no other infringement. Its failure to review qualifications caused consumer harm. Only paragraph 2 applies. It imposes corresponding liability and alone does not determine whether liability is joint and several.
+
+If the platform in the second case should have known and failed to take necessary measures, both paragraphs apply. The information available to the platform and the causal link between breach and harm require findings in each case.
+
+## Can an insurer still terminate for nondisclosure?
+
+Suppose the applicant knew a fact about the insured person at contracting, the insurer specifically asked about it and the omission was material to acceptance. The insurer did not know at contracting and did not continue collecting premiums after it knew or should have known of the omission. The first anniversary falls on day 30 after actual knowledge of the ground. With no deadline extension and all other conditions met, first exercise before closing is timely. For a prior insured event, intentional nondisclosure permits denial and retention of premiums. Gross negligence that seriously affected occurrence permits denial but requires a refund. Gross negligence alone does not justify denial.
+
+First exercise on day 31 is too late even within two years. Conversely, after two years from formation even newly acquired knowledge cannot reopen this route. Direct denial without termination generally lacks support. A separate agreement on both denial and continuation requires review. This checks Article 16 of the Insurance Law and Articles 5–8 of SPC Interpretation II.
+
+## Which remedy remains on day 12 after service of an enforcement ruling?
+
+Both written objections require review within 15 days of receipt. Service of the ruling starts a separate clock. Without holiday adjustments or extensions, by day 12 a party or interested person has missed the ten-day window for reconsideration of a conduct ruling by the next higher court. An outsider whose objection to enforcement against an asset was rejected can still sue in the enforcement court that issued the ruling, provided the claim clearly seeks exclusion, is unrelated to the original judgment or ruling and meets the other filing conditions. Alleged error in the original decision leads to trial supervision.
+
+The [proof](../../CnLaw/Semantics/EnforcementObjection.lean) covers days 11 through 15. The remedies cannot be exchanged. This verifies procedural rules and makes no finding of legislative defect.
+
+## Does expiry of public notice invalidate a lost bill?
+
+Count publication as day 0 and suppose payment is due on day 55. Day 60 is only five days after payment falls due. Without extensions, day 70 is the earliest expiry satisfying both limits. If the court sets day 75, a claim on day 71 is still within time. If it sets day 70, the claim is late. While proceedings remain open and before judgment, a valid claim by an interested party presenting the same bill still requires a ruling terminating proceedings and notice to the applicant and payer, even if the applicant has already timely requested judgment.
+
+The court must notify the claimant to produce the bill and the applicant to inspect it within a specified period. A mismatch requires a ruling rejecting that claim. Expiry alone does not invalidate the bill. If nobody claims or the claim is rejected, the applicant must request judgment within one month from expiry. Failure to apply in time ends proceedings. Invalidation requires judgment, and the applicant may demand payment from publication of the judgment. This analysis identifies procedural boundaries without alleging a legislative defect.
+
+## Does a transfer restriction affect the contract and title in the same way?
+
+Suppose a mortgagor sells a home in breach of a transfer prohibition. The transfer has been registered and no other ground of invalidity exists. Whether or not the prohibition was registered, breach alone cannot sustain the mortgagee's request to invalidate the sale contract.
+
+Now consider the mortgagee's claim that title did not pass. Assume the mortgagee cannot prove the buyer knew of the prohibition and the buyer made no payment for the debtor. The court denies this claim if the prohibition was unregistered and supports it if registered. Even a registered prohibition ceases to support the claim if the buyer pays for the debtor and thereby extinguishes the mortgage. [Model of Articles 43 and 406](../../CnLaw/Semantics/MortgageTransfer.lean)
+
+## Can a late filer collect a share of an earlier distribution?
+
+Suppose the first round paid RMB 100,000 on ordinary claims of RMB 500,000. A creditor files another RMB 100,000 with the administrator after the deadline but before final distribution. Even after full confirmation, the creditor receives no catch-up payment of RMB 20,000 at the earlier 20% rate. If the plan allocates RMB 60,000 across a combined base of RMB 600,000 next round, the filer receives RMB 10,000 and separately bears the assumed RMB 300 examination and confirmation cost.
+
+Article 56 of the Enterprise Bankruptcy Law requires supplementary filing before final distribution. This route closes once final distribution has occurred. The exempt employee claims listed in Article 48(2) follow a separate procedure.
+
+## Can marketing continue during the last day of mandatory retention?
+
+Suppose marketing relies solely on consent. When the individual withdraws consent, the processor must still retain the same record for one day by law. Under Article 47 of the Personal Information Protection Law, marketing must stop that day. Only storage and necessary security measures fall outside the restriction. Once the term expires the next day, the processor must delete proactively if technically feasible, without waiting for a request. The individual may request deletion if the record remains. Technical difficulty keeps the restriction in place. The one day is hypothetical. The actual retention requirement must be established separately under a law or administrative regulation.
+
+## Can two directors require an extraordinary meeting and then chair it themselves?
+
+Consider a multi-shareholder LLC with both boards, after its first shareholders’ meeting. Under [Company Law arts. 61–63](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision effective 1 July 2024), a proposal by two of six directors requires an extraordinary meeting. When the board convenes and both the chair and vice-chair are unable to act, three directors backing the same director to preside make up only half. Four suffice.
+
+If the board cannot or does not convene, the supervisory board takes over both roles. Only if it too fails to convene and chair may shareholders representing 10% of voting rights do both themselves. A group with 9% falls short. This verifies the order of authority without identifying a legislative defect.
+
+## Do equal subscriptions give equal priority amounts in a capital increase?
+
+A and B each subscribed RMB 1 million but paid RMB 300,000 and RMB 700,000 respectively. Their limited liability company increases registered capital by RMB 200,000. On equal terms, absent special issuance restrictions or a unanimous agreement departing from proportional priority, A has priority for RMB 60,000 and B for RMB 140,000. Changing only unpaid amounts leaves both figures unchanged. If a company limited by shares issues new shares to increase capital, the same figures give neither shareholder automatic priority. Check the articles of association and shareholders’ meeting resolutions for a grant. [Company Law Article 227 rule check](../../CnLaw/Semantics/CompanyCapitalIncrease.lean)
+
+## Can a qualifying proposal make up for a day of missing notice?
+
+Creditors proposing a later meeting to the chair hold exactly RMB 1 million out of RMB 4 million. Splitting the same group's amount into RMB 400,000 and RMB 600,000 preserves eligibility. In ordinary proceedings, if even one known creditor gets only 14 days’ notice from the administrator, increasing the proponents’ claims cannot satisfy the 15-day requirement. Expedited proceedings with unanimous consent of known creditors to a shorter period are treated separately. The check does not decide the validity of resolutions. [Lean](../../CnLaw/Semantics/BankruptcyMeeting.lean)
+
+## How much can the injured third party claim from the liability insurer?
+
+An insured owes one injured party RMB 80,000. The risk falls within ordinary liability cover with a limit of RMB 50,000 and no deductible or other adjustment. While the insured has paid nothing, the insurer must withhold payment to the insured. If the insured requests direct payment, the insurer must pay RMB 50,000 to the injured party.
+
+Suppose the insured fails to perform and has yet to request direct payment when the injured party names the insurer as the sole defendant or names both the insurer and the insured as co-defendants. The court may find that the insured neglected to request payment. With that finding, the injured party may claim RMB 50,000 directly from the insurer. Filing alone does not compel the finding or shift the excess RMB 30,000 to the insurer.
+
+## Can a creditor apply three years after the first instalment fell due?
+
+If the first instalment fell due three years ago and the last one a year ago under the same effective instrument, only one year of the two-year period under Civil Procedure Law Art. 250 has elapsed. Even two years and one day after the final due date, with no suspension, interruption or extension and all other acceptance conditions met, the court must accept the first application. Under Art. 481 of the SPC Interpretation, refusal on limitation grounds requires the court to uphold the debtor’s objection. Acceptance alone does not determine the enforcement outcome.
+
+## Does absence of criminal responsibility alone require compulsory medical treatment?
+
+No. Suppose a lawful appraisal establishes that a person with mental illness bears no criminal responsibility. Their violence seriously endangered citizens’ personal safety and the social harm reached the criminal threshold. If there is no possibility of further harm to society, the conditions fail. If that risk remains unknown, eligibility remains unresolved. If the risk is established and the court finds all conditions met after examination, it must order treatment within one month.
+
+If a periodic assessment finds that the person is no longer dangerous and no longer needs compulsory treatment, the institution must promptly recommend release to the court that ordered treatment for approval. The person and close relatives may also apply directly. The institution must end treatment on the day it receives that court’s release order. See [Criminal Procedure Law arts. 302–306](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html) and [SPC interpretation arts. 630 and 645–647](https://www.court.gov.cn/zixun/xiangqing/286491.html).
+
+## LLC contribution shortfalls at formation
+
+A owed RMB 1 million at formation under the articles and paid RMB 600,000. A, B and C were the founding shareholders. D joined later. Under Article 50 of the Company Law, A, B and C share joint and several liability for a single RMB 400,000 shortfall. After B pays RMB 150,000 toward it, only RMB 250,000 remains recoverable in total. D incurs no liability under this provision merely by joining later. [Lean](../../CnLaw/Semantics/CompanyFormation.lean)
+
+## Can a seller reclaim goods after they reach the administrator?
+
+When the court accepts a bankruptcy petition concerning the buyer, the goods have been dispatched but the buyer has yet to receive them. The buyer has paid RMB 90,000 of RMB 100,000. The seller asks the carrier to return the goods in transit, but interception fails. The administrator must allow a renewed claim on arrival. If the seller first claims after arrival without any timely exercise, the administrator must refuse.
+
+Under this model, if the administrator pays the remaining RMB 10,000 and requests delivery before the claim is resolved, the seller must deliver or the administrator keeps the goods already received. A shortfall of even one fen leaves a timely claim intact despite the request. This check concerns reclamation in transit and makes no finding of legislative defect.
+
+## When does the outgoing National Social Security Fund manager step down?
+
+Under [Order No. 117](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm), Arts. 28, 29, 35, 36 and 59, from 1 January 2027, suppose the sole basis for replacing a domestic investment manager is the custodian’s well-founded view that replacement benefits the Fund. This ground requires Council consent. Even after consent, designation and complete filing, the outgoing manager waits until the successor takes up duties. Once the designated successor does so, the outgoing manager steps down and outstanding filings remain due. The same handover sequence applies to a change of custodian. [Rule verification](../../CnLaw/Semantics/NssfHandover.lean)
+
+## Can the parties reconcile when seven years is possible?
+
+A negligent offence other than dereliction of duty carrying a possible sentence of exactly seven years falls within Art. 288(1)(2) of the Criminal Procedure Law. Given sincere remorse, forgiveness obtained through compensation or similar means, a willing victim and no prior offences, the court must inform the parties they may reconcile independently if facts are clear and evidence sufficient. An intentional offence four years earlier bars both routes. Reconciliation requires review and even a valid agreement does not automatically end prosecution. [Rule verification](../../CnLaw/Semantics/CriminalReconciliation.lean) (`seven_year_case`, `agreement_insufficient`)
+
+## Ten days to maturity — does interest continue after acceptance?
+
+An ordinary unsecured monetary claim arose before acceptance and remains outstanding. Principal is CNY 100,000, interest is CNY 10 per day, 20 days have accrued and maturity is ten days away. Under Arts. 44 and 46 of the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (effective 1 June 2007), the claim is deemed due and interest stops when the court accepts the petition. This whole-day example excludes the acceptance day and leaves intraday timing open. The balance is **CNY 100,200**, with no extra CNY 10 that day.
+
+With acceptance fixed, later filing, declaration of bankruptcy or distribution cannot increase this balance. Recovery still depends on procedure and available assets. Under Art. 56, a creditor filing late before final distribution cannot reclaim missed distributions and bears the cost of reviewing and confirming the late claim.
+
+## Who gets the extra RMB 100,000 collected by a factor?
+
+Assume RMB 780,000 in financing principal and interest and RMB 20,000 in related fees. If the factor claims against the debtor and collects RMB 800,000, neither agreement leaves a surplus. At RMB 900,000, a factor with recourse must return RMB 100,000 to the receivables creditor. A factor without recourse need not return that sum. The two results first diverge one fen above RMB 800,000. Civil Code Articles 766 and 767 expressly draw this distinction. [FactoringSurplus](../../CnLaw/Semantics/FactoringSurplus.lean)
+
+## May survivors choose a smaller funeral allowance?
+
+Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
+
+## Do eight years before a transfer count toward economic compensation?
+
+Under the [joint conditions of the two provisions](legal-mapping.md), a worker is transferred from A to B for reasons unrelated to the worker and serves eight and four years respectively. B initiates lawful rescission and owes compensation. Count twelve years if A paid nothing and four if A fully compensated the earlier period. Partial or uncertain payment needs review. This checks service before rounding and makes no finding of legislative defect.
+
+## Can a party challenge an oral reassignment after exactly one month?
+
+Suppose both parties agreed orally to a new role and the terms comply with laws, administrative regulations, public order and good morals. Labor Contract Law Art. 35(1) requires writing. Exactly one month of work in the new role falls short of Labor Dispute Interpretation (I) Art. 43, which leaves validity undecided at that point. One month and one day into performance, the court will reject a claim of invalidity based solely on lack of writing. The model returns pending if the duration or another material fact is unknown.
+
+## What if the employer cures omitted union notice before suit?
+
+An employer with a union satisfies Article 39 of the Labor Contract Law but omits prior union notice under Article 43. The worker files on June 10 and seeks damages for unlawful termination solely on that ground. Under Article 47 of the SPC Labor Dispute Interpretation (I), an effective cure on June 9 defeats that ground. The court should support the claim if the first effective cure occurs on June 11 or absence of cure is confirmed. If both events occurred on June 10, their order still needs verification.
+
+## The employer registers in Beijing and the employee works only in Shanghai. What if each party files in a different city?
+
+Both cities initially have territorial jurisdiction over the same dispute. When the parties file separately in the two cities, Shanghai takes priority as the sole place of performance. For workplaces in multiple jurisdictions, the model compares when the workplace commissions accepted the case. A move alone leaves jurisdiction unchanged after lawful acceptance. [Beijing–Shanghai example](../../CnLaw/Semantics/LaborArbitrationJurisdiction.lean)
+
+## Can a worker seek review after the reassessment deadline?
+
+Suppose an injured worker applied for assessment, received the city committee’s finding on the day it was made, disputes it and believes the disability has changed. Under Articles 26 and 28 of the Regulation on Work Injury Insurance (State Council Order No. 586 revision, effective 1 January 2011), at 11 months the 15 days from receipt have elapsed and review is still premature. At 13 months the worker may seek review. The waiting period runs from issuance. Review does not reopen the original reassessment window.
+
+## Can a worker seek wages from both companies if they agreed that A would pay?
+
+Affiliates A and B employ a worker in turn without a written employment contract. The evidence places both within item (2) of the first paragraph of [Article 3 of Labor Disputes Interpretation II](../../corpus/labor_dispute_interp2.md#L15-L21). Even if the companies lawfully agreed that A would pay wages, the court should support the worker’s claim for payment by both once lack of consent is established.
+
+If consent remains unclear, the [model](../../CnLaw/Semantics/LaborAffiliatePayment.lean) leaves the question open. If the worker agreed to that lawful arrangement, the exception in the second paragraph applies. A wage arrangement alone cannot settle a separate claim for benefits.
+
+## Does adding a claim in a labor case require another arbitration application?
+
+A and B each add a claim after the court accepts their respective labor dispute cases. A’s claim is inseparable from the original dispute, so the court must hear them together. B’s claim constitutes an independent labor dispute, so the court must inform B to apply to a labor dispute arbitration body for arbitration of that claim. Article 14 of the SPC’s Labor Dispute Interpretation (I) does not require B to resubmit the original dispute.
+
+Both examples assume the relationship has been established. Uncertainty about whether a claim is inseparable does not establish that it is independent.
+
+## Why is only RMB 1,200 of a RMB 1,600 enterprise annuity contribution deductible?
+
+Suppose the prior-year monthly wage averages are RMB 10,000 for employees in the city divided into districts where the employee works and RMB 40,000 for the employee under the prescribed statistical rules. Under [Article 1 items 2–4 of Cai Shui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html), first cap the base at RMB 30,000, then apply 4%. Of the qualifying employee contribution, RMB 1,200 is provisionally deductible from current taxable income. The remaining RMB 400 counts as current wages and salaries. The tax due is calculated separately. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean)
+
+## Domestic work injury insurance during an overseas posting
+
+An employee has worked abroad on assignment for 18 months and legally cannot join the local work injury insurance scheme. Under [Article 44](https://xzfg.moj.gov.cn/front/law/detail?LawID=610) of the Work Injury Insurance Regulations (2010 revision, effective 1 January 2011), the domestic relationship is **not suspended**. The duration alone does not determine the result. A missing enrolment record alone does not establish inability to enrol. [Lean](../../CnLaw/Semantics/WorkInjuryOverseas.lean) · `unable_eighteen_months`
+
+## Who bears liability if the borrowing unit agrees to cover costs?
+
+An employee of A suffers a work-related accident injury while on secondment to B. Under [Article 43(3) of the Work Injury Insurance Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610), A bears work injury insurance liability even if the units agree that B will cover the costs. The result is the same without an agreement. The units may agree on compensation. The [model](../../CnLaw/Semantics/WorkInjurySecondment.lean) leaves enforceability and actual benefit payments to separate assessment.
+
+## Must monthly and quarterly wages be settled together in Shenzhen?
+
+When employment is lawfully rescinded or ends lawfully, the employer must pay the outstanding monthly wage of CNY 8,000 in full in one payment within three working days of that event. A separate quarterly non-overtime wage balance of CNY 3,000 may be paid on the valid agreed date. Each component follows its own payment cycle regardless of amount. Quarterly assessment still requires monthly advances of at least the minimum wage. [Lean](../../CnLaw/Semantics/ShenzhenWagePayment.lean)
+
+## Basic medical insurance advances after a third-party tort
+
+For eligible domestic care after a non-work injury, the third party refuses to pay its entire CNY 3,000 share. With no other exclusions, procedures complete and the local assessment also CNY 3,000, the fund advances CNY 3,000 even if the patient paid upfront. After disbursement, with full liability established and the patient still uncompensated, the agency demands CNY 3,000 from the third party. Prior full payment by that party leaves no advance due. [Lean](../../CnLaw/Semantics/MedicalAdvance.lean)
+
+## Can an officer collect an RMB 101 fine on the spot?
+
+Under Articles 51, 53 and 67–70 of the [Administrative Penalty Law](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) (2021 revision, effective 15 July 2021), assume conclusive facts, a statutory basis, no overriding law and a lawful on-site decision. If later enforcement poses no difficulty and the regional exception in Article 69 does not apply, the decision may be made on site while neither the deciding agency nor its officers may collect the fine themselves. This holds for fines above RMB 100 up to and including RMB 200 for citizens or RMB 3,000 for legal persons and other organizations (`separation_iff`).
+
+A citizen fined RMB 101 on site normally pays at a designated bank or electronically within fifteen days of receiving the written decision. If later enforcement would be difficult without immediate collection, the officer may collect on site (`citizen_101`) and must issue the prescribed special receipt. Without it the party may refuse payment on site. The fine remains due. These distinct powers reflect the separation of decision and collection.
+
+## Can an administrator wait out the two months after the reply period expires?
+
+Consider an ordinary contract formed before acceptance of the bankruptcy petition, with performance outstanding on both sides. The administrator remains silent and no extension applies. At the close of day 30 after receipt of a demand, 20 days remain on the two-month notice period. Neither period has expired at the close of day 29. At the day 30 cutoff, failure to reply results in deemed termination. A later demand likewise cannot extend the notice period. After timely notice of an election to continue, the counterparty must perform and may demand security. Established failure to furnish requested security also entails deemed termination. [Enterprise Bankruptcy Law, Art. 18](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) · [Lean](../../CnLaw/Semantics/BankruptcyContracts.lean)
+
+## What does 61 days in custody count for?
+
+Suppose the confirmed term is 120 days and 61 distinct days qualify for credit before execution. For public surveillance, 60 days already cover the term. The extra day brings the converted total to 122 days, leaving zero to serve and two sentence days to check. For criminal detention, 61 days count and 59 remain. This checks the arithmetic under [Criminal Law Articles 41, 44 and 47](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7). The excess alone establishes no defect or unlawful custody. [Lean model](../../CnLaw/Semantics/CriminalCustodyCredit.lean)
+
+## How much remains due after a missed social insurance declaration?
+
+Under Article 62 of the Social Insurance Law, an employer that paid 10,000 yuan last month and failed to declare this month’s amount as prescribed faces a provisional assessment of 11,000 yuan. Suppose the employer completes the filing and the assessed liability is 10,500 yuan. Paying the full provisional amount leaves a 500 yuan excess. Paying only 10,000 yuan leaves a 500 yuan shortfall. The collection agency reconciles the account under the applicable rules. Any refund or credit procedure requires separate verification. [Model and proofs](../../CnLaw/Semantics/SocialInsuranceAssessment.lean)
+
+## Where does a second bond from the same issuer count?
+
+Under Articles 40 and 47 of the [Interim Measures for the Supervision and Administration of Pension Insurance Companies](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html), consider insurance and pension funds with prior quarter-end assets of RMB 60 million and 40 million. Their current total is RMB 120 million. At this quarter end they hold RMB 2 million and 3 million of one bond respectively. Insurance funds hold another RMB 3 million in a second bond from the same issuer. Assume the issuer is the verified legal-entity counterparty and book and counterparty balances coincide here.
+
+Both percentages use the prior RMB 100 million. The first bond accounts for **5%** (5 million / 100 million) and the entity for **8%** (8 million / 100 million). Reporting to both recipients on working day 10 after quarter end is timely. Reporting to either on day 11 is late. [Lean example](../../CnLaw/Semantics/PensionConcentration.lean)
+
+## When does a nine-member board need five independent directors instead of three?
+
+Under [Article 15 of the Interim Measures for the Supervision and Administration of Pension Insurance Companies](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html) (Jin Gui [2023] No. 13, effective 25 November 2023), a sole controlling shareholder outside the exception with both capital and shareholding at 50% leaves the minimum at 3. Raising either or both to 51% raises it to 5. If the controller is an insurance group (holding) company or insurance company and the exception applies to the pension insurer, the minimum remains 3. A four-member board needs 2 under either ratio. The higher ratio increases the minimum exactly for boards of 3 or at least 5. [Seat proofs](../../CnLaw/Semantics/PensionInsurerBoard.lean)
+
+## Who participates in litigation if a labour dispute arose before a division?
+
+An employer splits into A and B. If succession is clear and A is the actual employer after the division, [Article 26 of Labour Dispute Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html) designates A. If the finding is that it is unclear which entity assumed the labour rights and obligations, both A and B are parties. Incomplete information alone does not trigger that result in the model. If the employer instead merges with another entity to form C, C is the party for a pre-merger dispute.
+
+[This check](../../CnLaw/Semantics/LaborDisputeParties.lean) identifies only the employer-side parties designated by Article 26. The participation of both A and B does not establish how they share wage arrears or whether they bear joint and several liability.
+
+## Can a new employer be fined immediately on day 21 after registration?
+
+The missed deadline alone does not trigger a fine. Under the [Housing Provident Fund Regulation](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822) (third revision, 2026), Arts. 13(2), 14(1) and 39, registration on day 30 after formation gives the employer through day 50 to complete opening formalities for an employee without an account. If still outstanding on day 51 with no prior order, the housing provident fund management center must order compliance within a specified period. Suppose the order takes effect on day 51 and allows compliance through day 60. Only continued noncompliance on day 61 meets the fine threshold in this example. The ordinary range is RMB 50,000 to 300,000. The order supplies its own deadline.
+
+## Where to file after moving maternity insurance to city B in Guangdong?
+
+Assume coverage in city A at delivery on 15 August 2024, a transfer to B in 2026 and filing on 1 June 2026. If direct settlement is impossible, apply to the agency in A within the three years starting the day after delivery. An enabled facility alone does not establish settlement. Art. 16 excludes the same expense once directly settled. National rules govern interprovincial direct settlement. [Rules and proofs](legal-mapping.md#guangdong-maternity-reimbursement-venue)
+
+## Can a fine rise from 1,000 to 1,200 yuan on reconsideration?
+
+Assume the revised regulations effective 1 July 2026 apply, only the amount is disputed and all other conditions are met. Review establishes that the fine should rise from 1,000 to 1,200 yuan. Without a contrary request from a third party, the authority must dismiss the applicant’s request, even for an increase of just one fen. Dismissal does not establish that the original amount was correct. If a third party expressly seeks the contrary outcome of 1,200 yuan, the authority may apply the independently established increase. Mere participation is insufficient and a request alone creates no ground for variation. If the correct amount is 800 yuan, the authority must reduce the fine to that amount. [Lean](../../CnLaw/Semantics/ReconsiderationFine.lean)
+
+## Does review on working day five extend the notice period for a social insurance fund report?
+
+No. Suppose a beneficiary allegedly concealed a person’s loss of eligibility, failed to give the required notice and continued to collect basic pension payments unlawfully. A verified real-name reporter requests notice on a first report identifying the subject and providing effective leads. Even if the competent authority reviews it on working day five, acceptance dates back to receipt. Counting from receipt, notice of the decision on working day ten is timely and on day eleven is late. If only jurisdiction is lacking, the authority must transfer the report to the competent human resources and social security authority and tell the real-name reporter where it went, even without a request. [Order 49, arts. 7(4), 21–22](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html) · [Rule check](../../CnLaw/Semantics/FundReportIntake.lean)
+
+## Must a shareholder wait thirty days to bring a derivative suit?
+
+A shareholder has held exactly 1% of a company limited by shares for 180 consecutive days when its board of supervisors receives a proper written demand concerning a director whose unlawful conduct in office caused the company loss. The stake remains unchanged. The board neither refuses nor sues, and there is no emergency. After 29 full days the shareholder cannot yet sue on this basis in their own name for the company. After 30 full days without suit they can. Refusal ends the wait immediately. An eligible shareholder can skip the demand if the situation is urgent and delay would cause hard-to-remedy harm to the company. Urgency cannot cure deficient standing. [Lean proof](../../CnLaw/Semantics/CompanyDerivativeSuit.lean)
+
+## Who owes the RMB 100,000 if the creditor stays silent?
+
+A third party offers to assume RMB 40,000. Intent is clear and no special agreement or course of dealing applies. Under Civil Code Art. 551, silence throughout a reasonable period after a request for consent leaves the original debtor solely liable for RMB 100,000. Under Art. 552, an accession agreement with notice or a direct declaration to the creditor allows recovery of RMB 40,000 from either debtor under the same silence. Only the original debtor owes the other RMB 60,000. Timely express refusal blocks accession. Once the third party pays RMB 40,000, only RMB 60,000 remains. This verifies two distinct rules and makes no finding of a defect. [Lean](../../CnLaw/Semantics/DebtAssumption.lean)
+
+## Why does A share C’s shortfall after paying the creditor in full?
+
+A, B and C have internal shares of 2∶3∶5. A alone pays one million yuan. If both co-debtors can pay, A recovers 300,000 from B and 500,000 from C, bearing 200,000 yuan. If C cannot contribute at all, splitting the 500,000 shortfall in A and B’s original ratio of 2∶3 adds 200,000 for A and 300,000 for B. A bears 400,000 net and B pays A 600,000 yuan this round. This bounded check of Civil Code Articles 519 and 520(1) assumes no defenses and no prejudice to the creditor. [Lean example](../../CnLaw/Semantics/JointDebtRecourse.lean)
+
+## Can one objection to a sentencing recommendation block expedited trial?
+
+Two defendants are tried together for a joint crime. All other conditions are met and the potential prison terms are 12 and 36 months. The court may choose expedited trial, with ten days after acceptance to conclude the case and an optional extension to fifteen days. Two 12-month terms do not allow this extension. A 37-month term or either defendant's objection to the sentencing recommendation rules out expedited trial for the entire case. If a defendant denies the alleged facts during an expedited hearing, the court must switch procedures and hear the case anew. This checks a procedural safeguard. [Lean](../../CnLaw/Semantics/CriminalExpeditedTrial.lean)
+
+## Can an applicant request review after learning which document the authority relied on?
+
+An applicant unaware at filing that an act relied on a county government normative document later considers the document unlawful. The applicant may request incidental review before the reconsideration decision is made. An authority lacking power must refer the matter to a competent administrative authority within seven working days from suspension. An authority with power cannot discharge its duty by referral even on the same day. Departmental rules instead follow the review procedures specified by laws and administrative regulations.
+
+## Can an officer refuse to hear a defence after giving notice of a proposed 500 yuan fine?
+
+No. If the party asks to present a defence and the officer refuses, even complete notice cannot remove the bar on deciding the penalty. Conversely, if notice omits the proposed amount, silence does not count as express waiver.
+
+Consider the same proposal after the authority listens in full, reviews each submission and accepts the substantiated evidence. Raising the fine to 600 yuan solely because the party presented a defence remains prohibited. The 100 yuan difference alone cannot establish the reason.
+
+[Checks for Arts. 44, 45 and 62 of the Administrative Penalty Law](../../CnLaw/Semantics/AdministrativePenaltyDefence.lean) cover these duties and prohibitions without deciding overall validity.
+
+## Can a shareholder copy a financial and accounting report after 179 days?
+
+Yes. Suppose an unlisted joint stock company lowers the inspection threshold in its articles to 2%. A current shareholder who has held 2% continuously for 179 days may inspect and copy the report but does not yet qualify to inspect accounting books or vouchers. With the holding unchanged, the shareholder qualifies after 180 days and must still submit a written request to the company stating the purpose. The same results apply to the corresponding materials of its wholly owned subsidiary.
+
+[Company Law arts. 57 and 110](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) distinguish the materials. Current shareholders of a limited liability company follow the same request procedure for books and vouchers without these percentage or duration thresholds. Neither article extends the report copying right to books or vouchers. This check describes statutory conditions and makes no finding of a defect.
+
+## What happens to earlier expenses when cooperation resumes?
+
+Cooperation ends the suspension of online settlement under this investigation. Suppose the insured person advanced the full CNY 3,000 during suspension. If the investigation rules out fraud and review finds CNY 2,000 payable, that amount enters manual reimbursement. Clearance alone does not determine the amount. [Rule check](../../CnLaw/Semantics/MedicalFundInvestigation.lean)
+
+## Is one year enough for a bank guarantee covering the full wage deposit?
+
+For an 18-month construction contract requiring a CNY 200,000 wage deposit, a 12-month bank guarantee for CNY 200,000 meets the amount exactly but falls six months short. Even an eight-month contract requires at least one year of validity. Continuous coverage during construction still needs separate verification. [Articles 15 and 17](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html) · [Calculation and proofs](../../CnLaw/Semantics/WageBankGuarantee.lean)
+
+## What happens on day 31 of a stoppage in Shenzhen?
+
+Under [Art. 28 of Shenzhen’s Regulation on Employee Wage Payment](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) (fourth amendment effective 5 December 2025), count the first day of a work or production stoppage unrelated to the employee as day one. A 31-day pay cycle gives 30 days of normal-hours pay. A 14-day cycle gives 14 days.
+
+In the 31-day example, if the stoppage continues, no work is assigned, no other labour is provided and employment continues, the allowance applies from day 31 until work or production resumes or the employment relationship is dissolved. The allowance must reach at least 80% of Shenzhen’s minimum wage. Assuming a full-time monthly minimum wage of 2,500 yuan, a whole month under this rule requires at least 2,000 yuan. A payment of 1,999.99 yuan falls short. Day 31 alone cannot determine a partial month’s amount. For assigned work performed after the limit, the parties may use a newly agreed pay standard.
+
+## Shenzhen: Is a day of rest paid after reaching the cycle threshold?
+
+Assume Article 26 of the [Shenzhen Employee Wage Payment Regulations](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) applies and normal working time is 160 hours in a 28-day cycle. If the employee has already worked at least 160 hours in that cycle before resting on the last day, the employer must treat the employee as having provided normal labor and pay wages. At 159 hours, Article 26 alone establishes neither that duty nor that the rest is unpaid. The 160 hours are an example.
+
+## When must an employer with 100 workers have a primary trade union committee?
+
+Under [Article 11(1) of the Trade Union Law](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673), 24 members may elect one organizer to coordinate activities, form a separate committee or form a joint committee with members of at least one other unit. With the workforce unchanged at 100, a committee becomes mandatory when membership reaches 25. Lean proves this transition for every such employer with at least 25 workers.
+
+## Do only union members’ wages count?
+
+An employer with a union pays members RMB 300,000 and nonmembers RMB 200,000 in one month. Its contribution is 2% of RMB 500,000, or RMB 10,000. Paying RMB 6,000 on members’ wages alone leaves a shortfall of RMB 4,000. Members’ dues cannot offset that amount. [Trade Union Law, Article 43](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) · [Proof and example](../../CnLaw/Semantics/TradeUnionFunds.lean)
+
+## Does missing the filing deadline for HR consulting trigger a fine?
+
+A commercial provider offering only HR management consulting can still file on day 15. If it has yet to file on day 16, the human resources and social security authority must order correction. The CNY 5,000–10,000 fine applies only upon refusal to comply with that order. Late filing alone does not establish unlicensed job placement. If the provider also recommends workers to employers, check licensing for that activity separately. [Rule and proofs](../../CnLaw/Semantics/HumanResourceServices.lean)
+
+## What resets on a second public-service job placement?
+
+A worker with employment difficulties from a household with no employed members was 11 years from statutory retirement at the initial assessment of the post subsidy. Suppose the first three-year term ends with eight years left to retirement and 36 months of post subsidy and 30 months of social insurance subsidy recorded. The worker still struggles to find work through other channels and receives a second placement through the prescribed procedure. Both counters restart at zero. The placement count rises to two. Even if all other conditions hold at the end of the second term, this provision cannot support a third placement.
+
+Article 7(ii) of the [Measures for the Administration of Employment Subsidy Funds, Cai She 〔2026〕 No. 1](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm) permits a further placement. Eligibility does not guarantee a job or full payment. Articles 9 and 10 require separate funding checks.
+
+## Can a training completion certificate support both subsidies?
+
+A registered unemployed urban resident who completes qualifying employment skills training can meet the certificate requirement in point 1 with a training completion certificate alone. Even after a first assessment pass in that trade, point 4 still requires an appropriate assessment certificate. Two prior vocational training subsidies leave room for one more. Three exhaust the personal limit. Each claim also requires checks for duplicate benefits for the same project and staffed establishment posts in government organs or public institutions. [Employment Subsidy Fund Measures, Articles 6(I), 9 and 10](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)
+
+## Can agreement bring RMB 200,000.01 within small claims?
+
+Assume a local annual average wage of RMB 100,000 for employed persons and an otherwise eligible simple monetary claim before a basic people's court or its dispatched tribunal. Small claims procedure applies by law at RMB 50,000 and requires both parties' agreement at RMB 200,000. Both routes give finality at first instance. One more fen exceeds the ceiling even with agreement.
+
+The amount is only one condition. A counterclaim during proceedings forces the court to leave small claims and apply other summary rules or transfer by ruling if ordinary procedure is required. See the [model of Civil Procedure Law Articles 165, 166 and 169 and the related interpretation](legal-mapping.md#small-claims-finality-at-first-instance-and-mandatory-exit).
+
+## Does pay revert when a demotion ends?
+
+For non-managerial public institution staff, a demotion ends automatically on expiry if the person showed repentance and committed no further misconduct during the term. National rules then govern appraisal and promotion, but release alone does not restore former pay. If review or appeal establishes unclear facts and insufficient evidence, the decision must be revoked and made anew, directly or by order to the original unit. Actual revocation with a need for restoration calls for corresponding pay to be restored. An assessed pay loss of 6,000 yuan (600,000 fen) must be compensated. Reduction also triggers compensation for lost pay. A changed decision requires adjustment as needed, but a change without reduction does not trigger this compensation. [Arts. 32 and 36–38](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html) · [Lean](../../CnLaw/Semantics/InstitutionDisciplinePay.lean)
+
+## Has the five-year period ended six years after release on parole?
+
+If two years of parole supervision ended successfully, only four years have elapsed since expiry. Assume two ordinary intentional offenses committed in adulthood, with at least fixed-term imprisonment imposed for the first and warranted for the second. General recidivism applies. If the second ordinary offense occurs six years after expiry, the pair does not qualify. If both intentional adult offenses fall within Article 66, the five-year limit does not apply even across categories. Prior completion or pardon remains necessary.
+
+## Who owns a gift when only wages are separate by agreement?
+
+Suppose a valid written agreement between spouses covers only wages. An ordinary gift received by one spouse during marriage remains joint property unless the gift contract designates that spouse alone. In that case the gift is separate property. This assumes a known source and no commingling and excludes special cases such as parental contributions to a home purchase. [Rules and proofs](legal-mapping.md#assets-outside-the-scope-of-a-marital-property-agreement)
+
+## How does one yuan affect Beijing’s minimum contribution base?
+
+Under [section II of Beijing notice 京人社发〔2026〕7号](https://www.beijing.gov.cn/zhengce/zhengcefagui/202608/t20260821_4831679.html), an eligible individual choosing a base for July 2026 falls below the minimum at CNY 7,269. A base of CNY 7,270 qualifies and gives a monthly pension contribution of CNY 1,454. The maximum of CNY 36,348 also qualifies and gives CNY 7,269.60. Adjustments to past payments are a separate question. [Boundary proofs](../../CnLaw/Semantics/BeijingFlexiblePension.lean)
+
+## Can a restaurant hire a 15-year-old waiter with guardian consent?
+
+No. Even with written guardian consent, an ordinary restaurant cannot hire a 15-year-old waiter. With the same consent, a sports organization hiring a 15-year-old professional athlete qualifies for the exception and must protect the athlete’s physical and mental health and right to compulsory education. Written consent is a fact of the example. Neither employer is a special craft employer. If such status is confirmed or remains possible, separate review is required under [Article 15(2) of the Labor Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html) and applicable national rules. [Articles 2(1) and 13(1) of the Provisions on the Prohibition of Child Labor](https://xzfg.moj.gov.cn/front/law/detail?LawID=604) · [Scope](legal-mapping.md#hiring-under-age-16-and-the-arts-and-sports-exception)
+
+## Open-air work at 39.9°C and 40.0°C (rule verification)
+
+Under Arts. 8(1) and 24 of the Administrative Measures for Heatstroke Prevention and Cooling, absent the emergency exception, a forecast daily high of 39.9°C caps open-air work at six hours. Even a six-hour schedule must avoid the hottest three hours and respect national limits on continuous work. At exactly 40.0°C all open-air work must stop for the day. [Scope](legal-mapping.md#scheduling-outdoor-work-in-the-open-air-during-hot-weather) · [Theorem `boundary_399_400`](../../CnLaw/Semantics/OutdoorHeat.lean)
+
+## When is a basic pension application overdue?
+
+[Article 18 of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) allows 20 working days for processing. Suppose the receipt date counts as a working day, the first 21 calendar days include two days off, and the next two days are working days. Completion on calendar day 22 is timely because it is working day 20. Completion the next day is overdue. [Worked example](../../CnLaw/Semantics/PensionDeadline.lean)
+
+## Can an employer deduct RMB 600 from monthly wages of RMB 3,000 for economic loss?
+
+Suppose the worker caused the employer a loss, the employment contract provides for compensation, RMB 2,000 remains due and the local monthly minimum is RMB 2,600. Under Article 16 of the Interim Provisions on Wage Payment, 20% of wages is RMB 600, but at least RMB 2,600 must remain. The most deductible this month is RMB 400. A smaller deduction or zero also respects both limits. [Lean example](../../CnLaw/Semantics/WageLossDeduction.lean) · `wage_3000`
+
+## Do 44 votes suffice when 60 of 90 representatives attend?
+
+Under Article 36(2) of the Provisions on Collective Contracts, 60 just meets the quorum. Although 44 is a majority of those present, it falls one short of half of all representatives. Both 45 and 46 approvals meet the two numerical requirements. With only 59 present, even unanimous approval cannot cure the quorum shortfall. [Lean proof](../../CnLaw/Semantics/CollectiveContractVote.lean)
+
+## Does one failed self-service check mean pension payments must stop?
+
+A retiree’s self-service check fails and data matching cannot confirm eligibility either. Under [Article 26 of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693), the agency may ask the employer or a third-party institution to verify eligibility. Those two results alone do not require payment to stop. If the retiree continues to collect benefits after a suspected loss of eligibility, the agency must investigate. Payment stops under this provision once the investigation confirms ineligibility. [Lean example](../../CnLaw/Semantics/PensionVerification.lean)
+
+## Tax on a quarterly annuity of CNY 9,000
+
+Under [Part IV, first paragraph of Caishui (2018) No. 164](../../corpus/iit_transition_notice.md), effective 1 January 2019, a qualifying enterprise annuity taxable in full at statutory retirement age averages CNY 3,000 per month. At 3%, tax is CNY 90 per month or CNY 270 per quarter. Applying the monthly schedule once to the whole quarter would incorrectly yield CNY 900 less CNY 210, or CNY 690. The same calculation applies to occupational annuities. This verifies the calculation and makes no finding of legislative defect. [Model and scope](legal-mapping.md#individual-income-tax-on-quarterly-retirement-annuities)
+
+## Does leaving a Shenzhen job midyear mean half a bonus?
+
+First establish entitlement and confirm that the payment cycle was incomplete when employment ended. Under Article 14(2) of the Shenzhen Regulations on Payment of Employee Wages, check the employment contract, collective agreement and lawfully adopted enterprise rules in order. Only if all three are silent does actual work time control. Half the full-year work time gives CNY 6,000 on a CNY 12,000 base. The departure month alone cannot establish that fraction.
+
+[Gazette](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [Article 14](../../corpus/shenzhen_wage_payment.md) · [Lean](../../CnLaw/Semantics/ShenzhenBonus.lean)
+
+## When do Shanghai resident pension payments stop after death?
+
+Suppose a Shanghai resident pension recipient dies on 15 June 2026. Death does not trigger a stop in June. Payments stop from July. Under the original Article 16 rate, the family may claim RMB 6,000. The municipality and the district of the recipient’s household registration each bear RMB 3,000. Any excess or fraudulently claimed pension covered by the recovery rule must be recovered before payment can be processed. [Lean](../../CnLaw/Semantics/ShanghaiResidentPensionDeath.lean)
+
+## Shanghai resident pensions after a move
+
+Rule check under [沪府规〔2023〕18号, Art. 18](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html). A participant moving household registration from Shanghai to another province during the contribution period may apply at the destination if a transfer is needed. On completion, a settled balance of 30,000 yuan transfers in full and the prior 12 years count. Two further credited years bring the total to 14. Once benefits are lawfully being received, the relationship stays with the original location even after a move. [Worked example](../../CnLaw/Semantics/ShanghaiResidentPensionTransfer.lean)
+
+## Do both ten-year thresholds include equality?
+
+A staff member has worked continuously for 120 months at the same public institution and requests a contract through retirement. With exactly 120 months until statutory retirement age, [Article 14](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) does not require the institution to sign. With 119 months left, it does. With only 119 months of continuous service or without that specific request, the duty under this article does not arise. [Verified examples](../../CnLaw/Semantics/PublicInstitutionRetirement.lean)
+
+## Do two separate 15-day absences in one year suffice?
+
+Suppose a public institution employee returns to work between two unauthorized absences of 15 working days each and has no other absences. The longest spell is 15 days and the total is 30. Neither exceeds the limit in Article 15 of the Regulations on Personnel Management of Public Institutions. One more working day of unauthorized absence in the same period brings the total to 31. The cumulative test then passes even if no spell exceeds 15 days. The institution must still decide whether to terminate the appointment contract in accordance with law.
+
+## Unsatisfactory annual assessments and termination by public institutions
+
+Where Article 16 applies and other bars have been ruled out, two consecutive unsatisfactory annual ratings and 30 days’ advance written notice satisfy the provision even if the employee agrees to reassignment. Neither 29 days nor oral notice alone suffices. With only one such year, agreement defeats this ground, while disagreement and 30 days’ written notice suffice. Termination remains optional. [Lean](../../CnLaw/Semantics/InstitutionAssessment.lean)
+
+## Is a labor inspection investigation completed on working day 75 late?
+
+This example applies the national rule to a verified count of working days. Article 17 of the Regulation on Labor and Social Security Inspection generally allows 60 working days from filing to complete the investigation. Even in a complex case, an extension without approval from the head of the labor and social security administrative department leaves completion on working day 75 late. If the department obtains that approval and extends the period by 30 working days in the same complex case, day 75 is timely. Working day 90 is the last day of the extended period. The subsequent decision has a separate deadline.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
@@ -946,9 +1315,47 @@ Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input
 
 Verification of the existing rule. With 8 years of total service and 2 years with the current employer, the quota is 3 months and the observation window is 6 months. Confirmed spells of 1 and 2 months within that window exhaust the quota. Returning to work in between does not reset the total. [Provisions, proofs and scope](legal-mapping.md#medical-leave-quotas-and-accumulation-for-illness-or-non-work-injury)
 
+## Does a flood end an enterprise annuity plan?
+
+Even if the flood qualifies as force majeure, the plan continues if performance remains possible and no other ground applies. If the flood makes performance impossible and the enterprise has notified the trustee, its first report to the human resources and social security authority is timely on day 10 after termination and late on day 11. Fund liquidation and Chapter IV account handling still require separate checks. [Rule check under Articles 12 and 13](legal-mapping.md#enterprise-annuity-plan-termination-and-follow-up-duties)
+
+## Can a new employer see earlier contributions?
+
+A participating employer presents valid proof to query three records for a worker hired in July and still employed in August. Under Articles 2, 15 and 22 of the [Measures for the Administration of Individual Social Insurance Rights Records](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195216/content.html) (Ministry Order No. 14, effective July 1, 2011), June contributions at the previous employer predate the job and August benefit receipts fall outside the permitted categories. Only August contributions at the new employer pass both tests.
+
+The [worked example](../../CnLaw/Semantics/EmployerInsuranceQuery.lean) covers only Article 15(3). Separate provisions govern the worker’s own query. The agency may never exchange the entire database, even if each field passes the filter.
+
+## Why can the same enterprise annuity total give different results?
+
+On annual payroll of RMB 1 million, RMB 80,000 from the employer and RMB 40,000 from employees exactly meet both Article 15 caps. With RMB 81,000 and RMB 39,000 respectively, the total remains RMB 120,000 but the employer exceeds its cap by RMB 1,000. With RMB 80,000 and RMB 41,000, only the combined cap is exceeded. These examples check only the two caps. [Lean examples](../../CnLaw/Semantics/EnterpriseAnnuityCaps.lean)
+
+## Enterprise annuity allocation at the fivefold limit
+
+An employer credits RMB 10,000 to 10 participants in one period. The average is RMB 1,000. A maximum of RMB 5,000 meets the Article 18 limit exactly. Moving one fen from another account to the largest allocation raises it to RMB 5,000.01 and breaches the limit. RMB 5,001 also exceeds it. This example checks only the numerical cap. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityAllocation.lean)
+
+## Can an enterprise annuity custodian also manage investments?
+
+One plan lists trustee 1, account manager 2, custodian 3 and investment managers 4 and 3. The first three roles each have one entity, but entity 3 acts as both custodian and investment manager, triggering the prohibition in Article 6(1). [Scope and proof](legal-mapping.md#enterprise-annuity-fund-managers-and-conflicting-roles)
+
+## Can an average establish compliance with the enterprise annuity account fee cap?
+
+Article 56 of the Measures for the Administration of Enterprise Annuity Funds applies to each account each month. For 100 ordinary accounts billed for 12 months each, the enterprise establishing the plan pays separately, up to RMB 6,000 in total. Two accounts charged RMB 5.01 and RMB 4.99 in one month average RMB 5, yet the first exceeds the cap. The same cap applies to contractually authorized deductions from beneficiaries’ own retained or retiree accounts.
+
+## When does the objection period for an enterprise annuity plan start?
+
+Under Article 10 of the Enterprise Annuity Measures, submission and receipt can be days apart. Suppose the competent authority receives the text five days after submission. Fifteen days after submission, only ten days have elapsed since receipt. Five days later the period expires and the plan takes effect if there has been no objection. An objection on day 14 or 15 of that period blocks this route for the filing.
+
+## Making up two years of enterprise annuity contributions
+
+After contributions resume, make-up payments are optional. Suppose an actual two-year suspension corresponds to RMB 24,000 under the plan in force at suspension. A proposal covering two years for RMB 25,000 meets the time limit exactly but exceeds the monetary limit by RMB 1,000. Article 16 of the Enterprise Annuity Measures requires both limits to hold. [Rule and proof](legal-mapping.md#two-limits-on-enterprise-annuity-make-up-contributions)
+
 ## Worked example of enterprise annuity vesting on changing jobs
 
 The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
+## Enterprise annuity payments before retirement age
+
+An employee is two years (24 months) short of the applicable retirement age and has no other ground for withdrawal. Partial loss of capacity for work leaves early withdrawal barred. With complete loss established, the employee may receive installments. Upon reaching the applicable retirement age, the employee may receive installments on age grounds alone, even with only partial loss of capacity for work. This verifies Articles 24(i) and 25 of the Measures for Enterprise Annuities. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityWithdrawal.lean)
 
 ## VAT rate treatment under Articles 12 and 13
 
@@ -990,13 +1397,35 @@ When a court dismisses the administrator’s action challenging a creditor-initi
 
 ## Stage III (v0.3) rule checks
 
+### Can a demerit last year still block title review this year?
+
+A technical professional with no management duties at a public institution receives a demerit on 15 December 2026. The 2026 annual assessment records comments without a rating. On 15 June 2027 the twelve-month term still bars professional title review. The demerit alone cannot justify withholding a rating for 2027 because the assessment restriction covers only the decision year. [Articles 2 and 5–7 and model scope](legal-mapping.md#public-institution-discipline-across-calendar-years)
+
+### Whose argument fails when circumstances change before filing?
+
+Suppose a bigamous marriage was registered on 1 March 2025. The defendant divorced the prior spouse the next day and was sued on 1 September. Under Article 1 of Marriage and Family Interpretation II, the court rejects the defense that the later marriage became valid on 2 March. The same applies if the prior spouse died instead.
+
+Now suppose age was the sole ground at registration. One party reached marriageable age on 1 April and the other on 1 September. The ground remains for a filing on 31 August. For a filing on 1 September, the court rejects the invalidity claim under Article 10 of Interpretation I. The [rule check](../../CnLaw/Semantics/MarriageInvalidity.lean) leaves the overall judgment open.
+
 ### Economic layoff headcount threshold
 
 This checks Article 41(1) of the Labor Contract Law. With a confirmed statutory ground, 17 proposed layoffs in a workforce of 180 fall below the threshold, while 18 equal 10% and trigger the procedural check. Twenty proposed layoffs in a workforce of 201 meet the absolute threshold on their own. Falling below the threshold does not authorize direct unilateral termination. [Provision and scope](legal-mapping.md#economic-layoff-headcount-and-procedure) · [#326](https://github.com/lean-cn-law/lean-cn-law/issues/326)
 
+### Which employer bears work injury insurance liability?
+
+A worker employed concurrently by A and B suffers a work injury while performing a task for B. Under Article 3(1), item (1) of [SPC Fa Shi No. 9 of 2014](https://www.court.gov.cn/fabu/xiangqing/6775.html), effective 1 September 2014, the court must uphold the social insurance administration’s designation of B as liable. The model selects B alone. If the worker’s assignment at the time is unclear or the worker was performing no task for either employer, the model leaves the question open.
+
 ### What if the third party pays the injured worker’s hospital directly?
 
 Suppose an agency refuses work-injury benefits because the worker has sued the third party that caused the injury. The third party has paid the hospital RMB 4,000 towards a verified RMB 10,000 bill. Article 8(3)’s exception covers RMB 4,000. The remaining RMB 6,000 requires a benefits assessment. The hospital’s receipt alone does not establish that the worker or relative received civil compensation. If the agency’s claim that a suit was filed is disproved, its reason contradicts the record. An uncertain suit calls for evidence, and a genuinely different reason needs separate review. None of these findings automatically awards benefits. [Article 8](../../corpus/work_injury_admin_interp.md) · [Model and examples](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+
+### Who pays the two subsidies when a grade 8 worker leaves employment in Guangdong?
+
+Under [Guangdong’s 2019 amended regulation](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html), Article 32 paragraph 2 and Articles 33 and 64, assume ordinary coverage, lawful dissolution, no basic pension benefits and no other exclusion. The worker’s statutory personal wage is CNY 7,000. Contributory wages of CNY 64,000 over eight actual contribution months in the last twelve average CNY 8,000. Both provincial benchmarks are CNY 10,000 and neither city benchmark is higher. The average falls within CNY 6,000–30,000 and exceeds CNY 7,000. The fund pays four months of medical subsidy (CNY 32,000) and the employer pays fifteen months of employment subsidy (CNY 120,000). Receipt of basic pension benefits or death excludes this route. [Lean](../../CnLaw/Semantics/GuangdongInjuryExit.lean)
+
+### Which wage determines a grade 10 disability grant?
+
+Under Article 37 item (1) and Article 64 paragraph 2 of the Work Injury Insurance Regulations, a grade 10 grant covers seven months. Suppose the pooling area's monthly employee average is RMB 10,000. An average monthly contribution wage of RMB 4,000 over the 12 months before injury uses the RMB 6,000 floor, yielding RMB 42,000. A wage of RMB 10,000 yields RMB 70,000. A wage of RMB 35,000 uses the RMB 30,000 cap, yielding RMB 210,000. Wages exactly at the floor or cap give the same respective grants.
 
 ### Retirement benefit supplement for workers with grade 1–4 work injuries
 
@@ -1006,9 +1435,19 @@ Once the worker reaches the applicable retirement age, lawfully completes the re
 
 A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. [Provisions and assumptions](legal-mapping.md#annual-leave-proration-when-an-employee-changes-employers-within-a-year) · [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
 
+### Does enrollment alone qualify someone for Shanghai long-term care benefits?
+
+Under Articles 3, 8, 13 and 26 of the [Shanghai pilot measures](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html), consider two people in 2026, both enrolled in long-term care insurance, aged 60, with valid level 2 assessments. Neither has completed the prescribed basic pension claim formalities. Both must participate. The employee medical insurance participant still needs those formalities. The resident medical insurance participant meets the general benefit conditions. Assuming an assessment isolates the effect of the formalities without implying that an employee can bypass the application requirements.
+
+Even with all formalities complete, neither can rely on an expired assessment. A legally extended assessment remains usable. [Assessment rules, sections VII and VIII](https://ybj.sh.gov.cn/cmsres/82/82d2d4801aff4efaa053be8d042fd039/02dff682c07d24e95f0cd0fd438075bc.pdf) · [Lean verification](../../CnLaw/Semantics/ShanghaiLongTermCare.lean)
+
 ### Pension benefit location after cross-province employment
 
 Rule check: once the person qualifies for benefits, with the current basic pension relationship in non-household province C and 180, 120 and 119 credited months in A, B and C respectively, B is selected. At 120 months in C, C is selected. This follows the statutory order and threshold and is not classified as a defect. [Lean theorems and example](../../CnLaw/Semantics/PensionBenefitLocation.lean)
+
+### Who pays after eight, eight and three years in three provinces?
+
+A covered Hong Kong, Macao or Taiwan resident works successively in A, B and C under employees’ basic pension insurance. The current relationship is in C. With no applicable specific arrangement, at first eligibility A and B tie at 96 months each. B comes later, so B consolidates the relationship and corresponding funds, processes the claim and pays benefits. C is most recent but has only 36 months. No further transfer or continuation follows receipt of pension benefits. [Rule check under Arts. 8 and 12](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html) · [Lean proof](../../CnLaw/Semantics/HmtPensionLocation.lean)
 
 ## How successive receipts discharge both debts
 
@@ -1017,6 +1456,10 @@ After a court upholds subrogation, the debtor’s counterparty pays the creditor
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## Can a rehired pensioner keep paying for employee medical insurance individually?
+
+Yes, if the worker has yet to receive employee medical insurance benefits for retirees and elects continued coverage. Consider a rehired worker who continues working within the scope of [joint Order No. 56 of five departments](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml) from July 1, 2026 onward. Even without agreement on employer payment of medical contributions, the worker may pay individually and continues to receive basic pension benefits. The employer must enroll the worker in work injury insurance and pay the premiums. The worker pays zero. Articles 15–17 set out these separate rules. Articles 2, 23 and 24 govern scope and commencement. This example does not determine work injury benefits.
 
 ## Statutory age alone does not end a contract during flexible delayed retirement
 
@@ -1045,6 +1488,10 @@ Assume that ownership, necessary expenses and reserves have been settled. The in
 The amount available depends on what belongs to the estate. First set aside property belonging to the surviving spouse and other family members. The default division of marital property into equal halves works even for an odd number of fen. If the same heir lacks capacity to work and has no source of livelihood, a legally assessed necessary share must also be reserved. For example, take CNY 1,000,000 in cash, an assessed reserve of CNY 250,000 and CNY 650,000 owed. A promised CNY 250,000 cash legacy can be executed only up to CNY 100,000. [Civil Code Articles 1153, 1159 and 1162](../../corpus/civil_code_succession.md)
 
 An heir who actually received CNY 200,000 with no protected reserve and faces CNY 300,000 in allocated taxes and debts has a compulsory inheritance-based cap of CNY 200,000. Payment of the extra CNY 100,000 is voluntary. If everything the heir received is the necessary Article 1159 reserve, their compulsory charge is zero. Effective renunciation allows an heir to decline this liability. In the Supreme People's Court's second estate-administration example, heirs who had declared renunciation in writing nonetheless collected or disposed of estate property. The court rejected the application to appoint a public body as estate administrator. The model requires a finding on effective renunciation before assigning this outcome. [Civil Code Article 1161](../../corpus/civil_code_succession.md) · [Succession Interpretation I](../../corpus/civil_code_succession_interp1.md) · [Supreme People's Court case 2](https://www.court.gov.cn/zixun/xiangqing/500671.html)
+
+## How much credit does a cross-region hire receive?
+
+An employer directly hires a worker of employment age from another region outside the authorized staffing establishment. The worker works all year under a lawful one-year employment contract, receives exactly the local minimum each month under the local pay definition (including employee social insurance contributions in Luoding) and has social insurance paid in full. Under Articles 4 and 7 of Cai Shui [2015] No. 72, a valid grade 2 disability certificate gives credit for two workers each month. Grade 3 gives credit for one. An 11-month contract alone misses the threshold. Filing review and the levy amount are separate questions. [Issue #796](https://github.com/lean-cn-law/lean-cn-law/issues/796)
 
 ## Shanghai's 30-employee exemption threshold
 
@@ -1082,6 +1529,10 @@ A Shenzhen appellate court upheld a conviction for refusing to pay wages and gra
 
 The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Supreme People's Court Compensation Committee kept the award for loss of liberty and raised the mental-distress award to RMB 1.2 million. It applied the interpretation effective on 1 April 2021 and considered the conviction, detention and mental harm. The Lean replay checks the transition for the pending case, the grounds for exceeding the ordinary 50% benchmark, and the amount recorded in the decision as separate facts. [SPC case 1](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [Issue #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [Sources and model](legal-mapping.md#ordinary-benchmarks-and-exceptions-for-mental-distress-awards)
 
+## Must a refrigerator buyer sue within six months?
+
+Under Article 23(3) of the Consumer Rights Protection Law, the six-month test turns on the discovery date. A consumer receives a refrigerator from a trader for household use on 10 January 2025. The parties dispute an alleged defect. Assuming no extension, the period ends on 10 July. If the consumer discovers the problem on 20 May and sues on 20 August, the trader still bears the burden of proof concerning the defect. Discovery on 20 July falls outside the period. Article 23(3) then leaves the burden unallocated and creates no presumption that the refrigerator was sound. Limitation periods are a separate question.
+
 ## Consumer-fraud additional compensation (phase 3)
 
 Once Art. 55(1) applies, additional compensation is the greater of triple the price/service fee and RMB 500. Prices of RMB 166.66 and RMB 166.67 produce RMB 500 and RMB 500.01; the amount never decreases with price. Regulations Art. 49 limits its material-defect exception to claims based solely on that defect, with both unaffected quality and no misdirection, and separately excludes established abusive extraction/extortion. Special laws require a separate regime. Fraud, request and the statutory base are external determinations; missing evidence stays unresolved. Refunds are separate. This is rule verification, with no new defect finding or amendment proposal. [Scope, editions and proofs](legal-mapping.md#consumer-fraud-triple-additional-compensation-and-the-rmb-500-floor-phase-3).
@@ -1091,6 +1542,10 @@ Once Art. 55(1) applies, additional compensation is the greater of triple the pr
 An employee supervisor earning RMB 4,000 a month is owed six months of wages, or RMB 24,000. Substituting the enterprise average of RMB 6,000 yields RMB 36,000 in the literal model. Case evidence or authoritative guidance is needed to establish how an ordinary arrears claim would be assessed. This finding is under doctrinal review.
 
 The SPC interpretation separately addresses a claim arising after a director, supervisor or senior manager returns wage income obtained while the business owed wages generally. The amount calculated at the enterprise's average employee wage ranks with wage arrears. The excess may rank as ordinary bankruptcy debt. The model selects the result based on how the claim arose and retains both figures for the ordinary arrears comparison. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Sources and model](legal-mapping.md#review-of-bankruptcy-wage-arrears-and-returned-income)
+
+## How long does an injured worker in Shanghai have to request review of an assistive device decision?
+
+This example applies [Articles 8 and 9 of the Shanghai measures](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html) and assumes no holiday extension. Suppose the committee completes its expert assessment, makes the decision and issues the certificate on day 60 after acceptance. Both parties receive it on day 70. An injured worker who objects and applies to the original committee on day 85 is still within the window, exactly 15 days after personal receipt. Day 86 falls outside it. Earlier receipt by the employer would leave the worker’s deadline unchanged.
 
 ## Why was the first maternity-benefit application returned while a later one was paid?
 
@@ -1110,9 +1565,23 @@ The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model se
 
 With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](../vat-credit-carryforward.md)
 
+## Can the investment manager stop setting aside reserves when the trustee reaches 5%?
+
+That threshold applies only to the trustee. Under Articles 29 and 44 of the Measures for the Investment Management of Basic Pension Insurance Funds, suppose net assets are RMB 100 million and annual net income is RMB 2 million. A trustee reserve of RMB 5 million is exactly 5% of net assets. The trustee may stop or continue to set aside 1% of annual net income, or RMB 20,000. One fen less in the reserve would leave the trustee below the threshold.
+
+The investment manager must still set aside 20% of the RMB 100,000 in management fees collected this period. The two amounts happen to equal RMB 20,000 each, but the parties and calculation bases differ.
+
 ## Book credits and cash funding in public-sector occupational annuities
 
 On an individual contribution base of CNY 10,000, the CNY 400 employee contribution is cash-backed in both kinds of unit. The CNY 800 unit credit is initially booked and funded before retirement as prescribed for a fully fiscally funded unit. It is cash-backed directly for other units. These are two posting paths, not a defect. [Provisions and scope](legal-mapping.md)
+
+## Occupational annuities on moving to an enterprise
+
+A covered public institution employee moves to an enterprise with an established enterprise annuity scheme. The assessed occupational annuity balance of CNY 80,000 follows the employee. If the new employer operates neither scheme, the original manager continues to manage the full CNY 80,000. The employee receives no cash payment from this change of jobs. [Lean](../../CnLaw/Semantics/OccupationalAnnuityTransfer.lean)
+
+## Can a retiree switch occupational annuity methods?
+
+A public-sector retiree chose monthly payments based on the divisor applicable at retirement. After three months, the retiree wants to use the funds to buy commercial pension insurance. Article 9(1) bars the switch. The election binds even before the first payment. If the earlier choice is unknown, the assessment stays pending. [Scope and proofs](legal-mapping.md)
 
 ## Cost recovery for nonresident equity-transfer installments
 
@@ -1122,9 +1591,24 @@ For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no ta
 
 In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
 
+## How long must the employment contract run for a six-month assignment?
+
+Under Article 5 of the Interim Provisions on Labor Dispatch, a written fixed-term employment contract between the agency and worker for 24 months exactly meets the two-year minimum for a six-month assignment. A 23-month contract falls one month short. Extending the assignment cannot make up that month. This check covers only contract form, type and term.
+
 ## Labor Dispatch 10% Cap
 
 This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)
+
+## Monthly pay after a dispatched worker returns
+
+Suppose the contract continues and the worker has no work for two full months after return. The local minimum is RMB 2,500 each month. The dispatch agency pays RMB 2,400 for the first month and RMB 2,600 for the second. The average meets the minimum, yet Article 12(2) of the Interim Provisions on Labor Dispatch calls for monthly payment. The first month is RMB 100 short and the second has no shortfall. Any amount verified as back pay for the first month belongs in that month’s calculation. This checks the existing rule.
+
+---
+
+## Does refusing a new assignment amount to requesting termination?
+
+Establish the two facts separately. After a lawful return under Article 12 of the [Interim Provisions on Labor Dispatch](../../corpus/labor_dispatch_interim_rules.md), suppose the worker refuses a new assignment without requesting termination. With all other terms unchanged, a monthly pay cut from CNY 6000 to 5999 bars the agency from terminating on this ground under Article 15(2). Maintaining CNY 6000 or raising pay to CNY 6000.01 permits termination under Article 15(1). If the worker refuses the CNY 5999 offer and requests termination, the paragraph 2 exception applies. This alone gives the agency no unilateral authority. When several terms change, assess the overall terms first. [Model and proofs](../../CnLaw/Semantics/LaborRedispatch.lean)
+
 
 ## Construction Interpretation (II), Article 10: recalculating the price in Typical Case 3
 
@@ -1182,17 +1666,105 @@ This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 3
 
 For the same approved award in continuous payment, the foundation pension method applies with 61 months to statutory retirement. The award is recalculated under the basic pension method at 60 months and paid at the new rate starting at 59 months. The switch does not apply when credited contributions fell short of the minimum at application. The check concerns the method and timing, not whether the amount increases. [Provision mapping](legal-mapping.md#sickness-and-disability-allowance-recalculation-at-exactly-five-years-before-statutory-retirement)
 
+## When personal pension products remain after the cash transfer
+
+Cash and product rights are both inheritable upon death. After cancellation of the social security card due to death and bank review, the bank transfers RMB 20,000 to the account designated by the identified heir. Products worth RMB 30,000 remain. Even with zero cash left, the transfer is incomplete. The bank closes the funds account once the remaining assets have lawfully been transferred and the other applicable conditions verified. [Provisions and rule check](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-inheritance-and-funds-account-closure)
+
+## Personal pension contributions after switching banks
+
+A participant who contributed RMB 9,000 earlier in the calendar year has RMB 3,000 left after a lawful switch. From that same starting point, RMB 3,000 uses up the allowance while RMB 3,001 requires a warning and rejection. The bank should decline a switch on a day when a deposit has already occurred. Deposits, investments and withdrawals on the original account are blocked during the switch. [Rule check and scope](legal-mapping.md#personal-pension-contribution-limits-across-banks)
+
+## Can two spells of unemployment benefits qualify a participant for early personal pension withdrawal?
+
+Yes. Under [Notice No. 39 of 2025, sections 1(5), 3 and 7](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html), effective 1 September 2025, seven months plus five months of benefits within the two years preceding application meet this ground. Seven plus four fall one month short. An older month outside the window cannot make up the difference. Other grounds may apply independently. The agency still verifies the application. [Checked examples](../../CnLaw/Semantics/PersonalPensionUnemployment.lean)
+
 ## The medical-expense threshold for early personal pension withdrawal
 
 With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying catalogue payments in the 12 months before application does not meet this ground. A total of 4,000,001 fen does. A total of 3,999,999 eligible fen plus 2 fen outside the catalogue still does not meet it. Missing material facts require review. This verifies the rule without finding a legislative defect or deciding other grounds. [Provision, model and checked examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-withdrawals-on-the-medical-expense-ground)
+
+## Can three representatives abandon a worker’s arbitration claim on their own?
+
+Ten workers with a common claim may elect three representatives in arbitration subject to the collective dispute provisions. Nine workers fall short of the election threshold. For ten workers, two or six representatives fall outside the arbitration range. Even a properly sized group cannot abandon a represented worker’s claim without that worker’s consent. Unknown consent requires review. [Lean](../../CnLaw/Semantics/LaborDisputeRepresentatives.lean)
+
+## Joining a third party in labor arbitration
+
+After 30 counted days from acceptance, 15 days remain in the ordinary period. If the tribunal then decides to join a third party, a full 45-day period starts on the decision date. The 60-day ceiling with a qualifying extension applies to each period. It does not cap total elapsed time across restarts. [Provisions and proof](legal-mapping.md#labor-arbitration-deadlines-and-restarts)
+
+## Direct suits after termination of labor payment order proceedings
+
+Consider CNY 20,000 in wage arrears after a court ruling terminates payment order proceedings. If the worker applied under the Labor Contract Law and sues directly over the dispute, the court must advise arbitration first. If the worker applied with a mediation agreement after the employer missed its deadline and sues directly on that agreement, the court must accept the suit. Missing facts require review. [Provisions and proofs](legal-mapping.md#direct-suits-after-termination-of-labor-payment-order-proceedings)
+
+## Can a worker seeking CNY 8,000 in unpaid wages request advance execution?
+
+The worker may apply to the arbitral tribunal without providing security. If the parties’ rights and duties are clear and waiting would seriously affect the worker’s livelihood, the tribunal may grant or decline the request. If it grants the request, it refers the matter to a people’s court for enforcement. The CNY 8,000 figure alone cannot establish hardship. [Article 44 example](../../CnLaw/Semantics/LaborAdvanceExecution.lean)
+
+## Direct suits on wage IOUs also depend on the claims
+
+A worker who uses the employer's CNY 20,000 wage IOU as evidence and sues only for those arrears can go directly to court without prior labor arbitration. The court accepts the case as an ordinary civil dispute. If the worker also seeks confirmation of the employment relationship or pursues wages without relying on the IOU, [Article 15 of Labor Disputes Interpretation (I)](../../corpus/labor_dispute_interp1.md#L101) does not provide this route. Other grounds for acceptance require separate assessment.
+
+## Who missed the labor arbitration hearing?
+
+Both parties received written hearing notices by ordinary means and one stays for the hearing. If only the applicant refuses to appear without good cause, the tribunal may treat the application as withdrawn. If only the respondent does so, the tribunal may issue a default award. The same distinction applies to leaving mid-hearing without consent. Leaving with the tribunal’s consent triggers neither provision. The tribunal retains discretion. [Limits on simplified service and proofs](legal-mapping.md#nonappearance-and-early-departure-in-labor-arbitration)
+
+## Does eligibility survive a new contribution after early withdrawal?
+
+A participant withdrew personal pension funds while receiving minimum living assistance. After leaving that program, the participant paid RMB 1,000 into their own account. The payment restored contribution status. Without another qualifying ground, the participant cannot rely on former assistance to withdraw again. They can apply again upon reaching the age for receiving a basic pension. Once they withdraw on that ground, withdrawal status is permanent. [Provisions and proofs](legal-mapping.md#contributions-after-personal-pension-withdrawal)
+
+## Can the presiding arbitrator be outvoted?
+
+Yes. If the presiding arbitrator proposes CNY 10,000 and both others propose CNY 20,000, the award is CNY 20,000. The dissent must be recorded even if the presiding arbitrator chooses to sign. If the last proposal changes to CNY 30,000, no majority remains and the award is CNY 10,000. [Rule verification and scope](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#split-opinions-in-a-three-member-labor-arbitration-tribunal)
 
 ## Labor Arbitration Finality Uses a Per-Item Cap
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)
 
+## When only some workers challenge a single award
+
+A, B and C receive the same arbitration award. Only A brings a lawful action in time. All other relevant filing periods have expired and the employer has not sued. The award has no legal effect for A but takes effect for B and C. The court must accept their applications for enforcement. Acceptance does not guarantee recovery. [Article 17 of Labor Dispute Interpretation (I)](../../CnLaw/Semantics/LaborAwardEffect.lean)
+
+## Can one project pay another project’s wage debt?
+
+Project A has CNY 200,000 in its dedicated wage account. If the proposed CNY 50,000 transfer would take protected funds to pay migrant workers for work on Project B, Article 33 bars the transfer unless another law provides otherwise. The balance alone does not establish which funds are protected. The same restriction covers wage deposits. [Scope and proof](legal-mapping.md#protection-of-project-wage-funds)
+
 ## Wage advances and first payment in construction projects
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
+
+## Ten years of combined work at height and underground in Shanghai
+
+Under Shanghai’s rule, 60 months working at height followed by 59 months underground total 119 months. Combining the periods leaves the worker one month short of the longer 120-month requirement for work at height. One more month underground satisfies the service condition. Other eligibility criteria require separate checks. [Provisions, proofs and scope](legal-mapping.md#combining-service-in-special-occupations-in-shanghai)
+
+## Who pays the medical insurance premium while unemployment benefits are being paid?
+
+Under [Article 48 of the Social Insurance Law (2018 amendment)](legal-mapping.md#employee-medical-insurance-during-receipt-of-unemployment-benefits), recipients of unemployment insurance benefits participate in basic medical insurance for employees and are entitled to benefits. For a monthly premium of RMB 400, the unemployment insurance fund pays RMB 400 and the individual pays zero. Zero personal premiums do not imply zero out-of-pocket medical expenses.
+
+## When do Shanghai resident pensions resume after a sentence ends?
+
+Under Part V, item (5) of Shanghai Notice No. 4 of 2024, payments stop for recipients serving a sentence, except those under community correction. Suppose the sentence ends in March. The recipient applies in person with the relevant documents in April and the agency clears resumption that month. Payments start in May, the month after application. [Rule and proofs](legal-mapping.md#suspension-and-resumption-of-shanghai-resident-pensions)
+
+## What moves when Shanghai credits former small-town pension periods?
+
+Insured people may apply once they reach pension age. Suppose the transfer has been completed on application. Eight years in the former small-town scheme and seven non-overlapping years in the resident scheme count as 15 years in the resident scheme. The former small-town pension pool transfers RMB 0. The total alone does not establish entitlement to benefits. [Shanghai Notice No. 4 of 2024, Part X(2) and model](legal-mapping.md#crediting-former-small-town-pension-periods-in-shanghais-resident-scheme)
+
+## Which standard applies to a work injury device fitted outside Shanghai?
+
+A worker whose injury and need for an ordinary device have been confirmed in Shanghai is stationed in another province. With the Shanghai social insurance agency’s consent, the worker obtains the device in compliance with the rules from a contracted provider there. A hypothetical Shanghai catalogue standard of CNY 3,000 yields a standard of 300,000 fen. The actual payment requires separate assessment. Switching to a non-contracted provider puts the cost on the worker. Lack of consent alone does not establish personal liability.
+
+[Shanghai measures on assistive devices under work injury insurance](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html), Arts. 15 and 20 (沪人社规〔2024〕23号, 2024-11-30 through 2029-11-29). Dentures require separate review under Art. 14.
+
+[Lean](../../CnLaw/Semantics/ShanghaiAwayDevice.lean)
+
+## Shanghai resident pensions and collective contributions
+
+For a single collective contribution with no other aid that year, Articles 7 and 10 of Shanghai’s resident pension measures (沪府规〔2023〕18号) allow the account increase to exceed the highest tier. With the published CNY 7,300 ceiling, a qualifying contribution of 7,300 plus 800 from the participant and 270 from the district adds 8,370 before interest. One extra fen of collective aid crosses the ceiling. [Rule and assumptions](../../CnLaw/Semantics/ShanghaiCollectiveCredit.lean)
+
+## Can wages go to a spouse’s account if the spouse may collect cash?
+
+Under [Article 16 of the Shenzhen Employee Wage Payment Regulations](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) (fourth amendment effective 5 December 2025), a current employee who cannot collect cash in person for some reason may provide written authorization for a spouse to collect it. Marriage alone is insufficient. If the employer uses a bank, the spouse’s personal account fails the account test and the employee’s own account passes. After the employee dies, collection depends separately on status as an heir or legatee.
+
+## Shanghai long-term care choices at grades 4 and 5 (rule check)
+
+Under the [original 2026 terms, Articles 14–19 and 26](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html), assume entitlement, a valid assessment, compliant service and no exclusion. In three separate scenarios with a Shanghai designated provider and a CNY 1,000 fee base at grade 4, the fund pays CNY 900 for home visits, CNY 850 for community day care and CNY 850 for residential elder care. Grade 5 still qualifies by grade for home and residential care but falls outside day care. If the work injury insurance fund owes the charge, long-term care insurance pays CNY 0. [Lean check](../../CnLaw/Semantics/ShanghaiCarePayment.lean)
 
 ## Shanghai enterprise employee transitional pensions
 
@@ -1202,9 +1774,99 @@ This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] N
 
 Rule verification. With the schedule confirmed to apply and the same RMB 139,000 balance, approved age 60 yields a divisor of 139 months and RMB 1,000 per month. Approved age 62 yields a divisor of 125 months and RMB 1,112 per month. The number of months is a divisor, not the payment duration. [Provisions, proofs and scope](legal-mapping.md#employee-personal-account-pension-payment-months)
 
+## Futures hedging by basic pension insurance funds
+
+With a hedged item carried at RMB 1,000,000, short stock index futures worth RMB 1,000,000 at the close meet the cap. One more yuan exceeds it. A purely speculative trade worth RMB 900,000 passes the amount test but fails the purpose test under Article 38 of the Measures for Investment Management of Basic Pension Insurance Funds.
+
+## What replaces a bank guarantee after an RMB 80,000 draw?
+
+Under Article 20 of the Provisions on Wage Guarantees for Migrant Workers in Construction, after a bank pays RMB 80,000 under an RMB 300,000 guarantee, the general contractor cannot satisfy the rule by delivering a replacement for RMB 220,000 with the same scope on working day ten. Delivery of a same-scope RMB 300,000 guarantee that day meets the test. Delivery on day eleven is late. Issuing the new guarantee immediately extinguishes the old one, but issuance alone does not establish timely delivery. For an initially full cash deposit with no other principal movements, replenishing RMB 80,000 within ten working days of use restores the required balance.
+
+## Does one certificate suffice for a vocational training subsidy?
+
+Yes. Under Article 24(3) of the Regulations on Social Insurance Administration, a verified vocational skill level certificate alone meets the certificate requirement. An occupational qualification certificate also suffices on its own. Both can be present. The agency must review the evidence and finish processing within ten working days of receipt. With only the verified skill level certificate, completion on day ten passes both checks. On day eleven only the timing check fails. Eligibility and payment remain separate questions. [Article 24(3)](../../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../../CnLaw/Semantics/TrainingSubsidy.lean)
+
+## Processing deadlines for maternity expenses and maternity allowance
+
+An agency receives two complete applications on the same day. One is for manual reimbursement of maternity medical expenses in special circumstances. The other is an insured individual’s maternity allowance claim. Under [Article 20(2)–(3)](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693), if both remain pending, neither is overdue during working day 10. Only the allowance claim is overdue on working days 11 through 30. Once working day 30 ends, both are overdue. This checks processing deadlines only. Eligibility and payment dates are separate questions.
+
+## What happens when an objection succeeds on only one payment claim?
+
+One debtor receives a payment order covering two unpaid claims. On day 15 the debtor files a written objection with the court. Formal review leaves the court with reasonable doubt about the conditions for issuing the order on claim A. The court terminates the order procedure for A. The debtor acknowledges B and asks only for more time. The court dismisses that objection. With no extension or ground affecting the entire order, on day 16 the order has lapsed for A and the creditor may apply to enforce B. If review of A is still pending, the model leaves A unresolved. This example checks the existing rule for separate claims. [Civil Procedure Law, Arts. 227–228](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) · [SPC Interpretation, Arts. 432, 435–436](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)
+
+## Shenzhen arbitration hearings and paid time for witnesses
+
+Under [Article 27(3) of the Shenzhen Employee Wage Payment Regulations](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html), take a covered employee whose normal working hours run from 09:00 to 12:00. If the employee participates in arbitration as a witness from 10:00 to 12:00, the employer must treat all 120 minutes as normal work and pay wages. Merely observing for the same period counts for 0 minutes under this item. If the employee instead participates in litigation as a witness from 11:00 to 13:00, only the 60 minutes before noon overlap.
+
+The item also covers people’s assessors taking part in trials. A zero result leaves other items and other grounds for payment open.
+
+## How much maternity leave follows a difficult twin delivery?
+
+Under Article 7(1) of the *Special Provisions on Labor Protection of Female Employees*, the total is **128 days**. A difficult delivery adds 15 days to the base 98, and the second infant adds another 15. The base already includes up to 15 days before delivery. Taking all 15 leaves 113 days. This calculation covers only that paragraph. [Rule and proofs](legal-mapping.md#maternity-leave-for-difficult-deliveries-and-multiple-births)
+
+## Can residents transfer medical insurance without moving household registration?
+
+Under [Article 13(1)–(2) of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (effective 1 December 2023), residents enrolled in the scheme who move their habitual residence from pooling area A to B while keeping household registration unchanged may transfer their insurance relationship under applicable rules. A short business trip that changes neither fact does not trigger paragraph 2. For employees taking up work across pooling areas, the employee insurance relationship transfers with them. Processing dates are a separate question in both cases. [Rule check](../../CnLaw/Semantics/MedicalInsuranceTransfer.lean)
+
+## Who still owes records when a dispatched worker requests occupational disease diagnosis or appraisal?
+
+This checks Article 10(2) of the Interim Provisions on Labor Dispatch. Assume all four categories are required. The host handled the matter and truthfully supplied both occupational and exposure histories. The dispatch agency supplied all other materials. The host still owes the workplace hazard testing results. [Duties and scope](legal-mapping.md#occupational-disease-diagnosis-and-appraisal-for-dispatched-workers)
+
 ## Breastfeeding work schedules and time
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
+
+## Employee insurance for residents of Hong Kong, Macao and Taiwan
+
+A Hong Kong resident who is a Chinese citizen is lawfully hired by a lawfully registered mainland employer. Assume no specific arrangement applies. If the employee keeps local social insurance in force, holds the relevant authorized body’s certificate and elects to forgo both schemes, only basic pension and unemployment insurance may be omitted. Employee basic medical, work injury and maternity coverage remain mandatory. A record of a terminated relationship alone leaves all five mandatory. [Order No. 41, Articles 1, 2(1), 11 and 12](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html) · [Lean example](../../CnLaw/Semantics/HmtEmployeeInsurance.lean)
+
+## Are three years from posting enough?
+
+A platform published a job listing in January 2022 and completed the service on 1 July 2022. Deleting the listing in January 2025 is premature even if the service information remains intact. Article 26 of the [Provisions on Online Recruitment Services](https://rsj.pds.gov.cn/contents/44485/690203.html) (Order No. 44, effective 1 March 2021) starts the clock at completion. Under the anniversary convention in this example, both classes must be preserved continuously through 1 July 2025. Meeting the minimum duration gives no permission to delete immediately.
+
+## Can a designated hospital settle a non-designated provider’s bill?
+
+An insured person spends CNY 800 on ordinary outpatient care at a non-designated institution. Without emergency care or life-saving treatment, the fund does not pay. If either exception applies, the provider’s status alone cannot exclude the expense. Other payment conditions determine eligibility and the amount reimbursed.
+
+Even then, a designated hospital may not provide insurance settlement for that institution. If review confirms a violation in the designated hospital’s claim, the administering agency must refuse payment on that claim. The insured person’s expense and the hospital’s claim are assessed separately under Arts. 14(1), 32 and 33 of the [Interim Measures for the Administration of Designated Medical Institutions under Medical Security](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html) (NHSA Order No. 2, effective 1 February 2021).
+
+## How much disability fund relief or deferral can an employer request after an emergency?
+
+Suppose an emergency has been confirmed to have caused an employer major direct economic loss. With an annual contribution of CNY 80,000, Article 17 of Cai Shui [2015] No. 72 puts a relief request of CNY 80,000 exactly at the cap. CNY 80,001 exceeds it. For deferral, six months reaches the limit and seven exceeds it. The same limits apply when a natural disaster constituting force majeure causes such loss. Approval still depends on provincial rules and a separate decision.
+
+## Two March hires and their first housing fund contributions
+
+Under [Articles 16–18 of the Housing Provident Fund Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822) (third revision effective 20 September 2026), the ordinary base is the employee’s average monthly wage in the previous year. In a subsequent year, two employees join in March and each receives CNY 8,000 in March and CNY 9,000 in April. Assume an approved personal rate of 8%, no base adjustment and no approved reduction or deferral.
+
+The first-time worker starts in April and contributes CNY 9,000 × 8% = CNY 720. The transferee starts on the receiving employer’s March payday and contributes CNY 8,000 × 8% = CNY 640. If the receiving employer first pays in April, contributions start in April too. The [rule check](legal-mapping.md) uses a hypothetical 12% ceiling in `march_example`.
+
+## Guangdong maternity allowance during receipt of unemployment benefits
+
+Suppose the unemployment insurance fund first contributed in December 2025. At childbirth in January 2026 the claimant still receives unemployment benefits and coverage has taken effect. Assume the enrollment area's average monthly wage for employees of urban units across all sectors was CNY 9,000 in 2024 and CNY 9,600 in 2025. For 30 approved days the calculation uses 2024 and gives 9,000 ÷ 30 × 30 = CNY 9,000. Changes to the 2025 figure or former employer records have no effect. The 30 days are a test input only. The model does not set statutory leave.
+
+## Two uncollected bankruptcy distributions
+
+Three months have passed since the final distribution announcement and one month since proceedings ended. The administrator holds two deposits of RMB 10,000 each. The first was available for collection and remains uncollected. The two months from the announcement have elapsed, so the administrator or the people's court must distribute it to other creditors. Litigation was pending at distribution for the second claim and the creditor still cannot receive payment. The two years from the end of proceedings have yet to elapse, so this RMB 10,000 stays on deposit.
+
+This illustrates the distinct rules in Articles 118 and 119 of the Enterprise Bankruptcy Law. It makes no finding of a defect. [Statutory mapping and proofs](legal-mapping.md#redistribution-of-bankruptcy-distributions-held-on-deposit)
+
+## Alternative orders under Article 53 of the Trade Union Law
+
+Under the amendment effective 1 January 2022, consider a worker unlawfully dismissed for union participation, with annual income of CNY 120,000 and CNY 30,000 due for the dismissal period. The labour administrative department can order reinstatement with CNY 30,000 in back pay or CNY 240,000 in damages. Adding them to obtain CNY 270,000 is incorrect. This example checks the statutory alternatives and excludes separate economic compensation in judicial proceedings.
+
+## Can an enterprise defer housing provident fund payments after union endorsement alone?
+
+Under [Articles 19, 20 and 40 of the Housing Provident Fund Management Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822) as revised effective 20 September 2026, an enterprise in genuine difficulty still needs approval after union endorsement and centre review. Check whether the centre itself approved deferral within the scope of authority delegated pursuant to [item 4 of Jian Jin (2018) No. 45](https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61163.html). Approval of a lower rate alone leaves the adjusted amount payable in full on time.
+
+For example, without approval or any payment, day 5 from payroll is still within time. On day 6 the centre must order payment within a specified period. Only a balance outstanding after that period meets the threshold in Article 40 for applying to a court for enforcement. The court decides separately whether to grant the application.
+
+## Rehiring after early retirement and flexible delayed retirement
+
+On 1 July 2026, a worker eight months below statutory retirement age has lawfully retired early. A domestic employer subsequently hires the worker and directs the paid work it assigns. A written engagement agreement is required. Completion of the agreed work ends the engagement even before the term expires. For a worker past statutory age who remains in the original job during lawful flexible delayed retirement, the same event cannot end the original employment contract under this provision. [Provisions and proofs](legal-mapping.md#rehiring-after-early-retirement-and-flexible-delayed-retirement)
+
+## Why check for harm when the result was prevented?
+
+After execution began, the actor voluntarily and effectively prevented the criminal result. Under Article 24 of the Criminal Law, both cases qualify as discontinuation. The court must exempt the actor from punishment if no harm was caused and must mitigate punishment if harm was caused. If the offense instead failed for reasons beyond the actor’s will, Article 23 permits lighter or mitigated punishment by comparison with the completed offense. An unresolved cause leaves classification pending. [Classification and penalty rules](legal-mapping.md#preparation-attempt-and-voluntary-discontinuation)
 
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
@@ -1222,3 +1884,382 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What continues when the administrator takes over the property?
+
+When the court accepts a bankruptcy application, assume that one account of the debtor is already frozen as a civil preservation measure, an enforcement proceeding against the debtor’s property is pending and an ordinary arbitration concerning the debtor is underway. Under Articles 19 and 20 of the Enterprise Bankruptcy Law, the freeze must be lifted and both proceedings suspended. If the administrator takes over the debtor’s property the next day, arbitration continues. Enforcement remains suspended and takeover alone does not reinstate the freeze. The next day is illustrative. Appointment alone does not establish takeover.
+
+The same continuation rule covers pending civil actions concerning the debtor where no special rule applies. This check addresses legal duties. The actual release date and any separate grounds for reinstatement require further facts.
+
+## What happens after three years of suspended administrative enforcement?
+
+Under Arts. 39–40 of the Administrative Compulsion Law, assume no ground for termination, no obvious social harm and confirmed inability to comply. Suspension continues after 35 full months. After 36 months without resumption, enforcement ceases. If capacity returns in month 35 and all other grounds for suspension have lapsed, the authority must resume. Temporary inability alone is insufficient for cessation even at 36 months. Revocation of the underlying decision terminates the proceeding, so later recovery cannot restart it. This [rule boundary check](legal-mapping.md#suspension-and-termination-of-administrative-enforcement) makes no finding of legislative defect.
+
+## May a business keep using or resell infringing equipment?
+
+A business buys equipment through ordinary commercial channels for its operations. It neither knew nor should have known that the equipment infringed a patent and was made and sold without the patentee’s permission. It proves lawful source and payment of reasonable consideration. Article 77 of the Patent Law exempts use, offers for sale and sales from damages. Under Article 25 of Patent Infringement Interpretation II, the court declines the right holder’s request to stop use but should grant requests to stop offers for sale or sales. If the business proves source but cannot prove payment of reasonable consideration, all else equal, the court should also grant the request to stop use. This check covers only these two rules. Public interest discretion and other issues require separate assessment.
+
+## Maternity benefits for a non-employed spouse
+
+A male employee’s employer has paid maternity insurance premiums. After childbirth, his non-employed spouse claims medical expenses and 98 days of maternity allowance. Under Articles 54–56 of the Social Insurance Law (2018 amendment), the medical expenses proceed to review under national rules. Spousal status alone gives no entitlement to the allowance. The 98 days describe the request only. This check determines neither payment nor the duration of benefits.
+
+## When does Shenzhen’s fifteen-day wage delay limit start?
+
+Under [Article 12 of the Shenzhen Employee Wage Payment Regulations (fourth amendment, 2025)](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html), the fifteen days include the first five. An employer unable for a reason to pay on the ordinary agreed payday may delay payment by five days without written consent. If production or business difficulties require six days, oral consent alone fails the test. Whether the difficulties require six or fifteen days, written consent from either the employer’s own union or the employee personally suffices. Even written consent from both cannot permit sixteen days. This check covers the conditions for delay alone.
+
+## How much tax is due on CNY 240,000 spread over three years?
+
+A resident formally retires exactly three years early and receives a qualifying lump sum. The annual share of CNY 80,000 less the CNY 60,000 allowance leaves CNY 20,000 at 3% with zero quick deduction. Total tax is CNY 600 × 3 = 1,800. For CNY 288,000.01, the extra fen takes the average into the 10% bracket. After the annual quick deduction of CNY 2,520, total tax before rounding is CNY 3,240.001. [Formula check](../../CnLaw/Semantics/EarlyRetirementTax.lean)
+
+## Does a complete recruitment file mean the agency has finished its review?
+
+Under [Article 26 of the Interim Regulations on the Human Resources Market](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d0f9fd2e7dcb4286a55c87b188f38bbc.html) (State Council Order No. 700, effective from 1 October 2018), an employer may submit the competent authority’s establishment approval document without a business license if it also supplies the recruitment notice, the handler’s identity document and proof of the employer’s mandate. Even both establishment documents together cannot replace proof of the mandate.
+
+Within Article 2’s scope, the agency accepting the mandate must request the required materials and review the submitted documents for authenticity and legality. If it checks only authenticity, legality remains to be reviewed even with a complete file. This rule check determines neither genuineness nor liability.
+
+## Must a Shanghai worker replace an assistive device when the minimum period ends?
+
+[Articles 11–13 of 沪人社规〔2024〕23号](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html) (2024-11-30 through 2029-11-29) require both elapsed time and a need for replacement. Assume a minimum of 36 months for an ordinary compliant local fitting. After 35 months, the contracted provider must repair a quality defect and bear the CNY 600 cost (60,000 fen). If the worker’s own misuse caused the problem, the worker pays the same amount.
+
+After 36 months, if replacement is needed, the worker first completes formalities with the municipal social insurance agency and then chooses a contracted provider with the confirmation document. If the device is unusable and refitting is necessary, confirmation under Articles 7 and 8 also applies. Elapsed time alone cannot determine who pays for repairs.
+
+## Can labor arbitration continue without a response?
+
+The commission serves the application copy on working day 5 after acceptance, within time. On working day 11 after receipt, the respondent has still filed nothing and the ordinary 10-working-day period has expired. Under Article 30 of the Labor Dispute Mediation and Arbitration Law, non-filing alone does not prevent proceedings from continuing. The commission has received no response, so its 5 working days to serve a copy on the applicant have yet to begin. [Rule check](../../CnLaw/Semantics/LaborArbitrationReply.lean)
+
+## Do the original 84 months still count after a change of residence status?
+
+Under Articles 7(2) and 12 of the [Interim Measures for Hong Kong, Macao and Taiwan Residents Participating in Social Insurance on the Mainland](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html) (joint Order No. 41, effective 1 January 2020), first check for a specific arrangement governing the case. If one applies, follow its rules.
+
+Assume none applies. A former mainland resident covered by Article 7(2) returns for work, continues participation and contributes another 36 months under the same scheme. Retaining the relationship at departure gives 120 months in total. Choosing termination leaves only the later 36 months. The new status alone cannot establish that choice. For any two periods, the totals coincide exactly when the original period was zero (`ReturnInsurance.equal_totals_iff_zero_prior`). The total alone does not establish benefit eligibility.
+
+## Does retaining half the trainees guarantee a higher subsidy?
+
+Under [Cai She (2026) No. 1](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm), Articles 5(i), 9 and 10, assume no duplicate receipt or prohibited payment to staff on the authorized establishment of government organs or public institutions. A host taking on a registered unemployed non-graduate meets the youth criterion at age 24. At 25 the trainee exceeds the age limit. Unemployed college graduates within two years of leaving school have a separate route. Retaining 9 of 20 trainees at completion falls short. Retaining 10 reaches exactly 50%. This permits an increase. Provincial rules determine whether the rate rises and by how much.
+
+## Does eligibility to apply after one year mean removal from the wage arrears list?
+
+Suppose exactly one year has elapsed since the listing decision. The employer has corrected the violation, pledged in writing to avoid further arrears of migrant workers’ wages and filed compliant materials through the required channel. The authority must accept the application within three working days. A repeat violation during listing bars approval even if subsequently corrected. Passing all checks still requires a decision by the authority.
+
+The ordinary term is three years. Approval of repair or lawful revocation of the listing decision requires removal even before expiry. If the underlying order to pay wages within a specified time is lawfully revoked, the listing authority must first revoke its decision. This checks [Articles 11–14 and 16–17 of the 2026 revision](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107184). [Scope and proofs](legal-mapping.md#credit-repair-and-removal-from-the-wage-arrears-list)
+
+## Is a work permit enough to establish an employment relationship?
+
+Consider a case governed by [Articles 4 and 21 of Labor Dispute Interpretation (II)](https://www.court.gov.cn/fabu/xiangqing/472691.html) from 1 September 2025. A foreign national who has established a factual work relationship with an employer within the PRC seeks recognition of an employment relationship with that employer. If items (1) and (3) are absent, a work permit alone falls short under item (2). With lawful stay or residence in China as well, the court must grant the request. Permanent resident status or completion of the relevant formalities under national provisions each independently satisfies the qualification requirement. If no route applies, the [model](../../CnLaw/Semantics/ForeignWorkerRecognition.lean) draws no inference that the court must dismiss the request.
+
+## Does dissolution for a merger make continued performance impossible?
+
+Suppose a court has found a dismissal unlawful and Article 16 of [Labor Dispute Interpretation (II)](https://www.court.gov.cn/fabu/xiangqing/472691.html), effective 1 September 2025, applies. The employer dissolves as required for a merger. The contract expires during arbitration, but the law requires an extension. These facts alone supply no ground under Article 16. If the worker has also lawfully begun receiving basic pension benefits, the court may rely on that fact to find continued performance impossible. The decision remains discretionary.
+
+## Is scheduling a check before the close of first-instance oral argument enough?
+
+A worker exposed to occupational hazards seeks continued performance after rescission of the employment contract. The employer failed to arrange the required pre-departure occupational health check. Where [Art. 17 of Labor Disputes Interpretation (II)](https://www.court.gov.cn/fabu/xiangqing/472691.html) applies and no other exception intervenes, an employer-organized check establishing no occupational disease before the close falls under the first exception. If only the booking preceded the close and the examination took place afterwards, the court should support the request even with the same result.
+
+If the worker had already refused an employer-organized check without justification before the close, the second exception still applies. An exception removes this article’s direction to support the request. It does not by itself require dismissal. [Boundary proofs](../../CnLaw/Semantics/ExitHealthCheck.lean)
+
+## When can the term be chosen and when must terms be added?
+
+For active non-managerial staff covered by the substantive rules in the [Provisions on Disciplinary Sanctions for Staff of Public Institutions](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html), both paragraphs of Article 8 impose a 48-month ceiling. If three kinds of conduct each warrant a 24-month reduction in post grade at the same time, the authority may set a term of 24 to 48 months, inclusive. If a new 24-month sanction is imposed with 30 months left to serve, the sum of 54 months is capped at 48. The first case permits discretion. In the second, the two established terms determine a single result.
+
+## How do shopping vouchers affect the two pay gaps for a worker past retirement age?
+
+Under [joint Order No. 56 on the basic rights of workers past statutory retirement age](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml), Arts. 10–12 and 24, assume a covered worker performed normal work throughout August 2026 with no deductions. Monthly pay was agreed at CNY 3,000 and the hypothetical local monthly minimum is CNY 2,500. The worker received CNY 2,400 in cash and CNY 600 in shopping vouchers in lieu of pay. Counting only money leaves a CNY 100 gap against the minimum and CNY 600 against the agreement. Paying another CNY 600 meets both thresholds. Payment only once a quarter still fails the monthly frequency requirement even after full settlement. This rule check makes no finding of legislative defect.
+
+## What if a worker past retirement age disputes both unpaid remuneration and termination?
+
+Consider two claims covered by [joint Order No. 56 on basic rights of workers past retirement age](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml), effective 1 July 2026. The employer has withheld two months of pay without justification in an established breach of Art. 12. Under Art. 19(1), the Labor Dispute Mediation and Arbitration Law governs the pay dispute. Art. 20 also allows a complaint to the human resources and social security authority. There is no two-month waiting period under that article.
+
+The separate dispute over termination of the agreement has been classified outside the four categories. Under Art. 19(2), the parties may lawfully sue in a people's court. Neither termination alone nor the accompanying pay claim supplies an Art. 20 ground for the termination dispute. Art. 21 separately requires the responsible authorities to address employer violations involving work safety or occupational disease prevention according to law.
+
+## How does a change of address affect work injury benefits in Guangdong?
+
+A worker with a grade 4 disability moves home but keeps household registration in the employer’s locality. That move alone does not qualify the worker for a resettlement grant under Article 29 of the [Guangdong Work Injury Insurance Regulations as amended in 2019](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html). Assume that this version applies and the agency has confirmed continued eligibility for the disability allowance. Workers with grades 1–4 qualify when they transfer household registration from the employer’s locality back to their place of origin.
+
+Suppose the previous year’s provincial average monthly employee wage was 9,000 yuan and the corresponding average in the employer’s city at or above prefecture level was no higher. The employer owes six months’ wages at that rate, or 54,000 yuan. Article 64(2) substitutes the city average if higher. The employer must separately reimburse necessary expenses such as transport, lodging, baggage handling and meal subsidies at official business travel rates. The agency may pay the disability allowance at the prescribed rate once every six months. Keeping the ordinary schedule leaves both employer duties intact.
+
+## Which Guangdong death benefits remain after paid suspension ends?
+
+Under Article 35 of the [2019 amended Guangdong regulation](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html), close relatives have three benefit items if a disabled worker dies from the work injury during paid suspension. Assuming an applicable monthly wage of CNY 9,000 and national urban per capita disposable income of CNY 50,000, the funeral grant is CNY 54,000 and the lump sum is CNY 1 million. Eligible dependants may also receive a pension. For a grade 3 worker who dies after expiry, paragraph 3 alone provides for the funeral grant and the dependant’s pension. Other grounds require separate assessment. [Rules and boundaries](legal-mapping.md#guangdong-death-benefits-during-and-after-paid-work-suspension)
+
+## How do separate investigations affect Beijing social insurance reporting rewards?
+
+Under [Article 12](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202406/t20240617_3717271.html), an eligible report of a fund loss caused by an organization yields CNY 9,800 on 490,000 at 2% and CNY 20,400 on 510,000 at 4%, each on the full loss. If the same reported matter already drew CNY 90,000, the second example allows at most another CNY 10,000. The model flags possible overlap at exactly CNY 500,000. Awards without actual loss are discretionary.
+
+## Who answers for a CNY 400,000 shortfall? — Company Law Article 88
+
+Single LLC transfer on or after 1 July 2024, without acceleration or forfeiture.
+
+Assume a transfer on 1 January 2025 and a subscription of CNY 1 million. Select the applicable facts at transfer. Each row concerns a single principal amount.
+
+| Status at transfer | Established facts | Article 88 outcome |
+| --- | --- | --- |
+| Not yet due, nothing paid | At transfer | Paragraph 1 places the CNY 1 million contribution duty on the transferee |
+| Same | Transferee pays only CNY 600,000 by the deadline | Under paragraph 1 the transferee still owes CNY 400,000 and the transferor bears supplementary liability for that amount |
+| Charter deadline missed, CNY 600,000 paid | Transferee knew or should have known | Paragraph 2 imposes joint and several liability up to CNY 400,000 |
+| In-kind property actually worth CNY 600,000, established to be materially below the subscribed amount | Transferee neither knew nor should have known | Under paragraph 2 the transferor alone bears CNY 400,000 |
+
+Both defects in paragraph 2 share the same knowledge exception. Maturity, materiality, knowledge and constructive knowledge require external findings. Unknown facts cannot be entered as false. The example sets no percentage threshold. Separate mixed contributions first and enter a given shortfall once. The model leaves recourse, enforcement procedure and damages outside scope and makes no finding of legislative defect.
+
+## Does a slight administrative delay always prevent annulment?
+
+Suppose the plaintiff seeks annulment, the original act still has content open to annulment and the only violation is procedural. Exclude major and manifest illegality, serious harm to state or public interests from annulment, and special routes such as variation. A slight processing delay with no actual impact on the plaintiff’s rights leads to a declaration of unlawfulness without annulment. Actual impact defeats that exception even for a slight delay. Denying a legally protected hearing and substantially impairing that right leads to annulment in whole or in part. This [rule check](legal-mapping.md#annulment-declaration-of-unlawfulness-and-declaration-of-invalidity) under Arts. 70, 74 and 75 of the Administrative Litigation Law sets no numerical cutoff for a slight delay.
+
+## Can an heir revoke a notarized gift after delivery?
+
+Suppose the gift was notarized, the property delivered and rights transferred. The donee’s unlawful act caused the donor’s death. The heir first learned of the ground for revocation on 15 January 2025 and had no reason to know earlier. With no holiday adjustment, the six-month period ends on 15 July. The heir can revoke on 15 June (five months later). An attempt on 15 August (seven months later) is too late. Effective revocation in June allows the heir to demand return of the property from the donee. Holding the right alone is insufficient.
+
+Civil Code Art. 658 limits revocation at will. Arts. 663 and 664 specify statutory grounds and periods. Neither notarization, delivery nor transfer of rights bars an otherwise valid statutory revocation. Art. 665 governs the demand for return after revocation. This example checks the rule’s boundaries and makes no finding of legislative defect.
+
+## Rule check: Which day is day 30 after pre-action property preservation?
+
+Under [Articles 85 and 104 of the Civil Procedure Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) (2023 amendment, effective 1 January 2024), the court must reject an ordinary urgent pre-action property preservation application by ruling if the applicant provides no security. Suppose a competent court accepts the application on day 0 and takes measures on day 1, with no deadline extension. Counting begins on day 2. A lawful arbitration application on day 31 is timely. If neither a lawful suit nor an arbitration application has been made by the close of that day, the court must lift preservation. This check covers only that ground and excludes special maritime proceedings. See `PreActionPreservation.next_day_boundary`.
+
+## Does consent suffice for a single judge on civil appeal?
+
+Assume an appeal to an intermediate court, clear facts, clearly defined rights and obligations, consent by both sides and no exclusion. A judgment under ordinary procedure still requires a panel. Changing only the decision appealed to an appealable ruling permits a single judge. An appealable judgment concluding summary proceedings also qualifies. If the court later finds a single judge unsuitable, it must order transfer to a panel by ruling. See [Civil Procedure Law (2023 amendment), Articles 41–43](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html).
+
+## What follows one violation during a six-month period?
+
+A juvenile suspected of an offence under Chapter IV of the Specific Provisions of the Criminal Law faces a possible one-year prison term, meets the prosecution criteria and shows remorse. The required views have been heard and recorded. Neither the juvenile nor the legal representative objects. The procuratorate decides on conditional non-prosecution for six months from the decision date. A single supervision violation in the third month causes no serious consequences and is assessed as minor. With no other trigger, non-prosecution is mandatory at expiry. Replace that violation with a new crime and revocation and prosecution become mandatory without waiting for expiry. [Criminal Procedure Law arts. 282–284](../../CnLaw/Semantics/JuvenileConditionalNonprosecution.lean)
+
+## Offence at 17, judgment at 19. Must a job applicant report the conviction?
+
+Assume a final sentence of imprisonment for one offence. At exactly 60 months the record must be sealed and the person is exempt from reporting the conviction at enlistment or employment. An ordinary recruiter lacking a basis under national rules cannot obtain the sealed record. A judicial authority handling a case or a qualifying unit acting under national rules must maintain confidentiality even after receiving permission to query.
+
+With a 61-month sentence or an age of 18 at the offence, neither protection applies. The person must report truthfully. The recruiter's access still requires separate analysis. These are separate sentencing scenarios, with no retrial. Reaching adulthood by judgment makes no difference. This check confirms a statutory threshold.
+
+## What changes from age 17 to 18 with the same partial impairment?
+
+Under Articles 30–31 of the Administrative Penalty Law (2021 revision), consider a person with an intellectual disability whose ability to recognize their conduct was partly impaired but whose control was intact at the time of the violation. Assume all other penalty prerequisites are met and no special rules or independent grounds apply. At 17, a lighter or mitigated penalty is mandatory. Discretion under Article 31 cannot displace Article 30. At 18, the same relief is discretionary under these articles. Complete loss of control rules out a penalty at either age. Anyone under 14 is also exempt. This verifies a reading of the two rules together.
+
+## Which claim will a court support under a 12-month non-compete?
+
+Suppose a worker never knew of or had access to the employer’s trade secrets. Did the worker know of or have access to IP-related confidential matters? If the answer is also no, the court will support the worker’s request to confirm that the clause never took effect. The agreed 12 months do not change that result.
+
+Now keep the same term but suppose the worker had access to trade secrets and the clause covers too many business activities. The court will support a request to declare the disproportionate portion invalid. Which activities fall outside reasonable limits depends on the information the worker encountered. [Labor Disputes Interpretation (II), Article 13](../../corpus/labor_dispute_interp2.md#L71-L73) · [Both examples](../../CnLaw/Semantics/LaborNoncompete.lean)
+
+## Does an outstanding CNY 100 fine prevent an employer from passing the settlement check?
+
+Yes. Even after paying all overdue contributions and late fees, the employer still owes the fine. The agency must complete processing within ten working days of receiving the cancellation application. Timely processing alone does not establish approval. [Article 10 verification](legal-mapping.md#settlement-before-an-employer-cancels-social-insurance-registration)
+
+## Can an oral agreement let the new company settle wage arrears after a merger?
+
+No. Under Article 21 of the Regulations on Ensuring Wage Payments to Migrant Workers, the employer must settle arrears before a merger or division. For example, even if the new company succeeds to the original employer’s rights and obligations, it may settle CNY 30,000 in arrears under this exception only with the migrant worker’s written agreement to that arrangement. [Article 21](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449)
+
+## Does 30 days of notice close the wage account?
+
+Article 27(2) of the Regulation on Ensuring Payment of Wages to Migrant Workers sets the threshold for the general contractor to apply. With work completed and no wages outstanding, 29 full days of public notice of no arrears falls one day short. At 30 days the threshold is met. Where the Interim Measures apply, Article 10 still bars application to the bank if an arrears case is being handled.
+
+Article 9 also requires an undertaking of no arrears. The bank removes the special designation on regulatory notice and follows the closure procedure. The entire balance belongs to the general contractor, even if only one fen remains. See the [sources and scope](legal-mapping.md#applying-to-close-a-dedicated-migrant-worker-wage-account-after-completion).
+
+## How much more does a Shanghai resident receive at age 80?
+
+Under [Article 13(1)–(2) of the Shanghai Measures](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html), Hu Fu Gui [2023] No. 18, a recipient with 17 complete contribution years gets an extra CNY 40 a month for long contributions. At 79 the age supplement adds CNY 10 for a combined increase of CNY 50. At 80 the age supplement totals CNY 20, bringing the combined increase to CNY 60, up CNY 10 from the previous band. This rule check measures only the two increases and makes no defect claim.
+
+## Can savings on one basic pension fund fee offset an excess on the other?
+
+Each fee must pass its own test. Under [Articles 41–43 of the Basic Pension Insurance Fund Investment Management Measures](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm) as issued, assume the assets under custody and those under investment management each have a constant net value of CNY 100 million throughout the year. At annual ceilings of 0.05% and 0.5%, the limits are CNY 50,000 and CNY 500,000 respectively. Fees of CNY 50,001 and CNY 499,999 total exactly CNY 550,000, yet the custody fee exceeds its limit by CNY 1. Recalculate using the applicable ceilings after any adjustment by the competent authorities.
+
+## Can a union seek enforcement after two months of unpaid contributions?
+
+If an enterprise refuses to pay without justification and procedural requirements are met, either a higher-level or grassroots union may apply for a payment order. Two months is illustrative. Article 44 sets no minimum number of months. Without an order this route cannot support enforcement. A union with creditor standing that meets the other statutory requirements may seek enforcement once the fifteen-day period from receipt of a valid order has expired, no objection bars enforcement and the debtor refuses compliance. [Rule check and sources](legal-mapping.md#trade-union-funds-and-enforcement-of-payment-orders)
+
+## Does a child’s survivor pension stop at 18?
+
+A 17-year-old already receives a pension after the work-related death of the parent who provided their main means of subsistence. At 18, benefits stop if the child has not completely lost the capacity to work. With a total loss of working capacity, turning 18 alone does not trigger cessation. Employment, military enlistment, adoption by another person or organisation, and death are independent grounds. Remarriage of the worker’s spouse alone does not end the child’s benefit. [Articles 2–5](https://hrss.qingdao.gov.cn/zcfg_47/flfggz_47/202206/t20220613_6133180.shtml) · [Lean proofs](../../CnLaw/Semantics/DependentChild.lean)
+
+## Does missing union consent establish retaliation?
+
+Under Articles 18(1) and 52(1) of the [Trade Union Law as amended in 2021](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673), effective 1 January 2022, a vice-chair with six months left in office needs both consents for a transfer for work needs. If only the same-level union committee agrees, consent from the next higher union is outstanding. This alone does not establish retaliation. Where all five elements hold, correction and restoration to the original post are required even while resulting loss remains under review. This checks an existing rule.
+
+## What does Shanghai’s 0.5% long-term care insurance rate apply to?
+
+Under [Shanghai’s pilot measures](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html) (Articles 3, 6, 7 and 26), an aggregate employer contribution base of CNY 6 million for employee medical insurance in Q1 2026 gives a CNY 30,000 transfer from the employee pool. For 100 Shanghai resident medical insurance participants aged 60 or older, a hypothetical approved quarterly rate of CNY 80 per person gives a separate CNY 8,000 transfer from the resident pool. The rate is illustrative. These fund transfers provide no basis for a payroll deduction.
+
+The accounts total CNY 38,000. Adding CNY 8,000 to the base and applying 0.5% yields only CNY 30,040 because it scales down an already calculated transfer. `pooled_recalculation` proves that this error understates funding whenever the resident transfer is positive. This checks the separate accounting rule.
+
+## Does a year of registration qualify a founder for a startup subsidy?
+
+A returning rural migrant worker registers an individual business for the first time. No exclusions apply. At the first registration anniversary, 11 verified months of normal operation fall short. A full year of normal operation from registration allows the authority to consider a one-off award. Provincial human resources and social security departments and finance departments set the standards. [Cai She No. 1 of 2026, Arts. 5(2), 9–10](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)
+
+## How much support can a flexible worker receive after paying CNY 900?
+
+Under Articles 5(3), 9 and 10 of the [Measures for the Administration of Employment Subsidy Funds](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm) (Cai She [2026] No. 1), a worker with employment difficulties who paid CNY 900 after entering flexible employment has a ceiling of CNY 600, assuming no exclusions such as duplicate unemployment insurance support for the same project. CNY 600.01 exceeds two thirds of the payment. Provincial human resources and social security departments and finance departments set the specific standards.
+
+Exactly 60 months before statutory retirement at the first assessment, the limit is 36 months. With 59 months left, an approved extension can run to retirement. It cannot provide a full 60 months. The same duration rule applies to employers hiring workers with employment difficulties. Their calculation base includes only employer payments for basic pension, basic medical and unemployment insurance and excludes the worker’s own share.
+
+## Does paying wage arrears after the deadline avert listing?
+
+Suppose an employer unjustifiably delays migrant worker wages, meets the applicable monetary threshold and misses a lawful payment deadline set by the labour authority. The employer then pays in full before the listing decision and the violation is recognized as corrected. Listing remains mandatory without a written credit pledge never to fall behind on those wages again. With that pledge also made before the decision, the authority may omit the parties from the list. The employer has no automatic exemption.
+
+The authority must explain this exception before deciding. Parties may object within five working days of receiving notice. Credit restoration after listing has separate conditions. [Interim Measures on Listing for Migrant Worker Wage Arrears, Articles 5–8, revision effective 27 November 2026](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107184) · [Proofs](../../CnLaw/Semantics/MigrantWageListing.lean)
+
+## Medical insurance designation one year after termination
+
+Under [Article 12(3)–(8) of the Interim Measures for the Administration of Medical Insurance Designation of Medical Institutions](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html) (National Healthcare Security Administration Order No. 2, effective 1 February 2021), consider three institutions applying on the first anniversary of termination. Assume no other grounds for refusal.
+
+| Reason for termination | Performance of the relevant obligations | Remaining bar among the six items |
+|---|---|---|
+| Serious breach of the medical insurance agreement | Contractual liability only partly or wholly unfulfilled | Item (6) |
+| Serious breach of the medical insurance agreement | Contractual liability fully discharged | None |
+| Violation of laws or regulations | Administrative penalty obligations fully discharged | Item (5), less than three years have elapsed |
+
+The reason for termination determines which obligations matter. Full performance cannot shorten the minimum period. Each concurrent ground must be checked separately. Clearing these six bars guarantees neither acceptance for processing nor designation.
+
+## Must a medical institution wait a year after failing its first designation assessment?
+
+Exactly four months pass between acceptance of an application for health insurance designation and completion of the assessment. The institution spends one of those months supplying additional materials. With exactly subtractable whole months, the assessment takes three months, right at the limit. The agency cannot deduct its own review time as time the institution spent supplying materials.
+
+Under [Articles 8 and 9 of the Interim Measures for the Administration of Medical Institution Designation for Healthcare Security](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html) (NHSA Order No. 2, effective 1 February 2021), the agency must explain a failed assessment and recommend corrective action. It may reassess after three months of corrective action counted from service of the result notice. Only a second failure triggers this one-year bar on reapplication. It still applies eleven months from the verified start. Even after a year, Article 12 and other acceptance conditions require separate checks.
+
+## Can an employee close a housing provident fund account at withdrawal?
+
+Under [Article 24(1)–(2) of the housing provident fund regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822) (third revision, effective 20 September 2026), an employee who has lost all capacity for work, remains employed and has no other ground cannot withdraw under paragraph 1. Once employment ends, item 7 permits withdrawal with optional simultaneous closure. Paragraph 2 gives no such closure permission for a withdrawal based solely on decorating an owner-occupied home. Withdrawal bans and approval must be checked separately.
+
+## When must an agency rescind a designated medical institution’s insurance agreement?
+
+A hospital has agreements in two pooling areas. When the agency for the prefecture-level pooling area where the hospital is located first lawfully suspends its agreement, the other agreement is suspended simultaneously.
+
+| Verified facts | Article 43, item 1 | Article 44, paragraph 2 |
+| --- | --- | --- |
+| Adequate corrective action during the first suspension | No duty yet under this item | Suspension takes effect in both areas |
+| Failure to act as required or inadequate correction during the first suspension | Rescind and publish the list of institutions | Rescission takes effect in both areas when carried out |
+| Second suspension within the same agreement term, even with adequate correction | Rescind and publish the list | Each area reflects each actual action at the same time |
+| Only settlement for a noncompliant department is suspended once | No increase in the agreement count | No simultaneous effect |
+
+Rule check under Articles 42–45 of NHSA Order No. 2. See the MedicalAgreement entry in the provision mapping.
+
+## How much time remains after a ten-working-day suspension of a social insurance fund report?
+
+A repeat report supplies a new effective lead on an accepted, pending matter. The human resources and social security authority decides to consolidate the reports. The clock restarts on that decision date. After 45 working days have counted, force majeure prevents further handling and the authority approves a suspension that lasts ten working days. Counting resumes on the day the impediment ends. Without an extension, **15 working days** remain. The suspension consumes no time and preserves the 45 days already counted.
+
+A repeat report on the same closed matter without a new effective lead is refused. This example applies Articles 21, 23, 27 and 28 of [MOHRSS Order No. 49](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html), effective 1 May 2023. It makes no defect finding.
+
+## Who receives a Beijing social insurance fund reporting reward?
+
+A and B separately report the same matter. Both qualify and the case has been substantiated and closed. A mails first, but the human resources and social security authority accepts B’s report first. Under Article 10 of the [Beijing measures](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202406/t20240617_3717271.html), B receives the reward. If they report jointly and the approved amount for one reporter is CNY 500, they receive CNY 500 in total. This provision does not specify their internal split.
+
+Article 14 starts the claim period upon receipt of the reward notice. Working day 30 is within the window. By working day 31, failure to complete the formalities on time without good reason counts as waiver. Express refusal also counts as waiver, even before expiry. This checks the rule and makes no defect finding.
+
+## Can a confession alone support conviction after the only document is excluded?
+
+Under [Articles 55, 56 and 60 of the Criminal Procedure Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html) (2018 revision), consider a lawfully obtained confession and one document. The court must exclude the document if collection violated procedure, the violation may seriously impair judicial fairness and neither correction nor a reasonable explanation is possible. The confession alone cannot support conviction and punishment. Effective correction or a reasonable explanation removes this ground for exclusion. Remaining reasonable doubt still bars conviction.
+
+[Lean proofs](../../CnLaw/Semantics/CriminalEvidence.lean) cover any number of excluded items. An empty record and confessions alone both fail (`only_confessions_block`). Without a confession, reliable and sufficient other evidence can support conviction and punishment (`without_confession`). The document scenario is checked by `document_boundary`. Passing this test does not compel conviction.
+
+## What if the homebuyer is one yuan short?
+
+Under [Article 11 of the interpretation on actions contesting enforcement](https://www.court.gov.cn/zixun/xiangqing/471731.html) (effective 24 July 2025), assume the property, contract and family residential conditions are proven. The buyer pays 400,000 yuan as agreed before seizure on a 1,000,000 yuan home. Delivering 600,000 yuan to the court for enforcement after seizure and before first-instance oral argument closes supports exclusion against all three claim types. Delivering 599,999 yuan falls one yuan short under this paragraph. Dismissal is a separate judicial decision. If the claims are dismissed by judgment, the court deposit of 599,999 yuan must be returned promptly. This example tests a payment boundary and makes no finding of legislative defect.
+
+## Does splitting financial assistance change the cap?
+
+Under [Company Law Article 163(2)](../../corpus/company_law.md#L939), splitting assistance does not increase the allowance for a joint-stock company outside an employee share ownership plan. Assume fixed positive issued share capital, no reversals and satisfaction of the company-interest and approval requirements for each grant. With RMB 10 million in issued share capital and RMB 900,000 already granted, two further grants of RMB 50,000 each reach the 10% cap exactly. One additional fen exceeds it.
+
+## Does learning the filing period always leave six months after omitted notice?
+
+Suppose a direct challenge is available and the authority gave no notice of the filing period. You knew the contents and the implementing authority on the day of the act. You learned of the filing period ten months later and had no reason to know it earlier. Six more months would take you to month 16, but the one-year cap comes first. Within the ordinary five-year limit, filing at 11 months is timely and at 13 months is late. This checks time alone and assumes no special period, excluded time, extension or holiday adjustment. [Rules and scope](legal-mapping.md#knowledge-and-outer-limits-for-direct-administrative-actions)
+
+## If the parent pays one more yuan, who can still omit a shareholder resolution?
+
+A parent owns 90% of a subsidiary and has net assets of CNY 10 million. Its articles of association allow the statutory shortcut. At a price of CNY 1 million for the absorption, both companies qualify. At CNY 1,000,001, only the subsidiary qualifies. Conversely, if the stake falls to 89% while the parent relationship and the CNY 1 million price remain unchanged, only the parent qualifies.
+
+[Company Law, Arts. 218–220](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024) test the ownership stake and the price relative to the parent's own net assets separately. At or above 90%, the subsidiary must notify its other shareholders, who may request that the company buy their equity interests or shares at a reasonable price. Each company that omits its shareholder resolution must obtain a board resolution. Each must still notify creditors within ten days of its merger resolution and publish an announcement in a newspaper or on the National Enterprise Credit Information Publicity System within thirty days of that resolution.
+
+The parent pays to absorb a partially owned subsidiary. Both have positive net assets, a shareholders' meeting and a board, and no special rules intervene. This verifies procedural rules and makes no claim of a legislative defect.
+
+## May a defendant independently collect evidence from a witness after obtaining an extension?
+
+No. The court allows later production of evidence already collected when the administrative act was taken. During litigation, the defendant and its litigation agent remain barred from independently collecting evidence from the plaintiff, a third party or a witness. If the plaintiff or a third party raises a reason or evidence that the same party did not raise during the administrative proceedings, the defendant still needs the court’s permission to supplement the corresponding evidence at first instance.
+
+Suppose good cause prevents production and the court grants a written request made on day 15 after receipt of the complaint copy. The second period runs from the cessation of that cause. Production on day 15 is timely. On day 16 without justification, the corresponding evidence is deemed absent, except where the act affects a third party’s lawful rights and interests and that party supplies evidence. The exception alone does not establish legality.
+
+## When must substitute performance stop?
+
+Under [China’s Administrative Compulsion Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html) (adopted 30 June 2011, effective 1 January 2012), Articles 50–52 and 69, continued default after a demand following expiry of the deadline is one condition for ordinary substitute performance. The authority must also issue a reminder three working days before execution. Statutory holidays do not count. Once the party performs, the authority must stop even if all earlier conditions were met.
+
+If a spill on a road needs immediate removal and the party cannot clear it, the authority may decide to act immediately. If the party was absent during execution, the authority must notify the party immediately afterwards and handle the matter according to law. Absence alone does not establish inability. An able party’s refusal fails this exception. This check makes no finding of legislative defect.
+
+## How do National Social Security Fund managers and custodians differ?
+
+Under [Order No. 117, Arts. 23–25, 31–33 and 59](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm), consider the same institution separately for each role from 1 January 2027. Assume all qualitative conditions for each role hold. RMB 100 million in paid-in capital, RMB 1 billion in net assets and five years of domestic securities investment management meet all three manager thresholds exactly. The institution still falls RMB 7.9 billion short of the custodian capital requirement.
+
+By `manager_only_band`, given those qualitative conditions and sufficient net assets and experience, the difference holds from RMB 100 million through one fen below RMB 8 billion in paid-in capital. At RMB 8 billion the custodian capital requirement is also met. Extensive custody experience requires separate assessment. Neither screen determines appointment. This comparison makes no finding of legislative defect.
+
+## Does the right to request partition require division in kind? (Civil Code Arts. 303–304)
+
+Two co-owners by shares agree to keep the property undivided for five years to preserve co-ownership. In year two, either may request partition if a serious reason makes it necessary. Even if the property is divisible, when division would reduce its value and the parties cannot agree on a method, they must divide the monetary equivalent or the proceeds of auction or sale. Without a serious reason, the restriction still binds the requesting party.
+
+`CoOwnershipPartition` verifies eligibility and the conditions for the statutory methods. The model imposes no fallback method while negotiations continue or once a method has been agreed. This example verifies existing rules and adds no defect entry.
+
+## Rule check — Does a bankruptcy compromise still need a court ruling after the vote?
+
+Yes. Under Arts. 97–99 of the Enterprise Bankruptcy Law, two of three eligible attendees voting in favor with CNY 400,000 out of CNY 600,000 in unsecured claims meet the value threshold exactly. After passage, review remains pending until the court rules. If the court refuses recognition, it must order termination of the compromise proceedings and declare the debtor bankrupt. [Voting rights and scope](legal-mapping.md#voting-and-judicial-recognition-of-a-bankruptcy-compromise)
+
+## What remains claimable after a CNY 60,000 insurance payment?
+
+In a non-marine property insurance case, a third party damages the insured property, causing the insured event, and bears full liability for a loss of CNY 100,000. The third party has paid nothing and the insured has made no prior waiver. Once the insurer pays CNY 60,000, it can ordinarily claim that amount by subrogation. The insured can claim the remaining CNY 40,000. If a family member of the insured negligently caused the event, the insurer can claim zero and the uncovered loss remains CNY 40,000. Intentional causation by that member restores the ordinary calculation.
+
+[Articles 60–62 of the Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html) govern the scope and exceptions. This example verifies claim limits at payment. It neither predicts collections nor identifies a legislative defect.
+
+## Market shares and individual exclusion under Article 24 of the Anti-Monopoly Law
+
+In one relevant market, shares of 35%, 31% and 9% add up to exactly three quarters. Only the third undertaking falls below one tenth. The first two remain eligible for the three-party presumption even though their combined 66% falls short of two thirds. At 35%, 30% and 10%, all three qualify because the third reaches exactly one tenth. Dominance and abuse still require separate assessments.
+
+## How events on the last day of probation affect a suspended sentence
+
+A new offence committed on the last day still requires revocation, adjudication and combination under Article 69 even if discovered later. An unadjudicated offence committed before pronouncement and discovered that day takes the same route. A serious breach of a judicial prohibition alone requires revocation and execution of the original sentence. A non-serious breach alone does not trigger revocation.
+
+## Must a major administrative reconsideration case still be heard if the applicant refuses to attend?
+
+Under ordinary procedure, a hearing is mandatory if the case is major, difficult or complex. Suppose the applicant in a major case received notice and refuses to attend without justification. Article 51(2) of the Administrative Reconsideration Law deems the hearing right waived. Article 6 of the Ministry of Justice measures on ordinary reconsideration hearings requires the institution to proceed in absentia. The refusal leaves the duty under Article 50(1) intact.
+
+`ReconsiderationHearing.refusal_preserves_mandate` proves this relationship. Absence alone does not establish unjustified refusal.
+
+## Can someone who can opt out of marketing still ask for a credit decision to be explained?
+
+Suppose a platform uses automated decision-making for commercial marketing. It offers only a one-click refusal confirmed to be convenient, with no concurrent option independent of personal characteristics. This satisfies the choice requirement in Article 24(2) of the Personal Information Protection Law. If the platform separately makes a credit decision solely by algorithm with a significant impact on the individual's rights and interests, the individual can still request an explanation and refuse that solely automated process under paragraph 3. Significant impact is assumed in this example. The model implies no automatic human review, credit approval, overall compliance or legislative defect.
+
+
+## Beijing’s 2025 pension top-up
+
+Under Part II(3) of 京人社养发〔2025〕6号, an original monthly basic pension of CNY 7,118 gains CNY 18 to reach 7,136. A pension of CNY 7,119 first gains CNY 3 to reach 7,122. A CNY 14 top-up brings it to the same amount. At CNY 7,133 the CNY 3 increase alone reaches the floor. Lean proves that the original pension plus this item is nondecreasing. The proof covers only this subtotal. No defect is registered.
+
+## Does the fund contribute exactly one year before retirement?
+
+[Joint Notice No. 76 of 2024](https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html), Parts I, II and V and the closing term (2025–2039). With other conditions met and 11 months remaining, a monthly payment of CNY 1,800 against a local minimum of CNY 1,200 leaves CNY 1,200 to the fund and CNY 600 to the individual. Exactly 12 months is too early. Support ends at statutory retirement age or on a statutory ground for stopping benefits. [Legal mapping](legal-mapping.md#pension-contributions-for-older-unemployment-benefit-recipients)
+
+## Who registers a foreign worker for social insurance?
+
+An overseas employer signs an employment contract with a foreign worker and assigns the worker to its representative office registered in China. Under the ordinary rule, the office must register the worker. Counting from the processing of employment documents, registration on verified day 30 is timely and on day 31 is late. For a lawful direct hire in China, the employer registers the worker. If the effect of an agreement on this registration remains unclear, the case requires review. [2024 Interim Measures for Participation in Social Insurance by Foreigners Employed in China, Articles 3, 4 and 9](../../corpus/foreign_worker_insurance.md)
+
+## How much is the fine on top of returning CNY 20,000?
+
+Under the ordinary rule in [Article 55](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) of the Regulations on Social Insurance Administration (effective 1 December 2023), a social insurance service provider outside the designated medical and pharmacy category that fraudulently obtains CNY 20,000 must return it and faces a fine of CNY 40,000 to 100,000. The handling agency terminates its agreement. Designated medical institutions and pharmacies face the same fine range and suspension of the responsible departments’ fund-related social insurance services for six months to one year, up to termination by the agency. This implies no exemption from termination. Individual reductions or waivers require separate assessment. [Lean example](../../CnLaw/Semantics/SocialInsuranceFundFraud.lean)
+
+## When the minimum wage determines sick pay in Shenzhen
+
+Under Article 23 of the Shenzhen Regulations on Payment of Employee Wages (fourth amendment, 2025), consider a covered employee who stops work for treatment of an illness or non-work injury within the national statutory medical period. Assume a normal working hours wage of 3,000 yuan and a municipal minimum wage of 2,500 yuan for the same period. At 1,800 yuan, 60% of the former falls 200 yuan short of 80% of the latter. The floor is therefore 2,000 yuan. The first amount becomes higher when the normal working hours wage exceeds 4/3 of the minimum wage.
+
+`ShenzhenSickPay` compares the exact amounts before finding the smallest whole number of fen satisfying both. This follows mathematically for payment in whole fen. Article 23 specifies no separate rounding rule. The example neither states the current minimum wage nor caps higher entitlements.
+
+## Rule check — Does the rescue exception to consent expand fund coverage?
+
+A designated provider supplies CNY 800 in uncovered outpatient services. If no special circumstances apply and neither the insured person nor a close relative or guardian has given valid consent, the facts satisfy Article 39(6) of the Regulation on Supervision and Administration of the Use of Healthcare Security Funds. If the service qualifies as rescue care, that item does not apply. Article 15(2) still limits what the fund may pay. [Statutory mapping and proofs](legal-mapping.md)
+
+## Whose proof of identity does a daughter need to buy medicine for a parent?
+
+When special circumstances make it necessary for an insured parent to entrust a daughter with buying medicine, the parent’s proof of identity alone leaves the daughter’s proof missing. Supplying hers completes the pair required by Article 17(2). Kinship cannot replace either document. At a designated retail pharmacy, [Article 21 of the pharmacy measures](https://www.nhsa.gov.cn/art/2021/1/8/art_173_10988.html) specifically requires showing both identity cards.
+
+Missing proof alone does not establish impersonation, and a complete pair cannot override established impersonation. This check covers purchase identification under [Article 17 of the regulation](https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm). It does not decide reimbursement.
+
+## Does a three-year appointment at a public institution always mean twelve months of probation?
+
+Employment history matters. Under [Articles 12 and 13 of the Regulations on Personnel Management in Public Institutions](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) (State Council Order No. 652, effective 1 July 2014), a 36-month appointment on first employment carries 12 months of probation. For someone previously employed elsewhere, Article 13 alone cannot determine probation even on their first appointment at this institution for the same term. A 35-month term falls below the general benchmark, which alone does not invalidate the contract. [Rule verification](legal-mapping.md)
+
+## How far must a 2% construction wage deposit rate fall?
+
+Assume a local base rate of 2%. After depositing funds or submitting a bank guarantee, a general contractor with two consecutive years free of wage arrears on projects in the area must receive a rate of **1% or less** on new projects. After three such years, compliance with both real-name and dedicated account requirements makes exemption possible under Article 12(1). It remains discretionary. Local project arrears in the two years before deposit or submission give a 3% floor. Listing for serious dishonesty due to migrant wage arrears gives a 4% floor. These [relative bounds](legal-mapping.md#differential-wage-deposits-for-migrant-workers-in-construction) leave specific rates to local rules.
+
+## Can one legal basis cover a second social insurance document automatically?
+
+Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)

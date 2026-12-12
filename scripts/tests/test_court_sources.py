@@ -39,6 +39,34 @@ BODY = (
 
 
 class CourtSourcesTest(unittest.TestCase):
+    def test_annuity_notice_excludes_unrelated_tax_provisions(self):
+        from norm_sources import CorpusIndex, Position, Rejection
+
+        index = CorpusIndex()
+        corpus = "iit_transition_notice"
+        digest = index.meta[corpus]["sha256"]
+        self.assertEqual([p.para_no for p in index.parsed[corpus][0].paragraphs], [4])
+        fourth = Position(corpus, digest, 0, 0, (4,))
+        index.check_quote(fourth, "按季领取的，平均分摊计入各月", 20261212)
+        self.assertEqual(index.evidence(fourth, 20261212, "source"), "edition")
+        with self.assertRaisesRegex(Rejection, "not_yet_effective"):
+            index.evidence(fourth, 20181231, "source")
+        for path, quote in (((1, 1), "全年一次性奖金"), ((7, 2), "外籍个人")):
+            absent = Position(corpus, digest, 0, 0, path)
+            with self.assertRaisesRegex(Rejection, "missing_path"):
+                index.check_quote(absent, quote, 20261212)
+            with self.assertRaisesRegex(Rejection, "missing_path"):
+                index.evidence(absent, 20261212, "source")
+
+    def test_registered_official_hosts(self):
+        from court_sources import OFFICIAL_HOSTS
+        from urllib.parse import urlsplit
+
+        for spec in SPECS:
+            if spec.official_source:
+                with self.subTest(corpus=spec.id):
+                    self.assertIn(urlsplit(spec.official_source.url).hostname, OFFICIAL_HOSTS)
+
     def test_pension_transfer_opinions_keep_twelve_points_and_continuations(self):
         from parsers import parse_unnumbered_reply
 
@@ -65,6 +93,26 @@ class CourtSourcesTest(unittest.TestCase):
             with self.subTest(article_no=article_no):
                 paragraph, = articles[article_no - 1].paragraphs
                 self.assertEqual([item[:3] for item in paragraph.items], markers.split())
+    def test_older_unemployed_pension_notice_window(self):
+        from dated_references import day_key
+        from norm_sources import CorpusIndex, Position, Rejection
+
+        index = CorpusIndex()
+        corpus = "older_unemployed_pension_notice"
+        entry = index.meta[corpus]
+        self.assertEqual(entry["document_number"], "人社部发〔2024〕76号")
+        sections = list(index.parsed[corpus].values())
+        self.assertEqual([s.header_raw for s in sections], [f"{n}、" for n in "一二三四五六"])
+        self.assertTrue(sections[4].paragraphs[0].text.startswith("五、关于停缴情形。"))
+        closing = Position(corpus, entry["sha256"], 6, 0, (3,))
+        for day in ("2025-01-01", "2039-12-31"):
+            index.check_quote(closing, "本通知自2025年1月1日起开始施行，执行至2039年12月31日。", day_key(day))
+            self.assertEqual(index.evidence(closing, day_key(day), "source"), "edition")
+        with self.assertRaisesRegex(Rejection, "not_yet_effective"):
+            index.evidence(closing, day_key("2024-12-31"), "source")
+        with self.assertRaisesRegex(Rejection, "no_longer_effective"):
+            index.evidence(closing, day_key("2040-01-01"), "source")
+
     def test_personal_pension_notice_source_item_and_effective_date(self):
         from dated_references import day_key
         from norm_sources import CorpusIndex, Position, Rejection
@@ -128,6 +176,16 @@ class CourtSourcesTest(unittest.TestCase):
         body = path.read_text(encoding="utf-8").split("<!-- INFO END -->\n\n", 1)[1]
         self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
                          spec.official_source.expected_text_sha256)
+
+    def test_foreign_worker_registration_paragraphs(self):
+        from parsers import parse_single_markdown
+
+        spec = next(s for s in SPECS if s.id == "foreign_worker_insurance")
+        path = Path(__file__).resolve().parents[2] / "corpus" / spec.local_file
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([a.article_no for a in articles], list(range(1, 13)))
+        self.assertEqual([len(a.paragraphs) for a in articles[2:4]], [2, 3])
+        self.assertEqual(len(articles[-1].paragraphs), 1)
 
     def test_fund_advance_measures_are_complete_and_keep_article_6_items(self):
         from parsers import child_paths, parse_single_markdown

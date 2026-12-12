@@ -159,6 +159,8 @@ class CorpusIndex:
         raise Rejection(code, "quote")
 
     def evidence(self, p, day, field):
+        # Edition-wide validity cannot establish a position outside the pinned excerpt.
+        self.locate(p, field)
         window = self.windows.get((p.corpus, 0, 0, 0, ()))
         basis = "edition"
         for length in range(len(p.path), -1, -1):
