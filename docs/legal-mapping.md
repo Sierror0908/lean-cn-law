@@ -5790,3 +5790,6 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | `Option Nat` 零静默归零与具体算例 | `AllowanceCase` | `art35_36_missing_wage_returns_none`, `art35_36_missing_min_wage_returns_none`, `art35_36_rates_and_payer_concrete`, `art35_36_min_wage_supplement_concrete` |
 
 **正交与建模边界：**与既有 `WorkInjury/RetirementSupplement.lean`（第 35 条第 3 款退休衔接）、`WorkInjury/DisabilityGrant.lean`（第 37 条一次性补助金）正交；不建模伤残等级鉴定、本人工资上下限核定（第 64 条）及地方最低工资动态调整。
+
+<!-- mapping-shards:start -->
+<!-- mapping-shards:end -->

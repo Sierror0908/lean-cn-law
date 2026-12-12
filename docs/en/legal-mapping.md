@@ -5766,3 +5766,6 @@ External official statute: *Work Injury Insurance Regulation (2010 Revision)* (S
 | `Option Nat` non-zeroing and concrete examples | `AllowanceCase` | `art35_36_missing_wage_returns_none`, `art35_36_missing_min_wage_returns_none`, `art35_36_rates_and_payer_concrete`, `art35_36_min_wage_supplement_concrete` |
 
 **Orthogonality & scope boundaries:** Orthogonal to `WorkInjury/RetirementSupplement.lean` (Art. 35(1)(3) retirement transition) and `WorkInjury/DisabilityGrant.lean` (Art. 37 lump-sum grants). Not modeled: disability grade appraisal, Art. 64 wage-base caps, or local minimum-wage updates.
+
+<!-- mapping-shards:start -->
+<!-- mapping-shards:end -->
