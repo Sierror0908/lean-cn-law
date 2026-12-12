@@ -7,6 +7,17 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- SPC execution objection litigation, Article 20(1).
+#print axioms CnLaw.Semantics.LeaseExecution.ordinary_iff
+#print axioms CnLaw.Semantics.LeaseExecution.mortgage_iff
+#print axioms CnLaw.Semantics.LeaseExecution.mortgage_implies_ordinary
+#print axioms CnLaw.Semantics.LeaseExecution.missing_condition
+#print axioms CnLaw.Semantics.LeaseExecution.at_or_after_seizure
+#print axioms CnLaw.Semantics.LeaseExecution.ordinary_only_iff
+#print axioms CnLaw.Semantics.LeaseExecution.same_when_seized_first
+#print axioms CnLaw.Semantics.LeaseExecution.converse_fails
+#print axioms CnLaw.Semantics.LeaseExecution.possession_boundary
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff

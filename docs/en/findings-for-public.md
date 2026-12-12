@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Why does possession matter if the tenant signed early?
+
+An outsider signs a valid written lease with the judgment debtor at time 3. A mortgage is created at 5 and the court seizes the asset at 10. Assume the tenant has paid rent as agreed and seeks protection only during the lease term. If lawful possession and use begin at 6, [Article 20(1) of the SPC interpretation on enforcement objection suits](https://www.court.gov.cn/zixun/xiangqing/471731.html) supports the tenant against an ordinary claim alone. Moving that event to 5 still falls short against the mortgage. At 4 both tests pass, and at 10 both fail. Equal times mean simultaneous events. Events on the same day may still have a provable order.
+
+The tenant seeks to prevent enforcement free of the lease. Satisfying these conditions does not itself prevent an auction subject to the lease.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
