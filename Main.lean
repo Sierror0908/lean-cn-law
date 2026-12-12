@@ -1415,4 +1415,17 @@ def main : IO Unit := do
   CnLaw.Semantics.PrescriptionSuspensionWindow.demoOutput
   CnLaw.Semantics.PrescriptionEnumLists.demoOutput
   CnLaw.Semantics.PrescriptionSpecialStart.demoOutput
+  CnLaw.Semantics.PeriodEndDayAdjust.demoOutput
+  CnLaw.Semantics.FirstPurchaseRightLease.demoOutput
+  CnLaw.Semantics.RentArrearsTermination.demoOutput
+  CnLaw.Semantics.LoanInterestStructure.demoOutput
+  CnLaw.Semantics.MandateTermination.demoOutput
+  CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.demoOutput
+  CnLaw.Semantics.BrokerJumpClause.demoOutput
+  CnLaw.Semantics.ConcealedIllnessMarriage.demoOutput
+  CnLaw.Semantics.CustodyAgePrinciples.demoOutput
+  CnLaw.Semantics.ParentalHomePurchase.demoOutput
+  CnLaw.Semantics.MortgageRepayCompensation.demoOutput
+  CnLaw.Semantics.ChildSupportRatio.demoOutput
+  CnLaw.Semantics.DivorceDamagesList.demoOutput
   IO.println "======================================================================"
