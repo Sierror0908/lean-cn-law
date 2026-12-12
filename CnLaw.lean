@@ -108,6 +108,7 @@ import CnLaw.Generated.WorkInjuryRegulationArticle17
 import CnLaw.Generated.WorkInjuryRegulationArticle35
 import CnLaw.Generated.WorkTimeWageConversion2025
 import CnLaw.CivilCode
+import CnLaw.Semantics.AdditionalDistribution
 import CnLaw.Semantics.AdministrativePenaltyLimitation
 import CnLaw.Semantics.AdvertisingCarryforward
 import CnLaw.Semantics.AnnualLeave

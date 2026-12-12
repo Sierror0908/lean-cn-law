@@ -1220,3 +1220,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What if newly discovered assets exactly cover distribution costs?
+
+Consider Article 123 of the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (effective 1 June 2007). Proceedings closed under Article 120 after final distribution. Other distributable assets are discovered 18 months later and a creditor applies to the court that day. If distribution costs are CNY 1,000 and the assets total only CNY 999, the court transfers all CNY 999 to the state treasury. At exactly CNY 1,000 nothing remains after costs, yet the shortfall condition for transfer is unmet. Previously deposited allocations are excluded from the new assets. This [boundary check](../../CnLaw/Semantics/AdditionalDistribution.lean) makes no finding of a legislative defect.

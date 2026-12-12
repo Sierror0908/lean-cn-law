@@ -3000,3 +3000,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Enterprise Bankruptcy Law, Article 123
+#print axioms CnLaw.Semantics.AdditionalDistribution.pool_cons
+#print axioms CnLaw.Semantics.AdditionalDistribution.deposit_invariant
+#print axioms CnLaw.Semantics.AdditionalDistribution.outside_iff
+#print axioms CnLaw.Semantics.AdditionalDistribution.no_request_iff
+#print axioms CnLaw.Semantics.AdditionalDistribution.premature_iff
+#print axioms CnLaw.Semantics.AdditionalDistribution.late_iff
+#print axioms CnLaw.Semantics.AdditionalDistribution.treasury_iff
+#print axioms CnLaw.Semantics.AdditionalDistribution.plan_iff
+#print axioms CnLaw.Semantics.AdditionalDistribution.exact_fee
+#print axioms CnLaw.Semantics.AdditionalDistribution.one_fen_short
+#print axioms CnLaw.Semantics.AdditionalDistribution.zero_fee
+#print axioms CnLaw.Semantics.AdditionalDistribution.last_day
