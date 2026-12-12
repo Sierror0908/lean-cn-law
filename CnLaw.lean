@@ -229,6 +229,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.PerformanceDeposit
 import CnLaw.Semantics.CivilCommercial.Contracts.PrivateLending
 import CnLaw.Semantics.CivilCommercial.Contracts.RentArrearsTermination
 import CnLaw.Semantics.CivilCommercial.Contracts.RetentionOfTitleSale
+import CnLaw.Semantics.CivilCommercial.Contracts.RiskTransferDelivery
 import CnLaw.Semantics.CivilCommercial.Contracts.SaleInspectionPeriod
 import CnLaw.Semantics.CivilCommercial.Contracts.StatutoryDeposit
 import CnLaw.Semantics.CivilCommercial.Contracts.StatutoryOffset

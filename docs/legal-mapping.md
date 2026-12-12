@@ -5228,3 +5228,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 486–489 条：时效规则与内容变更规则具体算例 | `evalLateAcceptance`, `evalContentModification` | `art486_art487_timing_concrete`, `art488_art489_content_change_concrete` |
 
 **建模边界：**本模块不建模“及时通知”“及时表示反对”“按照通常情形能够及时到达”及“等”字兜底的个案事实认定标准，亦不建模同一日内时分秒先后次序。与既有 `FormationTiming.lean`、`OfferWithdrawalPriority.lean`、`Termination.lean`（第 563–566 条）及 `Payment.lean` 条文不重叠、分工互补。
+
+---
+
+## 《民法典》买卖合同标的物风险负担与交付转移（`CnLaw/Semantics/CivilCommercial/Contracts/RiskTransferDelivery.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第六百零四条至第六百零七条，第 581–589 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 604–607 条：损失分摊守恒、风险主体互斥与 `Option Nat` 缺失日期保留分支 | `RiskBearer`, `SaleRiskScenario`, `RiskTransferCase`, `riskTransferDay`, `riskBearer`, `sellerLossFen`, `buyerLossFen` | `risk_loss_conservation`, `risk_bearer_exclusive`, `risk_missing_loss_day_returns_none`, `risk_missing_transfer_day_returns_none` |
+| 第 604 条：交付前出卖人承担、交付后买受人承担及法律另有规定或当事人另有约定优先 | `riskBearer` | `art604_before_delivery_seller_bears`, `art604_on_or_after_delivery_buyer_bears`, `art604_special_agreement_overrides` |
+| 第 605 条：因买受人原因未按约定期限交付，自违反约定时起由买受人承担 | `riskBearer` | `art605_from_buyer_breach_buyer_bears`, `art605_before_buyer_breach_seller_bears` |
+| 第 606 条：出卖在途标的物自合同成立时起由买受人承担及另有约定优先 | `riskBearer` | `art606_in_transit_from_formation_buyer_bears`, `art606_in_transit_special_agreement_overrides` |
+| 第 607 条第 1–2 款：按约定交付承运人及未约定地点需运输交付第一承运人后风险转移 | `riskBearer` | `art607_agreed_carrier_handover_buyer_bears`, `art607_first_carrier_handover_buyer_bears`, `art607_before_carrier_handover_seller_bears` |
+| 第 604–607 条：100,000 元标的物交付、违约、在途与承运人交付具体算例 | `riskBearer`, `sellerLossFen`, `buyerLossFen` | `art604_art605_delivery_and_breach_concrete`, `art606_art607_transit_and_carrier_concrete` |
+
+**建模边界：**本模块不建模“因买受人的原因”“标的物需要运输”的事实认定、在途标的物出卖人明知毁损未告知的司法解释例外、第 608–610 条未受领或拒收风险规则及同一日内时分秒先后次序。与既有 `InstallmentSaleTermination.lean`（第 634 条）、`RetentionOfTitleSale.lean`（第 641–643 条）、`SaleInspectionPeriod.lean`（第 620–623 条）及同批 `TrialSaleRules`（第 638–640 条）条文不重叠、分工互补。
