@@ -3000,3 +3000,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Administrative Licensing Law, Article 69.
+#print axioms CnLaw.Semantics.LicenseRevocation.first_iff
+#print axioms CnLaw.Semantics.LicenseRevocation.must_iff
+#print axioms CnLaw.Semantics.LicenseRevocation.may_iff
+#print axioms CnLaw.Semantics.LicenseRevocation.public_interest_iff
+#print axioms CnLaw.Semantics.LicenseRevocation.outside_iff
+#print axioms CnLaw.Semantics.LicenseRevocation.compensation_iff
+#print axioms CnLaw.Semantics.LicenseRevocation.benefits_iff
+#print axioms CnLaw.Semantics.LicenseRevocation.unsupported_iff
+#print axioms CnLaw.Semantics.LicenseRevocation.no_trigger_iff
+#print axioms CnLaw.Semantics.LicenseRevocation.boundary

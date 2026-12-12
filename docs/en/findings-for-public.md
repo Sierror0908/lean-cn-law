@@ -1220,3 +1220,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## When must an unlawfully granted licence remain in place?
+
+Under Article 69 of the [Administrative Licensing Law](https://qhca.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_954fae3da24640c396747eb94c697709.html) (2019 amendment), suppose the granting agency acts on its own initiative and revocation poses no risk of serious harm to the public interest. If the sole ground is excess of authority, the agency may revoke. If instead the licensee obtained the licence by deception, revocation is mandatory. A risk of serious harm to the public interest from revocation bars it in either case.
+
+Paragraph 4 depends on actual revocation. If revocation under paragraph 1 harms the licensee’s lawful rights and interests, the agency must pay compensation according to law. Upon revocation under paragraph 2, benefits derived from the licence lose protection. These proofs establish the scope of the rules and make no finding of legislative defect.
