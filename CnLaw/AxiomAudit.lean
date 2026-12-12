@@ -7,6 +7,16 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- 《行政复议法》第 78 条
+#print axioms CnLaw.Semantics.ReconsiderationEnforcement.route_iff
+#print axioms CnLaw.Semantics.ReconsiderationEnforcement.none_iff
+#print axioms CnLaw.Semantics.ReconsiderationEnforcement.original_iff
+#print axioms CnLaw.Semantics.ReconsiderationEnforcement.reviewing_iff
+#print axioms CnLaw.Semantics.ReconsiderationEnforcement.power_iff
+#print axioms CnLaw.Semantics.ReconsiderationEnforcement.final_independent
+#print axioms CnLaw.Semantics.ReconsiderationEnforcement.same_power
+#print axioms CnLaw.Semantics.ReconsiderationEnforcement.court_switch
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff

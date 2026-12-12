@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Who applies to the court when a fine remains unpaid after reconsideration?
+
+Agency A imposes a fine and agency B reviews it. Assume the instrument has taken effect, the applicant has let the time to sue expire without filing suit, the fine is overdue and neither agency has statutory power to enforce it directly. If B upholds the decision, A applies to the court for enforcement. If B changes the fine, B applies. B also applies for enforcement of a reconsideration mediation instrument under the same conditions.
+
+Identify the responsible agency from the instrument, then check its statutory power for that obligation. The model flags unresolved authority for verification. Applying to a court does not guarantee enforcement.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
