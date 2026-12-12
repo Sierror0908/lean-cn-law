@@ -93,6 +93,9 @@
 <p>假设保理融资款本息78万元，相关费用2万元。保理人向应收账款债务人主张债权，实收80万元时，两种约定下都没有余额可返还。实收90万元时，有追索权保理人应向应收账款债权人返还10万元，无追索权保理人无需返还这10万元。两者在超过80万元一分钱时就有区别。这是《民法典》第766、767条明定的差异。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/FactoringSurplus.lean" target="_blank" rel="noopener">FactoringSurplus</a></p>
 <h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
 <p>可以。假设同一人死亡后，基本养老、工伤、失业保险丧葬补助金资格均已核定，金额分别为 8,000 元、12,000 元、6,000 元。按《社会保险法》（2018 修正）第 49 条第 2 款，遗属单选其中任何一项都符合择一要求，包括 6,000 元的失业保险丧葬补助金。三种两项组合和三项全选均不通过。金额仅为算例。</p>
+<h3>申请法律援助时，免核查和不受经济困难限制有什么区别？</h3>
+<p>只看<a href="https://www.shanghai.gov.cn/zjfcgj/20250919/55e60eb8ae9a44e9b8ed7d9f71392ce5.html" target="_blank" rel="noopener">《法律援助法》</a>第 32、42 条，假设没有其他事由。家庭暴力受害人就此主张相关权益，经济困难条件不限制这项申请。进城务工人员仅申请支付欠薪，有材料证明符合相应类别，免予核查经济困难状况。前例只触发第 32 条，后例只触发第 42 条。若前例申请人还有材料证明自己是社会救助对象，两条同时适用。</p>
+<p>未触发第 42 条不等于必须核查。两项结果都不能单独决定是否给予援助。</p>
 <h3>调动前的八年工龄还计入经济补偿吗？</h3>
 <p>在<a href="#mapping">两条规定共同适用的情形</a>下，劳动者非因本人原因从甲调往乙，工作分别满八年和四年。乙提出并依法解除合同且应支付经济补偿。甲未付经济补偿时计十二年，甲已足额支付对应补偿时计四年。支付情况不清或仅部分支付时待核。这里核验的是折算前的工龄，不据此认定立法缺陷。</p>
 <h3>口头调岗恰满一个月，能否仅凭没有书面协议否定变更？</h3>
@@ -475,6 +478,10 @@
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《社会保险法》</a>（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 <code>corpus/social_insurance_law.md</code> 和 <code>CnLaw.Semantics.FuneralAllowanceChoice</code>。<code>article_pinned</code> 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。</p>
 <p>死亡事实、遗属身份和基本养老、工伤、失业三项资格均由外部核定。任一事实缺失时传入 <code>none</code>，返回待核。事实齐备但前提不成立时返回范围外，包括仅具备两项资格的情况。前提成立但尚未选择时也待核（<code>pending_iff</code>、<code>outside_scope</code>）。</p>
 <p><code>accept_iff</code> 与 <code>reject_iff</code> 证明单选保留原选项，兼领两项或三项均拒绝。<code>free_choice</code> 对任意整数分金额表成立，金额仅供展示。本模型不核定金额，也不处理第 1 款的抚恤金。</p>
+<h3>法律援助申请的经济条件与核查</h3>
+<p><a href="https://www.shanghai.gov.cn/zjfcgj/20250919/55e60eb8ae9a44e9b8ed7d9f71392ce5.html" target="_blank" rel="noopener">《中华人民共和国法律援助法》</a>（2021 年 8 月 20 日公布，2022 年 1 月 1 日施行）对应 <code>CnLaw.Semantics.LegalAidMeans</code>。<code>source_items</code> 通过生成骨架核对第 32、42 条的款位状态和全部九项路径。每次 <code>evaluate</code> 仅处理同一申请，调用方须提供完整事实，确认请求与相应人员、行为或案件的关联。</p>
+<ul><li>第 32 条第（一）至（五）项由 <code>unrestricted_iff</code> 刻画。<code>violence_only</code> 要求受害及主张相关权益同时成立。</li><li>第 42 条第（一）至（四）项由 <code>waived_iff</code> 刻画。材料须证明匹配的人员类别。<code>specified_only</code> 保留无固定生活来源条件及“等”所含的其他特定群体。<code>worker_only</code> 要求进城务工人员申请支付劳动报酬或请求工伤事故人身损害赔偿，仅请求确认劳动关系不足。<code>unsupported_irrelevant</code>、<code>append_changes_iff</code> 核验无证明和补充材料的边界。</li><li><code>residual_only</code> 分开接收法律、法规、规章规定的其他情形与有材料证明的其他人员。<code>wage_only</code> 核验欠薪例，<code>all_combinations</code> 不依赖兜底项即可实现四种组合，故两项互不蕴含。</li></ul>
+<p>依<a href="https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qsfj/fdzdgknr/lzyj/zcfg/art/2023/art_0542d7b319b545f780d9f38aa930d870.html" target="_blank" rel="noopener">《办理法律援助案件程序规定》</a>（司法部令第 148 号修订，2023 年 9 月 1 日施行）第 18 条第（三）项，符合第 42 条且所提交材料真实有效的，经审查应认定经济困难。材料真实性、有效性由外部审查。模型不计算该认定、程序规定第 19 条及法律援助法第 43 条的援助决定，也不处理法律第 45 条第 2 款所指的特别规定。</p>
 <h3>《工伤保险条例》第41条　下落不明期间的工资和待遇</h3>
 <p><a href="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610" target="_blank" rel="noopener">国家行政法规库</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/work_injury_regulation_articles_39_41.md" target="_blank" rel="noopener">第39至41条节录</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/WorkInjuryMissing.lean" target="_blank" rel="noopener">WorkInjuryMissing.assess</a></p>
 <p>模型限于国务院令第586号修订文本自2011年1月1日起施行后发生的事故。职工因工外出期间发生事故或者在抢险救灾中下落不明，且查询月仍下落不明时，事故当月计作第1个月。以2026年11月30日为例，11月、12月和次年1月照发工资，2027年2月起停发。此时基金向符合条件的供养亲属按月支付供养亲属抚恤金。某位亲属的资格待核时，仅其抚恤金待核（<code>wage_window</code>、<code>from_fourth_month</code>、<code>november_example</code>）。</p>

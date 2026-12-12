@@ -1000,6 +1000,12 @@ Assume RMB 780,000 in financing principal and interest and RMB 20,000 in related
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
 
+## How does a legal aid means exemption differ from a waiver of verification?
+
+Consider only Articles 32 and 42 of the [Legal Aid Law](https://www.shanghai.gov.cn/zjfcgj/20250919/55e60eb8ae9a44e9b8ed7d9f71392ce5.html), with no other grounds. A domestic violence victim asserting rights arising from that violence is exempt from the financial hardship condition under Article 32 alone. A migrant worker in a city seeking only unpaid wages, with evidence establishing the relevant category, qualifies for a waiver of hardship verification under Article 42 alone. Both articles apply if the victim in the first example also documents social assistance recipient status.
+
+Failure to trigger Article 42 does not imply a duty to verify. Neither flag alone decides whether aid is granted.
+
 ## Do eight years before a transfer count toward economic compensation?
 
 Under the [joint conditions of the two provisions](legal-mapping.md), a worker is transferred from A to B for reasons unrelated to the worker and serves eight and four years respectively. B initiates lawful rescission and owes compensation. Count twelve years if A paid nothing and four if A fully compensated the earlier period. Partial or uncertain payment needs review. This checks service before rounding and makes no finding of legislative defect.

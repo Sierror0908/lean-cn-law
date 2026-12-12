@@ -4527,3 +4527,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.JuvenileRecord.confidential_query_iff
 #print axioms CnLaw.Semantics.JuvenileRecord.withhold_iff
 #print axioms CnLaw.Semantics.JuvenileRecord.boundaries
+
+-- Legal Aid Law, Arts. 32 and 42
+#print axioms CnLaw.Semantics.LegalAidMeans.source_items
+#print axioms CnLaw.Semantics.LegalAidMeans.unrestricted_iff
+#print axioms CnLaw.Semantics.LegalAidMeans.waived_iff
+#print axioms CnLaw.Semantics.LegalAidMeans.append_changes_iff
+#print axioms CnLaw.Semantics.LegalAidMeans.unsupported_irrelevant
+#print axioms CnLaw.Semantics.LegalAidMeans.specified_only
+#print axioms CnLaw.Semantics.LegalAidMeans.worker_only
+#print axioms CnLaw.Semantics.LegalAidMeans.residual_only
+#print axioms CnLaw.Semantics.LegalAidMeans.violence_only
+#print axioms CnLaw.Semantics.LegalAidMeans.wage_only
+#print axioms CnLaw.Semantics.LegalAidMeans.all_combinations

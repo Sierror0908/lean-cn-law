@@ -536,6 +536,16 @@ The caller verifies the death, survivor status and eligibility under basic pensi
 
 Theorems `accept_iff` and `reject_iff` preserve each single choice and reject all pairs and the triple. Theorem `free_choice` holds for every table of amounts in whole fen. Amounts are for display only. The model neither sets amounts nor covers the separate survivor benefit in paragraph 1.
 
+## Legal aid means condition and verification
+
+The [PRC Legal Aid Law](https://www.shanghai.gov.cn/zjfcgj/20250919/55e60eb8ae9a44e9b8ed7d9f71392ce5.html) (promulgated 20 August 2021, effective 1 January 2022) maps to `CnLaw.Semantics.LegalAidMeans`. Using the generated skeleton, `source_items` checks paragraph status and all nine item paths in Articles 32 and 42. Each call to `evaluate` covers one application. Callers must supply complete facts and establish the link between the claim and the relevant person, act or case.
+
+- `unrestricted_iff` covers Article 32(1)–(5). In `violence_only`, the victim must assert rights related to the violence.
+- `waived_iff` covers Article 42(1)–(4). Evidence must establish a matching category. `specified_only` retains both the lack of a fixed source of livelihood and the open list of specified groups. Under `worker_only`, a migrant worker in a city must seek remuneration or damages for personal injury in a work accident. A request solely to establish an employment relationship is insufficient. `unsupported_irrelevant` and `append_changes_iff` cover missing proof and additional evidence.
+- `residual_only` separates other circumstances from other documented categories of persons under laws, regulations or rules. `wage_only` checks the unpaid wages example. `all_combinations` realizes all four outcomes without residual clauses, proving neither flag implies the other.
+
+Under Article 18(3) of the [procedural rules for legal aid cases](https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qsfj/fdzdgknr/lzyj/zcfg/art/2023/art_0542d7b319b545f780d9f38aa930d870.html) (revised by Ministry of Justice Order 148, effective 1 September 2023), the institution must find financial hardship upon review if Article 42 applies and the submitted materials are authentic and valid. Authenticity and validity are assessed externally. The model omits that finding, the aid decision under Article 19 of the procedural rules and Article 43 of the Law, and special provisions under Article 45 paragraph 2 of the Law.
+
 ## Work Injury Insurance Regulations, Article 41 — Wages and benefits while a worker is missing
 
 [National Database of Administrative Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [Articles 39–41](../../corpus/work_injury_regulation_articles_39_41.md) · [WorkInjuryMissing.assess](../../CnLaw/Semantics/WorkInjuryMissing.lean)

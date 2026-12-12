@@ -279,6 +279,7 @@ import CnLaw.Semantics.LaborTransferService
 import CnLaw.Semantics.LandAppreciationTail
 import CnLaw.Semantics.LeaseTerms
 import CnLaw.Semantics.LegacyAcceptance
+import CnLaw.Semantics.LegalAidMeans
 import CnLaw.Semantics.Legislation.AdministrativeRegulations
 import CnLaw.Semantics.Legislation.Authority
 import CnLaw.Semantics.Legislation.CommitteeBills
