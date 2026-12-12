@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Continuation after dissolution and grounds for liquidation
+
+[Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised 29 December 2023, effective 1 July 2024), Articles 229, 230 and 232 · [Lean model](../../CnLaw/Semantics/CompanyContinuation.lean)
+
+The model takes one established ground under Article 229(1) at a time. Item 1 covers expiry of the term set by the articles of association or another dissolution event specified there. Item 2 covers dissolution by shareholder resolution. Only these grounds allow continuation under Article 230 by amending the articles or by shareholder resolution, provided no property has been distributed to shareholders (`eligible_iff`). Both grounds trigger liquidation at dissolution under Article 232(1), as do item 4 (lawful revocation of the business licence, an order to close or revocation of the company) and item 5 (judicial dissolution under Article 231). Item 3, dissolution required by merger or division, falls outside that list (`liquidation_iff`).
+
+`assess` checks eligibility first. Where a tally is needed, a missing record, more votes in favour than represented or more represented than eligible yields `none`. A consistent tally with zero voting rights represented fails. Both routes use verified voting rights. The denominator is all eligible rights for a limited liability company and rights held by attending shareholders for a joint-stock company. For a positive denominator the minimum is two thirds rounded up (`minimum_yes`, `one_vote_boundary`). Given eligibility, consistent counts and positive representation, only the joint-stock company passes exactly when `2 × represented ≤ 3 × in favour < 2 × eligible` (`divergence_iff`).
+
+The model covers ordinary shareholder meetings. Convening procedures, additional charter conditions and any separate class vote under Article 146 require independent checks. Concurrent grounds, special arrangements without a shareholders’ meeting, disclosure, liquidation team membership and deadlines, damages and procedures after continuation are outside scope.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

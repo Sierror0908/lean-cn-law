@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can 40 votes carry a resolution to continue after dissolution?
+
+Under Article 230 of the [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024), suppose the term set by the articles has expired and no property has been distributed to shareholders. Of 100 voting rights, 60 are represented and 40 favour continuation. A joint-stock company reaches exactly two thirds of the rights represented. A limited liability company needs at least 67 votes out of 100. This checks the statutory voting threshold alone. The validity of the resolution requires separate review.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

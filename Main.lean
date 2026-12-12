@@ -284,6 +284,11 @@ private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.SelfDealingAgency.demoOutput
   CnLaw.Semantics.DamageMitigationSplit.demoOutput
 
+private def showCompanyContinuation : IO Unit := do
+  IO.println "[8] 专题六：《公司法》（2023修订）资本制度、治理表决与法律责任核验"
+  let continuationVote := some (MeetingVotes.mk 100 60 40)
+  IO.println s!"    - 第230条营业期限届满、尚未向股东分配财产，股东会决议存续（总100、出席60、赞成40）：股份公司={repr (Continuation.assess .termExpiry false .jsc .resolution continuationVote)}, 有限公司={repr (Continuation.assess .termExpiry false .llc .resolution continuationVote)}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -502,7 +507,7 @@ def main : IO Unit := do
   IO.println s!"    - 道交受偿损失上限 100 元、已收到 60 元，新的 70 元给付请求：尚可计入受偿 {formatFen (remainingCappedPayment 10000 6000 7000)}"
   IO.println s!"    - 人身损害赔偿年限：60 岁 {personalInjuryYears 60} 年，61 岁 {personalInjuryYears 61} 年，75 岁 {personalInjuryYears 75} 年"
   IO.println ""
-  IO.println "[8] 专题六：《公司法》（2023修订）资本制度、治理表决与法律责任核验"
+  showCompanyContinuation
   IO.println s!"    - 第214条第3款多轮转增底线（资本 100 万、公积金 80 万）: 单轮 55 万合法={reserveConversionValid 100 80 55}, 56 万合法={reserveConversionValid 100 80 56}; 多轮[20,20]合法={reserveConversionRoundsValid 100 80 [20, 20]}"
   IO.println s!"    - 第236/237条非破产清算分流（债务总计 100 万，资产 80 万）: 须转破产清算={art237MustApplyBankruptcy 80_000_000 { feesFen := 10_000_000, employeeFen := 30_000_000, taxFen := 10_000_000, debtFen := 50_000_000 }}"
   IO.println s!"    - 第265条第（二）项50%控股股东字面漏空: 49%={isControllingLiteral 49 100 true}, 50%={isControllingLiteral 50 100 true}, 51%={isControllingLiteral 51 100 true} | 补丁后 50%={isControllingPatched 50 100 true}"

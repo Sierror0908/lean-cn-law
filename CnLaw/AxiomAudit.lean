@@ -3379,3 +3379,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Company Law, Articles 229, 230 and 232.
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.liquidation_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.eligible_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.eligible_implies_liquidation
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.barred_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.missing_or_invalid_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.passed_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.insufficient_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.zero_present
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.minimum_yes
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.one_vote_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.llc_implies_jsc
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.divergence_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Continuation.expiry_example
