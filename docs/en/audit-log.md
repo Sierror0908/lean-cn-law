@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Enforcement against trust property ([Issue #1048](https://github.com/lean-cn-law/lean-cn-law/issues/1048))
+
+The review checked each item of Article 17 of the Trust Law against the allocation of liabilities in Article 37. Independent review covered timing and lawful exercise of priority, the creditor’s demand, tax liability, other statutory grounds and objections after unlawful enforcement. Both language versions now preserve the official URL without double escaping. This rule check records no defect.

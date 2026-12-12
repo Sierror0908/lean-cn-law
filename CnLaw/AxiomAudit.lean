@@ -3379,3 +3379,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 《信托法》第十七条
+#print axioms CnLaw.Semantics.TrustEnforcement.none_iff
+#print axioms CnLaw.Semantics.TrustEnforcement.excepted_iff
+#print axioms CnLaw.Semantics.TrustEnforcement.barred_iff
+#print axioms CnLaw.Semantics.TrustEnforcement.amount_invariant
+#print axioms CnLaw.Semantics.TrustEnforcement.priority_only
+#print axioms CnLaw.Semantics.TrustEnforcement.ordinary_vs_tax
+#print axioms CnLaw.Semantics.TrustEnforcement.administration_only
+#print axioms CnLaw.Semantics.TrustEnforcement.objection_none_iff
+#print axioms CnLaw.Semantics.TrustEnforcement.objection_iff
+#print axioms CnLaw.Semantics.TrustEnforcement.personal_objections

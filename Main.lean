@@ -286,6 +286,12 @@ private def showCivilDemos : IO Unit := do
 
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
+  let personal : CnLaw.Semantics.TrustEnforcement.Request :=
+    { trustInForce := true, isTrustProperty := true, established := 1,
+      amountFen := 100000000, claim := .personal }
+  let checkTrust := CnLaw.Semantics.TrustEnforcement.assess
+  IO.println s!"《信托法》第17条 {formatFen personal.amountFen} 受托人普通个人债务 / 本财产应担税款"
+  IO.println s!"    {repr (checkTrust personal)} / {repr (checkTrust { personal with claim := .tax true })}"
   IO.println ""
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
