@@ -9,11 +9,12 @@ import CnLawNational.N.Criminal.S001.Part004
 import CnLawNational.N.Criminal.S001.Part005
 import CnLawNational.N.Criminal.S001.Part006
 import CnLawNational.N.Criminal.S001.Part007
+import CnLawNational.N.Criminal.S001.Part008
 
 /-!
 # CnLawNational.N.Criminal.S001 — 中华人民共和国刑法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：896 款规范节点，共 1007 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：897 款规范节点，共 1008 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Criminal.S001
@@ -61,9 +62,12 @@ def items_chunk_12 : List Item :=
 def items_chunk_13 : List Item :=
   [i_832, i_833, i_834, i_835, i_836, i_837, i_838, i_839, i_840, i_841, i_842, i_843, i_844, i_845, i_846, i_847, i_848, i_849, i_850, i_851, i_852, i_853, i_854, i_855, i_856, i_857, i_858, i_859, i_860, i_861, i_862, i_863, i_864, i_865, i_866, i_867, i_868, i_869, i_870, i_871, i_872, i_873, i_874, i_875, i_876, i_877, i_878, i_879, i_880, i_881, i_882, i_883, i_884, i_885, i_886, i_887, i_888, i_889, i_890, i_891, i_892, i_893, i_894, i_895]
 
-def items : List Item := items_chunk_0 ++ (items_chunk_1 ++ (items_chunk_2 ++ (items_chunk_3 ++ (items_chunk_4 ++ (items_chunk_5 ++ (items_chunk_6 ++ (items_chunk_7 ++ (items_chunk_8 ++ (items_chunk_9 ++ (items_chunk_10 ++ (items_chunk_11 ++ (items_chunk_12 ++ items_chunk_13))))))))))))
+def items_chunk_14 : List Item :=
+  [i_896]
 
-theorem item_count : items.length = 896 := by
+def items : List Item := items_chunk_0 ++ (items_chunk_1 ++ (items_chunk_2 ++ (items_chunk_3 ++ (items_chunk_4 ++ (items_chunk_5 ++ (items_chunk_6 ++ (items_chunk_7 ++ (items_chunk_8 ++ (items_chunk_9 ++ (items_chunk_10 ++ (items_chunk_11 ++ (items_chunk_12 ++ (items_chunk_13 ++ items_chunk_14)))))))))))))
+
+theorem item_count : items.length = 897 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
   have h1 : items_chunk_1.length = 64 := by decide
@@ -79,9 +83,10 @@ theorem item_count : items.length = 896 := by
   have h11 : items_chunk_11.length = 64 := by decide
   have h12 : items_chunk_12.length = 64 := by decide
   have h13 : items_chunk_13.length = 64 := by decide
-  simp only [List.length_append, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13]
+  have h14 : items_chunk_14.length = 1 := by decide
+  simp only [List.length_append, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14]
 
-theorem norm_count : normCount items = 1007 := by
+theorem norm_count : normCount items = 1008 := by
   unfold items
   have h0 : normCount items_chunk_0 = 71 := by decide
   have h1 : normCount items_chunk_1 = 86 := by decide
@@ -89,15 +94,16 @@ theorem norm_count : normCount items = 1007 := by
   have h3 : normCount items_chunk_3 = 73 := by decide
   have h4 : normCount items_chunk_4 = 77 := by decide
   have h5 : normCount items_chunk_5 = 69 := by decide
-  have h6 : normCount items_chunk_6 = 84 := by decide
-  have h7 : normCount items_chunk_7 = 72 := by decide
+  have h6 : normCount items_chunk_6 = 80 := by decide
+  have h7 : normCount items_chunk_7 = 76 := by decide
   have h8 : normCount items_chunk_8 = 64 := by decide
   have h9 : normCount items_chunk_9 = 69 := by decide
   have h10 : normCount items_chunk_10 = 77 := by decide
   have h11 : normCount items_chunk_11 = 64 := by decide
   have h12 : normCount items_chunk_12 = 67 := by decide
   have h13 : normCount items_chunk_13 = 64 := by decide
-  simp only [normCount_append, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13]
+  have h14 : normCount items_chunk_14 = 1 := by decide
+  simp only [normCount_append, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by
   unfold items
@@ -115,6 +121,7 @@ theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by
   have h11 : items_chunk_11.all (fun it => it.loc.valid) = true := by decide
   have h12 : items_chunk_12.all (fun it => it.loc.valid) = true := by decide
   have h13 : items_chunk_13.all (fun it => it.loc.valid) = true := by decide
-  simp only [allValid_append, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, Bool.and_self]
+  have h14 : items_chunk_14.all (fun it => it.loc.valid) = true := by decide
+  simp only [allValid_append, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, Bool.and_self]
 
 end CnLawNational.N.Criminal.S001

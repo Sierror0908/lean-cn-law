@@ -26,7 +26,7 @@ import CnLawNational.N.CivilCommercial.S023
 import CnLawNational.N.CivilCommercial.S024
 
 /-!
-# CnLawNational.N.CivilCommercial — 民法商法部门 Layer-2 规范语义层汇总（24 部法律，5919 款，7858 条规范）
+# CnLawNational.N.CivilCommercial — 民法商法部门 Layer-2 规范语义层汇总（24 部法律，5967 款，7906 条规范）
 -/
 
 namespace CnLawNational.N.CivilCommercial
@@ -38,11 +38,11 @@ def deptItems : Nat :=
 def deptNorms : Nat :=
   normCount CnLawNational.N.CivilCommercial.S001.items + normCount CnLawNational.N.CivilCommercial.S002.items + normCount CnLawNational.N.CivilCommercial.S003.items + normCount CnLawNational.N.CivilCommercial.S004.items + normCount CnLawNational.N.CivilCommercial.S005.items + normCount CnLawNational.N.CivilCommercial.S006.items + normCount CnLawNational.N.CivilCommercial.S007.items + normCount CnLawNational.N.CivilCommercial.S008.items + normCount CnLawNational.N.CivilCommercial.S009.items + normCount CnLawNational.N.CivilCommercial.S010.items + normCount CnLawNational.N.CivilCommercial.S011.items + normCount CnLawNational.N.CivilCommercial.S012.items + normCount CnLawNational.N.CivilCommercial.S013.items + normCount CnLawNational.N.CivilCommercial.S014.items + normCount CnLawNational.N.CivilCommercial.S015.items + normCount CnLawNational.N.CivilCommercial.S016.items + normCount CnLawNational.N.CivilCommercial.S017.items + normCount CnLawNational.N.CivilCommercial.S018.items + normCount CnLawNational.N.CivilCommercial.S019.items + normCount CnLawNational.N.CivilCommercial.S020.items + normCount CnLawNational.N.CivilCommercial.S021.items + normCount CnLawNational.N.CivilCommercial.S022.items + normCount CnLawNational.N.CivilCommercial.S023.items + normCount CnLawNational.N.CivilCommercial.S024.items
 
-theorem total_items : deptItems = 5919 := by
+theorem total_items : deptItems = 5967 := by
   unfold deptItems
   simp only [CnLawNational.N.CivilCommercial.S001.item_count, CnLawNational.N.CivilCommercial.S002.item_count, CnLawNational.N.CivilCommercial.S003.item_count, CnLawNational.N.CivilCommercial.S004.item_count, CnLawNational.N.CivilCommercial.S005.item_count, CnLawNational.N.CivilCommercial.S006.item_count, CnLawNational.N.CivilCommercial.S007.item_count, CnLawNational.N.CivilCommercial.S008.item_count, CnLawNational.N.CivilCommercial.S009.item_count, CnLawNational.N.CivilCommercial.S010.item_count, CnLawNational.N.CivilCommercial.S011.item_count, CnLawNational.N.CivilCommercial.S012.item_count, CnLawNational.N.CivilCommercial.S013.item_count, CnLawNational.N.CivilCommercial.S014.item_count, CnLawNational.N.CivilCommercial.S015.item_count, CnLawNational.N.CivilCommercial.S016.item_count, CnLawNational.N.CivilCommercial.S017.item_count, CnLawNational.N.CivilCommercial.S018.item_count, CnLawNational.N.CivilCommercial.S019.item_count, CnLawNational.N.CivilCommercial.S020.item_count, CnLawNational.N.CivilCommercial.S021.item_count, CnLawNational.N.CivilCommercial.S022.item_count, CnLawNational.N.CivilCommercial.S023.item_count, CnLawNational.N.CivilCommercial.S024.item_count]
 
-theorem total_norms : deptNorms = 7858 := by
+theorem total_norms : deptNorms = 7906 := by
   unfold deptNorms
   simp only [CnLawNational.N.CivilCommercial.S001.norm_count, CnLawNational.N.CivilCommercial.S002.norm_count, CnLawNational.N.CivilCommercial.S003.norm_count, CnLawNational.N.CivilCommercial.S004.norm_count, CnLawNational.N.CivilCommercial.S005.norm_count, CnLawNational.N.CivilCommercial.S006.norm_count, CnLawNational.N.CivilCommercial.S007.norm_count, CnLawNational.N.CivilCommercial.S008.norm_count, CnLawNational.N.CivilCommercial.S009.norm_count, CnLawNational.N.CivilCommercial.S010.norm_count, CnLawNational.N.CivilCommercial.S011.norm_count, CnLawNational.N.CivilCommercial.S012.norm_count, CnLawNational.N.CivilCommercial.S013.norm_count, CnLawNational.N.CivilCommercial.S014.norm_count, CnLawNational.N.CivilCommercial.S015.norm_count, CnLawNational.N.CivilCommercial.S016.norm_count, CnLawNational.N.CivilCommercial.S017.norm_count, CnLawNational.N.CivilCommercial.S018.norm_count, CnLawNational.N.CivilCommercial.S019.norm_count, CnLawNational.N.CivilCommercial.S020.norm_count, CnLawNational.N.CivilCommercial.S021.norm_count, CnLawNational.N.CivilCommercial.S022.norm_count, CnLawNational.N.CivilCommercial.S023.norm_count, CnLawNational.N.CivilCommercial.S024.norm_count]
 

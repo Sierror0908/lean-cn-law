@@ -6,7 +6,7 @@ import CnLawNational.S.Constitutional.S042
 /-!
 # CnLawNational.N.Constitutional.S042 — 中华人民共和国国歌法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：22 款规范节点，共 27 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：23 款规范节点，共 28 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Constitutional.S042
@@ -34,13 +34,14 @@ def i_18 : Item := ⟨⟨CnLawNational.S.Constitutional.S042.s_12, "1", some 0�
 def i_19 : Item := ⟨⟨CnLawNational.S.Constitutional.S042.s_13, "1", some 0⟩, [⟨.duty, "中央和省、自治区、直辖市的广播电台、电视台", "按照国务院广播电视主管部门规定的时点播放国歌", ["国庆节、国际劳动节等重要的国家法定节日、纪念日"], [], "国庆节、国际劳动节等重要的国家法定节日、纪念日", "", "", [], "国庆节、国际劳动节等重要的国家法定节日、纪念日，中央和省、自治区、直辖市的广播电台、电视台应当按照国务院广播电视主管部门规定的时点播放国歌。"⟩], true⟩
 def i_20 : Item := ⟨⟨CnLawNational.S.Constitutional.S042.s_14, "1", some 0⟩, [⟨.power, "县级以上各级人民政府及其有关部门", "在各自职责范围内，对国歌的奏唱、播放和使用进行监督管理", [], [], "", "", "各自职责范围内", [], "县级以上各级人民政府及其有关部门在各自职责范围内，对国歌的奏唱、播放和使用进行监督管理。"⟩], true⟩
 def i_21 : Item := ⟨⟨CnLawNational.S.Constitutional.S042.s_15, "1", some 0⟩, [⟨.penalty, "公安机关", "处以警告或者十五日以下拘留", ["在公共场合，故意篡改国歌歌词、曲谱，以歪曲、贬损方式奏唱国歌，或者以其他方式侮辱国歌"], [], "", "警告或者十五日以下拘留", "", [], "在公共场合，故意篡改国歌歌词、曲谱，以歪曲、贬损方式奏唱国歌，或者以其他方式侮辱国歌的，由公安机关处以警告或者十五日以下拘留；构成犯罪的，依法追究刑事责任。"⟩, ⟨.penalty, "构成犯罪的", "依法追究刑事责任", ["在公共场合，故意篡改国歌歌词、曲谱，以歪曲、贬损方式奏唱国歌，或者以其他方式侮辱国歌，构成犯罪的"], [], "", "", "", [], "构成犯罪的，依法追究刑事责任。"⟩], true⟩
+def i_22 : Item := ⟨⟨CnLawNational.S.Constitutional.S042.s_16, "1", some 0⟩, [⟨.effect, "本法", "自2017年10月1日起施行", [], [], "2017年10月1日", "", "", [], "本法自2017年10月1日起施行。"⟩], true⟩
 
 def items : List Item :=
-  [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21]
+  [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22]
 
-theorem item_count : items.length = 22 := by decide
+theorem item_count : items.length = 23 := by decide
 
-theorem norm_count : normCount items = 27 := by decide
+theorem norm_count : normCount items = 28 := by decide
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by decide
 
