@@ -1364,6 +1364,7 @@ def main : IO Unit := do
   showPaymentOrderClaims
   showSpousalProperty
   showCriminalDiscontinuation
+  CnLaw.Semantics.LicenseIntake.demoOutput
   CnLaw.Semantics.SubstitutePerformance.demoOutput
   CnLaw.Semantics.NssfAdmission.demoOutput
   CnLaw.Semantics.MortgageTransfer.demoOutput

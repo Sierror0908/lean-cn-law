@@ -4134,6 +4134,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CompanyFormation.shared_balance
 #print axioms CnLaw.Semantics.CompanyFormation.formation_example
 
+-- 行政许可法第 32、82 条。受理、补正与工作日期限。
+#print axioms CnLaw.Semantics.LicenseIntake.initial_routes
+#print axioms CnLaw.Semantics.LicenseIntake.on_site_and_next
+#print axioms CnLaw.Semantics.LicenseIntake.ready_acceptance
+#print axioms CnLaw.Semantics.LicenseIntake.invalid_iff
+#print axioms CnLaw.Semantics.LicenseIntake.submission_order
+#print axioms CnLaw.Semantics.LicenseIntake.acceptance_origin
+#print axioms CnLaw.Semantics.LicenseIntake.silence_iff
+#print axioms CnLaw.Semantics.LicenseIntake.notice_due_iff
+#print axioms CnLaw.Semantics.LicenseIntake.uncertain
+#print axioms CnLaw.Semantics.LicenseIntake.incomplete_effect_unresolved
+#print axioms CnLaw.Semantics.LicenseIntake.awaiting_iff
+#print axioms CnLaw.Semantics.LicenseIntake.supplied_iff
+#print axioms CnLaw.Semantics.LicenseIntake.late_notice_preserves_origin
+#print axioms CnLaw.Semantics.LicenseIntake.fifth_and_sixth
+
 -- 行政强制法第39、40条
 #print axioms CnLaw.Semantics.EnforcementSuspension.stay_iff
 #print axioms CnLaw.Semantics.EnforcementSuspension.party_conditions

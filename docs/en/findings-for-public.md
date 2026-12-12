@@ -1968,6 +1968,12 @@ When the court accepts a bankruptcy application, assume that one account of the 
 
 The same continuation rule covers pending civil actions concerning the debtor where no special rule applies. This check addresses legal duties. The actual release date and any separate grounds for reinstatement require further facts.
 
+## When is an incomplete license application accepted if the agency stays silent?
+
+A competent agency receives an incomplete application on working-day index 10. A single notice listing all required supplements on the fifth working day (index 15) is timely. The agency must accept once the applicant supplies everything requested. For another application still without any notice on the sixth working day (index 16), acceptance dates back to receipt at index 10. The licensing decision remains subject to review of the application.
+
+A timely notice omitting some required items is flagged as incomplete. Its effect on acceptance remains open. [Administrative Licensing Law Articles 32 and 82](legal-mapping.md#supplement-notices-and-the-date-of-acceptance-for-administrative-licensing)
+
 ## What happens after three years of suspended administrative enforcement?
 
 Under Arts. 39–40 of the Administrative Compulsion Law, assume no ground for termination, no obvious social harm and confirmed inability to comply. Suspension continues after 35 full months. After 36 months without resumption, enforcement ceases. If capacity returns in month 35 and all other grounds for suspension have lapsed, the authority must resume. Temporary inability alone is insufficient for cessation even at 36 months. Revocation of the underlying decision terminates the proceeding, so later recovery cannot restart it. This [rule boundary check](legal-mapping.md#suspension-and-termination-of-administrative-enforcement) makes no finding of legislative defect.
