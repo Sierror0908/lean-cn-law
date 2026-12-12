@@ -3379,3 +3379,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Arbitration Law (2025 revision), Articles 27–31.
+#print axioms CnLaw.Semantics.ArbitrationAgreement.statutory_paths
+#print axioms CnLaw.Semantics.ArbitrationAgreement.failed_iff
+#print axioms CnLaw.Semantics.ArbitrationAgreement.resolved_iff
+#print axioms CnLaw.Semantics.ArbitrationAgreement.missing_iff
+#print axioms CnLaw.Semantics.ArbitrationAgreement.invalid28_iff
+#print axioms CnLaw.Semantics.ArbitrationAgreement.invalid29_iff
+#print axioms CnLaw.Semantics.ArbitrationAgreement.pending_iff
+#print axioms CnLaw.Semantics.ArbitrationAgreement.passes_iff
+#print axioms CnLaw.Semantics.ArbitrationAgreement.independent
+#print axioms CnLaw.Semantics.ArbitrationAgreement.supplement_both
+#print axioms CnLaw.Semantics.ArbitrationAgreement.prior_excluded
+#print axioms CnLaw.Semantics.ArbitrationAgreement.no_request
+#print axioms CnLaw.Semantics.ArbitrationAgreement.single_request
+#print axioms CnLaw.Semantics.ArbitrationAgreement.late_pair_iff
+#print axioms CnLaw.Semantics.ArbitrationAgreement.court_priority_iff
+#print axioms CnLaw.Semantics.ArbitrationAgreement.institution_tribunal
+#print axioms CnLaw.Semantics.ArbitrationAgreement.supplemented_dispute

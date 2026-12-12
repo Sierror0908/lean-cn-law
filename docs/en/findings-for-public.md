@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Who decides whether the arbitration agreement survives an invalid contract?
+
+Consider an invalid domestic commercial contract. Both parties expressly agreed to arbitrate an identifiable matter and later clarified the initially ambiguous institution by mutual agreement. Assume the dispute is arbitrable, both parties have full civil capacity and neither compelled the other to agree to arbitration. Invalidity of the main contract alone leaves the concluded arbitration agreement unaffected. If the institution remains uncertain, Article 29 distinguishes ongoing negotiations from inability to reach a supplementary agreement. Only the latter triggers invalidity on this ground.
+
+Before the tribunal’s first hearing, one party asks the tribunal and the other asks a people’s court to determine the arbitration agreement’s validity. Both requests are pending. Under [Article 31 of the Arbitration Law](https://legalinfo.moj.gov.cn/pub/sfbzhfx/zt/2025nzt0120/xcgvxxddzcf/202509/t20250915_525094.html), the court rules. This allocation leaves the outcome open. The example verifies the revised rules and records no defect.

@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Separability, supplementary agreements and objections to validity
+
+The independent read-only review for [issue #1030](https://github.com/lean-cn-law/lean-cn-law/issues/1030) checked Articles 27–31 of the revised Arbitration Law and the original SPC interpretation against the validity checks, procedural routes, axiom entries and bilingual pages. In response, two universal theorems now specify exactly which inputs constitute failed supplementation or determine a term. Both mappings identify the limit of one combined objection and request per party as a modelling assumption.
