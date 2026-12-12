@@ -2278,3 +2278,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
+
+## 重整期间终止重整并宣告破产 (`CnLaw/Semantics/ReorganizationTermination.lean`)
+
+[《企业破产法》第78条 (2007-06-01)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) 按第72条确定重整期间。管理人或利害关系人请求，且具备任一事由，法院应裁定终止重整程序并宣告债务人破产。第（一）项要求经营和财产状况均继续恶化且缺乏挽救可能。第（二）项涵盖债务人欺诈、恶意减少债务人财产或其他显著不利于债权人的行为。第（三）项要求债务人行为致管理人无法履职。后两项即使仍可挽救也适用。仅经营恶化不足。本条未触发不排除第79条第3款、第88条等其他依据。
+
+模型以已认定的事实为输入。仅将缺乏挽救可能改为仍可挽救，恰在期间与请求条件齐备且原先仅第（一）项成立时，才会改变本条裁判义务。
+
+| 建模符号 | 全称定理 |
+|---|---|
+| `Art78Facts`, `art78Duty` | `art78_trigger_iff`, `art78_missing_prerequisite`, `art78_deterioration_only`, `art78_rescuable`, `art78_debtor_prevents_performance`, `art78_rescue_changes_duty_iff` |

@@ -748,6 +748,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art24_other_bases
 #print axioms CnLaw.Semantics.Bankruptcy.art24_none_iff
 #print axioms CnLaw.Semantics.Bankruptcy.art15_scope_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art78_trigger_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art78_missing_prerequisite
+#print axioms CnLaw.Semantics.Bankruptcy.art78_deterioration_only
+#print axioms CnLaw.Semantics.Bankruptcy.art78_rescuable
+#print axioms CnLaw.Semantics.Bankruptcy.art78_debtor_prevents_performance
+#print axioms CnLaw.Semantics.Bankruptcy.art78_rescue_changes_duty_iff
 
 -- Labor dispute judicial interpretations: bounded rule cases
 #print axioms CnLaw.Semantics.NoncompeteCompensation.national_fallback
