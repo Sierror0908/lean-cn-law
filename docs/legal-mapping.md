@@ -2639,6 +2639,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [调解仲裁法](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml)（2007 年 12 月 29 日通过，2008 年 5 月 1 日施行） · [解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26 号，2021 年 1 月 1 日施行） · [衔接意见（一）](https://www.court.gov.cn/zixun/xiangqing/347641.html) · [解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（2025 年 9 月 1 日施行，废止解释（一）第 32 条第 1 款，不涉及上述条款）
 
+## 劳动仲裁终局裁决的撤销审查
+
+[调解仲裁法](https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml)第 49 条（2008 年 5 月 1 日施行）与[劳动争议解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)第 22 条、第 23 条第 1 款（法释〔2020〕26 号，2021 年 1 月 1 日施行）。[SetAsideReview](../CnLaw/Semantics/Procedural/LaborArbitration/SetAsideReview.lean) 的 `sources_exist` 核对五处款级定位。限用人单位申请撤销单份终局裁决、已经进入有管辖权的中院审理且不存在第 21 条竞合阻却的情形。
+
+- **开庭与合议制**。第 23 条第 1 款的例外只涉及是否开庭。合议庭须完成阅卷、调查、询问当事人，无新事实、证据或理由且认为无需开庭，方可选择不开庭。出现新证据一项就足以排除例外（`no_hearing_iff`、`panel_always_required`、`new_material_requires_hearing`）。
+- **是否应撤销**。沿用 `LaborAwardRemedies.Ground` 的六类法定事由。合议庭核实任一事由即应裁定撤销，即使符合不开庭条件。只列已核实事由，空表不推导应驳回（`verified_ground_iff`、`hearing_and_merits`）。
+- **两种终审裁定**。沿用 `LaborAwardEnforcement.Review` 区分待审、撤回、驳回与撤销。解释第 22 条明确后两种裁定为终审。仅撤销衔接第 49 条第 3 款和 `LaborAwardRemedies.remedy`。各方收到撤销裁定书当日为第 0 日，就原争议起诉的窗口含第 15 日，不含第 16 日（`final_rulings_iff`、`new_suit_iff`、`expired_iff`、`ruling_boundary`）。
+
+材料是否为新、是否需要开庭及事由是否成立均由外部认定。另行处理调解、期间耽误、节假日顺延及执行。
+
 ## 劳动仲裁终局裁决的执行与撤销并行
 
 [最高人民法院关于审理劳动争议案件适用法律问题的解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2021 年 1 月 1 日施行）第 25 条对应 [LaborAwardEnforcement](../CnLaw/Semantics/Procedural/LaborArbitration/AwardEnforcement.lean)。[解释（二）](https://www.court.gov.cn/zixun/xiangqing/472691.html)第 21 条自 2025 年 9 月 1 日废止解释（一）第 32 条第 1 款，未废止第 25 条。

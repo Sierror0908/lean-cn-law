@@ -2633,6 +2633,16 @@ The model covers a single ordinary award of known type. Unmarked and mixed award
 
 [Labour Dispute Mediation and Arbitration Law](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml) (adopted 29 December 2007, effective 1 May 2008) · [Interpretation I](https://www.court.gov.cn/zixun/xiangqing/282121.html) (Fa Shi [2020] No. 26, effective 1 January 2021) · [Coordination Opinion I](https://www.court.gov.cn/zixun/xiangqing/347641.html) · [Interpretation II](https://www.court.gov.cn/fabu/xiangqing/472691.html) (effective 1 September 2025, repealing Article 32(1) of Interpretation I without affecting the provisions above)
 
+## Reviewing an application to set aside a final labor award
+
+[SetAsideReview](../../CnLaw/Semantics/Procedural/LaborArbitration/SetAsideReview.lean) checks five paragraph references in `sources_exist` under [Labor Dispute Mediation and Arbitration Law](https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml) Article 49 (effective 1 May 2008) and [Labor Dispute Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html) Articles 22 and 23(1) (Fa Shi [2020] No. 26, effective 1 January 2021). The competent intermediate court is reviewing an employer’s application concerning a single final award. No concurrent suit bars review under Article 21.
+
+- **Panel and hearing.** Article 23(1) permits the collegiate panel to omit only the hearing. It must have reviewed the file, investigated and questioned the parties. There must be no new facts, evidence or reasons, and the panel must find a hearing unnecessary. New evidence alone rules out this exception (`no_hearing_iff`, `panel_always_required`, `new_material_requires_hearing`).
+- **Duty to set aside.** The model reuses the six statutory grounds in `LaborAwardRemedies.Ground`. If the panel verifies any one of them, the court must set aside the award even where a hearing is optional. Only verified grounds enter the list. An empty list does not establish a duty to dismiss (`verified_ground_iff`, `hearing_and_merits`).
+- **Two final rulings.** `LaborAwardEnforcement.Review` distinguishes pending, withdrawn, dismissed and set aside. Article 22 makes the latter two rulings final. Only setting aside activates Article 49(3) via `LaborAwardRemedies.remedy`. For each party the day of receipt is day 0. The period to sue over the original dispute includes day 15 and excludes day 16 (`final_rulings_iff`, `new_suit_iff`, `expired_iff`, `ruling_boundary`).
+
+Novelty, the panel’s assessment of hearing necessity and verification of statutory grounds are external determinations. Mediation, excused delay, holiday extensions and enforcement are outside scope.
+
 ## Concurrent enforcement and set-aside applications for a final labor award
 
 [LaborAwardEnforcement](../../CnLaw/Semantics/Procedural/LaborArbitration/AwardEnforcement.lean) covers Article 25 of the [Supreme People's Court Interpretation (I) on Labor Dispute Cases](https://www.court.gov.cn/zixun/xiangqing/282121.html) (Fa Shi [2020] No. 26, effective January 1, 2021). Article 21 of [Interpretation (II)](https://www.court.gov.cn/zixun/xiangqing/472691.html) repealed Article 32(1) of Interpretation (I) on September 1, 2025. Article 25 was unaffected.

@@ -380,6 +380,7 @@ import CnLaw.Semantics.Procedural.LaborArbitration.Mediation
 import CnLaw.Semantics.Procedural.LaborArbitration.Panel
 import CnLaw.Semantics.Procedural.LaborArbitration.Period
 import CnLaw.Semantics.Procedural.LaborArbitration.Reply
+import CnLaw.Semantics.Procedural.LaborArbitration.SetAsideReview
 import CnLaw.Semantics.Shared.LookupProvisionGenerated
 import CnLaw.Semantics.Social.Employment.DisabilityEmployment
 import CnLaw.Semantics.Social.Employment.DisabilityFundRelief

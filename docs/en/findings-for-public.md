@@ -1795,6 +1795,12 @@ Yes. If the presiding arbitrator proposes CNY 10,000 and both others propose CNY
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)
 
+## Can a party sue after a final ruling sets aside a labor award?
+
+An employer asks the intermediate court to set aside a final labor arbitration award. The collegiate panel may dispense with a hearing only after reviewing the file, investigating and questioning the parties, with no new facts, evidence or reasons and a panel determination that a hearing is unnecessary. New evidence alone requires a hearing.
+
+Both dismissal of the application and setting aside the award are final rulings. Only the latter gives each party 15 days from its own receipt of that ruling to sue over the original labor dispute. With no extension, day 15 is in time and day 16 is late. [The model](../../CnLaw/Semantics/Procedural/LaborArbitration/SetAsideReview.lean) distinguishes a suit over the dispute from an appeal against the ruling.
+
 ## When only some workers challenge a single award
 
 A, B and C receive the same arbitration award. Only A brings a lawful action in time. All other relevant filing periods have expired and the employer has not sued. The award has no legal effect for A but takes effect for B and C. The court must accept their applications for enforcement. Acceptance does not guarantee recovery. [Article 17 of Labor Dispute Interpretation (I)](../../CnLaw/Semantics/Procedural/LaborArbitration/AwardEffect.lean)

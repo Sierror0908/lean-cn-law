@@ -1170,6 +1170,18 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LaborAwardRemedies.asymmetric_interval_iff
 #print axioms CnLaw.Semantics.LaborAwardRemedies.day_twenty
 #print axioms CnLaw.Semantics.LaborAwardRemedies.new_suit_window
+-- 劳动仲裁终局裁决的撤销审查，调解仲裁法第 49 条、解释（一）第 22、23 条。
+#print axioms CnLaw.Semantics.LaborSetAsideReview.sources_exist
+#print axioms CnLaw.Semantics.LaborSetAsideReview.no_hearing_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.panel_always_required
+#print axioms CnLaw.Semantics.LaborSetAsideReview.new_material_requires_hearing
+#print axioms CnLaw.Semantics.LaborSetAsideReview.verified_ground_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.hearing_and_merits
+#print axioms CnLaw.Semantics.LaborSetAsideReview.final_rulings_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.new_suit_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.expired_iff
+#print axioms CnLaw.Semantics.LaborSetAsideReview.ruling_boundary
+
 #print axioms CnLaw.Semantics.LaborArbitrationAttendance.withdrawal_iff
 #print axioms CnLaw.Semantics.LaborArbitrationAttendance.default_iff
 #print axioms CnLaw.Semantics.LaborArbitrationAttendance.notice_bar

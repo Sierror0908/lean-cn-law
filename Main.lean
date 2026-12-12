@@ -1332,6 +1332,7 @@ def main : IO Unit := do
   CnLaw.Semantics.UnionTransfer.demoOutput
   IO.println s!"工会法第53条第（一）项，年收入12万元、期间应得报酬3万元，备选责令（分）{repr CnLaw.Semantics.TradeUnionRemedies.participationExample}"
   showArbitrationPanel
+  CnLaw.Semantics.LaborSetAsideReview.demoOutput
   CnLaw.Semantics.PublicPost.demoOutput
   showShanghaiCareFunding
   showFirstStartupSubsidy
