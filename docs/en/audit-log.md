@@ -355,3 +355,7 @@ The independent read-only review for [issue #1010](https://github.com/lean-cn-la
 ## Direct claims under liability insurance
 
 The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-law/issues/987) checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.
+
+## Responsibility for ascertaining foreign law and further inquiries
+
+[Issue #1173](https://github.com/lean-cn-law/lean-cn-law/issues/1173) checks Articles 1, 2, 9 and 10 of Fa Shi [2023] No. 12. Independent read-only review covered the official text and scope, ten theorems and their axiom audit, bilingual notes and generated pages. Failure to assist alone cannot justify a finding of inability to ascertain the law. Unjustified failure to provide chosen law by the deadline leaves the court discretion. No new defect classification was added.

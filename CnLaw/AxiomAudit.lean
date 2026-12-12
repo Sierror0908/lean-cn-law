@@ -3637,3 +3637,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible
+
+-- Foreign law ascertainment, SPC Interpretation (II), Arts. 1, 2, 9 and 10.
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.followUp_iff
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.retry_same_fails
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.mayExtend_iff
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.mayFind_iff
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.extension_window
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.no_choice_no_permission
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.permission_iff
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.party_request_only
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.choice_contrast
+#print axioms CnLaw.Semantics.ForeignLawAscertainment.record_requirements

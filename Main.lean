@@ -279,6 +279,7 @@ private def showSocialInsuranceExamples : IO Unit := do
     IO.println s!"    - 2026年11月30日因工外出发生事故下落不明，{month} 月份{description}。"
 
 private def showCivilDemos : IO Unit := do
+  CnLaw.Semantics.ForeignLawAscertainment.demoOutput
   CnLaw.Semantics.StatutoryOffset.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
   CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput

@@ -60,7 +60,9 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>债权人提议金额达标，能否少留一天通知时间？</h3>
+      <section id="findings"><h2>研究发现与复核</h2><h3>双方都没提交外国法，法院能直接认定不能查明吗？</h3>
+<p>看双方是否选择了该外国法。未选法时，法院只请双方协助而均未收到材料，须换途径补查，不能仅凭双方未协助作此认定。若双方选择了该法，法院所定期限（含获准延期）已过，双方无正当理由未按期提供，法院可以作此认定，仍有裁量。作出认定后须在裁判文书中说明理由。见<a href="#mapping">解释（二）第 1、2、9、10 条的对应证明</a>。</p>
+<h3>债权人提议金额达标，能否少留一天通知时间？</h3>
 <p>债权总额 400 万元，债权人向会议主席提议召开后续会议，合计 100 万元恰好达标。同一群体把这笔金额拆成 40 万和 60 万元，资格不变。普通程序下，管理人即使只对一名已知债权人提前 14 日通知，也未满足提前 15 日的要求。增加提议金额无法补足这一天。快速审理中全体已知债权人同意缩期的情况另计。这里只核验召开与通知条件，不判断决议效力。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/BankruptcyMeeting.lean" target="_blank" rel="noopener">Lean</a></p>
 <h3>责任保险中，第三者能向保险人要多少？</h3>
 <p>普通责任保险下，被保险人对一名第三者的赔偿责任已确定为 8 万元，全部属于承保风险，合同限额 5 万元，无免赔或其他调整。被保险人一分钱也没赔，保险人就不得先把保险金付给被保险人。若被保险人请求直付，保险人应直接向第三者支付 5 万元。</p>
@@ -318,7 +320,12 @@
 <p>假设原单位出具一份同一年度的余数记录，以1/365天为单位。后段覆盖前段之后的全部日历日。前段整天仍留在原单位，后段仅计入该记录一次。<code>carry_conserves</code> 证明三个法定档位的整天合计均能恢复全年份额。以10天档151/214日为例，余数为50/365天，后段由5天变为6天。在15天档中，原单位折算6天、新单位假设承接后9天，6+9=15。原单位若已安排8天，依法保留8天，两段为8+9=17。守恒等式只约束法定折算份额。这是议题所提制度方案的算术检验。现行责任、记录载体、跨单位成本及重复申领的管理机制均须另行研究。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a></p>
 <h3>破产普通欠薪的法学复核</h3>
 <p>第 113 条第 3 款低薪算例暂列待复核。原稿保留改用平均工资封顶的方案供比较。正式修订建议还需核对普通欠薪在实务中如何计算及其是否与返还工资形成的债权适用同一处理。二审稿第 156 条现有措辞的比较随案保留。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">复核 #239</a></p></section>
-<section id="mapping"><h2>法条与证明映射</h2><h3>三类丧葬补助金的择一领取</h3>
+<section id="mapping"><h2>法条与证明映射</h2><h3>外国法查明中的提供义务与协助</h3>
+<p><a href="https://www.court.gov.cn/zixun/xiangqing/419042.html" target="_blank" rel="noopener">最高人民法院关于适用《中华人民共和国涉外民事关系法律适用法》若干问题的解释（二）</a>（法释〔2023〕12号，2024 年 1 月 1 日起施行）第 1、2、9、10 条对应 <code>CnLaw.Semantics.ForeignLawAscertainment</code>。限法院审理涉外民商事案件，适用外国法及选法事实已经确定。第 13 条规定与此前司法解释不一致时以本解释为准。第 12 条港澳法律可参照适用且另有规定从其规定，留在模型外。</p>
+<p>第 1 条的 <code>responsibilities</code> 首项是法院查明义务，次项在选法时表示当事人提供义务，未选法时表示法院可以请求协助。第 2 条按第一款七项区分途径，不判断同项内渠道是否不同。某次查明无果、内容不明确或不充分，下一步须换途径（<code>followUp_iff</code>）。仅请求双方协助而均未交，不能单凭这一点认定不能查明（<code>party_request_only</code>）。换途径本身不证明已尽合理努力。</p>
+<p>第 9 条第一款由法院考虑办理手续等所需时间定期。申请适当延期并具体说明无法按期提供的理由，法院可视情准许（<code>mayExtend_iff</code>）。用同一单位的自然数时点，原截止点加已准延长量仍在期内（<code>extension_window</code>）。具体理由与未提供有无正当理由分别核定。第二款的许可须有选法、已过法院所定有效期限、无正当理由未按期提供（<code>permission_iff</code>）。缺期限或提供情况待核时，<code>assess</code> 对该依据返回 <code>none</code>。补查与许可分别核验，不推定相互豁免，也不排除其他认定依据。</p>
+<p>第 10 条按实际裁判核验。适用外国法须载明查明过程和内容，认定不能查明须载明理由（<code>record_requirements</code>）。</p>
+<h3>三类丧葬补助金的择一领取</h3>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《社会保险法》</a>（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 <code>corpus/social_insurance_law.md</code> 和 <code>CnLaw.Semantics.FuneralAllowanceChoice</code>。<code>article_pinned</code> 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。</p>
 <p>死亡事实、遗属身份和基本养老、工伤、失业三项资格均由外部核定。任一事实缺失时传入 <code>none</code>，返回待核。事实齐备但前提不成立时返回范围外，包括仅具备两项资格的情况。前提成立但尚未选择时也待核（<code>pending_iff</code>、<code>outside_scope</code>）。</p>
 <p><code>accept_iff</code> 与 <code>reject_iff</code> 证明单选保留原选项，兼领两项或三项均拒绝。<code>free_choice</code> 对任意整数分金额表成立，金额仅供展示。本模型不核定金额，也不处理第 1 款的抚恤金。</p>

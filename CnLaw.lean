@@ -202,6 +202,7 @@ import CnLaw.Semantics.FactoringSurplus
 import CnLaw.Semantics.FirstHireDoubleWage
 import CnLaw.Semantics.FiveYearLossCarryforward
 import CnLaw.Semantics.FlexibleRetirement
+import CnLaw.Semantics.ForeignLawAscertainment
 import CnLaw.Semantics.FuneralAllowanceChoice
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.InsecurityDefense

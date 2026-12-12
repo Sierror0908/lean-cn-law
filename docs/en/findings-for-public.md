@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can the court find foreign law unascertainable if neither party provides it?
+
+If the parties did not choose that law and the court only asked them for help, their failure to assist alone cannot justify that finding. The court must try a different route. If both chose that law and failed without justification to supply it within the court’s deadline including any granted extension, the court has discretion to make the finding once the deadline passes. It must give reasons in the judgment if it does so. See the [proofs for Articles 1, 2, 9 and 10 of Interpretation (II)](legal-mapping.md).
+
 ## Can a qualifying proposal make up for a day of missing notice?
 
 Creditors proposing a later meeting to the chair hold exactly RMB 1 million out of RMB 4 million. Splitting the same group's amount into RMB 400,000 and RMB 600,000 preserves eligibility. In ordinary proceedings, if even one known creditor gets only 14 days’ notice from the administrator, increasing the proponents’ claims cannot satisfy the 15-day requirement. Expedited proceedings with unanimous consent of known creditors to a shorter period are treated separately. The check does not decide the validity of resolutions. [Lean](../../CnLaw/Semantics/BankruptcyMeeting.lean)
