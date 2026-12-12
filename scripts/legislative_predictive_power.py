@@ -23,6 +23,7 @@ import os
 import re
 import subprocess
 import sys
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
@@ -96,21 +97,26 @@ def prefetch_blobs(mirror: Path, blob_oids: list[str], chunk_size: int = 3000) -
         capture_output=True,
         check=True,
     )
-    data = proc.stdout
+    # Git can report a missing object in the stream even when the command succeeds.
+    stream = BytesIO(proc.stdout)
     out: dict[str, str] = {}
-    pos = 0
-    n = len(data)
-    while pos < n:
-        nl = data.find(b"\n", pos)
-        if nl == -1:
-            break
-        header = data[pos:nl].decode("utf-8", errors="replace")
-        pos = nl + 1
-        parts = header.split()
-        if len(parts) >= 3 and parts[1] == "blob":
-            oid, size = parts[0], int(parts[2])
-            out[oid] = data[pos:pos + size].decode("utf-8", errors="replace")
-            pos += size + 1
+    for oid in unique:
+        header = stream.readline()
+        match = re.fullmatch(rb"([0-9a-f]+) blob ([0-9]+)\n", header)
+        if not match or match[1] != oid.encode("ascii"):
+            raise RuntimeError(f"Expected blob {oid}, got {header[:100]!r}")
+        size = int(match[2])
+        if size > len(proc.stdout):
+            raise RuntimeError(f"Truncated blob {oid} (expected {size} bytes)")
+        data = stream.read(size)
+        if len(data) != size or stream.read(1) != b"\n":
+            raise RuntimeError(f"Incomplete or malformed response for blob {oid}")
+        try:
+            out[oid] = data.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise RuntimeError(f"Invalid UTF-8 in blob {oid}") from exc
+    if stream.read(1):
+        raise RuntimeError("Unexpected trailing data in git cat-file response")
     return out
 
 
@@ -129,7 +135,7 @@ def list_law_blobs_at_commit(mirror: Path, sha: str, law: str) -> tuple[str | No
         oid = parts[2]
         p = unquote_git_path(path)
         name = Path(p).name
-        if name == "README.md":
+        if p == f"法律/{law}/README.md":
             readme_oid = oid
         elif name.startswith("第") and name.endswith(".md"):
             art_oids.append(oid)
@@ -194,46 +200,25 @@ def build_statute_commit_timeline(mirror: Path) -> dict[str, list[tuple[str, str
     return timeline
 
 
-def read_law_text_at_commit(mirror: Path, sha: str, law: str) -> tuple[bool, str]:
-    """Read all article texts of `法律/<law>` at commit `sha`. Returns (is_repealed, combined_text)."""
-    ls = git_out(mirror, "ls-tree", "-r", "--name-only", sha, "--", f"法律/{law}")
-    files = [unquote_git_path(f) for f in ls.splitlines() if f.strip()]
-    if not files:
-        return True, ""
-    # Check README.md for repealed status
-    readme_path = f"法律/{law}/README.md"
-    if readme_path in files:
-        rm = git_out(mirror, "show", f"{sha}:{readme_path}")
-        if re.search(r"^已废止。|^Repealed from ", rm, re.M):
+def _assemble_law_text(
+    rm_oid: str | None, art_oids: list[str], blobs: dict[str, str],
+) -> tuple[bool, str]:
+    """An absent path is distinct from a listed object missing from the cache."""
+    try:
+        if rm_oid is not None and re.search(r"^已废止。|^Repealed from ", blobs[rm_oid], re.M):
             return True, ""
-    # Batch read all article blobs via git cat-file --batch for high speed!
-    art_files = [f for f in files if Path(f).name.startswith("第") and f.endswith(".md")]
-    if not art_files:
-        return True, ""
-    query = "\n".join(f"{sha}:{f}" for f in art_files) + "\n"
-    proc = subprocess.run(
-        ["git", "-C", str(mirror), "cat-file", "--batch"],
-        input=query.encode("utf-8"),
-        capture_output=True,
-        check=True,
-    )
-    # Parse cat-file --batch stream
-    data = proc.stdout
-    pos = 0
-    chunks: list[str] = []
-    n = len(data)
-    while pos < n:
-        nl = data.find(b"\n", pos)
-        if nl == -1:
-            break
-        header = data[pos:nl].decode("utf-8", errors="replace")
-        pos = nl + 1
-        parts = header.split()
-        if len(parts) >= 3 and parts[1] == "blob":
-            size = int(parts[2])
-            chunks.append(data[pos:pos + size].decode("utf-8", errors="replace"))
-            pos += size + 1  # trailing newline
-    return False, "\n".join(chunks)
+        if not art_oids:
+            return True, ""
+        return False, "\n".join(blobs[oid] for oid in art_oids)
+    except KeyError as exc:
+        raise RuntimeError(f"Missing statute blob {exc.args[0]}") from exc
+
+
+def read_law_text_at_commit(mirror: Path, sha: str, law: str) -> tuple[bool, str]:
+    """Read one version with the same complete-blob checks as the cohort backtest."""
+    rm_oid, art_oids = list_law_blobs_at_commit(mirror, sha, law)
+    blobs = prefetch_blobs(mirror, ([rm_oid] if rm_oid else []) + art_oids)
+    return _assemble_law_text(rm_oid, art_oids, blobs)
 
 
 def scan_text_at_date(law: str, text: str, anchor_iso: str) -> dict[str, set[str]]:
@@ -332,17 +317,9 @@ def evaluate_anchor(
     if missing_oids:
         blob_cache.update(prefetch_blobs(mirror, missing_oids))
 
-    def assemble(rm_oid: str | None, art_oids: list[str]) -> tuple[bool, str]:
-        if rm_oid and rm_oid in blob_cache:
-            if re.search(r"^已废止。|^Repealed from ", blob_cache[rm_oid], re.M):
-                return True, ""
-        if not art_oids:
-            return True, ""
-        return False, "\n".join(blob_cache.get(o, "") for o in art_oids)
-
     records = []
     for law, last_dt, later, rm0, arts0, rm1, arts1 in plan:
-        is_rep, text_t0 = assemble(rm0, arts0)
+        is_rep, text_t0 = _assemble_law_text(rm0, arts0, blob_cache)
         if is_rep or not text_t0.strip():
             continue
 
@@ -354,7 +331,7 @@ def evaluate_anchor(
         repaired_repealed = 0
         repaired_stale = 0
         if later:
-            rep_final, text_final = assemble(rm1, arts1)
+            rep_final, text_final = _assemble_law_text(rm1, arts1, blob_cache)
             if flagged_any:
                 if rep_final:
                     repaired_repealed = len(flags_t0["refToInactive"])
