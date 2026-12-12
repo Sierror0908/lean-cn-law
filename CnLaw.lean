@@ -391,6 +391,7 @@ import CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalThreeImmunities
 import CnLaw.Semantics.CivilCommercial.Tort.GuardianLiabilityStructure
 import CnLaw.Semantics.CivilCommercial.Tort.HighAltitudeThrowingLayers
 import CnLaw.Semantics.CivilCommercial.Tort.LiabilityBoundaries
+import CnLaw.Semantics.CivilCommercial.Tort.MedicalDamageCompensation
 import CnLaw.Semantics.CivilCommercial.Tort.MedicalThreeImmunities
 import CnLaw.Semantics.CivilCommercial.Tort.MoralDamages
 import CnLaw.Semantics.CivilCommercial.Tort.MultipleTortfeasors
@@ -747,6 +748,7 @@ import CnLaw.Semantics.Social.WorkInjury.SurvivorPension
 import CnLaw.Semantics.Social.WorkInjury.ThirdPartyRecognitionAndBenefits
 import CnLaw.Examples.ExceptionCases
 import CnLaw.Findings.NationalSweepDiscoveries
+import CnLaw.Findings.NationalZ3Discoveries
 
 /-!
 # CnLaw — Auto-Generated Root Module Registry

@@ -6976,3 +6976,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 仅核对所列条件。解释第 301 条第 2 款规定的执行异议被驳回后应走再审的情形在输入范围外。模型不决定第 291 条立案或第 298 条实体处理，不认定立法缺陷。
 <!-- mapping-shards:end -->
+
+---
+
+## 《医疗损害责任司法解释》原因力分担与赔偿规则（`CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean`）
+
+外部官本依据：《最高人民法院关于审理医疗损害责任纠纷案件适用法律若干问题的解释（2020修正）》（法释〔2020〕17号，2021年1月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`），第 12、17、21–24 条逐字引用。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 12 条、第 17 条：六档原因力全序与违反告知义务无损害不赔 | `CausationDegree`, `causationRank`, `disclosureDamagesSupported` | `art12_causation_six_tiers_ordered`, `art12_has_causation_iff`, `art17_no_injury_no_damages`, `art17_missing_loss_returns_none` |
+| 第 21–22 条：单向追偿互斥、共同致害原因力份额守恒与不合格血液同构 | `PureDefectRecourse`, `JointCausationCase`, `hospitalShareScaled`, `hospitalJointRecourseScaled` | `art21_pure_recourse_direction`, `art22_joint_shares_conserved`, `art22_overpayment_equals_underpayment`, `art22_joint_recourse_mutually_exclusive`, `art22_unqualified_blood_isomorphic` |
+| 第 23–24 条：明知缺陷二倍惩罚性赔偿上限、跨地多医院择高标准与具体算例 | `PunitiveClaim`, `supportedPunitiveFen`, `selectCrossRegionStandard` | `art23_punitive_cap_and_total_bound`, `art23_missing_element_no_punitive`, `art23_missing_amount_returns_none`, `art24_single_external_hospital_standard`, `art24_two_external_hospitals_higher_standard`, `art24_no_liable_hospital_returns_none`, `art12_17_23_concrete`, `art21_22_24_concrete` |
+
+**正交与建模边界：**与第四批 `MedicalThreeImmunities.lean`（《民法典》第 1224 条免责）正交；不建模诊疗过错事实鉴定、第 13–15 条鉴定人出庭质证程序及具体损害额评估。

@@ -3515,3 +3515,13 @@
 ## 公告最后一天提出异议，何时可以重启强制注销？
 
 债权人在第 90 日提出异议。登记机关认定异议成立，应当终止程序。即使吊销营业执照已过多年，终止后两年十一个月仍不能重启。自终止满三年，公司仍未申请注销，符合适用条件的登记机关才可以再次启动。日后实际强制注销也不免除原公司股东和清算义务人的既有责任。[公司法第 241 条及办法第 2–7、9 条的规则核验](legal-mapping.md#公司强制注销的异议与重启)
+
+---
+
+### 《医疗损害责任司法解释》增补核验：原因力分担、连带追偿守恒、二倍惩罚性赔偿与跨地择高（第 12、17、21–24 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean` 中对《最高人民法院关于审理医疗损害责任纠纷案件适用法律若干问题的解释（2020修正）》（法释〔2020〕17号，2020年12月29日发布，2021年1月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`）第 12、17、21–24 条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录；原清单列示第 12–16 条偏重鉴定程序，本模块结合第 12、17、21–24 条完成赔偿与原因力分担建模）。
+
+- **六档原因力与无损害不赔**（第 12 条、第 17 条）：证明全部/主要/同等/次要/轻微/无因果关系六档严格全序递减，且违反告知义务未造成患者人身损害时损害赔偿不予支持（[`art12_causation_six_tiers_ordered`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)、[`art17_no_injury_no_damages`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)）。
+- **缺陷医疗产品与不合格血液连带追偿守恒**（第 21–22 条）：证明单纯缺陷单向追偿方向互斥、共同致害按原因力权重精确份额守恒、超额赔付追偿互斥，以及不合格血液参照适用同构（[`art21_pure_recourse_direction`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)、[`art22_joint_shares_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)、[`art22_joint_recourse_mutually_exclusive`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)、[`art22_unqualified_blood_isomorphic`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)）。
+- **二倍以下惩罚性赔偿与跨地赔偿标准择高**（第 23–24 条）：证明明知缺陷致死亡或健康严重损害时惩罚性赔偿不超过实际损失二倍、合计不超过三倍，受诉地医院不担责时多外地担责医院按较高标准执行（[`art23_punitive_cap_and_total_bound`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)、[`art24_two_external_hospitals_higher_standard`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)、[`art12_17_23_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)、[`art21_22_24_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalDamageCompensation.lean)）。
