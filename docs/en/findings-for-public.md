@@ -1352,3 +1352,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## If A owns a short video, can B exercise copyright in its score separately?
+
+Assume the video qualifies as an audiovisual work other than a film or television drama. C produced it. B composed a score that can be used separately and holds the right in question. There is no separate assignment. Under [Article 17 of the Copyright Law](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html) (2020 amendment effective 1 June 2021), B can exercise that right separately when a clear agreement gives A copyright in the whole. With no agreement or unclear terms, C owns the whole and B can still exercise that right separately. If separate usability remains unknown, authorship alone cannot establish the same conclusion. This checks statutory conditions and identifies no legislative defect.

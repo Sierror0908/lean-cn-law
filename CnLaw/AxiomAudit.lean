@@ -3379,3 +3379,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Copyright Law, Article 17.
+#print axioms CnLaw.Semantics.AudiovisualCopyright.producer_for_film_or_drama
+#print axioms CnLaw.Semantics.AudiovisualCopyright.other_fallback
+#print axioms CnLaw.Semantics.AudiovisualCopyright.unresolved_iff
+#print axioms CnLaw.Semantics.AudiovisualCopyright.nonproducer_iff
+#print axioms CnLaw.Semantics.AudiovisualCopyright.separate_iff
+#print axioms CnLaw.Semantics.AudiovisualCopyright.negated_iff
+#print axioms CnLaw.Semantics.AudiovisualCopyright.pending_iff
+#print axioms CnLaw.Semantics.AudiovisualCopyright.separate_invariant
+#print axioms CnLaw.Semantics.AudiovisualCopyright.agreement_and_separate

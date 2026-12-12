@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Audiovisual ownership and separate exercise of rights ([Issue #1115](https://github.com/lean-cn-law/lean-cn-law/issues/1115))
+
+Checked all three paragraphs of Article 17 of the Copyright Law against the National Copyright Administration text (2020 amendment effective 1 June 2021). For other audiovisual works the model distinguishes unclear terms from unknown agreement facts. Changing ownership of the whole preserves the conditions for the composer to exercise rights in a separately usable score. No defect or amendment proposal was added.
