@@ -3379,3 +3379,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 刑法第六十七条第二、三款与法释〔1998〕8号第二条
+#print axioms CnLaw.Semantics.OtherOffenceDisclosure.article_live
+#print axioms CnLaw.Semantics.OtherOffenceDisclosure.outside_iff
+#print axioms CnLaw.Semantics.OtherOffenceDisclosure.untruthful_iff
+#print axioms CnLaw.Semantics.OtherOffenceDisclosure.surrender_iff
+#print axioms CnLaw.Semantics.OtherOffenceDisclosure.confession_iff
+#print axioms CnLaw.Semantics.OtherOffenceDisclosure.knowledge_switch
+#print axioms CnLaw.Semantics.OtherOffenceDisclosure.prevention_changes_iff

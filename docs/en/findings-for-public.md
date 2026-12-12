@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can disclosure under compulsory measures still count as surrender?
+
+Yes. Assume the original allegations are substantiated and the suspect has no independent ground for surrender, such as voluntary presentation. If the suspect truthfully discloses another offence of their own to the judicial authorities while under criminal compulsory measures, it counts as surrender when the offence was previously unknown to them and is of a different kind.
+
+Change only the authorities’ prior knowledge and Article 67(3) of the Criminal Law applies instead. A lighter punishment is possible. Mitigation is also possible if the truthful disclosure prevented especially serious consequences. A previously unknown offence of the same kind requires separate review under Article 4 of the judicial interpretation. This [rule check](legal-mapping.md) makes no sentencing prediction or finding of a legislative defect.

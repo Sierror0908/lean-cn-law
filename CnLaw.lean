@@ -239,6 +239,7 @@ import CnLaw.Semantics.OccupationalAnnuity
 import CnLaw.Semantics.OfferWithdrawalPriority
 import CnLaw.Semantics.OnlineReturns
 import CnLaw.Semantics.OrganizationAuthority
+import CnLaw.Semantics.OtherOffenceDisclosure
 import CnLaw.Semantics.OwnersBallots
 import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PensionAccountAbroad
