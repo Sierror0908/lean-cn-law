@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Rule check for a claim of 100 fen filed in each of two proceedings
+
+Under [Article 5 of the SPC bankruptcy provisions (III)](https://www.court.gov.cn/zixun/xiangqing/148662.html), suppose both debtor and surety have been ordered into bankruptcy proceedings and the creditor has filed the same 100-fen claim in full in both. After receiving 60 fen from the debtor’s estate, the creditor still has 100 fen on file in the surety’s proceeding. Even if that estate proposes 50 fen, the creditor may collect only 40 more. The surety has no further recourse after performance.
+
+The [Lean proof](../../CnLaw/Semantics/DualBankruptcy.lean) takes the largest amount within the remaining cap at each step. Reordering the same proposed payments can change individual receipts while leaving their sum unchanged. This check verifies a recovery limit and makes no defect finding.

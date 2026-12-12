@@ -3379,3 +3379,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+#print axioms CnLaw.Semantics.DualBankruptcy.amounts
+#print axioms CnLaw.Semantics.DualBankruptcy.sources
+#print axioms CnLaw.Semantics.DualBankruptcy.exact_total
+#print axioms CnLaw.Semantics.DualBankruptcy.capped
+#print axioms CnLaw.Semantics.DualBankruptcy.next_receipt
+#print axioms CnLaw.Semantics.DualBankruptcy.permutation_total
+#print axioms CnLaw.Semantics.DualBankruptcy.excluded_iff
+#print axioms CnLaw.Semantics.DualBankruptcy.full_filings
+#print axioms CnLaw.Semantics.DualBankruptcy.no_recourse_iff
+#print axioms CnLaw.Semantics.DualBankruptcy.pending_iff
+#print axioms CnLaw.Semantics.DualBankruptcy.example_both_orders
