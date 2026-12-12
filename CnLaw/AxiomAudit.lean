@@ -134,6 +134,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.DomesticAnnualTaxBase.profit_to_tax_base_example
 #print axioms CnLaw.Semantics.DomesticAnnualTaxBase.loss_is_preserved_before_floor
 
+-- Company Law, Article 23 (2023 revision)
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.misconduct_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.vertical_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.sole_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.sole_excludes_others
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.shareholder_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.without_misconduct
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.group_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.horizontal_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.single_company
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.reciprocal
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.no_stitching
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.control_alone
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.sole_without_abuse
+#print axioms CnLaw.Semantics.CompanyLaw.Veil.harm_is_local
+
 -- Company capital, repurchases, class meetings and reorganization approval.
 #print axioms CnLaw.Semantics.CompanyLaw.missing_class_ballot
 #print axioms CnLaw.Semantics.CompanyLaw.capital_reduction_all_classes

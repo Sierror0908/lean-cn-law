@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Piercing the corporate veil and proof of separate property
+
+[Company Law of the PRC](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html), Article 23, revised 29 December 2023 and effective 1 July 2024 under Article 266. `CnLaw/Semantics/CompanyVeil.lean` assumes this version applies. Temporal applicability, control and evidentiary sufficiency are determined externally.
+
+- Paragraph 1. Each `Episode` fixes one confirmed shareholder and one course of conduct. Abuse of separate corporate personality and shareholder limited liability, debt evasion and serious harm to company creditors must all be established. `vertical_iff` also checks the debtor’s shareholder register and involvement in the conduct. Control is unnecessary.
+- Paragraph 2. Under `horizontal_iff`, the debtor and the other company must be distinct and both controlled and used by that shareholder in the same conduct. The model covers cases where the conduct seriously harms creditors of at least one group member. Harm is recorded by company. Under `harm_is_local`, reciprocal liability cannot establish harm to a particular company’s creditors under paragraph 1. Shareholder status is supplied without requiring direct ownership in every company. `reciprocal` and `no_stitching` establish liability in both directions and exclude combining separate records to create a pair. The debtor’s original obligation is outside the query.
+- Paragraph 3. `sole_iff` checks for exactly one identity in a complete register. Empty registers fail and duplicate identifiers do not increase the count. Only failure to prove separation of property triggers this paragraph. Pending or successful proof does not. `shareholder_iff` allows either or both of paragraphs 1 and 3 to apply.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

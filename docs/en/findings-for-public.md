@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does common control make C liable for B’s debts?
+
+Common control alone is insufficient under [Article 23(2) of the Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html). Suppose A is a shareholder of B and controls B, C and D. A uses B and C to abuse separate corporate personality and shareholder limited liability to evade debts, seriously harming the interests of B’s creditors. A under paragraph 1 and C under paragraph 2 are each jointly and severally liable for B’s debts. D was outside the conduct and remains outside this group.
+
+Remove the abuse and both grounds fall away. If A is B’s sole shareholder and cannot prove that B’s property is independent of A’s own, paragraph 3 still imposes joint and several liability on A. Pending proof remains unresolved in the input. This check takes factual findings as given and applies the 2023 revision effective 1 July 2024.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

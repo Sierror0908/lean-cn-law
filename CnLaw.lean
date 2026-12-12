@@ -140,6 +140,7 @@ import CnLaw.Semantics.CompanyForfeitureLifecycle
 import CnLaw.Semantics.CompanyLaw
 import CnLaw.Semantics.CompanyReservesWaterfall
 import CnLaw.Semantics.CompanyTransactions
+import CnLaw.Semantics.CompanyVeil
 import CnLaw.Semantics.ConditionsFabricated
 import CnLaw.Semantics.ConstructionPricePriority
 import CnLaw.Semantics.ConstructionTerminationPrice
