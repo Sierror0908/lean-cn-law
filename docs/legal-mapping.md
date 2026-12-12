@@ -5524,3 +5524,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 231 条：整数与非整除比例、实体要件缺一与联合起诉具体算例 | `evalDissolutionSuit`, `meetsTenPercentVoting`, `jointHeldVotes` | `art231_ten_percent_boundary_concrete`, `art231_substantive_and_joint_concrete` |
 
 **建模边界：**本模块不建模“经营管理发生严重困难”“股东利益受到重大损失”“通过其他途径不能解决”的个案事实认定，亦不建模解散后清算程序。
+
+---
+
+## 《公司法》职工董事强制设置与监事会豁免（`CnLaw/Semantics/CivilCommercial/Company/EmployeeRepresentativeDirector.lean`）
+
+语料依据：`corpus/company_law.md`（第六十八条第一款，第 385 行；第一百二十条第一款、第二款，第 669–671 行，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 68 条第 1 款：三百人以上强制设职工董事、含职工代表监事会豁免及审计委员会不豁免 | `SupervisoryStructure`, `isExemptBySupervisoryBoard`, `EmployeeDirectorRequirement`, `evalEmployeeDirectorRequirement` | `art68_exempt_iff_supervisory_board_with_rep`, `art68_audit_committee_not_exempt`, `art68_missing_employee_count_req_none`, `art68_below_300_optional`, `art68_300_or_more_exempt_optional`, `art68_300_or_more_non_exempt_mandatory`, `art68_mandatory_iff` |
+| 第 68 条第 1 款、第 120 条第 2 款：董事会三人下限、合规核验、股份有限公司准用一致与席位守恒 | `CompanyForm`, `BoardEmployeeRepInput`, `BoardComplianceStatus`, `evalBoardCompliance`, `nonEmployeeDirectorCount` | `art68_missing_board_or_emp_compliance_none`, `art68_board_below_three_noncompliant`, `art68_mandatory_zero_emp_director_noncompliant`, `art68_mandatory_with_emp_director_compliant`, `art68_optional_board_at_least_three_compliant`, `art120_joint_stock_same_as_llc`, `art68_board_seat_partition_conserved` |
+| 第 68 条第 1 款、第 120 条：299/300 人及 500 人豁免具体算例 | `evalEmployeeDirectorRequirement`, `evalBoardCompliance` | `art68_300_employee_boundary_concrete`, `art68_art120_exemption_and_form_concrete` |
+
+**建模边界：**本模块不建模职工代表大会民主选举程序、第 128 条小规模股份有限公司不设董事会例外，与既有 `Company/BoardRecusal.lean` 正交互补。
