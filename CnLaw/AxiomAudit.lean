@@ -3000,3 +3000,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Code, Arts. 173(4) and 174 para. 1.
+#print axioms CnLaw.Semantics.AgencyAfterDeath.outside_iff
+#print axioms CnLaw.Semantics.AgencyAfterDeath.effective_iff
+#print axioms CnLaw.Semantics.AgencyAfterDeath.no_basis_iff
+#print axioms CnLaw.Semantics.AgencyAfterDeath.aware_iff
+#print axioms CnLaw.Semantics.AgencyAfterDeath.knowledge_changes_iff
+#print axioms CnLaw.Semantics.AgencyAfterDeath.continuation_iff
+#print axioms CnLaw.Semantics.AgencyAfterDeath.late_start

@@ -1220,3 +1220,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## May an agent who knows of the principal’s death continue acting?
+
+Under [China’s Civil Code](https://www.court.gov.cn/zixun/xiangqing/233181.html) (adopted 28 May 2020, effective 1 January 2021), Article 173(4) makes the principal’s death a ground for termination of agency by agreement. Article 174, paragraph 1 separately addresses the effect of individual acts. For a natural person as principal, within the original authority and absent any other ground for termination, any one of four grounds suffices. The agent neither knew nor should have known of the death, the heirs recognize the act, the authorization expressly ends the authority upon completion of the matter, or the agent had already acted before death and continues for the heirs’ benefit.
+
+Suppose the agent knows of the death, the heirs have not recognized the act and there is no such express term. Continuing the same matter for the heirs’ benefit is effective if the agent already acted before death. Acting for the first time after death, even for the same purpose, leaves no basis under this paragraph. This rule check leaves other grounds of validity and the survival of the mandate contract open.

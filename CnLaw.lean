@@ -110,6 +110,7 @@ import CnLaw.Generated.WorkTimeWageConversion2025
 import CnLaw.CivilCode
 import CnLaw.Semantics.AdministrativePenaltyLimitation
 import CnLaw.Semantics.AdvertisingCarryforward
+import CnLaw.Semantics.AgencyAfterDeath
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
 import CnLaw.Semantics.AssignedClaimSetoff
