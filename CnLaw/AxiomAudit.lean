@@ -6680,3 +6680,40 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.RiskTransferDelivery.art607_before_carrier_handover_seller_bears
 #print axioms CnLaw.Semantics.RiskTransferDelivery.art604_art605_delivery_and_breach_concrete
 #print axioms CnLaw.Semantics.RiskTransferDelivery.art606_art607_transit_and_carrier_concrete
+
+-- 《民法典》合同编试用买卖视为购买、使用费与试用期风险（第 638–640 条）
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_four_conducts_conserved
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_conduct_partition_conserved
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_missing_eval_day_returns_none
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_express_purchase
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_express_refusal
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_silence_pending
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_after_expiry_silence_deemed_purchase
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_each_deemed_conduct_triggers_purchase
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_no_agreement_bars_usage_fee
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_unclear_agreement_bars_usage_fee
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_clear_agreement_preserves_usage_fee
+#print axioms CnLaw.Semantics.TrialSaleRules.art640_missing_loss_day_returns_none
+#print axioms CnLaw.Semantics.TrialSaleRules.art640_within_trial_risk_on_seller
+#print axioms CnLaw.Semantics.TrialSaleRules.art640_trial_loss_conservation
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_expiry_and_conduct_concrete
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_art640_usage_fee_and_risk_concrete
+
+-- 《女职工劳动保护特别规定》第 7 条第 2 款流产产假天数
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_tier_under_four_iff
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_under_four_months_fifteen
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_four_months_or_more_fortytwo
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_three_vs_four_months_exact
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_entitled_days_monotone
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_entitled_days_two_values
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_entitled_days_bounds
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_missing_scope_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_missing_abortion_fact_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_missing_months_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_out_of_scope_not_applicable
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_no_abortion_not_applicable
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_confirmed_entitled_exact
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_taken_remaining_conserved
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_over_taken_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_tiers_and_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_split_conservation

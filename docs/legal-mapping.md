@@ -5245,3 +5245,34 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 604–607 条：100,000 元标的物交付、违约、在途与承运人交付具体算例 | `riskBearer`, `sellerLossFen`, `buyerLossFen` | `art604_art605_delivery_and_breach_concrete`, `art606_art607_transit_and_carrier_concrete` |
 
 **建模边界：**本模块不建模“因买受人的原因”“标的物需要运输”的事实认定、在途标的物出卖人明知毁损未告知的司法解释例外、第 608–610 条未受领或拒收风险规则及同一日内时分秒先后次序。与既有 `InstallmentSaleTermination.lean`（第 634 条）、`RetentionOfTitleSale.lean`（第 641–643 条）、`SaleInspectionPeriod.lean`（第 620–623 条）及同批 `TrialSaleRules`（第 638–640 条）条文不重叠、分工互补。
+
+---
+
+## 《民法典》试用买卖视为购买、使用费与试用期风险（`CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第六百三十八条至第六百四十条，第 663–669 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 638 条第 2 款：支付部分价款、出卖、出租、设立担保物权四类明文行为编号与计数守恒 | `DeemedPurchaseAct`, `deemedActNumber`, `allDeemedActs`, `DeemedPurchaseConduct`, `establishedConductCount`, `unestablishedConductCount` | `art638_four_conducts_conserved`, `art638_conduct_partition_conserved`, `art638_each_deemed_conduct_triggers_purchase` |
+| 第 638 条第 1 款：试用期内购买/拒绝选择权、期满沉默视为购买与 `Option Nat` 评估日缺失分支 | `BuyerExpression`, `TrialPurchaseStatus`, `TrialSaleCase`, `trialEndDay`, `isWithinTrialPeriod`, `evalTrialPurchaseStatus` | `art638_missing_eval_day_returns_none`, `art638_within_trial_express_purchase`, `art638_within_trial_express_refusal`, `art638_within_trial_silence_pending`, `art638_after_expiry_silence_deemed_purchase` |
+| 第 639 条：标的物使用费无约定或约定不明确时出卖人无权请求支付及明确约定保留 | `UsageFeeAgreement`, `sellerCanClaimUsageFee`, `claimableUsageFeeFen` | `art639_no_agreement_bars_usage_fee`, `art639_unclear_agreement_bars_usage_fee`, `art639_clear_agreement_preserves_usage_fee` |
+| 第 640 条：试用期内毁损灭失风险由出卖人承担、缺失发生日 `none` 分支与损失守恒 | `TrialRiskBearer`, `trialPeriodRiskBearer`, `sellerTrialLossFen`, `buyerTrialLossFen` | `art640_missing_loss_day_returns_none`, `art640_within_trial_risk_on_seller`, `art640_trial_loss_conservation` |
+| 第 638–640 条：30 日试用期、2,000 元使用费与 50,000 元标的物风险具体算例 | `evalTrialPurchaseStatus`, `claimableUsageFeeFen`, `trialPeriodRiskBearer` | `art638_expiry_and_conduct_concrete`, `art639_art640_usage_fee_and_risk_concrete` |
+
+**建模边界：**本模块不建模“约定不明确”能否通过合同解释补正、试用期内“等行为”的个案扩张认定、第 637 条未约定试用期限的补缺规则及成立购买后的所有权与风险衔接。与既有 `RetentionOfTitleSale.lean`（第 641–643 条）、`InstallmentSaleTermination.lean`（第 634 条）及同批 `RiskTransferDelivery`（第 604–607 条）条文不重叠、分工互补。
+
+---
+
+## 《女职工劳动保护特别规定》流产产假天数（`CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean`）
+
+语料依据：`corpus/women_workers_protection.md`（第 2 条、第 7 条第 2 款，第 13 行、第 31 行，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 7 条第 2 款：未满 4 个月（15 天）与满 4 个月（42 天）分档、单调性与取值范围 | `AbortionLeaveTier`, `tierDays`, `classifyAbortionTier`, `entitledDays` | `art7_2_tier_under_four_iff`, `art7_2_under_four_months_fifteen`, `art7_2_four_months_or_more_fortytwo`, `art7_2_three_vs_four_months_exact`, `art7_2_entitled_days_monotone`, `art7_2_entitled_days_two_values`, `art7_2_entitled_days_bounds` |
+| 第 2 条、第 7 条第 2 款：适用范围、流产事实与孕月 `Option` 缺失保留及不适用判定 | `AbortionLeaveInput`, `AbortionLeaveOutcome`, `evalAbortionLeave` | `art7_2_missing_scope_returns_none`, `art7_2_missing_abortion_fact_returns_none`, `art7_2_missing_months_returns_none`, `art7_2_out_of_scope_not_applicable`, `art7_2_no_abortion_not_applicable`, `art7_2_confirmed_entitled_exact` |
+| 第 7 条第 2 款：已休与剩余产假天数守恒及超休不推断 | `splitTakenRemaining` | `art7_2_taken_remaining_conserved`, `art7_2_over_taken_returns_none` |
+| 第 2 条、第 7 条第 2 款：具体算例（两档、缺失、不适用与拆算守恒） | `evalAbortionLeave`, `splitTakenRemaining` | `art7_2_concrete_tiers_and_none`, `art7_2_concrete_split_conservation` |
+
+**建模边界：**本模块不建模第 8 条生育津贴及医疗费用、地方延长产假及流产与孕周医学事实认定。与既有 `MaternityLeave.lean`（第 7 条第 1 款生育产假）条文不重叠、分工互补。
