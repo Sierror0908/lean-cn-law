@@ -1369,6 +1369,7 @@ def main : IO Unit := do
   CnLaw.Semantics.NssfAdmission.demoOutput
   CnLaw.Semantics.MortgageTransfer.demoOutput
   CnLaw.Semantics.CoOwnershipPartition.demoOutput
+  CnLaw.Semantics.CommonIncome.demoOutput
   CnLaw.Semantics.LostBillNotice.demoOutput
   showBankruptcyCompromise
   CnLaw.Semantics.EnforcementObjection.demoOutput
@@ -1428,4 +1429,40 @@ def main : IO Unit := do
   CnLaw.Semantics.MortgageRepayCompensation.demoOutput
   CnLaw.Semantics.ChildSupportRatio.demoOutput
   CnLaw.Semantics.DivorceDamagesList.demoOutput
+  CnLaw.Semantics.HiddenCommonPropertyPenalty.demoOutput
+  CnLaw.Semantics.ReservedShareHeirs.demoOutput
+  CnLaw.Semantics.EstatePartitionFirst.demoOutput
+  CnLaw.Semantics.GuardianLiabilityStructure.demoOutput
+  CnLaw.Semantics.EmployerLiabilityMatrix.demoOutput
+  CnLaw.Semantics.OnlineInfringeNoticeLoop.demoOutput
+  CnLaw.Semantics.SchoolLiabilityDualTrack.demoOutput
+  CnLaw.Semantics.MedicalThreeImmunities.demoOutput
+  CnLaw.Semantics.EnvironmentalThreeImmunities.demoOutput
+  CnLaw.Semantics.AnimalLiabilityLadder.demoOutput
+  CnLaw.Semantics.HighAltitudeThrowingLayers.demoOutput
+  CnLaw.Semantics.OvertimeHoursCap.demoOutput
+  CnLaw.Semantics.DivorceEconomicAid.demoOutput
+  CnLaw.Semantics.TestamentaryBequestDiscretion.demoOutput
+  CnLaw.Semantics.PensionFifteenYearThreshold.demoOutput
+  CnLaw.Semantics.EstateAdministrator.demoOutput
+  CnLaw.Semantics.MoralDamages.demoOutput
+  CnLaw.Semantics.ReputationNewsDefense.demoOutput
+  CnLaw.Semantics.AcceptanceLateChangeRules.demoOutput
+  CnLaw.Semantics.RiskTransferDelivery.demoOutput
+  CnLaw.Semantics.TrialSaleRules.demoOutput
+  IO.println CnLaw.Semantics.AbortionLeaveDays.demoOutput
+  IO.println CnLaw.Semantics.WorkInjuryDeathLumpSum.demoOutput
+  IO.println CnLaw.Semantics.SocialInsuranceBaseBounds.demoOutput
+  IO.println CnLaw.Semantics.TrafficPropertyCompulsory.demoOutput
+  CnLaw.Semantics.EcologicalPunitiveDamages.demoOutput
+  CnLaw.Semantics.EcologicalTortConcurrent.demoOutput
+  CnLaw.Semantics.BankruptcyDischargeRemainder.demoOutput
+  CnLaw.Semantics.BankruptcyVoidActs.demoOutput
+  CnLaw.Semantics.BankruptcyCrossBorder.demoOutput
+  CnLaw.Semantics.ComprehensiveIncomeReconciliation.demoOutput
+  CnLaw.Semantics.IndividualIncomeTaxExempt.demoOutput
+  CnLaw.Semantics.DivorceEconomicCompensation.demoOutput
+  CnLaw.Semantics.DivorcePropertyDivision.demoOutput
+  CnLaw.Semantics.CustodySupportModification.demoOutput
+  CnLaw.Semantics.VisitationRightEnforcement.demoOutput
   IO.println "======================================================================"
