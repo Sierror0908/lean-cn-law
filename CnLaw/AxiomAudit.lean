@@ -379,6 +379,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispatchRatio.at_cap_then_one_more
 #print axioms CnLaw.Semantics.LaborDispatchRatio.acceptance
 
+-- Beijing partial holidays, Arts. 14(2) and 20
+#print axioms CnLaw.Semantics.BeijingPartialHoliday.excluded
+#print axioms CnLaw.Semantics.BeijingPartialHoliday.normal_shift_iff
+#print axioms CnLaw.Semantics.BeijingPartialHoliday.rest_unresolved_iff
+#print axioms CnLaw.Semantics.BeijingPartialHoliday.equal_time_iff
+#print axioms CnLaw.Semantics.BeijingPartialHoliday.floor_iff
+#print axioms CnLaw.Semantics.BeijingPartialHoliday.payment_iff
+
 -- Standard-hours overtime (Labor Law Art. 44 and MOHRSS Notice [2025] No. 2)
 #print axioms CnLaw.Semantics.LaborOvertime.notice_divisors
 #print axioms CnLaw.Semantics.LaborOvertime.unavailable_iff
