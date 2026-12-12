@@ -134,6 +134,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DomesticAnnualTaxBase.profit_to_tax_base_example
 #print axioms CnLaw.Semantics.DomesticAnnualTaxBase.loss_is_preserved_before_floor
 
+-- Company Law, Articles 222–223
+#print axioms CnLaw.Semantics.CompanyLaw.Division.outside_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Division.background_independent
+#print axioms CnLaw.Semantics.CompanyLaw.Division.no_agreement
+#print axioms CnLaw.Semantics.CompanyLaw.Division.internal_and_silence
+#print axioms CnLaw.Semantics.CompanyLaw.Division.joint_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Division.excluded_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Division.sole_allocation
+#print axioms CnLaw.Semantics.CompanyLaw.Division.other_terms
+#print axioms CnLaw.Semantics.CompanyLaw.Division.million_yuan
+
 -- Company capital, repurchases, class meetings and reorganization approval.
 #print axioms CnLaw.Semantics.CompanyLaw.missing_class_ballot
 #print axioms CnLaw.Semantics.CompanyLaw.capital_reduction_all_classes

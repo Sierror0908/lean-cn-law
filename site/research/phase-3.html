@@ -60,7 +60,10 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
+      <section id="findings"><h2>研究发现与复核</h2><h3>公司分立后，债权人还能向乙主张吗？</h3>
+<p>依据<a href="https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html" target="_blank" rel="noopener">《中华人民共和国公司法》</a>（2023 年修订，依第 266 条自 2024 年 7 月 1 日起施行）。限已完成分立且适用本版的情形，仅检验第 223 条的对外责任。</p>
+<p>原公司欠款 100 万元，分立为甲、乙，内部把债务全部划给甲。即便已公告、债权人收到通知未反对，单凭这些事实，甲乙仍对同一笔余额负连带责任。若原公司在分立前与该债权人书面约定这笔债务只由甲清偿，乙就不再依默认规则担责。见 <code>million_yuan</code>，金额为 100,000,000 分，各公司对应的余额不能相加。</p>
+<h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
 <p>可以。假设同一人死亡后，基本养老、工伤、失业保险丧葬补助金资格均已核定，金额分别为 8,000 元、12,000 元、6,000 元。按《社会保险法》（2018 修正）第 49 条第 2 款，遗属单选其中任何一项都符合择一要求，包括 6,000 元的失业保险丧葬补助金。三种两项组合和三项全选均不通过。金额仅为算例。</p>
 <h3>调动前的八年工龄还计入经济补偿吗？</h3>
 <p>在<a href="#mapping">两条规定共同适用的情形</a>下，劳动者非因本人原因从甲调往乙，工作分别满八年和四年。乙提出并依法解除合同且应支付经济补偿。甲未付经济补偿时计十二年，甲已足额支付对应补偿时计四年。支付情况不清或仅部分支付时待核。这里核验的是折算前的工龄，不据此认定立法缺陷。</p>
@@ -942,7 +945,12 @@
 <h3>《民法典》减损义务的损失切割与合理费用负担（<code>CnLaw/Semantics/DamageMitigationSplit.lean</code>）</h3>
 <p>语料依据：<code>corpus/civil_code_contracts.md</code>（第 591 条，语料实际位置第 539 行）。本专题为现行规则正面实现核验（17 条公开定理），与既有 <code>ContractTermination</code>（第 563–566 条解除规则）及同批 <code>UnforeseeableDamagesCap</code>（第 584 条可预见性上限）分工互补、条文不重叠，不新增 <code>SEMANTIC_FAULTS</code> 或修法草案。</p>
 <div class="table-scroll"><table><thead><tr><th>法定条款项 / 核验目的</th><th>建模符号</th><th>证明定理</th></tr></thead><tbody><tr><td>第 591 条第 1 款：未采取适当措施且致使损失扩大时不得就扩大部分请求赔偿的构成要件与损失切割</td><td><code>MitigationFacts</code>, <code>disallowedLossFen</code>, <code>compensableLossFen</code>, <code>totalLossFen</code></td><td><code>art591_loss_split_concrete</code>, <code>art591_disallowed_eq_expanded_iff</code>, <code>art591_disallowed_pos_iff</code>, <code>art591_no_causation_no_disallowance</code>, <code>art591_omission_without_causation_concrete</code>, <code>art591_zero_expansion_concrete</code></td></tr><tr><td>第 591 条第 1 款：采取适当措施不发生切割、切割额锁定与单调边界</td><td><code>compensableLossFen</code>, <code>disallowedLossFen</code></td><td><code>art591_mitigated_full_compensation</code>, <code>art591_mitigated_expansion_concrete</code>, <code>art591_mitigation_taken_increases_compensable</code>, <code>art591_cut_equals_expanded_when_omission</code>, <code>art591_disallowed_monotone</code>, <code>art591_compensable_le_total</code>, <code>art591_compensable_eq_total_iff_no_disallowance</code></td></tr><tr><td>第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、<code>Option Nat</code> 兜底与违约方负担守恒</td><td><code>breacherMitigationCostFen</code>, <code>breacherTotalBurdenFen</code></td><td><code>art591_cost_some_passthrough</code>, <code>art591_cost_none_zero</code>, <code>art591_total_burden_conserved</code></td></tr></tbody></table></div>
-<p><strong>建模边界：</strong>何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 <code>UnforeseeableDamagesCap</code>（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 <code>ContractTermination</code>（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 <code>CivilTimeLimits.lean</code> 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 <code>Calendar</code> 输入，与本模块无交叉。</p></section>
+<p><strong>建模边界：</strong>何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 <code>UnforeseeableDamagesCap</code>（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 <code>ContractTermination</code>（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 <code>CivilTimeLimits.lean</code> 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 <code>Calendar</code> 输入，与本模块无交叉。</p>
+<h3>《公司法》第 222、223 条与分立前债务的对外责任 (<code>CnLaw/Semantics/CompanyDivision.lean</code>)</h3>
+<p>第 222 条规定财产相应分割、编制资产负债表及财产清单，并要求自分立决议之日起十日内通知债权人、三十日内在报纸上或者国家企业信用信息公示系统公告。模型将财产分割、内部划债、通知、异议和公告列为独立背景事实。<code>background_independent</code> 证明固定债务、分立时点和协议后，改变这些事实不改变查询结果。模型不评价程序合规性。</p>
+<p>第 223 条的查询逐一覆盖名册中任意公司。事件序号表示实际先后，同日可有先后。债务在分立时或之后发生，返回 <code>outside</code>（<code>outside_iff</code>）。对分立前债务：</p>
+<ul><li>未达成协议时，任何内部单独分担安排及通知后沉默均保留连带责任（<code>no_agreement</code>、<code>internal_and_silence</code>）。</li><li>有协议时，非书面、达成时已到或已过分立时点、债权人或债务标识不符、清偿安排未改变，恰为仍走默认规则的全部情形（<code>joint_iff</code>）。</li><li>符合条件且指定唯一承担公司时，区分该公司与其余公司（<code>sole_allocation</code>、<code>excluded_iff</code>）。其他清偿另约返回 <code>consultTerms</code>，须查协议内容（<code>other_terms</code>）。</li></ul>
+<p>输入须先核定名册、余额及协议效力。每次提供一份待判断的原公司协议，或已查明无协议。证据不明、多个协议的冲突、其他责任依据及内部追偿留待另行判断。本专题不作漏洞认定。</p></section>
     </article>
   </main>
 

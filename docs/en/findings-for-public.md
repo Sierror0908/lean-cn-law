@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can the creditor still claim against B after a company division?
+
+The [Company Law of the People’s Republic of China](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) was revised in 2023 and took effect on 1 July 2024 under Article 266. The model tests only external liability under Article 223 for completed divisions governed by this edition.
+
+A company owes CNY 1 million and divides into A and B. Internally, A takes all the debt. Even with public announcement and a creditor who receives notice without objecting, those facts alone leave A and B jointly and severally liable for the same balance. If the original company and that creditor agree in writing before division that A alone will repay this debt, B falls outside the default rule. In `million_yuan` the balance is 100,000,000 fen. The amounts shown for individual companies cannot be added together.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
