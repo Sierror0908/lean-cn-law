@@ -1352,3 +1352,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Checking remedies under Article 36(2)–(5) of the State Compensation Law
+
+Once infringement of property rights causing harm is established, damaged equipment due for return must be restored if possible. If seizure caused the damage, the seizure must also be lifted. Loss calls for corresponding compensation. In a separate non-auction sale for RMB 60,000 (6,000,000 fen), the proceeds are payable in full if manifest undervaluation has been ruled out. A finding that the price was manifestly below the property's value requires assessment of corresponding compensation. The model defers pending that finding. The exception in item (5) applies only to non-auction sales. This check makes no finding of a legislative defect.

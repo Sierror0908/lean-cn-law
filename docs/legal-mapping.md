@@ -2278,3 +2278,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
+
+## 国家赔偿法第三十六条第二至第五项的财产救济
+
+[中华人民共和国国家赔偿法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c51fa794e71343f2b1ff9f42502df99a.html)采用 2012 年 10 月 26 日第二次修正、[2013 年 1 月 1 日起施行](https://www.audit.gov.cn/n7/n34/n58/c109673/content.html)的版本。全国库定位为 `cn_02_025#art36`。模块 `CnLaw.Semantics.StateCompensationProperty` 的入口 `decideRelief` 仅在已认定侵犯财产权造成损害时输出结果（`result_iff`、`excluded_iff`）。每次输入一件财产的一条路径，因果关系和应否返还由外部认定。
+
+| 项次 | 输入与结果 | 核验定理 |
+|---|---|---|
+| 第二项 | 解除相应的查封、扣押或冻结。未造成损坏或灭失时本项仅解除措施，造成时另按第三、四项处理。 | `release_iff`、`release_only`、`release_and_remedy` |
+| 第三、四项 | 应返财产损坏且能恢复原状时恢复原状，不能时按损害程度确定相应赔偿金，能否恢复待查时保留判断。灭失则给付相应赔偿金。 | `restore_iff`、`damage_outcomes`、`loss_iff` |
+| 第五项 | 拍卖或已排除明显低价的变卖，按所得价款给付。变卖价款明显低于财产价值时转相应赔偿金认定，事实未定时待查。 | `proceeds_iff`、`sale_findings`、`ordinary_prices` |
+
+价款以整数分输入。原额给付路径接受一分及以上，零值退回复核仅为输入保护。明显低价由外部认定，模型不设比例，不计算赔偿金或第七项利息，也不裁断多种处置先后发生时的竞合。

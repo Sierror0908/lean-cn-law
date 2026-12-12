@@ -276,6 +276,7 @@ import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.SocialInsuranceArrears
 import CnLaw.Semantics.SpousalJointDebt
 import CnLaw.Semantics.StateCompensationDiscretion
+import CnLaw.Semantics.StateCompensationProperty
 import CnLaw.Semantics.StatutoryDeposit
 import CnLaw.Semantics.StatutoryOffset
 import CnLaw.Semantics.Succession

@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 国家赔偿法第三十六条第二至第五项
+#print axioms CnLaw.Semantics.StateCompensationProperty.excluded_iff
+#print axioms CnLaw.Semantics.StateCompensationProperty.result_iff
+#print axioms CnLaw.Semantics.StateCompensationProperty.release_iff
+#print axioms CnLaw.Semantics.StateCompensationProperty.release_only
+#print axioms CnLaw.Semantics.StateCompensationProperty.release_and_remedy
+#print axioms CnLaw.Semantics.StateCompensationProperty.restore_iff
+#print axioms CnLaw.Semantics.StateCompensationProperty.damage_outcomes
+#print axioms CnLaw.Semantics.StateCompensationProperty.loss_iff
+#print axioms CnLaw.Semantics.StateCompensationProperty.proceeds_iff
+#print axioms CnLaw.Semantics.StateCompensationProperty.sale_findings
+#print axioms CnLaw.Semantics.StateCompensationProperty.ordinary_prices
