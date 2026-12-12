@@ -444,11 +444,12 @@ def main(argv: list[str] | None = None) -> int:
         require_manifest_coverage=args.strict_audit_manifest,
     )
     index = CorpusIndex()
-    with (ROOT / "scripts/tests/fixtures/norm_candidates.jsonl").open("rb") as candidates:
-        batch = compile_lines(candidates, index)
-    if [record["line"] for record in batch["accepted"]] != [1, 2]:
-        raise RuntimeError("Unexpected accepted records in the norm compiler fixture")
-    run_cmd(lean_cmd("lake env lean --stdin"), input_text=render_lean(batch))
+    for fixture, expected in (("norm_candidates.jsonl", [1, 2]), ("norm_excerpt.jsonl", [1])):
+        with (ROOT / "scripts/tests/fixtures" / fixture).open("rb") as candidates:
+            batch = compile_lines(candidates, index)
+        if [record["line"] for record in batch["accepted"]] != expected:
+            raise RuntimeError(f"Unexpected accepted records in the norm compiler fixture {fixture}")
+        run_cmd(lean_cmd("lake env lean --stdin"), input_text=render_lean(batch, index))
     corpus = (ROOT / "corpus" / "income_tax_law.md").read_text(encoding="utf-8")
     run_cmd(lean_cmd("lake env lean --stdin"), input_text=comprehensive_schedule_check(corpus))
     print("Verified both income-tax schedules and the Lean comprehensive-income formula.")

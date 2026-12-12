@@ -2157,6 +2157,18 @@ def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
             return out.decode("utf-8"), blob_url
 
 
+def official_markdown_header(spec: CorpusSpec) -> str:
+    """Canonical text before the body separator for a registered official edition."""
+    if spec.official_source is None:
+        raise ValueError(f"{spec.id}: no registered official source")
+    return (
+        f"# {spec.title_zh}\n\n"
+        f"来源：{spec.official_source.url}\n\n"
+        f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
+        f"生效日期：{spec.effective_date}。\n\n"
+    )
+
+
 def entry_metadata(spec: CorpusSpec, source_url: str, **checksums) -> dict:
     entry = {
         "id": spec.id,
@@ -2236,13 +2248,7 @@ def main() -> None:
             else:
                 body = fetch_official_text(spec.official_source)
             source_url = spec.official_source.url
-            text = (
-                f"# {spec.title_zh}\n\n"
-                f"来源：{source_url}\n\n"
-                f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
-                f"生效日期：{spec.effective_date}。\n\n"
-                f"<!-- INFO END -->\n\n{body}"
-            )
+            text = official_markdown_header(spec) + f"<!-- INFO END -->\n\n{body}"
         else:
             text, source_url = fetch_raw_text(spec.lawrefbook_path)
         if spec.id == "income_tax_law":
@@ -2332,13 +2338,7 @@ def fetch_markdown(spec: CorpusSpec, html_dir: pathlib.Path | None,
         else:
             body = fetch_official_text(spec.official_source)
         source_url = spec.official_source.url
-        text = (
-            f"# {spec.title_zh}\n\n"
-            f"来源：{source_url}\n\n"
-            f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
-            f"生效日期：{spec.effective_date}。\n\n"
-            f"<!-- INFO END -->\n\n{body}"
-        )
+        text = official_markdown_header(spec) + f"<!-- INFO END -->\n\n{body}"
     else:
         text, source_url = fetch_raw_text(spec.lawrefbook_path)
     if spec.id == "income_tax_law":

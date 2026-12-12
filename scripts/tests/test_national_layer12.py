@@ -32,7 +32,12 @@ from national_norm_extract import (  # noqa: E402
     validate_norm,
 )
 from parsers import Article, Paragraph  # noqa: E402
-from verify_national import collect_declared_theorems, national_lean_files, parse_audit_file  # noqa: E402
+from verify_national import (  # noqa: E402
+    collect_declared_theorems,
+    collect_native_national_theorems,
+    national_lean_files,
+    parse_audit_file,
+)
 
 
 class TestNationalLayer12(unittest.TestCase):
@@ -101,6 +106,36 @@ class TestNationalLayer12(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(parse_audit_file(fake_audit), {"Real.Thm"})
+
+    def test_national_native_audit_matches_public_theorems_exactly_once(self) -> None:
+        module = "CnLawNational.S.Example"
+        first, second = f"{module}.first", f"{module}.second"
+
+        def collect(audited):
+            inventory = {
+                "theorems": [{"name": name, "module": module} for name in (first, second)],
+                "audited": audited,
+            }
+            with mock.patch("verify_national.run_native_inventory_query", return_value=inventory):
+                return collect_native_national_theorems([module])
+
+        self.assertEqual(collect([second, first]), ([first, second], {first, second}))
+        # Nat.add has a valid axiom-free Lean output but is not a theorem of this layer.
+        for commands, reason, name in (
+            ([first, second, "Nat.add"], "unexpected", "Nat.add"),
+            ([second, first, first], "duplicate", first),
+            ([first], "missing", second),
+        ):
+            with self.subTest(commands=commands):
+                with self.assertRaises(RuntimeError) as caught:
+                    collect(commands)
+                self.assertIn(reason, str(caught.exception))
+                self.assertIn(name, str(caught.exception))
+
+        with self.assertRaises(RuntimeError) as caught:
+            collect([first, "Nat.add"])
+        self.assertIn(second, str(caught.exception))
+        self.assertIn("Nat.add", str(caught.exception))
 
     def test_sec_name_and_format(self) -> None:
         self.assertEqual(sec_name_for(47), "s_47")

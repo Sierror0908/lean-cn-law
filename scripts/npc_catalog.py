@@ -1,7 +1,7 @@
 """Rebuild the dated NPC catalogue from its PDF text and an official dated table."""
 import argparse
 import csv
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 import re
 import sys
@@ -55,7 +55,10 @@ def effective_dates(html):
             key = key.removeprefix("第五届")
         if key in result:
             raise ValueError(f"duplicate dated title: {key}")
-        result[key] = datetime.strptime(effective, "%Y.%m.%d").date().isoformat()
+        try:
+            result[key] = datetime.strptime(effective, "%Y.%m.%d").date().isoformat()
+        except ValueError as error:
+            raise ValueError(f"invalid effective date for {key}: {effective!r}") from error
     return result
 
 def records(pdf_text, dated):
@@ -118,6 +121,16 @@ def validate(rows):
             raise ValueError(f"missing, duplicated or unordered entries in {name}")
     if len(rows) != sum(DEPARTMENTS.values()):
         raise ValueError("unexpected catalogue size")
+    # The supplementary table covers this entire snapshot. Only the separate
+    # mirror can legitimately lack a date when producing the comparison.
+    for row in rows:
+        value = row.get("effective")
+        try:
+            canonical = date.fromisoformat(value).isoformat()
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"missing or invalid effective date for {row['title']}: {value!r}") from error
+        if value != canonical:
+            raise ValueError(f"noncanonical effective date for {row['title']}: {value!r}")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

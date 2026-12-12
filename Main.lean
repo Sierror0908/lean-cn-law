@@ -321,6 +321,7 @@ private def showSocialInsuranceExamples : IO Unit := do
 
 private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.StatutoryOffset.demoOutput
+  CnLaw.Semantics.SetoffDefences.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
   CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
   CnLaw.Semantics.ContractFormationTiming.demoOutput
@@ -328,6 +329,7 @@ private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.ShamContractHiddenAct.demoOutput
   CnLaw.Semantics.DuressRevocableWindow.demoOutput
   CnLaw.Semantics.ConditionsFabricated.demoOutput
+  CnLaw.Semantics.LimitedCapacityRatification.demoOutput
   CnLaw.Semantics.UnauthorizedAgencyTriple.demoOutput
   CnLaw.Semantics.SelfDealingAgency.demoOutput
   CnLaw.Semantics.DamageMitigationSplit.demoOutput
@@ -500,6 +502,19 @@ private def showCriminalRecidivism : IO Unit := do
   let checkYears := fun t => CnLaw.Semantics.CriminalRecidivism.recidivist pair
     (CnLaw.Semantics.CriminalRecidivism.fromParole 1 t) 0
   IO.println s!"    - 普通罪、假释考验期2年，期满后4年再犯={repr (checkYears 6)}，期满后6年再犯={repr (checkYears 8)}"
+
+open CnLaw.Semantics.CompanyLaw.CreditorNotice in
+private def showCreditorNotice : IO Unit := do
+  let label : Timing → String
+    | .timely => "期内"
+    | .late => "逾期"
+    | .unresolved => "待核"
+  let published := fun p => label (publication p ⟨31, some 0, none⟩)
+  let filing := fun r => match creditor .liquidation r (some 31) ⟨41, some 0, none⟩ with
+    | .fileClaim t => label t
+    | _ => "不适用申报"
+  IO.println s!"    - 无顺延，第31日公告，普通减资{published .reduction}，补亏减资{published .lossCoverage}，清算{published .liquidation}"
+  IO.println s!"    - 清算第41日申报，第10日收件则{filing (.received 10)}，确认未收件则{filing .notReceived}，收件未核则{filing .unverified}"
 
 private def showCompanyAssistance : IO Unit := do
   let aid := fun yes amount => Assistance.check 1_000_000_000 90_000_000
@@ -937,6 +952,7 @@ private def showCoreReport : IO Unit := do
   IO.println ""
   IO.println "[8] 专题六：《公司法》（2023修订）资本制度、治理表决与法律责任核验"
   IO.println s!"    - 第214条第3款多轮转增底线（资本 100 万、公积金 80 万）: 单轮 55 万合法={reserveConversionValid 100 80 55}, 56 万合法={reserveConversionValid 100 80 56}; 多轮[20,20]合法={reserveConversionRoundsValid 100 80 [20, 20]}"
+  showCreditorNotice
   IO.println s!"    - 第236/237条非破产清算分流（债务总计 100 万，资产 80 万）: 须转破产清算={art237MustApplyBankruptcy 80_000_000 { feesFen := 10_000_000, employeeFen := 30_000_000, taxFen := 10_000_000, debtFen := 50_000_000 }}"
   IO.println s!"    - 第265条第（二）项50%控股股东字面漏空: 49%={isControllingLiteral 49 100 true}, 50%={isControllingLiteral 50 100 true}, 51%={isControllingLiteral 51 100 true} | 补丁后 50%={isControllingPatched 50 100 true}"
   IO.println s!"    - 第252条未出资罚款区间倒挂（10 万元，精确整数交叉相乘/分取整）: 一般最低 {formatFen art252GeneralMinFen}, 情节严重最高 {formatFen (art252SeriousMaxFloorFen 10_000_000)} | 101分情节严重精确下限 {art252SeriousMinCeilFen 101} 分"
@@ -1050,7 +1066,8 @@ private def showCoreReport : IO Unit := do
     | throw (IO.userError "第71条35年跨档算例应当适用")
   IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（按本口径，新罪累计总服刑上限低48个月）"
   IO.println ""
-  IO.println s!"网购退货：第 100 日签收，未顺延时第 107 日与第 108 日通知的结果分别为 {repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 107 107)}、{repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 108 107)}。"
+  IO.println s!"网购退货：第 100 日签收，未顺延时，第 107 日恰在截止时刻通知为 {repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 107 107 (some false))}，当日时刻待查为 {repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 107 107)}，第 108 日通知为 {repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 108 107)}。"
+  IO.println s!"预付式消费：订约前已在别店获得相同服务，约定无条件十日退款，第八日请求返还本金，依据为 {repr CnLaw.Semantics.PrepaidRefundEligibility.demo}。"
   IO.println "[15] 《民法典》第414条第1款：两笔抵押权清偿顺位与精确分配"
   let some earlierRegistered := distribute true 500_000 ⟨600_000, .registered 20⟩ ⟨400_000, .registered 10⟩
     | throw (IO.userError "第414条不同登记时间算例应当确定顺位")
@@ -1202,6 +1219,8 @@ private def showCoreReport : IO Unit := do
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"
   IO.println "《民法典》第220-221/311条异议登记15日与预告登记90日失效及善意取得阻断"
   let obj100 : CnLaw.Semantics.RegistryProtectionBonaFide.ObjectionReg := ⟨some 100, none⟩
+  let deal116 := CnLaw.Semantics.ObjectionRemedies.sampleDeal 116
+  IO.println s!"    - 第116日过户，受让人第115日 vs 第117日才知权属记载错误，原所有权人第311条第二款请求基础: {CnLaw.Semantics.ObjectionRemedies.art311Claim deal116 ⟨some 115, none, false⟩} vs {CnLaw.Semantics.ObjectionRemedies.art311Claim deal116 ⟨some 117, none, false⟩}"
   let pn100 : CnLaw.Semantics.RegistryProtectionBonaFide.PreNoticeReg := ⟨some 50, false, some 100, none⟩
   IO.println s!"    - 异议登记(第100日未起诉) 第115日 vs 第116日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 115} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 116}"
   IO.println s!"    - 预告登记(第100日可本登) 第190日 vs 第191日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 190} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 191}"
@@ -1296,6 +1315,7 @@ private def showCoreReport : IO Unit := do
   IO.println s!"    - 五分之一悬崖(总价100万, 到期未付19.9999万 vs 20万, 催告后第130日): {repr (CnLaw.Semantics.InstallmentSaleTermination.electSellerRemedy 199999 1000000 true 100 (some 30) 130 .terminate)} / {repr (CnLaw.Semantics.InstallmentSaleTermination.electSellerRemedy 200000 1000000 true 100 (some 30) 130 .terminate)}"
   IO.println s!"    - 合理期限边界(第129日 vs 第130日 vs 期限none): {repr (CnLaw.Semantics.InstallmentSaleTermination.electSellerRemedy 200000 1000000 true 100 (some 30) 129 .demandAll)} / {repr (CnLaw.Semantics.InstallmentSaleTermination.electSellerRemedy 200000 1000000 true 100 (some 30) 130 .demandAll)} / {repr (CnLaw.Semantics.InstallmentSaleTermination.electSellerRemedy 200000 1000000 true 100 none 200 .demandAll)}"
   IO.println s!"    - 加速到期(已付60万→请求40万) vs 解除(使用费12万) vs 解除未主张使用费: {repr (CnLaw.Semantics.InstallmentSaleTermination.exerciseDualRemedy true (some .demandAll) 1000000 600000 (some 120000))} / {repr (CnLaw.Semantics.InstallmentSaleTermination.exerciseDualRemedy true (some .terminate) 1000000 600000 (some 120000))} / {repr (CnLaw.Semantics.InstallmentSaleTermination.exerciseDualRemedy true (some .terminate) 1000000 600000 none)}"
+  CnLaw.Semantics.InstallmentRefund.demoOutput
   IO.println "《民法典》第570-574条提存成立、通知义务、风险负担与领取权五年悬崖"
   IO.println s!"    - 第570条情形(一)难以履行 vs 无难以履行 vs 无法定情形: {CnLaw.Semantics.PerformanceDeposit.mayDeposit ⟨true, false, false, false, true⟩} / {CnLaw.Semantics.PerformanceDeposit.mayDeposit ⟨true, false, false, false, false⟩} / {CnLaw.Semantics.PerformanceDeposit.mayDeposit ⟨false, false, false, false, true⟩}"
   IO.println s!"    - 第570条变卖价款80000提存 vs 未提存价款(none): {repr (CnLaw.Semantics.PerformanceDeposit.proceedsDeposited ⟨true, false, some 80000⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.proceedsDeposited ⟨true, true, none⟩)}"
@@ -1331,8 +1351,11 @@ def main : IO Unit := do
   dependentChildDemo
   CnLaw.Semantics.UnionTransfer.demoOutput
   IO.println s!"工会法第53条第（一）项，年收入12万元、期间应得报酬3万元，备选责令（分）{repr CnLaw.Semantics.TradeUnionRemedies.participationExample}"
+  CnLaw.Semantics.LaborRefusal.demoOutput
   showArbitrationPanel
+  CnLaw.Semantics.LaborSetAsideReview.demoOutput
   CnLaw.Semantics.PublicPost.demoOutput
+  CnLaw.Semantics.LaborCourtVenue.demoOutput
   showShanghaiCareFunding
   showFirstStartupSubsidy
   CnLaw.Semantics.EmploymentTraining.demoOutput
@@ -1342,6 +1365,7 @@ def main : IO Unit := do
   showShanghaiCareEligibility
   showPersonalPensionOpening
   CnLaw.Semantics.SocialRecordTransfer.demoOutput
+  CnLaw.Semantics.UnemploymentContributions.demoOutput
   CnLaw.Semantics.MedicalDesignation.demoOutput
   CnLaw.Semantics.MedicalDesignationIntake.demoOutput
   CnLaw.Semantics.HousingFundWithdrawal.demoOutput
@@ -1352,6 +1376,7 @@ def main : IO Unit := do
   CnLaw.Semantics.InstitutionDiscipline.demoOutput
   showGuangdongInjuryExit
   showFundReportClock
+  CnLaw.Semantics.CivilRecusal.demoOutput
   CnLaw.Semantics.SmallClaims.demoOutput
   CnLaw.Semantics.BeijingFundReward.demoOutput
   CnLaw.Semantics.InstitutionDisciplinePay.demoOutput
@@ -1360,17 +1385,22 @@ def main : IO Unit := do
   showCompanyAssistance
   CnLaw.Semantics.DirectAdminFiling.demoOutput
   CnLaw.Semantics.CompanyLaw.Absorption.demoOutput
+  CnLaw.Semantics.CompanyLaw.ResolutionRemedies.demoOutput
   CnLaw.Semantics.AdminLitigationEvidence.demoOutput
   showPaymentOrderClaims
   showSpousalProperty
   showCriminalDiscontinuation
+  CnLaw.Semantics.LicenseIntake.demoOutput
   CnLaw.Semantics.SubstitutePerformance.demoOutput
   CnLaw.Semantics.NssfAdmission.demoOutput
   CnLaw.Semantics.MortgageTransfer.demoOutput
+  CnLaw.Semantics.MortgageProceeds.demoOutput
   CnLaw.Semantics.CoOwnershipPartition.demoOutput
   CnLaw.Semantics.CommonIncome.demoOutput
   CnLaw.Semantics.LostBillNotice.demoOutput
+  CnLaw.Semantics.CourtMediation.demoOutput
   showBankruptcyCompromise
+  CnLaw.Semantics.Bankruptcy.PaymentAvoidance.demoOutput
   CnLaw.Semantics.EnforcementObjection.demoOutput
   CnLaw.Semantics.InsuranceDisclosure.demoOutput
   CnLaw.Semantics.InsuranceSubrogation.demoOutput
@@ -1378,6 +1408,7 @@ def main : IO Unit := do
   CnLaw.Semantics.CivilAdvanceExecution.demoOutput
   CnLaw.Semantics.CriminalProbation.demoOutput
   CnLaw.Semantics.ReconsiderationHearing.demoOutput
+  CnLaw.Semantics.PenaltyHearing.demoOutput
   CnLaw.Semantics.ECommercePlatform.demoOutput
   CnLaw.Semantics.EmploymentWork.demoOutput
   CnLaw.Semantics.AutomatedDecision.demoOutput
@@ -1409,6 +1440,7 @@ def main : IO Unit := do
   showEnterpriseAnnuityCouncil
   showSocialInsuranceArrears
   CnLaw.Semantics.UnforeseeableDamagesCap.demoOutput
+  CnLaw.Semantics.MultipleSales.demoOutput
   CnLaw.Semantics.VictimChoiceElection.demoOutput
   CnLaw.Semantics.ForceMajeureExemption.demoOutput
   CnLaw.Semantics.GoodSamaritanImmunity.demoOutput
@@ -1435,6 +1467,7 @@ def main : IO Unit := do
   CnLaw.Semantics.EmployerLiabilityMatrix.demoOutput
   CnLaw.Semantics.OnlineInfringeNoticeLoop.demoOutput
   CnLaw.Semantics.SchoolLiabilityDualTrack.demoOutput
+  CnLaw.Semantics.ProductDefect.demoOutput
   CnLaw.Semantics.MedicalThreeImmunities.demoOutput
   CnLaw.Semantics.EnvironmentalThreeImmunities.demoOutput
   CnLaw.Semantics.AnimalLiabilityLadder.demoOutput

@@ -28,8 +28,22 @@ class _Tables(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.depth = 0
         self.tables: list[list[list[tuple[int, int, str]]]] = []
-        self.cell: list[str] | None = None
+        self.active: str | None = None  # innermost open table, tr, td or th
+        self.cell: list[str] = []
         self.span = (1, 1)
+
+    def _finish_cell(self) -> None:
+        if self.active in ("td", "th"):
+            self.tables[-1][-1].append((*self.span, "".join(self.cell).strip()))
+            self.cell.clear()
+            self.active = "tr"
+
+    def _finish_row(self) -> None:
+        # HTML may omit cell and row end tags before the next sibling or
+        # the end of the containing row, section or table.
+        self._finish_cell()
+        if self.active == "tr":
+            self.active = "table"
 
     def handle_starttag(self, tag: str, attributes: list[tuple[str, str | None]]) -> None:
         attrs = dict(attributes)
@@ -39,25 +53,52 @@ class _Tables(HTMLParser):
         if not self.depth:
             return
         if tag == "table":
+            if self.active is not None:
+                raise ValueError("Nested retirement table")
             self.tables.append([])
-        elif tag == "tr":
-            self.tables[-1].append([])
+            self.active = "table"
+        elif tag in ("tr", "thead", "tbody", "tfoot"):
+            if self.active is None:
+                raise ValueError(f"<{tag}> outside a retirement table")
+            self._finish_row()
+            if tag == "tr":
+                self.tables[-1].append([])
+                self.active = "tr"
         elif tag in ("td", "th"):
-            self.cell = []
+            self._finish_cell()
+            if self.active != "tr":
+                raise ValueError(f"<{tag}> outside a retirement table row")
+            self.active = tag
             self.span = tuple(int(attrs.get(name) or 1) for name in ("rowspan", "colspan"))
             if not all(1 <= n <= 24 for n in self.span):
                 raise ValueError(f"Invalid retirement table span: {self.span}")
 
     def handle_endtag(self, tag: str) -> None:
-        if self.depth and tag in ("td", "th") and self.cell is not None:
-            self.tables[-1][-1].append((*self.span, "".join(self.cell).strip()))
-            self.cell = None
-        if self.depth and tag == "div":
+        if not self.depth:
+            return
+        if tag in ("td", "th"):
+            if self.active != tag:
+                raise ValueError(f"Unexpected </{tag}> in retirement table")
+            self._finish_cell()
+        elif tag in ("tr", "thead", "tbody", "tfoot", "table"):
+            if self.active is None or (tag == "tr" and self.active == "table"):
+                raise ValueError(f"Unexpected </{tag}> in retirement table")
+            self._finish_row()
+            if tag == "table":
+                self.active = None
+        elif tag == "div":
             self.depth -= 1
+            if not self.depth and self.active is not None:
+                raise ValueError("Unclosed retirement table at end of print area")
 
     def handle_data(self, data: str) -> None:
-        if self.cell is not None:
+        if self.active in ("td", "th"):
             self.cell.append(data)
+
+    def close(self) -> None:
+        super().close()
+        if self.active is not None:
+            raise ValueError("Unclosed retirement table at end of input")
 
 
 def _rows(table: list[list[tuple[int, int, str]]]) -> list[tuple[str, ...]]:

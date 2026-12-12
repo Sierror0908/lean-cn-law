@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from civil_sources import civil_self_scopes, verify_civil_corpus
-from court_sources import OfficialSource, extract_official_text
+from court_sources import OfficialSource, extract_official_text, official_paragraphs
 from fetch_corpus import SPECS
 
 
@@ -337,6 +337,37 @@ class CourtSourcesTest(unittest.TestCase):
     def test_no_fallback_to_layout_text_when_body_is_missing(self):
         with self.assertRaisesRegex(ValueError, "No official content body"):
             extract_official_text(SOURCE, HTML.replace("txt_txt", "unrelated"))
+
+    def test_ignored_subtrees_cannot_supply_or_duplicate_the_official_body(self):
+        for tag in ("noscript", "template", "script", "style"):
+            hidden = f'<{tag} id="zoom"><div class="txt_txt">备用文本</div></{tag}>'
+            with self.subTest(tag=tag):
+                with self.assertRaisesRegex(ValueError, "No official content body"):
+                    official_paragraphs(hidden)
+                self.assertEqual(official_paragraphs(hidden + '<div id="zoom">正文</div>'), ["正文"])
+                self.assertEqual(extract_official_text(SOURCE, hidden + HTML + hidden), BODY)
+
+    def test_nested_templates_do_not_split_paragraphs_or_change_the_body_pin(self):
+        hidden = (
+            '<template><p>模板</p><template><br/></template>'
+            '<noscript><div class="txt_txt">备用</div></noscript>尾注</template>'
+        )
+        html = HTML.replace('class="txt_txt"', 'class="layout txt_txt other"')
+        html = html.replace("第一个<span>", f"第一个{hidden}<span>")
+        pinned = replace(SOURCE, expected_text_sha256=hashlib.sha256(BODY.encode()).hexdigest())
+        self.assertEqual(extract_official_text(pinned, html), BODY)
+        with self.assertRaisesRegex(ValueError, "text drift"):
+            extract_official_text(pinned, html.replace("完整", "变更"))
+
+    def test_nested_body_matches_are_ambiguous_but_id_is_not_a_class_list(self):
+        for selector, attr in (("id:zoom", 'id="zoom"'), ("class:txt_txt", 'class="txt_txt other"')):
+            with self.subTest(selector=selector):
+                with self.assertRaisesRegex(ValueError, "Non-unique official body selector"):
+                    official_paragraphs(f'<div {attr}>甲<section {attr}>乙</section></div>', selector)
+        self.assertEqual(official_paragraphs(
+            '<div id="zoom other">旁注</div><div id="zoom">甲<template>模板</template>乙</div>',
+            "id:zoom",
+        ), ["甲乙"])
 
     def test_civil_self_scopes_allows_multi_keyword_ecological_punitive(self):
         scopes = civil_self_scopes()

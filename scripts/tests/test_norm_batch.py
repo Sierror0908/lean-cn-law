@@ -56,6 +56,32 @@ class NormBatchTest(unittest.TestCase):
         row["source"]["sha256"] = "0" * 64
         self.rejected(row, "wrong_snapshot", "source")
 
+    def test_excerpt_uses_printed_path_and_physical_slot_for_owner_and_reference(self):
+        # 财税〔2018〕164号, part IV. Parts I–III are outside the pinned excerpt.
+        row = json.loads(FIXTURE.with_name("norm_excerpt.jsonl").read_bytes())
+        excerpt = row["source"]
+        self.assertEqual(excerpt["path"], [4])
+        slot = '⟨Generated.IitTransitionNotice.sec_0, "4", some 0⟩'
+        result = self.check(row)
+        self.assertEqual(result["rejected"], [])
+        lean = render_lean(result, self.index)
+        self.assertIn(slot, lean)
+        self.assertIn('⟨0, 0⟩, [4]⟩', lean)
+        self.assertEqual(render_lean(result), lean)
+
+        # Supply an extra target to exercise the structural reference check.
+        other = deepcopy(self.rows[1])
+        other["refs"].append(excerpt)
+        lean = render_lean(self.check(other), self.index)
+        self.assertIn(slot, lean)
+        self.assertIn('⟨Generated.LaborContractLaw.sec_14, "2", some 1⟩', lean)
+        self.assertIn('⟨14, 0⟩, [2, 3]⟩', lean)
+        self.assertIn('⟨Generated.LaborContractLaw.sec_39, "", none⟩', lean)
+
+        excerpt["path"] = [1]
+        self.rejected(row, "missing_path", "source")
+        self.rejected(other, "missing_path", "refs[3]")
+
     def test_wrong_scoped_quote_even_when_real_elsewhere(self):
         row = self.first()
         row["quote"] = "人民法院应当按劳务关系处理。"
