@@ -80,7 +80,7 @@ def comprehensive_schedule_check(corpus: str) -> str:
             lower_fen = upper_yuan * 100
             clauses.append(f"if x ≤ {lower_fen} then {tax} else")
         previous_rate = rate
-    return ("import CnLaw.Semantics.IncomeTax\n"
+    return ("import CnLaw.Semantics.Economic.Taxation.IncomeTax\n"
             "open CnLaw.Semantics.IncomeTax\n"
             "example (x : Nat) : comprehensiveTaxQuickFen x =\n    "
             + "\n    ".join(clauses) + " := by rfl\n")

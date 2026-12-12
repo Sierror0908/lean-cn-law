@@ -1,4 +1,4 @@
-import CnLaw.Generated.WorkInjuryRegulationArticle43
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle43
 import CnLaw.Kernel.Organization
 
 /-!

@@ -1,5 +1,5 @@
-import CnLaw.Generated.WorkInjuryRegulationArticle37
-import CnLaw.Generated.WorkInjuryRegulationArticle64
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle37
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle64
 import Std.Tactic
 
 /-! 《工伤保险条例》2010 年修订文本，自 2011-01-01 施行。

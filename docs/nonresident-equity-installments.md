@@ -4,7 +4,7 @@
 
 SAT Announcement No. 37 of 2017, Arts. 3, 7(3) and 17, took effect on 1 December 2017; Art. 17 also permits Art. 7(3) to apply to earlier income not yet processed. The official register marks the announcement as amended; Announcement No. 31 of 2018 updates institutional terminology. The model assumes an already-qualified direct nonresident equity transfer subject to withholding and a confirmed election to recover cost first. Inputs are the validated tax basis and actual receipts for one transfer, in exact RMB fen. The caller verifies transaction identity, basis attribution, gross amounts and effective receipts. Mismatched identifiers and an unconfirmed election are rejected, but repeated receipts with the same identifier are not detected. Nonreceipt does not by itself establish that withholding is not due.
 
-期初未回收成本为 R、本期实收为 P，本期基数为 max(P−R,0)，剩余成本为 max(R−P,0)。[`NonresidentEquityInstallments.lean`](../CnLaw/Semantics/NonresidentEquityInstallments.lean) 核验累计基数、拆期不变与交易隔离；不包括汇兑、税收协定、扣缴时点争议、未实收款项、实际税率或税额。
+期初未回收成本为 R、本期实收为 P，本期基数为 max(P−R,0)，剩余成本为 max(R−P,0)。[`NonresidentEquityInstallments.lean`](../CnLaw/Semantics/Economic/Taxation/NonresidentEquityInstallments.lean) 核验累计基数、拆期不变与交易隔离；不包括汇兑、税收协定、扣缴时点争议、未实收款项、实际税率或税额。
 
 With remaining basis R and receipt P, the current taxable gain is max(P−R,0) and remaining basis is max(R−P,0). The model verifies cumulative gain, partition invariance and transaction checks. Currency conversion, treaties, disputed withholding dates, outstanding payments, rates and tax due are outside scope.
 

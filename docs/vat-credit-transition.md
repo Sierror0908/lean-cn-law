@@ -29,6 +29,6 @@ The table compares pre-credit tax with legacy row 19 only when actual additional
 Run from the repository root:
 
 ```sh
-lake env lean -DwarningAsError=true CnLaw/Semantics/VatCreditTransition.lean
+lake env lean -DwarningAsError=true CnLaw/Semantics/Economic/Taxation/VatCreditTransition.lean
 python scripts/verify.py
 ```

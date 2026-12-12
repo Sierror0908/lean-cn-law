@@ -15,7 +15,7 @@ class DepartmentArtifactTests(unittest.TestCase):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.oleans = Path(directory.name) / ".lake/build/lib/lean"
-        for required in ("CnLaw/Generated/LaborContractLaw.olean", "CnLaw/Kernel/Basic.olean"):
+        for required in ("CnLaw/Generated/Social/LaborContractLaw.olean", "CnLaw/Kernel/Basic.olean"):
             artifact = self.oleans / required
             artifact.parent.mkdir(parents=True, exist_ok=True)
             artifact.touch()
@@ -24,9 +24,9 @@ class DepartmentArtifactTests(unittest.TestCase):
         check_department_artifacts(self.oleans, "CnLawSocialLaw")
 
     def test_rejects_foreign_shard_without_its_root(self) -> None:
-        shard = Path("CnLaw/Generated/CivilCodeContracts/Part001.olean")
+        shard = Path("CnLaw/Generated/CivilCommercial/CivilCodeContracts/Part001.olean")
         artifact = self.oleans / shard
-        artifact.parent.mkdir()
+        artifact.parent.mkdir(parents=True)
         artifact.touch()
 
         with self.assertRaises(RuntimeError) as raised:

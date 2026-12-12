@@ -1,4 +1,4 @@
-import CnLaw.Generated.WorkInjuryRegulationArticles39To41
+import CnLaw.Generated.Social.WorkInjuryRegulationArticles39To41
 import CnLaw.Semantics.OrganizationAuthority
 
 /-! 《工伤保险条例》第41条（国务院令第586号修订，2011-01-01起）。

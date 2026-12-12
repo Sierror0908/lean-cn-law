@@ -1,4 +1,4 @@
-import CnLaw.Generated.WorkInjuryRegulationArticle44
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle44
 
 /-! 《工伤保险条例》第四十四条（2010 年修订，2011-01-01 起施行）。
 Assess the domestic relationship during a posting, without deciding foreign law,

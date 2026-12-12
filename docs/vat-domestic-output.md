@@ -4,7 +4,7 @@
 
 Arts. 7, 10 and 16–18 of the VAT Law anchor this bounded arithmetic. The inputs are validated tax-exclusive RMB sales and an already assigned ordinary positive rate (6%, 9% or 13%). The module does not classify supplies/contracts or cover gross-price conversion, foreign currency, red invoices, zero rates, simplified methods or schedule deductions.
 
-[Lean 模型](../CnLaw/Semantics/VatDomesticOutput.lean)的精确内部单位是百分之一分；整分入口仅当结果可整除 100 时转换，不能整分则不提供栏次金额。汇总入口只接受每条复算行都能整分的列表；即使分数凑在一起能成整分，也不替各行决定舍入。这是程序范围，不是法定舍入规则。空清单的算术合计为零，不证明该纳税人确实没有业务。
+[Lean 模型](../CnLaw/Semantics/Economic/Taxation/VatDomesticOutput.lean)的精确内部单位是百分之一分；整分入口仅当结果可整除 100 时转换，不能整分则不提供栏次金额。汇总入口只接受每条复算行都能整分的列表；即使分数凑在一起能成整分，也不替各行决定舍入。这是程序范围，不是法定舍入规则。空清单的算术合计为零，不证明该纳税人确实没有业务。
 
 The exact value uses hundredths of a fen. Conversion to fen is available only if exact. The checked aggregate requires each input line to be independently fen-exact; fractional results are not netted as a substitute for a rounding policy. An empty input list sums to zero, but does not establish an absence of taxable transactions.
 

@@ -1,11 +1,11 @@
-import CnLaw.Generated.CivilCodeGeneral
-import CnLaw.Generated.CivilCodeProperty
-import CnLaw.Generated.CivilCodeContracts
-import CnLaw.Generated.CivilCodePersonality
-import CnLaw.Generated.CivilCodeFamily
-import CnLaw.Generated.CivilCodeSuccession
-import CnLaw.Generated.CivilCodeTort
-import CnLaw.Generated.CivilCodeSupplementary
+import CnLaw.Generated.CivilCommercial.CivilCodeGeneral
+import CnLaw.Generated.CivilCommercial.CivilCodeProperty
+import CnLaw.Generated.CivilCommercial.CivilCodeContracts
+import CnLaw.Generated.CivilCommercial.CivilCodePersonality
+import CnLaw.Generated.CivilCommercial.CivilCodeFamily
+import CnLaw.Generated.CivilCommercial.CivilCodeSuccession
+import CnLaw.Generated.CivilCommercial.CivilCodeTort
+import CnLaw.Generated.CivilCommercial.CivilCodeSupplementary
 
 /-! The seven books in statutory order, followed by the supplementary provisions. -/
 namespace CnLaw.CivilCode

@@ -1,6 +1,6 @@
-import CnLaw.Generated.WorkInjuryRegulationArticle25
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle25
 import Std.Tactic
-import CnLaw.Generated.WorkInjuryRegulationArticles26To28
+import CnLaw.Generated.Social.WorkInjuryRegulationArticles26To28
 
 /-!
 《工伤保险条例》（国务院令第586号修订）第26、28条。

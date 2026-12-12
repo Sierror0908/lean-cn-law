@@ -1,4 +1,4 @@
-import CnLaw.Generated.WorkInjuryRegulationArticle34
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle34
 import Std.Tactic
 
 /-! Article 34, Work Injury Insurance Regulations (2010 amendment, effective 2011-01-01).

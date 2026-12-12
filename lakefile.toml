@@ -4,11 +4,11 @@ defaultTargets = ["CnLaw", "cnlaw-audit"]
 # Put the pilots first so the full library retains module lookup precedence.
 [[lean_lib]]
 name = "CnLawSocialLaw"
-roots = ["CnLaw.Generated.LaborContractLaw"]
+roots = ["CnLaw.Generated.Social.LaborContractLaw"]
 
 [[lean_lib]]
 name = "CnLawCivilCommercialLaw"
-roots = ["CnLaw.Generated.CivilCodeContracts"]
+roots = ["CnLaw.Generated.CivilCommercial.CivilCodeContracts"]
 
 [[lean_lib]]
 name = "CnLawCriminalLaw"
@@ -16,7 +16,7 @@ roots = ["CnLaw.Generated.Criminal.CriminalLawGeneral"]
 
 [[lean_lib]]
 name = "CnLawEconomicLaw"
-roots = ["CnLaw.Generated.IncomeTaxLaw"]
+roots = ["CnLaw.Generated.Economic.IncomeTaxLaw"]
 
 [[lean_lib]]
 name = "CnLaw"

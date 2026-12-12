@@ -1,4 +1,4 @@
-import CnLaw.Generated.WorkInjuryAdminInterp
+import CnLaw.Generated.Social.WorkInjuryAdminInterp
 import CnLaw.Generated.CorpusDigests
 import CnLaw.Kernel.TextPosition
 

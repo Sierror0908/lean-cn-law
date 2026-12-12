@@ -1,7 +1,7 @@
 -- Generated from corpus/manifest.json and corpus/edition_events.json.
 import CnLaw.Kernel.Edition
-import CnLaw.Generated.LegislationLaw2015
-import CnLaw.Generated.LaborContractLaw2007
+import CnLaw.Generated.Constitutional.LegislationLaw2015
+import CnLaw.Generated.Social.LaborContractLaw2007
 
 namespace CnLaw.Generated.EditionHistory
 open CnLaw.Edition

@@ -5,6 +5,7 @@
   "corpora": [
     {
       "id": "pension_system_transition",
+      "department": "Social",
       "local_file": "corpus/pension_system_transition.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -24,6 +25,7 @@
     },
     {
       "id": "social_insurance_law",
+      "department": "Social",
       "local_file": "corpus/social_insurance_law.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/社会保险法",
@@ -43,6 +45,7 @@
     },
     {
       "id": "unemployment_insurance_regulation",
+      "department": "Social",
       "local_file": "corpus/unemployment_insurance_regulation.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -62,6 +65,7 @@
     },
     {
       "id": "unemployment_benefit_measures",
+      "department": "Social",
       "local_file": "corpus/unemployment_benefit_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -81,6 +85,7 @@
     },
     {
       "id": "labor_contract_law",
+      "department": "Social",
       "local_file": "corpus/labor_contract_law.md",
       "lawrefbook_path": "社会法/劳动合同法(2012-12-28).md",
       "china_law_path": "法律/劳动合同法",
@@ -99,6 +104,7 @@
     },
     {
       "id": "labor_contract_law_impl",
+      "department": "Social",
       "local_file": "corpus/labor_contract_law_impl.md",
       "lawrefbook_path": "行政法规/劳动合同法实施条例(2008-09-18).md",
       "china_law_path": "行政法规/中华人民共和国劳动合同法实施条例",
@@ -117,6 +123,7 @@
     },
     {
       "id": "labor_dispatch_interim_rules",
+      "department": "Social",
       "local_file": "corpus/labor_dispatch_interim_rules.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -136,6 +143,7 @@
     },
     {
       "id": "labor_arbitration_law",
+      "department": "Procedural",
       "local_file": "corpus/labor_arbitration_law.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/劳动争议调解仲裁法",
@@ -155,6 +163,7 @@
     },
     {
       "id": "annual_leave_regulation",
+      "department": "Social",
       "local_file": "corpus/annual_leave_regulation.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -174,6 +183,7 @@
     },
     {
       "id": "annual_leave_measures",
+      "department": "Social",
       "local_file": "corpus/annual_leave_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -193,6 +203,7 @@
     },
     {
       "id": "enterprise_annuity_measures",
+      "department": "Social",
       "local_file": "corpus/enterprise_annuity_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -212,6 +223,7 @@
     },
     {
       "id": "pension_transfer_measures",
+      "department": "Social",
       "local_file": "corpus/pension_transfer_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -231,6 +243,7 @@
     },
     {
       "id": "pension_transfer_opinions",
+      "department": "Social",
       "local_file": "corpus/pension_transfer_opinions.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -251,6 +264,7 @@
     },
     {
       "id": "income_tax_law",
+      "department": "Economic",
       "local_file": "corpus/income_tax_law.md",
       "lawrefbook_path": "经济法/个人所得税法(2018-08-31).md",
       "china_law_path": "法律/个人所得税法",
@@ -270,6 +284,7 @@
     },
     {
       "id": "work_injury_regulation_article_43",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_article_43.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -289,6 +304,7 @@
     },
     {
       "id": "income_tax_impl",
+      "department": "Economic",
       "local_file": "corpus/income_tax_impl.md",
       "lawrefbook_path": "行政法规/个人所得税法实施条例(2018-12-18).md",
       "china_law_path": "行政法规/中华人民共和国个人所得税法实施条例",
@@ -307,6 +323,7 @@
     },
     {
       "id": "civil_code_property",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_property.md",
       "lawrefbook_path": "民法典/物权编.md",
       "china_law_path": "法律/民法典",
@@ -325,6 +342,7 @@
     },
     {
       "id": "civil_code_contracts",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_contracts.md",
       "lawrefbook_path": "民法典/合同编.md",
       "china_law_path": "法律/民法典",
@@ -343,6 +361,7 @@
     },
     {
       "id": "civil_code_succession",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_succession.md",
       "lawrefbook_path": "民法典/继承编.md",
       "china_law_path": "法律/民法典",
@@ -361,6 +380,7 @@
     },
     {
       "id": "civil_code_succession_interp1",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_succession_interp1.md",
       "lawrefbook_path": "司法解释/最高人民法院关于适用《民法典》继承编的解释（一）(2020-12-29).md",
       "china_law_path": "司法解释/最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）",
@@ -379,6 +399,7 @@
     },
     {
       "id": "enterprise_bankruptcy_law",
+      "department": "CivilCommercial",
       "local_file": "corpus/enterprise_bankruptcy_law.md",
       "lawrefbook_path": "民法商法/企业破产法(2006-08-27).md",
       "china_law_path": "法律/企业破产法",
@@ -416,6 +437,7 @@
     },
     {
       "id": "labor_dispute_interp1",
+      "department": "Social",
       "local_file": "corpus/labor_dispute_interp1.md",
       "lawrefbook_path": "司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）(2020-12-29).md",
       "china_law_path": "司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
@@ -449,6 +471,7 @@
     },
     {
       "id": "labor_dispute_interp2",
+      "department": "Social",
       "local_file": "corpus/labor_dispute_interp2.md",
       "lawrefbook_path": "司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（二）(2025-07-31).md",
       "china_law_path": "司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
@@ -468,6 +491,7 @@
     },
     {
       "id": "public_institution_service_reply",
+      "department": "Social",
       "local_file": "corpus/public_institution_service_reply.md",
       "lawrefbook_path": "",
       "china_law_path": "司法解释/最高人民法院/最高人民法院关于事业单位工作人员脱产参加全日制学历教育后违反服务期约定有关问题的批复",
@@ -488,6 +512,7 @@
     },
     {
       "id": "trade_union_law_interp",
+      "department": "Social",
       "local_file": "corpus/trade_union_law_interp.md",
       "lawrefbook_path": "司法解释/最高人民法院关于在民事审判工作中适用《工会法》若干问题的解释(2020-12-29).md",
       "china_law_path": "司法解释/最高人民法院/最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
@@ -507,6 +532,7 @@
     },
     {
       "id": "work_injury_admin_interp",
+      "department": "Social",
       "local_file": "corpus/work_injury_admin_interp.md",
       "lawrefbook_path": "司法解释/最高人民法院关于审理工伤保险行政案件若干问题的规定(2014-06-18).md",
       "china_law_path": "司法解释/最高人民法院/最高人民法院关于审理工伤保险行政案件若干问题的规定",
@@ -526,6 +552,7 @@
     },
     {
       "id": "enterprise_annuity_fund",
+      "department": "Social",
       "local_file": "corpus/enterprise_annuity_fund.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -545,6 +572,7 @@
     },
     {
       "id": "public_institution_personnel_interp",
+      "department": "Social",
       "local_file": "corpus/public_institution_personnel_interp.md",
       "lawrefbook_path": "司法解释/最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定(2003-08-27).md",
       "china_law_path": "司法解释/最高人民法院/最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
@@ -564,6 +592,7 @@
     },
     {
       "id": "legislation_law",
+      "department": "Constitutional",
       "local_file": "corpus/legislation_law.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -583,6 +612,7 @@
     },
     {
       "id": "civil_code_time_effect",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_time_effect.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -602,6 +632,7 @@
     },
     {
       "id": "civil_code_general_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_general_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -621,6 +652,7 @@
     },
     {
       "id": "civil_code_property_interp1",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_property_interp1.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -640,6 +672,7 @@
     },
     {
       "id": "civil_code_security_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_security_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -659,6 +692,7 @@
     },
     {
       "id": "civil_code_contract_general_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_contract_general_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -678,6 +712,7 @@
     },
     {
       "id": "civil_code_family_interp2",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_family_interp2.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -697,6 +732,7 @@
     },
     {
       "id": "civil_code_family_interp1",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_family_interp1.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -716,6 +752,7 @@
     },
     {
       "id": "civil_code_tort_interp1",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_tort_interp1.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -735,6 +772,7 @@
     },
     {
       "id": "civil_criminal_overlap",
+      "department": "Procedural",
       "local_file": "corpus/civil_criminal_overlap.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -754,6 +792,7 @@
     },
     {
       "id": "ecological_tort_interp",
+      "department": "Ecology",
       "local_file": "corpus/ecological_tort_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -773,6 +812,7 @@
     },
     {
       "id": "ecological_punitive_interp",
+      "department": "Ecology",
       "local_file": "corpus/ecological_punitive_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -792,6 +832,7 @@
     },
     {
       "id": "construction_contract_interp2",
+      "department": "CivilCommercial",
       "local_file": "corpus/construction_contract_interp2.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -811,6 +852,7 @@
     },
     {
       "id": "traffic_accident_interp2",
+      "department": "CivilCommercial",
       "local_file": "corpus/traffic_accident_interp2.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -830,6 +872,7 @@
     },
     {
       "id": "ip_punitive_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/ip_punitive_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -849,6 +892,7 @@
     },
     {
       "id": "mineral_resources_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/mineral_resources_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -868,6 +912,7 @@
     },
     {
       "id": "bride_price_rules",
+      "department": "CivilCommercial",
       "local_file": "corpus/bride_price_rules.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -887,6 +932,7 @@
     },
     {
       "id": "personal_injury_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/personal_injury_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -906,6 +952,7 @@
     },
     {
       "id": "online_consumer_interp1",
+      "department": "CivilCommercial",
       "local_file": "corpus/online_consumer_interp1.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -925,6 +972,7 @@
     },
     {
       "id": "facial_recognition_rules",
+      "department": "CivilCommercial",
       "local_file": "corpus/facial_recognition_rules.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -944,6 +992,7 @@
     },
     {
       "id": "construction_contract_interp1",
+      "department": "CivilCommercial",
       "local_file": "corpus/construction_contract_interp1.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -963,6 +1012,7 @@
     },
     {
       "id": "civil_limitation_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_limitation_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -982,6 +1032,7 @@
     },
     {
       "id": "sale_contract_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/sale_contract_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1001,6 +1052,7 @@
     },
     {
       "id": "private_lending_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/private_lending_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1020,6 +1072,7 @@
     },
     {
       "id": "condominium_ownership_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/condominium_ownership_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1039,6 +1092,7 @@
     },
     {
       "id": "property_service_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/property_service_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1058,6 +1112,7 @@
     },
     {
       "id": "traffic_accident_interp1",
+      "department": "CivilCommercial",
       "local_file": "corpus/traffic_accident_interp1.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1096,6 +1151,7 @@
     },
     {
       "id": "beneficial_ownership_measures",
+      "department": "Economic",
       "local_file": "corpus/beneficial_ownership_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1115,6 +1171,7 @@
     },
     {
       "id": "bankruptcy_interp2",
+      "department": "CivilCommercial",
       "local_file": "corpus/bankruptcy_interp2.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1134,6 +1191,7 @@
     },
     {
       "id": "bankruptcy_pending_cases",
+      "department": "CivilCommercial",
       "local_file": "corpus/bankruptcy_pending_cases.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1153,6 +1211,7 @@
     },
     {
       "id": "civil_code_general",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_general.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/民法典",
@@ -1172,6 +1231,7 @@
     },
     {
       "id": "civil_code_personality",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_personality.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/民法典",
@@ -1191,6 +1251,7 @@
     },
     {
       "id": "civil_code_family",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_family.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/民法典",
@@ -1210,6 +1271,7 @@
     },
     {
       "id": "civil_code_tort",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_tort.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/民法典",
@@ -1229,6 +1291,7 @@
     },
     {
       "id": "civil_code_supplementary",
+      "department": "CivilCommercial",
       "local_file": "corpus/civil_code_supplementary.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/民法典",
@@ -1248,6 +1311,7 @@
     },
     {
       "id": "insurance_law_2015_article_56",
+      "department": "CivilCommercial",
       "local_file": "corpus/insurance_law_2015_article_56.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/保险法",
@@ -1266,6 +1330,7 @@
     },
     {
       "id": "consumer_protection_law",
+      "department": "CivilCommercial",
       "local_file": "corpus/consumer_protection_law.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1285,6 +1350,7 @@
     },
     {
       "id": "consumer_protection_impl",
+      "department": "CivilCommercial",
       "local_file": "corpus/consumer_protection_impl.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1304,6 +1370,7 @@
     },
     {
       "id": "road_traffic_safety_law",
+      "department": "Administrative",
       "local_file": "corpus/road_traffic_safety_law.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/道路交通安全法",
@@ -1323,6 +1390,7 @@
     },
     {
       "id": "road_traffic_safety_law_impl",
+      "department": "Administrative",
       "local_file": "corpus/road_traffic_safety_law_impl.md",
       "lawrefbook_path": "",
       "china_law_path": "行政法规/道路交通安全法实施条例",
@@ -1342,6 +1410,7 @@
     },
     {
       "id": "gradual_retirement_decision",
+      "department": "Social",
       "local_file": "corpus/gradual_retirement_decision.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1361,6 +1430,7 @@
     },
     {
       "id": "flexible_retirement_interim_measures",
+      "department": "Social",
       "local_file": "corpus/flexible_retirement_interim_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1380,6 +1450,7 @@
     },
     {
       "id": "administrative_penalty_law",
+      "department": "Administrative",
       "local_file": "corpus/administrative_penalty_law",
       "lawrefbook_path": "",
       "china_law_path": "法律/行政处罚法",
@@ -1491,6 +1562,7 @@
     },
     {
       "id": "legal_aid_law",
+      "department": "Social",
       "local_file": "corpus/legal_aid_law",
       "lawrefbook_path": "",
       "china_law_path": "法律/法律援助法",
@@ -1587,6 +1659,7 @@
     },
     {
       "id": "disability_allowance_measures",
+      "department": "Social",
       "local_file": "corpus/disability_allowance_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1606,6 +1679,7 @@
     },
     {
       "id": "work_injury_regulation_article_17",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_article_17.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1625,6 +1699,7 @@
     },
     {
       "id": "enterprise_pension_survivor_measures",
+      "department": "Social",
       "local_file": "corpus/enterprise_pension_survivor_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1644,6 +1719,7 @@
     },
     {
       "id": "occupational_annuity_measures",
+      "department": "Social",
       "local_file": "corpus/occupational_annuity_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1663,6 +1739,7 @@
     },
     {
       "id": "shanghai_resident_pension_implementation",
+      "department": "Social",
       "local_file": "corpus/shanghai_resident_pension_implementation.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1683,6 +1760,7 @@
     },
     {
       "id": "shanghai_resident_pension_subsidy",
+      "department": "Social",
       "local_file": "corpus/shanghai_resident_pension_subsidy.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1703,6 +1781,7 @@
     },
     {
       "id": "personal_pension_withdrawal_notice",
+      "department": "Social",
       "local_file": "corpus/personal_pension_withdrawal_notice.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1723,6 +1802,7 @@
     },
     {
       "id": "labor_law",
+      "department": "Social",
       "local_file": "corpus/labor_law.md",
       "lawrefbook_path": "",
       "china_law_path": "法律/劳动法",
@@ -1741,6 +1821,7 @@
     },
     {
       "id": "work_time_wage_conversion_2025",
+      "department": "Social",
       "local_file": "corpus/work_time_wage_conversion_2025.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1761,6 +1842,7 @@
     },
     {
       "id": "labor_arbitration_case_rules",
+      "department": "Procedural",
       "local_file": "corpus/labor_arbitration_case_rules.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1780,6 +1862,7 @@
     },
     {
       "id": "migrant_worker_wage_payment_regulation",
+      "department": "Social",
       "local_file": "corpus/migrant_worker_wage_payment_regulation.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1799,6 +1882,7 @@
     },
     {
       "id": "work_injury_regulation_article_34",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_article_34.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1818,6 +1902,7 @@
     },
     {
       "id": "work_injury_regulation_article_35",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_article_35.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1837,6 +1922,7 @@
     },
     {
       "id": "medical_leave_regulation",
+      "department": "Social",
       "local_file": "corpus/medical_leave_regulation.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1856,6 +1942,7 @@
     },
     {
       "id": "social_insurance_law_implementation",
+      "department": "Social",
       "local_file": "corpus/social_insurance_law_implementation.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1875,6 +1962,7 @@
     },
     {
       "id": "shanghai_enterprise_pension_notice",
+      "department": "Social",
       "local_file": "corpus/shanghai_enterprise_pension_notice.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1895,6 +1983,7 @@
     },
     {
       "id": "employee_pension_decision",
+      "department": "Social",
       "local_file": "corpus/employee_pension_decision.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1916,6 +2005,7 @@
     },
     {
       "id": "social_insurance_fund_advance_measures",
+      "department": "Social",
       "local_file": "corpus/social_insurance_fund_advance_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1935,6 +2025,7 @@
     },
     {
       "id": "women_workers_protection",
+      "department": "Social",
       "local_file": "corpus/women_workers_protection.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1954,6 +2045,7 @@
     },
     {
       "id": "personal_pension_measures",
+      "department": "Social",
       "local_file": "corpus/personal_pension_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1973,6 +2065,7 @@
     },
     {
       "id": "work_injury_regulation_articles_39_41",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_articles_39_41.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1992,6 +2085,7 @@
     },
     {
       "id": "work_injury_regulation_articles_26_28",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_articles_26_28.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2011,6 +2105,7 @@
     },
     {
       "id": "work_injury_regulation_article_44",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_article_44.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2030,6 +2125,7 @@
     },
     {
       "id": "shenzhen_wage_payment",
+      "department": "Social",
       "local_file": "corpus/shenzhen_wage_payment.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2049,6 +2145,7 @@
     },
     {
       "id": "social_insurance_administration_article_46",
+      "department": "Social",
       "local_file": "corpus/social_insurance_administration_article_46.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2068,6 +2165,7 @@
     },
     {
       "id": "personal_pension_tax_notice",
+      "department": "Economic",
       "local_file": "corpus/personal_pension_tax_notice.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2088,6 +2186,7 @@
     },
     {
       "id": "labor_inspection_regulation_article_20",
+      "department": "Social",
       "local_file": "corpus/labor_inspection_regulation_article_20.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2107,6 +2206,7 @@
     },
     {
       "id": "beijing_social_insurance_bases_2026",
+      "department": "Social",
       "local_file": "corpus/beijing_social_insurance_bases_2026.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2127,6 +2227,7 @@
     },
     {
       "id": "child_labor_prohibition",
+      "department": "Social",
       "local_file": "corpus/child_labor_prohibition.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2146,6 +2247,7 @@
     },
     {
       "id": "beijing_pension_adjustment_2025",
+      "department": "Social",
       "local_file": "corpus/beijing_pension_adjustment_2025.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2166,6 +2268,7 @@
     },
     {
       "id": "heat_prevention_measures",
+      "department": "Social",
       "local_file": "corpus/heat_prevention_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2185,6 +2288,7 @@
     },
     {
       "id": "older_unemployed_pension_notice",
+      "department": "Social",
       "local_file": "corpus/older_unemployed_pension_notice.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2205,6 +2309,7 @@
     },
     {
       "id": "social_insurance_administration_article_18",
+      "department": "Social",
       "local_file": "corpus/social_insurance_administration_article_18.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2224,6 +2329,7 @@
     },
     {
       "id": "foreign_worker_insurance",
+      "department": "Social",
       "local_file": "corpus/foreign_worker_insurance.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2243,6 +2349,7 @@
     },
     {
       "id": "work_injury_regulation_article_37",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_article_37.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2262,6 +2369,7 @@
     },
     {
       "id": "work_injury_regulation_article_64",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_article_64.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2281,6 +2389,7 @@
     },
     {
       "id": "wage_payment",
+      "department": "Social",
       "local_file": "corpus/wage_payment.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2300,6 +2409,7 @@
     },
     {
       "id": "collective_contract_rules",
+      "department": "Social",
       "local_file": "corpus/collective_contract_rules.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2319,6 +2429,7 @@
     },
     {
       "id": "social_insurance_handling_article_26",
+      "department": "Social",
       "local_file": "corpus/social_insurance_handling_article_26.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2338,6 +2449,7 @@
     },
     {
       "id": "iit_transition_notice",
+      "department": "Economic",
       "local_file": "corpus/iit_transition_notice.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2358,6 +2470,7 @@
     },
     {
       "id": "social_insurance_handling_article_20",
+      "department": "Social",
       "local_file": "corpus/social_insurance_handling_article_20.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2377,6 +2490,7 @@
     },
     {
       "id": "social_insurance_handling_article_55",
+      "department": "Social",
       "local_file": "corpus/social_insurance_handling_article_55.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2396,6 +2510,7 @@
     },
     {
       "id": "social_insurance_administration_article_24",
+      "department": "Social",
       "local_file": "corpus/social_insurance_administration_article_24.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2415,6 +2530,7 @@
     },
     {
       "id": "medical_security_fund_regulation",
+      "department": "Social",
       "local_file": "corpus/medical_security_fund_regulation.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2434,6 +2550,7 @@
     },
     {
       "id": "shanghai_resident_pension_measures",
+      "department": "Social",
       "local_file": "corpus/shanghai_resident_pension_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2453,6 +2570,7 @@
     },
     {
       "id": "public_institution_personnel",
+      "department": "Administrative",
       "local_file": "corpus/public_institution_personnel.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2472,6 +2590,7 @@
     },
     {
       "id": "public_institution_personnel_article_14",
+      "department": "Administrative",
       "local_file": "corpus/public_institution_personnel_article_14.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2491,6 +2610,7 @@
     },
     {
       "id": "construction_wage_guarantee",
+      "department": "Social",
       "local_file": "corpus/construction_wage_guarantee.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2510,6 +2630,7 @@
     },
     {
       "id": "public_institution_absence",
+      "department": "Administrative",
       "local_file": "corpus/public_institution_absence.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2529,6 +2650,7 @@
     },
     {
       "id": "public_institution_article_16",
+      "department": "Administrative",
       "local_file": "corpus/public_institution_article_16.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2548,6 +2670,7 @@
     },
     {
       "id": "labor_inspection_regulation_article_17",
+      "department": "Social",
       "local_file": "corpus/labor_inspection_regulation_article_17.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2567,6 +2690,7 @@
     },
     {
       "id": "illegal_employment_compensation",
+      "department": "Social",
       "local_file": "corpus/illegal_employment_compensation.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2586,6 +2710,7 @@
     },
     {
       "id": "social_insurance_administration_article_31",
+      "department": "Social",
       "local_file": "corpus/social_insurance_administration_article_31.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2605,6 +2730,7 @@
     },
     {
       "id": "pension_fund_investment",
+      "department": "Social",
       "local_file": "corpus/pension_fund_investment.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2624,6 +2750,7 @@
     },
     {
       "id": "work_injury_regulation_article_25",
+      "department": "Social",
       "local_file": "corpus/work_injury_regulation_article_25.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2645,6 +2772,7 @@
   "historical_editions": [
     {
       "id": "legislation_law_2015",
+      "department": "Constitutional",
       "local_file": "corpus/legislation_law_2015.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2665,6 +2793,7 @@
     },
     {
       "id": "labor_contract_law_2007",
+      "department": "Social",
       "local_file": "corpus/labor_contract_law_2007.md",
       "lawrefbook_path": "",
       "china_law_path": "",

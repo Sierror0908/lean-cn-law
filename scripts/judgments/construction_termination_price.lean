@@ -1,4 +1,4 @@
-import CnLaw.Semantics.ConstructionTerminationPrice
+import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionTerminationPrice
 
 /-!
 最高人民法院 2026 年 6 月 29 日发布的建设工程施工合同纠纷典型案例三。

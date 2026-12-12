@@ -1,5 +1,5 @@
-import CnLaw.Generated.EnterpriseBankruptcyLaw
-import CnLaw.Generated.BankruptcyInterp2
+import CnLaw.Generated.CivilCommercial.EnterpriseBankruptcyLaw
+import CnLaw.Generated.CivilCommercial.BankruptcyInterp2
 import CnLaw.Generated.CorpusDigests
 import CnLaw.Kernel.TextPosition
 

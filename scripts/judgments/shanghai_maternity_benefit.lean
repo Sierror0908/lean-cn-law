@@ -1,4 +1,4 @@
-import CnLaw.Semantics.ShanghaiMaternityBenefit
+import CnLaw.Semantics.Social.MaternityInsurance.ShanghaiMaternityBenefit
 
 open CnLaw.Semantics.ShanghaiMaternityBenefit
 

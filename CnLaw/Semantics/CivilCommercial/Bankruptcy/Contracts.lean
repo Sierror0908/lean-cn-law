@@ -1,4 +1,4 @@
-import CnLaw.Generated.EnterpriseBankruptcyLaw
+import CnLaw.Generated.CivilCommercial.EnterpriseBankruptcyLaw
 import CnLaw.Generated.CorpusDigests
 import CnLaw.Kernel.TextPosition
 

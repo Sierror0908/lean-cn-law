@@ -169,7 +169,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "“三倍社平工资”与“十二年上限”双封顶在同一阈值处同时触发且缺乏过渡，导致工龄超过12年的劳动者在月薪跨过3倍社平（多1元）时，经济补偿金与违法解除赔偿金（2N）发生断崖式暴跌（20年工龄少拿24万元，2N少拿48万元）。",
         "explanation_en": "Simultaneous triggering of the 3x local average wage cap and the 12-year tenure cap causes a severe non-monotonicity cliff: earning 1 RMB above 3x average wage cuts severance for >12y tenure.",
         "lean_decl": "CnLaw.Semantics.LaborContract.severance_non_monotone_cliff",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": True,
     },
     {
@@ -186,7 +186,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "三年临界点处存在阶梯跳变：35个月合同试用期上限为2个月，36个月合同试用期上限骤增至6个月，实践中常诱发企业刻意签36个月合同以换取超长试用期。",
         "explanation_en": "Step jump at the 36-month boundary: maximum probation leaps from 2 months (35-month contract) to 6 months (36-month contract).",
         "lean_decl": "CnLaw.Semantics.LaborContract.probation_cliff_at_36_months",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": False,
     },
     {
@@ -203,7 +203,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "上位法第二十条“百分之八十”是否修饰“相同岗位最低档工资”存在宽域/窄域句法歧义，下位《实施条例》第十五条采宽域双80%后相对第二十条窄域字面解读在同岗主导区间严格降低底线；同时两处条文中的“不得低于A或者B”均未明示取就低(min)还是就高(max)，同案算例底线在8,000/10,000/12,000元间分裂。",
         "explanation_en": "Syntactic scope ambiguity in Art. 20 over whether '80%' modifies the lowest same-position wage—resolved by Impl. Reg. Art. 15 toward the lower dual-80% reading—combined with unresolved 'or' (min vs. max) ambiguity creates a 50% floor split in the worked example (8,000 vs. 10,000 vs. 12,000 RMB).",
         "lean_decl": "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": False,
     },
     {
@@ -220,7 +220,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "保留两种旧解读的条件证明，作为历史对照。最高法2024年典型案例及法释〔2025〕12号第10、11条已回应主要续订场景；现行模型依施行日期和个案适用条件验证劳动者的请求。具体时际边界和救济仍须核实。见 #239。",
         "explanation_en": "The two readings remain as a historical comparison. The SPC's 2024 typical case and Arts. 10–11 of its 2025 Interpretation II address the main renewal scenario. The current model checks the date and applicability before assessing the employee's request. Temporal boundaries and remedies need case evidence. See #239.",
         "lean_decl": "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": False,
     },
     {
@@ -237,7 +237,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "定理比较第40条解除时的代通知金（实施条例第20条）与第47条第3款的经济补偿月工资。上月8,000元、此前11个月每月16,000元时，两种基数不同。两条分别规范不同给付；是否有实务错配及其成因仍待案例复核。",
         "explanation_en": "Notice pay on termination under Art. 40 uses the last month's wage under Implementing Regulation Art. 20. Severance under Art. 47(3) uses an average. With RMB 8,000 in the last month and RMB 16,000 in each of the preceding eleven, the bases differ. The payments have different purposes. Any adverse practice and its cause require case evidence.",
         "lean_decl": "CnLaw.Semantics.LaborContract.notice_pay_base_divergence",
-        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborContract.lean",
         "featured": False,
     },
     {
@@ -254,7 +254,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "财政部、税务总局公告2023年第30号是税收规范性文件，执行至2027年12月31日。居民个人选择全年一次性奖金单独计税时，模型在3.6万、14.4万、30万、42万、66万、96万元六个边界各证明一组反例：奖金增加1元，税后奖金减少。",
         "explanation_en": "MOF/STA Announcement No. 30 of 2023 is a tax policy instrument effective through 31 December 2027. When a resident elects separate taxation of the annual bonus, a one-yuan increase at each of six thresholds (RMB 36,000, 144,000, 300,000, 420,000, 660,000 and 960,000) reduces the after-tax bonus in the model.",
         "lean_decl": "CnLaw.Semantics.IncomeTax.bonus_all_six_cliffs",
-        "lean_file": "CnLaw/Semantics/IncomeTax.lean",
+        "lean_file": "CnLaw/Semantics/Economic/Taxation/IncomeTax.lean",
         "featured": True,
     },
     {
@@ -271,7 +271,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "当纳税人平时工资低于6万元基本减除费用与专项附加扣除之和时，若申报未自动对比“合并/单独”而盲目选用“年终奖单独计税”，会导致未用足的扣除额白白浪费、实缴税额反而严格高于合并计税，亟待征管细则与汇算申报系统明确默认自动择优。",
         "explanation_en": "When regular comprehensive income is below personal and special deductions, selecting separate bonus taxation without automated filing comparison wastes unused deductions and strictly increases total tax compared to combined filing.",
         "lean_decl": "CnLaw.Semantics.IncomeTax.separate_tax_negative_base_trap",
-        "lean_file": "CnLaw/Semantics/IncomeTax.lean",
+        "lean_file": "CnLaw/Semantics/Economic/Taxation/IncomeTax.lean",
         "featured": False,
     },
     {
@@ -288,7 +288,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "按一方无其他继承人、另一方有的对读，成对模型在双方均无其他继承人时返回未确定。先前的“互推先死”来自忽略对方状态的旧编码。",
         "explanation_en": "Under the paired reading, the model leaves the order undetermined when neither person has another heir. The former mutual-predecease result came from an encoding that ignored the other person's status.",
         "lean_decl": "CnLaw.Semantics.Succession.art1121_literal_none_iff",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": True,
     },
     {
@@ -305,7 +305,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "夫妻与妻母同一事故死亡且先后难明时，按两种假设计算夫妻各自是否有“其他继承人”，可以得出不同的成对推定。具体亲属关系和继承资格是模型输入。",
         "explanation_en": "For spouses and the wife's mother dying in one incident with indeterminate times of death, two scopes for counting other heirs can yield different pairwise presumptions for the spouses under the stated family facts.",
         "lean_decl": "CnLaw.Semantics.Succession.art1121_three_person_heir_scope_divergence",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": False,
     },
     {
@@ -322,7 +322,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "第1142条第3款依设立先后处理抵触遗嘱。模型中的两份遗嘱日期相同、受益人不同，只按年、月、日比较，两种排序方向均为假。真实先后可由其他证据查明；证据穷尽后仍无法排序时如何处理，有待判例与解释复核。",
         "explanation_en": "Article 1142(3) gives priority to the last conflicting will. In the two modeled wills the dates coincide and beneficiaries differ, so neither compares as later by calendar date alone. Other evidence may establish execution order. Treatment when the evidence still cannot resolve that order is under review.",
         "lean_decl": "CnLaw.Semantics.Succession.art1142_same_day_wills_no_unique_latest",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": False,
     },
     {
@@ -339,7 +339,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "同为“沉默（继承人遗产处理前未作书面放弃表示 vs 受遗赠人知道受遗赠后60日内未作表示）”，前者推定为“接受继承”，而后者推定为“放弃受遗赠”，属于立法者刻意设计的不对称缺省规则；在实务中极易导致受遗赠人因不了解60日除斥期间而丧失权益。",
         "explanation_en": "Identical silence triggers opposite statutory defaults: acceptance for heirs (Art. 1124(1)) versus renunciation after 60 days for legatees (Art. 1124(2)).",
         "lean_decl": "CnLaw.Semantics.Succession.art1124_silence_asymmetry",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": False,
     },
     {
@@ -356,7 +356,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "直系卑亲属代位继承不限代际深度（孙辈、曾孙辈均可），而兄弟姐妹（第二顺序）代位继承严格截断于第一代（仅限外甥/外甥女、侄子/侄女，不含再下一代），形成代位递归深度的结构性不对称。",
         "explanation_en": "Direct-line subrogation recurses indefinitely down lineal descendants (Art. 1128(1)), whereas collateral subrogation terminates strictly at depth 1 (nieces/nephews only, Art. 1128(2)).",
         "lean_decl": "CnLaw.Semantics.Succession.art1128_subrogation_depth_asymmetry",
-        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Succession/Succession.lean",
         "featured": False,
     },
     {

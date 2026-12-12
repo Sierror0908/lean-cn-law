@@ -1,4 +1,4 @@
-import CnLaw.Generated.WorkInjuryRegulationArticle35
+import CnLaw.Generated.Social.WorkInjuryRegulationArticle35
 import Std.Tactic
 
 /-! Work Injury Insurance Regulations, Article 35(3), 2010 amended text
