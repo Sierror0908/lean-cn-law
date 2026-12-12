@@ -5471,3 +5471,18 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1098(5), Art. 1102, Art. 1104
 | 1-year-difference concrete examples at ages 29/30, 44/45, and 7/8 | `evalAdoptionAgeAndConsent` | `art1098_art1102_age_boundaries_concrete`, `art1104_consent_and_none_concrete` |
 
 **Scope boundaries:** Not modeled: adoption capacity evaluation (Art. 1098(1)-(4)), collateral blood-relative exception within three generations (Art. 1099), stepchild adoption exception (Art. 1103), or civil affairs registration procedure (Art. 1105).
+
+---
+
+## Civil Code Bequest-Support Agreement Rules (`CnLaw/Semantics/CivilCommercial/Succession/BequestSupportAgreement.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Art. 1158, line 189) and `corpus/civil_code_succession_interp1.md` (Arts. 3 & 40, lines 19 & 111), quoted verbatim. Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1158: eligibility outside statutory heirs, entitlement upon performance, and `Option Nat` missing-amount preservation | `CounterpartyStatus`, `isEligibleCounterparty`, `AgreementInput`, `AgreementOutcome`, `evalBequestSupport` | `art1158_eligible_iff_not_heir`, `art1158_statutory_heir_invalid`, `art1158_org_and_individual_eligible`, `art1158_performed_missing_legacy_none`, `art1158_performed_entitled_to_legacy` |
+| Succession Interp. I Art. 40: bilateral unjustified breach rescission, reimbursement, exclusivity, and support-cost conservation | `PerformanceStatus`, `supportCostReimbursed`, `supportCostUncompensated`, `evalBequestSupport` | `interp40_supporter_breach_forfeits_legacy_no_comp`, `interp40_testator_breach_missing_cost_none`, `interp40_testator_breach_reimburses_paid_cost`, `interp40_support_cost_partition_conserved`, `interp40_reimburse_and_forfeit_mutually_exclusive` |
+| Succession Interp. I Art. 3: will coordination and estate allocation conservation | `WillCoordinationEffect`, `evalWillCoordination`, `residualStatutoryShare` | `interp3_no_conflict_separate_execution`, `interp3_conflict_agreement_prevails`, `interp3_missing_agreement_or_will_none`, `interp3_estate_allocation_conserved` |
+| Concrete `decide` examples | `evalBequestSupport`, `evalWillCoordination`, `residualStatutoryShare` | `art1158_interp40_eligibility_and_breach_concrete`, `interp3_will_coordination_concrete` |
+
+**Scope boundaries:** Not modeled: factual standards for unjustified non-performance, proportional reduction, exceptions to non-compensation, or validity defects. Orthogonal to `Succession/Basic.lean` (Art. 1123).
