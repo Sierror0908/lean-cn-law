@@ -283,6 +283,7 @@ private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.UnauthorizedAgencyTriple.demoOutput
   CnLaw.Semantics.SelfDealingAgency.demoOutput
   CnLaw.Semantics.DamageMitigationSplit.demoOutput
+  CnLaw.Semantics.ElectronicData.demoOutput
 
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do

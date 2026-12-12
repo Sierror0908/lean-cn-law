@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Must a court confirm authenticity just because the printout came directly from the data?
+
+A direct printout alone leaves authenticity open to holistic assessment. Under Articles 15(2), 93 and 94 of the [SPC Provisions on Evidence in Civil Proceedings](https://www.court.gov.cn/zixun/xiangqing/212721.html) (2019 amendment, effective 1 May 2020), it counts as an original. Assume there is no contrary evidence. If a neutral third-party platform that records and preserves the data confirms them, the court may confirm authenticity. If a notarial office also notarizes the content, the court must confirm authenticity.
+
+Contrary evidence that suffices to rebut but falls short of overturning removes the ordinary basis for confirmation while leaving the duty arising from notarization intact. Evidence sufficient to overturn removes that duty too. Authenticity alone does not establish the fact at issue.

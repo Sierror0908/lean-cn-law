@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 民事证据规定第 15、93、94 条
+#print axioms CnLaw.Semantics.ElectronicData.original_iff
+#print axioms CnLaw.Semantics.ElectronicData.covers_all_factors
+#print axioms CnLaw.Semantics.ElectronicData.listed_methods_iff
+#print axioms CnLaw.Semantics.ElectronicData.ordinary_iff
+#print axioms CnLaw.Semantics.ElectronicData.must_iff
+#print axioms CnLaw.Semantics.ElectronicData.may_iff
+#print axioms CnLaw.Semantics.ElectronicData.review_iff
+#print axioms CnLaw.Semantics.ElectronicData.rebuttal_separates_routes
+#print axioms CnLaw.Semantics.ElectronicData.form_alone
+#print axioms CnLaw.Semantics.ElectronicData.confirmation_ladder
+#print axioms CnLaw.Semantics.ElectronicData.printout_ladder
