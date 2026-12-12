@@ -3379,3 +3379,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Patent Law, Article 47
+#print axioms CnLaw.Semantics.PatentInvalidation.article47_in_force
+#print axioms CnLaw.Semantics.PatentInvalidation.court_iff
+#print axioms CnLaw.Semantics.PatentInvalidation.decision_iff
+#print axioms CnLaw.Semantics.PatentInvalidation.contract_iff
+#print axioms CnLaw.Semantics.PatentInvalidation.invalidity_and_protection
+#print axioms CnLaw.Semantics.PatentInvalidation.compensation_iff
+#print axioms CnLaw.Semantics.PatentInvalidation.ordinary_payment
+#print axioms CnLaw.Semantics.PatentInvalidation.performed_contract
+#print axioms CnLaw.Semantics.PatentInvalidation.outside_iff
+#print axioms CnLaw.Semantics.PatentInvalidation.no_payment
+#print axioms CnLaw.Semantics.PatentInvalidation.fairness_iff
+#print axioms CnLaw.Semantics.PatentInvalidation.refund_range_iff
+#print axioms CnLaw.Semantics.PatentInvalidation.concurrent_remedies
+#print axioms CnLaw.Semantics.PatentInvalidation.licence_example

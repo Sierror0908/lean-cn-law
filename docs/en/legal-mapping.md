@@ -528,6 +528,13 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Patent invalidation after execution or performance
+
+[PRC Patent Law](https://www.cnipa.gov.cn/art/2020/11/23/art_524_171347.html), Article 47 (2020 amendment, [effective 1 June 2021](https://www.cnipa.gov.cn/art/2020/10/18/art_53_153525.html)). The model assumes a declaration of invalidity covering the right at issue and established facts. `article47_in_force` checks all three paragraph locations in the national skeleton `S003.s_47`.
+
+- Deemed nonexistence from the outset under paragraph 1 can coexist with protection against retroactivity under paragraph 2. Event indices impose strict precedence. Before invalidation, a patent infringement judgment or mediation statement issued by a people’s court must already have been executed, an infringement dispute decision must have been complied with or compulsorily enforced, or a patent implementation licence or patent assignment contract must have been performed. Signature or issuance alone and completion at the declaration boundary fail the test. The model covers completed performance or execution. Partial performance requires separate analysis. Failure of the test does not establish a refund duty.
+- Compensation under paragraph 2 requires bad faith by the patentee and resulting loss to another. Paragraph 3 covers paid infringement damages, royalties and patent assignment fees. For a protected positive payment, retention under paragraph 2 that manifestly violates fairness requires full or partial repayment. Both duties can coexist. The model calculates neither damages nor set-off. A zero payment leaves nothing to refund. [Lean](../../CnLaw/Semantics/PatentInvalidation.lean) · `court_iff · decision_iff · performed_contract · compensation_iff · refund_range_iff`
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

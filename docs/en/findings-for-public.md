@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Must the RMB 100,000 licence fee be refunded after patent invalidation?
+
+The parties fully performed the patent licence before invalidation. The licensee paid RMB 100,000. The patent right is deemed never to have existed. If the patentee acted without bad faith and retention does not manifestly violate fairness, invalidation alone triggers no automatic refund. If retention manifestly violates fairness, a full or partial refund is mandatory. The model checks amounts from 1 to 10,000,000 fen inclusive. The actual award remains discretionary. Compensation for loss caused to others by the patentee’s bad faith is assessed separately. [Lean](../../CnLaw/Semantics/PatentInvalidation.lean) · `licence_example`
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

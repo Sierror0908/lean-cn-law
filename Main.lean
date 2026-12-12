@@ -866,4 +866,6 @@ def main : IO Unit := do
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.ShenzhenWagePayment.demoOutput
   showCivilDemos
+  let licence := CnLaw.Semantics.PatentInvalidation.licenceExample
+  IO.println s!"专利法第47条：宣告前已履行许可合同，已付10万元。通常情形 {repr (licence false).refund}，不返还明显违反公平原则时（分）{repr (licence true).refund}"
   IO.println "======================================================================"
