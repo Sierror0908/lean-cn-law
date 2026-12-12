@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Enterprise Bankruptcy Law Art. 69 and SPC Interpretation III Art. 15.
+#print axioms CnLaw.Semantics.BankruptcyDisposal.sources_exist
+#print axioms CnLaw.Semantics.BankruptcyDisposal.reported_iff
+#print axioms CnLaw.Semantics.BankruptcyDisposal.outside_iff
+#print axioms CnLaw.Semantics.BankruptcyDisposal.approval_iff
+#print axioms CnLaw.Semantics.BankruptcyDisposal.checks_iff
+#print axioms CnLaw.Semantics.BankruptcyDisposal.stop_iff
+#print axioms CnLaw.Semantics.BankruptcyDisposal.rejected_blocked
+#print axioms CnLaw.Semantics.BankruptcyDisposal.missing_report
+#print axioms CnLaw.Semantics.BankruptcyDisposal.reroute
+#print axioms CnLaw.Semantics.BankruptcyDisposal.ten_day_boundary
+#print axioms CnLaw.Semantics.BankruptcyDisposal.inventory_examples

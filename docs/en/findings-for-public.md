@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Voting and advance reporting for major disposals in bankruptcy
+
+An administrator intends to transfer all inventory. The creditors’ meeting has approved the realization plan and no creditors’ committee exists. The administrator must report in writing to the court. Nine days’ notice falls short. Ten days’ notice and conformity with the plan satisfy all three checks. Even with proper notice, the court must order the administrator to stop if it finds a departure from the approved plan.
+
+The court receives the report in place of the committee. The creditors’ meeting still votes on the plan. This check covers the administrator’s disposal after the first meeting, with no effective substitute court order.
