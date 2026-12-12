@@ -528,6 +528,12 @@
 
 <!-- phase:v0.3 -->
 
+## 多人侵权的按份赔偿总额
+
+[《中华人民共和国民法典》](https://ipc.court.gov.cn/zh-cn/news/view-371.html)（2020 年 5 月 28 日通过，2021 年 1 月 1 日施行）第 1168、1170–1172 条对应 [MultipleTortfeasors](../CnLaw/Semantics/MultipleTortfeasors.lean)。调用方先排除第 1169 条教唆、帮助等特别情形，核定因果关系和减免后的待分配总额。共同侵权、共同危险中具体侵权人不明、分别侵权且各行为均足以造成全部损害，均走连带责任分支。共同危险中能确定具体侵权人时，仅由具体侵权人承担，模型不推断其内部份额。
+
+第 1172 条下，按行为人固定顺序输入非负整数分子，个数须等于人数，和须等于正的公分母。金额以分计，`assessed_amounts` 将每个分子乘以总额。仅在已认定责任大小难以确定且未传入份额时均分。缺失或错误的已核定份额不会触发均分。`allocation_none_iff` 刻画所有无分配结果的输入，包括不足二人、分支不符及数据无效。`allocation_conserves` 证明每次成功时分母为正、每人一项、金额分子和等于总额乘以分母，覆盖零分和一分。模型保留精确分数，不处理支付尾差或连带责任人之间的追偿。
+
 ## 三类丧葬补助金的择一领取
 
 [《社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 `corpus/social_insurance_law.md` 和 `CnLaw.Semantics.FuneralAllowanceChoice`。`article_pinned` 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。

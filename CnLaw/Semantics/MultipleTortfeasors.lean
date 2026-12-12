@@ -60,4 +60,84 @@ theorem group_boundaries :
     equalFraction 3 (.separateActs false false) = some (1, 3) ∧
     equalFraction 3 (.separateActs true false) = none := by decide
 
+/-- A common denominator and one numerator per actor, in the caller's fixed order.
+    Used for both fractions of liability and exact amounts in fen. -/
+structure Portions where
+  den : Nat
+  nums : List Nat
+  deriving DecidableEq, Repr
+
+/-- Only Article 1172 yields an allocation here. The caller has ruled out special
+    rules and determined the net award. Missing or malformed assessed shares
+    cannot establish that the shares are difficult to determine. -/
+def allocate (n : Nat) (b : Basis) (award : Nat) (assessed : Option Portions) :
+    Option Portions :=
+  match liability n b, assessed with
+  | some .respectiveShares, some s =>
+    if 0 < s.den ∧ s.nums.length = n ∧ s.nums.sum = s.den then
+      some ⟨s.den, s.nums.map (award * ·)⟩
+    else none
+  | some .equalShares, none => some ⟨n, List.replicate n award⟩
+  | _, _ => none
+
+theorem allocation_none_iff (n award : Nat) (b : Basis) (a : Option Portions) :
+    allocate n b award a = none ↔
+      (liability n b = some .equalShares → a ≠ none) ∧
+      (liability n b = some .respectiveShares →
+        ∀ s, a = some s → s.den = 0 ∨ s.nums.length ≠ n ∨ s.nums.sum ≠ s.den) := by
+  unfold allocate
+  cases liability n b with
+  | none => simp
+  | some c =>
+    cases c <;> cases a <;> simp <;> omega
+
+theorem assessed_amounts (n award : Nat) (s : Portions) (hn : 2 ≤ n)
+    (hd : 0 < s.den) (hl : s.nums.length = n) (hs : s.nums.sum = s.den) :
+    allocate n (.separateActs false true) award (some s) =
+      some ⟨s.den, s.nums.map (award * ·)⟩ := by
+  simp [allocate, (separate_acts_fallback n hn).1, hd, hl, hs]
+
+private theorem scale_sum (xs : List Nat) (k : Nat) :
+    (xs.map (k * ·)).sum = k * xs.sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [ih, Nat.mul_add]
+
+/-- Summing exact amounts over their common positive denominator recovers
+    the award, including zero and one fen, without rounding each entry. -/
+theorem allocation_conserves (n award : Nat) (b : Basis) (a : Option Portions)
+    (r : Portions) (h : allocate n b award a = some r) :
+    0 < r.den ∧ r.nums.length = n ∧ r.nums.sum = award * r.den := by
+  have hn : 2 ≤ n := by
+    apply Nat.le_of_not_lt
+    intro hlt
+    simp [allocate, (requires_multiple n b).2 hlt] at h
+  unfold allocate at h
+  split at h
+  · split at h
+    · rename_i valid
+      cases h
+      simp [scale_sum, valid.1, valid.2.1, valid.2.2]
+    · contradiction
+  · cases h
+    simp [List.sum_replicate_nat, Nat.mul_comm, show 0 < n by omega]
+  · contradiction
+
+/-- Uncertain shares among causal actors and uncertain identity in a
+    dangerous group have distinct consequences even for the same award. -/
+theorem uncertainty_boundary (n award : Nat) (hn : 2 ≤ n) (a : Option Portions) :
+    allocate n (.separateActs false false) award none =
+      some ⟨n, List.replicate n award⟩ ∧
+    liability n (.dangerousActs false) = some .jointAndSeveral ∧
+    allocate n (.dangerousActs false) award a = none ∧
+    allocate n (.dangerousActs true) award a = none := by
+  obtain ⟨hid, hunknown⟩ := dangerous_acts_identification n hn
+  simp [allocate, (separate_acts_fallback n hn).2, hid, hunknown]
+
+example :
+    allocate 3 (.separateActs false false) 100 none = some ⟨3, [100, 100, 100]⟩ ∧
+    liability 3 (.dangerousActs false) = some .jointAndSeveral ∧
+    allocate 3 (.separateActs false true) 100 (some ⟨10, [2, 3, 5]⟩) =
+      some ⟨10, [200, 300, 500]⟩ := by decide
+
 end CnLaw.Semantics.MultipleTortfeasors

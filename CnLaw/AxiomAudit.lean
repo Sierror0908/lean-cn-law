@@ -1620,6 +1620,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.MultipleTortfeasors.separate_acts_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.equal_fraction_only_on_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.group_boundaries
+#print axioms CnLaw.Semantics.MultipleTortfeasors.allocation_none_iff
+#print axioms CnLaw.Semantics.MultipleTortfeasors.assessed_amounts
+#print axioms CnLaw.Semantics.MultipleTortfeasors.allocation_conserves
+#print axioms CnLaw.Semantics.MultipleTortfeasors.uncertainty_boundary
 
 -- 企业职工年休假折算（实施办法第5、12条）
 #print axioms CnLaw.Semantics.AnnualLeave.termination_pay_exact

@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## When do three actors divide liability equally?
+
+Three separate torts contribute to the same harm. No single act would have caused the entire harm. Assume no special rule applies and the award is 100 fen. Under Civil Code Article 1172, a 2:3:5 ratio gives 20, 30 and 50 fen. If the shares are difficult to determine, each actor bears 100/3 fen, still totaling 100 fen.
+
+Now assume all three endangered another person’s safety. Only one caused the harm, but that person cannot be identified. Article 1170 imposes joint and several liability on all three. The theorem `uncertainty_boundary` checks the distinction for any group of at least two actors and any award.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
