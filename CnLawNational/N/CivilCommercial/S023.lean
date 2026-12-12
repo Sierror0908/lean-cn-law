@@ -9,7 +9,7 @@ import CnLawNational.N.CivilCommercial.S023.Part003
 /-!
 # CnLawNational.N.CivilCommercial.S023 — 中华人民共和国期货和衍生品法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：263 款规范节点，共 335 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：266 款规范节点，共 338 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.CivilCommercial.S023
@@ -28,26 +28,26 @@ def items_chunk_3 : List Item :=
   [i_192, i_193, i_194, i_195, i_196, i_197, i_198, i_199, i_200, i_201, i_202, i_203, i_204, i_205, i_206, i_207, i_208, i_209, i_210, i_211, i_212, i_213, i_214, i_215, i_216, i_217, i_218, i_219, i_220, i_221, i_222, i_223, i_224, i_225, i_226, i_227, i_228, i_229, i_230, i_231, i_232, i_233, i_234, i_235, i_236, i_237, i_238, i_239, i_240, i_241, i_242, i_243, i_244, i_245, i_246, i_247, i_248, i_249, i_250, i_251, i_252, i_253, i_254, i_255]
 
 def items_chunk_4 : List Item :=
-  [i_256, i_257, i_258, i_259, i_260, i_261, i_262]
+  [i_256, i_257, i_258, i_259, i_260, i_261, i_262, i_263, i_264, i_265]
 
 def items : List Item := items_chunk_0 ++ (items_chunk_1 ++ (items_chunk_2 ++ (items_chunk_3 ++ items_chunk_4)))
 
-theorem item_count : items.length = 263 := by
+theorem item_count : items.length = 266 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
   have h1 : items_chunk_1.length = 64 := by decide
   have h2 : items_chunk_2.length = 64 := by decide
   have h3 : items_chunk_3.length = 64 := by decide
-  have h4 : items_chunk_4.length = 7 := by decide
+  have h4 : items_chunk_4.length = 10 := by decide
   simp only [List.length_append, h0, h1, h2, h3, h4]
 
-theorem norm_count : normCount items = 335 := by
+theorem norm_count : normCount items = 338 := by
   unfold items
-  have h0 : normCount items_chunk_0 = 72 := by decide
-  have h1 : normCount items_chunk_1 = 87 := by decide
+  have h0 : normCount items_chunk_0 = 70 := by decide
+  have h1 : normCount items_chunk_1 = 88 := by decide
   have h2 : normCount items_chunk_2 = 78 := by decide
-  have h3 : normCount items_chunk_3 = 91 := by decide
-  have h4 : normCount items_chunk_4 = 7 := by decide
+  have h3 : normCount items_chunk_3 = 90 := by decide
+  have h4 : normCount items_chunk_4 = 12 := by decide
   simp only [normCount_append, h0, h1, h2, h3, h4]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by

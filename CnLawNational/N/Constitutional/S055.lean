@@ -6,7 +6,7 @@ import CnLawNational.S.Constitutional.S055
 /-!
 # CnLawNational.N.Constitutional.S055 — 中华人民共和国民族团结进步促进法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：106 款规范节点，共 121 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：107 款规范节点，共 122 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Constitutional.S055
@@ -118,25 +118,26 @@ def i_102 : Item := ⟨⟨CnLawNational.S.Constitutional.S055.s_62, "1", some 0�
 def i_103 : Item := ⟨⟨CnLawNational.S.Constitutional.S055.s_62, "2", some 1⟩, [⟨.penalty, "煽动或者资助实施前款行为的行为人", "依法追究刑事责任", ["煽动或者资助实施前款行为", "构成犯罪"], [], "", "", "", [], "煽动或者资助实施前款行为，构成犯罪的，依法追究刑事责任。"⟩], true⟩
 def i_104 : Item := ⟨⟨CnLawNational.S.Constitutional.S055.s_63, "1", some 0⟩, [⟨.penalty, "中华人民共和国境外的组织和个人", "依法追究法律责任", ["针对中华人民共和国实施破坏民族团结进步、制造民族分裂行为"], [], "", "", "", [], "中华人民共和国境外的组织和个人，针对中华人民共和国实施破坏民族团结进步、制造民族分裂行为的，依法追究法律责任。"⟩], true⟩
 def i_105 : Item := ⟨⟨CnLawNational.S.Constitutional.S055.s_64, "1", some 0⟩, [⟨.power, "省、自治区、直辖市和设区的市、自治州人民代表大会及其常务委员会", "制定促进民族团结进步的地方性法规", ["结合当地实际情况"], [], "", "", "", [], "省、自治区、直辖市和设区的市、自治州人民代表大会及其常务委员会，可以结合当地实际情况，制定促进民族团结进步的地方性法规。"⟩], true⟩
+def i_106 : Item := ⟨⟨CnLawNational.S.Constitutional.S055.s_65, "1", some 0⟩, [⟨.effect, "本法", "自2026年7月1日起施行", [], [], "2026年7月1日", "", "", [], "本法自2026年7月1日起施行。"⟩], true⟩
 
 def items_chunk_0 : List Item :=
   [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58, i_59, i_60, i_61, i_62, i_63]
 
 def items_chunk_1 : List Item :=
-  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105]
+  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106]
 
 def items : List Item := items_chunk_0 ++ items_chunk_1
 
-theorem item_count : items.length = 106 := by
+theorem item_count : items.length = 107 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
-  have h1 : items_chunk_1.length = 42 := by decide
+  have h1 : items_chunk_1.length = 43 := by decide
   simp only [List.length_append, h0, h1]
 
-theorem norm_count : normCount items = 121 := by
+theorem norm_count : normCount items = 122 := by
   unfold items
   have h0 : normCount items_chunk_0 = 74 := by decide
-  have h1 : normCount items_chunk_1 = 47 := by decide
+  have h1 : normCount items_chunk_1 = 48 := by decide
   simp only [normCount_append, h0, h1]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by

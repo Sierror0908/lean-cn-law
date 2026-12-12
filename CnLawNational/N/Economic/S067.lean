@@ -6,7 +6,7 @@ import CnLawNational.S.Economic.S067
 /-!
 # CnLawNational.N.Economic.S067 — 中华人民共和国增值税法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：59 款规范节点，共 78 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：60 款规范节点，共 80 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Economic.S067
@@ -71,13 +71,14 @@ def i_55 : Item := ⟨⟨CnLawNational.S.Economic.S067.s_35, "1", some 0⟩, [�
 def i_56 : Item := ⟨⟨CnLawNational.S.Economic.S067.s_35, "2", some 1⟩, [⟨.duty, "有关部门", "在各自职责范围内，支持、协助税务机关开展增值税征收管理", ["依照法律、行政法规"], [], "", "", "", [], "有关部门应当依照法律、行政法规，在各自职责范围内，支持、协助税务机关开展增值税征收管理。"⟩], true⟩
 def i_57 : Item := ⟨⟨CnLawNational.S.Economic.S067.s_36, "1", some 0⟩, [⟨.procedure, "税务机关", "增值税的征收管理依照本法和《中华人民共和国税收征收管理法》的规定执行", [], [], "", "", "增值税征收管理", [], "增值税的征收管理依照本法和《中华人民共和国税收征收管理法》的规定执行。"⟩], true⟩
 def i_58 : Item := ⟨⟨CnLawNational.S.Economic.S067.s_37, "1", some 0⟩, [⟨.penalty, "纳税人、扣缴义务人、税务机关及其工作人员", "违反本法规定的，依照《中华人民共和国税收征收管理法》和有关法律、行政法规的规定追究法律责任", ["违反本法规定"], [], "", "", "《中华人民共和国税收征收管理法》和有关法律、行政法规", [], "纳税人、扣缴义务人、税务机关及其工作人员违反本法规定的，依照《中华人民共和国税收征收管理法》和有关法律、行政法规的规定追究法律责任。"⟩], true⟩
+def i_59 : Item := ⟨⟨CnLawNational.S.Economic.S067.s_38, "1", some 0⟩, [⟨.effect, "本法", "自2026年1月1日起施行", [], [], "2026年1月1日", "", "", [], "本法自2026年1月1日起施行。"⟩, ⟨.effect, "《中华人民共和国增值税暂行条例》", "同时废止", [], [], "2026年1月1日", "", "", [], "《中华人民共和国增值税暂行条例》同时废止。"⟩], true⟩
 
 def items : List Item :=
-  [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58]
+  [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58, i_59]
 
-theorem item_count : items.length = 59 := by decide
+theorem item_count : items.length = 60 := by decide
 
-theorem norm_count : normCount items = 78 := by decide
+theorem norm_count : normCount items = 80 := by decide
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by decide
 

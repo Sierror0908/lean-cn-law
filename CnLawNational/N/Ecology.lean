@@ -28,7 +28,7 @@ import CnLawNational.N.Ecology.S025
 import CnLawNational.N.Ecology.S026
 
 /-!
-# CnLawNational.N.Ecology — 生态环境法部门 Layer-2 规范语义层汇总（26 部法律，5058 款，6184 条规范）
+# CnLawNational.N.Ecology — 生态环境法部门 Layer-2 规范语义层汇总（26 部法律，5068 款，6197 条规范）
 -/
 
 namespace CnLawNational.N.Ecology
@@ -40,11 +40,11 @@ def deptItems : Nat :=
 def deptNorms : Nat :=
   normCount CnLawNational.N.Ecology.S001.items + normCount CnLawNational.N.Ecology.S002.items + normCount CnLawNational.N.Ecology.S003.items + normCount CnLawNational.N.Ecology.S004.items + normCount CnLawNational.N.Ecology.S005.items + normCount CnLawNational.N.Ecology.S006.items + normCount CnLawNational.N.Ecology.S007.items + normCount CnLawNational.N.Ecology.S008.items + normCount CnLawNational.N.Ecology.S009.items + normCount CnLawNational.N.Ecology.S010.items + normCount CnLawNational.N.Ecology.S011.items + normCount CnLawNational.N.Ecology.S012.items + normCount CnLawNational.N.Ecology.S013.items + normCount CnLawNational.N.Ecology.S014.items + normCount CnLawNational.N.Ecology.S015.items + normCount CnLawNational.N.Ecology.S016.items + normCount CnLawNational.N.Ecology.S017.items + normCount CnLawNational.N.Ecology.S018.items + normCount CnLawNational.N.Ecology.S019.items + normCount CnLawNational.N.Ecology.S020.items + normCount CnLawNational.N.Ecology.S021.items + normCount CnLawNational.N.Ecology.S022.items + normCount CnLawNational.N.Ecology.S023.items + normCount CnLawNational.N.Ecology.S024.items + normCount CnLawNational.N.Ecology.S025.items + normCount CnLawNational.N.Ecology.S026.items
 
-theorem total_items : deptItems = 5058 := by
+theorem total_items : deptItems = 5068 := by
   unfold deptItems
   simp only [CnLawNational.N.Ecology.S001.item_count, CnLawNational.N.Ecology.S002.item_count, CnLawNational.N.Ecology.S003.item_count, CnLawNational.N.Ecology.S004.item_count, CnLawNational.N.Ecology.S005.item_count, CnLawNational.N.Ecology.S006.item_count, CnLawNational.N.Ecology.S007.item_count, CnLawNational.N.Ecology.S008.item_count, CnLawNational.N.Ecology.S009.item_count, CnLawNational.N.Ecology.S010.item_count, CnLawNational.N.Ecology.S011.item_count, CnLawNational.N.Ecology.S012.item_count, CnLawNational.N.Ecology.S013.item_count, CnLawNational.N.Ecology.S014.item_count, CnLawNational.N.Ecology.S015.item_count, CnLawNational.N.Ecology.S016.item_count, CnLawNational.N.Ecology.S017.item_count, CnLawNational.N.Ecology.S018.item_count, CnLawNational.N.Ecology.S019.item_count, CnLawNational.N.Ecology.S020.item_count, CnLawNational.N.Ecology.S021.item_count, CnLawNational.N.Ecology.S022.item_count, CnLawNational.N.Ecology.S023.item_count, CnLawNational.N.Ecology.S024.item_count, CnLawNational.N.Ecology.S025.item_count, CnLawNational.N.Ecology.S026.item_count]
 
-theorem total_norms : deptNorms = 6184 := by
+theorem total_norms : deptNorms = 6197 := by
   unfold deptNorms
   simp only [CnLawNational.N.Ecology.S001.norm_count, CnLawNational.N.Ecology.S002.norm_count, CnLawNational.N.Ecology.S003.norm_count, CnLawNational.N.Ecology.S004.norm_count, CnLawNational.N.Ecology.S005.norm_count, CnLawNational.N.Ecology.S006.norm_count, CnLawNational.N.Ecology.S007.norm_count, CnLawNational.N.Ecology.S008.norm_count, CnLawNational.N.Ecology.S009.norm_count, CnLawNational.N.Ecology.S010.norm_count, CnLawNational.N.Ecology.S011.norm_count, CnLawNational.N.Ecology.S012.norm_count, CnLawNational.N.Ecology.S013.norm_count, CnLawNational.N.Ecology.S014.norm_count, CnLawNational.N.Ecology.S015.norm_count, CnLawNational.N.Ecology.S016.norm_count, CnLawNational.N.Ecology.S017.norm_count, CnLawNational.N.Ecology.S018.norm_count, CnLawNational.N.Ecology.S019.norm_count, CnLawNational.N.Ecology.S020.norm_count, CnLawNational.N.Ecology.S021.norm_count, CnLawNational.N.Ecology.S022.norm_count, CnLawNational.N.Ecology.S023.norm_count, CnLawNational.N.Ecology.S024.norm_count, CnLawNational.N.Ecology.S025.norm_count, CnLawNational.N.Ecology.S026.norm_count]
 
