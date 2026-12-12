@@ -1369,6 +1369,7 @@ def main : IO Unit := do
   CnLaw.Semantics.NssfAdmission.demoOutput
   CnLaw.Semantics.MortgageTransfer.demoOutput
   CnLaw.Semantics.CoOwnershipPartition.demoOutput
+  CnLaw.Semantics.CommonIncome.demoOutput
   CnLaw.Semantics.LostBillNotice.demoOutput
   showBankruptcyCompromise
   CnLaw.Semantics.EnforcementObjection.demoOutput

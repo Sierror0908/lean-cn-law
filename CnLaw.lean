@@ -286,6 +286,7 @@ import CnLaw.Semantics.CivilCommercial.PersonalityRights.ReputationNewsDefense
 import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPartition
 import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPreemption
 import CnLaw.Semantics.CivilCommercial.Property.CollectiveDistributionRemedies
+import CnLaw.Semantics.CivilCommercial.Property.CommonIncome
 import CnLaw.Semantics.CivilCommercial.Property.LostPropertyAcquisition
 import CnLaw.Semantics.CivilCommercial.Property.MixedJointGuarantee
 import CnLaw.Semantics.CivilCommercial.Property.MortgagePriority

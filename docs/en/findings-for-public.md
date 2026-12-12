@@ -1644,6 +1644,14 @@ Suppose 100 owners each have one equal-area unit. Of them, 35 approve renewal, 2
 
 An actual compound also needs evidence of area, ownership, the applicable rules and delivery. The majority-following calculation returns an unresolved result if headcount and area diverge. This also happens if both favor approval but an owner casts three opposing unit ballots and a majority of original paper ballots favors rejection. This example checks the voting quantities. [Issue and 100-owner example](https://github.com/lean-cn-law/lean-cn-law/issues/174)
 
+## How much of RMB 100,000 in elevator advertising revenue can owners share?
+
+Suppose the owners share an elevator that generates RMB 100,000 in advertising revenue. After deducting RMB 20,000 in verified reasonable costs, **the owners jointly own the net proceeds of RMB 80,000** under Civil Code Article 282. The amount available for distribution depends on the lawful use of those proceeds. Article 54 of the Property Management Regulation directs owners to use the proceeds primarily to replenish the special maintenance fund and also permits use as decided by the owners’ assembly. [Civil Code Articles 282–283](../../corpus/civil_code_property.md) · [Property Management Regulation](https://www.huaihua.gov.cn/cgzfj/c108776/202609/85a37ed204d24ae496f6f45d2f8684d5.shtml)
+
+Suppose all RMB 80,000 has been lawfully cleared for distribution to two owners whose exclusive portions have an area ratio of 1 to 3. Under Article 283, a valid agreement to split equally gives each RMB 40,000. If there is no agreement or its terms are unclear, the area ratio gives them RMB 20,000 and RMB 60,000. Even a single fen split in a ratio of 1 to 2 yields exact shares of 1/3 and 2/3 of a fen, totaling one fen. Settlement of fractional amounts is a separate decision.
+
+If a property manager conducts business on common property without authorization, a right holder may request that the net proceeds replenish the special maintenance fund or serve another purpose jointly decided by the owners. The operator bears the burden of proving both the expenditure and its reasonableness. The model accepts verified zero costs and defers calculation where costs are still under review. [SPC interpretation on condominium ownership, Article 14(2)](../../corpus/condominium_ownership_interp.md) · [Model and proofs](../../CnLaw/Semantics/CivilCommercial/Property/CommonIncome.lean)
+
 ## Post-employment non-compete compensation
 
 The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model separates the national fallback, the Shenzhen floor and eligibility to seek release after nonpayment. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#post-employment-non-compete-compensation)

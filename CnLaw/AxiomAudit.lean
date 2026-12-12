@@ -1675,6 +1675,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.OwnersBallots.paper_majority_conflict
 #print axioms CnLaw.Semantics.OwnersBallots.renewal_decisions
 
+-- Civil Code Arts. 282–283 and condominium ownership interpretation Art. 14(2)
+#print axioms CnLaw.Semantics.CommonIncome.net_income_iff
+#print axioms CnLaw.Semantics.CommonIncome.net_review_iff
+#print axioms CnLaw.Semantics.CommonIncome.cost_boundaries
+#print axioms CnLaw.Semantics.CommonIncome.allocation_iff
+#print axioms CnLaw.Semantics.CommonIncome.agreed_allocation
+#print axioms CnLaw.Semantics.CommonIncome.area_fallback
+#print axioms CnLaw.Semantics.CommonIncome.pending_blocks
+#print axioms CnLaw.Semantics.CommonIncome.invalid_inputs_block
+#print axioms CnLaw.Semantics.CommonIncome.full_allocation_boundary
+#print axioms CnLaw.Semantics.CommonIncome.conservation
+#print axioms CnLaw.Semantics.CommonIncome.use_claim_iff
+#print axioms CnLaw.Semantics.CommonIncome.unassessed_cost_claim
+#print axioms CnLaw.Semantics.CommonIncome.elevator_example
+#print axioms CnLaw.Semantics.CommonIncome.one_fen_example
+
 -- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
