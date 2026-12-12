@@ -6,7 +6,7 @@ import CnLawNational.S.Administrative.S075
 /-!
 # CnLawNational.N.Administrative.S075 — 中华人民共和国军人地位和权益保障法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：116 款规范节点，共 155 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：117 款规范节点，共 156 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Administrative.S075
@@ -128,25 +128,26 @@ def i_112 : Item := ⟨⟨CnLawNational.S.Administrative.S075.s_68, "1", some 0�
 def i_113 : Item := ⟨⟨CnLawNational.S.Administrative.S075.s_68, "2", some 1⟩, [⟨.definition, "烈士、因公牺牲军人、病故军人的遗属", "是指烈士、因公牺牲军人、病故军人的配偶、父母（扶养人）、子女，以及由其承担抚养义务的兄弟姐妹", [], [], "", "", "", [], "本法所称烈士、因公牺牲军人、病故军人的遗属，是指烈士、因公牺牲军人、病故军人的配偶、父母（扶养人）、子女，以及由其承担抚养义务的兄弟姐妹。"⟩], true⟩
 def i_114 : Item := ⟨⟨CnLawNational.S.Administrative.S075.s_69, "1", some 0⟩, [⟨.other, "中国人民武装警察部队服现役的警官、警士和义务兵等人员", "适用本法", [], [], "", "", "", [], "中国人民武装警察部队服现役的警官、警士和义务兵等人员，适用本法。"⟩], true⟩
 def i_115 : Item := ⟨⟨CnLawNational.S.Administrative.S075.s_70, "1", some 0⟩, [⟨.permission, "省、自治区、直辖市", "结合本地实际情况，根据本法制定保障军人地位和权益的具体办法", [], [], "", "", "", [], "省、自治区、直辖市可以结合本地实际情况，根据本法制定保障军人地位和权益的具体办法。"⟩], true⟩
+def i_116 : Item := ⟨⟨CnLawNational.S.Administrative.S075.s_71, "1", some 0⟩, [⟨.effect, "本法", "自2021年8月1日起施行", [], [], "2021年8月1日", "", "", [], "本法自2021年8月1日起施行。"⟩], true⟩
 
 def items_chunk_0 : List Item :=
   [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58, i_59, i_60, i_61, i_62, i_63]
 
 def items_chunk_1 : List Item :=
-  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106, i_107, i_108, i_109, i_110, i_111, i_112, i_113, i_114, i_115]
+  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106, i_107, i_108, i_109, i_110, i_111, i_112, i_113, i_114, i_115, i_116]
 
 def items : List Item := items_chunk_0 ++ items_chunk_1
 
-theorem item_count : items.length = 116 := by
+theorem item_count : items.length = 117 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
-  have h1 : items_chunk_1.length = 52 := by decide
+  have h1 : items_chunk_1.length = 53 := by decide
   simp only [List.length_append, h0, h1]
 
-theorem norm_count : normCount items = 155 := by
+theorem norm_count : normCount items = 156 := by
   unfold items
   have h0 : normCount items_chunk_0 = 81 := by decide
-  have h1 : normCount items_chunk_1 = 74 := by decide
+  have h1 : normCount items_chunk_1 = 75 := by decide
   simp only [normCount_append, h0, h1]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by
