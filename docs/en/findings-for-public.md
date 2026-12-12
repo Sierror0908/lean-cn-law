@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## What if a limited partner gives advice and later trades in the firm’s name?
+
+Under Articles 68 and 76 of the Partnership Enterprise Law (2006 revision, effective 1 June 2007), giving management advice or lawfully providing security for the firm alone does not count as conducting partnership affairs. Suppose A then transacts in the firm's name without authorization. If the third party has reason to believe A is a general partner, A bears the same liability as a general partner for that transaction. Article 76(2) imposes no compensation if neither the firm nor any other partner suffers loss as a result. Loss caused to another partner alone suffices in this scenario. [Rule verification](../../CnLaw/Semantics/LimitedPartner.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

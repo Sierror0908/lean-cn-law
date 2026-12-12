@@ -7,6 +7,20 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Partnership Enterprise Law, Articles 68 and 76.
+#print axioms CnLaw.Semantics.LimitedPartner.source_locations
+#print axioms CnLaw.Semantics.LimitedPartner.excluded_iff
+#print axioms CnLaw.Semantics.LimitedPartner.external_iff
+#print axioms CnLaw.Semantics.LimitedPartner.compensation_iff
+#print axioms CnLaw.Semantics.LimitedPartner.acts_only
+#print axioms CnLaw.Semantics.LimitedPartner.other_deal
+#print axioms CnLaw.Semantics.LimitedPartner.unauthorized_matrix
+#print axioms CnLaw.Semantics.LimitedPartner.rejected_iff
+#print axioms CnLaw.Semantics.LimitedPartner.single_deal
+#print axioms CnLaw.Semantics.LimitedPartner.assess_other_deal
+#print axioms CnLaw.Semantics.LimitedPartner.advice_or_lawful_security
+#print axioms CnLaw.Semantics.LimitedPartner.acceptance
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
