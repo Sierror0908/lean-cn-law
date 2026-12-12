@@ -1046,6 +1046,14 @@ Article 2 limits the Shenzhen regulation to the protection of enterprise technic
 
 [NoncompeteCompensation](../../CnLaw/Semantics/NoncompeteCompensation.lean) · [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175)
 
+## Employee directors and the supervisory board exception
+
+Article 120(2) of the [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised in 2023, effective 1 July 2024) extends Article 68(1) to companies limited by shares. See `corpus/company_law.md` and `CnLaw/Semantics/CompanyEmployeeDirector.lean`. The model covers limited liability companies and companies limited by shares with boards of directors under the general rules. It returns `none` for companies without such boards under Articles 75 and 128 and special regimes such as wholly state-owned companies under Article 173.
+
+- `required_iff` uses verified headcount and oversight facts. At least 300 employees trigger the duty unless the company has a lawfully established supervisory board with employee representation. Verify legality separately under Articles 76 and 130 as applicable, including the employee representation ratio. A single supervisor under Articles 83 or 133 cannot trigger the exception.
+- Under Articles 69 and 121(1)–(2), an audit committee may exercise supervisory board powers and employee directors may join it. That committee alone does not qualify. `crossing_iff` identifies the only one-person increase that triggers the duty under unchanged oversight. By `mandatory_mono` and `release_iff`, if headcount holds steady or rises, only qualifying for the exception releases an existing duty.
+- `assess` distinguishes permissible absence, a missing mandatory seat, proper election of all representatives and an election defect. Even voluntary representatives must be democratically elected by company employees through an employee representatives’ congress, a meeting of all employees or another democratic process. The model assesses only these two requirements and leaves overall governance legality and election validity open.
+
 ## *Company Law* Ordinary Board Double-Majority & Listed-Company Related-Director Recusal (`CnLaw/Semantics/CompanyBoardRecusal.lean`, 24 Semantic Public Theorems)
 
 | Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |

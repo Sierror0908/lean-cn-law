@@ -1046,6 +1046,14 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 [NoncompeteCompensation](../CnLaw/Semantics/NoncompeteCompensation.lean) · [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175)
 
+## 职工董事席位与监事会例外
+
+[《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，2024 年 7 月 1 日施行）第 68 条第 1 款经第 120 条第 2 款适用于股份有限公司。见 `corpus/company_law.md` 与 `CnLaw/Semantics/CompanyEmployeeDirector.lean`。下列判断限适用一般规则、设董事会的有限责任公司和股份有限公司。第 75、128 条不设董事会的情形和第 173 条国有独资公司等特别规则返回 `none`。
+
+- `required_iff` 以已核实的职工人数和监督机构为输入。满 300 人且未同时满足依法设监事会、监事会有本公司职工代表两项条件，才强制设置职工董事。监事会合法性须另按第 76、130 条等核实，包括职工代表比例。仅设一名监事（第 83、133 条）也不满足例外。
+- 第 69 条及第 121 条第 1、2 款下，审计委员会可行使监事会职权，职工董事可以加入。仅设该委员会不触发例外。`crossing_iff` 刻画固定安排下增加一人触发义务的唯一边界。`mandatory_mono` 和 `release_iff` 证明已有义务且人数不减时，唯有符合监事会例外才能解除该项要求。
+- `assess` 区分可不设、应设而缺、均经民主选举、存在选举瑕疵。已有席位时，无论是否强制，均须由本公司职工通过职工代表大会、职工大会或其他形式民主选举。只评价这两项要求，不判定整体治理合法性或选举效力。
+
 ## 《公司法》董事会双过半与上市公司关联董事回避（`CnLaw/Semantics/CompanyBoardRecusal.lean`，共 24 条公开语义定理）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |

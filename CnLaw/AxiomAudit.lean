@@ -1909,6 +1909,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.substantive_conditions_unconfirmed_stay_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.audit_entry_closed_in_two_steps
 
+-- 《公司法》第 68、69、120、121 条职工董事席位与民主选举
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.required_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.release_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.mandatory_mono
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.crossing_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.outside_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.missing_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.optional_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.election_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.audit_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.EmployeeDirector.sources_pinned
+
 -- 《公司法》第 68、73、120、124、125、139 条董事会双过半与上市公司关联董事回避
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_none_iff
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_approved_iff

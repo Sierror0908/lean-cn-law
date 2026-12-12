@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Employee directors and democratic election ([Issue #1146](https://github.com/lean-cn-law/lean-cn-law/issues/1146))
+
+Checked the change from 299 to 300 employees under Company Law Articles 68(1), 69, 120 and 121. The supervisory board exception and democratic election are assessed separately. Companies without a board of directors and special regimes are excluded. This is a rule check only.

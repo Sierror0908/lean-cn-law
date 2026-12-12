@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## What changes when an employer with only an audit committee grows from 299 to 300 employees?
+
+Consider a limited liability company or company limited by shares under the general rules, with a board of directors and an audit committee exercising supervisory board powers. An employee director is optional at 299 employees and mandatory at 300. If the company then switches to a lawfully established supervisory board with employee representation, that duty ends. Even a voluntary employee director must be democratically elected by company employees. Direct appointment fails this requirement.
+
+See [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised in 2023, effective 1 July 2024), Articles 68(1), 69, 120 and 121. Article 173 separately governs wholly state-owned companies.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
