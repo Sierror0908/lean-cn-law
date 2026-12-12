@@ -5538,3 +5538,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 68 条第 1 款、第 120 条：299/300 人及 500 人豁免具体算例 | `evalEmployeeDirectorRequirement`, `evalBoardCompliance` | `art68_300_employee_boundary_concrete`, `art68_art120_exemption_and_form_concrete` |
 
 **建模边界：**本模块不建模职工代表大会民主选举程序、第 128 条小规模股份有限公司不设董事会例外，与既有 `Company/BoardRecusal.lean` 正交互补。
+
+---
+
+## 《公司法》清算义务人、清算组职权与债权申报期间（`CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean`）
+
+语料依据：`corpus/company_law.md`（第二百三十二条、第二百三十四条、第二百三十五条，第 1247–1275 行，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 232 条第 1、2 款：应当清算范围、默认由董事组成及 15 日成立期（次日起算闭区间、含 `none` 保留） | `DissolutionCause`, `requiresLiquidation`, `CommitteeCompositionSource`, `determineCommitteeSource`, `isCommitteeTimelyFormed` | `art232_requires_liquidation_iff_not_merger`, `art232_default_committee_is_directors`, `art232_formation_missing_date_none`, `art232_formation_within_15_days_iff`, `art232_formation_start_day_excluded` |
+| 第 234 条：清算组（一）至（七）七项法定职权编号、单射互斥与已行使/未行使计数守恒 | `LiquidationPower`, `powerNumber`, `allLiquidationPowers`, `PowerExerciseProfile`, `exercisedPowerCount`, `unexercisedPowerCount` | `art234_seven_powers_conserved`, `art234_power_number_injective`, `art234_power_partition_conserved` |
+| 第 235 条：10 日通知、60 日公告、30/45 日债权申报期间、缺失保留与申报期间禁止清偿 | `withinPeriodAfter`, `isNoticeTimely`, `isAnnouncementTimely`, `isNotifiedDeclarationTimely`, `isUnnotifiedDeclarationTimely`, `isPaymentPermitted` | `art235_notice_within_10_days_iff`, `art235_announcement_within_60_days_iff`, `art235_notice_deadline_before_announcement`, `art235_notified_creditor_30_days_iff`, `art235_unnotified_creditor_45_days_iff`, `art235_declaration_missing_date_none`, `art235_no_payment_during_declaration_period` |
+| 第 232、235 条：五项法定期间起算日/次日/届满日/届满次日及禁止清偿具体算例 | `isCommitteeTimelyFormed`, `isNoticeTimely`, `isAnnouncementTimely`, `isNotifiedDeclarationTimely`, `isUnnotifiedDeclarationTimely`, `isPaymentPermitted` | `art232_art235_committee_periods_concrete`, `art235_creditor_declaration_and_payment_bar_concrete` |
+
+**建模边界：**本模块不建模清算方案表决、清算义务人赔偿责任裁量及休假日顺延（须结合 `Calendar` 参数另行核定），与既有 `Company/Basic.lean`（第 236–237 条）正交互补。

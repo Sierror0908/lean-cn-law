@@ -193,6 +193,7 @@ import CnLaw.Semantics.CivilCommercial.Company.EquityPreemption
 import CnLaw.Semantics.CivilCommercial.Company.EquityTransfer
 import CnLaw.Semantics.CivilCommercial.Company.ForfeitureLifecycle
 import CnLaw.Semantics.CivilCommercial.Company.Formation
+import CnLaw.Semantics.CivilCommercial.Company.LiquidationCommitteeDuties
 import CnLaw.Semantics.CivilCommercial.Company.Meeting
 import CnLaw.Semantics.CivilCommercial.Company.ReservesWaterfall
 import CnLaw.Semantics.CivilCommercial.Company.ShareholderInspection

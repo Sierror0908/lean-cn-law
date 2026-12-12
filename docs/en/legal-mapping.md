@@ -5514,3 +5514,18 @@ Corpus source: `corpus/company_law.md` (Art. 68(1), line 385; Art. 120(1)-(2), l
 | Concrete `decide` examples | `evalEmployeeDirectorRequirement`, `evalBoardCompliance` | `art68_300_employee_boundary_concrete`, `art68_art120_exemption_and_form_concrete` |
 
 **Scope boundaries:** Not modeled: employee assembly democratic election procedures or Art. 128 small joint-stock board exceptions. Orthogonal to `Company/BoardRecusal.lean`.
+
+---
+
+## Company Law Liquidation Committee Duties and Periods (`CnLaw/Semantics/CivilCommercial/Company/LiquidationCommitteeDuties.lean`)
+
+Corpus source: `corpus/company_law.md` (Arts. 232, 234, and 235, lines 1247-1275, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 232(1)-(2): mandatory liquidation scope, director default, and 15-day formation period (next-day closed interval, `Option Nat`) | `DissolutionCause`, `requiresLiquidation`, `CommitteeCompositionSource`, `determineCommitteeSource`, `isCommitteeTimelyFormed` | `art232_requires_liquidation_iff_not_merger`, `art232_default_committee_is_directors`, `art232_formation_missing_date_none`, `art232_formation_within_15_days_iff`, `art232_formation_start_day_excluded` |
+| Art. 234: seven statutory powers numbering, injectivity, and exercised/unexercised partition conservation | `LiquidationPower`, `powerNumber`, `allLiquidationPowers`, `PowerExerciseProfile`, `exercisedPowerCount`, `unexercisedPowerCount` | `art234_seven_powers_conserved`, `art234_power_number_injective`, `art234_power_partition_conserved` |
+| Art. 235: 10-day notice, 60-day announcement, 30/45-day creditor declaration windows, `Option Nat` preservation, and payment prohibition | `withinPeriodAfter`, `isNoticeTimely`, `isAnnouncementTimely`, `isNotifiedDeclarationTimely`, `isUnnotifiedDeclarationTimely`, `isPaymentPermitted` | `art235_notice_within_10_days_iff`, `art235_announcement_within_60_days_iff`, `art235_notice_deadline_before_announcement`, `art235_notified_creditor_30_days_iff`, `art235_unnotified_creditor_45_days_iff`, `art235_declaration_missing_date_none`, `art235_no_payment_during_declaration_period` |
+| Concrete `decide` examples covering all five periods and payment bar | `isCommitteeTimelyFormed`, `isNoticeTimely`, `isAnnouncementTimely`, `isNotifiedDeclarationTimely`, `isUnnotifiedDeclarationTimely`, `isPaymentPermitted` | `art232_art235_committee_periods_concrete`, `art235_creditor_declaration_and_payment_bar_concrete` |
+
+**Scope boundaries:** Not modeled: liquidation plan voting, obligor liability damages assessment, or holiday end-day adjustments (handled separately via `Calendar`). Orthogonal to `Company/Basic.lean` (Arts. 236-237).
