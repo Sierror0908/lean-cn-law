@@ -390,6 +390,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborOvertime.payable_positive
 #print axioms CnLaw.Semantics.LaborOvertime.acceptance
 
+-- Beijing wage payment rules, Art. 44 (Arts. 14 and 19).
+#print axioms CnLaw.Semantics.BeijingWageBasis.assessment_iff
+#print axioms CnLaw.Semantics.BeijingWageBasis.unavailable_iff
+#print axioms CnLaw.Semantics.BeijingWageBasis.least_basis
+#print axioms CnLaw.Semantics.BeijingWageBasis.floor_boundary
+#print axioms CnLaw.Semantics.BeijingWageBasis.purpose_independent
+
 -- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assessed_window
