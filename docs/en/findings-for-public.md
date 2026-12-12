@@ -934,6 +934,58 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## May survivors choose a smaller funeral allowance?
+
+Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
+
+## Do eight years before a transfer count toward economic compensation?
+
+Under the [joint conditions of the two provisions](legal-mapping.md), a worker is transferred from A to B for reasons unrelated to the worker and serves eight and four years respectively. B initiates lawful rescission and owes compensation. Count twelve years if A paid nothing and four if A fully compensated the earlier period. Partial or uncertain payment needs review. This checks service before rounding and makes no finding of legislative defect.
+
+## Can a party challenge an oral reassignment after exactly one month?
+
+Suppose both parties agreed orally to a new role and the terms comply with laws, administrative regulations, public order and good morals. Labor Contract Law Art. 35(1) requires writing. Exactly one month of work in the new role falls short of Labor Dispute Interpretation (I) Art. 43, which leaves validity undecided at that point. One month and one day into performance, the court will reject a claim of invalidity based solely on lack of writing. The model returns pending if the duration or another material fact is unknown.
+
+## What if the employer cures omitted union notice before suit?
+
+An employer with a union satisfies Article 39 of the Labor Contract Law but omits prior union notice under Article 43. The worker files on June 10 and seeks damages for unlawful termination solely on that ground. Under Article 47 of the SPC Labor Dispute Interpretation (I), an effective cure on June 9 defeats that ground. The court should support the claim if the first effective cure occurs on June 11 or absence of cure is confirmed. If both events occurred on June 10, their order still needs verification.
+
+## The employer registers in Beijing and the employee works only in Shanghai. What if each party files in a different city?
+
+Both cities initially have territorial jurisdiction over the same dispute. When the parties file separately in the two cities, Shanghai takes priority as the sole place of performance. For workplaces in multiple jurisdictions, the model compares when the workplace commissions accepted the case. A move alone leaves jurisdiction unchanged after lawful acceptance. [Beijing–Shanghai example](../../CnLaw/Semantics/LaborArbitrationJurisdiction.lean)
+
+## Can a worker seek review after the reassessment deadline?
+
+Suppose an injured worker applied for assessment, received the city committee’s finding on the day it was made, disputes it and believes the disability has changed. Under Articles 26 and 28 of the Regulation on Work Injury Insurance (State Council Order No. 586 revision, effective 1 January 2011), at 11 months the 15 days from receipt have elapsed and review is still premature. At 13 months the worker may seek review. The waiting period runs from issuance. Review does not reopen the original reassessment window.
+
+## Can a worker seek wages from both companies if they agreed that A would pay?
+
+Affiliates A and B employ a worker in turn without a written employment contract. The evidence places both within item (2) of the first paragraph of [Article 3 of Labor Disputes Interpretation II](../../corpus/labor_dispute_interp2.md#L15-L21). Even if the companies lawfully agreed that A would pay wages, the court should support the worker’s claim for payment by both once lack of consent is established.
+
+If consent remains unclear, the [model](../../CnLaw/Semantics/LaborAffiliatePayment.lean) leaves the question open. If the worker agreed to that lawful arrangement, the exception in the second paragraph applies. A wage arrangement alone cannot settle a separate claim for benefits.
+
+## Does adding a claim in a labor case require another arbitration application?
+
+A and B each add a claim after the court accepts their respective labor dispute cases. A’s claim is inseparable from the original dispute, so the court must hear them together. B’s claim constitutes an independent labor dispute, so the court must inform B to apply to a labor dispute arbitration body for arbitration of that claim. Article 14 of the SPC’s Labor Dispute Interpretation (I) does not require B to resubmit the original dispute.
+
+Both examples assume the relationship has been established. Uncertainty about whether a claim is inseparable does not establish that it is independent.
+
+## Why is only RMB 1,200 of a RMB 1,600 enterprise annuity contribution deductible?
+
+Suppose the prior-year monthly wage averages are RMB 10,000 for employees in the city divided into districts where the employee works and RMB 40,000 for the employee under the prescribed statistical rules. Under [Article 1 items 2–4 of Cai Shui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html), first cap the base at RMB 30,000, then apply 4%. Of the qualifying employee contribution, RMB 1,200 is provisionally deductible from current taxable income. The remaining RMB 400 counts as current wages and salaries. The tax due is calculated separately. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean)
+
+## Domestic work injury insurance during an overseas posting
+
+An employee has worked abroad on assignment for 18 months and legally cannot join the local work injury insurance scheme. Under [Article 44](https://xzfg.moj.gov.cn/front/law/detail?LawID=610) of the Work Injury Insurance Regulations (2010 revision, effective 1 January 2011), the domestic relationship is **not suspended**. The duration alone does not determine the result. A missing enrolment record alone does not establish inability to enrol. [Lean](../../CnLaw/Semantics/WorkInjuryOverseas.lean) · `unable_eighteen_months`
+
+## Who bears liability if the borrowing unit agrees to cover costs?
+
+An employee of A suffers a work-related accident injury while on secondment to B. Under [Article 43(3) of the Work Injury Insurance Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610), A bears work injury insurance liability even if the units agree that B will cover the costs. The result is the same without an agreement. The units may agree on compensation. The [model](../../CnLaw/Semantics/WorkInjurySecondment.lean) leaves enforceability and actual benefit payments to separate assessment.
+
+## Must monthly and quarterly wages be settled together in Shenzhen?
+
+When employment is lawfully rescinded or ends lawfully, the employer must pay the outstanding monthly wage of CNY 8,000 in full in one payment within three working days of that event. A separate quarterly non-overtime wage balance of CNY 3,000 may be paid on the valid agreed date. Each component follows its own payment cycle regardless of amount. Quarterly assessment still requires monthly advances of at least the minimum wage. [Lean](../../CnLaw/Semantics/ShenzhenWagePayment.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
@@ -945,6 +997,30 @@ Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input
 ## Accumulating sick leave for illness or non-work injury
 
 Verification of the existing rule. With 8 years of total service and 2 years with the current employer, the quota is 3 months and the observation window is 6 months. Confirmed spells of 1 and 2 months within that window exhaust the quota. Returning to work in between does not reset the total. [Provisions, proofs and scope](legal-mapping.md#medical-leave-quotas-and-accumulation-for-illness-or-non-work-injury)
+
+## Why can the same enterprise annuity total give different results?
+
+On annual payroll of RMB 1 million, RMB 80,000 from the employer and RMB 40,000 from employees exactly meet both Article 15 caps. With RMB 81,000 and RMB 39,000 respectively, the total remains RMB 120,000 but the employer exceeds its cap by RMB 1,000. With RMB 80,000 and RMB 41,000, only the combined cap is exceeded. These examples check only the two caps. [Lean examples](../../CnLaw/Semantics/EnterpriseAnnuityCaps.lean)
+
+## Enterprise annuity allocation at the fivefold limit
+
+An employer credits RMB 10,000 to 10 participants in one period. The average is RMB 1,000. A maximum of RMB 5,000 meets the Article 18 limit exactly. Moving one fen from another account to the largest allocation raises it to RMB 5,000.01 and breaches the limit. RMB 5,001 also exceeds it. This example checks only the numerical cap. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityAllocation.lean)
+
+## Can an enterprise annuity custodian also manage investments?
+
+One plan lists trustee 1, account manager 2, custodian 3 and investment managers 4 and 3. The first three roles each have one entity, but entity 3 acts as both custodian and investment manager, triggering the prohibition in Article 6(1). [Scope and proof](legal-mapping.md#enterprise-annuity-fund-managers-and-conflicting-roles)
+
+## Can an average establish compliance with the enterprise annuity account fee cap?
+
+Article 56 of the Measures for the Administration of Enterprise Annuity Funds applies to each account each month. For 100 ordinary accounts billed for 12 months each, the enterprise establishing the plan pays separately, up to RMB 6,000 in total. Two accounts charged RMB 5.01 and RMB 4.99 in one month average RMB 5, yet the first exceeds the cap. The same cap applies to contractually authorized deductions from beneficiaries’ own retained or retiree accounts.
+
+## When does the objection period for an enterprise annuity plan start?
+
+Under Article 10 of the Enterprise Annuity Measures, submission and receipt can be days apart. Suppose the competent authority receives the text five days after submission. Fifteen days after submission, only ten days have elapsed since receipt. Five days later the period expires and the plan takes effect if there has been no objection. An objection on day 14 or 15 of that period blocks this route for the filing.
+
+## Making up two years of enterprise annuity contributions
+
+After contributions resume, make-up payments are optional. Suppose an actual two-year suspension corresponds to RMB 24,000 under the plan in force at suspension. A proposal covering two years for RMB 25,000 meets the time limit exactly but exceeds the monetary limit by RMB 1,000. Article 16 of the Enterprise Annuity Measures requires both limits to hold. [Rule and proof](legal-mapping.md#two-limits-on-enterprise-annuity-make-up-contributions)
 
 ## Worked example of enterprise annuity vesting on changing jobs
 
@@ -993,6 +1069,10 @@ When a court dismisses the administrator’s action challenging a creditor-initi
 ### Economic layoff headcount threshold
 
 This checks Article 41(1) of the Labor Contract Law. With a confirmed statutory ground, 17 proposed layoffs in a workforce of 180 fall below the threshold, while 18 equal 10% and trigger the procedural check. Twenty proposed layoffs in a workforce of 201 meet the absolute threshold on their own. Falling below the threshold does not authorize direct unilateral termination. [Provision and scope](legal-mapping.md#economic-layoff-headcount-and-procedure) · [#326](https://github.com/lean-cn-law/lean-cn-law/issues/326)
+
+### Which employer bears work injury insurance liability?
+
+A worker employed concurrently by A and B suffers a work injury while performing a task for B. Under Article 3(1), item (1) of [SPC Fa Shi No. 9 of 2014](https://www.court.gov.cn/fabu/xiangqing/6775.html), effective 1 September 2014, the court must uphold the social insurance administration’s designation of B as liable. The model selects B alone. If the worker’s assignment at the time is unclear or the worker was performing no task for either employer, the model leaves the question open.
 
 ### What if the third party pays the injured worker’s hospital directly?
 
@@ -1180,17 +1260,69 @@ This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 3
 
 For the same approved award in continuous payment, the foundation pension method applies with 61 months to statutory retirement. The award is recalculated under the basic pension method at 60 months and paid at the new rate starting at 59 months. The switch does not apply when credited contributions fell short of the minimum at application. The check concerns the method and timing, not whether the amount increases. [Provision mapping](legal-mapping.md#sickness-and-disability-allowance-recalculation-at-exactly-five-years-before-statutory-retirement)
 
+## Personal pension contributions after switching banks
+
+A participant who contributed RMB 9,000 earlier in the calendar year has RMB 3,000 left after a lawful switch. From that same starting point, RMB 3,000 uses up the allowance while RMB 3,001 requires a warning and rejection. The bank should decline a switch on a day when a deposit has already occurred. Deposits, investments and withdrawals on the original account are blocked during the switch. [Rule check and scope](legal-mapping.md#personal-pension-contribution-limits-across-banks)
+
+## Can two spells of unemployment benefits qualify a participant for early personal pension withdrawal?
+
+Yes. Under [Notice No. 39 of 2025, sections 1(5), 3 and 7](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html), effective 1 September 2025, seven months plus five months of benefits within the two years preceding application meet this ground. Seven plus four fall one month short. An older month outside the window cannot make up the difference. Other grounds may apply independently. The agency still verifies the application. [Checked examples](../../CnLaw/Semantics/PersonalPensionUnemployment.lean)
+
 ## The medical-expense threshold for early personal pension withdrawal
 
 With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying catalogue payments in the 12 months before application does not meet this ground. A total of 4,000,001 fen does. A total of 3,999,999 eligible fen plus 2 fen outside the catalogue still does not meet it. Missing material facts require review. This verifies the rule without finding a legislative defect or deciding other grounds. [Provision, model and checked examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-withdrawals-on-the-medical-expense-ground)
+
+## Can three representatives abandon a worker’s arbitration claim on their own?
+
+Ten workers with a common claim may elect three representatives in arbitration subject to the collective dispute provisions. Nine workers fall short of the election threshold. For ten workers, two or six representatives fall outside the arbitration range. Even a properly sized group cannot abandon a represented worker’s claim without that worker’s consent. Unknown consent requires review. [Lean](../../CnLaw/Semantics/LaborDisputeRepresentatives.lean)
+
+## Joining a third party in labor arbitration
+
+After 30 counted days from acceptance, 15 days remain in the ordinary period. If the tribunal then decides to join a third party, a full 45-day period starts on the decision date. The 60-day ceiling with a qualifying extension applies to each period. It does not cap total elapsed time across restarts. [Provisions and proof](legal-mapping.md#labor-arbitration-deadlines-and-restarts)
+
+## Direct suits after termination of labor payment order proceedings
+
+Consider CNY 20,000 in wage arrears after a court ruling terminates payment order proceedings. If the worker applied under the Labor Contract Law and sues directly over the dispute, the court must advise arbitration first. If the worker applied with a mediation agreement after the employer missed its deadline and sues directly on that agreement, the court must accept the suit. Missing facts require review. [Provisions and proofs](legal-mapping.md#direct-suits-after-termination-of-labor-payment-order-proceedings)
+
+## Can a worker seeking CNY 8,000 in unpaid wages request advance execution?
+
+The worker may apply to the arbitral tribunal without providing security. If the parties’ rights and duties are clear and waiting would seriously affect the worker’s livelihood, the tribunal may grant or decline the request. If it grants the request, it refers the matter to a people’s court for enforcement. The CNY 8,000 figure alone cannot establish hardship. [Article 44 example](../../CnLaw/Semantics/LaborAdvanceExecution.lean)
+
+## Direct suits on wage IOUs also depend on the claims
+
+A worker who uses the employer's CNY 20,000 wage IOU as evidence and sues only for those arrears can go directly to court without prior labor arbitration. The court accepts the case as an ordinary civil dispute. If the worker also seeks confirmation of the employment relationship or pursues wages without relying on the IOU, [Article 15 of Labor Disputes Interpretation (I)](../../corpus/labor_dispute_interp1.md#L101) does not provide this route. Other grounds for acceptance require separate assessment.
 
 ## Labor Arbitration Finality Uses a Per-Item Cap
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)
 
+## When only some workers challenge a single award
+
+A, B and C receive the same arbitration award. Only A brings a lawful action in time. All other relevant filing periods have expired and the employer has not sued. The award has no legal effect for A but takes effect for B and C. The court must accept their applications for enforcement. Acceptance does not guarantee recovery. [Article 17 of Labor Dispute Interpretation (I)](../../CnLaw/Semantics/LaborAwardEffect.lean)
+
+## Can one project pay another project’s wage debt?
+
+Project A has CNY 200,000 in its dedicated wage account. If the proposed CNY 50,000 transfer would take protected funds to pay migrant workers for work on Project B, Article 33 bars the transfer unless another law provides otherwise. The balance alone does not establish which funds are protected. The same restriction covers wage deposits. [Scope and proof](legal-mapping.md#protection-of-project-wage-funds)
+
 ## Wage advances and first payment in construction projects
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
+
+## Ten years of combined work at height and underground in Shanghai
+
+Under Shanghai’s rule, 60 months working at height followed by 59 months underground total 119 months. Combining the periods leaves the worker one month short of the longer 120-month requirement for work at height. One more month underground satisfies the service condition. Other eligibility criteria require separate checks. [Provisions, proofs and scope](legal-mapping.md#combining-service-in-special-occupations-in-shanghai)
+
+## Who pays the medical insurance premium while unemployment benefits are being paid?
+
+Under [Article 48 of the Social Insurance Law (2018 amendment)](legal-mapping.md#employee-medical-insurance-during-receipt-of-unemployment-benefits), recipients of unemployment insurance benefits participate in basic medical insurance for employees and are entitled to benefits. For a monthly premium of RMB 400, the unemployment insurance fund pays RMB 400 and the individual pays zero. Zero personal premiums do not imply zero out-of-pocket medical expenses.
+
+## When do Shanghai resident pensions resume after a sentence ends?
+
+Under Part V, item (5) of Shanghai Notice No. 4 of 2024, payments stop for recipients serving a sentence, except those under community correction. Suppose the sentence ends in March. The recipient applies in person with the relevant documents in April and the agency clears resumption that month. Payments start in May, the month after application. [Rule and proofs](legal-mapping.md#suspension-and-resumption-of-shanghai-resident-pensions)
+
+## What moves when Shanghai credits former small-town pension periods?
+
+Insured people may apply once they reach pension age. Suppose the transfer has been completed on application. Eight years in the former small-town scheme and seven non-overlapping years in the resident scheme count as 15 years in the resident scheme. The former small-town pension pool transfers RMB 0. The total alone does not establish entitlement to benefits. [Shanghai Notice No. 4 of 2024, Part X(2) and model](legal-mapping.md#crediting-former-small-town-pension-periods-in-shanghais-resident-scheme)
 
 ## Shanghai enterprise employee transitional pensions
 

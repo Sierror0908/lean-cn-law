@@ -221,6 +221,20 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "work_injury_regulation_article_43",
+      "title_zh": "工伤保险条例（第四十三条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 4,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "income_tax_impl",
       "title_zh": "中华人民共和国个人所得税法实施条例",
       "norm_level": "adminRegulation",
@@ -424,6 +438,23 @@
       "open_texture_breakdown": {
         "reasonableScope": 2,
         "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "enterprise_annuity_fund",
+      "title_zh": "企业年金基金管理办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 88,
+      "paragraphs": 115,
+      "items": 133,
+      "open_texture_articles": 27,
+      "open_texture_breakdown": {
+        "discretionaryMay": 11,
+        "fairnessOrGoodFaith": 2,
+        "indeterminateStandard": 9,
+        "reasonableScope": 7
       },
       "parenthesis_issues": 0
     },
@@ -1329,6 +1360,18 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "work_injury_regulation_article_34",
+      "title_zh": "工伤保险条例（第三十四条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
       "id": "work_injury_regulation_article_35",
       "title_zh": "工伤保险条例（第三十五条节录）",
       "norm_level": "adminRegulation",
@@ -1431,18 +1474,89 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "personal_pension_measures",
+      "title_zh": "个人养老金实施办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 51,
+      "paragraphs": 65,
+      "items": 15,
+      "open_texture_articles": 16,
+      "open_texture_breakdown": {
+        "discretionaryMay": 9,
+        "indeterminateStandard": 2,
+        "reasonableScope": 6,
+        "fairnessOrGoodFaith": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_regulation_articles_39_41",
+      "title_zh": "工伤保险条例（第三十九条至第四十一条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 3,
+      "paragraphs": 5,
+      "items": 3,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_regulation_articles_26_28",
+      "title_zh": "工伤保险条例（第二十六条至第二十八条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 3,
+      "paragraphs": 3,
+      "items": 0,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_regulation_article_44",
+      "title_zh": "工伤保险条例（第四十四条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "shenzhen_wage_payment",
+      "title_zh": "深圳市员工工资支付条例（第九至十四条节录）",
+      "norm_level": "localRegulation",
+      "china_law_path": "",
+      "articles": 6,
+      "paragraphs": 10,
+      "items": 0,
+      "open_texture_articles": 3,
+      "open_texture_breakdown": {
+        "discretionaryMay": 3
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
+    "corpora_count": 98,
+    "articles": 4448,
     "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
-    "open_texture_articles": 1498,
+    "paragraphs": 6757,
+    "items": 2254,
+    "open_texture_articles": 1549,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1163,
-    "in_scope_resolved_refs": 1163,
+    "resolved_refs": 1170,
+    "in_scope_resolved_refs": 1170,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
