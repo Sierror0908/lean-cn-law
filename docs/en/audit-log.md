@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Special authority in civil litigation ([issue #1068](https://github.com/lean-cn-law/lean-cn-law/issues/1068))
+
+Checked Civil Procedure Law Articles 62 and 63 and SPC Interpretation Article 89. For every act, `settlement_only` and `settlement_and_counterclaim` characterize the two lists of grants. This rule check tracks notice duties separately and leaves the effect of missing notice open.

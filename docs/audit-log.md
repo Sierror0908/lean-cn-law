@@ -308,3 +308,7 @@
 ## 借调期间的工伤保险责任（[议题 #590](https://github.com/lean-cn-law/lean-cn-law/issues/590)）
 
 核对《工伤保险条例》第43条四款，锁定节录正文摘要。第3款模型分别核验借调期间、工伤事故伤害与单位间补偿约定，覆盖前提否定和待查分支。此项为规则核验，未新增缺陷或修法建议。
+
+## 民事诉讼特别授权（[议题 #1068](https://github.com/lean-cn-law/lean-cn-law/issues/1068)）
+
+核对民事诉讼法第 62、63 条与民诉法解释第 89 条。`settlement_only` 和 `settlement_and_counterclaim` 分别刻画两份清单对任意行为的授权范围。通知义务单独核验，未通知的效力不作推断。本项为规则核验。

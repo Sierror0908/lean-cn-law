@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can an agent settle on a bare grant of “full authority”?
+
+No. Under Civil Procedure Law Article 62 and SPC Interpretation Article 89, assume a duly filed written appointment and no later ratification. Specific authority to settle alone lets the agent settle but gives no power to counterclaim. Adding that power still gives no authority to appeal. This checks only the special authorization requirement.
+
+When authority changes or ends, Article 63 requires the party to inform the court in writing and the court to notify the opposing party.

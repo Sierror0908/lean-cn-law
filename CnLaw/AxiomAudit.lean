@@ -892,6 +892,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.proceedings_examples
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_bill_examples
 
+-- Civil Procedure Law arts. 62–63 and SPC Interpretation art. 89.
+#print axioms CnLaw.Semantics.CivilLitigationAuthority.blanket_denies_all
+#print axioms CnLaw.Semantics.CivilLitigationAuthority.newly_authorized_iff
+#print axioms CnLaw.Semantics.CivilLitigationAuthority.grant_one
+#print axioms CnLaw.Semantics.CivilLitigationAuthority.other_unchanged
+#print axioms CnLaw.Semantics.CivilLitigationAuthority.settlement_only
+#print axioms CnLaw.Semantics.CivilLitigationAuthority.settlement_and_counterclaim
+#print axioms CnLaw.Semantics.CivilLitigationAuthority.party_duty_iff
+#print axioms CnLaw.Semantics.CivilLitigationAuthority.court_duty_iff
+#print axioms CnLaw.Semantics.CivilLitigationAuthority.complete_iff
+
 #print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.employer_none_iff
 #print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.employer_ordinary_iff
 #print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.employer_approved_iff
