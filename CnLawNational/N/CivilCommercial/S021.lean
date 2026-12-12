@@ -6,7 +6,7 @@ import CnLawNational.S.CivilCommercial.S021
 /-!
 # CnLawNational.N.CivilCommercial.S021 — 中华人民共和国农民专业合作社法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：112 款规范节点，共 136 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：113 款规范节点，共 137 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.CivilCommercial.S021
@@ -124,25 +124,26 @@ def i_108 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S021.s_70, "1", some 0
 def i_109 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S021.s_71, "1", some 0⟩, [⟨.penalty, "连续两年未从事经营活动的农民专业合作社", "吊销其营业执照", ["连续两年未从事经营活动"], [], "连续两年", "", "", [], "农民专业合作社连续两年未从事经营活动的，吊销其营业执照。"⟩], true⟩
 def i_110 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S021.s_72, "1", some 0⟩, [⟨.penalty, "在依法向有关主管部门提供的财务报告等材料中作虚假记载或者隐瞒重要事实的农民专业合作社", "依法追究法律责任", ["在财务报告等材料中作虚假记载或者隐瞒重要事实"], [], "", "", "", [], "农民专业合作社在依法向有关主管部门提供的财务报告等材料中，作虚假记载或者隐瞒重要事实的，依法追究法律责任。"⟩], true⟩
 def i_111 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S021.s_73, "1", some 0⟩, [⟨.purpose, "国有农场、林场、牧场、渔场等企业中实行承包租赁经营、从事农业生产经营或者服务的职工", "兴办农民专业合作社适用本法", ["国有农场、林场、牧场、渔场等企业中实行承包租赁经营、从事农业生产经营或者服务"], [], "", "", "农民专业合作社的设立与运行", [], "国有农场、林场、牧场、渔场等企业中实行承包租赁经营、从事农业生产经营或者服务的职工，兴办农民专业合作社适用本法。"⟩], true⟩
+def i_112 : Item := ⟨⟨CnLawNational.S.CivilCommercial.S021.s_74, "1", some 0⟩, [⟨.effect, "本法", "自2018年7月1日起施行", [], [], "2018年7月1日", "", "", [], "本法自2018年7月1日起施行。"⟩], true⟩
 
 def items_chunk_0 : List Item :=
   [i_0, i_1, i_2, i_3, i_4, i_5, i_6, i_7, i_8, i_9, i_10, i_11, i_12, i_13, i_14, i_15, i_16, i_17, i_18, i_19, i_20, i_21, i_22, i_23, i_24, i_25, i_26, i_27, i_28, i_29, i_30, i_31, i_32, i_33, i_34, i_35, i_36, i_37, i_38, i_39, i_40, i_41, i_42, i_43, i_44, i_45, i_46, i_47, i_48, i_49, i_50, i_51, i_52, i_53, i_54, i_55, i_56, i_57, i_58, i_59, i_60, i_61, i_62, i_63]
 
 def items_chunk_1 : List Item :=
-  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106, i_107, i_108, i_109, i_110, i_111]
+  [i_64, i_65, i_66, i_67, i_68, i_69, i_70, i_71, i_72, i_73, i_74, i_75, i_76, i_77, i_78, i_79, i_80, i_81, i_82, i_83, i_84, i_85, i_86, i_87, i_88, i_89, i_90, i_91, i_92, i_93, i_94, i_95, i_96, i_97, i_98, i_99, i_100, i_101, i_102, i_103, i_104, i_105, i_106, i_107, i_108, i_109, i_110, i_111, i_112]
 
 def items : List Item := items_chunk_0 ++ items_chunk_1
 
-theorem item_count : items.length = 112 := by
+theorem item_count : items.length = 113 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
-  have h1 : items_chunk_1.length = 48 := by decide
+  have h1 : items_chunk_1.length = 49 := by decide
   simp only [List.length_append, h0, h1]
 
-theorem norm_count : normCount items = 136 := by
+theorem norm_count : normCount items = 137 := by
   unfold items
   have h0 : normCount items_chunk_0 = 71 := by decide
-  have h1 : normCount items_chunk_1 = 65 := by decide
+  have h1 : normCount items_chunk_1 = 66 := by decide
   simp only [normCount_append, h0, h1]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by
