@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Electronic service and proof of non-receipt
+
+`CnLaw.Semantics.ElectronicService` covers domestic service of civil process under [Online Litigation Rules](https://www.court.gov.cn/zixun/xiangqing/309551.html) (Fa Shi [2021] No. 12, effective 1 August 2021), Arts. 29–31, and [Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) (2023 amendment effective 1 January 2024), Art. 90. National module S003 already records Art. 90. The Rules were checked directly against the SPC text.
+
+`permits_iff` checks a ground for finding consent, the court’s finding and a method capable of confirming receipt. Grounds include express consent, a pre-litigation agreement or undertaking, voluntarily giving an address for service in a complaint, appeal, application or defence, or accepting completed electronic service by acknowledging receipt, participating in proceedings or similar conduct without express objection. The last ground requires independent findings, including the absence of express objection. Confirmation by phone, platform or offline means and disclosures under Art. 30 are checked externally. Address confirmation alone cannot establish consent.
+
+`basis` uses system arrival for a voluntarily supplied or confirmed address. For an address only verified as belonging to the recipient, acknowledgement or a corresponding procedural act based on the content establishes service directly. A system read report or other sufficient evidence of receipt alone supports a presumption. System error, non-use of the address by the recipient, reading by another person or similar circumstances defeat that presumption when they establish non-receipt. `rebuttal_changes_iff` proves the boundary holding other facts fixed. Courts must first resolve conflicting evidence. A result of `none` means this route lacks support.
+
+`day_iff` separates the basis for service from the date of arrival in the designated system and leaves missing dates open. Under the [SPC Interpretation](https://www.court.gov.cn/zixun/xiangqing/353651.html) (2022 amendment effective 10 April 2022), Arts. 135–136, external checks use the court system’s successful transmission date unless the recipient proves a different arrival date, and cover the address confirmation form. Art. 31 para. 4 uses the first completed effective service. For identical content, `earliest` compares days once all effective channels have known dates, without ordering times within a day. Full logging, an electronic certificate with the effect of a return of service, and paper copies of judgments, rulings and mediation statements on request are separate obligations.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

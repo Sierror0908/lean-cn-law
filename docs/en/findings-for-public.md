@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does a read report establish electronic service?
+
+Assume the court has found consent and the method can confirm receipt. On day 1 the document reaches an address verified as the recipient’s but neither voluntarily supplied nor confirmed by that person. Arrival alone is insufficient. On day 2 a system read report alone supports a presumption of service. Proof that the report was erroneous and the recipient did not receive the content defeats that presumption. If the recipient voluntarily supplied the address and arrival on day 1 remains established, service took place on day 1. A false read report and an erroneous arrival record are distinct issues.
+
+Under Arts. 29–31 of the Online Litigation Rules and Art. 90 of the Civil Procedure Law, acknowledgement or a corresponding procedural act based on the content can independently support service. The example illustrates an evidentiary boundary without identifying a legislative defect.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

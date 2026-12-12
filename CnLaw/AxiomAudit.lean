@@ -3379,3 +3379,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Electronic service of civil process (CPL Art. 90, Online Litigation Rules Arts. 29–31).
+#print axioms CnLaw.Semantics.ElectronicService.permits_iff
+#print axioms CnLaw.Semantics.ElectronicService.blocked
+#print axioms CnLaw.Semantics.ElectronicService.unverified
+#print axioms CnLaw.Semantics.ElectronicService.supplied_or_confirmed
+#print axioms CnLaw.Semantics.ElectronicService.direct_iff
+#print axioms CnLaw.Semantics.ElectronicService.presumed_iff
+#print axioms CnLaw.Semantics.ElectronicService.insufficient_iff
+#print axioms CnLaw.Semantics.ElectronicService.rebuttal_changes_iff
+#print axioms CnLaw.Semantics.ElectronicService.day_iff
+#print axioms CnLaw.Semantics.ElectronicService.earliest_iff
+#print axioms CnLaw.Semantics.ElectronicService.earliest_none_iff
+#print axioms CnLaw.Semantics.ElectronicService.read_only_iff
+#print axioms CnLaw.Semantics.ElectronicService.day_one_false_read
