@@ -9,8 +9,8 @@ namespace CnLaw.Semantics.AutomatedDecision
 open CnLawNational.N.Economic.S064
 
 theorem source_locations :
-    i_34.loc.sec.articleNo = 24 ∧ i_34.loc.path = "2" ∧ i_34.loc.inForce = true ∧
-    i_35.loc.sec.articleNo = 24 ∧ i_35.loc.path = "3" ∧ i_35.loc.inForce = true := by
+    (items.any fun it => it.loc.sec.articleNo == 24 && it.loc.path == "2" && it.loc.inForce) = true ∧
+    (items.any fun it => it.loc.sec.articleNo == 24 && it.loc.path == "3" && it.loc.inForce) = true := by
   decide
 
 /-- 每次只检查一项活动，独立渠道分别检查。各触发事实均限于通过自动化决策向个人实施的相应活动。 -/
