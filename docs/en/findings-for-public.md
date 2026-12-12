@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Do two letters titled “Liquidity Support” both make the signer a co-debtor?
+
+A clearly undertakes to share the debtor’s obligation. This is debt accession. Unless the creditor expressly refuses within a reasonable time, the creditor may hold A jointly and severally liable with the debtor to the extent A undertook. For B, interpretation leaves only two alternatives, suretyship and debt accession, with no way to choose between them. B’s undertaking is treated as suretyship. Its form is a separate question. An absent or unclear term on form leads to general suretyship.
+
+If another letter falls outside the first three paragraphs, the court will reject claims based on that letter for surety liability or joint and several liability. Claims for agreed performance or corresponding civil liability remain open for separate consideration.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

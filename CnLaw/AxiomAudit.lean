@@ -2405,6 +2405,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.SuretyshipContract.art690_max_amount_never_exceeds_cap
 #print axioms CnLaw.Semantics.SuretyshipContract.art699_701_702_defenses_and_cosurety_concrete
 
+-- 担保制度解释第36条
+#print axioms CnLaw.Semantics.CreditSupport.unique_route
+#print axioms CnLaw.Semantics.CreditSupport.title_independent
+#print axioms CnLaw.Semantics.CreditSupport.jointDebtClaim_iff
+#print axioms CnLaw.Semantics.CreditSupport.suretyClaim_iff
+#print axioms CnLaw.Semantics.CreditSupport.ambiguity
+#print axioms CnLaw.Semantics.CreditSupport.residual_iff
+#print axioms CnLaw.Semantics.CreditSupport.residual_claims
+#print axioms CnLaw.Semantics.CreditSupport.liquidity_support
+
 -- 《民法典》第 1077 条离婚冷静期全 Option 日期状态机与双 30 日双向边界（结合第 201 条第 1 款）
 #print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_all_none_no_application
 #print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_phase1_30day_withdrawal_cliff_concrete

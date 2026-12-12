@@ -789,6 +789,9 @@ def main : IO Unit := do
   IO.println "《民法典》第686-702条保证方式推定、保证期间180日断崖与主合同变动"
   IO.println s!"    - 第686条无约定/约定不明默认方式: {repr (CnLaw.Semantics.SuretyshipContract.resolveGuaranteeMode .noneOrUnclear)}"
   IO.println s!"    - 解释第32条「直至本息还清为止」第280日 vs 第281日: {repr (CnLaw.Semantics.SuretyshipContract.evaluateGuaranteePeriod .general (some 100) .untilPaidOff (some 280) none (some 350))} vs {repr (CnLaw.Semantics.SuretyshipContract.evaluateGuaranteePeriod .general (some 100) .untilPaidOff (some 281) none (some 350))}"
+  let sharedDebt : CnLaw.Semantics.CreditSupport.Document := ⟨"流动性支持", false, true⟩
+  let ambiguous := { sharedDebt with suretyPossible := true }
+  IO.println s!"    - 解释第36条同名流动性支持（共同负债／仅两者难辨） {repr (CnLaw.Semantics.CreditSupport.classify sharedDebt)} / {repr (CnLaw.Semantics.CreditSupport.classify ambiguous)}"
   IO.println "《民法典》第1077条离婚冷静期全Option日期模型与双30日双向边界（依第201条第1款次日起算）"
   IO.println s!"    - 第100日受理、第100日 vs 第101日 vs 第130日 vs 第131日单方撤回有效: {CnLaw.Semantics.DivorceCoolingOff.isValidUnilateralWithdrawal 100 (some 100)} / {CnLaw.Semantics.DivorceCoolingOff.isValidUnilateralWithdrawal 100 (some 101)} / {CnLaw.Semantics.DivorceCoolingOff.isValidUnilateralWithdrawal 100 (some 130)} / {CnLaw.Semantics.DivorceCoolingOff.isValidUnilateralWithdrawal 100 (some 131)}"
   IO.println s!"    - 第二段第160日 vs 第161日领证申请状态: {repr (CnLaw.Semantics.DivorceCoolingOff.evaluateDivorceCoolingOff ⟨some 100, none, some 160, true, 160⟩)} vs {repr (CnLaw.Semantics.DivorceCoolingOff.evaluateDivorceCoolingOff ⟨some 100, none, none, true, 161⟩)}"
