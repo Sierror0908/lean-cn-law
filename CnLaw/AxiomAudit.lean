@@ -3379,3 +3379,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 刑法第53条、刑诉法解释第523、524条
+#print axioms CnLaw.Semantics.CriminalFine.review_duties
+#print axioms CnLaw.Semantics.CriminalFine.timely_iff
+#print axioms CnLaw.Semantics.CriminalFine.due_positive_iff
+#print axioms CnLaw.Semantics.CriminalFine.expired_accounting
+#print axioms CnLaw.Semantics.CriminalFine.extension_preserves_debt
+#print axioms CnLaw.Semantics.CriminalFine.credit_exact
+#print axioms CnLaw.Semantics.CriminalFine.no_acceleration
+#print axioms CnLaw.Semantics.CriminalFine.collect_exact
+#print axioms CnLaw.Semantics.CriminalFine.collect_conservation
+#print axioms CnLaw.Semantics.CriminalFine.compel_iff
+#print axioms CnLaw.Semantics.CriminalFine.follow_up
+#print axioms CnLaw.Semantics.CriminalFine.no_arrears_iff
+#print axioms CnLaw.Semantics.CriminalFine.completion_and_application

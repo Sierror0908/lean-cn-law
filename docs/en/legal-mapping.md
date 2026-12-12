@@ -2272,3 +2272,13 @@ Corpus source: `corpus/civil_code_contracts.md` (Art. 591; actual location line 
 | Art. 591(2): reasonable mitigation costs borne by the breaching party, `Option Nat` fallback, and breacher-burden conservation | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **Scope boundaries:** The determination of what counts as appropriate measures, the proof and finding of causation between the omission and the expansion, the factual fixing of loss and expansion amounts, and the reasonableness and amount of mitigation costs remain external factual determinations not modeled here. Division of labor with the same-batch `UnforeseeableDamagesCap` (Art. 584 foreseeability cap): Art. 584 sets the ceiling of the breaching party's liability, and this module performs the mitigation split within that ceiling; the two are sequential and do not overlap. Division of labor with the existing `ContractTermination` (Arts. 563-566): termination-right formation and consequences are modeled elsewhere, while this module presupposes that a breach has occurred and does not model termination. Art. 592 (both parties in breach / victim fault) is likewise outside this module. Amounts are in fen; dates are natural-day ordinals; Art. 591 contains no period rule, the period convention follows `CivilTimeLimits.lean` (Art. 201 next-day start, closed interval), and the Arts. 200-204 end-day rules are parameterized there as a `Calendar` input with no overlap here.
+
+## Fine instalments and hardship relief
+
+[Model](../../CnLaw/Semantics/CriminalFine.lean) · [Sources and input boundaries](criminal-fine.md)
+
+| Provisions | Scope | Theorems |
+|---|---|---|
+| Criminal Law Art. 53(1), Criminal Procedure Law Interpretation Art. 523(1) | Maturity and compulsory collection, grouped by enforcement stage | `due_positive_iff`, `expired_accounting`, `no_acceleration`, `compel_iff`, `no_arrears_iff` |
+| Same provisions | Residual debt, completion of the principal sentence and cumulative recovery cap | `follow_up`, `collect_exact`, `collect_conservation`, `completion_and_application` |
+| Criminal Law Art. 53(2), Criminal Procedure Law Interpretation Art. 524 | Evidence, ruling within one month of receipt, effects of extension and remission | `review_duties`, `timely_iff`, `extension_preserves_debt`, `credit_exact` |

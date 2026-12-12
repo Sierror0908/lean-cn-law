@@ -155,6 +155,7 @@ import CnLaw.Semantics.CreditorRevocation
 import CnLaw.Semantics.CreditorSubrogation
 import CnLaw.Semantics.CriminalApplicability
 import CnLaw.Semantics.CriminalCommutationParole
+import CnLaw.Semantics.CriminalFine
 import CnLaw.Semantics.CriminalLaw
 import CnLaw.Semantics.CriminalPenaltyCombination
 import CnLaw.Semantics.CriminalSentenceMerge
