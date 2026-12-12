@@ -1675,6 +1675,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.OwnersBallots.paper_majority_conflict
 #print axioms CnLaw.Semantics.OwnersBallots.renewal_decisions
 
+-- Civil Code Arts. 282–283 and condominium ownership interpretation Art. 14(2)
+#print axioms CnLaw.Semantics.CommonIncome.net_income_iff
+#print axioms CnLaw.Semantics.CommonIncome.net_review_iff
+#print axioms CnLaw.Semantics.CommonIncome.cost_boundaries
+#print axioms CnLaw.Semantics.CommonIncome.allocation_iff
+#print axioms CnLaw.Semantics.CommonIncome.agreed_allocation
+#print axioms CnLaw.Semantics.CommonIncome.area_fallback
+#print axioms CnLaw.Semantics.CommonIncome.pending_blocks
+#print axioms CnLaw.Semantics.CommonIncome.invalid_inputs_block
+#print axioms CnLaw.Semantics.CommonIncome.full_allocation_boundary
+#print axioms CnLaw.Semantics.CommonIncome.conservation
+#print axioms CnLaw.Semantics.CommonIncome.use_claim_iff
+#print axioms CnLaw.Semantics.CommonIncome.unassessed_cost_claim
+#print axioms CnLaw.Semantics.CommonIncome.elevator_example
+#print axioms CnLaw.Semantics.CommonIncome.one_fen_example
+
 -- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
@@ -6872,3 +6888,95 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ComprehensiveIncomeReconciliation.reconciliation_missing_due_or_prepaid_none
 #print axioms CnLaw.Semantics.ComprehensiveIncomeReconciliation.art11_art12_window_concrete
 #print axioms CnLaw.Semantics.ComprehensiveIncomeReconciliation.art11_art12_settlement_concrete
+
+-- 《个人所得税法》十项免征清单与减征授权备案守恒（第 4、5 条）
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_ten_exempt_items_conserved
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_exempt_item_number_injective
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_only_tenth_item_requires_npc_filing
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_provincial_grounds_authorization
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_state_council_ground_authorization
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_exempt_overrides_reduction
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_exempt_zero_tax
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_missing_rate_pending
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_missing_term_pending
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_outside_term_standard_tax
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_invalid_rate_over_10000_pending
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_reduction_conserved
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_reduction_cross_mul_bound
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_zero_rate_no_reduction
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_full_rate_zero_payable
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art4_art5_exempt_and_filing_concrete
+#print axioms CnLaw.Semantics.IndividualIncomeTaxExempt.art5_reduction_calculation_concrete
+
+-- 《民法典》婚姻家庭编离婚家务劳动经济补偿要件、两段路径与资产守恒（第 1088 条）
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_enumerated_duty_partition_conserved
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_each_duty_establishes_right
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_right_iff
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_not_divorcing_no_right
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_no_extra_duty_no_right
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_unrequested_no_duty
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_no_duty_path_and_none
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_agreement_precedence_path
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_agreement_fixes_amount
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_court_fallback_path
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_unfixed_court_preserves_none
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_court_fixes_amount
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_paid_le_obligor_assets
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_both_parties_assets_conserved
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_transfer_symmetry
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_prerequisites_concrete
+#print axioms CnLaw.Semantics.DivorceEconomicCompensation.art1088_agreement_court_conservation_concrete
+
+-- 《民法典》第 1087 条离婚时夫妻共同财产协议优先、裁判照顾原则与总额守恒
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_total_none_undetermined
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_agreement_missing_shares_undetermined
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_judgment_missing_shares_undetermined
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_agreement_priority_over_care_tilt
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_agreement_conserved
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_judgment_conserved
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_any_approved_conserved
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_mismatch_sum_rejected
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_land_right_unprotected_rejected
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_care_tilt_favoring_A_requires_more
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_care_tilt_favoring_B_requires_more
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_care_score_bounded
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_care_tilt_antireflexive
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_single_care_factor_grants_advantage
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_agreement_and_conservation_concrete
+#print axioms CnLaw.Semantics.DivorcePropertyDivision.art1087_court_tilt_and_land_right_concrete
+
+-- 《婚姻家庭编解释（一）》第 58 条子女请求增加抚养费三类法定情形、负担能力前提与增额守恒
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ability_none_undetermined
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_original_none_undetermined
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_requested_none_undetermined
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_lacks_ability_not_supported
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_non_increase_rejected
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground1_sufficient
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground2_sufficient
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground3_sufficient
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_no_ground_not_supported
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_supported_implies_ability_and_increase
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_increase_delta_conserved
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_living_shortfall_conserved
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_illness_flag_false_blocks_ground2
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground1_exact_equality_insufficient
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ground1_and_ground2_concrete
+#print axioms CnLaw.Semantics.CustodySupportModification.art58_ability_ground3_and_none_concrete
+
+-- 《民法典》第 1086 条与《婚姻家庭编解释（一）》第 65–68 条探望权单独起诉、中止恢复与执行对象禁区
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art65_unaddressed_effective_admissible
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art65_addressed_not_reopened
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art65_unknown_addressed_undetermined
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art67_standing_iff
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art67_non_statutory_applicant_rejected
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art66_requires_consultation
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art1086_harmful_none_undetermined
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art1086_suspend_when_harmful
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art1086_keep_active_when_not_harmful
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art66_restore_requires_party_request
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art66_restore_cause_none_undetermined
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art1086_art66_restore_when_cause_ended
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art1086_art66_suspend_restore_roundtrip
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art68_never_enforce_child_or_act
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art65_art67_art1086_suspension_concrete
+#print axioms CnLaw.Semantics.VisitationRightEnforcement.art66_art68_restoration_and_enforcement_concrete

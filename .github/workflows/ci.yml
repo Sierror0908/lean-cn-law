@@ -25,9 +25,14 @@ jobs:
           python-version: "3.12"
 
       - name: Check module imports and isolated dashboard generation
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: python3 scripts/sync_registry.py --check-topic ${BASE_SHA:+--base "$BASE_SHA"}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            # The event base can differ from the merge commit's first parent in a shallow checkout.
+            base_sha=$(git rev-parse --verify HEAD^1)
+            python3 scripts/sync_registry.py --check-topic --base "$base_sha"
+          else
+            python3 scripts/sync_registry.py --check-topic
+          fi
 
       - name: Regenerate Lean skeleton, reports and bilingual site
         id: regenerate
