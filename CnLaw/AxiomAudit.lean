@@ -3379,3 +3379,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Insurance Law, Article 21
+#print axioms CnLaw.Semantics.InsuranceNotice.positive_iff
+#print axioms CnLaw.Semantics.InsuranceNotice.qualifying_exact
+#print axioms CnLaw.Semantics.InsuranceNotice.ordinary_zero
+#print axioms CnLaw.Semantics.InsuranceNotice.other_knowledge_zero
+#print axioms CnLaw.Semantics.InsuranceNotice.cap_le_caused
+#print axioms CnLaw.Semantics.InsuranceNotice.no_causal_amount_zero
+#print axioms CnLaw.Semantics.InsuranceNotice.cap_le_total
+#print axioms CnLaw.Semantics.InsuranceNotice.protected_remainder
+#print axioms CnLaw.Semantics.InsuranceNotice.full_iff
+#print axioms CnLaw.Semantics.InsuranceNotice.examples

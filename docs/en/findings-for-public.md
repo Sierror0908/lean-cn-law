@@ -1055,6 +1055,10 @@ A transfer-chamber assembly was damaged during a move in Shanghai. The owner and
 
 In a separate example, two insurers cover the same property, interest and event. The insurance value is RMB 1 million. The complete roster shows effective cover of RMB 800,000 and RMB 400,000. With an assessed total indemnity of RMB 600,000 and no other allocation agreement, the shares are RMB 400,000 and RMB 200,000. If a third insurer might cover the risk, the known RMB 1.2 million already establishes strict excess, but the final denominator and shares must wait for the full roster. The insurance value caps the combined indemnity even if a different split was agreed. Each policy’s effective cover must be established under Article 55 and any other applicable rules. Marine insurance requires separate assessment. [Insurance Law Article 56](../../corpus/insurance_law_2015_article_56.md) · [Model and examples](../../CnLaw/Semantics/DoubleInsurance.lean)
 
+## How much of a claim can an insurer deny for late notice?
+
+Assume all other payment conditions are met. The insured learns of the event but reports it late through gross negligence. Of a RMB 100,000 claim, RMB 80,000 can be established and only RMB 20,000 remains unascertainable because of the delay. If the insurer neither knew nor should have known of the event in time through other channels, [Article 21 of the Insurance Law (2015 amendment)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html) limits relief to RMB 20,000. Relief falls to zero if a third party informed the insurer in time, if the insurer should have known in time through other channels, or if the delay involved only ordinary negligence. This limit alone does not determine the final payment. [Model and examples](../../CnLaw/Semantics/InsuranceNotice.lean)
+
 ## Initial Stage III verification
 
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)

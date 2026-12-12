@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Limits on relief for late notice of an insured event
+
+The independent read-only review for [Issue #1043](https://github.com/lean-cn-law/lean-cn-law/issues/1043) checked the duty to notify, the amount unascertainable due to delay and the exceptions for timely actual or constructive knowledge through other channels against Article 21 of the Insurance Law (2015 amendment). It also checked the audit entries for all ten theorems and the examples in both languages. The review found no substantive issues. This work verifies rule boundaries and adds no defect classification.
