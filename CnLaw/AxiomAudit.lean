@@ -3000,3 +3000,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Administrative reconsideration, summary procedure and staffing.
+#print axioms CnLaw.Semantics.ReconsiderationSummary.eligible_iff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.consent_route
+#print axioms CnLaw.Semantics.ReconsiderationSummary.outside_iff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.check_iff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.zero_rejected
+#print axioms CnLaw.Semantics.ReconsiderationSummary.ordinary_iff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.single_iff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.conversion_iff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.restaff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.amount_only_iff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.amount_boundaries
+#print axioms CnLaw.Semantics.ReconsiderationSummary.conversion_witness
+#print axioms CnLaw.Semantics.ReconsiderationSummary.written_iff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.late_iff
+#print axioms CnLaw.Semantics.ReconsiderationSummary.decision_cutoff
