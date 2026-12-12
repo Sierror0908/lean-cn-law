@@ -3379,3 +3379,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+#print axioms CnLaw.Semantics.AdministrativeRemaking.outside_iff
+#print axioms CnLaw.Semantics.AdministrativeRemaking.procedure_iff
+#print axioms CnLaw.Semantics.AdministrativeRemaking.changed_iff
+#print axioms CnLaw.Semantics.AdministrativeRemaking.remedy_iff
+#print axioms CnLaw.Semantics.AdministrativeRemaking.no_repetition_iff
+#print axioms CnLaw.Semantics.AdministrativeRemaking.result_invariant
+#print axioms CnLaw.Semantics.AdministrativeRemaking.either_change_excludes
+#print axioms CnLaw.Semantics.AdministrativeRemaking.renumber_invariant
+#print axioms CnLaw.Semantics.AdministrativeRemaking.fine_pair
