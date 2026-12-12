@@ -20,7 +20,7 @@ BLOCKS = {"article", "blockquote", "br", "div", "h1", "h2", "h3", "h4", "h5",
           "h6", "li", "p", "section", "td", "th"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
         "param", "source", "track", "wbr"}
-IGNORED = {"script", "style", "noscript"}
+IGNORED = {"script", "style", "noscript", "template"}
 NUMERAL = r"[零〇一二三四五六七八九十百千万两0-9]+"
 ARTICLE = re.compile(rf"^(第{NUMERAL}条(?:之{NUMERAL})?)\s*")
 HEADING = re.compile(r"^(?:附则|[一二三四五六七八九十]+[、．.]\s*[^。；]{1,36}|第[一二三四五六七八九十]+[章节编]\s*[^。；]{0,36})$")
@@ -52,8 +52,10 @@ class _BodyParser(HTMLParser):
         if not sep or kind not in ("class", "id") or not key:
             raise ValueError(f"Unsupported body selector: {selector!r}")
         self.kind, self.key = kind, key
-        self.capture: list[str] = []
         self.matches = 0
+        # HTMLParser reports markup inside template and noscript. Track those
+        # subtrees even before entering a body, separately from its open tags.
+        self.ignored: list[str] = []
         self.stack: list[str] = []
         self.lines: list[str] = []
         self.current: list[str] = []
@@ -67,14 +69,19 @@ class _BodyParser(HTMLParser):
         self.current.clear()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if not self.capture:
-            values = (dict(attrs).get(self.kind) or "").split()
-            if self.key in values and tag not in VOID:
-                self.matches += 1
-                self.capture.append(tag)
-                self.stack = [tag]
+        if tag in IGNORED:
+            self.ignored.append(tag)
             return
-        if tag in BLOCKS and not any(t in IGNORED for t in self.stack):
+        if self.ignored:
+            return
+        value = dict(attrs).get(self.kind) or ""
+        matches = self.key in value.split() if self.kind == "class" else self.key == value
+        if matches and tag not in VOID:
+            # A second matching container is ambiguous even inside the first.
+            self.matches += 1
+        elif not self.stack:
+            return
+        if tag in BLOCKS:
             self._flush()
         if tag not in VOID:
             self.stack.append(tag)
@@ -85,18 +92,21 @@ class _BodyParser(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag: str) -> None:
-        if not self.capture or tag not in self.stack:
+        if self.ignored:
+            if tag == self.ignored[-1]:
+                self.ignored.pop()
             return
-        if tag in BLOCKS and not any(t in IGNORED for t in self.stack):
+        if tag not in self.stack:
+            return
+        if tag in BLOCKS:
             self._flush()
         while self.stack.pop() != tag:
             pass
         if not self.stack:
             self._flush()
-            self.capture.clear()
 
     def handle_data(self, data: str) -> None:
-        if self.capture and not any(t in IGNORED for t in self.stack):
+        if self.stack and not self.ignored:
             self.current.append(data)
 
     def close(self) -> None:
@@ -111,7 +121,7 @@ def official_paragraphs(raw: str, selector: str | None = None) -> list[str]:
         parser.feed(raw)
         parser.close()
         if parser.matches == 1 and parser.lines:
-            if parser.capture:
+            if parser.stack:
                 raise ValueError(f"Unclosed body selector: {candidate}")
             return parser.lines
         if parser.matches > 1:
