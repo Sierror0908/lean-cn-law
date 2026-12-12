@@ -3379,3 +3379,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 刑诉法解释第393、394、400条
+#print axioms CnLaw.Semantics.CriminalAppealHearing.material_iff
+#print axioms CnLaw.Semantics.CriminalAppealHearing.outside_iff
+#print axioms CnLaw.Semantics.CriminalAppealHearing.permission_iff
+#print axioms CnLaw.Semantics.CriminalAppealHearing.mandatory_iff
+#print axioms CnLaw.Semantics.CriminalAppealHearing.unresolved_iff
+#print axioms CnLaw.Semantics.CriminalAppealHearing.coDefendantAppeal
+#print axioms CnLaw.Semantics.CriminalAppealHearing.duty_iff
+#print axioms CnLaw.Semantics.CriminalAppealHearing.plan_iff
+#print axioms CnLaw.Semantics.CriminalAppealHearing.allOmissions

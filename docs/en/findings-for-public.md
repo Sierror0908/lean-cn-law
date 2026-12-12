@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## When may a criminal appellate court proceed without a hearing?
+
+A receives a death sentence and does not appeal. Only co-defendant B appeals. Even without any objection to facts or evidence, the appellate court must hold a hearing. If the court finds on review that the original judgment rests on unclear facts and insufficient evidence and that remand for retrial is necessary, it may dispense with the hearing. The ground alone does not suffice.
+
+Under Articles 393, 394 and 400 of the 2021 Interpretation (Fa Shi [2021] No. 1), when a hearing is lawfully omitted, the court must still question the defendant and hear the views of other parties, defenders and litigation agents. Every panel member must read the file. Written review opinions are required when necessary.

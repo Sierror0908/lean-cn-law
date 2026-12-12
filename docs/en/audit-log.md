@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Criminal appeals and hearings ([#1148](https://github.com/lean-cn-law/lean-cn-law/issues/1148))
+
+Checked Articles 393, 394, 400 and the commencement clause in Article 655 of Fa Shi [2021] No. 1. Nine audited theorems cover hearing decisions, co-defendant appeals and duties when a hearing is lawfully omitted. No defect is alleged.

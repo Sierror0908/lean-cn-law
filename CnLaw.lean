@@ -153,6 +153,7 @@ import CnLaw.Semantics.ContractTermination
 import CnLaw.Semantics.CorpusPosition
 import CnLaw.Semantics.CreditorRevocation
 import CnLaw.Semantics.CreditorSubrogation
+import CnLaw.Semantics.CriminalAppealHearing
 import CnLaw.Semantics.CriminalApplicability
 import CnLaw.Semantics.CriminalCommutationParole
 import CnLaw.Semantics.CriminalLaw
