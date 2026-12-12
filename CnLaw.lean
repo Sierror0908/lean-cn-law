@@ -224,6 +224,7 @@ import CnLaw.Semantics.Legislation.RecordReview
 import CnLaw.Semantics.Legislation.Rules
 import CnLaw.Semantics.Legislation.StatutoryInterpretation
 import CnLaw.Semantics.Legislation.Supervision
+import CnLaw.Semantics.LienReturn
 import CnLaw.Semantics.LiquidatedDamagesAdjustment
 import CnLaw.Semantics.LostPropertyAcquisition
 import CnLaw.Semantics.MedicalLeave

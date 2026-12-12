@@ -1352,3 +1352,12 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can a repair shop keep a third party’s car for an old bill?
+
+Repair shop A and customer B are enterprises. B brings C’s car to A for repair. Assume lawful possession, an unpaid debt already due, no statutory or contractual bar to retention and an indivisible car.
+
+- For the current repair bill, A may retain the car and claim priority. The court denies C’s request for return based on ownership alone.
+- Suppose only an earlier bill remains unpaid and the earlier contract gives rise to a separate legal relationship. The court supports C’s request even if the claim arose in ongoing business. If it arose outside ongoing business, B may also seek return on that ground.
+
+Counting contracts cannot establish whether the legal relationship is the same. This boundary follows from Civil Code Arts. 447–450 and Art. 62 of the security interpretation. No legislative defect is asserted.

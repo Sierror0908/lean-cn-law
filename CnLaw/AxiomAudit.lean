@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Code arts. 447–450 and Security Interpretation art. 62
+#print axioms CnLaw.Semantics.LienReturn.excluded
+#print axioms CnLaw.Semantics.LienReturn.priority_iff
+#print axioms CnLaw.Semantics.LienReturn.divisible_scope
+#print axioms CnLaw.Semantics.LienReturn.debtor_return_iff
+#print axioms CnLaw.Semantics.LienReturn.owner_return_iff
+#print axioms CnLaw.Semantics.LienReturn.third_party_switch
+#print axioms CnLaw.Semantics.LienReturn.same_relation_third_party
+#print axioms CnLaw.Semantics.LienReturn.noncommercial_cross_relation
+#print axioms CnLaw.Semantics.LienReturn.return_blocks_priority
+#print axioms CnLaw.Semantics.LienReturn.debtor_owned_cross_relation
+#print axioms CnLaw.Semantics.LienReturn.repair_example
