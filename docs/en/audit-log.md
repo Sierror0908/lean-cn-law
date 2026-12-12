@@ -606,3 +606,91 @@ Checked Articles 1, 14, 26 and 27 of SPC Fa Shi [2025] No. 4 for both sources of
 ## Settlement after termination of prepaid contracts ([issue #1135](https://github.com/lean-cn-law/lean-cn-law/issues/1135))
 
 Under SPC Fa Shi [2025] No. 4, Articles 15(1) and 18–20, we checked the principal balance and limits on recovery at original prices for discounts and bonus credit after termination. Outside Article 20’s protected range, the model leaves liability open. A separate module assesses eligibility under Article 14.
+
+## Enforcement against trust property ([Issue #1048](https://github.com/lean-cn-law/lean-cn-law/issues/1048))
+
+The review checked each item of Article 17 of the Trust Law against the allocation of liabilities in Article 37. Independent review covered timing and lawful exercise of priority, the creditor’s demand, tax liability, other statutory grounds and objections after unlawful enforcement. Both language versions now preserve the official URL without double escaping. This rule check records no defect.
+
+## Separability, supplementary agreements and objections to validity
+
+The independent read-only review for [issue #1030](https://github.com/lean-cn-law/lean-cn-law/issues/1030) checked Articles 27–31 of the revised Arbitration Law and the original SPC interpretation against the validity checks, procedural routes, axiom entries and bilingual pages. In response, two universal theorems now specify exactly which inputs constitute failed supplementation or determine a term. Both mappings identify the limit of one combined objection and request per party as a modelling assumption.
+
+## Limits on relief for late notice of an insured event
+
+The independent read-only review for [Issue #1043](https://github.com/lean-cn-law/lean-cn-law/issues/1043) checked the duty to notify, the amount unascertainable due to delay and the exceptions for timely actual or constructive knowledge through other channels against Article 21 of the Insurance Law (2015 amendment). It also checked the audit entries for all ten theorems and the examples in both languages. The review found no substantive issues. This work verifies rule boundaries and adds no defect classification.
+
+## Harm in performing duties and instructions from controllers
+
+[Issue #1050](https://github.com/lean-cn-law/lean-cn-law/issues/1050) checks Arts. 191 and 192 of the Company Law (2023 revision, effective 1 July 2024). The proofs cover changes in fault, instructions concerning another person or act, and losses confined to a customer. This records rule verification without a new defect finding.
+
+## Sentencing recommendations in guilty plea cases ([Issue #1039](https://github.com/lean-cn-law/lean-cn-law/issues/1039))
+
+Checked Criminal Procedure Law Art. 201 and Arts. 353–354 of the Supreme People’s Court Interpretation. Separate checks cover exceptions to adoption, permission to revise and the judgment rule following the procuratorate’s response. In the one-year example only counsel objects and the defendant accepts the facts. The mapping separately describes the procedures in points 47–49 of Gao Jian Fa [2026] No. 5.
+
+## Special authority in civil litigation ([issue #1068](https://github.com/lean-cn-law/lean-cn-law/issues/1068))
+
+Checked Civil Procedure Law Articles 62 and 63 and SPC Interpretation Article 89. For every act, `settlement_only` and `settlement_and_counterclaim` characterize the two lists of grants. This rule check tracks notice duties separately and leaves the effect of missing notice open.
+
+## Three years and criminal summary procedure ([issue #1079](https://github.com/lean-cn-law/lean-cn-law/issues/1079))
+
+Independent review checked Criminal Procedure Law Arts. 214–216 and 220, Supreme People's Court interpretation Arts. 359, 360 and 366, the eight `CriminalSummary` theorems, their axiom dependencies and the bilingual mapping. The 36- and 37-month examples distinguish a mandatory panel from a discretionary extension. The penalty assessment is external.
+
+## Modification and termination of administrative agreements ([issue #1110](https://github.com/lean-cn-law/lean-cn-law/issues/1110))
+
+Checked both paragraphs of Article 71 of the Administrative Reconsideration Law alongside Articles 10 and 62 of its Implementing Regulations. The model separates liability for unlawful acts, compensation review for lawful acts and unresolved external findings. No defect or amendment proposal was added.
+
+## Close relatives and the deceased’s personality interests ([Issue #1116](https://github.com/lean-cn-law/lean-cn-law/issues/1116))
+
+Checked both claimant groups under Civil Code Articles 994 and 1045(2). Assume the deceased has no spouse or children and the father has died. The younger brother is ineligible under Article 994 if the living mother refuses to sue, eligible if she has died, and awaiting verification if her survival is unknown. This is a rule check only.
+
+## Audiovisual ownership and separate exercise of rights ([Issue #1115](https://github.com/lean-cn-law/lean-cn-law/issues/1115))
+
+Checked all three paragraphs of Article 17 of the Copyright Law against the National Copyright Administration text (2020 amendment effective 1 June 2021). For other audiovisual works the model distinguishes unclear terms from unknown agreement facts. Changing ownership of the whole preserves the conditions for the composer to exercise rights in a separately usable score. No defect or amendment proposal was added.
+
+## Employee directors and democratic election ([Issue #1146](https://github.com/lean-cn-law/lean-cn-law/issues/1146))
+
+Checked the change from 299 to 300 employees under Company Law Articles 68(1), 69, 120 and 121. The supervisory board exception and democratic election are assessed separately. Companies without a board of directors and special regimes are excluded. This is a rule check only.
+
+## Fluctuating security deposits ([issue #1136](https://github.com/lean-cn-law/lean-cn-law/issues/1136))
+
+Review of all three paragraphs of Article 70 of the SPC security interpretation clarified that the creditor exercises actual control and distinguished both routes from the fluctuation-only objection. The example converts yuan to fen. A zero cap describes current coverage and leaves survival of rights after repayment open.
+
+## Unfiled claims in composition ([issue #1155](https://github.com/lean-cn-law/lean-cn-law/issues/1155))
+
+Checked Enterprise Bankruptcy Law Arts. 100–106 and Art. 24 of the SPC Civil Code Security Interpretation. The CNY 100 example separates the bar during performance from the CNY 40 claim and CNY 60 release upon completion. Six theorems cover scope, timing, exact amounts and existing third-party rights.
+
+## Criminal appeals and hearings ([#1148](https://github.com/lean-cn-law/lean-cn-law/issues/1148))
+
+Checked Articles 393, 394, 400 and the commencement clause in Article 655 of Fa Shi [2021] No. 1. Nine audited theorems cover hearing decisions, co-defendant appeals and duties when a hearing is lawfully omitted. No defect is alleged.
+
+## Emergency self-help ([#1204](https://github.com/lean-cn-law/lean-cn-law/issues/1204))
+
+Checked both paragraphs of Civil Code Article 1177. A permitted act followed by an omitted immediate request and no harm to another yields a duty breach alone under this article. An immediate request cannot cure harm caused by an improper measure.
+
+## Consent to death cover and notice of withdrawal
+
+The independent read-only review for [issue #1171](https://github.com/lean-cn-law/lean-cn-law/issues/1171) checked Insurance Law Articles 33–34, Interpretation III Articles 1–3 and the scope of its amendment, nine theorems and their audit entries, bilingual notes and phase-three pages. It confirmed the distinction between oral ratification and written withdrawal and the court’s discretion after notice to both parties. The result was `VERDICT: CONVERGED`.
+
+## Responsibility for ascertaining foreign law and further inquiries
+
+[Issue #1173](https://github.com/lean-cn-law/lean-cn-law/issues/1173) checks Articles 1, 2, 9 and 10 of Fa Shi [2023] No. 12. Independent read-only review covered the official text and scope, ten theorems and their axiom audit, bilingual notes and generated pages. Failure to assist alone cannot justify a finding of inability to ascertain the law. Unjustified failure to provide chosen law by the deadline leaves the court discretion. No new defect classification was added.
+
+## Timing and scope of continued use of a prior trademark
+
+The independent read-only review for [issue #1200](https://github.com/lean-cn-law/lean-cn-law/issues/1200) covered Article 59(3) of the Trademark Law as amended in 2019, edition boundaries, the 2021 CNIPA reply, seven theorems and their audit entries, bilingual notes and rendered pages. Review clarified when units of use can be grouped. Reassessment confirmed that original and expanded uses are evaluated separately. No legislative defect is claimed.
+
+## Delegation under a contract for work
+
+The independent review for [issue #1199](https://github.com/lean-cn-law/lean-cn-law/issues/1199) checked Civil Code Articles 772 and 773 paragraph by paragraph, distinguished changes to resource requirements from consent to delegate, and checked empty lists, repeated work and responsibility for each result. The English example now specifies authorization to delegate machining.
+
+## Ratification and the emergency exception for subdelegation
+
+The independent read-only review for [issue #1194](https://github.com/lean-cn-law/lean-cn-law/issues/1194) checked Civil Code Article 923, its effective date, seven theorems and their audit entries, and the bilingual topic notes. Of the 32 combinations of five Boolean facts, 24 involve consent or ratification, seven trigger default liability for the third party’s acts and one falls under the emergency exception. The review confirmed that the exception implies neither direct authority to instruct nor blanket immunity in the model.
+
+## Notice to appear again as an agency head
+
+Independent read-only review of [issue #1190](https://github.com/lean-cn-law/lean-cn-law/issues/1190) identified an Article 7 case under Fa Shi [2020] No. 3. A court’s first notice can require a second appearance if the first was voluntary. The model now checks whether the court called for attendance at the current hearing. The revision adds `first_call_after_voluntary` and updates both language versions of the mapping. Recognition of performance remains discretionary.
+
+## Buyer default after an online judicial auction
+
+The independent read-only review for [issue #1179](https://github.com/lean-cn-law/lean-cn-law/issues/1179) checked the four uses of the deposit, the unapplied balance and the bar on the original buyer against [Article 24 of the online judicial auction provisions](https://www.court.gov.cn/zixun/xiangqing/24391.html). The revision distinguishes a pending decision from a reauction in progress. The arithmetic example now specifies the opening price and a separate example meets the Article 17 percentage limit. The reviewer rechecked all nine theorems, their audit entries and the bilingual pages.

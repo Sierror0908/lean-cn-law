@@ -1980,18 +1980,35 @@
         "reasonableScope": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "online_judicial_auction",
+      "title_zh": "最高人民法院关于人民法院网络司法拍卖若干问题的规定",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "",
+      "articles": 38,
+      "paragraphs": 64,
+      "items": 56,
+      "open_texture_articles": 15,
+      "open_texture_breakdown": {
+        "discretionaryMay": 13,
+        "reasonableScope": 3,
+        "indeterminateStandard": 1,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 129,
-    "articles": 4842,
+    "corpora_count": 130,
+    "articles": 4880,
     "unnumbered_sections": 10,
-    "paragraphs": 7315,
-    "items": 2538,
-    "open_texture_articles": 1656,
+    "paragraphs": 7379,
+    "items": 2594,
+    "open_texture_articles": 1671,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1199,
-    "in_scope_resolved_refs": 1199,
+    "resolved_refs": 1204,
+    "in_scope_resolved_refs": 1204,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

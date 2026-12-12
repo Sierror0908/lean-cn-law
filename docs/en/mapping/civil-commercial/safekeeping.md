@@ -1,0 +1,9 @@
+## Civil Code safekeeping contracts (`CnLaw/Semantics/CivilCommercial/Contracts/Safekeeping.lean`)
+
+[PRC Civil Code](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html) (adopted 28 May 2020, effective 1 January 2021), checked against `corpus/civil_code_contracts.md`. The model assumes an effective safekeeping contract and excludes independent grounds such as loss caused by failure to disclose under Art. 893.
+
+| Provision | Inputs and outcome | Proofs |
+|---|---|---|
+| Art. 889, both paragraphs, and Art. 510 | `feeFen` uses fen. For an absent or unclear fee term, look first to a supplementary agreement. Failing agreement, use relevant contract terms or trade usage. Zero encodes express gratuity. Deemed gratuity requires exhausting all steps without a result. Unchecked information cannot count as exhaustion. | `agreed_priority`, `supplement_priority`, `terms_or_default`, `gratuitous_iff` |
+| Art. 897 | `liability` gives no ruling outside damage or loss caused by improper care during safekeeping. Exemption requires gratuitous safekeeping and proof by the custodian of both absence of intent and absence of gross negligence. Holding the incident and evidence fixed, switching from deemed gratuity to any positive agreed fee changes liability exactly in scope with both facts proved. | `outside_iff`, `exempt_iff`, `liable_iff`, `fee_switch_iff` |
+| Art. 898 | The depositor must declare currency, negotiable securities or other valuables for inspection and acceptance or sealing by the custodian. `assess` flags the ordinary-item compensation option only for an undeclared valuable when liability attaches. Declaration leaves Art. 897 liability unchanged. Performance of inspection or sealing and valuation are external. | `item_independent`, `ordinary_option_iff`, `ordinary_negligence_example` |
