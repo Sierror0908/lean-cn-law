@@ -172,6 +172,7 @@ import CnLaw.Semantics.CriminalSentenceMerge
 import CnLaw.Semantics.CrossLocalMinimumWage
 import CnLaw.Semantics.DamageMitigationSplit
 import CnLaw.Semantics.DatedLaborReference
+import CnLaw.Semantics.DeathInsuranceConsent
 import CnLaw.Semantics.DebtAssignmentNotice
 import CnLaw.Semantics.DeclarationOfDeath
 import CnLaw.Semantics.DelayedRetirementTermination

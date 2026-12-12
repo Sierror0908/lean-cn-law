@@ -2479,3 +2479,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 第 63 条。输入完整名册，每位已知债权人对应一个管理人有效通知日或缺通知标记，空表仅限确无已知债权人。漏通知或提前量不足即返回否，否则保留召开依据的判定，包括未定（`missing_notice`、`short_notice`、`unresolved_iff`）。
 
 [法发〔2020〕14号](https://www.court.gov.cn/fabu/xiangqing/227391.html)第 13、16 点的快速审理口径单列。仅在已查明适用快速审理且全体已知债权人同意具体缩期时使用 `fastAgreed`（覆盖 1 至 14 日）。不核验另行告知议案内容的三日期限、第 14 条法院通知公告、第 84、96 条特别召集安排或该意见第 12 点的撤销救济。结果不作漏洞定性。
+
+## 死亡保险的本人认可与书面双通知
+
+[DeathInsuranceConsent](../CnLaw/Semantics/DeathInsuranceConsent.lean) · [法源、版本与例外](death-insurance-consent.md)
+
+| 条款 | 核验内容 | 定理 |
+|---|---|---|
+| 《保险法》第 33、34 条与解释（三）第 3 条 | 成年人范围、订约时保险利益及金额输入限制，区分欠缺认可与事实未明 | `abstain_iff`、`no_support` |
+| 解释（三）第 1 条 | 本人意思及金额、事后口头追认与订约时表示、三项应认定情形 | `personal_iff`、`consent_iff`、`sufficient`、`oral_ratification_and_formation`、`deemed_routes` |
+| 解释（三）第 2 条 | 双方书面通知与仅一方收悉的边界 | `termination_iff`、`either_missing` |

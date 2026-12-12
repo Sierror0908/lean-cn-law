@@ -3637,3 +3637,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible
+
+-- Insurance Law Arts. 33–34 and Interpretation III Arts. 1–3.
+#print axioms CnLaw.Semantics.DeathInsuranceConsent.abstain_iff
+#print axioms CnLaw.Semantics.DeathInsuranceConsent.personal_iff
+#print axioms CnLaw.Semantics.DeathInsuranceConsent.consent_iff
+#print axioms CnLaw.Semantics.DeathInsuranceConsent.no_support
+#print axioms CnLaw.Semantics.DeathInsuranceConsent.sufficient
+#print axioms CnLaw.Semantics.DeathInsuranceConsent.deemed_routes
+#print axioms CnLaw.Semantics.DeathInsuranceConsent.oral_ratification_and_formation
+#print axioms CnLaw.Semantics.DeathInsuranceConsent.termination_iff
+#print axioms CnLaw.Semantics.DeathInsuranceConsent.either_missing

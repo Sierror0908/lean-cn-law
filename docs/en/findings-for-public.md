@@ -1450,3 +1450,7 @@ Under Arts. 39–40 of the Administrative Compulsion Law, assume no ground for t
 ## May a business keep using or resell infringing equipment?
 
 A business buys equipment through ordinary commercial channels for its operations. It neither knew nor should have known that the equipment infringed a patent and was made and sold without the patentee’s permission. It proves lawful source and payment of reasonable consideration. Article 77 of the Patent Law exempts use, offers for sale and sales from damages. Under Article 25 of Patent Infringement Interpretation II, the court declines the right holder’s request to stop use but should grant requests to stop offers for sale or sales. If the business proves source but cannot prove payment of reasonable consideration, all else equal, the court should also grant the request to stop use. This check covers only these two rules. Public interest discretion and other issues require separate assessment.
+
+## Oral ratification and withdrawal of consent to death cover
+
+A policyholder with an insurable interest at formation insures another fully capable adult. The insured later orally ratifies the cover and accepts the agreed CNY 200,000, then gives written notice of withdrawal only to the insurer. Consent was established. That notice alone does not support termination on this ground. Even written notice to both parties leaves the decision to the court. [Rule and scope](death-insurance-consent.md)

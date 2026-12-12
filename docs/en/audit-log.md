@@ -355,3 +355,7 @@ The independent read-only review for [issue #1010](https://github.com/lean-cn-la
 ## Direct claims under liability insurance
 
 The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-law/issues/987) checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.
+
+## Consent to death cover and notice of withdrawal
+
+The independent read-only review for [issue #1171](https://github.com/lean-cn-law/lean-cn-law/issues/1171) checked Insurance Law Articles 33–34, Interpretation III Articles 1–3 and the scope of its amendment, nine theorems and their audit entries, bilingual notes and phase-three pages. It confirmed the distinction between oral ratification and written withdrawal and the court’s discretion after notice to both parties. The result was `VERDICT: CONVERGED`.

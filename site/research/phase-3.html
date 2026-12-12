@@ -311,7 +311,9 @@
 <h3>行政强制执行中止满三年会怎样</h3>
 <p>按《行政强制法》第 39、40 条，假设没有终结事由，也没有明显社会危害，当事人确无能力履行。连续中止满 35 个月仍中止，满 36 个月未恢复则不再执行。若第 35 个月履行能力恢复且其他中止事由也已消失，应恢复执行。若只能认定暂无能力，满 36 个月仍不足以适用不再执行。若据以执行的行政决定已被撤销，本次执行终结，后来能力恢复也不能重启。这是<a href="#mapping">规则边界核验</a>，未认定立法缺陷。</p>
 <h3>买入侵权设备后，自用和转售有何区别？</h3>
-<p>假设企业为生产经营正规采购设备，实际不知道且不应当知道设备是未经专利权人许可而制造并售出的专利侵权产品，并已证明合法来源和支付合理对价。按专利法第七十七条，使用、许诺销售和销售均免赔。权利人请求停止相应行为时，按专利侵权解释（二）第二十五条，法院不支持停止使用的请求，仍应支持停止许诺销售或销售的请求。若只能证明来源，不能证明已付合理对价，其他条件不变，停止使用的请求也应获支持。这里仅核验两条规则，另有公益裁量等情形须分别审查。</p></section>
+<p>假设企业为生产经营正规采购设备，实际不知道且不应当知道设备是未经专利权人许可而制造并售出的专利侵权产品，并已证明合法来源和支付合理对价。按专利法第七十七条，使用、许诺销售和销售均免赔。权利人请求停止相应行为时，按专利侵权解释（二）第二十五条，法院不支持停止使用的请求，仍应支持停止许诺销售或销售的请求。若只能证明来源，不能证明已付合理对价，其他条件不变，停止使用的请求也应获支持。这里仅核验两条规则，另有公益裁量等情形须分别审查。</p>
+<h3>死亡保险的口头追认与撤销通知</h3>
+<p>订约时有保险利益，为完全民事行为能力成年人投保死亡保险。被保险人事后口头同意投保并认可约定的 20 万元，随后仅书面通知保险人撤销。本人认可要件已满足，单方通知不足以据此认定解除。即使投保人也收到书面通知，法院仍有判断空间。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/death-insurance-consent.md" target="_blank" rel="noopener">规则核验与适用范围</a></p></section>
 <section id="amendments"><h2>修法建议</h2><h3>无固定期限劳动合同续订的复核与旧方案</h3>
 <p>旧版表格中的劳动合同续订措辞方案保留作历史比较。最高法典型案例和 2025 年解释已回应其主要场景，当前模型按施行日期和个案范围选择规则。提出进一步改写法条时，需指出仍未覆盖的具体问题与相应个案证据。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">#239</a></p>
 <h3>年休假折算余数的一次承接比较</h3>
@@ -1071,7 +1073,10 @@
 <h3>企业破产法第 62、63 条的会议排期（<code>CnLaw/Semantics/BankruptcyMeeting.lean</code>）</h3>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html" target="_blank" rel="noopener">企业破产法</a>（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行），库内文本见 <code>corpus/enterprise_bankruptcy_law.md</code>。</p>
 <ul><li>第 62 条第 1 款与第 63 条。按日序排除申报期满当日，限无顺延情形。首次须法院召集，期满后第 1 至 15 日均在窗口内（<code>first_iff</code>）。普通程序下，仅就这两条，存在可行首次会议日期当且仅当法院召集且管理人至迟于申报期满日已通知每位已知债权人。取期满后第 15 日即可（<code>first_feasible</code>）。</li><li>第 62 条第 2 款。法院认为必要、管理人或债权人委员会向主席提议均可独立触发（<code>independent_ground</code>）。债权人向主席提议按债权总额计算，区别于第 64 条表决口径。总额和同一提议群体去重后的金额由外部核定，以分计。最低额为总额的四分之一向上取整，任意等额拆分不改变结果（<code>quarter_iff</code>、<code>split_claim</code>）。无提议且法院未认为必要时不触发。仅依债权人提议且总额为零或提议超额时，依据无法核定（<code>quarter_invalid</code>）。</li><li>第 63 条。输入完整名册，每位已知债权人对应一个管理人有效通知日或缺通知标记，空表仅限确无已知债权人。漏通知或提前量不足即返回否，否则保留召开依据的判定，包括未定（<code>missing_notice</code>、<code>short_notice</code>、<code>unresolved_iff</code>）。</li></ul>
-<p><a href="https://www.court.gov.cn/fabu/xiangqing/227391.html" target="_blank" rel="noopener">法发〔2020〕14号</a>第 13、16 点的快速审理口径单列。仅在已查明适用快速审理且全体已知债权人同意具体缩期时使用 <code>fastAgreed</code>（覆盖 1 至 14 日）。不核验另行告知议案内容的三日期限、第 14 条法院通知公告、第 84、96 条特别召集安排或该意见第 12 点的撤销救济。结果不作漏洞定性。</p></section>
+<p><a href="https://www.court.gov.cn/fabu/xiangqing/227391.html" target="_blank" rel="noopener">法发〔2020〕14号</a>第 13、16 点的快速审理口径单列。仅在已查明适用快速审理且全体已知债权人同意具体缩期时使用 <code>fastAgreed</code>（覆盖 1 至 14 日）。不核验另行告知议案内容的三日期限、第 14 条法院通知公告、第 84、96 条特别召集安排或该意见第 12 点的撤销救济。结果不作漏洞定性。</p>
+<h3>死亡保险的本人认可与书面双通知</h3>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/DeathInsuranceConsent.lean" target="_blank" rel="noopener">DeathInsuranceConsent</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/death-insurance-consent.md" target="_blank" rel="noopener">法源、版本与例外</a></p>
+<div class="table-scroll"><table><thead><tr><th>条款</th><th>核验内容</th><th>定理</th></tr></thead><tbody><tr><td>《保险法》第 33、34 条与解释（三）第 3 条</td><td>成年人范围、订约时保险利益及金额输入限制，区分欠缺认可与事实未明</td><td><code>abstain_iff</code>、<code>no_support</code></td></tr><tr><td>解释（三）第 1 条</td><td>本人意思及金额、事后口头追认与订约时表示、三项应认定情形</td><td><code>personal_iff</code>、<code>consent_iff</code>、<code>sufficient</code>、<code>oral_ratification_and_formation</code>、<code>deemed_routes</code></td></tr><tr><td>解释（三）第 2 条</td><td>双方书面通知与仅一方收悉的边界</td><td><code>termination_iff</code>、<code>either_missing</code></td></tr></tbody></table></div></section>
     </article>
   </main>
 

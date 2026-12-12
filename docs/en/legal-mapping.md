@@ -2473,3 +2473,13 @@ Read [Patent Law of the PRC, Article 77](https://ipc.court.gov.cn/zh-cn/news/vie
 - Article 63. A complete roster records the administrator’s effective notice date or missing notice for each known creditor. An empty list means no known creditors. Missing or short notice yields false. Otherwise the result preserves the ground assessment, including uncertainty (`missing_notice`, `short_notice`, `unresolved_iff`).
 
 [SPC Opinion No. 14 of 2020](https://www.court.gov.cn/fabu/xiangqing/227391.html), points 13 and 16, supplies a separate expedited procedure. Use `fastAgreed` only when expedited treatment and all known creditors’ consent to the specific shorter period are established (1–14 days covered). The separate three-day agenda disclosure, court notice and announcement under Article 14, special meetings under Articles 84 and 96 and remedies under point 12 are outside scope. No defect is asserted.
+
+## Consent to death cover and written notice to both parties
+
+[DeathInsuranceConsent](../../CnLaw/Semantics/DeathInsuranceConsent.lean) · [Sources, editions and exceptions](death-insurance-consent.md)
+
+| Provision | Scope | Theorems |
+|---|---|---|
+| Insurance Law Arts. 33–34 and Interpretation III Art. 3 | Adult scope, interest at formation, sum input guard and absent versus unresolved consent | `abstain_iff`, `no_support` |
+| Interpretation III Art. 1 | Agreement and amount, later oral ratification versus consent at formation, three deemed routes | `personal_iff`, `consent_iff`, `sufficient`, `oral_ratification_and_formation`, `deemed_routes` |
+| Interpretation III Art. 2 | Written notice to both parties versus receipt by only one | `termination_iff`, `either_missing` |
