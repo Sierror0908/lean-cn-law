@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CivilProcedureAndCompensation
+import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.TemporalEffect
 
 /-!
 法释〔2026〕12号第10条及第23条。条文见 `corpus/construction_contract_interp2.md`。

@@ -1,5 +1,5 @@
 import Std.Time.Date.PlainDate
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.LookupProvisionGenerated
 
 /-! 沪府规〔2023〕18号第十八、二十八条。仅处理已确认适用上海城乡居保的制度内关系。
 缴费期与已按规定领取待遇由外部核定。仅知尚未领取，不能推定处于缴费期。 -/

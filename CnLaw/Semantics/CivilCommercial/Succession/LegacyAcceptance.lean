@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CivilCommercial.Succession.Succession
+import CnLaw.Semantics.CivilCommercial.Succession.Basic
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilTimeLimits
 import CnLaw.Kernel.Interpretation
 

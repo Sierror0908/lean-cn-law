@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Social.LaborContract.LaborContract
+import CnLaw.Semantics.Social.LaborContract.Basic
 import CnLaw.Semantics.Economic.Taxation.IncomeTax
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeTimeEffect
 import CnLaw.Semantics.CivilCommercial.Family.BridePriceRules

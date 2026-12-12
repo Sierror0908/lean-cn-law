@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Social.Pension.PensionBenefitLocation
+import CnLaw.Semantics.Social.Pension.BenefitLocation
 
 /-! Order No. 41 (2019), effective 2020-01-01, Arts. 8(1)–(2) and 12.
 Cross-province employment of covered Hong Kong, Macao and Taiwan residents

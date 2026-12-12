@@ -1,5 +1,5 @@
 import Std.Time.Date.PlainDate
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.LookupProvisionGenerated
 
 /-!
 沪人社规〔2024〕4号第五部分第（五）项。第十三部分规定的版本

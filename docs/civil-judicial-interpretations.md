@@ -45,4 +45,6 @@
 | 担保和建设工程价款优先 | [建工（一）第 36、40、41 条](../corpus/construction_contract_interp1.md)、[建工（二）第 17、21 条](../corpus/construction_contract_interp2.md)：已确认优先范围内的工程价款先于同一财产抵押债权，金额不超过可分配价款；两种明确情形分别用协商变更的给付日、结算协议明确的给付日起算。[担保制度解释第 57 条](../corpus/civil_code_security_interp.md)校验交付后十日内登记门槛，并对同一浮动抵押所涉动产核对三类权利人的资格，按已核实的登记先后比较两项合格请求。 | 不把逾期利息、违约金、损害赔偿、停工窝工自动计入优先额，不审查工程质量、不求裁量的合理期限或最长 18 个月的日历截止，不建立全体债权的统一顺位；登记次序不明亦不打破平局。 |
 | 赔偿上限、追偿和年限 | [道交（二）第 1 条](../corpus/traffic_accident_interp2.md)在所有人、管理人与使用人不同且符合本条的情形，限制多主体实际受偿总额为应受偿损失；先行给付中超过已认定自身责任的部分才是本模型的追偿额。[人身损害第 12、15 条](../corpus/personal_injury_interp.md)核验以已认定的年度标准为前提的 60、61、75 周岁年限边界和死亡赔偿基数乘年限。 | 不判过错比例、投保范围、伤残系数、住所地较高基准的举证或同案其他法院裁量；封顶只表达总额约束，不规定谁必须先付。 |
 
-模型位于 [CivilProcedureAndCompensation.lean](../CnLaw/Semantics/CivilProcedureAndCompensation.lean)，金额用整数分。边界例和计算不变量已登记公理审计，没有把任何场景登记为新的立法漏洞。第一期报告保留第一期的范围和统计，不把新增语料误读为整套成文法已经形式化。
+兼容入口汇集以下专题模块。[时际适用](../CnLaw/Semantics/CivilCommercial/JudicialInterpretations/TemporalEffect.lean)、[建设工程](../CnLaw/Semantics/CivilCommercial/Contracts/ConstructionMortgagePriority.lean)、[价款优先权](../CnLaw/Semantics/CivilCommercial/Property/PurchaseMoneyPriority.lean)、[交通事故](../CnLaw/Semantics/CivilCommercial/Tort/TrafficRecovery.lean)、[人身损害](../CnLaw/Semantics/CivilCommercial/Tort/PersonalInjuryYears.lean)。
+
+模型入口位于 [CivilProcedureAndCompensation.lean](../CnLaw/Semantics/CivilCommercial/JudicialInterpretations/CivilProcedureAndCompensation.lean)，金额用整数分。边界例和计算不变量已登记公理审计，没有把任何场景登记为新的立法漏洞。第一期报告保留第一期的范围和统计，不把新增语料误读为整套成文法已经形式化。

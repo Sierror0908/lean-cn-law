@@ -44,23 +44,23 @@
   - **月薪 30,000 元**（未超过 3 倍）：不触发第 47 条第 2 款，按实发 20 × 30,000 = **600,000 元**（若违法解除按第 87 条赔 2N = **1,200,000 元**）；
   - **月薪 30,001 元**（仅多 1 元）：触发双封顶，按 12 × 30,000 = **360,000 元**（2N = **720,000 元**）。
   - **结果**：**多发 1 元月薪，合法经济补偿暴跌 240,000 元，违法解除赔偿金暴跌 480,000 元！**
-- **Lean 4 证明**：[`severance_non_monotone_cliff`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)（全称定理：对**任意** `avg > 0` 与**任意**超过 12 年的工龄均成立）及 [`severance_cliff_concrete_20y`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)。
+- **Lean 4 证明**：[`severance_non_monotone_cliff`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)（全称定理：对**任意** `avg > 0` 与**任意**超过 12 年的工龄均成立）及 [`severance_cliff_concrete_20y`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)。
 
 #### 2. 【司法解释待填补空白】第14条第2款第(三)项“两次固定期限后续订”口径分裂
 - **法条原文**（《劳动合同法》第十四条第二款第（三）项）：
   > “有下列情形之一，劳动者提出或者同意续订、订立劳动合同的，除劳动者提出订立固定期限劳动合同外，应当订立无固定期限劳动合同：……（三）连续订立二次固定期限劳动合同，且劳动者没有本法第三十九条和第四十条第一项、第二项规定的情形，续订劳动合同的。”
 - **问题所在**：句尾“**续订劳动合同的**”究竟是指“只要劳动者提出续订（且《实施条例》第十一条亦支持续订即签约的适用逻辑），单位就必须签无固定期限”（北京等多数高院口径），还是“前提是单位也同意续订，否则单位可直接依据第 44 条第(一)项到期终止”（上海传统口径），长期造成同案不同判。（注：最高法 2025 年 9 月起施行的《劳动争议司法解释（二）》已进一步规制“连续订立二次”的变相规避，但原法律文本句尾的文法歧义仍有待在《劳动合同法》修法时彻底厘清。）
-- **Lean 4 证明**：[`art14_interpretation_divergence`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)。
+- **Lean 4 证明**：[`art14_interpretation_divergence`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)。
 
 #### 3. 【立法技术瑕疵】“代通知金”与“经济补偿金”工资基数口径分裂
 - **法条原文**：《实施条例》第二十条规定代通知金“**按照该劳动者上一个月的工资标准确定**”；而《劳动合同法》第四十七条第三款规定经济补偿金月工资为“**解除或者终止前十二个月的平均工资**”。
 - **实务风险与政策权衡**：对于年终奖占比高或按季发绩效的劳动者，如果在“发低月薪/非发奖月”被依据第 40 条无过失辞退，代通知金可能只有均薪的一半，甚至诱发个别用人单位在解除前刻意调低当月绩效；反之，若第 40 条第（一）项（医疗期满）员工前月乃至前 12 月均为病假工资，或员工近期刚获大幅加薪，两种单一口径均存在利弊权衡（详见修法草案对照表）。
-- **Lean 4 证明**：[`notice_pay_base_divergence`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)。
+- **Lean 4 证明**：[`notice_pay_base_divergence`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)。
 
 #### 4. 【制度性阶梯设计】第19条第1款“35个月 vs 36个月”试用期跳变
 - **法条原文**（《劳动合同法》第十九条第一款）：1 年以上不满 3 年的，试用期 ≤ 2 个月；3 年以上固定期限的，试用期 ≤ 6 个月。
 - **具体算例**：签 **35 个月**合同最长试用 **2 个月**，多签 1 个月变为 **36 个月**，试用期上限瞬间跃升 **3 倍（6 个月）**。这在实务中普遍诱发企业将本意用 1–2 年的岗位一律签成“3 年期合同”以最大化 6 个月试用期。
-- **Lean 4 证明**：[`probation_cliff_at_36_months`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)。
+- **Lean 4 证明**：[`probation_cliff_at_36_months`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)。
 
 > 💡 **附注：一次“行政法规补救法律瑕疵”的真实历史样本**  
 > 《劳动合同法》第 20 条法律原文规定试用期工资“不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十”，中文句法上“百分之八十”是否修饰前半句的“相同岗位最低档工资”存在歧义。随后国务院在《实施条例》第 15 条专门补齐为“不得低于本单位相同岗位最低档工资的80%或者不得低于劳动合同约定工资的80%”。这类**法律原文歧义由实施条例填补**的模式，正是本仓库希望系统化追踪的重点。
@@ -100,26 +100,26 @@
 - **法条原文**（《民法典》第一千一百二十一条第二款）：
   > “相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，推定没有其他继承人的人先死亡。都有其他继承人，辈份不同的，推定长辈先死亡；辈份相同的，推定同时死亡，相互不发生继承。”
 - **问题所在**：前句仅写“推定没有其他继承人的人先死亡”，后句却直接衔接“**都有其他继承人**……”——规范文本遗漏了**“双方均没有其他继承人”**这一情形！若一对均无其他继承人的孤寡夫妻在同一起意外中遇难，后句无法覆盖；而机械套用前句则会导致**“推定甲先于乙死”与“推定乙先于甲死”同时成立的逻辑死锁**。
-- **Lean 4 证明**：[`art1121_both_no_other_heirs_contradiction`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)。
+- **Lean 4 证明**：[`art1121_both_no_other_heirs_contradiction`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)。
 
 #### 8. 【司法解释待填补空白】第1121条第2款三人及以上遇难时的“继承关系非传递性”排序空白
 - **问题所在**：同一事件中有**三人及以上**遇难时（例如丈夫 `H`、妻子 `W`、岳母 `M` 同车遇难），“相互有继承关系”在数学上不具备传递性：`H` 与 `W` 互为第一顺序继承人、`W` 与 `M` 互为第一顺序继承人，但 `H` 与 `M` 之间没有直接法定继承关系（注：第 1129 条要求以先丧偶且尽主要赡养义务为前提，仅赋予 `H` 单向继承 `M` 的权利，并不在双方之间形成相互法定继承关系）。如何保证多组局部推定在全局死亡顺位上互不冲突，现行法与司法解释尚无细则。
-- **Lean 4 证明**：[`art1121_kinship_not_transitive`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)。
+- **Lean 4 证明**：[`art1121_kinship_not_transitive`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)。
 
 #### 9. 【立法技术瑕疵】第1142条第3款“同日多份抵触遗嘱”无唯一最大值死锁
 - **法条原文**：《民法典》第一千一百四十二条第三款规定“**立有数份遗嘱，内容相抵触的，以最后的遗嘱为准**”（并正式取消了旧《继承法》下公证遗嘱的最高效力）；但第一千一百三十四条至第一千一百三十七条对自书、代书、打印、录音录像遗嘱的形式要件，仅要求注明“**年、月、日**”，未要求精确到时、分、秒。
 - **后果**：若立遗嘱人在**同一天**（例如病危当日）写下两份内容相互冲突且形式要件完全合法的遗嘱，且缺乏在场见证、录音录像元数据等时序证据，全序比较无法产生唯一的“最后遗嘱”，裁判直接陷入僵局。
-- **Lean 4 证明**：[`art1142_same_day_wills_no_unique_latest`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)。
+- **Lean 4 证明**：[`art1142_same_day_wills_no_unique_latest`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)。
 
 #### 10. 【制度性不对称设计】第1124条第1款 vs 第2款“沉默推定完全相反”的实务风险
 - **法条原文**：第 1124 条第 1 款规定继承人在遗产处理前未作书面放弃表示的，“**视为接受继承**”；第 2 款规定受遗赠人在知道受遗赠后 60 日内未作表示的，“**视为放弃受遗赠**”。
-- **实务警示**：虽属立法者有意设计的权利保护倾向差异，但同一“沉默行为”在各自法定期限届满时产生截然相反的法律后果（[`art1124_silence_asymmetry`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)）。非法学背景的受遗赠人（例如**法定继承人以外**的保姆、未婚伴侣、朋友等）极易因误以为“不说话就是默认接受”而错过 60 日除斥期间（依《民法典》第 199 条一般不适用中止、中断和延长），丧失全部遗赠利益。
+- **实务警示**：虽属立法者有意设计的权利保护倾向差异，但同一“沉默行为”在各自法定期限届满时产生截然相反的法律后果（[`art1124_silence_asymmetry`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)）。非法学背景的受遗赠人（例如**法定继承人以外**的保姆、未婚伴侣、朋友等）极易因误以为“不说话就是默认接受”而错过 60 日除斥期间（依《民法典》第 199 条一般不适用中止、中断和延长），丧失全部遗赠利益。
 
 #### 11. 【制度性不对称设计】第1128条直系 vs 旁系代位继承深度结构不对称
 - **法条原文**：第 1128 条第 1 款规定子女先亡由“**直系晚辈血亲**”代位（支持孙辈、曾孙辈等第 2 代及以上无限递归）；第 2 款规定兄弟姐妹先亡仅由“**兄弟姐妹的子女**”代位（严格截断于第 1 代，侄孙/外甥孙无权代位）。
-- **Lean 4 证明**：[`art1128_subrogation_depth_asymmetry`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)。
+- **Lean 4 证明**：[`art1128_subrogation_depth_asymmetry`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)。
 
-> ✅ **核心正命题同样得到证明（第1130条第1款均等分配基准）**：在规范逻辑自洽的部分，我们通过 [`statutory_shares_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean) 与 [`subrogation_branch_sum_eq_share`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean) 证明了对**任意深度、任意人数**的家庭结构（在《民法典》第 1130 条第 1 款一般均等分配基准下，涵盖配偶、子女直系代位树、父母、第 1129 条尽主要赡养义务丧偶儿媳/女婿、第 1155 条胎儿保留份、第 1160 条收归国有/集体；不含第 1130 条第 2–5 款酌情分产或第 1131/1141 条个案裁量调整），所有法定分配份额之和**恒等于 1/1**，且每一先亡子女分支的代位继承人实得份额之和恒等于该分支应得份额，绝不会“分多”或“分漏”。
+> ✅ **核心正命题同样得到证明（第1130条第1款均等分配基准）**：在规范逻辑自洽的部分，我们通过 [`statutory_shares_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean) 与 [`subrogation_branch_sum_eq_share`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean) 证明了对**任意深度、任意人数**的家庭结构（在《民法典》第 1130 条第 1 款一般均等分配基准下，涵盖配偶、子女直系代位树、父母、第 1129 条尽主要赡养义务丧偶儿媳/女婿、第 1155 条胎儿保留份、第 1160 条收归国有/集体；不含第 1130 条第 2–5 款酌情分产或第 1131/1141 条个案裁量调整），所有法定分配份额之和**恒等于 1/1**，且每一先亡子女分支的代位继承人实得份额之和恒等于该分支应得份额，绝不会“分多”或“分漏”。
 
 ---
 
@@ -168,7 +168,7 @@
 - **代通知金与经济补偿（`bd47a752954c`，定性待复核）。** 劳动合同法第 40 条允许在规定条件下以额外支付一个月工资代替提前三十日书面通知，实施条例第 20 条取上一个月的工资标准。经济补偿依据劳动合同法第 47 条第 3 款取十二个月平均工资。Lean 算例证明，上月工资低于此前平均水平时，两笔给付的基数可以不同。两条规定分别处理通知和补偿；是否存在需要修法的实务损害，仍需结合具体解除事由、工资构成及裁判依据复核。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md)
 - **同日抵触遗嘱（`7947be8b21d0`，定性待复核）。** 民法典第 1142 条第 3 款采用最后遗嘱。Lean 构造了两个落款同日、受益人不同的例子，只比较落款的年月日，两份都无法被判为更晚。设立先后还可由见证、录音录像等证据查明。需要复核的是证据穷尽后仍无法区分的案件，其举证规则和处理后果。转入法定继承是项目曾验证的一种候选方案。[民法典第 1134–1137、1142 条](../corpus/civil_code_succession.md)
 - **同时死亡推定（`a74b04053355`，定性待复核）。** 旧模型忽略配对中的另一人，产生互推先死的结果。修正后的成对模型在双方均无其他继承人时返回未确定。下文说明模型更正、案例前提与仍待复核的法学问题。[反馈 #19](https://github.com/lean-cn-law/lean-cn-law/issues/19)
-- **失权股权减资表决分母（`98879a7ec5f6`，定性待复核）。** 社区法学复核（[#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169)）指出：一方面第 66 条以表决权而非注册资本计票，需结合第 52、58、65 条作体系理解；另一方面国家市场监督管理总局于 2026 年 1 月 6 日印发[国市监注发〔2026〕5号](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html)，其附件 2《经营主体登记提交材料规范（2026年版）》[第 9 页第 3 项（7）③](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余表决权计三分之二（章程另有规定的从其规定）。该文件属行政登记规范而非司法解释，但已明确登记实务口径，原有未扣减分母定理仅作条件对照保留；仓库已新增通用多解释内核 `CnLaw/Kernel/Interpretation.lean`，在 `CompanyLaw.lean` 第十二节形式化区分表决权与注册资本、施行日前后及章程例外，并证明单分支死锁不构成跨现行解释的稳健结论（`art52_art66_deadlock_not_robust`）。第 52 条第 2 款六个月未转让注销后的按比例补缴分母与按分尾差规则仍留待后续复核。
+- **失权股权减资表决分母（`98879a7ec5f6`，定性待复核）。** 社区法学复核（[#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169)）指出：一方面第 66 条以表决权而非注册资本计票，需结合第 52、58、65 条作体系理解；另一方面国家市场监督管理总局于 2026 年 1 月 6 日印发[国市监注发〔2026〕5号](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html)，其附件 2《经营主体登记提交材料规范（2026年版）》[第 9 页第 3 项（7）③](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余表决权计三分之二（章程另有规定的从其规定）。该文件属行政登记规范而非司法解释，但已明确登记实务口径，原有未扣减分母定理仅作条件对照保留；仓库已新增通用多解释内核 `CnLaw/Kernel/Interpretation.lean`，在 `Company/Basic.lean` 第十二节形式化区分表决权与注册资本、施行日前后及章程例外，并证明单分支死锁不构成跨现行解释的稳健结论（`art52_art66_deadlock_not_robust`）。第 52 条第 2 款六个月未转让注销后的按比例补缴分母与按分尾差规则仍留待后续复核。
 - **全年一次性奖金（`1f03e093e401`）。** 六处税后奖金倒挂对应居民个人选择单独计税的情形，规则来源为财政部、税务总局公告 2023 年第 30 号这一税收规范性文件，执行至 2027 年 12 月 31 日。定理核验的是该政策公式，纳税人也可选择并入当年综合所得计税。[财政部、税务总局公告](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202308/t468460.html)
 
 ### 专题四：《企业破产法》清偿顺位与表决门槛
@@ -269,7 +269,7 @@
   - **第20条窄域就低口径**（`statuteArt20Min`）：`min(10,000, 12,000) =` **10,000 元/月**；
   - **就高保底口径**（`implArt15Max` / `statuteArt20Max`）：`max(8,000, 12,000) = max(10,000, 12,000) =` **12,000 元/月**。
   - **结果**：同一份劳动合同仅因修饰域与“或者”语义分歧，法定试用期底薪在 **8,000 元、10,000 元、12,000 元**间相差高达 **4,000 元/月（本例极差 50%）**。
-- **Lean 4 证明**：[`probation_wage_no_same_post`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)、[`probation_wage_impl_le_statute`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)、[`probation_wage_hierarchy_downgrade`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)、[`probation_wage_hierarchy_downgrade_max`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)、[`probation_wage_or_ambiguity_impl`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)、[`probation_wage_or_ambiguity_statute`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean) 与 [`probation_wage_or_ambiguity_concrete`](../CnLaw/Semantics/Social/LaborContract/LaborContract.lean)。
+- **Lean 4 证明**：[`probation_wage_no_same_post`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)、[`probation_wage_impl_le_statute`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)、[`probation_wage_hierarchy_downgrade`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)、[`probation_wage_hierarchy_downgrade_max`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)、[`probation_wage_or_ambiguity_impl`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)、[`probation_wage_or_ambiguity_statute`](../CnLaw/Semantics/Social/LaborContract/Basic.lean) 与 [`probation_wage_or_ambiguity_concrete`](../CnLaw/Semantics/Social/LaborContract/Basic.lean)。
 
 #### 只有一份固定期限合同，何时也能认定为“连续订立二次”？
 
@@ -284,10 +284,10 @@
 > **版本说明**：本专题以国家法律法规数据库现行逐字文本——2023 年 12 月 29 日修订通过、2024 年 7 月 1 日起施行的《中华人民共和国公司法》（266 条）——为对象，并对照本仓库已收录的 2020 年《民法典担保制度解释》。最高法 2025 年 9 月发布的公司法司法解释（征求意见稿）尚未正式施行，本专题不对征求意见稿作形式化或评价；各项结论均为各节明确前提下的模型性质，司法实践中的目的解释与个案裁量仍以有权机关认定为准。
 
 > ✅ **先说没有问题的部分（四项已证明成立的正面性质）**：
-> 1. **第214条第3款（法定公积金转增 25% 底线，任意有限轮次抗分拆）**：单轮及按新注册资本基数拆分为任意有限多轮转增，股东权益内部总额恒守恒，且累计转增无法绕过初始 25% 留存底线（[`art214_conversion_equity_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art214_arbitrary_rounds_cannot_exceed_single_round`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）。
-> 2. **第142条第3款、第213条（无面额股入账守恒）**：至少二分之一股款计入注册资本、其余列为资本公积金，两项合计恒等于总股款，资本公积金占比永不超过二分之一（[`art142_no_par_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）。
-> 3. **第236条第2款、第237条（非破产清算顺位与转破产分流）**：按清算费用、职工债权与社保补偿、税款、公司债务依次分配时总分配额恒守恒，股东受偿一分钱即意涵前序各项已全额清偿，并显式刻画资不抵债时依第 237 条转入破产清算的条件（[`art236_liquidation_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art236_shareholders_paid_implies_all_creditors_full`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art237_insolvent_leaves_zero_for_shareholders`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）。
-> 4. **第116条第3款、第146条第1款（减资议案的类别股表决）**。假设减资可能影响一个类别的股东权利，股东会出席表决权为 300 票，其中 210 票赞成。该类别股会议有 90 票出席表决权，59 票赞成时，合并计算的 269/390 看似达标，类别股会议本身却差一票。改为 60 票赞成，两场才都达到各自门槛。若缺少该类别股会议记录，则资料不足。[官方法条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html) · [Lean 证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)
+> 1. **第214条第3款（法定公积金转增 25% 底线，任意有限轮次抗分拆）**：单轮及按新注册资本基数拆分为任意有限多轮转增，股东权益内部总额恒守恒，且累计转增无法绕过初始 25% 留存底线（[`art214_conversion_equity_conserved`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art214_arbitrary_rounds_cannot_exceed_single_round`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)）。
+> 2. **第142条第3款、第213条（无面额股入账守恒）**：至少二分之一股款计入注册资本、其余列为资本公积金，两项合计恒等于总股款，资本公积金占比永不超过二分之一（[`art142_no_par_conserved`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)）。
+> 3. **第236条第2款、第237条（非破产清算顺位与转破产分流）**：按清算费用、职工债权与社保补偿、税款、公司债务依次分配时总分配额恒守恒，股东受偿一分钱即意涵前序各项已全额清偿，并显式刻画资不抵债时依第 237 条转入破产清算的条件（[`art236_liquidation_conserved`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art236_shareholders_paid_implies_all_creditors_full`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art237_insolvent_leaves_zero_for_shareholders`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)）。
+> 4. **第116条第3款、第146条第1款（减资议案的类别股表决）**。假设减资可能影响一个类别的股东权利，股东会出席表决权为 300 票，其中 210 票赞成。该类别股会议有 90 票出席表决权，59 票赞成时，合并计算的 269/390 看似达标，类别股会议本身却差一票。改为 60 票赞成，两场才都达到各自门槛。若缺少该类别股会议记录，则资料不足。[官方法条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html) · [Lean 证明](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)
 
 #### 17. 【立法技术瑕疵】第265条第（二）项：“超过 50%”与“低于 50%”之间，恰好 50% 在字面上落空
 - **法条原文**（《公司法》第二百六十五条第（二）项）：
@@ -297,7 +297,7 @@
   - 持股 **49%** → 落入后段“低于 50% + 重大影响”，**构成**控股股东；
   - 增持至 **50%** → 既不“超过 50%”也不“低于 50%”，按严格字面模型**反而不构成**；
   - 再增持至 **51%** → 落入前段“超过 50%”，**恢复构成**控股股东。
-- **Lean 4 证明**：[`art265_exact_half_excluded`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art265_non_monotone_at_half`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与历史对照 [`art265_2018_had_no_half_gap`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art265_exact_half_excluded`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art265_non_monotone_at_half`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean) 与历史对照 [`art265_2018_had_no_half_gap`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)。
 
 #### 18. 【立法技术瑕疵】第252条：小额未出资时，“情节严重”的法定罚款区间反而低于一般情形
 - **法条原文**（《公司法》第二百五十二条）：
@@ -306,7 +306,7 @@
 - **具体算例**（含按“分”取整精确校验，101 分下限为 6 分）：
   - 未按期实缴 **10 万元**：一般情形法定区间 **5 万–20 万元**；情节严重法定区间仅 **5,000 元–1.5 万元**，上限甚至不及一般情形下限的三分之一；
   - 未按期实缴 **100 万元**：情节严重法定区间为 **5 万–15 万元**，上限仍低于一般情形的 **20 万元**。只要未出资额低于 **1,333,333.34 元**，法定区间上限倒挂就持续存在。
-- **Lean 4 证明**：[`art252_discrete_bounds_iff`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art252_disjoint_penalty_inversion`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art252_ceiling_inversion`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art252_discrete_bounds_iff`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art252_disjoint_penalty_inversion`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean) 与 [`art252_ceiling_inversion`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)。
 
 #### 19. 【定性待复核 · 登记口径已回应】第52条第2款、第66条第3款：失权减资表决分母多解释复核与补缴分摊边界
 - **法条原文**（《公司法》第五十二条第二款、第六十六条第三款）：
@@ -315,29 +315,29 @@
 - **复核更正与余留边界**：
   1. **减资表决权分母（已由 2026 年登记规范明确，原条件定理留作对照）**：原有定理证明的是一个条件命题——**若**将已失权股权留在第 66 条第 3 款表决权分母中，一旦失权超过三分之一（如 **40%**），其余 **60%** 守约股东全票赞成仍达不到 `2/3`。经 [#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169) 社区法学复核，国家市场监管总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③自 2026 年 5 月 1 日起已明确：有限责任公司因股东失权减少注册资本的决议，**扣除失权股权、以剩余有效表决权计三分之二，章程另有规定的从其规定**。修订模型已在 `CnLaw.Kernel.Interpretation` 框架下区分注册资本与表决权权重、施行日前后及章程例外，证明该单分支死锁在现行登记口径下不再构成跨解释稳健结论（`art52_art66_deadlock_not_robust`），故 `98879a7ec5f6` 移入待复核统计；
   2. **按出资比例补缴的分母与按“分”尾差分配规则（仍待后续司法解释与案例复核）**：若按原总资本比例计算（例如甲 30 万、乙 30 万、丙 40 万且丙失权，甲乙各按 30% 合计仅缴 24 万元），必然与“足额缴纳”矛盾；且无其他有效出资股东时（`others.sum = 0`）无法补缴。在存在其他有出资股东（`others.sum > 0`）的前提下，按其相对出资比例重归一化时，精确有理数总和等于应补缴总额；按“分”向下取整后采用**最大余数法（Hamilton 方法，余数相等按原列表顺序）**分配 1 分尾差，可以同时保证：**零权重股东分得 0 分**（`[0, 1, 1]` 分 1 分得 `[0, 1, 0]`）、**每户实缴额位于其精确比例份额向下取整与向上取整的闭区间内（含端点）**（`[2, 1, 1]` 分 2 分得 `[1, 1, 0]`、`[1, 2]` 分 1 分得 `[0, 1]`），且**全公司实缴总额精确守恒**（`[1, 1, 1]` 分 100 分得 `[34, 33, 33]`）。
-- **Lean 4 证明**：[`art52_art66_reduction_deadlock_if_unadjusted`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)（条件对照）、[`art52_art66_effective_unanimous_passes`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_art66_deadlock_not_robust`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_art66_charter_override_controls`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_backfill_empty_others_impossible`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_raw_ratio_shortfall`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_renormalized_rational_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_exact_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_exact_fen_pointwise_bracket`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art52_exact_fen_zero_weight_pays_zero`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art52_backfill_concrete`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art52_art66_reduction_deadlock_if_unadjusted`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)（条件对照）、[`art52_art66_effective_unanimous_passes`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art52_art66_deadlock_not_robust`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art52_art66_charter_override_controls`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art52_backfill_empty_others_impossible`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art52_raw_ratio_shortfall`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art52_renormalized_rational_conserved`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art52_exact_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art52_exact_fen_pointwise_bracket`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art52_exact_fen_zero_weight_pays_zero`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean) 与 [`art52_backfill_concrete`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)。
 
 #### 20. 【司法解释待填补空白】第15条第3款：全员回避时“出席会议的其他股东”为空集，一人股份公司尚无衔接条款
 - **法条原文**（《公司法》第十五条第三款）：
   > “前款规定的股东或者受前款规定的实际控制人支配的股东，不得参加前款规定事项的表决。该项表决由出席会议的其他股东所持表决权的过半数通过。”
 - **问题所在**：当公司为其唯一股东（含 2023 年第 92 条新设的一人股份有限公司）提供担保，或者**为其实际控制人提供担保且全部股东均受该实际控制人支配**（或为全体股东提供担保）时，全部股东均属本次担保事项的回避对象，“出席会议的其他股东”为空集，第 15 条第 3 款的内部表决程序在字面上恒无法通过（注：仅有全部股东受同一人控制而不涉及为该控制人或股东提供担保时，不触发全员回避；对外担保效力另受《民法典担保制度解释》第 7 条善意规则约束）。与此同时，2020 年《民法典担保制度解释》第 10 条仅明确对“一人有限责任公司”不予支持程序违法的抗辩，尚未覆盖一人股份有限公司与上述全员回避的实际控制人担保情形。
-- **Lean 4 证明**：[`art15_empty_eligible_impossible`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art15_security_interp_gap_for_one_person_jsc`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art15_empty_eligible_impossible`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean) 与 [`art15_security_interp_gap_for_one_person_jsc`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)。
 
 #### 21. 【司法解释待填补空白】第152条第1款：授权发行“不超过 50%”按静态累计还是逐轮滚动计算未明
 - **法条原文**（《公司法》第一百五十二条第一款）：
   > “公司章程或者股东会可以授权董事会在三年内决定发行不超过已发行股份百分之五十的股份。但以非货币财产作价出资的应当经股东会决议。”
 - **问题所在**：条文未说明 50% 上限是以授权时的已发行股份为静态累计上限，还是以每次发行前当时的已发行股份为基数滚动计算。在普通股总股本数量比例模型下（不含第 144–146 条差异表决权类别股，亦不将持股数量比例直接等同于单一控制权集团），按静态累计口径，原股份总数占比在三年内保底不低于 `2/3`；若按逐轮滚动口径计算，初始 **100 股**经过两轮发行 `[+50, +75]` 即增至 **225 股**，原股份总数占总股本的比例便跌破 **50%**（`100 / 225`）。我们同时全称刻画了动态逐轮模型的股本守恒、分段错误传播与超限拒否充要边界。
-- **Lean 4 证明**：[`art152_dynamic_two_tranches_dilutes_below_half`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art152_dynamic_tranches_some_eq`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art152_dynamic_tranches_append`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)、[`art152_dynamic_tranches_none_iff`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art152_static_preserves_two_thirds_share_ratio`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art152_dynamic_two_tranches_dilutes_below_half`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art152_dynamic_tranches_some_eq`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art152_dynamic_tranches_append`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)、[`art152_dynamic_tranches_none_iff`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean) 与 [`art152_static_preserves_two_thirds_share_ratio`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)。
 
 #### 22. 【制度性差异设计】第116条第2、3款：股份公司股东会不设法定最低出席门槛（对比第103条与第66条）
 - **法条原文**（《公司法》第一百一十六条第二款、第三款）：
   > “股东会作出决议，应当经出席会议的股东所持表决权过半数通过。”
   > “股东会作出修改公司章程、增加或者减少注册资本的决议，以及公司合并、分立、解散或者变更公司形式的决议，应当经出席会议的股东所持表决权的三分之二以上通过。”
 - **性质甄别与对比**：在依法合规通知、章程未另设门槛且不涉及类别股或回避表决等特别规则的前提下，股份公司股东会仅以出席会议的表决权为分母，未像第 66 条有限责任公司那样以总表决权为分母，也未像第 103 条第 1 款与第 104 条第 2 款成立大会那样要求过半数认股人出席（成立大会双重过半意味着赞成票恒超过总表决权的 25%）。极端情形下，1 亿股中只有 1 股出席并投赞成票也能达到 2/3 门槛。这属于条文设定的非对称规则，股权分散或对出席率敏感的非公众股份公司可在公司章程中自行加设出席门槛。
-- **Lean 4 证明**：[`art116_zero_quorum_single_share_passes`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean) 与 [`art103_founding_meeting_exceeds_quarter`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)。
+- **Lean 4 证明**：[`art116_zero_quorum_single_share_passes`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean) 与 [`art103_founding_meeting_exceeds_quarter`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)。
 
 > 💡 **附注：第115条第1款与第159条第2款的临时股东会排期窗口观察（不计入缺陷表）**  
-> 第 115 条第 1 款要求临时股东会至少提前 **15 日**通知，第 159 条第 2 款前句要求非上市股份公司在股东会召开前 **20 日内**不得变更股东名册。15 日是最短通知期限——公司主动提前 **20 日以上**通知即可同时满足两条（例如第 30 日开会、第 10 日通知、第 9 日过户互不重叠，[`art159_egm_20day_notice_avoids_overlap`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）；若恰好提前 15 日通知，则通知前第 1 至 5 日与名册冻结窗口在时间上重合（[`art159_egm_15day_overlaps_freeze_window`](../CnLaw/Semantics/CivilCommercial/Company/CompanyLaw.lean)）。通知义务与名册冻结各自承担不同程序功能，窗口重合本身不足以推出立法错误，故不列为 `legislativeDefect`。
+> 第 115 条第 1 款要求临时股东会至少提前 **15 日**通知，第 159 条第 2 款前句要求非上市股份公司在股东会召开前 **20 日内**不得变更股东名册。15 日是最短通知期限——公司主动提前 **20 日以上**通知即可同时满足两条（例如第 30 日开会、第 10 日通知、第 9 日过户互不重叠，[`art159_egm_20day_notice_avoids_overlap`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)）；若恰好提前 15 日通知，则通知前第 1 至 5 日与名册冻结窗口在时间上重合（[`art159_egm_15day_overlaps_freeze_window`](../CnLaw/Semantics/CivilCommercial/Company/Basic.lean)）。通知义务与名册冻结各自承担不同程序功能，窗口重合本身不足以推出立法错误，故不列为 `legislativeDefect`。
 
 ---
 
@@ -346,7 +346,7 @@
 - **法条原文**（《刑法》第六十九条第一款，结合第四十五条、第九十九条）：
   > “判决宣告以前一人犯数罪的，除判处死刑和无期徒刑的以外，应当在总和刑期以下、数刑中最高刑期以上，酌情决定执行的刑期，但是管制最高不能超过三年，拘役最高不能超过一年，有期徒刑总和刑期不满三十五年的，最高不能超过二十年，总和刑期在三十五年以上的，最高不能超过二十五年。”
 - **核验结论与算例**：针对一次判决中数罪均宣告普通有期徒刑（单项介于第 45 条规定的 6 个月至 180 个月）的情形，我们证明了合法执行区间始终非空、与各罪输入顺序无关，且精确对应法定上下限。例如同次判决的三项有期徒刑分别为 15 年、10 年、9 年 11 个月（合计 419 个月）时，第 69 条给出的执行区间为 **15 至 20 年**；若第三项增至 10 年，三项正好合计 35 年（420 个月），区间变为 **15 至 25 年**。增加五年的是法院可选的上限，具体执行刑期仍由法院依法酌定。同时给出软件实现反例：若系统逐对归并并提前截断上限，原始总和丢失会导致同一组宣告刑 `[180, 120, 120]`（单位：月，即 15 年、10 年、10 年）按不同分组顺序分别算出 240 个月（20 年）或 300 个月（25 年），既破坏排列不变性，又可能错误丢失 25 年法定上限。
-- **Lean 4 证明**：[`art69_supported_iff`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_range_spec`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_range_nonempty`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_range_perm`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_35_year_boundary`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean) 与 [`art69_pairwise_cap_loses_total`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)（[法条原文](../corpus/criminal_law_general.md)）。
+- **Lean 4 证明**：[`art69_supported_iff`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)、[`art69_range_spec`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)、[`art69_range_nonempty`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)、[`art69_range_perm`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)、[`art69_35_year_boundary`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean) 与 [`art69_pairwise_cap_loses_total`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)（[法条原文](../corpus/criminal_law_general.md)）。
 
 #### 刑法第87、89条：追诉期限如何分档，何时重新起算？
 
@@ -354,7 +354,7 @@
 
 一般从犯罪之日起算；犯罪行为有连续或者继续状态的，从行为终了之日起算。对每个起点和法定年数，调用者按适用的日历核定**最后一个仍在期限内的日期**，输入该日与起点的日序差。后罪发生在这一天，前罪的期限从该后罪日起重新计算；晚一天则无法触发本次重新起算。多起后罪先按日期排序，每次重新起算都重新读取日历期限。各段期限均为正时，可以构造一条有限的后罪链，让前罪的最后期限超过任意给定日期。
 
-这里核验追诉期限这一项条件。第88条不受追诉期限限制的例外、分档之外的拘役和管制等刑种，以及后罪是否成立，均需另行审查。[法条](../corpus/criminal_law_general.md) · [模型与证明](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)
+这里核验追诉期限这一项条件。第88条不受追诉期限限制的例外、分档之外的拘役和管制等刑种，以及后罪是否成立，均需另行审查。[法条](../corpus/criminal_law_general.md) · [模型与证明](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)
 
 ### 专题八：担保制度解释第 57 条动产价款优先权：同一天登记，谁先受偿？
 
@@ -382,11 +382,11 @@
 
 **三人事故中的成对推定。** 丈夫、妻子和妻子的母亲在同一事故中死亡，无法查明死亡先后。只考察有相互继承关系的夫妻。假设丈夫的继承人是妻子和一个生还子女，妻子的继承人是丈夫和母亲；该子女对妻子没有继承权。排除全部同亡者时，仅丈夫有其他继承人，成对模型推定妻子先死亡。仅排除当前对方时，妻子的母亲也计入，夫妻都有其他继承人且同辈，推定同时死亡。该例只比较两种输入口径对夫妻的影响；三人的全局死亡顺序与遗产数额仍需额外事实和规则。
 
-**Lean 4 证明**：[`diesBeforeLiteral_ignores_counterparty`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)（旧模型忽略对方的直接证据）、[`art1121_literal_none_iff`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)、[`art1121_literal_covered_is_some`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)、[`art1121_literal_never_mutual_predecease`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)、[`art1121_literal_eq_patched_when_text_covers`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean) 与 [`art1121_three_person_heir_scope_divergence`](../CnLaw/Semantics/CivilCommercial/Succession/Succession.lean)（[法条原文](../corpus/civil_code_succession.md)）。
+**Lean 4 证明**：[`diesBeforeLiteral_ignores_counterparty`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)（旧模型忽略对方的直接证据）、[`art1121_literal_none_iff`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)、[`art1121_literal_covered_is_some`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)、[`art1121_literal_never_mutual_predecease`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)、[`art1121_literal_eq_patched_when_text_covers`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean) 与 [`art1121_three_person_heir_scope_divergence`](../CnLaw/Semantics/CivilCommercial/Succession/Basic.lean)（[法条原文](../corpus/civil_code_succession.md)）。
 
 ### 合同编专题一：定金限额、双倍返还与救济择一
 
-本专题收录《中华人民共和国民法典》第三编合同全文（第 463—988 条，共 526 条），语义建模集中于第 586—588 条。它验证现行规则在计算实现中的边界，**不新增立法缺陷，也不增加缺陷统计**。法条原文见 [`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md)，模型与证明见 [`ContractDeposit.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractDeposit.lean)。
+本专题收录《中华人民共和国民法典》第三编合同全文（第 463—988 条，共 526 条），语义建模集中于第 586—588 条。它验证现行规则在计算实现中的边界，**不新增立法缺陷，也不增加缺陷统计**。法条原文见 [`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md)，模型与证明见 [`Contracts/Deposit.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/Deposit.lean)。
 
 #### 1. 20% 上限约束有效定金，实际交付额可以改变原约定
 
@@ -416,7 +416,7 @@
 
 ### 合同编专题二：普通还款的清偿抵充与同顺位精确比例
 
-一笔还款不足以清偿全部债务时，哪些余额应当减少？本专题依据已收录的[《民法典》合同编第560—561条](../corpus/civil_code_contracts.md)，分别建立两笔债务之间的抵充模型 [`ContractDebtAllocation.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractDebtAllocation.lean) 和一笔债务内部的费用、利息、本金模型 [`ContractPayment.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractPayment.lean)。这是**现行规则的计算实现核验**，不增加法律缺陷记录，也不提出修法草案。
+一笔还款不足以清偿全部债务时，哪些余额应当减少？本专题依据已收录的[《民法典》合同编第560—561条](../corpus/civil_code_contracts.md)，分别建立两笔债务之间的抵充模型 [`Contracts/DebtAllocation.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/DebtAllocation.lean) 和一笔债务内部的费用、利息、本金模型 [`Contracts/Payment.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/Payment.lean)。这是**现行规则的计算实现核验**，不增加法律缺陷记录，也不提出修法草案。
 
 #### 1. 还了1000元，本金未必减少1000元
 
@@ -559,10 +559,10 @@
 第 79 条是办理程序背景。本模块在第 81 条下只判断已经核实且仍在执行的有期或无期徒刑的时间与禁止条件。有期徒刑的 6 至 300 月涵盖普通及数罪并罚刑期的外部界限，具体判决、刑期折抵及正在执行的状态由调用方核定；已服月数达到或超过原判值返回未适用。两项限制减刑死缓转换情形只核验第 78 条执行底线；假释入口与禁止条件查询对这两类输入均返回未适用。
 
 
-在 `CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean` 中，本专题对《刑法》第 78 条减刑底线与第 81 条假释门槛进行了 Lean 4 正面核验（12 条公开定理，不新增立法缺陷记录，不修改 `CriminalLaw.lean`）。
+在 `CnLaw/Semantics/Criminal/Sentencing/CommutationParole.lean` 中，本专题对《刑法》第 78 条减刑底线与第 81 条假释门槛进行了 Lean 4 正面核验（12 条公开定理，不新增立法缺陷记录，不修改 `CriminalLaw.lean`）。
 
-- **奇数月向上取整与多轮减刑抗击穿**：证明整月算术下“不少于原判刑期二分之一”精确等价于 `ceilHalfMonths orig = (orig + 1) / 2`（如原判 15 个月，二分之一为 7.5 个月；达到门槛的第一个整月采样值为 8，[`ceilHalfMonths_exact_iff`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)），并通过列表结构归纳证明无论经过多少轮减刑均无法击穿二分之一底线（[`multi_round_commutation_never_breaches_half_floor`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)）。
-- **重刑底线阶梯与暴力重罪 10 年假释红线**：核验无期徒刑（13 年 = 156 月）< 限制减刑死缓减为 25 年有期（20 年 = 240 月）< 限制减刑死缓减为无期（25 年 = 300 月）的法定阶梯（[`art78_heavy_sentence_floor_ladder`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)）；证明第 81 条第 2 款对累犯及 10 年以上有期/无期暴力重罪的绝对禁止假释红线凌驾于第 1 款最高人民法院特殊核准之上（[`art81_hard_bar_overrides_spc_approval`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)）——列举暴力犯罪判 119 个月（9 年 11 月）已服 60 个月可满足时间门槛，仅加重 1 个月至 120 个月（10 年整）即永久禁止假释（[`art81_violent_10y_cliff_concrete`](../CnLaw/Semantics/Criminal/Sentencing/CriminalCommutationParole.lean)）。
+- **奇数月向上取整与多轮减刑抗击穿**：证明整月算术下“不少于原判刑期二分之一”精确等价于 `ceilHalfMonths orig = (orig + 1) / 2`（如原判 15 个月，二分之一为 7.5 个月；达到门槛的第一个整月采样值为 8，[`ceilHalfMonths_exact_iff`](../CnLaw/Semantics/Criminal/Sentencing/CommutationParole.lean)），并通过列表结构归纳证明无论经过多少轮减刑均无法击穿二分之一底线（[`multi_round_commutation_never_breaches_half_floor`](../CnLaw/Semantics/Criminal/Sentencing/CommutationParole.lean)）。
+- **重刑底线阶梯与暴力重罪 10 年假释红线**：核验无期徒刑（13 年 = 156 月）< 限制减刑死缓减为 25 年有期（20 年 = 240 月）< 限制减刑死缓减为无期（25 年 = 300 月）的法定阶梯（[`art78_heavy_sentence_floor_ladder`](../CnLaw/Semantics/Criminal/Sentencing/CommutationParole.lean)）；证明第 81 条第 2 款对累犯及 10 年以上有期/无期暴力重罪的绝对禁止假释红线凌驾于第 1 款最高人民法院特殊核准之上（[`art81_hard_bar_overrides_spc_approval`](../CnLaw/Semantics/Criminal/Sentencing/CommutationParole.lean)）——列举暴力犯罪判 119 个月（9 年 11 月）已服 60 个月可满足时间门槛，仅加重 1 个月至 120 个月（10 年整）即永久禁止假释（[`art81_violent_10y_cliff_concrete`](../CnLaw/Semantics/Criminal/Sentencing/CommutationParole.lean)）。
 
 ---
 
@@ -661,10 +661,10 @@
 
 ### 《民法典》合同编增补核验：合同解除权行使期限、通知解除与解除后果（第 563–566 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/ContractTermination.lean` 中对《民法典》第 563–566 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与既有 `CivilTimeLimits.lean` 相邻且条文不重叠，一年期间按 365 日平年整日算术近似并与既有模块闭区间边界保持一致）。
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean` 中对《民法典》第 563–566 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与既有 `CivilTimeLimits.lean` 相邻且条文不重叠，一年期间按 365 日平年整日算术近似并与既有模块闭区间边界保持一致）。
 
-- **第 564 条一年期间与催告合理期限双截断**：以第 100 日知道解除事由为例，核验第 465 日行使有效 vs 第 466 日消灭；经对方第 200 日催告并给 30 日合理期限时，第 230 日有效 vs 第 231 日提前消灭，并全称证明催告后合理期限早于一年届满时逾期即消灭、未行使（`none`）恒返回 `.unexercised`（[`art564_one_year_and_demand_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractTermination.lean)、[`art564_demand_grace_shortens_one_year`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractTermination.lean)）。
-- **第 563、565、566 条不定期合同、通知/诉讼生效日与解除后果**：核验不定期持续性合同须合理期限前通知、普通通知到达日解除、附宽限期通知未履行按届满日解除而宽限期内履行阻断解除、直接起诉/仲裁经确认按副本送达日解除，以及违约解除后的违约责任与主合同解除后担保人责任延续默认规则（[`art565_notice_cure_and_litigation_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractTermination.lean)、[`art566_breach_and_guarantor_default_rules`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractTermination.lean)）。
+- **第 564 条一年期间与催告合理期限双截断**：以第 100 日知道解除事由为例，核验第 465 日行使有效 vs 第 466 日消灭；经对方第 200 日催告并给 30 日合理期限时，第 230 日有效 vs 第 231 日提前消灭，并全称证明催告后合理期限早于一年届满时逾期即消灭、未行使（`none`）恒返回 `.unexercised`（[`art564_one_year_and_demand_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean)、[`art564_demand_grace_shortens_one_year`](../CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean)）。
+- **第 563、565、566 条不定期合同、通知/诉讼生效日与解除后果**：核验不定期持续性合同须合理期限前通知、普通通知到达日解除、附宽限期通知未履行按届满日解除而宽限期内履行阻断解除、直接起诉/仲裁经确认按副本送达日解除，以及违约解除后的违约责任与主合同解除后担保人责任延续默认规则（[`art565_notice_cure_and_litigation_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean)、[`art566_breach_and_guarantor_default_rules`](../CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean)）。
 
 
 ---
@@ -731,7 +731,7 @@
 
 ### 《民法典》合同编增补核验：所有权保留买卖取回权、75% 已付价款悬崖与再出卖清算（第 641–643 条及买卖合同解释第 26 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/RetentionOfTitleSale.lean` 中对《民法典》第 641、642、643 条及《最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释》（法释〔2020〕17号，2021-01-01 生效）第 26 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与第 620–623 条检验期间模块 `SaleInspectionPeriod.lean`、定金模块 `ContractDeposit.lean`/`StatutoryDeposit.lean` 及担保物权编模块分工互补、条文不重叠）。
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/RetentionOfTitleSale.lean` 中对《民法典》第 641、642、643 条及《最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释》（法释〔2020〕17号，2021-01-01 生效）第 26 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与第 620–623 条检验期间模块 `SaleInspectionPeriod.lean`、定金模块 `Contracts/Deposit.lean`/`StatutoryDeposit.lean` 及担保物权编模块分工互补、条文不重叠）。
 
 - **第 641 条所有权保留的登记对抗规则**：以登记状态 × 第三人善意的完整真值表核验“未经登记，不得对抗善意第三人”——未登记 × 善意不可对抗、已登记可对抗任意第三人、未登记仍可对抗恶意第三人，并全称证明对抗善意第三人以登记为充要前提（[`art641_opposition_truth_table_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/RetentionOfTitleSale.lean)、[`art641_unregistered_good_faith_requires_registration`](../CnLaw/Semantics/CivilCommercial/Contracts/RetentionOfTitleSale.lean)）。
 - **第 642 条取回权三类事由、协商路径与买卖合同解释第 26 条 75% 悬崖**：逐项核验未按约定支付价款经催告后合理期限内仍未支付、未按约定完成特定条件、不当处分三类事由与损害、另有约定要件的充要条件及协商/参照路径分流；以精确整数比较核验“买受人已经支付标的物总价款的百分之七十五以上（包括本数）取回不予支持”的双向悬崖（总价 1,000,000 元时已付 749,999 元取回权仍行使、750,000 元起被阻断），并全称给出 4 倍已付价款对 3 倍总价款的代数等价刻画（[`art642_retrieval_right_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/RetentionOfTitleSale.lean)、[`art642_effective_right_and_route_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/RetentionOfTitleSale.lean)、[`interp26_75_percent_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/RetentionOfTitleSale.lean)、[`interp26_75_cliff_iff_quarter_ratio`](../CnLaw/Semantics/CivilCommercial/Contracts/RetentionOfTitleSale.lean)）。
@@ -753,22 +753,22 @@
 
 ### 《行政处罚法》增补核验：追责时效分档、一事不再罚款与从旧兼从轻（第 29、36、37 条）
 
-本专题在 `CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyLimitation.lean` 中对《行政处罚法》（2021 年修订）第 29、36、37 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；全库此前无行政处罚法语义模块，查重干净，与自动生成的 `CnLaw/Generated/Administrative/AdministrativePenaltyLaw.lean` 结构骨架分工互补）。
+本专题在 `CnLaw/Semantics/Administrative/AdministrativePenalty/Limitation.lean` 中对《行政处罚法》（2021 年修订）第 29、36、37 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；全库此前无行政处罚法语义模块，查重干净，与自动生成的 `CnLaw/Generated/Administrative/AdministrativePenaltyLaw.lean` 结构骨架分工互补）。
 
-- **第 36 条追责时效分档与起算位移**：以发现日相对发生日的整日滞后核验二年与五年两档期间的双向断崖（第 730/731 日与第 1825/1826 日，期间末日仍在时效内），五年档以"涉及公民生命健康安全、金融安全"与"有危害后果"两项要件同时具备为前提，"法律另有规定"及同日发现情形显式返回不适用；连续或继续违法自行为终了之日起算的位移以发生日第 50 日、终了日第 100 日为锚——终了后第 730 日仍在时效内、已越过按发生日起算窗口的第 781 日亦在时效内、第 831 日超出——并全称证明时效内充要条件覆盖进行中发现（[`art36_two_year_discovery_cliff_concrete`](../CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyLimitation.lean)、[`art36_continuous_start_shift_cliff_concrete`](../CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyLimitation.lean)、[`art36_continuous_in_time_iff`](../CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyLimitation.lean)）。
-- **第 29 条一事不再罚款孰高规则**：同一违法行为违反两个法律规范均应罚款时，只作一次罚款且数额取两规范中较高者，全称证明罚款次数恒为一与数额孰高守恒（[`art29_higher_norm_single_fine_concrete`](../CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyLimitation.lean)、[`art29_single_fine_conservation`](../CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyLimitation.lean)）。
-- **第 37 条从旧兼从轻**：决定时规定已被修改或废止且新规定处罚较轻或不认为是违法的适用新规定，否则适用行为时规定；新规定不认为是违法以无罚款规定的可选输入承载并全称证明适用新规定的充要条件（[`art37_from_old_plus_lighter_new_concrete`](../CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyLimitation.lean)、[`art37_apply_new_iff`](../CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyLimitation.lean)）。
+- **第 36 条追责时效分档与起算位移**：以发现日相对发生日的整日滞后核验二年与五年两档期间的双向断崖（第 730/731 日与第 1825/1826 日，期间末日仍在时效内），五年档以"涉及公民生命健康安全、金融安全"与"有危害后果"两项要件同时具备为前提，"法律另有规定"及同日发现情形显式返回不适用；连续或继续违法自行为终了之日起算的位移以发生日第 50 日、终了日第 100 日为锚——终了后第 730 日仍在时效内、已越过按发生日起算窗口的第 781 日亦在时效内、第 831 日超出——并全称证明时效内充要条件覆盖进行中发现（[`art36_two_year_discovery_cliff_concrete`](../CnLaw/Semantics/Administrative/AdministrativePenalty/Limitation.lean)、[`art36_continuous_start_shift_cliff_concrete`](../CnLaw/Semantics/Administrative/AdministrativePenalty/Limitation.lean)、[`art36_continuous_in_time_iff`](../CnLaw/Semantics/Administrative/AdministrativePenalty/Limitation.lean)）。
+- **第 29 条一事不再罚款孰高规则**：同一违法行为违反两个法律规范均应罚款时，只作一次罚款且数额取两规范中较高者，全称证明罚款次数恒为一与数额孰高守恒（[`art29_higher_norm_single_fine_concrete`](../CnLaw/Semantics/Administrative/AdministrativePenalty/Limitation.lean)、[`art29_single_fine_conservation`](../CnLaw/Semantics/Administrative/AdministrativePenalty/Limitation.lean)）。
+- **第 37 条从旧兼从轻**：决定时规定已被修改或废止且新规定处罚较轻或不认为是违法的适用新规定，否则适用行为时规定；新规定不认为是违法以无罚款规定的可选输入承载并全称证明适用新规定的充要条件（[`art37_from_old_plus_lighter_new_concrete`](../CnLaw/Semantics/Administrative/AdministrativePenalty/Limitation.lean)、[`art37_apply_new_iff`](../CnLaw/Semantics/Administrative/AdministrativePenalty/Limitation.lean)）。
 
 
 ---
 
 ### 《工伤保险条例》工伤认定双轨核验：突发疾病48小时视同工伤悬崖与上下班途中三要素（第十五条第一款第（一）项、第十四条第一款第（六）项、第十六条第一款第（一）项）
 
-本专题在 `CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean` 中对《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项与第十六条第一款第（一）项进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；法释〔2014〕9号第一条、第六条配套建模，与聚焦第三人侵权赔偿衔接的既有 `ThirdPartyWorkInjury.lean` 分工互补）。
+本专题在 `CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean` 中对《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项与第十六条第一款第（一）项进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；法释〔2014〕9号第一条、第六条配套建模，与聚焦第三人侵权赔偿衔接的既有 `WorkInjury/ThirdPartyRecognitionAndBenefits.lean` 分工互补）。
 
-- **第十五条第一款第（一）项 48 小时闭区间悬崖**：以自发病（送医）时点起算的分钟数承载死亡时点（`Option Nat`，`none` 表示抢救中尚未死亡），核验 47:59（视同）、48:00 整（视同，含端点）、48:01（不视同）双向断崖，并全称证明视同工伤成立当且仅当死亡时点不超过 2880 分钟（[`forty_eight_hour_boundary_anchors`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`deemed_within_window_iff`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`sudden_illness_undetermined_death_not_deemed`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)）。
-- **第十四条第一款第（六）项三要素缺一不可**：上下班途中（法释〔2014〕9号第六条四种情形枚举 × 合理时间/合理路线外部事实）、交通事故、非本人主要责任（交警等有权机构认定的外部布尔）三项同时成立方认定为工伤，任一不成立即不认定；全称证明四种通勤情形在合理时间与合理路线成立时结论无差异（[`commute_accident_all_branches_concrete`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`commute_pattern_all_four_admissible`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`recognized_commute_iff_three_elements`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)）。
-- **第十六条第一款第（一）项排除优先与双轨互斥**：故意犯罪一经认定即不得认定为工伤或者视同工伤（排除优先于第十四条、第十五条实体要件），并全称证明突发疾病轨与通勤事故轨互斥、同一事件不可能既被视同又被认定（[`conclusion_paths_and_exclusion_anchors`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`intentional_crime_excludes_both_tracks`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`track_predicates_disjoint`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`conclude_mutually_exclusive`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)）。
+- **第十五条第一款第（一）项 48 小时闭区间悬崖**：以自发病（送医）时点起算的分钟数承载死亡时点（`Option Nat`，`none` 表示抢救中尚未死亡），核验 47:59（视同）、48:00 整（视同，含端点）、48:01（不视同）双向断崖，并全称证明视同工伤成立当且仅当死亡时点不超过 2880 分钟（[`forty_eight_hour_boundary_anchors`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)、[`deemed_within_window_iff`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)、[`sudden_illness_undetermined_death_not_deemed`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)）。
+- **第十四条第一款第（六）项三要素缺一不可**：上下班途中（法释〔2014〕9号第六条四种情形枚举 × 合理时间/合理路线外部事实）、交通事故、非本人主要责任（交警等有权机构认定的外部布尔）三项同时成立方认定为工伤，任一不成立即不认定；全称证明四种通勤情形在合理时间与合理路线成立时结论无差异（[`commute_accident_all_branches_concrete`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)、[`commute_pattern_all_four_admissible`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)、[`recognized_commute_iff_three_elements`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)）。
+- **第十六条第一款第（一）项排除优先与双轨互斥**：故意犯罪一经认定即不得认定为工伤或者视同工伤（排除优先于第十四条、第十五条实体要件），并全称证明突发疾病轨与通勤事故轨互斥、同一事件不可能既被视同又被认定（[`conclusion_paths_and_exclusion_anchors`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)、[`intentional_crime_excludes_both_tracks`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)、[`track_predicates_disjoint`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)、[`conclude_mutually_exclusive`](../CnLaw/Semantics/Social/WorkInjury/FortyEightHours.lean)）。
 
 
 ---
@@ -786,7 +786,7 @@
 
 ### 《民法典》合同编增补核验：提存成立、通知义务、风险负担与领取权五年悬崖（第 570–574 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean` 中对《民法典》第 570 条至第 574 条进行 Lean 4 正面核验（20 条公开定理，不新增立法缺陷记录；与聚焦履行地点时点语义的既有 `ContractPayment.lean` 条文不重叠、全库查重干净）。
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean` 中对《民法典》第 570 条至第 574 条进行 Lean 4 正面核验（20 条公开定理，不新增立法缺陷记录；与聚焦履行地点时点语义的既有 `Contracts/Payment.lean` 条文不重叠、全库查重干净）。
 
 - **第 570 条提存法定情形与适提性例外**：以四项法定情形布尔（债权人无正当理由拒绝受领、下落不明、死亡未确定继承人遗产管理人或丧失民事行为能力未确定监护人、法律规定的其他情形）与难以履行债务门槛核验提存许可的真值组合，并核验标的物不适于提存或者提存费用过高时拍卖、变卖并提存所得价款的例外分支，含未提存价款（`none`）的显式兜底（[`art570_five_scenarios_all_branches_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean)、[`art570_proceeds_deposit_branches_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean)、[`art570_may_deposit_iff_ground_and_difficulty`](../CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean)）。
 - **第 571 条提存成立时点与视为交付**：核验提存自交付提存部门之日（第 10 日算例）成立、视为交付效果在第 9 日未生效而自第 10 日起生效的时点切换，以及未交付提存部门的恒不成立分支（[`art571_establishment_switch_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean)、[`art571_deemed_delivery_iff_after_establishment`](../CnLaw/Semantics/CivilCommercial/Contracts/PerformanceDeposit.lean)）。
@@ -833,20 +833,20 @@
 
 ### 《民法典》总则编增补核验：意思表示生效时点——对话知道、非对话到达与数据电文进入指定系统（第 137 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean` 中对《民法典》第 137 条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料依据声明：第 137 条位于总则编而非合同编，原文逐字引自 `corpus/civil_code_general.md`（第 511、513 行）；合同编第 474 条（要约生效时间）与第 484 条（通知承诺生效时间）明文援引第 137 条，本模块构成合同成立时点核验的总则基座。与既有 `DebtAssignmentNotice.lean`（其模块头将转让通知的形式与到达时点认定即第 137 条列为未建模范围，本模块恰为该声明补洞）、`ContractPayment.lean`（第 560–561 条还款抵充）、`ContractTermination.lean`（第 563–566 条解除规则）条文不重叠、互为边界；同批 offer-withdrawal-priority 专题核验第 141 条撤回时序，其到达概念以本模块为基座，撤回不在本模块建模。
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean` 中对《民法典》第 137 条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料依据声明：第 137 条位于总则编而非合同编，原文逐字引自 `corpus/civil_code_general.md`（第 511、513 行）；合同编第 474 条（要约生效时间）与第 484 条（通知承诺生效时间）明文援引第 137 条，本模块构成合同成立时点核验的总则基座。与既有 `DebtAssignmentNotice.lean`（其模块头将转让通知的形式与到达时点认定即第 137 条列为未建模范围，本模块恰为该声明补洞）、`Contracts/Payment.lean`（第 560–561 条还款抵充）、`Contracts/Termination.lean`（第 563–566 条解除规则）条文不重叠、互为边界；同批 offer-withdrawal-priority 专题核验第 141 条撤回时序，其到达概念以本模块为基座，撤回不在本模块建模。
 
-- **第 137 条第 1 款对话规则**：以对话方式作出的意思表示，相对人知道其内容时生效。核验知道悬崖双向边界——知道前一日（第 9 日）未生效、知道当日（第 10 日）生效，知道之日顺延一日（耳背至第 11 日才知道）者第 10 日仍不生效，从未知道（`none`）永不生效、不静默归零；并全称证明生效状态的充要刻画（[`art137_conversational_knowledge_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_conversational_effective_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)）。
-- **第 137 条第 2 款第 1 句非对话到达规则**：信函第 15 日到达的，第 14 日未生效、第 15 日生效；未到达（`none`）永不生效；全称充要刻画随之（[`art137_nonconversational_arrival_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_nonconversational_effective_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)）。
-- **第 137 条第 2 款第 2 句数据电文二分规则**：相对人指定特定系统接收数据电文的，进入该特定系统时生效（第 20 日进入者第 19 日未生效、第 20 日进入即生效，无需实际阅读；未进入永不生效）；未指定特定系统的，自相对人知道或者应当知道该数据电文进入其系统时生效——进入日（第 18 日）与知道日（第 21 日）分离时第 18 日、第 20 日均未生效、第 21 日才生效，单纯进入不产生生效效力；全称证明生效日恒为知道日而非进入日、凡早于知道日之日（含进入之日）均未生效（[`art137_designated_entry_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_designated_effective_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_undesignated_knowledge_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_undesignated_effective_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_undesignated_effective_day_is_knowledge_not_entry`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)）。
-- **第 137 条第 2 款第 3 句约定优先规则**：当事人对采用数据电文形式的意思表示的生效时间另有约定的，按照其约定——约定生效日压倒法定进入日与知道日（约定第 25 日者第 20 日进入不生效、第 25 日生效），约定空缺（`none`）时回退法定规则；全称证明约定分支仅约束数据电文形式，对话与非对话规则不受约定改写（[`art137_agreement_override_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_agreement_only_binds_data_message`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)）。
-- **时点唯一性与事实锚定不变量**：四种作出方式各自只读取自己的事实槽位、互不交叉（同一全事实记录下对话得知道日 10、信函得到达日 15、指定系统得进入日 20、未指定得知晓日 21）；关键事实缺位（`none`）永不生效、不静默归零；同一意思表示按其作出方式仅适用一种生效规则，同一形式下不产生两个生效时点；任何判得的生效时点必锚定于事实记录中的某一事实日，无凭空时点；生效状态由生效时点唯一决定（[`art137_rule_isolation_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_missing_fact_never_effective`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_no_dual_effective_point`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_effective_day_among_fact_days`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)、[`art137_effective_on_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/ContractFormationTiming.lean)）。
+- **第 137 条第 1 款对话规则**：以对话方式作出的意思表示，相对人知道其内容时生效。核验知道悬崖双向边界——知道前一日（第 9 日）未生效、知道当日（第 10 日）生效，知道之日顺延一日（耳背至第 11 日才知道）者第 10 日仍不生效，从未知道（`none`）永不生效、不静默归零；并全称证明生效状态的充要刻画（[`art137_conversational_knowledge_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_conversational_effective_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)）。
+- **第 137 条第 2 款第 1 句非对话到达规则**：信函第 15 日到达的，第 14 日未生效、第 15 日生效；未到达（`none`）永不生效；全称充要刻画随之（[`art137_nonconversational_arrival_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_nonconversational_effective_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)）。
+- **第 137 条第 2 款第 2 句数据电文二分规则**：相对人指定特定系统接收数据电文的，进入该特定系统时生效（第 20 日进入者第 19 日未生效、第 20 日进入即生效，无需实际阅读；未进入永不生效）；未指定特定系统的，自相对人知道或者应当知道该数据电文进入其系统时生效——进入日（第 18 日）与知道日（第 21 日）分离时第 18 日、第 20 日均未生效、第 21 日才生效，单纯进入不产生生效效力；全称证明生效日恒为知道日而非进入日、凡早于知道日之日（含进入之日）均未生效（[`art137_designated_entry_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_designated_effective_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_undesignated_knowledge_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_undesignated_effective_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_undesignated_effective_day_is_knowledge_not_entry`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)）。
+- **第 137 条第 2 款第 3 句约定优先规则**：当事人对采用数据电文形式的意思表示的生效时间另有约定的，按照其约定——约定生效日压倒法定进入日与知道日（约定第 25 日者第 20 日进入不生效、第 25 日生效），约定空缺（`none`）时回退法定规则；全称证明约定分支仅约束数据电文形式，对话与非对话规则不受约定改写（[`art137_agreement_override_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_agreement_only_binds_data_message`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)）。
+- **时点唯一性与事实锚定不变量**：四种作出方式各自只读取自己的事实槽位、互不交叉（同一全事实记录下对话得知道日 10、信函得到达日 15、指定系统得进入日 20、未指定得知晓日 21）；关键事实缺位（`none`）永不生效、不静默归零；同一意思表示按其作出方式仅适用一种生效规则，同一形式下不产生两个生效时点；任何判得的生效时点必锚定于事实记录中的某一事实日，无凭空时点；生效状态由生效时点唯一决定（[`art137_rule_isolation_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_missing_fact_never_effective`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_no_dual_effective_point`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_effective_day_among_fact_days`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)、[`art137_effective_on_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/FormationTiming.lean)）。
 
 
 ---
 
 ### 《民法典》要约撤回时序增补核验：撤回生效时点悬崖、撤回有效与要约存活的互斥穷尽（第 141、475 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/OfferWithdrawalPriority.lean` 中对《民法典》第 141 条（意思表示撤回，语料见 `corpus/civil_code_general.md`）与第 475 条（要约撤回适用第 141 条，语料见 `corpus/civil_code_contracts.md`）进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录；与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）互补不重叠，与既有 `ContractTermination.lean`（第 563–566 条合同权利义务终止）条文不重叠）。
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/OfferWithdrawalPriority.lean` 中对《民法典》第 141 条（意思表示撤回，语料见 `corpus/civil_code_general.md`）与第 475 条（要约撤回适用第 141 条，语料见 `corpus/civil_code_contracts.md`）进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录；与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）互补不重叠，与既有 `Contracts/Termination.lean`（第 563–566 条合同权利义务终止）条文不重叠）。
 
 - **撤回生效的时点悬崖**（第 141 条、第 475 条）：以要约到达日 `D` 与撤回通知到达日 `W` 为输入，核验 `W ≤ D` 为撤回有效的充要条件——要约第 100 日到达时，撤回通知第 99 日（先于一日）与第 100 日（同时）到达均使撤回有效、要约失效，第 101 日（后于一日）到达则撤回无效、要约存活；另以第 200 日算例核验平移位置上的同一悬崖（[`art141_withdrawal_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/OfferWithdrawalPriority.lean)、[`art141_succeeds_iff_not_after`](../CnLaw/Semantics/CivilCommercial/Contracts/OfferWithdrawalPriority.lean)、[`art141_survives_iff_strictly_after`](../CnLaw/Semantics/CivilCommercial/Contracts/OfferWithdrawalPriority.lean)）。
 - **撤回有效与要约存活的互斥穷尽（守恒）**：全称证明对任意到达日 `(D, W)`，恰居其一——要么撤回有效且要约不存活，要么撤回无效且要约存活；二者不得同时成立（[`art141_priority_partition`](../CnLaw/Semantics/CivilCommercial/Contracts/OfferWithdrawalPriority.lean)、[`art141_mutual_exclusion`](../CnLaw/Semantics/CivilCommercial/Contracts/OfferWithdrawalPriority.lean)）。
@@ -859,7 +859,7 @@
 
 ### 《民法典》总则编增补核验：通谋虚伪表示表面行为无效与隐藏行为效力双分支（第 146 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/ShamContractHiddenAct.lean` 中对《民法典》第 146 条进行 Lean 4 正面核验（22 条公开定理，不新增立法缺陷记录；与 `ContractTermination.lean`（第 563–566 条解除规则）、`contract-formation-timing`（第 137 条意思表示生效时点）、`conditions-fabricated`（第 159 条条件拟制）分工边界已在模块头声明；与 `CompanyLaw.lean`、`CompanyTransactions.lean` 中《公司法》第 146 条标识不同法不同条，不重叠）。
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/ShamContractHiddenAct.lean` 中对《民法典》第 146 条进行 Lean 4 正面核验（22 条公开定理，不新增立法缺陷记录；与 `Contracts/Termination.lean`（第 563–566 条解除规则）、`contract-formation-timing`（第 137 条意思表示生效时点）、`conditions-fabricated`（第 159 条条件拟制）分工边界已在模块头声明；与 `Company/Basic.lean`、`Company/Transactions.lean` 中《公司法》第 146 条标识不同法不同条，不重叠）。
 
 - **第 146 条第 1 款表面行为无效**：行为人与相对人以虚假的意思表示实施的民事法律行为无效。以 `falseDeclaration` 承载通谋虚伪要件，核验表面行为在通谋虚伪时恒无效、非虚假意思表示时不因本条无效的双向边界，算例为表面合同 1,000,000 元、隐藏合同 1,500,000 元（[`art146_surface_void_iff_false_declaration`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ShamContractHiddenAct.lean)、[`art146_surface_void_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ShamContractHiddenAct.lean)）。
 - **第 146 条第 2 款隐藏行为效力单独判定**：以第 143 条有效要件、第 153 条无效情形与第 502 条批准生效建模隐藏行为效力，核验隐藏行为有效（算例一）、因违反强制性规定且但书不适用而无效（算例二）、因但书适用而有效（算例三）、因违背公序良俗而无效（算例四）、因未办理批准而不生效（算例五）、因已办理批准而生效（算例六）六类分支（[`art146_hidden_act_valid_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ShamContractHiddenAct.lean)、[`art146_hidden_branches_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ShamContractHiddenAct.lean)）。
@@ -885,7 +885,7 @@
 
 ### 《民法典》附条件法律行为双向拟制增补核验：不正当促成/阻止的拟制悬崖、反状态守恒与四象限行为矩阵（第 159 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean` 中对《民法典》第 159 条进行 Lean 4 正面核验（24 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_general.md` 第 158、159 条——第 159 条位于总则编，专题菜单标注的 `corpus/civil_code_contracts.md` 实未收录本条，已按语料实际位置引用并与聚法现行版交叉核对一致。与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）、`ShamContractHiddenAct`（第 146 条通谋虚伪）互补不重叠，与既有 `ContractTermination.lean`（第 563–566 条解除规则）不同制度）。
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean` 中对《民法典》第 159 条进行 Lean 4 正面核验（24 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_general.md` 第 158、159 条——第 159 条位于总则编，专题菜单标注的 `corpus/civil_code_contracts.md` 实未收录本条，已按语料实际位置引用并与聚法现行版交叉核对一致。与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）、`ShamContractHiddenAct`（第 146 条通谋虚伪）互补不重叠，与既有 `Contracts/Termination.lean`（第 563–566 条解除规则）不同制度）。
 
 - **双向拟制悬崖与四象限行为矩阵**（第 159 条）：以条件真实成就状态 `A`（成就日存在即已成就）与当事人行为 `prevent`/`promote`、为自己利益、不正当三项要件建模，核验四象限——正当促成（真实成就，维持成就）、不正当促成（真实成就，视为不成就）、正当阻止（真实未成就，维持不成就）、不正当阻止（真实未成就，视为已经成就），另核验非为自己利益不拟制（[`art159_four_quadrants_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean)、[`art159_improper_prevention_deems_achieved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean)、[`art159_improper_promotion_deems_unachieved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean)）。
 - **拟制结果与真实成就状态必然相反（守恒/不变量）**（第 159 条）：全称证明拟制适用（扭曲成立）时拟制结果恒为真实成就状态的否定，拟制不适用时恒维持真实成就状态，并给出异或不变量（[`art159_deemed_opposite_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean)、[`art159_distortion_flips_actual`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean)、[`art159_no_distortion_preserves_actual`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean)、[`art159_deemed_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/ConditionsFabricated.lean)）。
@@ -899,10 +899,10 @@
 
 ### 《民法典》总则编增补核验：无权代理的三十日催告期、追认前善意撤销与赔偿上限（第 171 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean` 中对《民法典》第一百七十一条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 629–635 行（第 171 条属总则编代理节；第四批菜单将该条标注为 `civil_code_contracts` 系卷册归属笔误，实际收录以语料为准）。与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的撤销权是效力待定代理行为中的形成权，并非合同解除权；与同批 `self-dealing-agency`（第 168 条自己代理与双方代理的效力规则）分工互补。
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean` 中对《民法典》第一百七十一条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 629–635 行（第 171 条属总则编代理节；第四批菜单将该条标注为 `civil_code_contracts` 系卷册归属笔误，实际收录以语料为准）。与既有 `Contracts/Termination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的撤销权是效力待定代理行为中的形成权，并非合同解除权；与同批 `self-dealing-agency`（第 168 条自己代理与双方代理的效力规则）分工互补。
 
 - **第 171 条第 1 款三种无权形态同一规则**：没有代理权、超越代理权或者代理权终止后仍然实施代理行为，三种形态适用同一条款，均属无权代理；未经被代理人追认的，对被代理人不发生效力。证明三形态枚举锚与更换形态不改变终局效力的全称定理（[`art171_three_defects_all_unauthorized_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_three_defects_same_outcome`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)）。
-- **第 171 条第 2 款三十日催告悬崖**：以收到催告日第 100 日为例，第 129 日与第 130 日（最后一日，含）表示追认均有效，第 131 日（第 31 日）表示无效；沉默自窗口届满之日（第 130 日，含）起视为拒绝追认，明确拒绝在任何时点均不生追认效力（[`art171_ratification_window_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_within_window_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_effective_iff_timely_ratification`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_silence_deemed_refusal_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_explicit_refusal_never_effective`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_late_ratification_is_refusal`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)）。
+- **第 171 条第 2 款三十日催告悬崖**：以收到催告日第 100 日为例，第 129 日与第 130 日（最后一日，含）表示追认均有效，第 131 日（第 31 日）表示无效；第 130 日（窗口最后一日，含）沉默尚未拟制为拒绝，自窗口届满次日（第 131 日）起视为拒绝追认，明确拒绝在任何时点均不生追认效力（[`art171_ratification_window_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_within_window_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_effective_iff_timely_ratification`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_silence_deemed_refusal_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_explicit_refusal_never_effective`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_late_ratification_is_refusal`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)）。
 - **第 171 条第 2 款追认前善意撤销的竞合**：第 120 日追认、第 119 日撤销的，撤销先到而确定不生效；第 121 日撤销的，追认先到而对被代理人有效；无撤销通知的，追认有效。全称证明非善意相对人无撤销权（其效果只能为有效或不生效）、三态互斥穷尽且追认与撤销不能并存（[`art171_revocation_before_ratification_wins_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_ratification_before_revocation_wins_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_no_revocation_means_effective_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_ratification_revocation_mutually_exclusive`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_effect_trichotomy`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_bad_faith_no_revocation`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)）。
 - **第 171 条第 3 款赔偿上限**：以履行利益 1,000,000 分（10,000 元）为上限，请求 800,000 分全额支持、1,200,000 分仅支持 1,000,000 分；任一输入缺省返回缺省值而不静默归零，并全称证明可支持赔偿额不超过履行利益（[`art171_damages_cap_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_damages_capped`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_none_when_expected_none`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_none_when_claimed_none`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)）。
 - **第 171 条第 4 款过错分担守恒**：相对人知道或者应当知道行为人无权代理的，相对人和行为人按各自过错承担责任；相对人过错份额与行为人份额之和恒等于 100%，且非善意相对人同时丧失第 3 款的履行/赔偿选择资格（[`art171_fault_shares_conserved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_bad_faith_bars_good_faith_relief`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)、[`art171_fault_liability_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/UnauthorizedAgencyTriple.lean)）。
@@ -912,7 +912,7 @@
 
 ### 《民法典》总则编增补核验：自己代理与双方代理的同意/追认除外与效力布尔悬崖（第 168 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/SelfDealingAgency.lean` 中对《民法典》第一百六十八条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 615–617 行（第 168 条属总则编代理节；第四批菜单将该条标注为 `civil_code_contracts` 系卷册归属笔误，实际收录以语料为准，已在模块头、PR 正文与本映射三处声明）。与同批 `unauthorized-agency-triple`（第 171 条无权代理的三十日催告期、追认前善意撤销与赔偿上限）分工互补——本模块处理第 168 条自己代理与双方代理的禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的效力判定是代理行为本身的生效要件，并非合同解除权。
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/SelfDealingAgency.lean` 中对《民法典》第一百六十八条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 615–617 行（第 168 条属总则编代理节；第四批菜单将该条标注为 `civil_code_contracts` 系卷册归属笔误，实际收录以语料为准，已在模块头、PR 正文与本映射三处声明）。与同批 `unauthorized-agency-triple`（第 171 条无权代理的三十日催告期、追认前善意撤销与赔偿上限）分工互补——本模块处理第 168 条自己代理与双方代理的禁止及例外，不处理无权代理；与既有 `Contracts/Termination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的效力判定是代理行为本身的生效要件，并非合同解除权。
 
 - **第 168 条第 1 款自己代理的禁止与例外**：代理人不得以被代理人的名义与自己实施民事法律行为，但是被代理人同意或者追认的除外。证明未经同意或追认的自己代理行为不生效（[`art168_self_prohibited_without_approval`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/SelfDealingAgency.lean)），且行为生效当且仅当被代理人事先同意或事后追认（[`art168_self_consent_exception_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/SelfDealingAgency.lean)）。
 - **第 168 条第 2 款双方代理的禁止与例外**：代理人不得以被代理人的名义与自己同时代理的其他人实施民事法律行为，但是被代理的双方同意或者追认的除外。证明须双方均经同意或追认方生效（[`art168_dual_both_required_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/SelfDealingAgency.lean)），仅一方同意或追认的仍不生效（[`art168_dual_one_sided_ineffective`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/SelfDealingAgency.lean)）。
@@ -938,7 +938,7 @@
 
 ### 《民法典》违约损失赔偿可预见性上限增补核验：额度参数化取低结构、两侧悬崖与全额赔偿边界（第 584 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/UnforeseeableDamagesCap.lean` 中对《民法典》第 584 条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_contracts.md` 第 513 行，专题菜单标注语料与实际位置一致）。与 `LiquidatedDamagesAdjustment.lean`（第 585 条违约金调整，以经认定的实际损失为参数输入，其注释仅引用第 584 条为实际损失基础）分工互补、条文不重叠；与 `ContractTermination.lean`（第 563–566 条解除规则）不同制度。
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/UnforeseeableDamagesCap.lean` 中对《民法典》第 584 条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_contracts.md` 第 513 行，专题菜单标注语料与实际位置一致）。与 `LiquidatedDamagesAdjustment.lean`（第 585 条违约金调整，以经认定的实际损失为参数输入，其注释仅引用第 584 条为实际损失基础）分工互补、条文不重叠；与 `Contracts/Termination.lean`（第 563–566 条解除规则）不同制度。
 
 - **可预见性上限与额度参数化取低结构**（第 584 条）：以因违约造成的损失（含可得利益）为基数、以订约时预见或应当预见的损失为上限，赔偿额取二者中较低者，`min` 精确建模，无浮点近似（[`art584_cap_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/UnforeseeableDamagesCap.lean)、[`art584_award_amount_eq_min`](../CnLaw/Semantics/CivilCommercial/Contracts/UnforeseeableDamagesCap.lean)）。
 - **两侧悬崖与边界恒等**（第 584 条）：预见 80 万元 vs 实际损失 100 万元 → 赔 80 万元（上限捆绑侧）；预见 120 万元 vs 损失 100 万元 → 赔 100 万元（全额赔偿侧）；额度恰为 100,000,000 分时赔 100,000,000 分，99,999,999 分与 100,000,001 分在边界两侧 1 分之差分别赔 99,999,999 分与 100,000,000 分（[`art584_cap_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/UnforeseeableDamagesCap.lean)、[`art584_boundary_identity`](../CnLaw/Semantics/CivilCommercial/Contracts/UnforeseeableDamagesCap.lean)、[`art584_total_award_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/UnforeseeableDamagesCap.lean)）。
@@ -952,7 +952,7 @@
 
 ### 《民法典》总则编增补核验：责任竞合下受损害方的择一请求权与一择即定（第 186 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/VictimChoiceElection.lean` 中对《民法典》第 186 条进行 Lean 4 正面核验（19 条公开定理，不新增立法缺陷记录）。语料位置声明：第 186 条位于《民法典》**总则编**第八章民事责任（紧接第 185 条、第 187 条），原文逐字引自 `corpus/civil_code_general.md`（第 735 行）；菜单来源列记为 `corpus civil_code_tort`，与语料实际位置不符，本模块按实际位置引用并声明（同批 contract-formation-timing、offer-withdrawal-priority 等专题同此处理）。与既有 `PersonalInjuryDamages.lean`（《人身损害赔偿解释》第 12、14、15、17 条赔偿项目计算）分工互补：前者核验侵权路径的赔偿项目与数额，本模块只判定竞合是否成立与选择状态如何演化，不核算数额；与 `LiquidatedDamagesAdjustment.lean`（第 585 条违约金）、`ContractDeposit.lean`（第 588 条）、`ContractTermination.lean`（第 563–566 条）条文不重叠、互为边界；与同批 good-samaritan-immunity 专题（第 184 条）条文相邻不重叠。
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/VictimChoiceElection.lean` 中对《民法典》第 186 条进行 Lean 4 正面核验（19 条公开定理，不新增立法缺陷记录）。语料位置声明：第 186 条位于《民法典》**总则编**第八章民事责任（紧接第 185 条、第 187 条），原文逐字引自 `corpus/civil_code_general.md`（第 735 行）；菜单来源列记为 `corpus civil_code_tort`，与语料实际位置不符，本模块按实际位置引用并声明（同批 contract-formation-timing、offer-withdrawal-priority 等专题同此处理）。与既有 `PersonalInjuryDamages.lean`（《人身损害赔偿解释》第 12、14、15、17 条赔偿项目计算）分工互补：前者核验侵权路径的赔偿项目与数额，本模块只判定竞合是否成立与选择状态如何演化，不核算数额；与 `LiquidatedDamagesAdjustment.lean`（第 585 条违约金）、`Contracts/Deposit.lean`（第 588 条）、`Contracts/Termination.lean`（第 563–566 条）条文不重叠、互为边界；与同批 good-samaritan-immunity 专题（第 184 条）条文相邻不重叠。
 
 - **责任竞合三要件齐备性**：合同关系与违约行为成立、人身或财产权益受损害、请求权人为受损害方，四项齐备责任竞合始成立，受损害方始享有选择权；任一要件缺失的，两条路径均不成立。核验四要件齐备与四项逐一缺失的八组双向悬崖，并全称证明齐备的充要刻画（[`art186_concurrency_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/VictimChoiceElection.lean)、[`art186_concurrency_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/VictimChoiceElection.lean)、[`art186_any_element_missing_bars`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/VictimChoiceElection.lean)）。
 - **择一行使的两态与唯一性**：竞合成立时，受损害方择一行使——选择违约责任者违约路径成立、侵权路径不成立；选择侵权责任者相反；尚未选择者两条路径均为 `none`。全称证明两条路径必居其一且仅居其一、不得同时成立（[`art186_elected_state_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/VictimChoiceElection.lean)、[`art186_election_partition`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/VictimChoiceElection.lean)、[`art186_election_mutually_exclusive`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/VictimChoiceElection.lean)）。
@@ -965,7 +965,7 @@
 
 ### 《民法典》合同编通则增补核验：不可抗力免责分档、迟延后禁止援引与通知证明门控（第 590 条）
 
-本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean` 中对《民法典》第 590 条进行 Lean 4 正面核验（33 条公开定理，不新增立法缺陷记录；与既有 `ContractTermination.lean`（第 563–566 条合同解除权）条文不重叠、功能互补，与同批 `damage-mitigation-split`（第 591 条减损义务）分工互补）。
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean` 中对《民法典》第 590 条进行 Lean 4 正面核验（33 条公开定理，不新增立法缺陷记录；与既有 `Contracts/Termination.lean`（第 563–566 条合同解除权）条文不重叠、功能互补，与同批 `damage-mitigation-split`（第 591 条减损义务）分工互补）。
 
 - **第 590 条第 1 款免责分档**：以影响档位 `Impact`（全部不能履行 / 部分不能履行）与影响比例基点建模根据不可抗力的影响部分或者全部免除责任，免责比例等于影响比例；全部不能履行对应全部免除（10000 基点），部分不能履行对应部分免除（如 30%、70%）。证明免责比例与影响比例一致的充要刻画、免责比例不超过 10000、影响比例恒为正（[`art590_impact_bps_ne_zero`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)、[`art590_exemption_bps_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)、[`art590_exemption_bps_le`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)）。
 - **第 590 条第 2 款迟延后禁止援引悬崖**：迟延履行后发生不可抗力的，免责比例恒为 0；免责比例为正的，必非迟延履行后发生。证明 [`art590_delay_bars_exemption`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)、[`art590_exemption_pos_no_delay`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)。
@@ -977,6 +977,33 @@
 - **全部免除与剩余为零的等价**：责任金额确定且为正时，剩余责任金额为 0 当且仅当全部免除；全部免除的，免除金额恒等于责任金额（[`art590_residual_zero_iff_full`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)、[`art590_full_exemption_amount_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)）。
 - **具体算例（悬崖两侧）**：责任金额 1,000,000 分时，全部不能履行全部免除 1,000,000 分、剩余 0 分；30% 影响免除 300,000 分、剩余 700,000 分；70% 影响免除 700,000 分、剩余 300,000 分；同一全部不能履行迟延前发生免除 1,000,000 分、迟延后发生免除 0 分；70% 影响迟延前免除 700,000 分、迟延后免除 0 分；未及时通知或者未在合理期限内提供证明的，免除比例归零（[`art590_tiers_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)、[`art590_partial_amount_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)、[`art590_delay_two_states_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)、[`art590_delay_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)、[`art590_notice_proof_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/ForceMajeureExemption.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：自愿紧急救助免责四要件、全额免责守恒与重大过失无关性（第 184 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean` 中对《民法典》第 184 条进行 Lean 4 正面核验（24 条公开定理，不新增立法缺陷记录；与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）条文不重叠、功能互补，与同批 `victim-choice-election`（第 186 条责任竞合择一）分工互补）。
+
+- **第 184 条四要件齐备性**：以自愿、紧急、救助行为、造成受助人损害四项事实要件建模免责适用，核验四要件齐备与任一缺失的双向悬崖，并全称证明充要条件（[`art184_immunity_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_rescue_characterization_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_any_element_missing_bars`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)）。
+- **重大过失非法定要件（与一般侵权的根本差异）**：条文原文未将“无重大过失”设为免责要件，亦未设重大过失例外；本模块以布尔参数 `grossNegligence` 承载该争议事实，证明免责适用与免责比例不因重大过失之有无而改变——重大过失情形下仍全部免责（[`art184_gross_negligence_irrelevant`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_gross_negligence_no_exception`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)）。
+- **全额免责比例与责任金额**：免责适用时免责比例为 10000 基点（全部免责）、剩余比例为 0、救助人责任金额为 `some 0`；不适用时免责比例为 0、剩余比例为 10000、责任金额返回 `none`，不静默归零为 0，一般侵权责任另行核定（[`art184_exemption_full_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_exemption_zero_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_liability_some_zero_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_no_immunity_liability_none`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)）。
+- **守恒定理**：免责比例与剩余责任比例之和恒为 10000；受助人损害金额确定且免责适用时，免除金额与救助人责任金额之和恒等于损害金额（[`art184_rate_conserved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_amount_conserved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)）。
+- **免除金额的 `Option Nat` 承载**：受助人损害金额未确定时免除金额为 `none`，不静默归零；已确定且免责适用时免除金额等于损害金额（[`art184_exempt_amount_some_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_exempt_none_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_damage_none_exempt_none`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_damage_none_not_zero`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)）。
+- **具体算例（悬崖两侧）**：紧急救助致害 1,000,000 分全部免除、责任 0 分；非紧急情形本条不适用、责任 `none`、免责比例 0；重大过失为真与为假两态均全部免责；未致害或损害未确定时的边界（[`art184_immunity_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_emergency_two_states_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_gross_negligence_two_states_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_amount_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)、[`art184_damage_none_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/GoodSamaritanImmunity.lean)）。
+
+
+---
+
+### 《民法典》总则编增补核验：诉讼时效中止的六个月门槛与满六个月宽限（第 194 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean` 中对《民法典》第 194 条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录；与 `CivilTimeLimits.lean`（第 188、192、195(1)、199 条除斥总伞与 `Calendar` 参数化期间计算）互补——本模块仅建模第 194 条的中止规则，不重复建模该总伞与日历规则）。
+
+- **中止门槛的充要刻画与双向悬崖**：障碍发生日须不早于期间起算日、不晚于原届满日，且原届满日不超过障碍发生日加 180 日（剩余期间不超过六个月，含六个月）。时效第 0 日起算、第 365 日届满时，第 215 日（剩 150 日 = 5 个月）发生障碍中止成立，第 155 日（剩 210 日 = 7 个月）不成立；边界上第 185 日（剩 180 日 = 6 个月，含）成立而第 184 日（剩 181 日）不成立（[`art194_within_last_six_months_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_threshold_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)）。
+- **满六个月宽限的届满日与宽限悬崖**：中止原因消除之日决定届满日，届满日 = 消除日 + 180 日。同一障碍（第 50 日发生、原届满日第 230 日、剩 180 日），原因第 100 日消除的届满日为第 280 日，第 200 日消除的届满日为第 380 日——消除日相差 100 日，届满日相差 100 日（[`art194_expiry_after_clearing`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_grace_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)）。
+- **宽限长度守恒与不早于原届满日**：无论消除日为何，届满日减消除日恒等于 180 日；障碍于最后六个月内发生且消除日不早于障碍发生日的，宽限届满日不早于原届满日（[`art194_suspension_window_conserved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_extension_not_earlier`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)）。
+- **无障碍、障碍先于门槛与 `Option Nat` 兜底**：无障碍的按原届满日届满；障碍先于最后六个月的，中止不成立、届满日不受影响；中止成立而原因尚未消除（`none`）的，届满日为 `none`，不静默归于原届满日（[`art194_no_obstacle_no_suspension`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_obstacle_before_window_no_suspension`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_no_suspension_expiry_unchanged`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_not_cleared_expiry_none`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)）。
+- **届满日与中止状态的一致性**：届满日判定与三态状态（未中止、中止待消除、中止已消除）判定一致，状态两两互斥、三者穷尽（[`art194_effective_expiry_consistency`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_suspension_active_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_status_trichotomy`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_status_mutex`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)、[`art194_status_consistency`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
@@ -985,7 +1012,7 @@
 
 ## 约定周日发薪，周六调休上班会改变应付日吗？
 
-按《工资支付暂行规定》第七条，假设约定每月 15 日发薪，本月 15 日是休息的周日。若 14 日周六也休息、13 日周五上班，应在 13 日支付。若 14 日调休上班，应在 14 日支付。若 14 日安排不明，即使确定 13 日上班，也要先核实 14 日。[两种安排的证明](../CnLaw/Semantics/Social/WagePayment/WagePayday.lean)见 `sunday_payday`，资料缺失见 `missing_day`。
+按《工资支付暂行规定》第七条，假设约定每月 15 日发薪，本月 15 日是休息的周日。若 14 日周六也休息、13 日周五上班，应在 13 日支付。若 14 日调休上班，应在 14 日支付。若 14 日安排不明，即使确定 13 日上班，也要先核实 14 日。[两种安排的证明](../CnLaw/Semantics/Social/WagePayment/Payday.lean)见 `sunday_payday`，资料缺失见 `missing_day`。
 
 ## 职务文稿交付两年后，著作权会变吗？
 
@@ -1042,7 +1069,7 @@
 
 ## 认缴一样多，增资时能优先认缴的金额也一样吗？
 
-甲乙各认缴 100 万元，分别实缴 30 万元和 70 万元。有限公司增资 20 万元，同等条件下，若无特别发行限制且全体股东未约定偏离比例规则，甲可优先认缴 6 万元，乙可优先认缴 14 万元。只改变未缴部分，额度不变。若换成股份有限公司为增资发行新股，同样的数字不会自动给两人优先认购权，还要看章程或股东会决议是否赋权。[公司法第 227 条规则核验](../CnLaw/Semantics/CivilCommercial/Company/CompanyCapitalIncrease.lean)
+甲乙各认缴 100 万元，分别实缴 30 万元和 70 万元。有限公司增资 20 万元，同等条件下，若无特别发行限制且全体股东未约定偏离比例规则，甲可优先认缴 6 万元，乙可优先认缴 14 万元。只改变未缴部分，额度不变。若换成股份有限公司为增资发行新股，同样的数字不会自动给两人优先认购权，还要看章程或股东会决议是否赋权。[公司法第 227 条规则核验](../CnLaw/Semantics/CivilCommercial/Company/CapitalIncrease.lean)
 
 ## 债权人提议金额达标，能否少留一天通知时间？
 
@@ -1066,7 +1093,7 @@
 
 ## 有限责任公司设立时的出资缺口
 
-甲按章程在公司设立时应缴100万元，实际缴了60万元。乙、丙与甲共同设立公司，丁后来才入股。依《公司法》第五十条，甲、乙、丙对同一笔40万元缺口承担连带责任。乙补了15万元后，公司再向三人中的任何人请求补缴，合计最多还能收回25万元。丁不会仅因后来入股而承担本条责任。 [Lean](../CnLaw/Semantics/CivilCommercial/Company/CompanyFormation.lean)
+甲按章程在公司设立时应缴100万元，实际缴了60万元。乙、丙与甲共同设立公司，丁后来才入股。依《公司法》第五十条，甲、乙、丙对同一笔40万元缺口承担连带责任。乙补了15万元后，公司再向三人中的任何人请求补缴，合计最多还能收回25万元。丁不会仅因后来入股而承担本条责任。 [Lean](../CnLaw/Semantics/CivilCommercial/Company/Formation.lean)
 
 ## 货到了管理人手中，出卖人还能取回吗？
 
@@ -1080,7 +1107,7 @@
 
 ## 可能判七年，双方能否和解？
 
-非渎职过失犯罪可能判七年有期徒刑，仍在刑诉法第 288 条第一款第二项界限内。若真诚悔罪、通过赔偿等获谅解、被害人自愿和解且无前史，事实清楚、证据充分时法院应告知可以自行和解。若四年前曾故意犯罪，两条路径都被排除。和解仍须审查，即使协议有效，也不自动产生不起诉的结果。[规则核验](../CnLaw/Semantics/Procedural/CriminalProcedure/CriminalReconciliation.lean)（`seven_year_case`、`agreement_insufficient`）
+非渎职过失犯罪可能判七年有期徒刑，仍在刑诉法第 288 条第一款第二项界限内。若真诚悔罪、通过赔偿等获谅解、被害人自愿和解且无前史，事实清楚、证据充分时法院应告知可以自行和解。若四年前曾故意犯罪，两条路径都被排除。和解仍须审查，即使协议有效，也不自动产生不起诉的结果。[规则核验](../CnLaw/Semantics/Procedural/CriminalProcedure/Reconciliation.lean)（`seven_year_case`、`agreement_insufficient`）
 
 ## 离到期还有十天，破产申请受理后还计息吗？
 
@@ -1110,7 +1137,7 @@
 
 ## 公司在北京注册，只在上海工作，双方各向一地申请仲裁怎么办？
 
-同一劳动争议中，北京和上海原本都有地域管辖权。双方分别向两地申请后，由唯一履行地上海的仲裁委管辖。若实际工作地涉及多个辖区，模型比较各履行地仲裁委何时受理。依法受理后，单纯搬迁不改变管辖。[京沪验收例](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationJurisdiction.lean)
+同一劳动争议中，北京和上海原本都有地域管辖权。双方分别向两地申请后，由唯一履行地上海的仲裁委管辖。若实际工作地涉及多个辖区，模型比较各履行地仲裁委何时受理。依法受理后，单纯搬迁不改变管辖。[京沪验收例](../CnLaw/Semantics/Procedural/LaborArbitration/Jurisdiction.lean)
 
 ## 错过再次鉴定期限，还能申请复查吗？
 
@@ -1120,7 +1147,7 @@
 
 甲乙两家关联公司交替用工，未签书面劳动合同。经综合审查，两家符合[劳动争议解释（二）第3条](../corpus/labor_dispute_interp2.md#L15-L21)第一款第二项的情形。即使两家依法约定由甲付薪，只要查明劳动者没有同意，法院就应支持劳动者要求两家共同付薪的请求。
 
-如果是否同意还没查清，[模型](../CnLaw/Semantics/Social/LaborContract/LaborAffiliatePayment.lean)保留未决。若劳动者同意了这项合法约定，则适用第二款但书。工资约定不能直接用来判断另一项福利待遇。
+如果是否同意还没查清，[模型](../CnLaw/Semantics/Social/LaborContract/AffiliatePayment.lean)保留未决。若劳动者同意了这项合法约定，则适用第二款但书。工资约定不能直接用来判断另一项福利待遇。
 
 ## 劳动诉讼中加了一项请求，还要再申请仲裁吗？
 
@@ -1134,11 +1161,11 @@
 
 ## 派遣出境工作时，国内工伤保险关系是否中止
 
-职工被派遣出境工作18个月，依法不能参加当地工伤保险。依[《工伤保险条例》第44条](https://xzfg.moj.gov.cn/front/law/detail?LawID=610)（2010年修订，2011年1月1日起施行），其国内工伤保险关系**不中止**。单凭出境时长无法判断是否中止。仅缺少参保记录，也不能认定职工无法参保。 [Lean](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryOverseas.lean) · `unable_eighteen_months`
+职工被派遣出境工作18个月，依法不能参加当地工伤保险。依[《工伤保险条例》第44条](https://xzfg.moj.gov.cn/front/law/detail?LawID=610)（2010年修订，2011年1月1日起施行），其国内工伤保险关系**不中止**。单凭出境时长无法判断是否中止。仅缺少参保记录，也不能认定职工无法参保。 [Lean](../CnLaw/Semantics/Social/WorkInjury/Overseas.lean) · `unable_eighteen_months`
 
 ## 借调单位答应负担费用，谁承担工伤保险责任？
 
-甲单位的职工借调到乙单位，期间受到工伤事故伤害。即使双方约定乙负担费用，依[《工伤保险条例》第43条第3款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)，仍由甲承担工伤保险责任。没有约定，结论相同。两单位可以商定补偿办法。[模型](../CnLaw/Semantics/Social/WorkInjury/WorkInjurySecondment.lean)不判断约定效力，也不计算各项待遇由谁实际支付多少。
+甲单位的职工借调到乙单位，期间受到工伤事故伤害。即使双方约定乙负担费用，依[《工伤保险条例》第43条第3款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)，仍由甲承担工伤保险责任。没有约定，结论相同。两单位可以商定补偿办法。[模型](../CnLaw/Semantics/Social/WorkInjury/Secondment.lean)不判断约定效力，也不计算各项待遇由谁实际支付多少。
 
 ## 深圳离职时，月薪和季度工资要一起结清吗？
 
@@ -1146,7 +1173,7 @@
 
 ## 非工伤第三人侵权医疗费的医保先行支付与追偿
 
-境内非工伤事故中，第三人对依法应负担的 3,000 元合规医疗费全部拒付。无其他排除事由，手续齐备，当地核定应先付 3,000 元，即使患者已自行垫付，基金也应先付。实付后，第三人全部责任已确定且患者尚未获赔，经办机构应要求第三人偿还 3,000 元。若第三人事先已付清，基金无须先付。[Lean](../CnLaw/Semantics/Social/MedicalInsurance/MedicalAdvance.lean)
+境内非工伤事故中，第三人对依法应负担的 3,000 元合规医疗费全部拒付。无其他排除事由，手续齐备，当地核定应先付 3,000 元，即使患者已自行垫付，基金也应先付。实付后，第三人全部责任已确定且患者尚未获赔，经办机构应要求第三人偿还 3,000 元。若第三人事先已付清，基金无须先付。[Lean](../CnLaw/Semantics/Social/MedicalInsurance/Advance.lean)
 
 ## 当场罚款 101 元，可以当场收钱吗？
 
@@ -1160,27 +1187,27 @@
 
 ## 先行羁押 61 日，能折抵多少天？
 
-假设刑期已核定为 120 日，判决执行前可折抵的羁押日期去重后共 61 日。若判管制，前 60 日已经抵满，再多一日就换算到 122 日，余刑为零，另列 2 个刑期日供核验。若判拘役，折抵 61 日，还剩 59 日。这是对[《刑法》第四十一、四十四、四十七条](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7)的算术核验，不能单凭超额认定法律漏洞或违法羁押。[Lean 模型](../CnLaw/Semantics/Criminal/Sentencing/CriminalCustodyCredit.lean)
+假设刑期已核定为 120 日，判决执行前可折抵的羁押日期去重后共 61 日。若判管制，前 60 日已经抵满，再多一日就换算到 122 日，余刑为零，另列 2 个刑期日供核验。若判拘役，折抵 61 日，还剩 59 日。这是对[《刑法》第四十一、四十四、四十七条](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7)的算术核验，不能单凭超额认定法律漏洞或违法羁押。[Lean 模型](../CnLaw/Semantics/Criminal/Sentencing/CustodyCredit.lean)
 
 ## 漏报社保缴费额后，补办申报时怎么算差额？
 
-按《社会保险法》第 62 条，用人单位上月缴费 10,000 元，本月未按规定申报应缴额，暂按 11,000 元确定。若已缴足这笔钱，补报后核定应缴 10,500 元，则多缴 500 元。若只实缴 10,000 元，则还需补 500 元。征收机构按规定结算，具体退还或抵扣方式另核。[模型与证明](../CnLaw/Semantics/Social/SocialInsurance/SocialInsuranceAssessment.lean)
+按《社会保险法》第 62 条，用人单位上月缴费 10,000 元，本月未按规定申报应缴额，暂按 11,000 元确定。若已缴足这笔钱，补报后核定应缴 10,500 元，则多缴 500 元。若只实缴 10,000 元，则还需补 500 元。征收机构按规定结算，具体退还或抵扣方式另核。[模型与证明](../CnLaw/Semantics/Social/SocialInsurance/Assessment.lean)
 
 ## 同一发行人的另一只债券算在哪里？
 
 按[《养老保险公司监督管理暂行办法》](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html)第40、47条，假设上季末保险资金和养老基金总资产分别为6000万元和4000万元，本季末合计增至1.2亿元。两类资金在本季末分别持有同一债券200万元和300万元，保险资金另持同一发行人的另一只债券300万元。假定该发行人已确认为同一法人交易对手，且本例账面余额与交易对手口径余额相同。
 
-两项指标都以上季末的1亿元为分母。第一只债券占500万元 ÷ 1亿元 = **5%**，该法人占800万元 ÷ 1亿元 = **8%**。季末后第10个工作日向两方报齐仍在期限内，任一方到第11个工作日才报就已逾期。[Lean 算例](../CnLaw/Semantics/Social/Pension/PensionConcentration.lean)
+两项指标都以上季末的1亿元为分母。第一只债券占500万元 ÷ 1亿元 = **5%**，该法人占800万元 ÷ 1亿元 = **8%**。季末后第10个工作日向两方报齐仍在期限内，任一方到第11个工作日才报就已逾期。[Lean 算例](../CnLaw/Semantics/Social/Pension/Concentration.lean)
 
 ## 九人董事会何时要从三名独立董事增至五名？
 
-按[《养老保险公司监督管理暂行办法》第15条](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html)（金规〔2023〕13号，2023年11月25日施行），唯一控股股东不属例外时，出资和持股均为 50% 只需 3 席。两项均升至 51% 或仅一项升至 51%，都至少要 5 席。若该控股股东为保险集团（控股）公司或保险公司，养老保险公司适用例外时仍需 3 席。加严比例未必增加整数席位。四人董事会两档都需 2 席，只有人数为 3 或至少为 5 时下限才会上升。[席位证明](../CnLaw/Semantics/Social/Pension/PensionInsurerBoard.lean)
+按[《养老保险公司监督管理暂行办法》第15条](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html)（金规〔2023〕13号，2023年11月25日施行），唯一控股股东不属例外时，出资和持股均为 50% 只需 3 席。两项均升至 51% 或仅一项升至 51%，都至少要 5 席。若该控股股东为保险集团（控股）公司或保险公司，养老保险公司适用例外时仍需 3 席。加严比例未必增加整数席位。四人董事会两档都需 2 席，只有人数为 3 或至少为 5 时下限才会上升。[席位证明](../CnLaw/Semantics/Social/Pension/InsurerBoard.lean)
 
 ## 单位分立前已有劳动争议，起诉时列谁？
 
 原单位分立为甲、乙。承受关系明确，甲是分立后的实际用人单位，按[劳动争议解释（一）第26条](https://www.court.gov.cn/zixun/xiangqing/282121.html)列甲。若已认定具体承受劳动权利义务的单位不明确，甲、乙都列。仅凭手头资料不齐，模型不会直接列两家。若原单位与另一单位合并为丙，合并前的争议列丙。
 
-[这项核验](../CnLaw/Semantics/Social/LaborDisputes/LaborDisputeParties.lean)只回答本条指定哪些单位参加诉讼。甲、乙都参加诉讼，不能据此推断两家如何分担欠薪或是否承担连带责任。
+[这项核验](../CnLaw/Semantics/Social/LaborDisputes/Parties.lean)只回答本条指定哪些单位参加诉讼。甲、乙都参加诉讼，不能据此推断两家如何分担欠薪或是否承担连带责任。
 
 ## 新设单位登记后第 21 日仍没办开户，能直接罚款吗？
 
@@ -1192,7 +1219,7 @@
 
 ## 申请复议后，罚款能从 1000 元升到 1200 元吗？
 
-假设适用 2026 年 7 月 1 日施行的修订条例，只有罚款金额有争议，复议机关查明依法应从 1000 元改为 1200 元，其他条件齐备。没有第三人提出相反请求，即使只需增加一分钱，也应驳回申请人的行政复议请求。这不等于认定原金额正确。若第三人明确提出增至 1200 元的相反请求，可以按依法核定的金额变更。第三人仅参加复议不够，请求本身也不能创设变更事由。若依法应减至 800 元，则应变更为 800 元。 [Lean](../CnLaw/Semantics/Administrative/Reconsideration/ReconsiderationFine.lean)
+假设适用 2026 年 7 月 1 日施行的修订条例，只有罚款金额有争议，复议机关查明依法应从 1000 元改为 1200 元，其他条件齐备。没有第三人提出相反请求，即使只需增加一分钱，也应驳回申请人的行政复议请求。这不等于认定原金额正确。若第三人明确提出增至 1200 元的相反请求，可以按依法核定的金额变更。第三人仅参加复议不够，请求本身也不能创设变更事由。若依法应减至 800 元，则应变更为 800 元。 [Lean](../CnLaw/Semantics/Administrative/Reconsideration/Fine.lean)
 
 ## 社保基金举报第5个工作日才审查，告知期限会顺延吗？
 
@@ -1200,7 +1227,7 @@
 
 ## 股东代表诉讼要等满三十日吗？
 
-股份有限公司的股东连续持有恰好 1% 股份满 180 日时，监事会收到其针对董事履职违法致公司损失的适格书面请求。股东维持持股，监事会既未拒绝也未起诉，且没有紧急情形。收件后满 29 日，股东还不能据此为公司利益以自己名义起诉。满 30 日仍未诉，就可以。若已拒诉，无须等满 30 日。情况紧急且不立即起诉将使公司利益受到难以弥补的损害时，适格股东可跳过请求。紧急不能补足持股资格。[Lean 证明](../CnLaw/Semantics/CivilCommercial/Company/CompanyDerivativeSuit.lean)
+股份有限公司的股东连续持有恰好 1% 股份满 180 日时，监事会收到其针对董事履职违法致公司损失的适格书面请求。股东维持持股，监事会既未拒绝也未起诉，且没有紧急情形。收件后满 29 日，股东还不能据此为公司利益以自己名义起诉。满 30 日仍未诉，就可以。若已拒诉，无须等满 30 日。情况紧急且不立即起诉将使公司利益受到难以弥补的损害时，适格股东可跳过请求。紧急不能补足持股资格。[Lean 证明](../CnLaw/Semantics/CivilCommercial/Company/DerivativeSuit.lean)
 
 ## 债权人一直沉默，谁来还这十万元？
 
@@ -1212,7 +1239,7 @@
 
 ## 一人反对量刑建议，全案还能速裁吗？
 
-两名共同犯罪被告同案受审，其他条件均满足，可能判处的有期徒刑分别为 12 和 36 个月。法院可以选择速裁，受理后十日内审结，可延至十五日。若两人均为 12 个月，则不能据此延长。若一人为 37 个月，或其中一人对量刑建议有异议，全案不能速裁。已经适用速裁后，有人否认指控的犯罪事实，法院须转程序重新审理。这是程序保障的规则核验。[Lean](../CnLaw/Semantics/Procedural/CriminalProcedure/CriminalExpeditedTrial.lean)
+两名共同犯罪被告同案受审，其他条件均满足，可能判处的有期徒刑分别为 12 和 36 个月。法院可以选择速裁，受理后十日内审结，可延至十五日。若两人均为 12 个月，则不能据此延长。若一人为 37 个月，或其中一人对量刑建议有异议，全案不能速裁。已经适用速裁后，有人否认指控的犯罪事实，法院须转程序重新审理。这是程序保障的规则核验。[Lean](../CnLaw/Semantics/Procedural/CriminalProcedure/ExpeditedTrial.lean)
 
 ## 申请复议后才知道行政行为依据的文件，还能申请审查吗？
 
@@ -1224,7 +1251,7 @@
 
 另看同一笔拟罚 500 元的情形。机关充分听取申辩，逐项复核并采纳成立的证据后，仍不能仅因当事人申辩改罚 600 元。单看增加的 100 元，无法判断加重原因。
 
-[《行政处罚法》第 44、45、62 条规则核验](../CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyDefence.lean)仅检查这些程序义务与禁令，不判断决定整体效力。
+[《行政处罚法》第 44、45、62 条规则核验](../CnLaw/Semantics/Administrative/AdministrativePenalty/Defence.lean)仅检查这些程序义务与禁令，不判断决定整体效力。
 
 ## 持股满 179 日，能复制财务会计报告吗？
 
@@ -1234,11 +1261,11 @@
 
 ## 配合调查后，先前垫付的费用怎么办？
 
-参保人员恢复配合时，本次调查导致的联网结算暂停即告结束。假设暂停期间发生的 3000 元医疗费用已全额垫付，调查排除骗保后，经审核符合支付条件的部分为 2000 元，则按手工报销程序结算这 2000 元。排除骗保本身不能确定报销金额。[规则核验](../CnLaw/Semantics/Social/MedicalInsurance/MedicalFundInvestigation.lean)
+参保人员恢复配合时，本次调查导致的联网结算暂停即告结束。假设暂停期间发生的 3000 元医疗费用已全额垫付，调查排除骗保后，经审核符合支付条件的部分为 2000 元，则按手工报销程序结算这 2000 元。排除骗保本身不能确定报销金额。[规则核验](../CnLaw/Semantics/Social/MedicalInsurance/FundInvestigation.lean)
 
 ## 工资保证金保函足额，一年就够吗？
 
-施工合同期为18个月，应存工资保证金20万元。银行保函担保20万元、有效期12个月，金额刚好达标，期限还差6个月。反过来，若合同期只有8个月，保函仍须至少一年。两项都达标后还要核实施工期间保函是否一直有效。[第15、17条](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html) · [计算与证明](../CnLaw/Semantics/Social/WagePayment/WageBankGuarantee.lean)
+施工合同期为18个月，应存工资保证金20万元。银行保函担保20万元、有效期12个月，金额刚好达标，期限还差6个月。反过来，若合同期只有8个月，保函仍须至少一年。两项都达标后还要核实施工期间保函是否一直有效。[第15、17条](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html) · [计算与证明](../CnLaw/Semantics/Social/WagePayment/BankGuarantee.lean)
 
 ## 深圳停工第31日，工资支付周期还没过怎么办？
 
@@ -1256,7 +1283,7 @@
 
 ## 工会经费只按会员工资算吗？
 
-已建工会的单位当月会员工资共 30 万元，非会员工资共 20 万元。按全部 50 万元的 2% 应拨 1 万元。只按会员工资拨 6,000 元，就少了 4,000 元。会员个人会费不能抵这笔差额。[《工会法》第 43 条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) · [一般证明与算例](../CnLaw/Semantics/Social/TradeUnions/TradeUnionFunds.lean)
+已建工会的单位当月会员工资共 30 万元，非会员工资共 20 万元。按全部 50 万元的 2% 应拨 1 万元。只按会员工资拨 6,000 元，就少了 4,000 元。会员个人会费不能抵这笔差额。[《工会法》第 43 条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) · [一般证明与算例](../CnLaw/Semantics/Social/TradeUnions/Funds.lean)
 
 ## 只做人力资源管理咨询，逾期未备案就要罚款吗？
 
@@ -1280,7 +1307,7 @@
 
 ## 降岗处分期满，原工资会恢复吗？
 
-非管理人员受降低岗位等级处分，期间有悔改表现且没有再违规违纪违法，期满自动解除。今后考核、晋升等按国家规定办理，但解除本身不恢复原工资待遇。若复核或申诉查明事实不清、证据不足，应撤销并重新决定或责令重作。决定实际撤销且需恢复待遇时，应恢复相应工资。若核定工资损失为6000元（600000分），应予补偿。处分减轻也应补偿工资损失，变更后按需调整待遇，单纯变更未减轻不触发该项补偿。[处分规定第32、36至38条](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html) · [Lean](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionDisciplinePay.lean)
+非管理人员受降低岗位等级处分，期间有悔改表现且没有再违规违纪违法，期满自动解除。今后考核、晋升等按国家规定办理，但解除本身不恢复原工资待遇。若复核或申诉查明事实不清、证据不足，应撤销并重新决定或责令重作。决定实际撤销且需恢复待遇时，应恢复相应工资。若核定工资损失为6000元（600000分），应予补偿。处分减轻也应补偿工资损失，变更后按需调整待遇，单纯变更未减轻不触发该项补偿。[处分规定第32、36至38条](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html) · [Lean](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/DisciplinePay.lean)
 
 ## 假释六年后再犯，是否已过五年？
 
@@ -1304,11 +1331,11 @@
 
 ## 基本养老金申请在第几个工作日办结？
 
-按[《社会保险经办条例》第十八条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)，经办机构的办结期限为 20 个工作日。假设收件当天是工作日且计入，前 21 个自然日有两天休息，随后两天均上班。第 22 个自然日是第 20 个工作日，当天办结仍在期限内。次日办结就逾期了。[核验算例](../CnLaw/Semantics/Social/Pension/PensionDeadline.lean)
+按[《社会保险经办条例》第十八条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)，经办机构的办结期限为 20 个工作日。假设收件当天是工作日且计入，前 21 个自然日有两天休息，随后两天均上班。第 22 个自然日是第 20 个工作日，当天办结仍在期限内。次日办结就逾期了。[核验算例](../CnLaw/Semantics/Social/Pension/Deadline.lean)
 
 ## 当月工资 3,000 元，赔偿损失能扣 600 元吗？
 
-假设劳动者本人原因造成单位经济损失，劳动合同有相应约定，已确认尚应赔偿 2,000 元，当地月最低工资为 2,600 元。按《工资支付暂行规定》第十六条，工资的 20% 是 600 元，但扣完要保留至少 2,600 元，所以本月这项赔偿最多扣 400 元。少扣或不扣也符合这两项上限。[Lean 算例](../CnLaw/Semantics/Social/WagePayment/WageLossDeduction.lean) · `wage_3000`
+假设劳动者本人原因造成单位经济损失，劳动合同有相应约定，已确认尚应赔偿 2,000 元，当地月最低工资为 2,600 元。按《工资支付暂行规定》第十六条，工资的 20% 是 600 元，但扣完要保留至少 2,600 元，所以本月这项赔偿最多扣 400 元。少扣或不扣也符合这两项上限。[Lean 算例](../CnLaw/Semantics/Social/WagePayment/LossDeduction.lean) · `wage_3000`
 
 ## 90 名代表中 60 人出席，44 票同意够吗？
 
@@ -1316,7 +1343,7 @@
 
 ## 一次自助认证失败，养老金就要停发吗？
 
-退休人员一次自助认证失败，信息比对也无法确认资格。仅凭这两项结果，经办机构可以委托用人单位或第三方机构核实，不能依据[《社会保险经办条例》第26条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)直接认定应当停发。若涉嫌丧失资格后仍在领取，经办机构应当调查核实。经调查确认不符合资格，才依本条停止发放。[Lean 算例](../CnLaw/Semantics/Social/Pension/PensionVerification.lean)
+退休人员一次自助认证失败，信息比对也无法确认资格。仅凭这两项结果，经办机构可以委托用人单位或第三方机构核实，不能依据[《社会保险经办条例》第26条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)直接认定应当停发。若涉嫌丧失资格后仍在领取，经办机构应当调查核实。经调查确认不符合资格，才依本条停止发放。[Lean 算例](../CnLaw/Semantics/Social/Pension/Verification.lean)
 
 ## 季领年金9,000元如何计税
 
@@ -1338,7 +1365,7 @@
 
 ## 两个十年都含等号吗？
 
-工作人员在本事业单位连续工作120个月，提出订立聘用至退休合同的请求。距法定退休年龄恰好120个月时，[《事业单位人事管理条例》第14条](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)的订约义务尚未触发。若距法定退休年龄119个月，单位就应当订立。若本单位连续工作仅119个月，或本人没有提出这项请求，本条也不触发。[核验算例](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/PublicInstitutionRetirement.lean)
+工作人员在本事业单位连续工作120个月，提出订立聘用至退休合同的请求。距法定退休年龄恰好120个月时，[《事业单位人事管理条例》第14条](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)的订约义务尚未触发。若距法定退休年龄119个月，单位就应当订立。若本单位连续工作仅119个月，或本人没有提出这项请求，本条也不触发。[核验算例](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/ContractUntilRetirement.lean)
 
 ## 一年内分两次各旷工15个工作日，累计够了吗？
 
@@ -1346,7 +1373,7 @@
 
 ## 事业单位年度考核不合格与解除聘用合同
 
-在适用第16条且已排除其他禁止解除情形时，连续两年年度考核不合格，即使本人同意调岗，单位提前30日书面通知也满足本条要件。提前29日或仅口头通知均不满足。若只有本年不合格，同意调岗就不能走这条路，不同意调岗且提前30日书面通知才满足。单位仍可选择是否解除。 [Lean](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/InstitutionAssessment.lean)
+在适用第16条且已排除其他禁止解除情形时，连续两年年度考核不合格，即使本人同意调岗，单位提前30日书面通知也满足本条要件。提前29日或仅口头通知均不满足。若只有本年不合格，同意调岗就不能走这条路，不同意调岗且提前30日书面通知才满足。单位仍可选择是否解除。 [Lean](../CnLaw/Semantics/Administrative/PublicInstitutionPersonnel/Assessment.lean)
 
 ## 劳动保障监察调查到第 75 个工作日完成，超期了吗？
 
@@ -1470,7 +1497,7 @@
 
 ### 第三人直接向医院支付医疗费，会影响哪些工伤待遇？
 
-假设职工因第三人原因构成工伤，已经起诉第三人，经办机构以此为由拒付。一笔1万元的医疗费中，经核实第三人向医院支付了4,000元，第八条第三款的例外就覆盖这4,000元，余下6,000元须按待遇条件审查。医院收款这一事实本身不能证明职工或其近亲属已获得民事赔偿。若经办机构所称的诉讼经查并不存在，该理由与事实矛盾；是否起诉仍待查，应核实证据；确属其他拒付理由，则另行审查。以上判断均不直接核发待遇。[工伤保险行政案件规定第八条](../corpus/work_injury_admin_interp.md) · [模型与算例](../CnLaw/Semantics/Social/WorkInjury/ThirdPartyWorkInjury.lean)
+假设职工因第三人原因构成工伤，已经起诉第三人，经办机构以此为由拒付。一笔1万元的医疗费中，经核实第三人向医院支付了4,000元，第八条第三款的例外就覆盖这4,000元，余下6,000元须按待遇条件审查。医院收款这一事实本身不能证明职工或其近亲属已获得民事赔偿。若经办机构所称的诉讼经查并不存在，该理由与事实矛盾；是否起诉仍待查，应核实证据；确属其他拒付理由，则另行审查。以上判断均不直接核发待遇。[工伤保险行政案件规定第八条](../corpus/work_injury_admin_interp.md) · [模型与算例](../CnLaw/Semantics/Social/WorkInjury/ThirdPartyRecognitionAndBenefits.lean)
 
 ### 广东八级工伤职工离职，两笔补助分别由谁支付？
 
@@ -1482,7 +1509,7 @@
 
 ### 按时作出结论，专家组人数就一定合规吗？
 
-设区的市级劳动能力鉴定委员会抽取4名专家，收到申请后第55日作出结论。按《工伤保险条例》第25条，结论在60日内作出，但4人不符合3人或5人的要求。反过来，抽取5名专家，在没有延长或顺延时第61日才作出结论，人数合规，期限却已超过。这两项核验不能单独决定鉴定结论的效力。 [模型与证明](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryAssessment.lean)
+设区的市级劳动能力鉴定委员会抽取4名专家，收到申请后第55日作出结论。按《工伤保险条例》第25条，结论在60日内作出，但4人不符合3人或5人的要求。反过来，抽取5名专家，在没有延长或顺延时第61日才作出结论，人数合规，期限却已超过。这两项核验不能单独决定鉴定结论的效力。 [模型与证明](../CnLaw/Semantics/Social/WorkInjury/Assessment.lean)
 
 ### 一级至四级工伤职工退休后的待遇差额
 
@@ -1500,7 +1527,7 @@
 
 ### 跨省就业后的养老金领取地
 
-规则核验：已达到领取条件、当前基本养老保险关系在非户籍地 C 时，A、B、C 依次累计缴费180、120、119个月，选 B。C 满120个月则选 C。该变化来自法定顺位与门槛，不记作漏洞。[Lean 定理与算例](../CnLaw/Semantics/Social/Pension/PensionBenefitLocation.lean)
+规则核验：已达到领取条件、当前基本养老保险关系在非户籍地 C 时，A、B、C 依次累计缴费180、120、119个月，选 B。C 满120个月则选 C。该变化来自法定顺位与门槛，不记作漏洞。[Lean 定理与算例](../CnLaw/Semantics/Social/Pension/BenefitLocation.lean)
 
 ### 港澳台居民在三省分别缴费8年、8年、3年，由谁支付？
 
@@ -1664,7 +1691,7 @@
 
 ## 拒绝重新派遣是否等于提出解除？
 
-两者须分别核实。按[《劳务派遣暂行规定》](../corpus/labor_dispatch_interim_rules.md)第 12 条合法退回后，劳动者拒绝重新派遣且未提出解除，其他条件不变，原月薪 6000 元降至 5999 元，派遣单位依第 15 条第二款不得据此解除。维持 6000 元或提高至 6000.01 元，第一款允许解除。若降至 5999 元且劳动者拒绝并提出解除，适用第二款但书，不能仅凭该例外认定派遣单位享有单方解除权。多项条件同时变化时须先核定整体条件。[模型与证明](../CnLaw/Semantics/Social/LaborContract/LaborRedispatch.lean)
+两者须分别核实。按[《劳务派遣暂行规定》](../corpus/labor_dispatch_interim_rules.md)第 12 条合法退回后，劳动者拒绝重新派遣且未提出解除，其他条件不变，原月薪 6000 元降至 5999 元，派遣单位依第 15 条第二款不得据此解除。维持 6000 元或提高至 6000.01 元，第一款允许解除。若降至 5999 元且劳动者拒绝并提出解除，适用第二款但书，不能仅凭该例外认定派遣单位享有单方解除权。多项条件同时变化时须先核定整体条件。[模型与证明](../CnLaw/Semantics/Social/LaborContract/Redispatch.lean)
 
 
 ## 建工解释（二）第10条：典型案例三的工程价款复算
@@ -1683,7 +1710,7 @@
 
 算例：自愿参加风险文体活动、因其他参加者受损且无故意/重大过失，对该参加者免责；其他参加者有重大过失时，不适用自甘风险免责。第三人造成损害且经营者未尽到安全保障义务时，承担补充责任。非营运、无偿搭乘、机动车一方责任且无故意/重大过失时，减轻责任；机动车使用人有重大过失时，不减轻。
 
-模型与 17 条公开定理见 [`TortLiabilityBoundaries.lean`](../CnLaw/Semantics/CivilCommercial/Tort/TortLiabilityBoundaries.lean)，并已全部登记于 `CnLaw/AxiomAudit.lean`。原文以2020年5月28日通过、2021年1月1日起施行的《民法典》公布本为准，见[侵权责任编语料](../corpus/civil_code_tort.md)。
+模型与 17 条公开定理见 [`LiabilityBoundaries.lean`](../CnLaw/Semantics/CivilCommercial/Tort/LiabilityBoundaries.lean)，并已全部登记于 `CnLaw/AxiomAudit.lean`。原文以2020年5月28日通过、2021年1月1日起施行的《民法典》公布本为准，见[侵权责任编语料](../corpus/civil_code_tort.md)。
 
 ---
 
@@ -1749,7 +1776,7 @@
 
 ## 三名代表能自行放弃劳动者的仲裁请求吗？
 
-十名劳动者有共同请求，推举三名代表参加适用集体争议处理规定的普通仲裁，人数符合要求。九人未达到共同请求推举门槛，十人推举两名或六名代表均超出仲裁人数范围。即使人数合规，代表也不能未经某位被代表劳动者同意就放弃其仲裁请求。同意情况不明时待核。 [Lean](../CnLaw/Semantics/Procedural/LaborArbitration/LaborDisputeRepresentatives.lean)
+十名劳动者有共同请求，推举三名代表参加适用集体争议处理规定的普通仲裁，人数符合要求。九人未达到共同请求推举门槛，十人推举两名或六名代表均超出仲裁人数范围。即使人数合规，代表也不能未经某位被代表劳动者同意就放弃其仲裁请求。同意情况不明时待核。 [Lean](../CnLaw/Semantics/Procedural/LaborArbitration/DisputeRepresentatives.lean)
 
 ## 追加第三人后的劳动仲裁审限
 
@@ -1761,7 +1788,7 @@
 
 ## 追索 8000 元工资，能否申请先予执行？
 
-劳动者可以向仲裁庭申请先予执行，可以不提供担保。如果双方权利义务关系明确，且不先予执行将严重影响劳动者的生活，仲裁庭可以裁决先予执行，也可以不予准许。裁决先予执行后，移送人民法院执行。8000 元只是算例，单凭欠薪金额无法判断生活受影响的程度。[第 44 条算例](../CnLaw/Semantics/Procedural/LaborArbitration/LaborAdvanceExecution.lean)
+劳动者可以向仲裁庭申请先予执行，可以不提供担保。如果双方权利义务关系明确，且不先予执行将严重影响劳动者的生活，仲裁庭可以裁决先予执行，也可以不予准许。裁决先予执行后，移送人民法院执行。8000 元只是算例，单凭欠薪金额无法判断生活受影响的程度。[第 44 条算例](../CnLaw/Semantics/Procedural/LaborArbitration/AdvanceExecution.lean)
 
 ## 持工资欠条直接起诉，还要看诉请
 
@@ -1785,7 +1812,7 @@
 
 ## 同一仲裁裁决中仅部分劳动者起诉
 
-甲、乙、丙收到同一份仲裁裁决，仅甲在法定期限内依法起诉。其他相关起诉期限均已届满，用人单位也未起诉。裁决对甲不发生法律效力，对乙、丙发生法律效力。乙、丙申请执行时，人民法院应当受理。受理申请不保证执行到位。 [劳动争议司法解释（一）第 17 条](../CnLaw/Semantics/Procedural/LaborArbitration/LaborAwardEffect.lean)
+甲、乙、丙收到同一份仲裁裁决，仅甲在法定期限内依法起诉。其他相关起诉期限均已届满，用人单位也未起诉。裁决对甲不发生法律效力，对乙、丙发生法律效力。乙、丙申请执行时，人民法院应当受理。受理申请不保证执行到位。 [劳动争议司法解释（一）第 17 条](../CnLaw/Semantics/Procedural/LaborArbitration/AwardEffect.lean)
 
 ## 甲项目的工资专户能否划款清偿乙项目欠薪
 
@@ -1871,7 +1898,7 @@
 
 ## 户籍没迁，居民医保能否随迁？
 
-按[《社会保险经办条例》第13条第1、2款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（2023年12月1日起施行），居民医保参保人户籍未动，经常居住地从甲统筹区迁到乙区，医保关系可以按规定随同转移。仅短期出差、两项均未变则不触发。职工医保参保人跨统筹地区就业，职工医保关系随同转移。两种情形都还要区分条文效果与实际办理时间。[规则核验](../CnLaw/Semantics/Social/MedicalInsurance/MedicalInsuranceTransfer.lean)
+按[《社会保险经办条例》第13条第1、2款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（2023年12月1日起施行），居民医保参保人户籍未动，经常居住地从甲统筹区迁到乙区，医保关系可以按规定随同转移。仅短期出差、两项均未变则不触发。职工医保参保人跨统筹地区就业，职工医保关系随同转移。两种情形都还要区分条文效果与实际办理时间。[规则核验](../CnLaw/Semantics/Social/MedicalInsurance/Transfer.lean)
 
 ## 派遣劳动者申请职业病诊断或鉴定时，谁还缺材料？
 
@@ -1990,7 +2017,7 @@
 
 ## 未交答辩书，劳动仲裁还能继续吗？
 
-仲裁委受理后第 5 个工作日把申请书副本送达被申请人，送达及时。被申请人收件后第 11 个工作日仍未交答辩书，已超过通常的 10 个工作日答辩期。依《劳动争议调解仲裁法》第 30 条，未答辩本身不妨碍程序继续。仲裁委尚未收到答辩书，向申请人送达答辩书副本的 5 个工作日也就还没有起算。[规则核验](../CnLaw/Semantics/Procedural/LaborArbitration/LaborArbitrationReply.lean)
+仲裁委受理后第 5 个工作日把申请书副本送达被申请人，送达及时。被申请人收件后第 11 个工作日仍未交答辩书，已超过通常的 10 个工作日答辩期。依《劳动争议调解仲裁法》第 30 条，未答辩本身不妨碍程序继续。仲裁委尚未收到答辩书，向申请人送达答辩书副本的 5 个工作日也就还没有起算。[规则核验](../CnLaw/Semantics/Procedural/LaborArbitration/Reply.lean)
 
 ## 取得港澳台居民身份后，原缴费的84个月还算吗？
 
@@ -2101,7 +2128,7 @@
 
 假设劳动者从未接触、也不知道用人单位的商业秘密，还要查清另一件事。劳动者是否知悉或接触过与知识产权相关的保密事项？如果两类事项都没有，劳动者请求确认竞业限制条款不生效，法院依法支持。约定 12 个月不改变这一结论。
 
-同样是 12 个月，若劳动者接触过商业秘密，约定限制的业务范围却过宽，劳动者请求确认超过合理比例的部分无效，法院依法支持该请求。哪些业务超出合理范围，需要结合实际接触的内容判断。[劳动争议解释（二）第十三条](../corpus/labor_dispute_interp2.md#L71-L73) · [两组算例](../CnLaw/Semantics/Social/LaborContract/LaborNoncompete.lean)
+同样是 12 个月，若劳动者接触过商业秘密，约定限制的业务范围却过宽，劳动者请求确认超过合理比例的部分无效，法院依法支持该请求。哪些业务超出合理范围，需要结合实际接触的内容判断。[劳动争议解释（二）第十三条](../corpus/labor_dispute_interp2.md#L71-L73) · [两组算例](../CnLaw/Semantics/Social/LaborContract/Noncompete.lean)
 
 ## 企业只剩 100 元罚款，还能通过社保注销的结清检查吗？
 
@@ -2210,7 +2237,7 @@
 
 假设合法取得的供述之外只有一份书证。依[刑事诉讼法第55、56、60条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年修正），若收集程序违法、可能严重影响司法公正，又无法补正或作出合理解释，法院应排除书证。只剩供述，不能定罪处刑。有效补正或合理解释消除了这一排除事由，若仍有合理怀疑，仍不能定罪。
 
-[Lean 核验](../CnLaw/Semantics/Procedural/CriminalProcedure/CriminalEvidence.lean)覆盖任意数量的排除项。没有证据或只剩供述都不能通过（`only_confessions_block`）。即使没有供述，其他证据确实、充分时也可以认定有罪和处以刑罚（`without_confession`）。`document_boundary` 核验上述书证情形。通过证据审查不等于法院必须定罪。
+[Lean 核验](../CnLaw/Semantics/Procedural/CriminalProcedure/Evidence.lean)覆盖任意数量的排除项。没有证据或只剩供述都不能通过（`only_confessions_block`）。即使没有供述，其他证据确实、充分时也可以认定有罪和处以刑罚（`without_confession`）。`document_boundary` 核验上述书证情形。通过证据审查不等于法院必须定罪。
 
 ## 商品房余款少交一元会怎样？
 
@@ -2299,7 +2326,7 @@
 
 ## 骗取基金支出2万元，退回后还要罚多少？
 
-按[《社会保险经办条例》第55条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（2023年12月1日起施行）的通常规则，其他社会保险服务机构骗取2万元，须退回2万元，另罚4万至10万元，经办机构解除服务协议。同额的定点医药机构罚款幅度相同，条文还规定暂停相关责任部门涉及基金使用的社会保险服务6个月至1年，直至经办机构解除协议。不能据此推断定点机构免于解约。个案减免另行判断。[Lean 验收例](../CnLaw/Semantics/Social/SocialInsurance/SocialInsuranceFundFraud.lean)
+按[《社会保险经办条例》第55条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（2023年12月1日起施行）的通常规则，其他社会保险服务机构骗取2万元，须退回2万元，另罚4万至10万元，经办机构解除服务协议。同额的定点医药机构罚款幅度相同，条文还规定暂停相关责任部门涉及基金使用的社会保险服务6个月至1年，直至经办机构解除协议。不能据此推断定点机构免于解约。个案减免另行判断。[Lean 验收例](../CnLaw/Semantics/Social/SocialInsurance/FundFraud.lean)
 
 ## 深圳病伤假期工资何时由最低工资标准决定
 
@@ -2332,3 +2359,357 @@
 ## 社保欠费时，账户余额够不够与是否已经缴足有何区别？
 
 责令期限届满后，用人单位仍欠 10,000 元，账户有 9,999 元，确认未提供担保。《社会保险法》第 63 条第 2 款的余额条件和第 3 款的申请条件同时满足。征收机构可以要求担保、签订延期缴费协议，也可以在符合其他法定程序时申请法院执行。提供有效担保后，第 3 款的无担保条件不再成立。若只把余额补到 10,000 元，余额不足的条件消失，钱仍在账户里并不代表已经缴费。
+
+---
+
+### 《民法典》总则编增补核验：不适用诉讼时效的四类请求权清单与时效期间约定无效（第 196、197 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean` 中对《民法典》第一百九十六条、第一百九十七条进行 Lean 4 正面核验（20 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 781–789 行（第 196 条全条四项）、第 791–793 行（第 197 条两款），逐字引用。**条文编号更正（三处声明之一）**：任务书将约定无效表述为第 195 条第 2 款，经核语料实际位置，“诉讼时效的期间、计算方法以及中止、中断的事由由法律规定，当事人约定无效”与“当事人对诉讼时效利益的预先放弃无效”规定于**第 197 条**；第 195 条为诉讼时效中断的规定，已由 `CivilTimeLimits.lean`（第 195 条第 1 款）建模，本模块不重复，仅引第 197 条的约定无效衔接。与既有 `CivilTimeLimits.lean`（第 188、192、195(1)、199 条）条文不重叠、功能互补；与同批 `prescription-suspension-window`（第 194 条中止）、`prescription-special-start`（第 190–191 条起算）分工互补——本模块处理第 196 条清单与第 197 条约定无效，不处理中止、起算与届满规则。
+
+- **第 196 条四类请求权清单**：“下列请求权不适用诉讼时效的规定：”（一）“请求停止侵害、排除妨碍、消除危险”；（二）“不动产物权和登记的动产物权的权利人请求返还财产”；（三）“请求支付抚养费、赡养费或者扶养费”；（四）“依法不适用诉讼时效的其他请求权”。以 `ExemptClaim` 枚举八类请求权、`ExemptCategory` 归纳四项清单，全称证明归类穷尽且互斥（[`art196_category_sizes_conserved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)：四项清单请求权类型数 3、1、3、1 合计 8），并以 [`art196_exemption_decision_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean) 对四类逐个判定（停止侵害、排除妨碍、消除危险、不动产物权返还、未登记动产返还、抚养费、赡养费、扶养费、其他依法有据/无据）。
+- **第 196 条第（二）项登记要件**：不动产物权与登记的动产物权的返还请求不适用时效，非不动产物权且未登记的动产物权不属该项豁免——以不动产物权与登记的动产物权两维四种情形核验（[`art196_property_return_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art196_property_return_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art196_unregistered_movable_not_exempt`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）。第（四）项为兜底条款，须另有法律依据方可不适用时效（[`art196_other_statutory_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art196_other_statutory_no_basis_not_exempt`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）。
+- **第 197 条第 1 款时效期间约定无效**：“诉讼时效的期间、计算方法以及中止、中断的事由由法律规定，当事人约定无效。”约定延长（约定期限长于法定）或者约定缩短（约定期限短于法定）的，约定均无效——以 `periodAgreementValid` 作两态判定，未约定（`none`）有效、约定延长或缩短无效（[`art197_agreement_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_extension_invalid`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_shortening_invalid`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_extension_shortening_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）；实际适用的期间长度恒等于法定期间，约定不改变期间（[`art197_effective_period_conserved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_effective_period_invariant`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）。
+- **第 197 条第 2 款预先放弃无效**：“当事人对诉讼时效利益的预先放弃无效。”预先放弃的无效、未预先放弃的有效（[`art197_advance_waiver_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)、[`art197_advance_waiver_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）；约定有效与否的判定两态穷尽（[`art197_agreement_exhaustive`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）。
+- **清单与约定无效的衔接**：第 196 条的豁免定性仅由四项清单构成要件决定，不因第 197 条所称期间约定而改变（[`art196_exempt_independent_of_period_agreement`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionEnumLists.lean)）。
+
+---
+
+### 《民法典》总则编增补核验：诉讼时效的两个特殊起算点——法定代理终止之日与年满十八周岁之日（第 190 条、第 191 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean` 中对《民法典》第 190、191 条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录；与 `CivilTimeLimits.lean`（第 148、152、188、192、195(1)、199 条除斥总伞与 `Calendar` 参数化期间计算）互补——本模块仅建模第 190、191 条的两个特殊起算点，普通起算与末日规则由既有模块承担；与同批 `prescription-suspension-window`（第 194 条中止）、`prescription-enum-lists`（第 196–197 条）条文不重叠）。
+
+- **第 190 条特殊起算点（法定代理终止日与行为发生日）**：无/限制民事行为能力人对其法定代理人的请求权，诉讼时效期间自该法定代理终止之日起算；证明起算日等于终止日，行为发生于终止日之后的本条不适用而返回空值，法定代理尚未终止（`none`）的期间不起算（[`art190_start_some_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art190_start_none_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art190_start_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art190_unstarted_none_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)）。
+- **第 190 条终止日第 50 日与第 100 日的起算差异**：届满日仅由终止日决定，与行为日、知道日、请求日无关，且不早于以行为日起算的届满日；终止第 50 日的届满日第 1145 日、终止第 100 日的届满日第 1195 日，同一请求日第 1150 日由届满转为存续，届满日第 1145 日与次日第 1146 日仅差 1 日而存续与否截然相反（[`art190_deadline_determined_by_termination`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art190_correct_anchor_not_earlier_than_harm`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art190_termination_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art190_harm_anchor_wrong_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)）。
+- **第 191 条特殊起算点（年满十八周岁之日与行为发生日）**：未成年人遭受性侵害的损害赔偿请求权，诉讼时效期间自受害人年满十八周岁之日起算；证明起算日等于十八周岁生日，行为发生于生日当天或者之后的本条不适用而返回空值（[`art191_start_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art191_start_none_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art191_start_cliffs_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art191_inapplicable_none_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)）。
+- **第 191 条起算三态：受害人次第 99/100/101 月满十八周岁**：届满日仅由生日决定，与行为日、请求日无关，且严格晚于以行为日起算的届满日；受害人于第 2970、3000、3030 日满十八周岁的，届满日分别为第 4065、4095、4125 日，起算点随生日逐月顺延 30 日（[`art191_birthday_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art191_deadline_determined_by_birthday`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art191_correct_anchor_not_earlier_than_harm`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art191_harm_anchor_wrong_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)）。
+- **期间长度守恒与状态一致性**：无论起算日为何，届满日减起算日恒等于 1095 日；状态判定与存续/届满判定一致，特殊起算点缺失时状态恒为未起算且请求权恒未届满（[`art190_window_length_conserved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art191_window_length_conserved`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art190_status_consistency`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art191_status_consistency`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)、[`art190_unstarted_not_extinguished`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean)）。
+
+---
+
+### 《民法典》总则编增补核验：期间末日的对应日规则、闰日对应规则与法定休假日顺延（第 202–203 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean` 中对《民法典》第二百零二条、第二百零三条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 807 行、第 809 行、第 811 行。**条号更正（三处声明之二）**：第四批菜单与任务书将本主题标注为民法典 202/204，并把末日顺延规则描述为第 204 条；经逐字核对语料，该规则实际位于**第二百零三条**，**第二百零四条**为“期间的计算方法依照本法的规定，但是法律另有规定或者当事人另有约定的除外”之转致条款。本模块按语料实际位置逐字引用并建模第 202 条与第 203 条，不重复建模第 200 条（计量单位）、第 201 条（次日起算）与第 204 条（转致条款）。
+
+- **第 202 条对应日与月末日规则**：“按照年、月计算期间的，到期月的对应日为期间的最后一日；没有对应日的，月末日为期间的最后一日。” 以精确整数日历核验对应日存在与不存在两种情形——自 1 年 1 月 31 日起 1 个月，2 月无 31 日，最后一日为 1 年 2 月 28 日月末；自 1 年 12 月 31 日起 1 个月，1 月有 31 日，最后一日为 2 年 1 月 31 日对应日；并全称证明最后一日日号等于起始日号与到期月日数的较小者（[`art202_corresponding_day_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art202_corresponding_day_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art202_no_clamp_when_corresponding_exists`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art202_clamp_when_no_corresponding_day`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)）。
+- **第 202 条闰年与非闰年对应日规则**：自 2020 年 2 月 29 日起 1 年，2021 年非闰年无 2 月 29 日，最后一日为 2021 年 2 月 28 日月末；自 2020 年 2 月 29 日起 4 年，2024 年闰年有 2 月 29 日，最后一日为 2024 年 2 月 29 日对应日（[`art202_leap_day_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)）。
+- **第 203 条第 1 款法定休假日顺延**：“期间的最后一日是法定休假日的，以法定休假日结束的次日为期间的最后一日。” 核验末日为法定休假日时顺延至休假日结束之次日、非休假日时不顺延，并以连续休假日算例验证「休假日结束」——2024 年 1 月 6 日（周六）为休假日时顺延至 1 月 7 日，连续休假日 1 月 6 日、1 月 7 日（结束日 1 月 7 日）时顺延至 1 月 8 日（[`art203_holiday_shift_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art203_holiday_shift_iff`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art203_no_holiday_no_shift`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)）。
+- **第 202 条 + 第 203 条整链一致性**：第 203 条适用于第 202 条算出的最后一日；非休假日时整链结果等于第 202 条结果，休假日时等于休假日结束之次日，二者必居其一。以自 2023 年 12 月 31 日起 1 个月为例，第 202 条最后一日为 2024 年 1 月 31 日，该日为法定休假日时整链顺延至 2024 年 2 月 1 日（[`art202_203_pipeline_cliff_concrete`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art202_203_consistency`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art202_203_pipeline_no_holiday`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art202_203_pipeline_holiday`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)）。
+- **第 203 条第 2 款业务时间截止与 `Option Nat`**：“期间的最后一日的截止时间为二十四时；有业务时间的，停止业务活动的时间为截止时间。” 以 `Option Nat`（分钟）承载业务时间，`none` → 1440（二十四时），`some t` → t，不静默归零（[`art203_cutoff_none_midnight`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art203_cutoff_some_business`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art203_cutoff_within_day`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)）。
+- **月序算术**：证明到期月的月序按「月序减一加月数」对 12 取模、年份按商进位，年、月合并计算与总月数一次计算一致（[`art202_month_arithmetic`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)、[`art202_years_months_combined`](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean)）。
+
+---
+
+### 《民法典》合同编增补核验：房屋承租人优先购买权、拍卖五日前通知与侵害赔偿（第 726–728 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean` 中对《民法典》第七百二十六条、第七百二十七条、第七百二十八条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料依据 `corpus/civil_code_contracts.md` 第 951–957 行，逐字引用。期间计算口径与 `CivilTimeLimits.lean` 一致，依《民法典》第二百零一条第一款次日起算、闭区间计日（`[notifyDay + 1, notifyDay + 15]`）。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean`（第 705、707、716–718 条）及 `CnLaw/Semantics/CivilCommercial/Property/CoOwnershipPreemption.lean`（第 305 条按份共有人优先购买权）条文不重叠、功能互补。
+
+- **第 726 条第 1 款优先购买权资格与两项除外情形**：“出租人出卖租赁房屋的，应当在出卖之前的合理期限内通知承租人，承租人享有以同等条件优先购买的权利；但是，房屋按份共有人行使优先购买权或者出租人将房屋出卖给近亲属的除外。”全称证明优先购买权成立的充要条件及非租赁房屋、按份共有人行使优先购买权、出卖给近亲属三项排除规则（[`art726_preemption_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)、[`art726_coowner_excludes_preemption`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)、[`art726_close_relative_excludes_preemption`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)、[`art726_non_house_excludes_preemption`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)）。
+- **第 726 条第 2 款十五日答复期间与互斥穷尽不变量**：“出租人履行通知义务后，承租人在十五日内未明确表示购买的，视为承租人放弃优先购买权。”未通知（`notifyDay = none`）时不发生视为放弃（[`art726_no_notice_never_waived`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)）；已通知而未答复（`replyDay = none`）则视为放弃（[`art726_no_reply_after_notice_waived`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)）；具备优先购买权、符合同等条件且已通知时，有效行使与视为放弃严格互斥且穷尽（[`art726_notified_exercise_waiver_partition`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)）。具体算例（[`art726_fifteen_day_window_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)）：第 100 日通知，通知当日不计入，第 101 日至第 115 日答复可以行使，第 116 日（逾 1 日）答复或未答复即视为放弃。
+- **第 727 条委托拍卖五日前通知**：“出租人委托拍卖人拍卖租赁房屋的，应当在拍卖五日前通知承租人。承租人未参加拍卖的，视为放弃优先购买权。”全称证明未通知（`none`）不满足通知要件、五日前通知充要条件及参加/未参加拍卖的法律效果（[`art727_no_notice_untimely`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)、[`art727_timely_notice_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)、[`art727_unattended_timely_waived`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)、[`art727_attended_never_waived`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)），并以第 100 日拍卖对应第 95 日通知合规、第 96 日通知不合规作具体算例（[`art727_five_day_auction_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)）。
+- **第 728 条赔偿责任与第三人买卖合同效力分离**：“出租人未通知承租人或者有其他妨害承租人行使优先购买权情形的，承租人可以请求出租人承担赔偿责任。但是，出租人与第三人订立的房屋买卖合同的效力不受影响。”全称证明赔偿请求权充要条件及第三人房屋买卖合同效力不因侵害优先购买权而变动的不变量（[`art728_damages_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)、[`art728_third_party_sale_validity_invariant`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)、[`art728_infringement_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean)）。
+
+---
+
+### 《民法典》合同编增补核验：承租人欠租催告、合理期限与解除权（第 722 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean` 中对《民法典》第七百二十二条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料依据 `corpus/civil_code_contracts.md` 第 935 行，逐字引用。租金数额统一以分为计量单位，催告后的合理期限依第 201 条第 1 款次日起算、闭区间计日（`[demandDay + 1, demandDay + graceDays]`），并将“无正当理由”“合理期限”两项裁量概念显式参数化且声明不建模其个案裁量标准。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean`（第 705、707、716–718 条）及 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean`（第 563–566 条合同解除一般规则）条文不重叠、功能互补。
+
+- **欠租数额守恒与违约识别**（第 722 条）：已付租金与欠付租金之和恒等于应付租金（[`art722_rent_payment_conserved`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)）；到期前足额支付不构成违约（[`art722_full_timely_payment_no_default`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)），未支付（`latePaymentDay = none`）或到期后迟延支付构成租金给付违约（[`art722_unpaid_none_is_default`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)）。
+- **无正当理由要件与催告前置层级**（第 722 条）：“承租人无正当理由未支付或者迟延支付租金的，出租人可以请求承租人在合理期限内支付；承租人逾期不支付的，出租人可以解除合同。”承租人具有正当理由时，催告请求权与解除权均不成立（[`art722_just_cause_blocks_demand`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)、[`art722_just_cause_blocks_termination`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)）；未催告（`demandDay = none`）、未设定合理期限（`graceDays = none`）或期限日数为 0 时解除权不成立（[`art722_no_demand_blocks_termination`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)、[`art722_no_grace_blocks_termination`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)、[`art722_zero_grace_blocks_termination`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)）；解除权成立必以催告请求权成立为前提（[`art722_termination_implies_demand`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)）。
+- **合理期限补付与逾期解除互斥穷尽及具体算例**（第 722 条）：催告并给予正数合理期限后，合理期限内补付与逾期可解除严格互斥且穷尽（[`art722_post_demand_partition`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)、[`art722_cured_in_grace_blocks_termination`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)、[`art722_unpaid_after_demand_allows_termination`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)）。具体算例（[`art722_grace_window_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)、[`art722_just_cause_and_no_demand_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean)）：月租 5,000 元（500,000 分），第 100 日催告并给予 15 日合理期限，第 101 日与第 115 日补付阻却解除，第 116 日（仅逾 1 日）补付或催告后未付（`none`）均触发解除权。
+
+---
+
+### 《民法典》合同编增补核验：借款合同成立时点与利息三重结构（第 679、680 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean` 中对《民法典》第六百七十九条、第六百八十条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料依据 `corpus/civil_code_contracts.md` 第 791–797 行，逐字引用。本金与利息统一以分计量，利率统一以基点（bps）计量，缺省日期与未给定的外部上限均以 `Option Nat` 承载（不静默归零）。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/PrivateLending.lean`（民间借贷司法解释一年期 LPR 四倍上限、砍头息还原与复利双约束）层次互补、条文不重叠——本模块确立《民法典》法定基础规则与自然人之间借款无息推定。
+
+- **第 679 条自然人之间借款合同的实践性成立**：“自然人之间的借款合同，自贷款人提供借款时成立。”未提供借款（`disbursementDay = none`）或未达成合意（`agreedDay = none`）均不成立；提供借款的以提供借款之日为成立日，区别于非自然人之间借款合同以合意之日成立（[`art679_natural_unfunded_not_formed`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art679_natural_formed_at_disbursement`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art679_natural_no_agreement_not_formed`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art679_non_natural_formed_at_agreement`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art679_formation_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)）。
+- **第 680 条第 1 款禁止高利放贷与利率拆分守恒**：“禁止高利放贷，借款的利率不得违反国家有关规定。”外部法定上限未给定（`capBps = none`）时合规判定保持 `none`（[`art680_cap_none_unknown`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)）；给定上限时约定利率不超过上限为合规、超过即违背规定（[`art680_rate_compliant_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art680_usury_rejected`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)），且任意约定利率恒等于合规保留部分与超限部分之和（[`art680_rate_split_conserved`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)）。
+- **第 680 条第 2、3 款无约定与约定不明的二元分流**：“借款合同对支付利息没有约定的，视为没有利息。”“借款合同对支付利息约定不明确，当事人不能达成补充协议的，按照当地或者当事人的交易方式、交易习惯、市场利率等因素确定利息；自然人之间借款的，视为没有利息。”全称证明无约定一律无息、约定不明且无补充协议时自然人无息而非自然人按外部因素确定、达成补充协议优先按补充协议执行，以及视为没有利息时应还总额恒等于本金（[`art680_none_agreed_always_zero`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art680_unclear_natural_zero`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art680_unclear_non_natural_external`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art680_supplement_overrides_unclear`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art680_zero_interest_repayment_conserved`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)、[`art680_interest_structure_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean)）。
+
+---
+
+### 《民法典》合同编增补核验：委托合同任意解除权与无偿/有偿损害赔偿范围（第 933 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean` 中对《民法典》第九百三十三条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_contracts.md` 第 1569 行，逐字引用。本模块与既有 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean`（第 562–566 条合同解除一般规则）分工互补，专就第 933 条委托合同任意解除权及无偿、有偿赔偿范围作正面核验。
+
+- **随时解除权与双方对称**（第 933 条前段）：“委托人或者受托人可以随时解除委托合同。”无论解除方为委托人还是受托人，亦不论合同为无偿还是有偿，均享有随时解除权且适用同一赔偿范围规则（[`art933_both_parties_can_terminate_at_will`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)、[`art933_party_symmetry`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)）。
+- **不可归责事由免责**（第 933 条中段）：“因解除合同造成对方损失的，除不可归责于该当事人的事由外，”系不可归责于解除方的事由导致的，直接损失与履行利益赔偿均为 `none`，总赔偿额为 0（[`art933_non_attributable_exempts_all`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)）。
+- **无偿委托合同的赔偿范围与解除时间要件**（第 933 条后段）：“无偿委托合同的解除方应当赔偿因解除时间不当造成的直接损失，”以解除时间是否不当为两态要件：解除时间未不当的免赔（[`art933_gratuitous_proper_timing_no_damages`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)）；可归责且解除时间不当的仅赔偿直接损失，任何情形下均不赔偿合同履行后可以获得的利益（[`art933_gratuitous_improper_timing_direct_only`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)、[`art933_gratuitous_never_pays_expectation`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)、[`art933_gratuitous_timing_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)）。
+- **有偿委托合同的赔偿范围**（第 933 条末段）：“有偿委托合同的解除方应当赔偿对方的直接损失和合同履行后可以获得的利益。”有偿委托可归责解除时不以解除时间不当为前提，赔偿直接损失与履行利益（[`art933_paid_compensates_direct_and_expectation`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)、[`art933_paid_independent_of_improper_timing`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)、[`art933_paid_vs_gratuitous_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)）。
+- **缺失损失分支与损失分担守恒**：直接损失与履行利益以 `Option Nat` 承载并显式核验 `none` 分支（[`art933_none_direct_loss_zero`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)、[`art933_none_expectation_paid_direct_only`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)、[`art933_both_none_zero_damages`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)）；解除方应赔额与对方自担额之和恒等于主张总损失，且同案情形下有偿赔偿不低于无偿，可归责且解除时间不当时差额恰等于履行利益（[`art933_loss_allocation_conserved`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)、[`art933_paid_ge_gratuitous`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)、[`art933_paid_vs_gratuitous_gap`](../CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean)）。
+
+---
+
+### 《民法典》合同编增补核验：业主共同决定解聘物业服务人、提前六十日书面通知与退出移交（第 946、949 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean` 中对《民法典》第九百四十六条、第九百四十九条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_contracts.md` 第 1613–1615 行（第 946 条）、第 1625–1627 行（第 949 条）及 `corpus/civil_code_general.md`（第 201 条第 1 款），逐字引用。本模块与既有 `CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean`、`CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean`（第 278 条业主共同决定的参与与同意比例、表决票核对）分工互补，亦与 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean`（第 201–204 条期间规则）保持口径一致。
+
+- **法定程序共同决定与提前六十日书面通知**（第 946 条第 1 款、第 201 条第 1 款）：“业主依照法定程序共同决定解聘物业服务人的，可以解除物业服务合同。决定解聘的，应当提前六十日书面通知物业服务人，但是合同对通知期限另有约定的除外。”合同未另行约定（`none`）时适用 60 日，另有约定（`some d`）时以约定期限为准；未书面通知（`writtenNoticeDay = none`）或未经法定程序共同决定的，解聘通知要件不成立（[`art946_default_notice_days_none`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art946_contractual_notice_days_override`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art946_no_written_notice_fails`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art946_without_joint_decision_fails`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art946_termination_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)）。按第 201 条第 1 款次日起算，第 100 日书面通知且无另行约定时，第 100 日与第 159 日不满足、第 160 日满足；合同约定 30 日时第 129 日不满足、第 130 日满足（[`art946_sixty_day_notice_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art946_contractual_override_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)）。
+- **解聘造成物业服务人损失的赔偿与免责**（第 946 条第 2 款）：“依据前款规定解除合同造成物业服务人损失的，除不可归责于业主的事由外，业主应当赔偿损失。”属不可归责于业主的事由免赔，非不可归责于业主时应当赔偿，且损失为 `none` 时返回 `none`（[`art946_non_attributable_exempts_owners`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art946_attributable_owners_compensate`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art946_none_provider_loss_zero`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)）。
+- **原物业服务人退出移交义务与违约后果**（第 949 条第 2 款）：“原物业服务人违反前款规定的，不得请求业主支付物业服务合同终止后的物业费；造成业主损失的，应当赔偿损失。”违反移交义务的丧失终止后物业费请求权并须赔偿业主损失，依约移交的不产生违约赔偿且保留请求资格（[`art949_breach_bars_post_termination_fee`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art949_breach_triggers_owner_damages`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art949_compliant_handover_no_breach_damages`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art946_949_compensation_and_handover_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)）。
+- **双项金额守恒**：业主应赔额与物业自担额之和恒等于物业总损失；准予请求的终止后物业费与丧失请求权额之和恒等于主张总额（[`art946_provider_loss_conserved`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)、[`art949_post_fee_conserved`](../CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean)）。
+
+---
+
+### 《民法典》合同编增补核验：中介合同绕开中介人直接订立合同支付报酬（第 965 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean` 中对《民法典》第九百六十五条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_contracts.md` 第 1677 行（第 965 条）及第 1671 行（第 963 条第 1 款报酬确定规则），逐字引用。
+
+- **四项累积构成要件与逐项缺失判定**（第 965 条）：“委托人在接受中介人的服务后，利用中介人提供的交易机会或者媒介服务，绕开中介人直接订立合同的，应当向中介人支付报酬。”本模块证明支付报酬义务成立的充要条件为接受服务、利用交易机会或媒介服务、绕开中介人、直接订立合同四项同时具备，交易机会与媒介服务二者择一即可，欠缺任一要件则不触发第 965 条义务且应付报酬为 `none`（[`art965_trigger_iff`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_trading_opportunity_suffices`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_intermediary_service_suffices`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_no_accepted_service_not_triggered`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_neither_contribution_not_triggered`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_no_bypass_not_triggered`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_no_direct_contract_not_triggered`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_not_triggered_payable_none`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_elements_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)）。
+- **报酬确定顺位与 `Option Nat` 显式覆盖**（第 965 条、第 963 条第 1 款）：要件齐备时有约定报酬（`some a`）优先按约定支付；未约定（`none`）时依合理报酬确定；两者皆 `none` 时返回 `none`，不静默归零（[`art965_agreed_fee_takes_precedence`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_fallback_to_reasonable_fee_when_agreed_none`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_both_fees_none_returns_none`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_fee_resolution_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)）。
+- **报酬分配守恒与两态穷尽**：应支付报酬与免于支付数额之和恒等于基准报酬额，触发与否呈两态穷尽（[`art965_remuneration_allocation_conserved`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)、[`art965_trigger_exhaustive`](../CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean)）。
+
+---
+
+### 《民法典》婚姻家庭编增补核验：隐瞒重大疾病可撤销婚姻与一年除斥期间（第 1053 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean` 中对《民法典》第一千零五十三条（结合第二百零一条第一款期间起算规则）进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料来源为 `corpus/civil_code_family.md` 第 67–69 行（第 1053 条两款）及 `corpus/civil_code_general.md` 第 803 行（第 201 条第 1 款），逐字引用。与既有 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean`（第 148、152、188、192、195(1)、199 条一般除斥期间与诉讼时效）、`CnLaw/Semantics/CivilCommercial/Family/MarriageInvalidity.lean`（第 1047、1051 条无效婚姻）及 `DivorceCoolingOff.lean` / `DivorceRegistration.lean` / `DivorceLitigation.lean`（第 1076–1082 条离婚规则）条文不重叠、分工互补。
+
+- **第 1053 条第 1 款撤销事由要件**：“一方患有重大疾病的，应当在结婚登记前如实告知另一方；不如实告知的，另一方可以向人民法院请求撤销婚姻。”经证明，撤销事由成立当且仅当一方患有重大疾病且未在结婚登记前如实告知（[`art1053_ground_iff`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)）；未患重大疾病或婚前已如实告知的，均不得依本条请求撤销婚姻（[`art1053_no_illness_no_ground`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)、[`art1053_disclosed_no_ground`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)）。
+- **第 1053 条第 2 款与第 201 条第 1 款一年除斥期间**：以平年整日算术近似 365 日建模，知道当日不计入、自次日 `knowDay + 1` 起算至 `knowDay + 365` 日届满（闭区间）。经证明，知道当日排除、次日纳入、第 365 日有效、第 366 日届满消灭（[`art1053_art201_know_day_excluded`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)、[`art1053_art201_next_day_included`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)、[`art1053_last_day_included`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)、[`art1053_after_expiry_excluded`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)）；任意起算日的闭区间长度恒为 365 日，且请求日必然且唯一落入当日及之前、一年期间内或届满后三类情形之一（[`art1053_window_span_conserved`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)、[`art1053_temporal_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)）。
+- **可选日期空值分支与具体算例**：知道之日与请求之日均采用 `Option Nat`，显式证明尚未知道（`knowDay = none`）期间未起算、尚未请求（`requestDay = none`）不成立有效撤销请求（[`art1053_knowDay_none_not_started`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)、[`art1053_requestDay_none_not_requested`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)），并以第 100 日知道隐瞒重大疾病为例在起算与届满两侧逐日核验：第 100 日不计入、第 101 日与第 465 日有效、第 466 日届满消灭（[`art1053_start_and_end_concrete`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)、[`art1053_ground_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean)）。
+
+---
+
+### 《民法典》婚姻家庭编增补核验：离婚后子女抚养年龄分期原则（第 1084 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean` 中对《民法典》第一千零八十四条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料来源为 `corpus/civil_code_family.md` 第 211–215 行（第 1084 条全条三款），逐字引用。与既有 `CnLaw/Semantics/CivilCommercial/Family/DivorceRegistration.lean`（第 1076–1078 条登记离婚）、`DivorceCoolingOff.lean`（第 1077 条离婚冷静期）及 `DivorceLitigation.lean`（第 1079–1082 条诉讼离婚）条文不重叠、分工互补：上述模块建模离婚程序与离婚请求权，本模块专注离婚后第 1084 条的子女抚养年龄分期原则。
+
+- **第 1084 条第 1、2 款父母子女关系与权义不变量**：“父母与子女间的关系，不因父母离婚而消除。离婚后，子女无论由父或者母直接抚养，仍是父母双方的子女。”且“离婚后，父母对于子女仍有抚养、教育、保护的权利和义务。”经全称证明，无论是否离婚及由父或母直接抚养，上述身份关系与抚养、教育、保护权义恒常存续（[`art1084_relation_invariant_under_divorce_and_custodian`](../CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean)）。
+- **第 1084 条第 3 款三段年龄分期守恒与互斥**：按不满两周岁（`age < 2`）、已满两周岁不满八周岁（`2 ≤ age < 8`）、已满八周岁（`8 ≤ age`）三段划分，全称证明三段分期指示和恒为 1（穷尽且互斥，[`art1084_age_tier_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean)），逐项证明三段分期充要条件（[`art1084_under_two_iff`](../CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean)、[`art1084_two_to_seven_iff`](../CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean)、[`art1084_eight_or_older_iff`](../CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean)），并证明不满两周岁母亲直接抚养原则与已满八周岁应当尊重真实意愿两项要件严格互斥（[`art1084_mother_principle_and_wish_disjoint`](../CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean)）。
+- **空值分支与两周岁、八周岁两侧具体算例**：子女周岁采用 `Option Nat`，显式证明 `childAgeYears = none` 返回年龄未查明且三项年龄规则均不触发（[`art1084_age_none_unknown`](../CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean)）；具体算例覆盖 1 周岁与 2 周岁两侧（1 周岁适用由母亲直接抚养原则，2 周岁起协议不成由法院按最有利于未成年子女原则判决，[`art1084_age_one_vs_two_concrete`](../CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean)）及 7 周岁与 8 周岁两侧（7 周岁不触发尊重真实意愿要件，8 周岁起无论协议与否均须尊重其真实意愿，[`art1084_age_seven_vs_eight_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean)）。
+
+---
+
+### 《婚姻家庭编解释（一）》增补核验：父母为子女购房出资归属与份额守恒（第 29 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean` 中对《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》（法释〔2020〕22号）第二十九条（并衔接《民法典》第一千零六十二条第一款第四项、第一千零六十三条第三项）进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_family_interp1.md` 第 113、115 行及 `corpus/civil_code_family.md` 第 97、105、111、117 行，逐字引用。与既有 `CnLaw/Semantics/CivilCommercial/Family/SpousalProperty.lean`（一般夫妻财产归属，显式排除父母购房出资等特别情形）条文互补、不重叠。
+
+- **婚前出资个人赠与推定与明示除外（第 29 条第 1 款）**：“当事人结婚前，父母为双方购置房屋出资的，该出资应当认定为对自己子女个人的赠与，但父母明确表示赠与双方的除外。”经证明，婚前出资归属仅取决于父母是否明确表示赠与双方（两态），不受婚后约定字段影响（[`art29_pre_marriage_default_personal`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)、[`art29_pre_marriage_explicit_both_joint`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)、[`art29_pre_marriage_ignores_post_agreement`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)）。
+- **婚后出资约定优先与民法典第 1062 条补位（第 29 条第 2 款）**：“当事人结婚后，父母为双方购置房屋出资的，依照约定处理；没有约定或者约定不明确的，按照民法典第一千零六十二条第一款第四项规定的原则处理。”明确约定时一律依约定定性；无约定或约定不明确时，若赠与合同确定只归一方则依第 1063 条第 3 项归自己子女个人，否则归夫妻共同所有（[`art29_post_marriage_clear_agreement_personal`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)、[`art29_post_marriage_no_or_unclear_agreement_default_joint`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)、[`art29_post_marriage_no_or_unclear_agreement_art1063_3_personal`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)）。
+- **出资分额守恒与未查明数额隔离**：以 `Option Nat` 承载出资分额（1 元 = 100 分），查明数额时夫妻双方对应分额之和恒等于总出资额（[`art29_allocated_shares_conserved`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)），未查明（`none`）时恒返回 `none` 而不静默归零（[`art29_contribution_none_returns_none`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)）。
+- **具体算例**：以父母出资 500,000 元（50,000,000 分）为例，婚前男方父母未明确表示赠与双方归男方个人 50,000,000 分，明确表示赠与双方则各享 25,000,000 分；婚后女方父母有明确约定归自己子女时归女方个人 50,000,000 分，无约定或约定不明确且无单方赠与合同时双方各享 25,000,000 分（[`art29_pre_marriage_two_states_concrete`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)、[`art29_post_marriage_agreement_and_default_concrete`](../CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean)）。
+
+---
+
+### 《婚姻家庭编解释（一）》增补核验：婚前按揭婚后共同还贷补偿与分额守恒（第 78 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean` 中对《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》（法释〔2020〕22号）第七十八条（并衔接《民法典》第一千零八十七条第一款）进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_family_interp1.md` 第 293、295 行及 `corpus/civil_code_family.md` 第 227 行，逐字引用。
+
+- **四项前置要件与协议优先（第 78 条第 1 款）**：“夫妻一方婚前签订不动产买卖合同，以个人财产支付首付款并在银行贷款，婚后用夫妻共同财产还贷，不动产登记于首付款支付方名下的，离婚时该不动产由双方协议处理。”经证明，四项构成要件须全部具备方适用本条，缺任一项均不适用；要件具备且双方达成协议时优先依协议处理（[`art78_prerequisites_iff`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_missing_prerequisite_not_applicable`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_agreement_first`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)）。
+- **协议不成时的不动产归属、余贷定性与补偿义务（第 78 条第 2 款）**：“依前款规定不能达成协议的，人民法院可以判决该不动产归登记一方，尚未归还的贷款为不动产登记一方的个人债务。双方婚后共同还贷支付的款项及其相对应财产增值部分，离婚时应根据民法典第一千零八十七条第一款规定的原则，由不动产登记一方对另一方进行补偿。”（[`art78_no_agreement_to_registered_party`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_outcome_exhaustive`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)）。
+- **均等基准下的补偿公式、精确二倍界与总额守恒**：就已核定的共同还贷款项 `repay` 与相对应增值 `appr`（单位：分），补偿额 `(repay + appr) / 2` 与登记方留存份额 `(repay + appr) - (repay + appr) / 2` 之和恒等于 `repay + appr`，并精确满足 `2 * comp ≤ repay + appr ≤ 2 * comp + 1`（偶数分时 `2 * comp = repay + appr` 且双方份额相等），同时关于两项输入单调递增（[`art78_compensation_retained_conserved`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_compensation_double_bounds`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_compensation_even_exact_double`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_compensation_monotone`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_option_conservation`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)）。
+- **未查明数额隔离与具体算例**：余贷、共同还贷与相对应增值均以 `Option Nat` 承载，任一项为 `none` 时对应输出恒为 `none`（[`art78_joint_repay_none_no_comp`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_appreciation_none_no_comp`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_remaining_loan_none_no_debt`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)）。以共同还贷 400,000 元、相对应增值 200,000 元、余贷 600,000 元为例，协议不成时余贷 60,000,000 分归登记方个人债务，补偿另一方 30,000,000 分、留存 30,000,000 分；奇分 10,000,001 分时补偿 5,000,000 分、留存 5,000,001 分，严格守恒（[`art78_compensation_and_debt_concrete`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)、[`art78_prerequisites_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean)）。
+
+---
+
+### 《婚姻家庭编解释（一）》增补核验：子女抚养费比例标准与月收入守恒（第 49 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean` 中对《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》（法释〔2020〕22号）第四十九条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_family_interp1.md` 第 177、179、181、183 行，逐字引用。全部比例核验以分（fen）为单位采用整数交叉相乘，无整除舍入偏差。
+
+- **单子女 20%–30% 与多子女不超过 50% 一般比例标准（第 49 条第 2 款）**：“有固定收入的，抚养费一般可以按其月总收入的百分之二十至三十的比例给付。负担两个以上子女抚养费的，比例可以适当提高，但一般不得超过月总收入的百分之五十。”经证明，单子女一般区间恒位于多子女 50% 上限之内，整元月收入（`100 * k` 分）下 `20 * k`、`30 * k` 与 `50 * k` 为精确端点，越界 1 分即超出一般比例（[`art49_single_child_range_iff`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_multi_child_cap_iff`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_single_child_within_multi_cap`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_single_child_exact_endpoints`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_multi_child_exact_cap`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)）。
+- **月收入分配守恒与给付方自留底线**：凡符合一般 50% 上限的抚养费，支出额与给付方自留月收入之和恒等于月总收入，且给付方自留月收入恒不低于所付抚养费总额（[`art49_income_split_conserved`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_payer_retains_at_least_half`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)）。
+- **无固定收入参照适用、特殊情况调整与未查明数额隔离（第 49 条第 3、4 款）**：无固定收入依据当年总收入或同行业平均收入折算后适用同等比例标准；存在特殊情况时允许适当提高或降低比例；收入基数或拟定数额为 `none` 时返回待核定而不静默归零，子女数为 0 时无给付义务（[`art49_nonfixed_same_ratio_as_fixed`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_special_circumstance_allows_adjustment`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_income_none_undetermined`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_proposed_none_undetermined`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_zero_children_not_applicable`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)）。
+- **具体算例**：以月总收入 10,000 元（1,000,000 分）为例：抚养 1 名子女时 1,999.99 元低于 20% 超出一般比例，2,000.00 元与 3,000.00 元符合一般比例，3,000.01 元超过 30% 超出一般比例；负担 2 名子女时 5,000.00 元符合 50% 上限，5,000.01 元超出一般比例——各差 1 分即发生合规性转换（[`art49_single_child_boundaries_concrete`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)、[`art49_multi_child_nonfixed_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean)）。
+
+---
+
+### 《民法典》婚姻家庭编增补核验：离婚损害赔偿五项法定情形与无过错方要件（第 1091 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean` 中对《民法典》第一千零九十一条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_family.md` 第 237–247 行，逐字引用。与既有 `DivorceRegistration.lean`（第 1076–1078 条登记离婚）、`DivorceCoolingOff.lean`（第 1077 条离婚冷静期）、`DivorceLitigation.lean`（第 1079–1082 条诉讼离婚）、`SpousalProperty.lean`（第 1062、1063、1065 条夫妻财产）及 `SpousalJointDebt.lean`（第 1064 条夫妻共同债务）条文不重叠、分工互补；与同批 `HiddenCommonPropertyPenalty`（第 1092 条侵占夫妻共同财产分割惩罚）分工互补。
+
+- **第 1091 条五项法定情形与计数守恒**：“有下列情形之一，导致离婚的，无过错方有权请求损害赔偿：（一）重婚；（二）与他人同居；（三）实施家庭暴力；（四）虐待、遗弃家庭成员；（五）有其他重大过错。”以 `FaultGround` 枚举五项法定情形，证明编号覆盖 1 至 5 且彼此互斥（[`art1091_five_grounds_conserved`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)、[`art1091_ground_item_injective`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)）；任意组合中已成立项数与未成立项数之和恒等于 5，存在至少一项情形当且仅当已成立项数大于 0（[`art1091_ground_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)、[`art1091_has_ground_iff_count_pos`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)）。
+- **单项充分、导致离婚与无过错方专属要件**：五项法定情形中任意一项单独成立且导致离婚、请求方无过错的，损害赔偿请求权即成立（[`art1091_each_single_ground_sufficient`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)）；五项情形均不存在、未导致离婚或者请求方自身亦有过错的，请求权均不成立（[`art1091_no_ground_bars_claim`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)、[`art1091_divorce_causation_required`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)、[`art1091_claimant_fault_bars_claim`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)）；全称充要条件与两态穷尽性一并获证（[`art1091_claim_right_iff`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)、[`art1091_claim_exhaustive`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)）。
+- **请求数额上限与具体算例**：请求损害赔偿数额以 `Option Nat`（单位：分）承载，未提出具体数额时保持 `none` 不静默归零，请求权不成立时返还 `none`（[`art1091_unspecified_amount_preserved_none`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)、[`art1091_barred_claim_yields_none`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)、[`art1091_valid_claim_preserves_amount`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)）；以 50,000 元（5,000,000 分）请求为例，经两则具体算例核验五项情形逐一成立与无情形、未导致离婚、双方均有过错及未主张具体数额的全部情形（[`art1091_five_grounds_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)、[`art1091_causation_and_nofault_concrete`](../CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean)）。
+
+---
+
+### 《民法典》婚姻家庭编增补核验：侵占夫妻共同财产分割惩罚与离婚后再次分割（第 1092 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean` 中对《民法典》第一千零九十二条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_family.md` 第 249 行，逐字引用。与既有 `SpousalProperty.lean`（第 1062、1063、1065 条夫妻财产归属）、`SpousalJointDebt.lean`（第 1064 条夫妻共同债务对外认定）、`DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean` 以及同批 `DivorceDamagesList`（第 1091 条离婚损害赔偿）条文不重叠、分工互补。
+
+- **第 1092 条六类侵占行为与计数守恒**：“夫妻一方隐藏、转移、变卖、毁损、挥霍夫妻共同财产，或者伪造夫妻共同债务企图侵占另一方财产的，在离婚分割夫妻共同财产时，对该方可以少分或者不分。”以 `PropertyMisconduct` 枚举六类行为，证明编号覆盖 1 至 6 且彼此互斥（[`art1092_six_misconducts_conserved`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)、[`art1092_misconduct_index_injective`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)）；任意状态下已实施项数与未实施项数之和恒等于 6，存在侵占行为当且仅当已实施项数大于 0（[`art1092_misconduct_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)、[`art1092_has_misconduct_iff_count_pos`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)）。
+- **少分或者不分与总额守恒**：全称证明无过错方分得数额与过错方分得数额之和恒等于夫妻共同财产总额（单位：分），且过错方分得数额恒不超过均分基准（[`art1092_division_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)、[`art1092_fault_share_le_half`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)）；无六类行为时维持均分基准，有六类行为时适用不分则过错方得 0 分、另一方得全部，适用少分则过错方严格少于均分基准（[`art1092_no_misconduct_equal_baseline`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)、[`art1092_zero_share_gives_all_to_innocent`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)、[`art1092_reduced_share_strictly_less_than_half`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)）。
+- **离婚后发现的再次分割诉权与具体算例**：“离婚后，另一方发现有上述行为的，可以向人民法院提起诉讼，请求再次分割夫妻共同财产。”发现日以 `Option Nat` 承载，未发现（`none`）、发现日早于或等于离婚日、或者不存在六类行为时均不成立，全称充要条件获证（[`art1092_redivision_none_discovery_bars_suit`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)、[`art1092_redivision_not_after_divorce_bars_suit`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)、[`art1092_redivision_no_misconduct_bars_suit`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)、[`art1092_redivision_iff`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)）；两则具体算例以 1,000,000 元共同财产分割与第 100 日离婚后的发现情形逐一核验（[`art1092_division_penalty_concrete`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)、[`art1092_post_divorce_redivision_concrete`](../CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean)）。
+
+---
+
+### 《民法典》继承编增补核验：遗嘱必留份构成要件与份额守恒（第 1141 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean` 中对《民法典》第一千一百四十一条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_succession.md` 第 117 行，逐字引用。与既有 `Succession/Basic.lean`（第 1125–1128、1142、1155 条法定继承分配、丧失继承权、代位继承、遗嘱冲突与胎儿保留份）及 `EstateDebts.lean`（第 1153、1159、1161–1163 条清偿税款债务时的必要遗产保留）分工互补；既有 `WillFormalityRequirements.lean`（第 1134–1140 条）明确将第 1141 条遗嘱必留份留作未建模范围，本模块正填补该项缺口。
+
+- **第 1141 条主体与双重困难累积要件**：“遗嘱应当为缺乏劳动能力又没有生活来源的继承人保留必要的遗产份额。”证明必留份受益资格当且仅当同时属于法定继承人、缺乏劳动能力且没有生活来源（[`art1141_beneficiary_iff`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)、[`art1141_beneficiary_exhaustive`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)）；非继承人、具有劳动能力或者有生活来源者，均不享有遗嘱必留份资格（[`art1141_non_heir_excluded`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)、[`art1141_work_capacity_excludes`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)、[`art1141_livelihood_source_excludes`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)）。
+- **必要遗产份额与可处分遗产守恒**：对任意案件输入，法定应保留份额（不超过净遗产总额）与遗嘱可自由处分遗产份额之和恒等于净遗产总额（[`art1141_estate_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)、[`art1141_reserved_le_net_estate`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)）；非受益人法定保留恒为 0，受益人且必要份额未超净遗产时法定保留等于核定必要份额（[`art1141_non_beneficiary_zero_reserve`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)、[`art1141_beneficiary_within_estate_exact`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)）。
+- **遗嘱实际保留份额（`Option Nat`）核验与具体算例**：以 `Option Nat`（单位：分）区分遗嘱未单列保留（`none`）与明示保留具体数额（`some actual`），证明 `none` 分支判定为未保留且与 `some 0` 严格区分、不静默归零（[`art1141_non_beneficiary_not_required`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)、[`art1141_omitted_reservation_none_branch`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)、[`art1141_none_distinct_from_some_zero`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)）；实际保留达到必要份额即合规，不足时实际保留与法定补足差额之和恒等于法定必要份额（[`art1141_sufficient_reservation_compliant`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)、[`art1141_insufficient_reservation_supplement_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)）；以净遗产 1,000,000 元（100,000,000 分）、必要份额 300,000 元（30,000,000 分）为例，两则具体算例覆盖四类资格组合及 30,000,000 分、29,999,999 分、0 分与 `none` 全部情形（[`art1141_dual_condition_concrete`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)、[`art1141_reserve_amount_boundary_concrete`](../CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean)）。
+
+---
+
+### 《民法典》继承编增补核验：遗产分割前先行析产顺位与份额守恒（第 1153 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean` 中对《民法典》第一千一百五十三条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_succession.md` 第 165–167 行，逐字引用。既有 `Succession/Basic.lean` 建模析产确定后的被继承人遗产法定继承分配，本模块专责第 1153 条遗产分割前的先行析产顺位与份额守恒；与侧重税款债务清偿池核算且以半分为单位的 `EstateDebts.lean`（第 1153、1159、1161–1163 条）分工互补。
+
+- **第 1153 条第 1 款夫妻共同财产先行析产与约定优先**：“夫妻共同所有的财产，除有约定的外，遗产分割时，应当先将共同所有的财产的一半分出为配偶所有，其余的为被继承人的遗产。”以 `Option Nat`（单位：分）承载夫妻约定配偶份额：无约定时（`none`）适用法定一半规则，总额为偶数分时配偶与被继承人严格对半（[`art1153_marital_none_default_half`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)、[`art1153_marital_even_exact_half`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)）；有约定且未超总额时依约定析分，超出总额时返还 `none`（[`art1153_marital_agreed_valid`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)、[`art1153_marital_agreed_exceeds_none`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)、[`art1153_marital_domain_iff`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)）；有效析产下配偶份额与被继承人遗产之和恒等于夫妻共同财产总额（[`art1153_marital_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)）。
+- **第 1153 条第 2 款家庭共有财产先行分出他人财产**：“遗产在家庭共有财产之中的，遗产分割时，应当先分出他人的财产。”证明他人份额未超家庭共有财产总额时先行分出、余项归入遗产，超出总额时返还 `none`，他人占全额时被继承人遗产为 0，且他人份额与被继承人遗产之和恒等于家庭共有财产总额（[`art1153_family_valid_split`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)、[`art1153_family_exceeds_none`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)、[`art1153_family_domain_iff`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)、[`art1153_family_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)、[`art1153_family_all_others_zero_estate`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)）。
+- **先析产后继承顺位、总池守恒与具体算例**：证明夫妻共同财产与家庭共有财产析产阶段均严格先于遗产继承分割（[`art1153_pre_partition_precedes_distribution`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)）；个人合法财产、夫妻共同财产与家庭共有财产合并析产后，配偶份额、他人财产与被继承人遗产三项之和恒等于原始三池总额（[`art1153_combined_pool_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)、[`art1153_combined_no_agreement_estate`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)）；两则具体算例分别核验 1,000,000 元夫妻共同财产无约定与约定两侧情形，以及 600,000 元家庭共有财产与 1,800,000 元三池合并析产守恒（[`art1153_marital_default_vs_agreed_concrete`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)、[`art1153_family_and_combined_concrete`](../CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean)）。
+
+---
+
+### 《民法典》侵权责任编增补核验：监护人责任、被监护人本人财产支付守恒与委托监护（第 1188、1189 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean` 中对《民法典》第一千一百八十八条、第一千一百八十九条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_tort.md` 第 77–81 行，逐字引用。与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）、`MultipleTortfeasors.lean`（第 1168、1170–1172 条）、`PersonalInjuryDamages.lean` 与 `TrafficCompensationOrder.lean` 条文不重叠、分工互补。
+
+- **第 1188 条第 1 款监护人责任与尽职减轻**：“无民事行为能力人、限制民事行为能力人造成他人损害的，由监护人承担侵权责任。监护人尽到监护职责的，可以减轻其侵权责任。”经证明监护人担责当且仅当被监护人造成他人损害（[`art1188_no_harm_no_liability`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)、[`art1188_guardian_liable_iff_harm`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)）；尽到监护职责仅构成可以减轻责任的法定事由，并非当然免责（[`art1188_guardian_liable_even_if_duty_fulfilled`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)、[`art1188_mitigation_iff_harm_and_duty`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)）；减轻上限以 `Option Nat` 承载，未裁量减轻或未尽职时保持 `none` 不静默归零（[`art1188_mitigated_cap_none_preserved`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)）。
+- **第 1188 条第 2 款本人财产先行支付与金额守恒**：“有财产的无民事行为能力人、限制民事行为能力人造成他人损害的，从本人财产中支付赔偿费用；不足部分，由监护人赔偿。”经证明造成他人损害时，被监护人本人财产支付额与监护人赔偿的不足部分之和恒等于应赔偿总额（[`art1188_payment_conservation`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)、[`art1188_ward_paid_le_damage`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)）；本人无财产（`none`）时由监护人全额赔偿，财产足额或超额时不足部分为 0，财产不足时不足部分精确等于差额（[`art1188_ward_none_property_guardian_pays_all`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)、[`art1188_ward_sufficient_property_zero_gap`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)、[`art1188_ward_insufficient_property_guardian_gap`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)）。
+- **第 1189 条委托监护与具体算例**：“无民事行为能力人、限制民事行为能力人造成他人损害，监护人将监护职责委托给他人的，监护人应当承担侵权责任；受托人有过错的，承担相应的责任。”经证明委托监护不免除监护人责任，受托人仅在存在委托监护且自身有过错时承担相应责任（[`art1189_delegation_does_not_exempt_guardian`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)、[`art1189_entrustee_liable_iff`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)、[`art1189_entrustee_no_fault_not_liable`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)）；以 100,000 元（10,000,000 分）损害与委托监护两态具体算例完成核验（[`art1188_payment_and_mitigation_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)、[`art1189_delegation_fault_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean)）。
+
+---
+
+### 《民法典》侵权责任编增补核验：用人单位、劳务派遣、个人劳务与承揽侵权责任（第 1191、1192、1193 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean` 中对《民法典》第一千一百九十一条、第一千一百九十二条、第一千一百九十三条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_tort.md` 第 87–95 行，逐字引用。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`PersonalInjuryDamages.lean` 及 `TrafficCompensationOrder.lean` 条文不重叠、分工互补。
+
+- **第 1191 条用人单位追偿与劳务派遣责任分担**：非劳务派遣时工作人员执行工作任务致害由用人单位担责，承担责任后仅可向有故意或者重大过失的工作人员追偿，一般过失或无过错不得追偿，未核定实际赔付数额（`none`）时追偿上限保持 `none`（[`art1191_employer_liable_iff`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)、[`art1191_employer_recovery_iff`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)、[`art1191_slight_fault_bars_recovery`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)、[`art1191_recovery_ceiling_none_preserved`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)）；劳务派遣期间由用工单位担责，派遣单位有过错才承担相应责任（[`art1191_dispatch_liability_allocation`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)、[`art1191_dispatch_agency_no_fault_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)）。
+- **第 1192 条个人劳务致害追偿、自身受损守恒与第三人致害**：提供劳务一方致害他人由接受劳务一方担责并仅可向有故意或重大过失的提供劳务一方追偿（[`art1192_recipient_liable_and_recovery_iff`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)）；提供劳务一方自身受损按双方过错分担时，双方承担数额之和恒等于自身损害总额（[`art1192_self_harm_split_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)）；第三人致提供劳务一方损害时，提供劳务一方享有对第三人侵权请求权与对接受劳务一方补偿请求权，接受方补偿后可向第三人追偿且未实际补偿（`none`）时追偿上限保持 `none`（[`art1192_third_party_dual_claim_and_recovery`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)、[`art1192_third_party_recovery_none_preserved`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)）。
+- **第 1193 条承揽定作人原则免责、三类过错计数守恒与具体算例**：承揽人完成工作过程中致害，定作人对定作、指示、选任均无过错时不担责，三类过错已成立与未成立项数之和恒等于 3，任一项成立即须承担相应责任（[`art1193_ordering_party_default_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)、[`art1193_ordering_party_liable_iff`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)、[`art1193_fault_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)、[`art1193_each_fault_sufficient`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)）；以 100,000 元赔偿、四六分担与选任过错两则具体算例完成核验（[`art1191_1192_employer_and_service_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)、[`art1193_contracting_fault_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean)）。
+
+---
+
+### 《民法典》侵权责任编增补核验：网络侵权通知、反通知期限闭环与连带责任（第 1195、1196、1197 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean` 中对《民法典》第一千一百九十五条、第一千一百九十六条、第一千一百九十七条及第二百零一条第一款进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_tort.md` 第 99–109 行与 `corpus/civil_code_general.md` 第 803 行，逐字引用。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`PersonalInjuryDamages.lean` 及 `TrafficCompensationOrder.lean` 条文不重叠、分工互补。
+
+- **第 1195、1197 条有效通知、损害守恒与连带责任**：有效通知须同时具备构成侵权的初步证据及权利人的真实身份信息（[`art1195_valid_notice_iff`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)）；及时采取必要措施不承担扩大部分连带责任，接到有效通知未及时采取必要措施则仅就损害扩大部分承担连带责任，知道或者应当知道未采取必要措施则就全部损害承担连带责任（[`art1195_timely_measures_exempts_expansion_joint`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)、[`art1195_untimely_measures_expansion_joint_iff`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)、[`art1197_full_joint_liability_iff`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)）；原有损害与扩大损害之和恒等于全部损害总额，扩大损害未核定（`none`）时连带数额保持 `none` 不静默归零，错误通知造成损害须担责（[`art1195_damage_conservation`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)、[`art1195_expanded_none_preserved`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)、[`art1195_wrongful_notice_liable_iff`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)）。
+- **第 1196 条、第 201 条第 1 款反通知与 15 日终止措施闭环**：有效不侵权声明须具备不存在侵权行为的初步证据及网络用户的真实身份信息（[`art1196_valid_counter_notice_iff`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)）；依第 201 条第 1 款次日起算规则，转送声明到达权利人当日 `forwardDay` 不计入，自 `forwardDay + 1` 起算至 `forwardDay + 15` 届满，期间长度恒等于参数日数（[`art1196_art201_window_excludes_forward_day`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)、[`art1196_art201_window_start_and_end_in`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)、[`art1196_window_length_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)）；期限届满未收到投诉或起诉通知（`none`）须及时终止措施，期内收到通知或尚未届满则不触发届满终止义务（[`art1196_none_complaint_after_window_terminates`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)、[`art1196_timely_complaint_blocks_termination`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)、[`art1196_within_window_not_yet_terminate`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)）。
+- **具体算例核验**：以原有损害 30,000 元、扩大损害 20,000 元（总额 50,000 元）与第 100 日送达反通知、第 115 日届满、第 116 日终止两则具体算例完成核验（[`art1195_1197_damage_and_notice_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)、[`art1196_fifteen_day_window_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean)）。
+
+---
+
+### 《民法典》侵权责任编增补核验：教育机构双轨归责、第三人侵权补充责任与追偿权（第 1199–1201 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean` 中对《民法典》第一千一百九十九条、第一千二百条、第一千二百零一条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_tort.md` 第 115–119 行，逐字引用。与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）、`MultipleTortfeasors.lean`（第 1168、1170–1172 条）及 `PersonalInjuryDamages.lean` 条文不重叠、分工互补。
+
+- **第 1199 条与第 1200 条双轨归责分歧**：无民事行为能力人在教育机构学习、生活期间受到人身损害的，适用过错推定，仅在能够证明尽到教育、管理职责时不担责，未尽职责或举证真伪不明均承担直接侵权责任（[`art1199_no_capacity_proved_fulfilled_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)、[`art1199_no_capacity_unproved_liable`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)、[`art1199_no_capacity_breached_liable`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)）；限制民事行为能力人适用过错责任，仅在未尽职责时担责，真伪不明时不担责（[`art1200_limited_capacity_breached_liable`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)、[`art1200_limited_capacity_unproved_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)）；同一真伪不明事实下两类行为能力人得出相反归责结论（[`art1199_art1200_unproved_dual_track_divergence`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)），非学习、生活期间不适用本组条文（[`art1199_art1200_outside_period_not_governed`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)）。
+- **第 1201 条第三人侵权、相应补充责任与追偿权**：学习、生活期间受到机构以外第三人人身损害的，第三人恒承担直接侵权责任（[`art1201_third_party_always_direct_liable`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)）；教育机构承担相应补充责任当且仅当未尽到管理职责（[`art1201_school_supplementary_iff_breach`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)）；承担补充责任后方可向第三人追偿（[`art1201_recourse_iff_paid_supplementary`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)）。
+- **赔付顺位守恒、`Option Nat` 未核定分支与具体算例**：第三人有效赔付额、教育机构补充赔付额与受害人未获赔余额之和恒等于核定总损害数额，补充赔付额受未获赔差额与限额双重约束且等于追偿上限，总损害或限额未核定时保持 `none` 不静默归零（[`art1201_payment_waterfall_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)、[`art1201_supplementary_bounded_by_gap_and_cap`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)、[`art1201_recourse_equals_supplementary_paid`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)、[`art1201_unspecified_total_or_cap_none`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)）；两则具体算例核验双轨分歧与 100,000 元第三人致损补充赔付及追偿（[`art1199_art1200_dual_track_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)、[`art1201_third_party_supplementary_recourse_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean)）。
+
+---
+
+### 《民法典》侵权责任编增补核验：医疗机构过错推定与三类法定免责事由（第 1222 条、第 1224 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean` 中对《民法典》第一千二百二十二条、第一千二百二十四条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_tort.md` 第 175–181 行、第 185–193 行，逐字引用。与既有 `LiabilityBoundaries.lean`、`PersonalInjuryDamages.lean` 及同批 `SchoolLiabilityDualTrack`、`EnvironmentalThreeImmunities` 条文不重叠、分工互补。
+
+- **第 1222 条三项过错推定情形与计数守恒**：违反法律、行政法规、规章及其他诊疗规范规定，隐匿或拒绝提供与纠纷有关的病历资料，或者遗失、伪造、篡改、违法销毁病历资料，三项法定情形总数为 3、已成立与未成立项数之和恒等于 3，且任一单项成立即推定医疗机构有过错（[`art1222_three_grounds_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)、[`art1222_ground_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)、[`art1222_each_single_ground_presumes_fault`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)）。
+- **第 1224 条三类免责事由与第 2 款过错例外**：三项免责情形总数为 3 且成立与未成立项数之和恒等于 3（[`art1224_three_grounds_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)、[`art1224_ground_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)）；具备第（二）项紧急抢救已尽合理诊疗义务或第（三）项限于当时医疗水平难以诊疗的，医疗机构不承担赔偿责任（[`art1224_item2_emergency_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)、[`art1224_item3_medical_level_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)）；仅具备第（一）项患者或其近亲属不配合合规诊疗时，医疗机构无过错则免责，但医疗机构也有过错（含第 1222 条推定过错）的，依第 2 款承担相应的赔偿责任（[`art1224_item1_no_fault_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)、[`art1224_item1_with_fault_corresponding_liability`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)）；无免责情形时有过错承担赔偿责任、无过错免责，且全部案件三态穷尽（[`art1224_no_immunity_with_fault_full_liability`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)、[`art1224_no_immunity_no_fault_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)、[`art1224_outcome_exhaustive`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)）。
+- **损害分担守恒、`Option Nat` 未核定分支与具体算例**：医疗机构应赔数额与患者自担数额之和恒等于核定总损害数额，损害数额未核定时保持 `none` 不静默归零（[`art1224_loss_allocation_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)、[`art1224_unspecified_loss_preserved_none`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)）；两则具体算例以 200,000 元（20,000,000 分）损害核验三类免责边界、第 1224 条第 2 款 40% 相应责任（80,000 元）以及第 1222 条三项推定过错与 `none` 分支（[`art1222_art1224_immunity_boundaries_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)、[`art1222_presumed_fault_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean)）。
+
+---
+
+### 《民法典》侵权责任编增补核验：环境污染与生态破坏举证责任倒置及第三人过错追偿权（第 1230 条、第 1233 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean` 中对《民法典》第一千二百三十条、第一千二百三十三条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_tort.md` 第 211 行、第 217 行，逐字引用。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean` 及同批 `SchoolLiabilityDualTrack`、`MedicalThreeImmunities` 条文不重叠、分工互补。
+
+- **第 1230 条举证责任倒置三类抗辩项与计数守恒**：行为人就法律规定的不承担责任情形、减轻责任情形及其行为与损害之间不存在因果关系三类抗辩项承担举证责任，三类抗辩项总数为 3 且已证明与未证明项数之和恒等于 3（[`art1230_three_defenses_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1230_defense_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)）；举证不能时承担侵权责任，证明不存在因果关系或法定免责情形时不承担责任，仅证明减轻责任情形时减轻责任，三态穷尽且损害分担守恒、未核定损害保持 `none`（[`art1230_no_proof_full_liability`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1230_proved_no_causation_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1230_proved_statutory_exemption_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1230_proved_mitigation_only_mitigated`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1230_outcome_exhaustive`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1230_loss_allocation_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1230_unspecified_loss_preserved_none`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)）。
+- **第 1233 条第三人过错对外选择请求权、对内追偿权与守恒**：因第三人过错污染环境、破坏生态的，被侵权人既可向侵权人请求赔偿，也可向第三人请求赔偿（第三人过错不免除侵权人对外赔偿义务）；侵权人赔偿后有权向第三人追偿，未赔付时不产生追偿权；追偿额与被侵权人剩余可主张额之和恒等于核定总损害数额，总损害或赔付额未核定时保持 `none`（[`art1233_third_party_fault_both_targets_claimable`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1233_tortfeasor_paid_recourse_exists`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1233_no_payment_no_recourse`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1233_recourse_and_remaining_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1233_unspecified_damage_or_payment_none`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)）。
+- **具体算例**：以 500,000 元（50,000,000 分）环境损害为例，两则具体算例分别核验第 1230 条举证不能（500,000 元）、仅证明减轻责任 60%（300,000 元）、证明无因果关系或法定免责（0 元）与 `none` 分支，以及第 1233 条对外双选、全额/部分赔付追偿与未赔付 `none` 分支（[`art1230_burden_inversion_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)、[`art1233_third_party_election_and_recourse_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean)）。
+
+---
+
+### 《民法典》侵权责任编增补核验：饲养动物致害三层归责体系与严格单调性（第 1245–1247 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean` 中对《民法典》第一千二百四十五条、第一千二百四十六条、第一千二百四十七条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_tort.md` 第 255–259 行，逐字引用。与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）、`MultipleTortfeasors.lean`（第 1168、1170–1172 条）及 `TrafficCompensationOrder.lean`（第 1213、1217 条）条文不重叠、分工互补；与同批 `HighAltitudeThrowingLayers`（第 1254 条高空抛物与坠物三层责任）分工互补。
+
+- **第 1245–1247 条三层归责体系与举证前提**：一般饲养动物致害（第 1245 条）仅在能够证明损害系因被侵权人故意或重大过失造成时可不承担或者减轻责任（[`art1245_general_proven_intent_or_gross_exempt_or_mitigated`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)、[`art1245_general_unproven_or_no_fault_strict`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)）；违反管理规定未采取安全措施致害（第 1246 条）仅在能够证明被侵权人故意时可减轻责任且不得免除，重大过失不得减免（[`art1246_safety_violation_proven_intent_mitigated_only`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)、[`art1246_safety_violation_gross_negligence_no_relief`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)、[`art1246_mitigated_only_preserves_positive_liability`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)）；禁止饲养的烈性犬等危险动物致害（第 1247 条）无条件承担全部侵权责任，不得免除亦不得减轻（[`art1247_prohibited_dangerous_unconditional_strict`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)、[`art1247_prohibited_full_loss_payable`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)）。
+- **三层严格单调性与金额守恒**：相同过错与举证状态下，三层归责严厉程度随层级升高单调递增（[`art1245_to_1247_three_tiers_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)、[`art1245_to_1247_tier_monotonicity`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)）；能够证明被侵权人故意时三层严格递增分化，能够证明重大过失时第 1245 条与第 1246 条严格分化，未完成举证时三层统一归入全责（[`art1245_to_1247_strict_three_tier_separation_on_proven_intent`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)、[`art1245_to_1246_strict_separation_on_proven_gross`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)、[`art1245_to_1247_unproven_collapses_to_strict`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)）。减免额与实际应赔额之和恒等于总损失，未核定损失保持 `none`（[`art1245_to_1247_loss_conservation`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)、[`art1245_to_1247_unspecified_loss_preserved_none`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)）。
+- **具体算例**：以 100,000 元（10,000,000 分）损失为例，经两则具体算例核验被侵权人故意时三层实赔从 0 元、至少 1 分（或酌减 40% 赔 60,000 元）递增至 100,000 元，以及被侵权人重大过失下第 1245 条赔 50,000 元而第 1246 条须全赔 100,000 元、举证不能与 `none` 损失保留（[`art1245_to_1247_three_tiers_intent_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)、[`art1245_to_1247_gross_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/AnimalLiabilityLadder.lean)）。
+
+---
+
+### 《民法典》侵权责任编增补核验：高空抛物与坠物三层责任分担、追偿权与金额守恒（第 1254 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean` 中对《民法典》第一千二百五十四条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_tort.md` 第 277–281 行，逐字引用。与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）、`MultipleTortfeasors.lean`（第 1168、1170–1172 条）及 `TrafficCompensationOrder.lean`（第 1213、1217 条）条文不重叠、分工互补；与同批 `AnimalLiabilityLadder`（第 1245–1247 条饲养动物致害三层归责）分工互补。
+
+- **第 1254 条三层责任结构与使用人免责**：已确定具体侵权人时，由侵权人依法承担全部侵权责任，可能加害的建筑物使用人不承担补偿责任（[`art1254_three_layers_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)、[`art1254_identified_tortfeasor_bears_full_loss`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)、[`art1254_unidentified_no_direct_collection`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)）；经调查难以确定具体侵权人时，能够证明自己不是侵权人的使用人免予补偿，须补偿户数与已证明免责户数之和恒等于可能加害总户数（[`art1254_user_proved_non_involvement_exempt`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)、[`art1254_user_count_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)）；物业服务企业等建筑物管理人已采取必要安全保障措施的免担该项责任，未采取的在总损失范围内承担未履行安全保障义务的侵权责任（[`art1254_manager_fulfilled_duty_no_liability`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)、[`art1254_manager_failed_duty_bounded_by_loss`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)）。
+- **金额精确守恒、补偿后追偿与 `Option Nat` 分支**：难以确定具体侵权人时，管理人安全保障义务责任份额、可能加害建筑物使用人补偿总额与未获填补损失三者之和恒等于总损失，存在须补偿使用人时未获填补损失恒为 0，且分户均摊的整分总额与余数分之和恒等于补偿总额（[`art1254_unidentified_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)、[`art1254_unidentified_with_liable_users_zero_uncovered`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)、[`art1254_per_user_division_conserved`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)）；可能加害使用人补偿后事后查明侵权人的，有权等额追偿，起初即已查明侵权人时不发生该追偿权（[`art1254_recourse_after_compensation_equals_paid`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)、[`art1254_no_recourse_when_initially_identified`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)）；未核定总损失或管理人份额时均保持 `none`（[`art1254_unspecified_loss_preserved_none`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)、[`art1254_unspecified_manager_share_preserved_none`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)）。
+- **具体算例**：以 100,000 元（10,000,000 分）损失、20 户可能加害使用人中 2 户证明免责（余 18 户）为例，经两则具体算例核验已查明侵权人、未查明侵权人分户均摊与事后追偿、物业未履职承担 30%（30,000 元）由 18 户补偿剩余 70,000 元、全部 20 户免责以及 `none` 保留（[`art1254_identified_vs_unidentified_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)、[`art1254_manager_safety_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/HighAltitudeThrowingLayers.lean)）。
+
+---
+
+### 《劳动法》增补核验：延长工作时间法定上限（第 41 条）
+
+本专题在 `CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean` 中对《中华人民共和国劳动法》第四十一条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/labor_law.md` 第 213 行，逐字引用。与既有 `CnLaw/Semantics/Social/LaborContract/Overtime.lean`（《劳动法》第 44 条与人社部〔2025〕2 号文加班工资支付标准）条文不重叠、分工互补，本模块不改动第 44 条加班费计算规则。
+
+- **第 41 条三项法定上限与分钟守恒**：“一般每日不得超过一小时；因特殊原因需要延长工作时间的，在保障劳动者身体健康的条件下延长工作时间每日不得超过三小时，但是每月不得超过三十六小时。”统一以分钟计量（60 分钟、180 分钟、2160 分钟），经证明三项法定上限与小时换算精确一致且严格递增（[`art41_statutory_caps_exact`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）；未超限时实际延长分钟数与剩余可延长分钟数之和恒等于法定上限，超限时法定上限与超限分钟数之和恒等于实际延长分钟数（[`art41_daily_allowance_conserved`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)、[`art41_daily_excess_conserved`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)、[`art41_monthly_allowance_conserved`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)、[`art41_monthly_excess_conserved`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）。
+- **协商程序、健康保障与超限违法要件**：“用人单位由于生产经营需要，经与工会和劳动者协商后可以延长工作时间”，欠缺生产经营需要或未与工会、劳动者协商的均不合法（[`art41_consultation_required`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）；特殊原因延长工作时间未保障劳动者身体健康的亦不合法（[`art41_special_reason_requires_health`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）；一般每日超过 1 小时、特殊原因每日超过 3 小时或每月累计超过 36 小时的均不合法（[`art41_general_daily_over_one_hour_unlawful`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)、[`art41_special_daily_over_three_hours_unlawful`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)、[`art41_monthly_over_36_hours_unlawful`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）；日、月时长以 `Option Nat` 承载，任一为 `none` 时返回待核定不静默归零（[`art41_missing_daily_pending`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)、[`art41_missing_monthly_pending`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）；合法性全称充要条件一并获证（[`art41_lawful_iff`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）。
+- **法定上限两侧具体算例**：一般情形每日 1 小时（60 分钟）合法、1 小时 1 分钟（61 分钟）违法且超限 1 分钟（[`art41_general_daily_boundary_concrete`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）；特殊原因每日 3 小时（180 分钟）合法、3 小时 1 分钟（181 分钟）违法且未保障身体健康时 3 小时亦违法（[`art41_special_daily_boundary_concrete`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）；当月累计 36 小时（2160 分钟）合法且余量为 0，累计 37 小时（2220 分钟）或 36 小时 1 分钟（2161 分钟）均违法，时长为 `none` 时返回待核定（[`art41_monthly_and_none_concrete`](../CnLaw/Semantics/Social/LaborContract/OvertimeHoursCap.lean)）。
+
+---
+
+### 《民法典》婚姻家庭编增补核验：离婚经济帮助构成要件、协议优先与财产守恒（第 1090 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean` 中对《民法典》第一千零九十条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_family.md` 第 235 行，逐字引用。本模块与同批 `DivorceDamagesList`（第 1091 条过错离婚损害赔偿）分工明确——第 1090 条不以过错为要件，属于无过错离婚经济帮助；同时与既有 `DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean`、`SpousalProperty.lean`、`SpousalJointDebt.lean` 及同批 `HiddenCommonPropertyPenalty`（第 1092 条）条文不重叠、分工互补。
+
+- **第 1090 条双重前提要件与两态穷尽性**：“离婚时，如果一方生活困难，有负担能力的另一方应当给予适当帮助。”离婚经济帮助义务成立，当且仅当处于离婚时、一方生活困难且另一方有负担能力三项要件同时满足（[`art1090_duty_iff`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_dual_prerequisites_sufficient`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)）；非离婚时、请求方无生活困难或者另一方无负担能力的，经济帮助义务均不成立（[`art1090_not_divorcing_no_duty`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_no_hardship_no_duty`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_no_capacity_no_duty`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_duty_exhaustive`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)）。
+- **协议优先与法院判决补充路径**：“具体办法由双方协议；协议不成的，由人民法院判决。”义务不成立时归入无帮助义务且有效数额为 `none`（[`art1090_no_duty_path`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_no_duty_yields_none`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)）；义务成立且双方达成协议时优先按协议确定（[`art1090_agreement_precedence_path`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_agreement_fixes_amount`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)）；协议不成转入人民法院判决路径，尚未判决确定时以 `Option Nat` 保持 `none` 不静默归零（[`art1090_court_fallback_path`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_unfixed_judgment_preserved_none`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_court_fixes_amount`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)）。
+- **财产总额守恒与具体算例**：实际给付帮扶数额恒不超过义务方可支配财产总额，且实际给付数额与剩余可支配财产之和恒等于原可支配财产总额（[`art1090_aid_le_disposable`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)）；以 100,000 元可支配财产为例，经两则具体算例核验协议 20,000 元、协议不成法院判决 30,000 元、要件欠缺与未判决 `none` 的全部情形（[`art1090_prerequisites_concrete`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)、[`art1090_agreement_vs_court_concrete`](../CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean)）。
+
+---
+
+### 《民法典》继承编增补核验：继承人以外受扶养人或扶养较多者酌情分得遗产（第 1131 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean` 中对《民法典》第一千一百三十一条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_succession.md` 第 83 行，逐字引用。本模块与既有 `Succession/Basic.lean`（第 1125–1128 条法定继承人顺位与份额核算引擎）及同批 `ReservedShareHeirs`（第 1141 条面向继承人的强制必留份）分工明确——第 1131 条仅面向继承人以外之人且属可以分给的酌情规则；同时与既有 `EstateDebts.lean`、`LegacyAcceptance.lean`、`WillFormalityRequirements.lean` 及同批 `EstatePartitionFirst` 条文不重叠、分工互补。
+
+- **第 1131 条继承人排除要件与两项法定分支**：“对继承人以外的依靠被继承人扶养的人，或者继承人以外的对被继承人扶养较多的人，可以分给适当的遗产。”本条资格成立，当且仅当请求人属于继承人以外的人，且满足依靠被继承人扶养或者对被继承人扶养较多两项情形之一（[`art1131_eligibility_iff`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_dependent_branch_sufficient`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_supporter_branch_sufficient`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)）；本身属于继承人或者两项情形均不具备的均被排除（[`art1131_heir_excluded`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_neither_branch_excluded`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_eligibility_exhaustive`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_classify_ineligible_iff`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)）。
+- **酌情分给数额 `Option Nat` 与遗产总额守恒**：不具备资格或尚未确定具体数额时，有效分给数额保持 `none` 不静默归零（[`art1131_ineligible_yields_none`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_unfixed_allotment_preserved_none`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_ineligible_leaves_estate_intact`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)）；实际分给数额不超过遗产净额，且实际分给数额与剩余遗产数额之和恒等于可供分配的遗产净额（[`art1131_eligible_preserves_within_estate`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_allotment_capped_by_estate`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)）。
+- **具体算例**：以 500,000 元遗产净额与 100,000 元拟分给数额为例，经三则具体算例核验两项合格分支、法定继承人排除、无扶养事实排除、未确定数额 `none` 及超额 600,000 元以 500,000 元为限的全部情形（[`art1131_two_branches_concrete`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_exclusions_and_none_concrete`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)、[`art1131_cap_concrete`](../CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean)）。
+
+---
+
+### 《社会保险法》增补核验：基本养老金累计缴费满十五年条件与不足十五年衔接路径（第 16 条）
+
+本专题在 `CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean` 中对《中华人民共和国社会保险法》第十六条进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。语料为 `corpus/social_insurance_law.md` 第 69–71 行，逐字引用。与既有 `CnLaw/Semantics/Social/Pension/` 下 `BenefitLocation.lean`、`EmployeePensionPaymentMonths.lean`、`FlexibleRetirement.lean`、`SystemTransition.lean` 及各类企业年金、职业年金、个人养老金模块条文不重叠、分工互补。2024 年全国人大常委会关于实施渐进式延迟法定退休年龄的决定（自 2030 年起逐步提高最低缴费年限至二十年）属第 16 条原文之外的新增改革规则，本模块不予建模。
+
+- **第 16 条满十五年即 180 个月标准与差额守恒**：“参加基本养老保险的个人，达到法定退休年龄时累计缴费满十五年的，按月领取基本养老金。”经证明 15 年精确等于 180 个月（[`art16_fifteen_years_eq_180_months`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)）；累计缴费不足 180 个月时，已缴月数与所差月数之和恒等于 180 个月且缴费补足后恰满 180 个月（[`art16_shortfall_conserved`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)、[`art16_makeup_reaches_180_months`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)）；已满 180 个月时所差月数为 0 且超出月数守恒（[`art16_met_shortfall_zero`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)）。
+- **参保、达到法定退休年龄、未核定月数与不足十五年两条衔接路径**：未参保、未达到法定退休年龄或累计缴费月数未核定（`none`）时均不直接进入按月领取结果，且 `none` 保持待核定不静默归零（[`art16_not_enrolled_bars_entitlement`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)、[`art16_under_retirement_age_defers`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)、[`art16_unspecified_months_pending`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)）；已参保且达到法定退休年龄时，满 180 个月按月领取基本养老金，不足 180 个月进入差额衔接情形（[`art16_full_180_months_monthly_pension`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)、[`art16_under_180_months_shortfall_options`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)、[`art16_monthly_pension_iff`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)）；不足十五年时可选择缴费至满十五年按月领取基本养老金，或转入城乡居民社会养老保险享受相应待遇，两条路径穷尽（[`art16_continue_paying_yields_monthly_pension`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)、[`art16_transfer_to_resident_not_employee_monthly`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)、[`art16_shortfall_paths_exhaustive`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)）。
+- **179 个月与 180 个月具体算例**：达到法定退休年龄时累计缴费 179 个月差 1 个月满十五年，补缴 1 个月后达 180 个月并按月领取基本养老金；累计缴费 180 个月或 181 个月直接按月领取；未达到法定退休年龄（即使已缴满 180 个月）、未参保或月数为 `none` 时均不直接进入按月领取结果（[`art16_179_vs_180_months_concrete`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)、[`art16_age_enrollment_and_none_concrete`](../CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean)）。
+
+---
+
+### 《民法典》继承编增补核验：遗产管理人顺位、职责、过错责任与报酬（第 1145–1149 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean` 中对《民法典》第一千一百四十五条至第一千一百四十九条进行 Lean 4 正面核验（18 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_succession.md` 第 137–157 行，逐字引用。本模块与既有 `Succession/Basic.lean`（第 1125–1128 条法定继承顺位与份额核算）、`EstateDebts.lean`、`LegacyAcceptance.lean`、`WillFormalityRequirements.lean` 及同批 `EstatePartitionFirst`、`ReservedShareHeirs`、`TestamentaryBequestDiscretion` 条文不重叠、分工互补；与既有 `PerformanceDeposit.lean` 亦无重叠（后者仅在提存通知对象中出现遗产管理人称谓）。
+
+- **第 1145–1146 条四级顺位与争议法院指定**：遗嘱执行人优先担任遗产管理人；无遗嘱执行人且存在未放弃继承的继承人时，先由继承人推选、未推选的由继承人共同担任；无继承人或继承人均放弃继承的，由被继承人生前住所地的民政部门或者村民委员会担任（[`art1145_executor_first`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1145_heirs_elected_second`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1145_joint_heirs_third`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1145_public_agency_fourth`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1145_roles_exhaustive`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)）；对确定有争议时，利害关系人可向人民法院申请指定（[`art1146_dispute_enables_court_application`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)）。
+- **第 1147 条六项法定职责与第 1148 条故意或重大过失责任**：六项法定职责编号覆盖 1 至 6 且彼此互斥（[`art1147_six_duties_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1147_duty_item_injective`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)）；遗产管理人仅在存在故意或者重大过失且造成继承人、受遗赠人、债权人损害时承担民事责任，一般过失或未造成损害均不构成本条赔偿责任（[`art1148_intent_with_harm_liable`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1148_gross_negligence_with_harm_liable`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1148_ordinary_negligence_not_liable`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1148_no_harm_not_liable`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1148_liability_iff`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)）。
+- **第 1149 条报酬 `Option Nat`、遗产总额守恒与具体算例**：未依法或依约定确定报酬时保持 `none` 不静默归零，实际支付报酬与支付后剩余遗产之和恒等于原遗产总额（[`art1149_unspecified_fee_preserved_none`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1149_fee_within_estate_preserved`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1149_remuneration_fen_conserved`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)）；经两则具体算例核验四级顺位、争议申请法院指定、故意/重大过失与一般过失对比，以及 1,000,000 元遗产支付 20,000 元报酬与未约定报酬 `none` 的全部情形（[`art1145_art1146_cascade_concrete`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)、[`art1148_art1149_liability_and_fee_concrete`](../CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean)）。
+
+---
+
+### 《民法典》侵权责任编增补核验：精神损害赔偿双轨构成要件与数额守恒（第 1183 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean` 中对《民法典》第一千一百八十三条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_tort.md` 第 63–65 行，逐字引用。与既有 `LiabilityBoundaries.lean`（第 1176 条自甘风险、第 1198 条安全保障义务、第 1217 条好意同乘责任边界）及 `PersonalInjuryDamages.lean`（《人身损害赔偿解释》残疾赔偿金、死亡赔偿金、丧葬费与被扶养人生活费等财产性赔偿计算）条文不重叠、分工互补。
+
+- **第 1183 条第 1 款人身权益路径**：“侵害自然人人身权益造成严重精神损害的，被侵权人有权请求精神损害赔偿。”自然人因人身权益遭受侵害且造成严重精神损害的，不以侵权人具有故意或者重大过失为要件，一般过失乃至无过错归责情形下请求权均成立（[`art1183_p1_ordinary_negligence_sufficient`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)、[`art1183_p1_any_fault_sufficient`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)）。
+- **第 1183 条第 2 款特定物路径与主体客体限定**：“因故意或者重大过失侵害自然人具有人身意义的特定物造成严重精神损害的，被侵权人有权请求精神损害赔偿。”侵害自然人具有人身意义的特定物须以侵权人具有故意或者重大过失为前提，仅具一般过失或无过错时请求权不成立（[`art1183_p2_intent_or_gross_negligence_eligible`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)、[`art1183_p2_ordinary_negligence_barred`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)）；两条路径彼此互斥（[`art1183_tracks_mutually_exclusive`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)）。法人与非法人组织、普通财产以及未造成严重精神损害的情形均不成立本条请求权（[`art1183_legal_person_barred`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)、[`art1183_ordinary_property_barred`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)、[`art1183_serious_distress_required`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)、[`art1183_claim_right_iff`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)、[`art1183_classify_sound`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)）。
+- **赔偿数额守恒与具体算例**：请求赔偿数额以 `Option Nat`（单位：分）承载，未主张具体数额时保持 `none` 不静默归零（[`art1183_unspecified_amount_preserved_none`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)、[`art1183_barred_claim_yields_none`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)、[`art1183_valid_claim_preserves_ceiling`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)）；主张具体数额时，最终支持数额与未获支持差额之和恒等于请求总额（[`art1183_fen_conservation`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)）。两则具体算例分别以 50,000 元（5,000,000 分）人身权益请求与 20,000 元（2,000,000 分）特定物请求核验全部两态对照（[`art1183_track1_and_legal_person_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)、[`art1183_track2_fault_boundary_concrete`](../CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean)）。
+
+---
+
+### 《民法典》人格权编增补核验：新闻报道与舆论监督名誉权免责抗辩及合理核实义务六项因素（第 1025、1026 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean` 中对《民法典》第一千零二十五条、第一千零二十六条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_personality.md` 第 137–157 行，逐字引用。与既有 `PortraitLicence.lean`（第 1022–1023 条肖像许可使用合同解除与声音参照保护）及 `PersonalNotice.lean`（机构收悉通知与个人知情机会核验）条文不重叠、分工互补。
+
+- **第 1025 条公共利益免责前提与三项法定除外情形**：“行为人为公共利益实施新闻报道、舆论监督等行为，影响他人名誉的，不承担民事责任，但是有下列情形之一的除外：（一）捏造、歪曲事实；（二）对他人提供的严重失实内容未尽到合理核实义务；（三）使用侮辱性言辞等贬损他人名誉。”非为公共利益或不属于新闻报道、舆论监督等行为的，不适用本条免责抗辩（[`art1025_public_interest_required`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1025_news_or_supervision_required`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)）；三项除外情形编号覆盖 1 至 3、彼此互斥且已触发与未触发项数之和恒等于 3（[`art1025_three_exceptions_conserved`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1025_exception_item_injective`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1025_exception_partition_conserved`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)）；任一除外情形成立均排除免责抗辩，全称充要条件一并获证（[`art1025_item1_fabrication_strips_immunity`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1025_item2_unverified_untrue_strips_immunity`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1025_item3_insult_strips_immunity`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1025_immunity_iff`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)）。
+- **第 1026 条合理核实义务六项考量因素与计数守恒**：以 `VerificationFactor` 枚举六项法定考量因素（内容来源的可信度、必要调查、时限性、与公序良俗的关联性、受害人名誉受贬损的可能性、核实能力和核实成本），证明项号覆盖 1 至 6 且彼此互斥，已考量项数与未考量项数之和恒等于 6，全部六项纳入审查当且仅当已考量项数等于 6（[`art1026_six_factors_conserved`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1026_factor_item_injective`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1026_factor_partition_conserved`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1026_all_factors_iff_count_six`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)）。
+- **赔偿敞口与具体算例**：受害人主张赔偿数额以 `Option Nat`（单位：分）承载，未主张数额保持 `none` 不静默归零，免责成立时赔偿敞口恒为 `none`（[`art1025_unspecified_damages_preserved_none`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1025_immune_bars_damages_exposure`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)）；两则具体算例分别以 100,000 元（10,000,000 分）名誉权请求核验免责与三项除外的情形，以及六项考量因素完整与缺项对照（[`art1025_art1026_immunity_and_exceptions_concrete`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)、[`art1026_six_factors_concrete`](../CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean)）。
+
+---
+
+### 《民法典》合同编增补核验：逾期承诺与承诺内容变更效力（第 486–489 条）
+
+本专题在 `CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean` 中对《民法典》第四百八十六条至第四百八十九条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_contracts.md` 第 119–125 行，逐字引用。与既有 `FormationTiming.lean`（第 137 条意思表示生效时点）、`OfferWithdrawalPriority.lean`（第 141、475 条要约撤回）、`Termination.lean`（第 563–566 条合同解除）及 `Payment.lean`（付款履行）条文不重叠、分工互补。
+
+- **第 486–487 条逾期承诺与迟到承诺两类时效规则**：逾期发出承诺或者在承诺期限内发出但按通常情形不能及时到达要约人的，默认为新要约，但要约人及时通知该承诺有效的除外（[`art486_late_dispatch_default_new_offer`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)、[`art486_late_dispatch_cured_by_notice`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)、[`art486_normally_untimely_default_new_offer`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)）；期限内发出且按通常情形能够及时到达但因其他原因迟到的，默认该承诺有效，但要约人及时通知因超过期限不接受的除外（[`art487_external_delay_default_effective`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)、[`art487_external_delay_rejected_by_notice`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)）。发出日与到达日以 `Option Nat` 承载，缺失时返回 `none` 不作静默推定（[`art486_missing_dispatch_returns_none`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)、[`art486_missing_arrival_returns_none`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)）。
+- **第 488 条实质性变更八项要素守恒与新要约规则**：以 `SubstantialChangeItem` 枚举合同标的、数量、质量、价款或者报酬、履行期限、履行地点和方式、违约责任、解决争议方法八项明文要素，证明编号覆盖 1 至 8 且彼此互斥，已变更项数与未变更项数之和恒等于 8，存在明文实质性变更当且仅当已变更项数大于 0（[`art488_eight_substantial_items_conserved`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)、[`art488_item_number_injective`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)、[`art488_change_partition_conserved`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)、[`art488_has_substantial_iff_count_pos`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)）；任一实质性要素发生变更均为新要约（[`art488_each_substantial_item_yields_new_offer`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)）。
+- **第 489 条非实质性变更与具体算例**：非实质性变更在要约人未及时反对且要约未禁止任何变更时有效且合同内容以承诺为准，反之不生效（[`art489_non_substantial_effective_as_accepted`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)、[`art489_objection_or_prohibition_bars_effectiveness`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)）；两则具体算例以第 100 日期限届满与价款变更/非实质性变更核验全部法定情形及 `none` 分支（[`art486_art487_timing_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)、[`art488_art489_content_change_concrete`](../CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean)）。

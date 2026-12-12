@@ -33,6 +33,6 @@ flowchart LR
 
 1. **款（Paragraph）与项（Item）的合规建模**：依据全国人大常委会法工委《立法技术规范（试行）》，`（一）（二）……` 属于“项”，依附于其紧邻的上一“款”而非独立“款”。`scripts/parsers.py` 严格将“项”归并入所属“款”，保证“本法第四十七条第一款/第二款”与“前款”解析准确。
 2. **精确货币与有理数代数（无浮点误差、无 Mathlib 依赖）**：
-   - 在 `LaborContract.lean` 与 `IncomeTax.lean` 中，所有金额统一采用 **分（`1 元 = 100 分`）** 的自然数精确表示，使 3%–45% 税率、80%/56% 折算及 0.5 个月经济补偿均为精确整数除法，交由 Lean 4.36.0 内置 `omega` 与 `decide` 直接完成内核证明；
-   - 在 `Succession.lean` 中，设计了纯正分母有理数代数 `Frac` 与纯粹结构递归的直系代位权重函数 `distributeLinealWeights`，实现任意深度家庭树的份额守恒全称证明（`statutory_shares_conserved`）与 `simp`/`decide` 可计算归约。
+   - 在 `LaborContract/Basic.lean` 与 `IncomeTax.lean` 中，所有金额统一采用 **分（`1 元 = 100 分`）** 的自然数精确表示，使 3%–45% 税率、80%/56% 折算及 0.5 个月经济补偿均为精确整数除法，交由 Lean 4.36.0 内置 `omega` 与 `decide` 直接完成内核证明；
+   - 在 `Succession/Basic.lean` 中，设计了纯正分母有理数代数 `Frac` 与纯粹结构递归的直系代位权重函数 `distributeLinealWeights`，实现任意深度家庭树的份额守恒全称证明（`statutory_shares_conserved`）与 `simp`/`decide` 可计算归约。
 3. **跨库对接准备**：`scripts/parsers.py` 已内置 `parse_china_law_dir`，可直接读取 `lexifina/china-law` 的 `第001条.md` 目录结构，便于 v0.2/v0.3 阶段无痛接入全量《民法典》与其他全国性法律。

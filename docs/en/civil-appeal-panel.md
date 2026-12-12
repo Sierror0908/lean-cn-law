@@ -1,6 +1,6 @@
 # When may one judge hear a civil appeal and when must a panel take over?
 
-[中文](../civil-appeal-panel.md) · [Lean model and proofs](../../CnLaw/Semantics/Procedural/CivilProcedure/CivilAppealPanel.lean)
+[中文](../civil-appeal-panel.md) · [Lean model and proofs](../../CnLaw/Semantics/Procedural/CivilProcedure/AppealPanel.lean)
 
 The model covers Articles 41–43 of the [Civil Procedure Law of the People’s Republic of China](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html), as amended for the fifth time on 1 September 2023, [effective 1 January 2024](https://www.court.gov.cn/xinshidai/xiangqing/410562.html). The national corpus entries run from `cn_09_003#art41` through `#art43`. These proofs establish statutory boundaries and make no finding of a legislative defect.
 

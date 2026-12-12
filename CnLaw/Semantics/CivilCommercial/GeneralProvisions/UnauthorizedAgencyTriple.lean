@@ -8,10 +8,10 @@ import Init
 追认前善意撤销以及未被追认时的赔偿责任进行 Lean 4 正面核验。
 
 计量口径：统一以分（fen）为货币计量单位（1 元 = 100 分）；日期以日序号自然数表示；期间口径与
-`CivilTimeLimits.lean` 一致（次日起算、闭区间）。第 171 条第 2 款的三十日窗口按收到通知之日加 30 日为
-最后可追认日、次日起视为拒绝追认的绝对整日口径建模，即表达日 e 与收到日 d 满足 e ≤ d + 30；
-200–204 期间的日历调整（闰年、休假日顺延）已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，本模块不
-重复建模，个案末日调整须另行核定。
+`CivilTimeLimits.lean` 一致（次日起算、闭区间）。第 171 条第 2 款的三十日窗口依《民法典》第 201 条第 1 款
+“开始的当日不计入，自下一日开始计算”，以收到通知之日加 30 日为最后可追认日（即表达日 e 与收到日 d 满足
+e ≤ d + 30），自届满次日起（d + 31）视为拒绝追认；200–204 期间的日历调整（闰年、休假日顺延）已被
+`CivilTimeLimits.lean` 参数化为 `Calendar` 输入，本模块不重复建模，个案末日调整须另行核定。
 
 1. **三种无权形态同一规则**（第 171 条第 1 款）：没有代理权、超越代理权或者代理权终止后仍然实施代理行为，
    三种形态在规范适用上完全等同——未经被代理人追认的，对被代理人不发生效力。证明 `unauthorizedAgency`
@@ -21,9 +21,9 @@ import Init
 2. **三十日催告悬崖**（第 171 条第 2 款）：相对人可以催告被代理人自收到通知之日起三十日内予以追认。以
    收到日第 100 日为例，第 129 日、第 130 日（含最后一日）表示追认均有效，第 131 日（第 31 日）表示属窗口
    外，视为拒绝追认（`art171_ratification_window_cliffs_concrete`、`art171_late_ratification_is_refusal`）。
-   被代理人未作表示的，视为拒绝追认：沉默在第 129 日尚未拟制为拒绝，自第 130 日（窗口届满，含）起拟制为
-   拒绝（`art171_silence_deemed_refusal_cliffs_concrete`）；明确拒绝在任何时点均不生追认效力
-   （`art171_explicit_refusal_never_effective`）。
+   被代理人未作表示的，视为拒绝追认：第 129 日与第 130 日（窗口最后一日，含）沉默均尚未拟制为拒绝，
+   自第 131 日（窗口届满次日）起拟制为拒绝（`art171_silence_deemed_refusal_cliffs_concrete`）；明确拒绝在任何
+   时点均不生追认效力（`art171_explicit_refusal_never_effective`）。
 
 3. **追认前善意撤销的竞合**（第 171 条第 2 款后段）：行为人实施的行为被追认前，善意相对人有撤销的权利，
    撤销应当以通知的方式作出。追认与撤销互斥、先到先得：第 120 日追认、第 119 日撤销的，撤销先到而确定不
@@ -42,12 +42,13 @@ import Init
 5. **非善意相对人的过错分担**（第 171 条第 4 款）：相对人知道或者应当知道行为人无权代理的，相对人和行为人
    按照各自的过错承担责任。给定相对人过错份额即确定行为人份额，二者之和恒等于 100%（`actorFaultShare`、
    `art171_fault_shares_conserved`）；非善意相对人同时丧失第 3 款的履行/赔偿选择资格
-   （`art171_bad_faith_bars_good_faith_relief`），且仅在非善意时产生过错分担（`art171_fault_liability_iff`）。
+   （`art171_bad_faith_bars_good_faith_relief`），且过错分担以相对人非善意且行为未生效为要件
+   （`art171_fault_liability_iff`）。
 
 建模边界：本模块不建模相对人善意与否的事实认定、催告通知与撤销通知的形式及到达时点、三十日窗口的闰年与
 休假日日历调整（由 `CivilTimeLimits.lean` 的 `Calendar` 输入另行核定）、履行利益与赔偿额的具体事实核算、
 以及过错比例的个案裁量。本模块与同批 `self-dealing-agency`（第 168 条自己代理与双方代理的效力规则）分工
-互补——本模块处理第 171 条无权代理，不处理自己代理或双方代理；与既有 `ContractTermination.lean`
+互补——本模块处理第 171 条无权代理，不处理自己代理或双方代理；与既有 `Contracts/Termination.lean`
 （第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的撤销权是效力待定代理行为中的形成权，
 并非合同解除权。
 -/
@@ -107,9 +108,10 @@ def effectiveAgainstPrincipal (demandDay : Nat) (stance : PrincipalStance) : Boo
   | .late _ => false
   | .none => false
 
-/-- 第 171 条第 2 款：被代理人未作表示的，视为拒绝追认——自三十日窗口届满之日（含）起沉默拟制为拒绝。 -/
+/-- 第 171 条第 2 款：被代理人未作表示的，视为拒绝追认——自三十日窗口届满之次日（收到日加 31 日）起沉默
+拟制为拒绝；窗口最后一日（收到日加 30 日）仍可追认，沉默尚不拟制为拒绝。 -/
 def silenceDeemedRefusalAt (demandDay nowDay : Nat) : Bool :=
-  lastRatificationDay demandDay ≤ nowDay
+  lastRatificationDay demandDay < nowDay
 
 /-- 第 171 条第 1、2 款：行为对被代理人有效等价于回应为窗口内追认（拒绝与沉默均非追认）。 -/
 def timelyRatificationStance (demandDay : Nat) (stance : PrincipalStance) : Bool :=
@@ -194,6 +196,11 @@ def goodFaithReliefAvailable (goodFaith : Bool) : Bool := goodFaith
 在相对人非善意时，行为人过错份额为 100% 责任份额减去相对人份额。 -/
 def actorFaultShare (relativeFaultShare : Nat) : Nat := 100 - relativeFaultShare
 
+/-- 第 171 条第 4 款：过错分担的适用——相对人知道或者应当知道行为人无权代理（非善意），
+且行为未被追认（未生效）时，相对人和行为人按照各自的过错承担责任。 -/
+def faultLiabilityApplies (c : AgencyCase) : Bool :=
+  ! c.goodFaith && resolveEffect c ≠ .effectiveOnPrincipal
+
 /-! ## 五、规则定理与悬崖锚 -/
 
 /-- 第 171 条第 1 款三种形态枚举锚：没有代理权、超越代理权、代理权终止后均属无权代理。 -/
@@ -243,11 +250,11 @@ theorem art171_effective_iff_timely_ratification (demandDay : Nat) (stance : Pri
   | refuse d => simp [timelyRatificationStance]
   | silent => simp [timelyRatificationStance]
 
-/-- 第 171 条第 2 款沉默拟制悬崖锚：收到日第 100 日时，第 129 日沉默尚未拟制为拒绝，
-第 130 日（窗口届满，含）起视为拒绝追认。 -/
+/-- 第 171 条第 2 款沉默拟制悬崖锚：收到日第 100 日时，第 129 日与第 130 日（窗口最后一日，含）
+沉默均尚未拟制为拒绝，自第 131 日（窗口届满次日）起视为拒绝追认。 -/
 theorem art171_silence_deemed_refusal_cliffs_concrete :
     silenceDeemedRefusalAt 100 129 = false ∧
-    silenceDeemedRefusalAt 100 130 = true ∧
+    silenceDeemedRefusalAt 100 130 = false ∧
     silenceDeemedRefusalAt 100 131 = true := by
   decide
 
@@ -338,10 +345,29 @@ theorem art171_bad_faith_bars_good_faith_relief (c : AgencyCase) (h : c.goodFait
     goodFaithReliefAvailable c.goodFaith = false := by
   simp [goodFaithReliefAvailable, h]
 
-/-- 第 171 条第 4 款过错担责充要条件：产生过错分担，当且仅当相对人知道或者应当知道行为人无权代理（非善意）。 -/
-theorem art171_fault_liability_iff (goodFaith : Bool) :
-    (goodFaith = false ↔ ¬ goodFaithReliefAvailable goodFaith = true) := by
-  cases goodFaith <;> simp [goodFaithReliefAvailable]
+/-- 第 171 条第 4 款过错担责充要条件：产生过错分担，当且仅当相对人知道或者应当知道行为人无权代理
+（非善意）且行为确定不生效。非善意相对人依第 2 款不享有撤销权，故其未生效形态仅为确定不生效；
+善意相对人则适用第 3 款救济，不发生第 4 款过错分担。 -/
+theorem art171_fault_liability_iff (c : AgencyCase) :
+    faultLiabilityApplies c = true ↔
+      c.goodFaith = false ∧ resolveEffect c = .ineffectiveOnPrincipal := by
+  unfold faultLiabilityApplies
+  cases hc : c.goodFaith with
+  | true => simp
+  | false =>
+      simp only [Bool.not_false, Bool.true_and, decide_eq_true_eq]
+      simp
+      have hv : validRevocationDay c = none := by simp [validRevocationDay, hc]
+      have hcases : resolveEffect c = .effectiveOnPrincipal ∨
+          resolveEffect c = .ineffectiveOnPrincipal := by
+        cases tr : timelyRatificationDay c <;> simp [resolveEffect, hv, tr]
+      constructor
+      · intro hne
+        rcases hcases with h | h
+        · exact absurd h hne
+        · exact h
+      · intro he
+        simp [he]
 
 /-- Main.lean 演示输出入口（由 Main 以单条语句调用，避免主文件 do 块随批次累积过深）：第 171 条三段悬崖锚点算例演示文案。 -/
 def demoOutput : IO Unit := do

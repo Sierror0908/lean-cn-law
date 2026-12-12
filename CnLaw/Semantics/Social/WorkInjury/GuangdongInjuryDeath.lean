@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Social.WorkInjury.WorkInjuryRetirementSupplement
+import CnLaw.Semantics.Social.WorkInjury.RetirementSupplement
 
 /-! 广东省工伤保险条例（2019 年修正）第 35 条第 1–3 款、第 64 条第 2 款。
 https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html

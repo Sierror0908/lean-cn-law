@@ -1,4 +1,4 @@
-import CnLaw.Semantics.CivilCommercial.Contracts.ContractDeposit
+import CnLaw.Semantics.CivilCommercial.Contracts.Deposit
 
 /-!
 # 《中华人民共和国民法典》违约金酌减与定金/损失补足联动规则核验

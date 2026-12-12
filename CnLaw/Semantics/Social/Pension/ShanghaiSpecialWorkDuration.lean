@@ -1,7 +1,7 @@
 import CnLaw.Generated.Social.ShanghaiEnterprisePensionNotice
 import CnLaw.Generated.EditionHistory
 import CnLaw.Kernel.Interpretation
-import CnLaw.Semantics.OrganizationAuthority
+import CnLaw.Semantics.Constitutional.Organization.Authority
 
 /-!
 # 上海特殊工种提前申领养老金的工作年限条件 · 沪人社规〔2026〕16号一（二）

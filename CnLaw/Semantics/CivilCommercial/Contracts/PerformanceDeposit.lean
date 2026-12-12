@@ -13,7 +13,7 @@ import Init
 ## 建模口径与未建模范围声明
 - 期间口径：第 574 条第 2 款五年领取权期间自提存之日起算，依《民法典》第 201 条第 1 款开始的当日不计入、自次日起算并按
   闭区间算至届满日。本模块以日序数承载：提存日为第 `D` 日时，五年按 `1826` 日建模（`5 × 365 + 1` 平年整日加一闰日容许，
-  与 `CnLaw/Semantics/CivilCommercial/Company/CompanyForfeitureLifecycle.lean` 第 47 条五年口径一致）：领取权在第 `D + 1826` 日（含）之前存续，
+  与 `CnLaw/Semantics/CivilCommercial/Company/ForfeitureLifecycle.lean` 第 47 条五年口径一致）：领取权在第 `D + 1826` 日（含）之前存续，
   自第 `D + 1827` 日起消灭。该平年整日近似系显式声明的建模口径，不替代具体个案的闰年与自然年日历核算；
   `CnLaw/Semantics/CreditorRevocation.lean` 第 541 条采用 `1825` 日系其自身条文的独立近似，两者互不通用。
 - 通知分支口径：第 572 条正文仅规定及时通知义务；无法通知时以适当方式公告的分支系认领任务书给出的核验口径，其规范文本

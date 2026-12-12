@@ -1,5 +1,5 @@
 import Std.Time.Date.PlainDate
-import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.Shared.LookupProvisionGenerated
 
 /-! 沪府规〔2023〕18号第十六、二十八条。仅以死亡日选择版本。
     领取人资格、户籍区及原标准是否适用由外部核定。 -/

@@ -1,7 +1,7 @@
 import CnLaw.Generated.Social.ShanghaiEnterprisePensionNotice
 import CnLaw.Generated.EditionHistory
 import CnLaw.Kernel.Interpretation
-import CnLaw.Semantics.OrganizationAuthority
+import CnLaw.Semantics.Constitutional.Organization.Authority
 
 /-!
 # 上海企业职工过渡性养老金 · 沪人社规〔2026〕16号第三至第五部分

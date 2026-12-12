@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Social.LaborContract.LaborContract
+import CnLaw.Semantics.Social.LaborContract.Basic
 
 /-! Labor Contract Law Arts. 10(2), 14(3), 82(1), Implementing Regulation
 Arts. 6(2), 7, and Labor Dispute Interpretation (II) Arts. 6, 7, 9. -/

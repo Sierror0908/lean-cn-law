@@ -147,7 +147,7 @@ def owner_loc(p):
 
 
 def render_lean(result):
-    out = ["import CnLaw.Kernel.Norm", "import CnLaw.Semantics.CorpusPosition", "",
+    out = ["import CnLaw.Kernel.Norm", "import CnLaw.Semantics.Shared.LookupProvisionGenerated", "",
            "namespace CnLaw.OfflineNormBatch",
            "/-- A candidate with checked provenance; its legal interpretation is pending review.",
            "The compiler checks only the references supplied with the candidate. -/",

@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Social.LaborContract.LaborContract
+import CnLaw.Semantics.Social.LaborContract.Basic
 
 /-!
 # 《劳动合同法》第19条第1款、第83条：已履行超期试用的赔偿
