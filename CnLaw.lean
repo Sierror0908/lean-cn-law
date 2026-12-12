@@ -192,6 +192,7 @@ import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.InsecurityDefense
 import CnLaw.Semantics.InsolvencySetoff
 import CnLaw.Semantics.InstallmentSaleTermination
+import CnLaw.Semantics.JointAdmission
 import CnLaw.Semantics.LaborAddedClaim
 import CnLaw.Semantics.LaborAdvanceExecution
 import CnLaw.Semantics.LaborAffiliatePayment

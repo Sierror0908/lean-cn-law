@@ -7,6 +7,17 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- SPC civil evidence provisions, Articles 3–9 (joint litigants).
+#print axioms CnLaw.Semantics.JointAdmission.individual_iff
+#print axioms CnLaw.Semantics.JointAdmission.ordinary_at
+#print axioms CnLaw.Semantics.JointAdmission.empty_iff
+#print axioms CnLaw.Semantics.JointAdmission.blocked_iff
+#print axioms CnLaw.Semantics.JointAdmission.denial_blocks
+#print axioms CnLaw.Semantics.JointAdmission.effective_iff
+#print axioms CnLaw.Semantics.JointAdmission.pending_iff
+#print axioms CnLaw.Semantics.JointAdmission.silence_boundary
+#print axioms CnLaw.Semantics.JointAdmission.pair_examples
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff

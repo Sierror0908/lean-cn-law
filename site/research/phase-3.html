@@ -60,7 +60,9 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
+      <section id="findings"><h2>研究发现与复核</h2><h3>甲承认收款，乙没有回答，能免去对方的举证责任吗？</h3>
+<p>假设对方主张甲乙共同收款，这一事实对两人均不利，可自认且与已查明事实不冲突。甲自认，乙既不承认也不否认。在必要共同诉讼中，仅凭乙起初沉默还不能认定全体自认。经审判人员说明并询问后，乙仍不明确表态，才视为两人均自认。若乙明确否认，甲的自认也不生效，对方不能据此免证。换成普通共同诉讼，乙否认时甲的自认仍对甲有效。以上只判断自认效力，收款事实仍可能由其他证据证明。见<a href="https://www.court.gov.cn/zixun/xiangqing/212721.html" target="_blank" rel="noopener">《最高人民法院关于民事诉讼证据的若干规定》</a>（2019 年修正，2020 年 5 月 1 日起施行）第 3、4、6、8 条。</p>
+<h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
 <p>可以。假设同一人死亡后，基本养老、工伤、失业保险丧葬补助金资格均已核定，金额分别为 8,000 元、12,000 元、6,000 元。按《社会保险法》（2018 修正）第 49 条第 2 款，遗属单选其中任何一项都符合择一要求，包括 6,000 元的失业保险丧葬补助金。三种两项组合和三项全选均不通过。金额仅为算例。</p>
 <h3>调动前的八年工龄还计入经济补偿吗？</h3>
 <p>在<a href="#mapping">两条规定共同适用的情形</a>下，劳动者非因本人原因从甲调往乙，工作分别满八年和四年。乙提出并依法解除合同且应支付经济补偿。甲未付经济补偿时计十二年，甲已足额支付对应补偿时计四年。支付情况不清或仅部分支付时待核。这里核验的是折算前的工龄，不据此认定立法缺陷。</p>
@@ -269,7 +271,11 @@
 <p>假设原单位出具一份同一年度的余数记录，以1/365天为单位。后段覆盖前段之后的全部日历日。前段整天仍留在原单位，后段仅计入该记录一次。<code>carry_conserves</code> 证明三个法定档位的整天合计均能恢复全年份额。以10天档151/214日为例，余数为50/365天，后段由5天变为6天。在15天档中，原单位折算6天、新单位假设承接后9天，6+9=15。原单位若已安排8天，依法保留8天，两段为8+9=17。守恒等式只约束法定折算份额。这是议题所提制度方案的算术检验。现行责任、记录载体、跨单位成本及重复申领的管理机制均须另行研究。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a></p>
 <h3>破产普通欠薪的法学复核</h3>
 <p>第 113 条第 3 款低薪算例暂列待复核。原稿保留改用平均工资封顶的方案供比较。正式修订建议还需核对普通欠薪在实务中如何计算及其是否与返还工资形成的债权适用同一处理。二审稿第 156 条现有措辞的比较随案保留。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">复核 #239</a></p></section>
-<section id="mapping"><h2>法条与证明映射</h2><h3>三类丧葬补助金的择一领取</h3>
+<section id="mapping"><h2>法条与证明映射</h2><h3>共同诉讼中自认效力的逐人判断与阻断</h3>
+<p><a href="https://www.court.gov.cn/zixun/xiangqing/212721.html" target="_blank" rel="noopener">《最高人民法院关于民事诉讼证据的若干规定》</a>（法释〔2019〕19 号，2020 年 5 月 1 日起施行）第 3 至 9 条。模块 <code>CnLaw.Semantics.JointAdmission</code> 对同一方按名单顺序每人取一个最终意见。仅处理对方主张、于各人不利的同一事实。依第 8 条排除<a href="https://ipc.court.gov.cn/zh-cn/news/view-6228.html" target="_blank" rel="noopener">民诉法解释（2022 年修正）</a>第 96 条第 1 款所列事实及与已查明事实不符的情形。</p>
+<p>第 3 条的于己不利陈述和明确承认均可输入 <code>acknowledged</code>。代理人自认须先核查委托书是否明确排除该事项、本人是否在场明确否认（第 5 条）。限制或附条件承认由法院综合判断（第 7 条）。法庭辩论终结前撤销自认，经对方同意或自认出于胁迫、重大误解，法院应准许并作出口头或书面裁定（第 9 条）。上述审查均在输入前完成。被撤销的自认本身不再计入，也不自动转成否认或沉默。无法归入三类意见时不运行模型。</p>
+<div class="table-scroll"><table><thead><tr><th>条款</th><th>可执行规则</th><th>证明</th></tr></thead><tbody><tr><td>第 3、4 条及第 6 条第 1 款</td><td><code>individual</code>、<code>ordinary</code> 逐人判断，说明和询问缺一不可，且须仍未明确表态才拟制承认</td><td><code>individual_iff</code>、<code>ordinary_at</code></td></tr><tr><td>第 6 条第 2 款结合第 4 条</td><td><code>necessary</code> 对空名单返回 <code>none</code>。任一人否认即阻断，优先于其他人的待定状态。无人否认但尚有沉默者未完成说明询问时待定</td><td><code>empty_iff</code>、<code>blocked_iff</code>、<code>denial_blocks</code>、<code>pending_iff</code></td></tr><tr><td>第 3、4、6 条合用</td><td>非空名单中人人自认或符合拟制条件才对全体生效。若全员持续沉默，逐人适用第 4 条。单人名单仅检验算法边界，诉讼类型由外部确定</td><td><code>effective_iff</code>、<code>silence_boundary</code>、<code>pair_examples</code></td></tr></tbody></table></div>
+<h3>三类丧葬补助金的择一领取</h3>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《社会保险法》</a>（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 <code>corpus/social_insurance_law.md</code> 和 <code>CnLaw.Semantics.FuneralAllowanceChoice</code>。<code>article_pinned</code> 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。</p>
 <p>死亡事实、遗属身份和基本养老、工伤、失业三项资格均由外部核定。任一事实缺失时传入 <code>none</code>，返回待核。事实齐备但前提不成立时返回范围外，包括仅具备两项资格的情况。前提成立但尚未选择时也待核（<code>pending_iff</code>、<code>outside_scope</code>）。</p>
 <p><code>accept_iff</code> 与 <code>reject_iff</code> 证明单选保留原选项，兼领两项或三项均拒绝。<code>free_choice</code> 对任意整数分金额表成立，金额仅供展示。本模型不核定金额，也不处理第 1 款的抚恤金。</p>

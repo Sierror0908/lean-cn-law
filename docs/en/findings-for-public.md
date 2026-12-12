@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## A acknowledges receipt of payment and B says nothing. Is proof still needed?
+
+Suppose the opposing party alleges that A and B received payment jointly. The fact is adverse to both, eligible for admission and consistent with established findings. A acknowledges it. In necessary joint litigation, B’s initial silence alone does not establish a collective admission. If B still gives no clear answer after the judge explains the matter and asks for a response, both are deemed to have admitted it. If B expressly denies receipt, even A’s admission has no effect, so the opposing party cannot rely on it to dispense with proof. In ordinary joint litigation, A’s admission remains effective against A despite B’s denial. Other evidence may still establish receipt. See Articles 3, 4, 6 and 8 of the [SPC Provisions on Evidence in Civil Litigation](https://www.court.gov.cn/zixun/xiangqing/212721.html) (2019 revision effective 1 May 2020).
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

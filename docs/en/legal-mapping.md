@@ -528,6 +528,18 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Individual and collective effects of admissions in joint litigation
+
+Articles 3–9 of the [SPC Provisions on Evidence in Civil Litigation](https://www.court.gov.cn/zixun/xiangqing/212721.html) (Fa Shi [2019] No. 19, effective 1 May 2020). `CnLaw.Semantics.JointAdmission` takes one final response per litigant on the same side in list order. The opposing party alleges a single fact adverse to each litigant. Article 8 excludes the facts listed in Article 96(1) of the [2022 Civil Procedure Law Interpretation](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) and facts inconsistent with established findings.
+
+`acknowledged` covers both a party’s own adverse statement and express acknowledgment under Article 3. Check whether the power of attorney expressly excludes the matter or the principal expressly denies the agent’s admission while present (Article 5). The court assesses qualified or conditional acknowledgments in context (Article 7). For withdrawal before the close of court debate, the court must grant leave by oral or written ruling if the opponent consents or the admission resulted from coercion or material mistake (Article 9). Complete these checks before supplying inputs. Disregard a withdrawn admission without automatically treating it as denial or silence. Leave unclassifiable responses outside the model.
+
+| Provisions | Executable rule | Proofs |
+|---|---|---|
+| Articles 3, 4 and 6(1) | `individual` and `ordinary` assess each person separately. Deemed admission requires continued absence of a clear answer after both judicial explanation and questioning. | `individual_iff`, `ordinary_at` |
+| Articles 6(2) and 4 | `necessary` returns `none` for an empty list. Any denial blocks collective effect even with pending responses. Without denial, incomplete explanation or questioning for a silent party leaves the result pending. | `empty_iff`, `blocked_iff`, `denial_blocks`, `pending_iff` |
+| Articles 3, 4 and 6 | Collective effect requires a nonempty list in which each admission is actual or deemed. If everyone remains silent, apply Article 4 individually. A singleton tests the algorithm only. Litigation type is supplied externally. | `effective_iff`, `silence_boundary`, `pair_examples` |
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

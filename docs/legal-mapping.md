@@ -528,6 +528,18 @@
 
 <!-- phase:v0.3 -->
 
+## 共同诉讼中自认效力的逐人判断与阻断
+
+[《最高人民法院关于民事诉讼证据的若干规定》](https://www.court.gov.cn/zixun/xiangqing/212721.html)（法释〔2019〕19 号，2020 年 5 月 1 日起施行）第 3 至 9 条。模块 `CnLaw.Semantics.JointAdmission` 对同一方按名单顺序每人取一个最终意见。仅处理对方主张、于各人不利的同一事实。依第 8 条排除[民诉法解释（2022 年修正）](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)第 96 条第 1 款所列事实及与已查明事实不符的情形。
+
+第 3 条的于己不利陈述和明确承认均可输入 `acknowledged`。代理人自认须先核查委托书是否明确排除该事项、本人是否在场明确否认（第 5 条）。限制或附条件承认由法院综合判断（第 7 条）。法庭辩论终结前撤销自认，经对方同意或自认出于胁迫、重大误解，法院应准许并作出口头或书面裁定（第 9 条）。上述审查均在输入前完成。被撤销的自认本身不再计入，也不自动转成否认或沉默。无法归入三类意见时不运行模型。
+
+| 条款 | 可执行规则 | 证明 |
+|---|---|---|
+| 第 3、4 条及第 6 条第 1 款 | `individual`、`ordinary` 逐人判断，说明和询问缺一不可，且须仍未明确表态才拟制承认 | `individual_iff`、`ordinary_at` |
+| 第 6 条第 2 款结合第 4 条 | `necessary` 对空名单返回 `none`。任一人否认即阻断，优先于其他人的待定状态。无人否认但尚有沉默者未完成说明询问时待定 | `empty_iff`、`blocked_iff`、`denial_blocks`、`pending_iff` |
+| 第 3、4、6 条合用 | 非空名单中人人自认或符合拟制条件才对全体生效。若全员持续沉默，逐人适用第 4 条。单人名单仅检验算法边界，诉讼类型由外部确定 | `effective_iff`、`silence_boundary`、`pair_examples` |
+
 ## 三类丧葬补助金的择一领取
 
 [《社会保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 `corpus/social_insurance_law.md` 和 `CnLaw.Semantics.FuneralAllowanceChoice`。`article_pinned` 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。
