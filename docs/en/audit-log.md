@@ -355,3 +355,7 @@ The independent read-only review for [issue #1010](https://github.com/lean-cn-la
 ## Direct claims under liability insurance
 
 The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-law/issues/987) checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.
+
+## Delegation under a contract for work
+
+The independent review for [issue #1199](https://github.com/lean-cn-law/lean-cn-law/issues/1199) checked Civil Code Articles 772 and 773 paragraph by paragraph, distinguished changes to resource requirements from consent to delegate, and checked empty lists, repeated work and responsibility for each result. The English example now specifies authorization to delegate machining.

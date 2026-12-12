@@ -3637,3 +3637,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible
+
+-- Civil Code Arts. 772–773 (contracts for work)
+#print axioms CnLaw.Semantics.WorkDelegation.sources_in_force
+#print axioms CnLaw.Semantics.WorkDelegation.own_resources_iff
+#print axioms CnLaw.Semantics.WorkDelegation.permission_iff
+#print axioms CnLaw.Semantics.WorkDelegation.rescission_iff
+#print axioms CnLaw.Semantics.WorkDelegation.no_rescission_iff
+#print axioms CnLaw.Semantics.WorkDelegation.empty_no_rescission
+#print axioms CnLaw.Semantics.WorkDelegation.one_suffices
+#print axioms CnLaw.Semantics.WorkDelegation.responsibility_at
+#print axioms CnLaw.Semantics.WorkDelegation.liability_count
+#print axioms CnLaw.Semantics.WorkDelegation.packaging_then_processing

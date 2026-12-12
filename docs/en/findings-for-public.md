@@ -1450,3 +1450,15 @@ Under Arts. 39–40 of the Administrative Compulsion Law, assume no ground for t
 ## May a business keep using or resell infringing equipment?
 
 A business buys equipment through ordinary commercial channels for its operations. It neither knew nor should have known that the equipment infringed a patent and was made and sold without the patentee’s permission. It proves lawful source and payment of reasonable consideration. Article 77 of the Patent Law exempts use, offers for sale and sales from damages. Under Article 25 of Patent Infringement Interpretation II, the court declines the right holder’s request to stop use but should grant requests to stop offers for sale or sales. If the business proves source but cannot prove payment of reasonable consideration, all else equal, the court should also grant the request to stop use. This check covers only these two rules. Public interest discretion and other issues require separate assessment.
+
+## When can the customer rescind a contract for work after delegation?
+
+Under Civil Code Articles 772 and 773, the customer’s consent to delegate principal work affects rescission. The contractor remains responsible for the third party’s results.
+
+Assume packing is auxiliary and machining is principal work under one contract. The contractor delegates packing. The parties agree that the contractor may use the customer’s equipment for machining. That term alone gives no authority to delegate machining.
+
+| Work delegated | Ground for rescission under Article 772(2) | Third-party results for which the contractor answers to the customer |
+|---|---|---|
+| Packing alone | No | Packing |
+| Packing and machining without consent to delegate machining | Yes | Packing and machining |
+| Packing and machining with contractual authorization to delegate machining | No | Packing and machining |

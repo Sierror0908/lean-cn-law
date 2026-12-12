@@ -335,6 +335,7 @@ import CnLaw.Semantics.WageAndWelfareAdjustment
 import CnLaw.Semantics.WageFundProtection
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements
+import CnLaw.Semantics.WorkDelegation
 import CnLaw.Semantics.WorkInjuryAssessment
 import CnLaw.Semantics.WorkInjuryFilingPeriod
 import CnLaw.Semantics.WorkInjuryFortyEightHours
