@@ -176,6 +176,7 @@ import CnLaw.Semantics.DomesticAnnualTaxRows
 import CnLaw.Semantics.DoubleInsurance
 import CnLaw.Semantics.DuressRevocableWindow
 import CnLaw.Semantics.EconomicLayoff
+import CnLaw.Semantics.EmergencyCoercion
 import CnLaw.Semantics.EmployeePensionPaymentMonths
 import CnLaw.Semantics.EnterpriseAnnuity
 import CnLaw.Semantics.EnterpriseAnnuityAllocation

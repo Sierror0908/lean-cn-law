@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Is filing within 24 hours enough?
+
+Officers lawfully restrict personal liberty on site in an emergency. They return to the authority at hour 2 and could act immediately, but wait without justification until hour 8 to report to its head and complete the approval formalities. Both steps fall within 24 hours, yet the delay fails Article 20(1)(2) of the Administrative Coercion Law. Completing both immediately upon return passes both timing tests. The example assumes all other procedures are satisfied and observes the measure through hour 8 under a hypothetical 12-hour limit.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Two timing tests after an urgent on-site administrative measure
+
+Articles 19 and 20 of the [Administrative Coercion Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html) (adopted on 30 June 2011 and effective from 1 January 2012) correspond to `i_33` through `i_35` in `CnLawNational.N.Administrative.S057`. The executable model is `CnLaw.Semantics.EmergencyCoercion`. Verify authority, legal basis, urgency, necessity and actual implementation on site. Exclude measures governed separately under Article 3, paragraphs 2 and 3. If applicability fails or is unresolved, `check` gives no compliance assessment. Non-emergency restrictions of liberty require separate review.
+
+The Article 19 test reads the 24-hour limit as covering both the report and the subsequent approval formalities. Each time is measured in whole seconds from implementation, including 0 and 86,400. Either omission or overrun fails (`deadline_iff`). Hours run continuously without converting the working days in Article 69 into hours. Completing the formalities does not imply approval. If the head of the authority considers the measure unwarranted, it must be lifted immediately (`rejection_requires_release`).
+
+Restrictions of personal liberty also require the applicable Article 18 procedures (with emergency reporting and approval handled under Articles 19 and 20) and other procedures prescribed by law. The family must be told on site or notified immediately after implementation. One route must cover the implementing authority, place and duration. Elapsed time must stay within the externally determined statutory limit. Achieving the purpose or losing the requisite conditions independently requires immediate release (`family_iff`, `additional_iff`).
+
+The same report and formalities must also be completed immediately upon return to the authority. Given a finding of no undue delay, a pair of times can meet both tests exactly when return occurs by second 86,400 (`filing_exists_iff`). This sets no deadline for return and does not resolve cases with separate advance or repeated filings. Immediacy is assessed case by case. Three-valued logic preserves unresolved assessments. Establish the measure type, times, notice content and release triggers before evaluation. Distinguish confirmed omissions from incomplete evidence.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

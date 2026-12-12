@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 行政强制法第十九、二十条
+#print axioms CnLaw.Semantics.EmergencyCoercion.deadline_iff
+#print axioms CnLaw.Semantics.EmergencyCoercion.rejection_requires_release
+#print axioms CnLaw.Semantics.EmergencyCoercion.family_iff
+#print axioms CnLaw.Semantics.EmergencyCoercion.return_iff
+#print axioms CnLaw.Semantics.EmergencyCoercion.additional_iff
+#print axioms CnLaw.Semantics.EmergencyCoercion.outside
+#print axioms CnLaw.Semantics.EmergencyCoercion.ordinary
+#print axioms CnLaw.Semantics.EmergencyCoercion.liberty_iff
+#print axioms CnLaw.Semantics.EmergencyCoercion.delay_separates
+#print axioms CnLaw.Semantics.EmergencyCoercion.return_bound
+#print axioms CnLaw.Semantics.EmergencyCoercion.filing_exists_iff
