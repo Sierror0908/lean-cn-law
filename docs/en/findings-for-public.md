@@ -1166,6 +1166,12 @@ The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Su
 
 Once Art. 55(1) applies, additional compensation is the greater of triple the price/service fee and RMB 500. Prices of RMB 166.66 and RMB 166.67 produce RMB 500 and RMB 500.01; the amount never decreases with price. Regulations Art. 49 limits its material-defect exception to claims based solely on that defect, with both unaffected quality and no misdirection, and separately excludes established abusive extraction/extortion. Special laws require a separate regime. Fraud, request and the statutory base are external determinations; missing evidence stays unresolved. Refunds are separate. This is rule verification, with no new defect finding or amendment proposal. [Scope, editions and proofs](legal-mapping.md#consumer-fraud-triple-additional-compensation-and-the-rmb-500-floor-phase-3).
 
+## Must the administrator pay RMB 800,000 to recover property worth RMB 500,000?
+
+The court has accepted the petition. A valid pledge secures RMB 800,000 and the current market value is confirmed at RMB 500,000. With procedural requirements met, [Enterprise Bankruptcy Law Article 37](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) allows redemption by paying RMB 500,000. Substitute security of RMB 500,000 also works if accepted by the creditor. If refused, that offer alone cannot compel return. The same limit applies to property held under a lien.
+
+Raising the claim to RMB 900,000 leaves the ceiling at RMB 500,000 if market value stays fixed. Redemption alone does not establish that the RMB 300,000 difference after payment in the original example is extinguished. Providing security does not itself constitute payment.
+
 ## How should a below-average employee supervisor's wage arrears be treated in bankruptcy?
 
 An employee supervisor earning RMB 4,000 a month is owed six months of wages, or RMB 24,000. Substituting the enterprise average of RMB 6,000 yields RMB 36,000 in the literal model. Case evidence or authoritative guidance is needed to establish how an ordinary arrears claim would be assessed. This finding is under doctrinal review.

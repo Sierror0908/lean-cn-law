@@ -1010,6 +1010,16 @@ Sources checked on 2026-12-11: [Liaoning government reprint of the Law](https://
 
 Source: [`CnLaw/Semantics/ConsumerFraud.lean`](../../CnLaw/Semantics/ConsumerFraud.lean). This phase-3 section is excluded from the published phase-1 and phase-2 reports.
 
+## Redemption of pledged property or property held under a lien
+
+`CnLaw/Semantics/BankruptcyRedemption.lean` covers both paragraphs of [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) Article 37 (adopted in 2006, effective 1 June 2007). It concerns the administrator recovering the debtor’s property. Under `outside_iff`, `assess` returns `none` exactly when the court has yet to accept the petition, the security interest is invalid, the secured claim is zero or the current market value is unknown.
+
+Amounts are in fen. Below the claim, current market value caps both routes. Increasing the claim leaves the assessment unchanged for the same transaction (`below_claim`, `increase_invariant`). At or above the claim, paragraph 2’s special limit does not apply. The model uses the full secured claim as its benchmark (`at_or_above_claim`). It reuses only the minimum calculation in `securedRecoveryFen`, without distributing sale proceeds.
+
+`payment_iff` checks a sufficient case of actual payment at the positive benchmark. `substitute_iff` checks positive substitute security provided within the limit and accepted by the creditor for redemption. Lack of acceptance has a separate outcome. Other amounts, including smaller payments, excess amounts and zero, require review. The ceiling establishes no statutory minimum.
+
+Check procedure separately. Article 26 requires court permission before the first creditors’ meeting. Article 69(1)(9) and (2) and [Interpretation II](https://www.court.gov.cn/zixun/xiangqing/5681.html) Article 25 require prompt reporting to the creditors’ committee or, in its absence, the court. For major dispositions also check the plan vote and written reporting ten days in advance under [Interpretation III](https://www.court.gov.cn/zixun/xiangqing/148662.html) Article 15 ([2020 amendments](https://www.court.gov.cn/fabu/xiangqing/282631.html), effective 1 January 2021).
+
 ## Review of bankruptcy wage arrears and returned income
 
 [Article 113(3) of the Enterprise Bankruptcy Law](../../corpus/enterprise_bankruptcy_law.md) uses the enterprise's average employee wage as the benchmark for directors, supervisors and senior managers. Article 24(1)(2) and (3) of the SPC's Bankruptcy Interpretation II address claims arising from the return of wage income obtained during widespread wage arrears. The portion calculated at the average employee wage ranks as a wage claim, and the excess may rank as ordinary bankruptcy debt. The type of income, its actual return and applicability of the interpretation must be verified. Ordinary arrears need separate review, particularly when the actual wage is below the average. [SPC interpretation, Article 24 as amended in 2020, effective 1 January 2021](https://www.court.gov.cn/fabu/xiangqing/282631.html) · [Penryn-wu's review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239)

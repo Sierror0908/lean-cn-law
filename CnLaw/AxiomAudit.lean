@@ -682,6 +682,16 @@ import CnLaw
 
 -- Enterprise Bankruptcy Law semantics & patch theorems
 #print axioms CnLaw.Semantics.Bankruptcy.div_add_div_le_add_div
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.sources_exist
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.outside_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.payment_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.substitute_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.rejected
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.below_claim
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.at_or_above_claim
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.increase_invariant
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.zero_value
+#print axioms CnLaw.Semantics.Bankruptcy.Redemption.example_800k
 #print axioms CnLaw.Semantics.Bankruptcy.secured_claim_split_conserved
 #print axioms CnLaw.Semantics.Bankruptcy.collateral_value_split_conserved
 #print axioms CnLaw.Semantics.Bankruptcy.waterfall_conserved
