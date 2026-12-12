@@ -100,6 +100,7 @@ def corpusDigest? : String → Option String
   | "work_injury_regulation_articles_26_28" => some "e2e70fc6bcf7c62ada333fc06a0c2ec90c67362bfbed9c0b4a75443d0f3ff261"
   | "work_injury_regulation_article_44" => some "894e97a9237cd149df74ae3e3f10712ec5912ea73b48c0796c52c0575297f370"
   | "shenzhen_wage_payment" => some "7156cf0f8175f09caf83e2daa83e45511df2df7941c597480c8c121fa7000fed"
+  | "online_judicial_auction" => some "4fc0f2808bd3d0b574dc7e8a62d9ad7781409491a06fe717097c2cd10f8fab8e"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none

@@ -79,6 +79,7 @@ import CnLaw.Generated.MineralResourcesInterp
 import CnLaw.Generated.NationalAudit310
 import CnLaw.Generated.OccupationalAnnuityMeasures
 import CnLaw.Generated.OnlineConsumerInterp1
+import CnLaw.Generated.OnlineJudicialAuction
 import CnLaw.Generated.PensionSystemTransition
 import CnLaw.Generated.PensionTransferMeasures
 import CnLaw.Generated.PensionTransferOpinions
@@ -237,6 +238,7 @@ import CnLaw.Semantics.NoncompeteCompensation
 import CnLaw.Semantics.NonresidentEquityInstallments
 import CnLaw.Semantics.OccupationalAnnuity
 import CnLaw.Semantics.OfferWithdrawalPriority
+import CnLaw.Semantics.OnlineJudicialAuction
 import CnLaw.Semantics.OnlineReturns
 import CnLaw.Semantics.OrganizationAuthority
 import CnLaw.Semantics.OwnersBallots

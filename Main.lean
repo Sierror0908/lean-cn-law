@@ -865,5 +865,6 @@ def main : IO Unit := do
   IO.println s!"    - 第574条拒绝领取(未履行未担保) vs 已担保第1826日领取: {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, false⟩ 0 1826)} / {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, true⟩ 0 1826)} | 五年悬崖第1826 vs 第1827日: {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1826} / {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1827}"
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.ShenzhenWagePayment.demoOutput
+  IO.println s!"网络司法拍卖第20、21条（前日中午起算，毫秒）11:58、12:02 同价回放 {repr CnLaw.Semantics.OnlineJudicialAuction.noon}"
   showCivilDemos
   IO.println "======================================================================"

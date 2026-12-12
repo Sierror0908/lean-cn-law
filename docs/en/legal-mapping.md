@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Rolling deadlines and matching bids in online judicial auctions
+
+[SPC Provisions on Online Judicial Auctions by People's Courts](https://www.court.gov.cn/zixun/xiangqing/24391.html) (Fa Shi [2016] No. 18, effective 1 January 2017), Article 20(1)–(2) and all three paragraphs of Article 21 map to `corpus/online_judicial_auction.md` and `CnLaw/Semantics/OnlineJudicialAuction.lean`. This check covers uninterrupted bidding.
+
+- `auction` replays the complete stream of valid bids received by the platform. The initial period spans at least 24 hours. The model requires a positive starting price in integer fen. Replay uses integer milliseconds, includes opening, excludes the current deadline and requires established receipt order within a millisecond. A bid exactly five minutes before closing leaves the deadline unchanged. Each valid bid in the remaining window sets a fresh five minutes from receipt (`window`, `deadline_mono`, `losing_match_extends`).
+- Under Articles 19 and 27 the court determines priority. Larger positive scores encode stronger rights and zero denotes an ordinary bidder. Only a holder of a right of first refusal may match. `outcome` and `priority_protected` prove that the winning bid belongs to the stream, achieves the highest price and ranks at least as high as every other bid at that price. `retain` preserves the earlier bid on equal price and priority.
+- Eligibility, consistent bidder codes and ranks, and compliance with court-set increments require prior verification. A below-reserve, out-of-order or late entry invalidates the replay and returns `none`. With valid settings an empty stream returns `unsold` (Article 26). Suspension (Article 28), revocation (Article 31) and transfer of title (Article 22) are outside scope.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

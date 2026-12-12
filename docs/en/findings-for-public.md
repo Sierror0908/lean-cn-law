@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a losing bid extend an online judicial auction?
+
+Yes. Under Articles 20–21 of Fa Shi [2016] No. 18, the extension depends on when a valid bid enters the platform system. Bidding is due to close at noon. A bids CNY 100 at 11:58, moving the deadline to 12:03. B matches at 12:02 with a superior right of first refusal. B wins at 12:07 if nobody else bids. With equal priority, A wins and the deadline is still 12:07.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.

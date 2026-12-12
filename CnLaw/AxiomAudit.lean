@@ -7,6 +7,23 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Online judicial auctions, SPC Provisions Arts. 20–21.
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.sources_exist
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.window
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.empty_iff
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.invalid_setup
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.reject_first
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.single_iff
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.reject_entry
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.choose_rules
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.deadline_mono
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.best
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.retain
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.outcome
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.priority_protected
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.losing_match_extends
+#print axioms CnLaw.Semantics.OnlineJudicialAuction.noon_result
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff
@@ -2983,6 +3000,8 @@ import CnLaw
 #print axioms CnLaw.Generated.women_workers_protection_increasing_ok
 #print axioms CnLaw.Generated.shenzhen_wage_payment_numbering_ok
 #print axioms CnLaw.Generated.shenzhen_wage_payment_increasing_ok
+#print axioms CnLaw.Generated.online_judicial_auction_numbering_ok
+#print axioms CnLaw.Generated.online_judicial_auction_increasing_ok
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_worker_needs_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_nursing_facts_need_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.outside_scope
