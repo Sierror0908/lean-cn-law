@@ -1,0 +1,10 @@
+## Compensation for harm caused by directors or senior managers and liability for instructions
+
+The [2023 revision of the Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) took effect on 1 July 2024. The [model](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Company/CompanyDutyLiability.lean) assumes established roles, causation and temporal applicability for each article. Check Art. 265(1)–(3) for senior managers, controlling shareholders and actual controllers. For earlier facts, check the specific application of Art. 192 under [SPC Interpretation No. 7 of 2024](https://www.court.gov.cn/zixun/xiangqing/436481.html), Art. 4(5). It applies Art. 192 to these instruction disputes where prior law and judicial interpretations made no provision. Under Art. 7, prior rules govern cases finally adjudicated before commencement if a party seeks retrial or a court orders retrial under adjudication supervision procedures.
+
+| Provision | Inputs and outcomes | Universal proofs |
+| --- | --- | --- |
+| Art. 191 | The company owes compensation when a director or senior manager causes harm to another in performing duties. Intent or gross negligence also triggers personal liability. | `company_iff` and `individual_iff` give necessary and sufficient conditions. `company_persists` and `ordinary_to_gross` track changes in fault. |
+| Art. 192 | A controlling shareholder or actual controller instructs that director or senior manager to engage in conduct harming company or shareholder interests. The two bear joint and several liability. | `joint_iff` checks all conditions and identifies both parties. `mismatched_direction` excludes a different recipient or act. Parties share one identifier system. Rejecting a pair with identical IDs is an input check that leaves other liability open. |
+
+Check one company and act at a time. Both kinds of harm may coexist. `customer_only` proves that where only a customer suffers loss, no instruction suffices to trigger Art. 192. The model leaves other claims, recourse and allocation of damages open.

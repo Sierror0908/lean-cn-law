@@ -3069,3 +3069,444 @@ After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in 
 
 - **Six-tier rates and payer separation** (Arts. 35(1)(2), 36(1)(2)): grades 1–4 receive 90%/85%/80%/75% of personal wage from the work injury insurance fund; grades 5–6 when the employer cannot arrange suitable work receive 70%/60% from the employer; grades 5–6 with arranged work, grades 7–10, and retired employees receive no monthly disability allowance ([`art35_36_rates_strictly_decreasing`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art35_grades1to4_fund_pays`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art36_grades5to6_unable_employer_pays`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art36_grades5to6_arranged_no_allowance`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean)).
 - **Exact minimum-wage supplement and conservation** (Arts. 35(1)(2), 36(1)(2)): using exact hundredths of a fen (`1/100` fen) and integer cross-multiplication with zero rounding loss, raw allowance plus supplement always equals payable allowance, payable allowance meets both floors, and missing wage or minimum-wage inputs return `none` ([`art35_36_allowance_supplement_conserved`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art35_36_payable_meets_both_floors`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean), [`art35_36_min_wage_supplement_concrete`](../../CnLaw/Semantics/Social/WorkInjury/DisabilityAllowanceRates.lean)).
+
+## Does collective discussion dispense with legal review of a penalty?
+
+Suppose a proposed penalty under the ordinary procedure directly affects a third party’s major rights or interests and no other review ground applies. Under [the Administrative Penalty Law](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) (2021 revision, effective 15 July 2021), Art. 58(1)(ii), that connection alone does not trigger review before a hearing. Once the hearing procedure is complete, the decision is barred if review is missing or failed, even after collective discussion by the heads of the authority.
+
+Conversely, for complex circumstances or a major violation, successful review cannot replace the collective discussion and decision required by Art. 57(2). This check leaves open whether a hearing may be omitted. [Rules and proofs](legal-mapping.md#collective-decisions-and-legal-review-of-administrative-penalties)
+
+## Why both kinds of preferred shares count toward one cap
+
+Under Articles 17, 22 and 59 of [Order 117](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm), from 1 January 2027 while the original ratios apply, the National Social Security Fund counts preferred shares of listed and unlisted companies in separate categories and also tests them together. Suppose domestic and overseas costs total RMB 10 billion and all other ratios pass. RMB 300 million of each kind totals 6%, above the cap. Exchanging RMB 100 million for Treasury bonds at equal cost brings the total to exactly 5%. Bond repo financing is tested separately against each trading day’s net asset value. This example checks the rule and makes no finding of a legislative defect.
+
+## Subtenants and overdue rent
+
+What if the tenant falls behind on rent? While the sublease binds the lessor, Article 719 allows the subtenant to pay the arrears and contractual penalty on the tenant’s behalf. Suppose the subtenant owes the tenant 6,000 yuan in rent. A payment of exactly 6,000 yuan can be credited in full. One fen more gives the subtenant a claim against the tenant for that one fen, assuming both payments are within the total arrears and penalty. This route is unavailable if the sublease does not bind the lessor.
+
+## Three concentration limits for domestic investment by the National Social Security Fund
+
+Under Article 19 of Order No. 117, effective 1 January 2027, two portfolios of one manager each hold 5% of a company’s sole homogeneous issue at equal unit cost in this example. Moving one unit between them leaves their combined 10% and the 8% cost share unchanged. The recipient exceeds 5%. [Scope and proofs](legal-mapping.md#three-concentration-limits-for-domestic-investment-by-the-national-social-security-fund)
+
+## When must an unlawfully granted licence remain in place?
+
+Under Article 69 of the [Administrative Licensing Law](https://qhca.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_954fae3da24640c396747eb94c697709.html) (2019 amendment), suppose the granting agency acts on its own initiative and revocation poses no risk of serious harm to the public interest. If the sole ground is excess of authority, the agency may revoke. If instead the licensee obtained the licence by deception, revocation is mandatory. A risk of serious harm to the public interest from revocation bars it in either case.
+
+Paragraph 4 depends on actual revocation. If revocation under paragraph 1 harms the licensee’s lawful rights and interests, the agency must pay compensation according to law. Upon revocation under paragraph 2, benefits derived from the licence lose protection. These proofs establish the scope of the rules and make no finding of legislative defect.
+
+## Can one officer continue after conversion to ordinary administrative reconsideration?
+
+Article 39 of the Implementing Regulations, effective 1 July 2026, allows one reconsideration officer to conduct summary review. Under Article 55 of the Administrative Reconsideration Law, the institution may switch to ordinary review if it finds summary review unsuitable and its head approves. Approval leaves the choice open. Once the switch occurs, at least two reconsideration officers must participate.
+
+`ReconsiderationSummary` also checks the Article 53 threshold. Suppose the authority considers the facts clear, the rights and duties clear and the dispute minor. No other listed ground applies and unanimous consent is absent. One officer may conduct summary review at CNY 3,000. One fen more closes the amount route. With all parties’ consent, even CNY 3,001 can qualify. If summary review continues, Article 62(2) requires a decision within 30 days of acceptance. This check makes no finding of legislative defect.
+
+## Must a court notify the legal aid agency for a defendant from a wealthy family?
+
+In an ordinary first-instance trial, the court must notify the agency for a 17-year-old defendant without retained counsel. Change only the age at trial to 18 and, absent other mandatory grounds, notice is discretionary under Legal Aid Law Art. 25(2) alone. Local rules or defense coverage pilots applicable at the time and place may still require notice. Criminal Procedure Law Arts. 35 and 278 and Legal Aid Law Arts. 24–25 distinguish general applications from official notification. This example checks a rule boundary and identifies no legislative defect. See `CriminalDefenseNotice` in this phase's legal mapping.
+
+## What if newly discovered assets exactly cover distribution costs?
+
+Consider Article 123 of the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (effective 1 June 2007). Proceedings closed under Article 120 after final distribution. Other distributable assets are discovered 18 months later and a creditor applies to the court that day. If distribution costs are CNY 1,000 and the assets total only CNY 999, the court transfers all CNY 999 to the state treasury. At exactly CNY 1,000 nothing remains after costs, yet the shortfall condition for transfer is unmet. Previously deposited allocations are excluded from the new assets. This [boundary check](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/AdditionalDistribution.lean) makes no finding of a legislative defect.
+
+## Can a manager recover RMB 800 when the benefit is only RMB 500?
+
+Assume someone manages another person's affairs without a statutory or agreed duty. The beneficiary has not ratified the management. The manager seeks only reimbursement of necessary expenses already incurred.
+
+- Under Civil Code Article 979, the manager may claim RMB 800 if acting to prevent loss to another's interests and in accordance with the beneficiary's true wishes. A departure from those wishes does not bar recovery if the wishes violate the law or offend public order or good morals.
+- Suppose instead that the preventive purpose is absent and only Article 980 is independently found to apply. An actual benefit of RMB 500 caps the claim at RMB 500. The benefit amount alone cannot establish applicability.
+
+Under Article 984, subsequent ratification by the beneficiary makes the relevant mandate contract provisions applicable from the start of management unless the manager expresses a different intention. This example tests the rules and excludes appropriate compensation for the manager's own losses.
+
+## May an agent who knows of the principal’s death continue acting?
+
+Under [China’s Civil Code](https://www.court.gov.cn/zixun/xiangqing/233181.html) (adopted 28 May 2020, effective 1 January 2021), Article 173(4) makes the principal’s death a ground for termination of agency by agreement. Article 174, paragraph 1 separately addresses the effect of individual acts. For a natural person as principal, within the original authority and absent any other ground for termination, any one of four grounds suffices. The agent neither knew nor should have known of the death, the heirs recognize the act, the authorization expressly ends the authority upon completion of the matter, or the agent had already acted before death and continues for the heirs’ benefit.
+
+Suppose the agent knows of the death, the heirs have not recognized the act and there is no such express term. Continuing the same matter for the heirs’ benefit is effective if the agent already acted before death. Acting for the first time after death, even for the same purpose, leaves no basis under this paragraph. This rule check leaves other grounds of validity and the survival of the mandate contract open.
+
+## What if a limited partner gives advice and later trades in the firm’s name?
+
+Under Articles 68 and 76 of the Partnership Enterprise Law (2006 revision, effective 1 June 2007), giving management advice or lawfully providing security for the firm alone does not count as conducting partnership affairs. Suppose A then transacts in the firm's name without authorization. If the third party has reason to believe A is a general partner, A bears the same liability as a general partner for that transaction. Article 76(2) imposes no compensation if neither the firm nor any other partner suffers loss as a result. Loss caused to another partner alone suffices in this scenario. [Rule verification](../../CnLaw/Semantics/CivilCommercial/Partnership/LimitedPartner.lean)
+
+## If the seller misses batch 2, can termination reach batch 1 already delivered?
+
+Consider four batches delivered in order. Under Civil Code Article 633, if failure to deliver batch 2 defeats the contractual purpose of that batch alone, the buyer may terminate as to batch 2. If the breach also defeats the purpose of both remaining deliveries, termination can cover batches 2–4. Neither route reaches batch 1 when the batches are independent. Paragraph 3 allows termination across all four if the buyer has terminated as to batch 2 and that batch is interdependent with all the others.
+
+## Rule check · Can a trustee’s personal creditor enforce against trust property?
+
+Suppose a trustee of a valid, subsisting trust personally owes CNY 1 million. That ordinary claim alone cannot support enforcement against trust property, however large the debt grows. If the same amount is a tax chargeable to the trust property itself, Article 17(1)(3) of the Trust Law lifts this bar. Other enforcement requirements still need review. If enforcement takes place in violation of paragraph 1, the settlor, trustee and beneficiary may each object to the people’s court.
+
+## Can a court skip a hearing when an administrative appeal raises only new grounds?
+
+Under Article 86 of the Administrative Litigation Law, new grounds alone require a hearing even without new facts or evidence. If none of the three is raised, the court has reviewed the file, investigated and questioned the parties, and the panel considers a hearing unnecessary, the court may omit the hearing or still hold one. In either mode, Article 86 requires a collegial panel and Article 87 requires full review of both the original decision and the challenged administrative act. For two categories of appeal, see [Article 16 of the streamlining opinion and the model’s limits](admin-appeal-hearing.md).
+
+## Is both parties’ consent enough for judicial confirmation?
+
+A court invites a lawfully established organization to mediate an ordinary debt before litigation. On day 30 after the agreement takes effect, a joint application to that court can proceed to review if the other conditions hold. Change only the request to confirmation of the validity of a parent-child relationship and the court must refuse acceptance despite consent. Discovery after acceptance requires dismissal. The same applies to determinations of title to property or intellectual property. A promise to repay alone does not determine title.
+
+Civil Procedure Law arts. 205–206 and SPC Interpretation art. 355 distinguish application, review and enforcement. Day 31 falls outside the ordinary period, subject to separate assessment of special timing rules. Once the court confirms validity, refusal or incomplete performance by one party allows the other to seek enforcement. See `day30_contrast` and `enforcement_iff`. This checks a procedural boundary and makes no finding of a legislative defect.
+
+## Who decides whether the arbitration agreement survives an invalid contract?
+
+Consider an invalid domestic commercial contract. Both parties expressly agreed to arbitrate an identifiable matter and later clarified the initially ambiguous institution by mutual agreement. Assume the dispute is arbitrable, both parties have full civil capacity and neither compelled the other to agree to arbitration. Invalidity of the main contract alone leaves the concluded arbitration agreement unaffected. If the institution remains uncertain, Article 29 distinguishes ongoing negotiations from inability to reach a supplementary agreement. Only the latter triggers invalidity on this ground.
+
+Before the tribunal’s first hearing, one party asks the tribunal and the other asks a people’s court to determine the arbitration agreement’s validity. Both requests are pending. Under [Article 31 of the Arbitration Law](https://legalinfo.moj.gov.cn/pub/sfbzhfx/zt/2025nzt0120/xcgvxxddzcf/202509/t20250915_525094.html), the court rules. This allocation leaves the outcome open. The example verifies the revised rules and records no defect.
+
+## What happens to family cash when all property is confiscated?
+
+In this single-debt example under Criminal Law Articles 59–60, the offender owns CNY 200,000 and the family separately owns CNY 100,000. Assessed living expenses for the offender and dependent family members are CNY 30,000. A creditor requests payment of a lawful CNY 50,000 debt incurred before the judgment took effect. Payment from this property is necessary. With no competing claims, CNY 120,000 remains for confiscation. Increasing only the family's cash leaves that amount unchanged. This example verifies statutory protections and makes no finding of legislative defect.
+
+## Must a company pay again after paying the bankrupt debtor?
+
+After the court accepts a bankruptcy petition, a company intentionally breaches its duty to pay the administrator and pays the debtor RMB 300,000 instead. If the money disappears and this causes creditors loss, Article 17(2) of the Enterprise Bankruptcy Law leaves the original obligation in place. If the administrator recovers the full sum and creditors suffer no loss, that paragraph alone supports neither a demand for repeat payment nor a finding of discharge. The same test applies to delivery of property. [Conditions](legal-mapping.md#who-should-receive-performance-after-acceptance)
+
+## How much of a claim can an insurer deny for late notice?
+
+Assume all other payment conditions are met. The insured learns of the event but reports it late through gross negligence. Of a RMB 100,000 claim, RMB 80,000 can be established and only RMB 20,000 remains unascertainable because of the delay. If the insurer neither knew nor should have known of the event in time through other channels, [Article 21 of the Insurance Law (2015 amendment)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html) limits relief to RMB 20,000. Relief falls to zero if a third party informed the insurer in time, if the insurer should have known in time through other channels, or if the delay involved only ordinary negligence. This limit alone does not determine the final payment. [Model and examples](../../CnLaw/Semantics/CivilCommercial/Insurance/InsuranceNotice.lean)
+
+## When does the original judgment take effect after a criminal appeal is withdrawn?
+
+Assume one valid appeal, no procuratorial protest, a common deadline and no separate approval requirement. Under Arts. 380, 383 and 386 of the [SPC Interpretation on the Criminal Procedure Law](https://www.court.gov.cn/zixun/xiangqing/286491.html) (Fa Shi [2021] No. 1, effective 1 March 2021), day 1 follows receipt of the written judgment. Assume the periods expire on day 10.
+
+- Withdrawal requested and completed on day 8 leaves the judgment effective from day 10. A request made before expiry on the last day must also be allowed.
+- The appellant applies on day 12. The appellate court finds the facts and application of law correct and the sentence appropriate. It grants withdrawal by ruling on day 14 and serves the written ruling on the appellant on day 16. The judgment takes effect on day 16. The ruling date alone is insufficient.
+
+After expiry, a definite error in the original judgment requires refusal and continued appellate proceedings. The same duty applies when a defendant sentenced to immediate execution appeals and seeks withdrawal after the appellate hearing opens but before pronouncement. The [Lean model](../../CnLaw/Semantics/Procedural/CriminalProcedure/CriminalAppealWithdrawal.lean) checks procedural boundaries without classifying a defect.
+
+## Can a repair shop keep a third party’s car for an old bill?
+
+Repair shop A and customer B are enterprises. B brings C’s car to A for repair. Assume lawful possession, an unpaid debt already due, no statutory or contractual bar to retention and an indivisible car.
+
+- For the current repair bill, A may retain the car and claim priority. The court denies C’s request for return based on ownership alone.
+- Suppose only an earlier bill remains unpaid and the earlier contract gives rise to a separate legal relationship. The court supports C’s request even if the claim arose in ongoing business. If it arose outside ongoing business, B may also seek return on that ground.
+
+Counting contracts cannot establish whether the legal relationship is the same. This boundary follows from Civil Code Arts. 447–450 and Art. 62 of the security interpretation. No legislative defect is asserted.
+
+## Does common control make C liable for B’s debts?
+
+Common control alone is insufficient under [Article 23(2) of the Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html). Suppose A is a shareholder of B and controls B, C and D. A uses B and C to abuse separate corporate personality and shareholder limited liability to evade debts, seriously harming the interests of B’s creditors. A under paragraph 1 and C under paragraph 2 are each jointly and severally liable for B’s debts. D was outside the conduct and remains outside this group.
+
+Remove the abuse and both grounds fall away. If A is B’s sole shareholder and cannot prove that B’s property is independent of A’s own, paragraph 3 still imposes joint and several liability on A. Pending proof remains unresolved in the input. This check takes factual findings as given and applies the 2023 revision effective 1 July 2024.
+
+## Must the administrator pay RMB 800,000 to recover property worth RMB 500,000?
+
+The court has accepted the petition. A valid pledge secures RMB 800,000 and the current market value is confirmed at RMB 500,000. With procedural requirements met, [Enterprise Bankruptcy Law Article 37](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) allows redemption by paying RMB 500,000. Substitute security of RMB 500,000 also works if accepted by the creditor. If refused, that offer alone cannot compel return. The same limit applies to property held under a lien.
+
+Raising the claim to RMB 900,000 leaves the ceiling at RMB 500,000 if market value stays fixed. Redemption alone does not establish that the RMB 300,000 difference after payment in the original example is extinguished. Providing security does not itself constitute payment.
+
+## Can the creditor still claim against B after a company division?
+
+The [Company Law of the People’s Republic of China](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) was revised in 2023 and took effect on 1 July 2024 under Article 266. The model tests only external liability under Article 223 for completed divisions governed by this edition.
+
+A company owes CNY 1 million and divides into A and B. Internally, A takes all the debt. Even with public announcement and a creditor who receives notice without objecting, those facts alone leave A and B jointly and severally liable for the same balance. If the original company and that creditor agree in writing before division that A alone will repay this debt, B falls outside the default rule. In `million_yuan` the balance is 100,000,000 fen. The amounts shown for individual companies cannot be added together.
+
+## Who must be notified if measures effectively prevent harm from a possible disclosure?
+
+Under [Article 57 of the Personal Information Protection Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html), consider a handler that immediately takes remedial action, effectively prevents harm and sends a complete notice to the department responsible for personal information protection. The handler may omit individual notice. Even if the department sees possible harm, the question remains whether it has exercised its power. Once it requires notification, the handler must also send the individual a complete notice. [Three executable examples](../../CnLaw/Semantics/Economic/PersonalInformation/PiplIncident.lean)
+
+## Must the RMB 100,000 licence fee be refunded after patent invalidation?
+
+The parties fully performed the patent licence before invalidation. The licensee paid RMB 100,000. The patent right is deemed never to have existed. If the patentee acted without bad faith and retention does not manifestly violate fairness, invalidation alone triggers no automatic refund. If retention manifestly violates fairness, a full or partial refund is mandatory. The model checks amounts from 1 to 10,000,000 fen inclusive. The actual award remains discretionary. Compensation for loss caused to others by the patentee’s bad faith is assessed separately. [Lean](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/PatentInvalidation.lean) · `licence_example`
+
+## What if the assignee knew of the restriction?
+
+Assume that neither the nature of the claim nor the law bars assignment and all other requirements are met. C knew of the restriction agreed between A and B and was found to lack good faith. If A assigns a CNY 100,000 purchase price claim against B to C, Article 545(2) of the Civil Code prevents B from invoking that restriction against C. If A instead assigns a claim for delivery by B, C lacks that protection. A good-faith assignee of the delivery claim would be protected.
+
+This distinction concerns only the contractual restriction. Whether B received notice and whether A is liable to B for breach remain separate questions.
+
+## Does splitting a knowing purchase of unsafe food give the buyer a second allowance?
+
+A buyer who knows the food fails safety standards buys two boxes twice in quick succession at RMB 100 per box. The buyer sues the same producer for separate tenfold awards. If the court finds that three boxes meet reasonable living consumption needs, only three of the four count. The base is RMB 300 and punitive damages are RMB 3,000. For separate suits the same calculation requires a court finding that both share that allowance. Three boxes is an assumption in this example. [Interpretation, Arts. 12–14](https://www.court.gov.cn/zixun/xiangqing/440841.html)
+
+## If CNY 200,000 of a CNY 1 million secured claim is disputed, can the court address the balance first?
+
+Yes. Assume the court has properly accepted the application, the claim is divisible and no arbitration exception applies. After review, the court finds a substantive dispute over only CNY 200,000 and all conditions for realization met for the remaining CNY 800,000. Under [Article 370(2) of the SPC Interpretation of the Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 revision), the court may authorize auction or sale of the collateral for that balance. A partial dispute alone does not compel dismissal of the entire application. Nor must the court grant the balance.
+
+CNY 800,000 is the ceiling on the claim covered by this special procedure in the example. Sale proceeds and ultimate recovery require separate determinations.
+
+## Who pays when a director harms a customer while performing duties?
+
+Under Art. 191 of the [2023 Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (effective 1 July 2024), ordinary negligence in this example leaves only the company liable under that article. With gross negligence or intent, the director also owes compensation. That alone does not establish joint and several liability. The same rule covers senior managers.
+
+Art. 192 asks who instructed whom to do what. If an actual controller instructs that director to engage in conduct harming shareholder interests, both bear joint and several liability. The same applies to a controlling shareholder giving such instructions. Customer loss alone does not establish harm to company or shareholder interests.
+
+## Does counsel’s objection require a different sentence?
+
+In ordinary first-instance proceedings, the defendant accepts the alleged facts, pleads guilty and accepts punishment. Only defence counsel objects to a recommendation of one year in prison. Assume no exception to general adoption applies and the court has found no manifest impropriety. Article 201(2) of the Criminal Procedure Law permits the procuratorate to revise the recommendation. Counsel’s objection alone establishes neither a denial of the facts by the defendant nor a particular sentence. If the procuratorate makes no change, the court must decide according to law. A one-year sentence remains possible. This verifies a procedural rule without alleging a legislative defect.
+
+## Does appointing the former manager give the debtor control in reorganization?
+
+Appointment alone cannot establish self-management. Under [Articles 73–74 of the Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (effective 1 June 2007), suppose the administrator has taken over property and business affairs and appoints the debtor's former manager to run operations. If the court refuses the debtor's application, the administrator retains control even though the same person runs daily operations. If the court grants the application and approval remains effective, the administrator must hand property and business affairs back to the debtor and supervise self-management.
+
+`ReorganizationManagement.appointments_preserve_authority` extends the comparison to any roster. This distinction between two allocations of authority establishes no legislative defect.
+
+## Can 40 votes carry a resolution to continue after dissolution?
+
+Under Article 230 of the [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024), suppose the term set by the articles has expired and no property has been distributed to shareholders. Of 100 voting rights, 60 are represented and 40 favour continuation. A joint-stock company reaches exactly two thirds of the rights represented. A limited liability company needs at least 67 votes out of 100. This checks the statutory voting threshold alone. The validity of the resolution requires separate review.
+
+## Can a director run a competing business if the company cannot use an opportunity?
+
+That fact alone gives no such permission. A director uses their position to seek a company opportunity for themselves and separately runs the same kind of business. Neither matter was reported or approved. The articles of association bar the company from using the opportunity, so seeking it does not violate Article 183. The separate business still violates Article 184. Under Article 186, the RMB 80,000 the director earned from that business belongs to the company. [See the Company Law model and proofs](legal-mapping.md).
+
+## Can an agent settle on a bare grant of “full authority”?
+
+No. Under Civil Procedure Law Article 62 and SPC Interpretation Article 89, assume a duly filed written appointment and no later ratification. Specific authority to settle alone lets the agent settle but gives no power to counterclaim. Adding that power still gives no authority to appeal. This checks only the special authorization requirement.
+
+When authority changes or ends, Article 63 requires the party to inform the court in writing and the court to notify the opposing party.
+
+## Checking remedies under Article 36(2)–(5) of the State Compensation Law
+
+Once infringement of property rights causing harm is established, damaged equipment due for return must be restored if possible. If seizure caused the damage, the seizure must also be lifted. Loss calls for corresponding compensation. In a separate non-auction sale for RMB 60,000 (6,000,000 fen), the proceeds are payable in full if manifest undervaluation has been ruled out. A finding that the price was manifestly below the property's value requires assessment of corresponding compensation. The model defers pending that finding. The exception in item (5) applies only to non-auction sales. This check makes no finding of a legislative defect.
+
+## Who applies to the court when a fine remains unpaid after reconsideration?
+
+Agency A imposes a fine and agency B reviews it. Assume the instrument has taken effect, the applicant has let the time to sue expire without filing suit, the fine is overdue and neither agency has statutory power to enforce it directly. If B upholds the decision, A applies to the court for enforcement. If B changes the fine, B applies. B also applies for enforcement of a reconsideration mediation instrument under the same conditions.
+
+Identify the responsible agency from the instrument, then check its statutory power for that obligation. The model flags unresolved authority for verification. Applying to a court does not guarantee enforcement.
+
+## Civil Code Arts. 889, 897 and 898 — Safekeeping fees and declarations of valuables
+
+An undeclared valuable is damaged during safekeeping because the custodian failed to care for it properly. The custodian proves only ordinary negligence occurred. If the fee term is unclear and Art. 510 leaves it unresolved, the arrangement is deemed gratuitous and the custodian is exempt. With an agreed fee of RMB 50 (5,000 fen), the custodian is liable and may compensate as for an ordinary item. The fee does not determine the damages.
+
+Even in gratuitous safekeeping the custodian must establish both absence of intent and absence of gross negligence. If either remains unproved when evidence closes, the Art. 897 exception fails. That failure alone establishes neither intent nor gross negligence. This is a check of existing rules and makes no finding of a legislative defect.
+
+## Why does only the first of three records from one device pass Article 41(2) of the Administrative Penalty Law?
+
+Under Article 41 of the 2021 revision, a compliant device cannot substitute for the authority’s review of each record. In `three_records`, the first record is reviewed and found truthful, clear, complete and accurate. The second is unreviewed. Review of the third reveals a blurred image. Neither of the latter two may serve as evidence for an administrative penalty. Only the first passes paragraph 2. Procedural safeguards still require a separate check. In this example other measures provide the required assistance and the rights to make statements and present a defense are unrestricted, yet late notice of the facts of the violation fails paragraph 3.
+
+## How much can the organizer deduct after termination of a package tour?
+
+Under [Tourism Law Article 67](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e7ed61ffa7e20.html) (second amendment, 2018), suppose force majeure affects the itinerary, performance cannot continue and the tourist terminates. The organizer collected RMB 6,000 and paid the receiving agency RMB 2,000, of which RMB 500 is recoverable. With no other deductions, the organizer deducts RMB 1,500 and refunds RMB 4,500. With other entries unchanged and both settlements valid, each extra fen recoverable adds one fen to the refund (`recovery_delta`).
+
+If tourists are also stranded, they bear additional board and lodging. The agency and tourists share additional return costs. Item (4) specifies no ratio. The model assumes no equal split and does not automatically offset either expense against the refund. This calculation makes no claim of a legislative defect.
+
+## Does the next tier receive anything when one beneficiary dies first?
+
+A personal insurance policy pays CNY 100,000. A, B and C hold 50%, 30% and 20% in the first tier. D is next in line. A dies before the insured event and the policy is silent on how to handle A’s share. B and C remain eligible and split A’s CNY 50,000 in a 3 to 2 ratio. They gain CNY 30,000 and 20,000 respectively. Including their original shares, B receives CNY 60,000, C receives CNY 40,000 and D receives zero. If nobody in the first tier remained eligible and D alone qualified in the next tier, D would take all CNY 100,000.
+
+This illustrates Article 12(4) of Insurance Law Interpretation III. Without specified shares, Article 12(3) would give B and C CNY 50,000 each.
+
+## Can disclosure under compulsory measures still count as surrender?
+
+Yes. Assume the original allegations are substantiated and the suspect has no independent ground for surrender, such as voluntary presentation. If the suspect truthfully discloses another offence of their own to the judicial authorities while under criminal compulsory measures, it counts as surrender when the offence was previously unknown to them and is of a different kind.
+
+Change only the authorities’ prior knowledge and Article 67(3) of the Criminal Law applies instead. A lighter punishment is possible. Mitigation is also possible if the truthful disclosure prevented especially serious consequences. A previously unknown offence of the same kind requires separate review under Article 4 of the judicial interpretation. This [rule check](legal-mapping.md) makes no sentencing prediction or finding of a legislative defect.
+
+## Voting and advance reporting for major disposals in bankruptcy
+
+An administrator intends to transfer all inventory. The creditors’ meeting has approved the realization plan and no creditors’ committee exists. The administrator must report in writing to the court. Nine days’ notice falls short. Ten days’ notice and conformity with the plan satisfy all three checks. Even with proper notice, the court must order the administrator to stop if it finds a departure from the approved plan.
+
+The court receives the report in place of the committee. The creditors’ meeting still votes on the plan. This check covers the administrator’s disposal after the first meeting, with no effective substitute court order.
+
+## Can criminal summary procedure apply if the possible sentence is three years and one month?
+
+Yes. Consider a public prosecution of adults within a basic people's court's jurisdiction. Assume clear facts, sufficient evidence and no exclusions. All defendants confess, accept the charged facts and consent to summary procedure. If the court chooses that procedure and the possible prison term is three years, a single judge or a panel may hear the case and must conclude it within twenty days of acceptance. One more month requires a panel. The twenty-day limit remains the default and may be extended to one and a half months. The procuratorate must send a representative in both cases.
+
+If defense counsel argues innocence, summary procedure is unavailable even if the defendant confesses. Eligibility therefore comes before selecting the bench and determining the time limit. See Arts. 214–216 and 220 of the Criminal Procedure Law (2018 amendment), Arts. 359–360 of the Supreme People's Court interpretation (effective 2021), and the `CriminalSummary` entry in the provision mapping. This review identifies no legislative defect.
+
+## Does lawful termination of an administrative agreement settle compensation?
+
+Suppose the respondent terminates an administrative agreement in the public interest and the reconsideration authority finds the termination lawful. If compensation was legally due but unpaid, or the payment was unreasonable, the authority must order the respondent to provide reasonable compensation according to law. A lawful and reasonable payment leaves no further trigger for that order on the same ground. An unlawful termination instead requires a choice of liability under paragraph 1. Unlawfulness alone does not determine damages. The same analysis applies to modification. The public interest in this example establishes neither lawfulness nor entitlement. See [Administrative Reconsideration Law, Article 71](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70518816df484be18f6b38fa295750bb.html) (2023 revision, effective 1 January 2024).
+
+## Can a younger brother claim because the mother refuses to sue?
+
+No. Suppose the deceased’s reputation was infringed, the deceased has no spouse or children, and the father has died. If the mother is alive but refuses to sue, the younger brother still lacks [entitlement under Civil Code Article 994](legal-mapping.md). If both parents have died, he qualifies. If the mother’s survival is unknown, the result remains unresolved.
+
+## If A owns a short video, can B exercise copyright in its score separately?
+
+Assume the video qualifies as an audiovisual work other than a film or television drama. C produced it. B composed a score that can be used separately and holds the right in question. There is no separate assignment. Under [Article 17 of the Copyright Law](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html) (2020 amendment effective 1 June 2021), B can exercise that right separately when a clear agreement gives A copyright in the whole. With no agreement or unclear terms, C owns the whole and B can still exercise that right separately. If separate usability remains unknown, authorship alone cannot establish the same conclusion. This checks statutory conditions and identifies no legislative defect.
+
+## Can proceeds earmarked for restitution also be confiscated?
+
+Under the general rule in [Article 28 of the Administrative Penalty Law](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html), if unlawful receipts total CNY 10,000 and the law requires restitution of CNY 6,500, the authority must confiscate the remaining CNY 3,500. The calculation uses the amount legally due regardless of how much has already been paid. If restitution covers the entire amount, confiscation falls to zero. When imposing a penalty, the authority must still order correction of the violation, with or without a specified deadline.
+
+This check assumes the extent of restitution is established. Any applicable special calculation rule in a law, administrative regulation or departmental rule takes precedence.
+
+## Why does possession matter if the tenant signed early?
+
+An outsider signs a valid written lease with the judgment debtor at time 3. A mortgage is created at 5 and the court seizes the asset at 10. Assume the tenant has paid rent as agreed and seeks protection only during the lease term. If lawful possession and use begin at 6, [Article 20(1) of the SPC interpretation on enforcement objection suits](https://www.court.gov.cn/zixun/xiangqing/471731.html) supports the tenant against an ordinary claim alone. Moving that event to 5 still falls short against the mortgage. At 4 both tests pass, and at 10 both fail. Equal times mean simultaneous events. Events on the same day may still have a provable order.
+
+The tenant seeks to prevent enforcement free of the lease. Satisfying these conditions does not itself prevent an auction subject to the lease.
+
+## When do three actors divide liability equally?
+
+Three separate torts contribute to the same harm. No single act would have caused the entire harm. Assume no special rule applies and the award is 100 fen. Under Civil Code Article 1172, a 2:3:5 ratio gives 20, 30 and 50 fen. If the shares are difficult to determine, each actor bears 100/3 fen, still totaling 100 fen.
+
+Now assume all three endangered another person’s safety. Only one caused the harm, but that person cannot be identified. Article 1170 imposes joint and several liability on all three. The theorem `uncertainty_boundary` checks the distinction for any group of at least two actors and any award.
+
+## A third party pays 35 yuan of a 100-yuan debt. Who holds the balance?
+
+Assume the debt is due and unpaid, the transferee of collateral has a recognized legitimate interest, the creditor accepts payment, personal performance is unnecessary and the debtor and transferee have no contrary agreement. Under Civil Code Article 524 and Article 30 of the SPC Interpretation on the General Provisions of the Contracts Book, the creditor retains a claim for 65 yuan and the transferee acquires a claim for 35 yuan against the debtor. Together they still total 100 yuan. Even when seeking only 35 yuan, the transferee must not prejudice the creditor’s interests.
+
+## Does leave to withdraw the main claim end the counterclaim too?
+
+No. Consider an ordinary first-instance civil case with an accepted, pending counterclaim. After debate closes but before judgment is pronounced, the plaintiff applies to withdraw and the defendant objects. Under Article 148(1) of the Civil Procedure Law (2023 amendment) and Articles 238–239 of its judicial interpretation (2022 amendment), the court may refuse. If it grants leave, it must continue hearing the counterclaim. If the defendant then separately applies to withdraw the counterclaim before judgment is pronounced, the court must grant that request. This example assumes no special circumstances.
+
+## Rule check for a claim of 100 fen filed in each of two proceedings
+
+Under [Article 5 of the SPC bankruptcy provisions (III)](https://www.court.gov.cn/zixun/xiangqing/148662.html), suppose both debtor and surety have been ordered into bankruptcy proceedings and the creditor has filed the same 100-fen claim in full in both. After receiving 60 fen from the debtor’s estate, the creditor still has 100 fen on file in the surety’s proceeding. Even if that estate proposes 50 fen, the creditor may collect only 40 more. The surety has no further recourse after performance.
+
+The [Lean proof](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/DualBankruptcy.lean) takes the largest amount within the remaining cap at each step. Reordering the same proposed payments can change individual receipts while leaving their sum unchanged. This check verifies a recovery limit and makes no defect finding.
+
+## Does an invalid gift entitle a spouse to partition during marriage?
+
+One spouse gives joint property to someone else for the purpose of cohabiting with another person. The court must uphold the other spouse’s claim that the gift is void on public policy or morality grounds and apply Civil Code Article 157, even without serious harm to the spouses’ joint property interests. Even if a transfer is established, without that harm the gift alone cannot support partition during marriage under Article 7(2) of Marriage and Family Interpretation II.
+
+A court may classify livestream tipping with joint property as dissipation if the other spouse did not consent, the amount clearly exceeds ordinary household spending and the tipping seriously harms joint property interests. Those facts alone do not establish invalidity under Article 7.
+
+## Does an additional group offence extend every principal’s liability?
+
+Three people form a relatively stable organization to commit crimes jointly with shared intent. The group commits A and B. Both count for the ringleader who organizes or leads the group. Another principal, independently found to play a major role, directed only A and neither participated in, organized nor directed B. Only A counts for that person. If B is established as a group offence after A, with roles and individual conduct fixed, only the ringleader’s set strictly grows under Criminal Law Article 26. `strict_expansion` proves this for any fresh offence ID. Recording an existing offence again adds nothing to the set. This checks the statutory allocation of responsibility without calculating sentences or alleging a defect.
+
+## Do two letters titled “Liquidity Support” both make the signer a co-debtor?
+
+A clearly undertakes to share the debtor’s obligation. This is debt accession. Unless the creditor expressly refuses within a reasonable time, the creditor may hold A jointly and severally liable with the debtor to the extent A undertook. For B, interpretation leaves only two alternatives, suretyship and debt accession, with no way to choose between them. B’s undertaking is treated as suretyship. Its form is a separate question. An absent or unclear term on form leads to general suretyship.
+
+If another letter falls outside the first three paragraphs, the court will reject claims based on that letter for surety liability or joint and several liability. Claims for agreed performance or corresponding civil liability remain open for separate consideration.
+
+## What changes when an employer with only an audit committee grows from 299 to 300 employees?
+
+Consider a limited liability company or company limited by shares under the general rules, with a board of directors and an audit committee exercising supervisory board powers. An employee director is optional at 299 employees and mandatory at 300. If the company then switches to a lawfully established supervisory board with employee representation, that duty ends. Even a voluntary employee director must be democratically elected by company employees. Direct appointment fails this requirement.
+
+See [Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised in 2023, effective 1 July 2024), Articles 68(1), 69, 120 and 121. Article 173 separately governs wholly state-owned companies.
+
+## Does a fine survive completion of the principal sentence?
+
+Under Criminal Law Article 53 and Criminal Procedure Law Interpretation Articles 523–524, outstanding fines survive completion of the principal sentence. Suppose the entire CNY 30,000 is overdue without justification. Payments after compulsory collection total CNY 10,000, with no remission. Recovering CNY 8,000 in newly discovered net executable assets leaves CNY 12,000 due. Applying for hardship relief alone does not reduce the balance. [Scope and instalment examples](criminal-fine.md)
+
+## Can a defendant address the merits after objecting to jurisdiction?
+
+Yes. In ordinary domestic first-instance civil proceedings, the court must examine a jurisdictional objection filed on the final day for submitting a defence, even if the defendant answers the complaint at the same time. A later defence on the merits likewise preserves a timely objection. Examination does not guarantee that the objection will succeed.
+
+If territorial jurisdiction alone is lacking, a counterclaim without any objection results in deemed jurisdiction. A statement on the merits alone has that effect only if the court exercises its discretion to treat it as a defence. Neither appearance nor a counterclaim cures a violation of the rules on court level or exclusive jurisdiction.
+
+## Does a lower security deposit balance defeat priority?
+
+A debtor opens a dedicated account to secure performance. The creditor retains actual control. With 80 yuan of secured debt outstanding, the balance falls from 100 to 50 yuan. Under [Article 70 of the SPC security interpretation](https://www.court.gov.cn/zixun/xiangqing/282721.html) (effective 1 January 2021), fluctuation alone cannot defeat priority. The two coverage limits are 80 and 50 yuan respectively. A zero balance leaves nothing to pay at that time. A deposit made for a non-security purpose gives no priority under this article. Other statutory or contractual claims remain open.
+
+## A acknowledges receipt of payment and B says nothing. Is proof still needed?
+
+Suppose the opposing party alleges that A and B received payment jointly. The fact is adverse to both, eligible for admission and consistent with established findings. A acknowledges it. In necessary joint litigation, B’s initial silence alone does not establish a collective admission. If B still gives no clear answer after the judge explains the matter and asks for a response, both are deemed to have admitted it. If B expressly denies receipt, even A’s admission has no effect, so the opposing party cannot rely on it to dispense with proof. In ordinary joint litigation, A’s admission remains effective against A despite B’s denial. Other evidence may still establish receipt. See Articles 3, 4, 6 and 8 of the [SPC Provisions on Evidence in Civil Litigation](https://www.court.gov.cn/zixun/xiangqing/212721.html) (2019 revision effective 1 May 2020).
+
+## What if the agency imposes the same CNY 5,000 fine twice?
+
+Current rule check. Suppose the court ordered a new act and did not annul the original for breach of statutory procedure. If only the document number changes, the facts and grounds remain identical and the acts are substantially similar, the court must annul the new act in whole or in part and proceed under Article 96 of the Administrative Litigation Law. If the principal facts or principal grounds change, the same fine does not trigger Article 71. Other questions of legality remain open. See `AdministrativeRemaking` in the [Phase 3 mapping](legal-mapping.md).
+
+## Does an unfiled claim return to face value after composition?
+
+Assume a creditor held an unsecured claim for CNY 100 when the court accepted the bankruptcy application. Filing was required but omitted, and the creditor has received nothing. Under a court-recognized composition providing for 40% payment, the creditor cannot exercise the claim against the debtor during performance. Once performance is complete, the creditor may claim CNY 40 on the agreed terms. The debtor is released from the remaining CNY 60. See [Enterprise Bankruptcy Law, Arts. 100, 101 and 106](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted 27 August 2006, effective 1 June 2007).
+
+The composition itself leaves existing rights against guarantors and other jointly and severally liable debtors intact. This does not permit double recovery. Under [SPC Civil Code Security Interpretation, Art. 24](https://www.court.gov.cn/fabu/xiangqing/282721.html) (effective 1 January 2021), a creditor who knew or should have known of the bankruptcy and neither filed nor notified the security provider may have prevented advance recourse. In that case the provider is discharged to the extent recoverable in bankruptcy, unless its own fault caused the failure to seek recourse. The model takes these independent limits as given.
+
+## Must a court confirm authenticity just because the printout came directly from the data?
+
+A direct printout alone leaves authenticity open to holistic assessment. Under Articles 15(2), 93 and 94 of the [SPC Provisions on Evidence in Civil Proceedings](https://www.court.gov.cn/zixun/xiangqing/212721.html) (2019 amendment, effective 1 May 2020), it counts as an original. Assume there is no contrary evidence. If a neutral third-party platform that records and preserves the data confirms them, the court may confirm authenticity. If a notarial office also notarizes the content, the court must confirm authenticity.
+
+Contrary evidence that suffices to rebut but falls short of overturning removes the ordinary basis for confirmation while leaving the duty arising from notarization intact. Evidence sufficient to overturn removes that duty too. Authenticity alone does not establish the fact at issue.
+
+## Must someone file for divorce before a close relative seeks a personal safety protection order for them?
+
+No. If serious illness prevents filing and a close relative applies in accordance with the person's wishes on grounds of domestic violence, the court must accept the application when the other filing conditions are met. Even without past violence, real danger of domestic violence can independently support an order. The court assesses substantial likelihood on the evidence. The respondent must be identifiable and the request specific.
+
+## Does A remain liable when goods are lost on B’s leg?
+
+A contracts with the consignor. A and B carry the goods by the same mode under a through arrangement. Under ordinary cargo rules, absent proof of exemption, A remains jointly and severally liable with B even after the loss is traced to B’s leg. If the carriers establish force majeure as the cause and are exempt, freight remains a separate question. Unless another statute provides otherwise, the consignor may seek return of the CNY 60 collected (6,000 fen). If wholly unpaid, the carrier cannot demand payment. A right to seek repayment does not establish actual receipt. [Civil Code Articles 832, 834 and 835](https://ipc.court.gov.cn/zh-cn/news/view-371.html) · [Rule check](../../CnLaw/Semantics/CivilCommercial/Contracts/ThroughFreight.lean)
+
+## Is filing within 24 hours enough?
+
+Officers lawfully restrict personal liberty on site in an emergency. They return to the authority at hour 2 and could act immediately, but wait without justification until hour 8 to report to its head and complete the approval formalities. Both steps fall within 24 hours, yet the delay fails Article 20(1)(2) of the Administrative Coercion Law. Completing both immediately upon return passes both timing tests. The example assumes all other procedures are satisfied and observes the measure through hour 8 under a hypothetical 12-hour limit.
+
+## Does a read report establish electronic service?
+
+Assume the court has found consent and the method can confirm receipt. On day 1 the document reaches an address verified as the recipient’s but neither voluntarily supplied nor confirmed by that person. Arrival alone is insufficient. On day 2 a system read report alone supports a presumption of service. Proof that the report was erroneous and the recipient did not receive the content defeats that presumption. If the recipient voluntarily supplied the address and arrival on day 1 remains established, service took place on day 1. A false read report and an erroneous arrival record are distinct issues.
+
+Under Arts. 29–31 of the Online Litigation Rules and Art. 90 of the Civil Procedure Law, acknowledgement or a corresponding procedural act based on the content can independently support service. The example illustrates an evidentiary boundary without identifying a legislative defect.
+
+## How much can an operating lender recover from the only collateral?
+
+After acceptance of the petition and before the first creditors' meeting, the administrator obtains court permission and borrows 30 fen to continue operations. In liquidation the sole asset sells for 100 fen and the earlier secured creditor exercises its right to recover 80 fen. With no expenses, new security or competing priorities, the lender can recover at most 20 fen and ordinary creditors receive zero. `ContinuationLoan.maximal_recovery` proves the general bound.
+
+## Can a losing bid extend an online judicial auction?
+
+Yes. Under Articles 20–21 of Fa Shi [2016] No. 18, the extension depends on when a valid bid enters the platform system. Bidding is due to close at noon. A bids CNY 100 at 11:58, moving the deadline to 12:03. B matches at 12:02 with a superior right of first refusal. B wins at 12:07 if nobody else bids. With equal priority, A wins and the deadline is still 12:07.
+
+## When may a criminal appellate court proceed without a hearing?
+
+A receives a death sentence and does not appeal. Only co-defendant B appeals. Even without any objection to facts or evidence, the appellate court must hold a hearing. If the court finds on review that the original judgment rests on unclear facts and insufficient evidence and that remand for retrial is necessary, it may dispense with the hearing. The ground alone does not suffice.
+
+Under Articles 393, 394 and 400 of the 2021 Interpretation (Fa Shi [2021] No. 1), when a hearing is lawfully omitted, the court must still question the defendant and hear the views of other parties, defenders and litigation agents. Every panel member must read the file. Written review opinions are required when necessary.
+
+## Can a legal aid letter replace permission to meet a detained suspect?
+
+Under [Article 39 of the Criminal Procedure Law (2018 amendment)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html), the letter can replace the authorization letter. The lawyer still needs a practicing certificate and proof from the law firm. During investigation of crimes endangering national security or involving terrorist activities, the defense lawyer must also obtain the investigating authority’s permission to meet the detained suspect. Lawyers can verify evidence from the day of transfer for review for prosecution.
+
+In ordinary cases with complete papers, 48 counted hours is within the cap and 49 exceeds it. Promptness requires separate assessment. Paragraph 5 excludes this cap for residential surveillance. The `DefenseMeeting` model checks these boundaries without finding a defect.
+
+## Can a third party challenge just the division of their property in a divorce judgment?
+
+Suppose a third party claims an independent right to the property, was unaware of the suit, did not participate, was unlisted as a party and bore no obvious fault. In the fifth month after actual or constructive knowledge of harm (four full months plus one day), they file with the court that issued the effective judgment. They provide evidence of excused absence, error in the operative terms and resulting harm. The property term passes this screen. A challenge solely to dissolution of the marriage falls under the status exclusion. Asking only to change the reasons also fails the target test.
+
+See Civil Procedure Law Art. 59(3), SPC Interpretation Arts. 290 and 293–295, and `ThirdPartyRevocation.divorce_split` and `filing_witness`. Passing guarantees neither docketing nor success on the merits.
+
+## Can a child claim support after the parents agreed to waive it?
+
+Under Article 16 of the [Marriage and Family Interpretation (II)](https://www.court.gov.cn/zixun/xiangqing/452771.html) (Fa Shi [2025] No. 1, effective 1 February 2025), the waiver binds both parents. If a minor's necessary and reasonable medical expenses increase significantly after divorce, the court supports the child's claim against the other parent even if the finances of the parent providing direct care have stayed the same. The court weighs several factors to set the amount. The increase in medical bills alone does not determine the award.
+
+If the divorce agreement required payment and CNY 3,000 has fallen due and remains unpaid, Article 17 applies. Once the child is an adult able to live independently, the parent providing direct care can still claim the CNY 3,000 from the other parent without proving any significant increase in expenses.
+
+## Does failing to seek intervention immediately after self-help suffice for damages?
+
+The omission alone cannot support damages under [Civil Code Article 1177](https://ipc.court.gov.cn/zh-cn/news/view-371.html), paragraph 2. Suppose the victim meets all conditions for permission when acting but fails to immediately ask the relevant state authority to intervene and causes no harm to anyone else. The duty was breached, yet the harm requirement is missing. Conversely, an immediate request leaves the grounds for tort liability under paragraph 2 intact if an improper measure caused harm to another.
+
+## Oral ratification and withdrawal of consent to death cover
+
+A policyholder with an insurable interest at formation insures another fully capable adult. The insured later orally ratifies the cover and accepts the agreed CNY 200,000, then gives written notice of withdrawal only to the insurer. Consent was established. That notice alone does not support termination on this ground. Even written notice to both parties leaves the decision to the court. [Rule and scope](death-insurance-consent.md)
+
+## Can the court find foreign law unascertainable if neither party provides it?
+
+If the parties did not choose that law and the court only asked them for help, their failure to assist alone cannot justify that finding. The court must try a different route. If both chose that law and failed without justification to supply it within the court’s deadline including any granted extension, the court has discretion to make the finding once the deadline passes. It must give reasons in the judgment if it does so. See the [proofs for Articles 1, 2, 9 and 10 of Interpretation (II)](legal-mapping.md).
+
+## Where may a prior trademark user continue using the mark?
+
+A first used the mark in 2018. B first used it in 2019, filed in 2020 and later obtained registration. Assume similar goods, identical marks and a certain degree of influence from A’s use before filing. A continues using the mark in two settings. Unit 1 falls within the original scope and unit 2 is an expansion. Under Article 59(3) of the PRC Trademark Law as amended in 2019, B cannot prohibit continued use in unit 1 but may require an appropriate distinguishing sign. Paragraph 3 supplies no defence for unit 2. If A first used the mark in June 2019 and B in January 2019, neither unit qualifies even though A preceded filing.
+
+## When can the customer rescind a contract for work after delegation?
+
+Under Civil Code Articles 772 and 773, the customer’s consent to delegate principal work affects rescission. The contractor remains responsible for the third party’s results.
+
+Assume packing is auxiliary and machining is principal work under one contract. The contractor delegates packing. The parties agree that the contractor may use the customer’s equipment for machining. That term alone gives no authority to delegate machining.
+
+| Work delegated | Ground for rescission under Article 772(2) | Third-party results for which the contractor answers to the customer |
+|---|---|---|
+| Packing alone | No | Packing |
+| Packing and machining without consent to delegate machining | Yes | Packing and machining |
+| Packing and machining with contractual authorization to delegate machining | No | Packing and machining |
+
+## How does emergency subdelegation differ from later ratification?
+
+Under [Civil Code Article 923](submandate.md), ratification after subdelegation without consent lets the principal instruct the third party directly on the entrusted matter. The mandatary answers only for selection and the instructions the mandatary gives that party. Without consent or ratification, emergency delegation necessary to protect the principal’s interests excludes the default liability for the third party’s acts. That exception alone establishes neither direct authority to instruct nor blanket immunity.
+
+## Does one first-instance appearance count on appeal?
+
+No. Under Articles 2 and 7 of the [Supreme People’s Court provisions on appearances by heads of administrative agencies](https://www.court.gov.cn/fabu/xiangqing/238121.html) (Fa Shi [2020] No. 3, effective 1 July 2020), suppose the defendant agency’s deputy head attends the first hearing. At a second hearing in that same proceeding, the court may generally recognize performance unless it has called for another appearance. On appeal, if only the head of a subordinate agency attends after notice, neither that person nor the first-instance record supplies the required appearance. The court reviews reasons and evidence for absence separately.
+
+## How does a legal aid means exemption differ from a waiver of verification?
+
+Consider only Articles 32 and 42 of the [Legal Aid Law](https://www.shanghai.gov.cn/zjfcgj/20250919/55e60eb8ae9a44e9b8ed7d9f71392ce5.html), with no other grounds. A domestic violence victim asserting rights arising from that violence is exempt from the financial hardship condition under Article 32 alone. A migrant worker in a city seeking only unpaid wages, with evidence establishing the relevant category, qualifies for a waiver of hardship verification under Article 42 alone. Both articles apply if the victim in the first example also documents social assistance recipient status.
+
+Failure to trigger Article 42 does not imply a duty to verify. Neither flag alone decides whether aid is granted.
+
+## Can a stepfather seek living expenses from an adult stepchild after divorcing the child’s mother?
+
+Suppose the court finds that the stepfather raised and educated the stepchild. After the divorce, there is no lawful adoption and they no longer live together. The court must uphold a party’s claim that the Civil Code provisions on parent–child relations should cease to apply between them. Either lawful adoption or continued shared residence precludes that conclusion under [Article 19(1) of Marriage and Family Interpretation II](https://www.court.gov.cn/zixun/xiangqing/452771.html).
+
+Once the relationship has ended, a stepfather who lacks both capacity to work and means of subsistence seeks living expenses from that adult stepchild. The court may weigh the circumstances of upbringing, the stepchild’s ability to pay and other factors in deciding whether to grant relief. Past abuse or abandonment of the stepchild or a similar exclusion bars relief under paragraph 2.
+
+## How much of the deposit reaches creditors when the buyer backs out?
+
+Under [Article 24 of the online judicial auction provisions](https://www.court.gov.cn/zixun/xiangqing/24391.html) (Fa Shi [2016] No. 18, effective 1 January 2017), a buyer who backs out after the sale forfeits the deposit and cannot bid at that reauction. In fen, suppose the opening and original sale prices are both 150 and the deposit is 30. Auction expenses and losses take 5. A resale at 130 absorbs another 20 to cover the price shortfall. Only 5 goes toward the case debt of 10. The separate property-related debt of 8 receives nothing and no balance remains.
+
+Setting both the opening and original sale prices to 100 and the resale price to 80 still yields 5, 20, 5 and 0. This tests arithmetic alone because 30 exceeds the usual Article 17 cap of 20 fen (20% of the opening price). This rule check makes no finding of a legislative defect.
+
+## When can compulsory deregistration restart after a last-day objection?
+
+A creditor objects on day 90. If the authority upholds the objection, it must end the proceedings. Even if the business licence was revoked years ago, two years and eleven months after termination is still too early. After three full years from termination, the authority may restart if the Measures apply and the company still has not applied for deregistration. Subsequent compulsory deregistration leaves existing liabilities of former shareholders and persons obliged to liquidate intact. [Company Law Art. 241 and Measures Arts. 2–7 and 9](legal-mapping.md#objections-and-restart-in-compulsory-company-deregistration)

@@ -78,6 +78,7 @@ class CorpusSpec:
     repealed_paragraphs: tuple[ParagraphRepeal, ...] = ()
     historical_edition_of: str | None = None
     pinned_source: PinnedSource | None = None
+    department: str | None = None
 
 
 SPECS: List[CorpusSpec] = [
@@ -1818,6 +1819,27 @@ SPECS.extend([
         document_number="法释〔2013〕22号，依法释〔2020〕18号修正",
     ),
     CorpusSpec(
+        id="online_judicial_auction",
+        department="Procedural",
+        local_file="online_judicial_auction.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="最高人民法院关于人民法院网络司法拍卖若干问题的规定",
+        title_en="SPC Provisions on Online Judicial Auctions by People's Courts",
+        norm_level="judicialInterpretation",
+        enacted_date="2016-05-30",
+        amended_date="2016-05-30",
+        effective_date="2017-01-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://www.court.gov.cn/zixun/xiangqing/24391.html",
+            start_marker="为了规范网络司法拍卖行为",
+            end_marker="第三十八条本规定自2017年1月1日起施行",
+            expected_text_sha256="863fe47faedefdf10d0861a2748f81794f5c1b340d7c2782ef16b7ac794e4a13",
+        ),
+        document_number="法释〔2016〕18号",
+    ),
+    CorpusSpec(
         id="bankruptcy_pending_cases",
         local_file="bankruptcy_pending_cases.md",
         lawrefbook_path="",
@@ -2186,6 +2208,8 @@ def entry_metadata(spec: CorpusSpec, source_url: str, **checksums) -> dict:
         "parent_law_id": spec.parent_law_id,
         **checksums,
     }
+    if spec.department is not None:
+        entry["department"] = spec.department
     if spec.id == "income_tax_law":
         entry["schedule_source_url"] = SCHEDULE_SOURCE.url
     if spec.id == retirement_appendices.CORPUS_ID:

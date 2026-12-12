@@ -724,6 +724,56 @@ private def showSocialInsuranceArrears : IO Unit := do
   IO.println s!"    - 担保余额条件 {repr (CnLaw.Semantics.SocialInsuranceArrears.securityTest unpaid (some 999900))}"
   IO.println s!"    - 申请法院执行条件（未担保／已担保）{repr (court (some false))} / {repr (court (some true))}"
 
+private def showConfiscation : IO Unit := do
+  IO.println ""
+  let cash := Semantics.CriminalConfiscation.allocate Semantics.CriminalConfiscation.sample
+  IO.println "《刑法》第59、60条 没收全部财产（单笔既存债务）"
+  IO.println s!"    家属财产 {formatFen cash.excluded}，保留 {formatFen cash.reserved}，先偿 {formatFen cash.paid}，没收 {formatFen cash.confiscated}"
+  IO.println ""
+
+private def showCompanyContinuation : IO Unit := do
+  IO.println "[8] 专题六：《公司法》（2023修订）资本制度、治理表决与法律责任核验"
+  let continuationVote := some (MeetingVotes.mk 100 60 40)
+  IO.println s!"    - 第230条营业期限届满、尚未向股东分配财产，股东会决议存续（总100、出席60、赞成40）：股份公司={repr (Continuation.assess .termExpiry false .jsc .resolution continuationVote)}, 有限公司={repr (Continuation.assess .termExpiry false .llc .resolution continuationVote)}"
+
+private def showAdditionalCases : IO Unit := do
+  let personal : CnLaw.Semantics.TrustEnforcement.Request :=
+    { trustInForce := true, isTrustProperty := true, established := 1,
+      amountFen := 100000000, claim := .personal }
+  let checkTrust := CnLaw.Semantics.TrustEnforcement.assess
+  IO.println s!"《信托法》第17条 {formatFen personal.amountFen} 受托人普通个人债务 / 本财产应担税款"
+  IO.println s!"    {repr (checkTrust personal)} / {repr (checkTrust { personal with claim := .tax true })}"
+  showConfiscation
+  let payment := CnLaw.Semantics.BankruptcyPerformance.paymentExample
+  IO.println s!"《企业破产法》第17条第2款：受理后故意误付30万元，致损时 {repr (payment .established)}，未致损时 {repr (payment .negated)}"
+  IO.println s!"民法典第 823、824 条（免票旅客伤亡责任，随身电脑毁损）{repr CnLaw.Semantics.PassengerLiability.laptopExample}"
+  let licence := CnLaw.Semantics.PatentInvalidation.licenceExample
+  IO.println s!"专利法第47条：宣告前已履行许可合同，已付10万元。通常情形 {repr (licence false).refund}，不返还明显违反公平原则时（分）{repr (licence true).refund}"
+  CnLaw.Semantics.AssignmentRestriction.demoOutput
+  CnLaw.Semantics.PleaSentencingReview.demoOutput
+  CnLaw.Semantics.Safekeeping.demoOutput
+  let refund := CnLaw.Semantics.TourismRefund.refund ⟨true, false, true⟩ .impossible
+    .touristEnds 600000 [⟨.localAgency, 200000, 50000⟩]
+  IO.println s!"旅游法第67条：团费600000分，已付地接社200000分可退50000分，解除退款（分）{refund}"
+  IO.println "人身保险受益份额（解释三第12条）：首序甲乙丙50:30:20，甲事故前死亡，后一序丁；10万元分配（共同分母、编号与分子，单位分）"
+  IO.println (repr (Semantics.BeneficiaryShares.divide 10_000_000 Semantics.BeneficiaryShares.sample))
+  let sharedDebt : CnLaw.Semantics.CreditSupport.Document := ⟨"流动性支持", false, true⟩
+  let ambiguous := { sharedDebt with suretyPossible := true }
+  IO.println s!"《民法典担保制度解释》第36条：同名流动性支持（共同负债／仅两者难辨） {repr (CnLaw.Semantics.CreditSupport.classify sharedDebt)} / {repr (CnLaw.Semantics.CreditSupport.classify ambiguous)}"
+  CnLaw.Semantics.ElectronicData.demoOutput
+  CnLaw.Semantics.ThroughFreight.demoOutput
+  IO.println s!"网络司法拍卖第20、21条（前日中午起算，毫秒）11:58、12:02 同价回放 {repr CnLaw.Semantics.OnlineJudicialAuction.noon}"
+  let papers : CnLaw.Semantics.DefenseMeeting.Papers := ⟨true, true, false, true⟩
+  for hours in [48, 49] do
+    let result := CnLaw.Semantics.DefenseMeeting.assess .custody papers .ordinary .investigating false (hours * 3600)
+    IO.println s!"刑诉法第39条 普通案件法援会见，计入 {hours} 小时 → {repr result}"
+  CnLaw.Semantics.ForeignLawAscertainment.demoOutput
+  let prior := CnLaw.Semantics.TrademarkPriorUse.sample
+  let parts := CnLaw.Semantics.TrademarkPriorUse.protectedParts
+  IO.println s!"《商标法》（2019 年修正）第59条第3款 原范围 [1]，争议 [1, 2]，甲先用可继续 {parts prior [1, 2]}，甲晚于乙首用 {parts { prior with userFirst := 20190601 } [1, 2]}"
+  let allocation := Semantics.AuctionDefault.settle (.resold 130) 30 5 150 10 8
+  IO.println s!"网络司法拍卖规定第24条 · 悔拍保证金分配（分） {repr allocation}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 private def showCoreReport : IO Unit := do
   CnLaw.Semantics.MedicalAdvance.demoOutput
@@ -950,7 +1000,7 @@ private def showCoreReport : IO Unit := do
   IO.println s!"    - 道交受偿损失上限 100 元、已收到 60 元，新的 70 元给付请求：尚可计入受偿 {formatFen (remainingCappedPayment 10000 6000 7000)}"
   IO.println s!"    - 人身损害赔偿年限：60 岁 {personalInjuryYears 60} 年，61 岁 {personalInjuryYears 61} 年，75 岁 {personalInjuryYears 75} 年"
   IO.println ""
-  IO.println "[8] 专题六：《公司法》（2023修订）资本制度、治理表决与法律责任核验"
+  showCompanyContinuation
   IO.println s!"    - 第214条第3款多轮转增底线（资本 100 万、公积金 80 万）: 单轮 55 万合法={reserveConversionValid 100 80 55}, 56 万合法={reserveConversionValid 100 80 56}; 多轮[20,20]合法={reserveConversionRoundsValid 100 80 [20, 20]}"
   showCreditorNotice
   IO.println s!"    - 第236/237条非破产清算分流（债务总计 100 万，资产 80 万）: 须转破产清算={art237MustApplyBankruptcy 80_000_000 { feesFen := 10_000_000, employeeFen := 30_000_000, taxFen := 10_000_000, debtFen := 50_000_000 }}"
@@ -1503,4 +1553,5 @@ def main : IO Unit := do
   CnLaw.Semantics.EmployeeRepresentativeDirector.demoOutput
   CnLaw.Semantics.LiquidationCommitteeDuties.demoOutput
   CnLaw.Semantics.WorkInjuryDisabilityAllowanceRates.demoOutput
+  showAdditionalCases
   IO.println "======================================================================"

@@ -1,0 +1,13 @@
+## Three years and the criminal summary procedure (`CnLaw/Semantics/Procedural/CriminalProcedure/CriminalSummary.lean`)
+
+[Criminal Procedure Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html) (third amendment, 26 October 2018), Arts. 214–216 and 220, and the [Supreme People's Court interpretation on applying that law](https://www.court.gov.cn/zixun/xiangqing/286491.html) (effective 1 March 2021), Arts. 359, 360 and 366. The model covers public prosecutions of adult individuals within a basic people's court's jurisdiction while both versions apply. The court may choose summary procedure without a recommendation from the procuratorate.
+
+- `admission_iff`, `blocked_iff` and `one_veto` cover Arts. 214–215 and interpretation Arts. 359–360. Facts must be clear and evidence sufficient, with no major social impact or other ground of unsuitability. The list must be nonempty. Each defendant must confess, accept the charged facts and consent to summary procedure after being informed. In a joint crime, one refusal to confess or objection to the procedure blocks the entire case. Individual exclusions cover blindness, deafness or muteness, mental illness with partially retained capacity to recognize or control one's conduct, counsel arguing innocence, and a possible absence of crime on review despite confession.
+- `duties`, `ordinary_limit`, `fixed_boundary` and `adjacent_witness` cover Arts. 216 and 220. The most severe possible penalty across the case is assessed externally. Fixed terms use legally valid whole months, with a separate category for lighter penalties. The model does not validate sentencing ranges. If summary procedure is chosen, the procuratorate must send a representative to court in both cases.
+
+| Possible penalty | Bench | Time to conclude after acceptance |
+|---|---|---|
+| Up to 36 months of fixed-term imprisonment or a lighter penalty | Single judge or panel | Within twenty days |
+| Fixed-term imprisonment of 37 months or more | Panel required | Within twenty days, extendable to one and a half months |
+
+`extend` takes effect only where authorized. The extended limit retains its statutory unit. Under interpretation Art. 366, `reassessment` proves that a single judge must transfer the case to a panel when the revised assessment crosses three years with other facts unchanged. In-court confirmation under Art. 217, rehearing upon discovering unsuitability under Art. 221 and interpretation Art. 368, and expedited procedure are outside scope. This verifies the rules without alleging a defect.

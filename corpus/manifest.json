@@ -2767,6 +2767,26 @@
       "bytes": 965,
       "lines": 11,
       "document_number": "中华人民共和国国务院令第586号（修改决定）"
+    },
+    {
+      "id": "online_judicial_auction",
+      "local_file": "corpus/online_judicial_auction.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.court.gov.cn/zixun/xiangqing/24391.html",
+      "title_zh": "最高人民法院关于人民法院网络司法拍卖若干问题的规定",
+      "title_en": "SPC Provisions on Online Judicial Auctions by People's Courts",
+      "norm_level": "judicialInterpretation",
+      "enacted_date": "2016-05-30",
+      "amended_date": "2016-05-30",
+      "effective_date": "2017-01-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "4fc0f2808bd3d0b574dc7e8a62d9ad7781409491a06fe717097c2cd10f8fab8e",
+      "bytes": 16081,
+      "lines": 249,
+      "department": "Procedural",
+      "document_number": "法释〔2016〕18号"
     }
   ],
   "historical_editions": [
