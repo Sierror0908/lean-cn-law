@@ -37,6 +37,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from china_law_mirror import (  # noqa: E402
+    PINNED_COMMIT,
+    batch_git_last_dates,
+    strip_prc_prefix,
+)
 from parsers import (  # noqa: E402
     ARTICLE_LABEL,
     ARTICLE_LABEL_RE,
@@ -52,7 +57,6 @@ from parsers import (  # noqa: E402
     parse_cn_numeral,
 )
 
-PINNED_COMMIT = "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
 AS_OF_DATE = "2026-12-12"
 AS_OF_INT = 20261212
 CATALOG_CSV = ROOT / "corpus/catalog/npc_20260312.csv"
@@ -198,54 +202,8 @@ class StatuteRecord:
     is_decision_file: bool = False
 
 
-def strip_prc_prefix(title: str) -> str:
-    s = re.sub(r"\s+", "", title)
-    if s.startswith("中华人民共和国"):
-        s = s[len("中华人民共和国"):]
-    return s
-
-
 def stable_fault_id(seed: str) -> str:
     return hashlib.sha256(seed.encode("utf-8")).hexdigest()[:12]
-
-
-def batch_git_last_dates(mirror: Path, rel_paths: list[str]) -> dict[str, str]:
-    """Resolve last commit author date for mirror paths efficiently via single git log walk."""
-    needed = set(rel_paths)
-    dates: dict[str, str] = {}
-    # Single fast git log over 法律, 宪法, 决定 (~500 commits total, takes <0.5s!)
-    proc = subprocess.run(
-        [
-            "git", "-C", str(mirror), "log",
-            "--format=@@@%ad", "--date=short", "--name-only",
-            "--", "法律", "宪法", "决定",
-        ],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
-    )
-    cur_date = ""
-    for line in proc.stdout.splitlines():
-        if line.startswith("@@@"):
-            cur_date = line[3:].strip()
-            continue
-        if not line.strip():
-            continue
-        # Normalize quoted octal paths if any; also match parent directory for 法律/<name>/...
-        p = line.strip()
-        if p.startswith('"') and p.endswith('"'):
-            # Unquote git escaped UTF-8 path
-            p = p[1:-1].encode("latin1").decode("unicode_escape").encode("latin1").decode("utf-8", errors="replace")
-        if p in needed and p not in dates:
-            dates[p] = cur_date
-        parts = p.split("/")
-        if len(parts) >= 2 and parts[0] == "法律":
-            dkey = f"{parts[0]}/{parts[1]}"
-            if dkey in needed and dkey not in dates:
-                dates[dkey] = cur_date
-        elif parts[0] == "宪法" and "宪法" in needed and "宪法" not in dates:
-            dates["宪法"] = cur_date
-        if len(dates) == len(needed):
-            break
-    return dates
 
 
 def load_national_310(mirror: Path) -> tuple[list[StatuteRecord], list[dict[str, Any]]]:
