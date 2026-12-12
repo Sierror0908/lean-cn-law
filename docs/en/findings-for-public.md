@@ -1352,3 +1352,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can criminal summary procedure apply if the possible sentence is three years and one month?
+
+Yes. Consider a public prosecution of adults within a basic people's court's jurisdiction. Assume clear facts, sufficient evidence and no exclusions. All defendants confess, accept the charged facts and consent to summary procedure. If the court chooses that procedure and the possible prison term is three years, a single judge or a panel may hear the case and must conclude it within twenty days of acceptance. One more month requires a panel. The twenty-day limit remains the default and may be extended to one and a half months. The procuratorate must send a representative in both cases.
+
+If defense counsel argues innocence, summary procedure is unavailable even if the defendant confesses. Eligibility therefore comes before selecting the bench and determining the time limit. See Arts. 214–216 and 220 of the Criminal Procedure Law (2018 amendment), Arts. 359–360 of the Supreme People's Court interpretation (effective 2021), and the `CriminalSummary` entry in the provision mapping. This review identifies no legislative defect.

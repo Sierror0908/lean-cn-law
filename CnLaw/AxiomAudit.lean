@@ -7,6 +7,16 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Criminal summary procedure (CPL Arts. 214–216, 220).
+#print axioms CnLaw.Semantics.CriminalSummary.admission_iff
+#print axioms CnLaw.Semantics.CriminalSummary.blocked_iff
+#print axioms CnLaw.Semantics.CriminalSummary.one_veto
+#print axioms CnLaw.Semantics.CriminalSummary.duties
+#print axioms CnLaw.Semantics.CriminalSummary.ordinary_limit
+#print axioms CnLaw.Semantics.CriminalSummary.fixed_boundary
+#print axioms CnLaw.Semantics.CriminalSummary.reassessment
+#print axioms CnLaw.Semantics.CriminalSummary.adjacent_witness
+
 -- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
 #print axioms CnLaw.Semantics.LaborContractChange.sources_exist
 #print axioms CnLaw.Semantics.LaborContractChange.writing_iff

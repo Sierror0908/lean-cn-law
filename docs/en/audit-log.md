@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Three years and criminal summary procedure ([issue #1079](https://github.com/lean-cn-law/lean-cn-law/issues/1079))
+
+Independent review checked Criminal Procedure Law Arts. 214–216 and 220, Supreme People's Court interpretation Arts. 359, 360 and 366, the eight `CriminalSummary` theorems, their axiom dependencies and the bilingual mapping. The 36- and 37-month examples distinguish a mandatory panel from a discretionary extension. The penalty assessment is external.

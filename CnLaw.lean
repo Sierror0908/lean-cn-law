@@ -158,6 +158,7 @@ import CnLaw.Semantics.CriminalCommutationParole
 import CnLaw.Semantics.CriminalLaw
 import CnLaw.Semantics.CriminalPenaltyCombination
 import CnLaw.Semantics.CriminalSentenceMerge
+import CnLaw.Semantics.CriminalSummary
 import CnLaw.Semantics.CrossLocalMinimumWage
 import CnLaw.Semantics.DamageMitigationSplit
 import CnLaw.Semantics.DatedLaborReference
