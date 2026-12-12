@@ -283,6 +283,7 @@ private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.UnauthorizedAgencyTriple.demoOutput
   CnLaw.Semantics.SelfDealingAgency.demoOutput
   CnLaw.Semantics.DamageMitigationSplit.demoOutput
+  IO.println s!"民法典第 823、824 条（免票旅客伤亡责任，随身电脑毁损）{repr CnLaw.Semantics.PassengerLiability.laptopExample}"
 
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do

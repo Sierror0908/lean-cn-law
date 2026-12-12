@@ -3379,3 +3379,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Code, Articles 823–824
+#print axioms CnLaw.Semantics.PassengerLiability.sources_live
+#print axioms CnLaw.Semantics.PassengerLiability.same_as_full
+#print axioms CnLaw.Semantics.PassengerLiability.personal_iff
+#print axioms CnLaw.Semantics.PassengerLiability.exception_iff
+#print axioms CnLaw.Semantics.PassengerLiability.compensate_iff
+#print axioms CnLaw.Semantics.PassengerLiability.freight_iff
+#print axioms CnLaw.Semantics.PassengerLiability.no_award_iff
+#print axioms CnLaw.Semantics.PassengerLiability.personal_only_iff
+#print axioms CnLaw.Semantics.PassengerLiability.laptop_result

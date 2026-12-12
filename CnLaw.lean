@@ -241,6 +241,7 @@ import CnLaw.Semantics.OnlineReturns
 import CnLaw.Semantics.OrganizationAuthority
 import CnLaw.Semantics.OwnersBallots
 import CnLaw.Semantics.OwnersVoting
+import CnLaw.Semantics.PassengerLiability
 import CnLaw.Semantics.PensionAccountAbroad
 import CnLaw.Semantics.PensionBenefitLocation
 import CnLaw.Semantics.PensionSystemTransition
