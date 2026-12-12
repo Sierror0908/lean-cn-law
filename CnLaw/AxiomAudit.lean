@@ -749,6 +749,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art24_none_iff
 #print axioms CnLaw.Semantics.Bankruptcy.art15_scope_iff
 
+-- Enterprise Bankruptcy Law, Arts. 72–74.
+#print axioms CnLaw.Semantics.ReorganizationManagement.provisions_live
+#print axioms CnLaw.Semantics.ReorganizationManagement.outside_iff
+#print axioms CnLaw.Semantics.ReorganizationManagement.administrator_iff
+#print axioms CnLaw.Semantics.ReorganizationManagement.supervised_iff
+#print axioms CnLaw.Semantics.ReorganizationManagement.appointments_preserve_authority
+#print axioms CnLaw.Semantics.ReorganizationManagement.approval_contrast
+
 -- Labor dispute judicial interpretations: bounded rule cases
 #print axioms CnLaw.Semantics.NoncompeteCompensation.national_fallback
 #print axioms CnLaw.Semantics.NoncompeteCompensation.national_valid_amount

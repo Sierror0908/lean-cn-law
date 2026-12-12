@@ -256,6 +256,7 @@ import CnLaw.Semantics.ProbationOverrun
 import CnLaw.Semantics.ProductionMachineDepreciation
 import CnLaw.Semantics.PublicBenefitDonation
 import CnLaw.Semantics.RegistryProtectionBonaFide
+import CnLaw.Semantics.ReorganizationManagement
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.RetentionOfTitleSale
 import CnLaw.Semantics.SaleInspectionPeriod

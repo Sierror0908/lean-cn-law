@@ -528,6 +528,15 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Who manages property and business during reorganization?
+
+Articles 72–74 of the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted 27 August 2006, effective 1 June 2007) map to `corpus/enterprise_bankruptcy_law.md` and `CnLaw.Semantics.ReorganizationManagement`. `provisions_live` checks four paragraph positions. The period runs from the court's reorganization ruling until the procedure ends. Outside it, `allocate` returns `none` (`outside_iff`).
+
+- Article 73(1)–(2). While court approval of the debtor's application remains effective, the debtor exercises property and business management powers under the administrator's supervision. An administrator who lawfully took over the property and business affairs must hand both back to the debtor. Without prior takeover, self-management remains available with no such handover duty (`supervised_iff`, `approval_contrast`).
+- Article 74. The model uses administrator management when the debtor has not applied, a decision is pending, approval was refused or self-management has ended. The administrator may appoint the debtor's management personnel to run operations. The roster may be empty. Any replacement preserves authority, supervision and handover duties (`administrator_iff`, `appointments_preserve_authority`).
+
+[Point 111 of the national courts' civil and commercial trial conference minutes](https://www.court.gov.cn/zixun/xiangqing/199691.html) guides the scope of powers and the distinction between ending self-management and ending reorganization. Period, application status, takeover and personnel qualifications are externally established. The model neither predicts approval nor resolves permission to hire necessary staff under Article 28. Clearing the Article 74 roster implies no conclusion about employment termination.
+
 ## Choosing one of three funeral allowances
 
 [Social Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html), Article 49(2), as amended effective 29 December 2018, maps to `corpus/social_insurance_law.md` and `CnLaw.Semantics.FuneralAllowanceChoice`. The theorem `article_pinned` checks the paragraph location. For one death, the caller consolidates the survivors’ intended claims, with one flag per scheme.

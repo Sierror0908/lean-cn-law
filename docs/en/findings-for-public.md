@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does appointing the former manager give the debtor control in reorganization?
+
+Appointment alone cannot establish self-management. Under [Articles 73–74 of the Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (effective 1 June 2007), suppose the administrator has taken over property and business affairs and appoints the debtor's former manager to run operations. If the court refuses the debtor's application, the administrator retains control even though the same person runs daily operations. If the court grants the application and approval remains effective, the administrator must hand property and business affairs back to the debtor and supervise self-management.
+
+`ReorganizationManagement.appointments_preserve_authority` extends the comparison to any roster. This distinction between two allocations of authority establishes no legislative defect.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
