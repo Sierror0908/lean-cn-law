@@ -818,6 +818,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.UnemploymentBenefitDuration.target_provisions_pinned
 #print axioms CnLaw.Semantics.UnemploymentBenefitDuration.acceptance_examples
 
+-- 失业保险非自愿中断就业与缴费留存。
+#print axioms CnLaw.Semantics.UnemploymentContributions.provisions_pinned
+#print axioms CnLaw.Semantics.UnemploymentContributions.mutual_proposal
+#print axioms CnLaw.Semantics.UnemploymentContributions.unresolved_reason_iff
+#print axioms CnLaw.Semantics.UnemploymentContributions.worker_termination
+#print axioms CnLaw.Semantics.UnemploymentContributions.excluded_iff
+#print axioms CnLaw.Semantics.UnemploymentContributions.prior_paths
+#print axioms CnLaw.Semantics.UnemploymentContributions.eligible_iff
+#print axioms CnLaw.Semantics.UnemploymentContributions.ineligible_iff
+#print axioms CnLaw.Semantics.UnemploymentContributions.unresolved_credit
+#print axioms CnLaw.Semantics.UnemploymentContributions.retained_threshold
+#print axioms CnLaw.Semantics.UnemploymentContributions.threshold_crossing
+#print axioms CnLaw.Semantics.UnemploymentContributions.no_double_count
+
 #print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_tiers
 #print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_monotone
 #print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_max_iff

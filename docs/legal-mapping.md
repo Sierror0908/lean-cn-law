@@ -1266,6 +1266,14 @@
 
 经办机构自收到申请之日起10个工作日内办结。`timing` 使用按适用日历核定的工作日计数，独立于审核结果。收件前未起算，计数为零或第10个工作日内办结均按期，第10个工作日届满仍未办结已超期，第11个工作日办结逾期。`verifiedAndTimely` 合核证书通过与按期办结。节假日换算、补正对期限的影响、补贴资格和到账时间均另核。 [第24条第3款](../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../CnLaw/Semantics/Social/Employment/TrainingSubsidy.lean)
 
+## 失业原因与重新就业后的缴费留存
+
+[《社会保险法》](https://jiangsu.chinatax.gov.cn/art/2018/12/29/art_23636_1723.html)（2018年12月29日修正施行）[第45条](../corpus/social_insurance_law.md#L207-L213)，[实施《中华人民共和国社会保险法》若干规定](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)（人社部令第13号，2011年7月1日施行）[第13、14条](../corpus/social_insurance_law_implementation.md#L53-L67)。[ContributionRetention](../CnLaw/Semantics/Social/UnemploymentInsurance/ContributionRetention.lean) 只按已核实的法律事由和缴费记录判断本轮新增资格。
+
+- `involuntary` 覆盖第13条六项。劳动合同法第44条仅取第（一）、（四）、（五）项，单位依第39至41条解除及第13条第（四）项的聘用合同、辞退等情形分别列入。第36条协商解除须核对提出方。劳动者依第38条解除单列。其他法律、法规、规章依据另核，提出方不明且未确认其他依据时待核（`mutual_proposal`、`unresolved_reason_iff`、`excluded_iff`）。
+- `months` 限已重新就业并参保。上次因不符合条件而保留的缴费与新增缴费累计。上次领金后重新就业则重新计算。仅凭未领取不能认定留存。按单位与本人共同缴费满12个月、非因本人意愿中断就业、已失业登记且有求职要求核验（`prior_paths`、`eligible_iff`、`ineligible_iff`、`threshold_crossing`）。
+- `retainedClaim` 限上次不符合条件且无任何旧待遇余额，向下节的期限模型传入累计缴费及中断就业事由。若本轮符合且地方核定新增月数有效，合计可领月数等于核定新增月数（`no_double_count`）。不处理缴费折算、旧待遇续领或地方标准。
+
 ## 重新就业后再次失业的失业保险金期限
 
 | 条款 | 核验规则 | Lean 定义与定理 |

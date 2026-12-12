@@ -1342,6 +1342,7 @@ def main : IO Unit := do
   showShanghaiCareEligibility
   showPersonalPensionOpening
   CnLaw.Semantics.SocialRecordTransfer.demoOutput
+  CnLaw.Semantics.UnemploymentContributions.demoOutput
   CnLaw.Semantics.MedicalDesignation.demoOutput
   CnLaw.Semantics.MedicalDesignationIntake.demoOutput
   CnLaw.Semantics.HousingFundWithdrawal.demoOutput

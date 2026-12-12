@@ -1811,6 +1811,12 @@ Verification of existing rules. If the project owner's late disbursement caused 
 
 Under Shanghai’s rule, 60 months working at height followed by 59 months underground total 119 months. Combining the periods leaves the worker one month short of the longer 120-month requirement for work at height. One more month underground satisfies the service condition. Other eligibility criteria require separate checks. [Provisions, proofs and scope](legal-mapping.md#combining-service-in-special-occupations-in-shanghai)
 
+## Does it matter who proposes ending the employment contract by agreement?
+
+A worker was previously ineligible for unemployment benefits with only 11 months of contributions. One further insured month after reemployment brings the total to 12. The worker has registered as unemployed and is seeking work. With other statutory grounds excluded, an agreed termination proposed by the employer qualifies for a new award. The same agreement proposed by the worker does not.
+
+Termination by the worker under Labor Contract Law Article 38 also counts as involuntary job loss. The retained 11 months count toward contributions and cannot be added again as months of benefits. [Implementing provisions, Articles 13 and 14](../../corpus/social_insurance_law_implementation.md#L53-L67)
+
 ## Who pays the medical insurance premium while unemployment benefits are being paid?
 
 Under [Article 48 of the Social Insurance Law (2018 amendment)](legal-mapping.md#employee-medical-insurance-during-receipt-of-unemployment-benefits), recipients of unemployment insurance benefits participate in basic medical insurance for employees and are entitled to benefits. For a monthly premium of RMB 400, the unemployment insurance fund pays RMB 400 and the individual pays zero. Zero personal premiums do not imply zero out-of-pocket medical expenses.

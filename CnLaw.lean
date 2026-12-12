@@ -528,6 +528,7 @@ import CnLaw.Semantics.Social.TradeUnions.PaymentOrder
 import CnLaw.Semantics.Social.TradeUnions.Remedies
 import CnLaw.Semantics.Social.TradeUnions.Transfer
 import CnLaw.Semantics.Social.UnemploymentInsurance.BenefitDuration
+import CnLaw.Semantics.Social.UnemploymentInsurance.ContributionRetention
 import CnLaw.Semantics.Social.UnemploymentInsurance.MedicalInsurance
 import CnLaw.Semantics.Social.WagePayment.AccountClosure
 import CnLaw.Semantics.Social.WagePayment.BankGuarantee
