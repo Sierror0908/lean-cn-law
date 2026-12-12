@@ -1450,3 +1450,7 @@ Under Arts. 39–40 of the Administrative Compulsion Law, assume no ground for t
 ## May a business keep using or resell infringing equipment?
 
 A business buys equipment through ordinary commercial channels for its operations. It neither knew nor should have known that the equipment infringed a patent and was made and sold without the patentee’s permission. It proves lawful source and payment of reasonable consideration. Article 77 of the Patent Law exempts use, offers for sale and sales from damages. Under Article 25 of Patent Infringement Interpretation II, the court declines the right holder’s request to stop use but should grant requests to stop offers for sale or sales. If the business proves source but cannot prove payment of reasonable consideration, all else equal, the court should also grant the request to stop use. This check covers only these two rules. Public interest discretion and other issues require separate assessment.
+
+## Does failing to seek intervention immediately after self-help suffice for damages?
+
+The omission alone cannot support damages under [Civil Code Article 1177](https://ipc.court.gov.cn/zh-cn/news/view-371.html), paragraph 2. Suppose the victim meets all conditions for permission when acting but fails to immediately ask the relevant state authority to intervene and causes no harm to anyone else. The duty was breached, yet the harm requirement is missing. Conversely, an immediate request leaves the grounds for tort liability under paragraph 2 intact if an improper measure caused harm to another.

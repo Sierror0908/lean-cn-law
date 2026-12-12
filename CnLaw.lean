@@ -188,6 +188,7 @@ import CnLaw.Semantics.DomesticAnnualTaxRows
 import CnLaw.Semantics.DoubleInsurance
 import CnLaw.Semantics.DuressRevocableWindow
 import CnLaw.Semantics.EconomicLayoff
+import CnLaw.Semantics.EmergencySelfHelp
 import CnLaw.Semantics.EmployeePensionPaymentMonths
 import CnLaw.Semantics.EnforcementLimitation
 import CnLaw.Semantics.EnforcementSuspension

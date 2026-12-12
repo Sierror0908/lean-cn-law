@@ -3637,3 +3637,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
 #print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible
+
+-- Civil Code Art. 1177
+#print axioms CnLaw.Semantics.EmergencySelfHelp.sources_exist
+#print axioms CnLaw.Semantics.EmergencySelfHelp.permission_iff
+#print axioms CnLaw.Semantics.EmergencySelfHelp.permission_boundary
+#print axioms CnLaw.Semantics.EmergencySelfHelp.permitted_requires_request
+#print axioms CnLaw.Semantics.EmergencySelfHelp.outside_permission_iff
+#print axioms CnLaw.Semantics.EmergencySelfHelp.tort_boundary
+#print axioms CnLaw.Semantics.EmergencySelfHelp.omission_without_harm
+#print axioms CnLaw.Semantics.EmergencySelfHelp.improper_harm_despite_request

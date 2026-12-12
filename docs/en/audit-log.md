@@ -355,3 +355,7 @@ The independent read-only review for [issue #1010](https://github.com/lean-cn-la
 ## Direct claims under liability insurance
 
 The independent review for [issue #987](https://github.com/lean-cn-law/lean-cn-law/issues/987) checked Insurance Law arts. 18(4) and 65 and SPC Interpretation IV arts. 14, 15 and 21. The English example now identifies both co-defendants explicitly. Both mappings clarify that the full-claim theorem assumes the art. 15 conditions and a judicial finding of neglect on that basis.
+
+## Emergency self-help ([#1204](https://github.com/lean-cn-law/lean-cn-law/issues/1204))
+
+Checked both paragraphs of Civil Code Article 1177. A permitted act followed by an omitted immediate request and no harm to another yields a duty breach alone under this article. An immediate request cannot cure harm caused by an improper measure.
