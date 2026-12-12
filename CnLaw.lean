@@ -283,6 +283,7 @@ import CnLaw.Semantics.SuretyshipContract
 import CnLaw.Semantics.SurvivorPension
 import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.ThirdPartyFraudVoidable
+import CnLaw.Semantics.ThirdPartyRevocation
 import CnLaw.Semantics.ThirdPartyWorkInjury
 import CnLaw.Semantics.TortLiabilityBoundaries
 import CnLaw.Semantics.TrafficCompensationOrder

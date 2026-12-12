@@ -3379,3 +3379,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Procedure Law Art. 59 and SPC Interpretation Arts. 290, 293–295.
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.prerequisites_iff
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.reasons_never_pass
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.status_excluded
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.noncontentious_excluded
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.operative_iff
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.mediation_iff
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.deadline_iff
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.invalid_remainder
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.after_deadline
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.divorce_split
+#print axioms CnLaw.Semantics.ThirdPartyRevocation.filing_witness

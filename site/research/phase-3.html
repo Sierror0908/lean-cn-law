@@ -60,7 +60,10 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
+      <section id="findings"><h2>研究发现与复核</h2><h3>离婚判决误分第三人的财产，能否只争这一项？</h3>
+<p>假设第三人主张对被分割的财产有独立请求权，不知诉讼而未参加，未被列为当事人且无明显过错。知道或应当知道受损后第五月（满四个月又一天），向作出生效判决的法院提交不可归责未参诉、主文错误及由此受损的材料。此时财产分割项通过本专题筛查。换成只争解除婚姻，身份关系排除适用。只要求改写理由也通不过对象审查。</p>
+<p>民事诉讼法第 59 条第 3 款及民诉法解释第 290、293–295 条对应 <code>ThirdPartyRevocation.divorce_split</code> 和 <code>filing_witness</code>。通过筛查不保证立案或胜诉。</p>
+<h3>遗属可以选择金额较低的丧葬补助金吗？</h3>
 <p>可以。假设同一人死亡后，基本养老、工伤、失业保险丧葬补助金资格均已核定，金额分别为 8,000 元、12,000 元、6,000 元。按《社会保险法》（2018 修正）第 49 条第 2 款，遗属单选其中任何一项都符合择一要求，包括 6,000 元的失业保险丧葬补助金。三种两项组合和三项全选均不通过。金额仅为算例。</p>
 <h3>调动前的八年工龄还计入经济补偿吗？</h3>
 <p>在<a href="#mapping">两条规定共同适用的情形</a>下，劳动者非因本人原因从甲调往乙，工作分别满八年和四年。乙提出并依法解除合同且应支付经济补偿。甲未付经济补偿时计十二年，甲已足额支付对应补偿时计四年。支付情况不清或仅部分支付时待核。这里核验的是折算前的工龄，不据此认定立法缺陷。</p>
@@ -269,7 +272,13 @@
 <p>假设原单位出具一份同一年度的余数记录，以1/365天为单位。后段覆盖前段之后的全部日历日。前段整天仍留在原单位，后段仅计入该记录一次。<code>carry_conserves</code> 证明三个法定档位的整天合计均能恢复全年份额。以10天档151/214日为例，余数为50/365天，后段由5天变为6天。在15天档中，原单位折算6天、新单位假设承接后9天，6+9=15。原单位若已安排8天，依法保留8天，两段为8+9=17。守恒等式只约束法定折算份额。这是议题所提制度方案的算术检验。现行责任、记录载体、跨单位成本及重复申领的管理机制均须另行研究。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a></p>
 <h3>破产普通欠薪的法学复核</h3>
 <p>第 113 条第 3 款低薪算例暂列待复核。原稿保留改用平均工资封顶的方案供比较。正式修订建议还需核对普通欠薪在实务中如何计算及其是否与返还工资形成的债权适用同一处理。二审稿第 156 条现有措辞的比较随案保留。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">复核 #239</a></p></section>
-<section id="mapping"><h2>法条与证明映射</h2><h3>三类丧葬补助金的择一领取</h3>
+<section id="mapping"><h2>法条与证明映射</h2><h3>第三人撤销之诉的对象和程序排除</h3>
+<p><a href="https://enipc.court.gov.cn/zh-cn/news/view-6231.html" target="_blank" rel="noopener">民事诉讼法</a>第 57–59 条（2023 年修正，<a href="https://www.court.gov.cn/xinshidai/xiangqing/410562.html" target="_blank" rel="noopener">2024 年 1 月 1 日起施行</a>）与<a href="https://ipc.court.gov.cn/zh-cn/news/view-6228.html" target="_blank" rel="noopener">民诉法解释</a>第 290、293–295 条（2022 年修正，4 月 10 日起施行）对应 <code>CnLaw.Semantics.ThirdPartyRevocation</code>。全国库 <code>N.Procedural.S003.Part001</code> 的 <code>i_90</code> 已抽取第 59 条第 3 款。</p>
+<p><code>prerequisites_iff</code> 要求第三人认为有独立请求权，或虽无独立请求权但同处理结果有法律上的利害关系。须未被列为生效文书当事人，且无过错或无明显过错。未参诉事由分为不知诉讼、申请未获准、知情但客观不能及其他不可归责事由。向作出生效文书的法院起诉，提供覆盖不可归责未参诉、内容错误、该错误损害本人民事权益三项的证据材料。</p>
+<p><code>deadline_iff</code> 从知道或应当知道受损的较早时点算至起诉，满六个月当天仍在期内，再多一天即超期。解释第 127 条规定该期间不适用诉讼时效中止、中断、延长。输入为外部核定的整自然月与余日，起算、月末、休假日及交邮已在外部处理。余日达到 31 日即拒绝，具体月长在外部核定。仅输入时序有效、事实齐备且材料对应同一争议项的记录。</p>
+<p><code>passes</code> 每次检查一个争议项。<code>reasons_never_pass</code> 排除单争理由。<code>operative_iff</code> 与 <code>mediation_iff</code> 仅保留判决、裁定主文或调解书处理民事权利义务的结果，排除身份内容及特别、督促、公示催告、破产等非讼程序。对生效裁判另排除第 57 条代表人诉讼未参加登记的权利人、第 58 条公益诉讼中相关行为的受害人。这里按第 295 条第 3、4 项的“生效裁判”限于判决、裁定理解，未据此推断调解书当然可诉。</p>
+<p>仅核对所列条件。解释第 301 条第 2 款规定的执行异议被驳回后应走再审的情形在输入范围外。模型不决定第 291 条立案或第 298 条实体处理，不认定立法缺陷。</p>
+<h3>三类丧葬补助金的择一领取</h3>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《社会保险法》</a>（2018 年 12 月 29 日修正并施行）第 49 条第 2 款对应 <code>corpus/social_insurance_law.md</code> 和 <code>CnLaw.Semantics.FuneralAllowanceChoice</code>。<code>article_pinned</code> 核对款位。对同一死亡事件，调用方须汇总遗属拟兼领的项目，每个险种只记一次。</p>
 <p>死亡事实、遗属身份和基本养老、工伤、失业三项资格均由外部核定。任一事实缺失时传入 <code>none</code>，返回待核。事实齐备但前提不成立时返回范围外，包括仅具备两项资格的情况。前提成立但尚未选择时也待核（<code>pending_iff</code>、<code>outside_scope</code>）。</p>
 <p><code>accept_iff</code> 与 <code>reject_iff</code> 证明单选保留原选项，兼领两项或三项均拒绝。<code>free_choice</code> 对任意整数分金额表成立，金额仅供展示。本模型不核定金额，也不处理第 1 款的抚恤金。</p>

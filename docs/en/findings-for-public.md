@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a third party challenge just the division of their property in a divorce judgment?
+
+Suppose a third party claims an independent right to the property, was unaware of the suit, did not participate, was unlisted as a party and bore no obvious fault. In the fifth month after actual or constructive knowledge of harm (four full months plus one day), they file with the court that issued the effective judgment. They provide evidence of excused absence, error in the operative terms and resulting harm. The property term passes this screen. A challenge solely to dissolution of the marriage falls under the status exclusion. Asking only to change the reasons also fails the target test.
+
+See Civil Procedure Law Art. 59(3), SPC Interpretation Arts. 290 and 293–295, and `ThirdPartyRevocation.divorce_split` and `filing_witness`. Passing guarantees neither docketing nor success on the merits.
+
 ## May survivors choose a smaller funeral allowance?
 
 Yes. Suppose the same death qualifies for funeral allowances of CNY 8,000 under basic pension insurance, CNY 12,000 under work injury insurance and CNY 6,000 under unemployment insurance. Under Article 49(2) of the Social Insurance Law (2018 amendment), any single choice satisfies the rule, including the CNY 6,000 allowance. Each of the three pairs and the combination of all three fail. These amounts are illustrative.
