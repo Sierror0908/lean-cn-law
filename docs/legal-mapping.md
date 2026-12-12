@@ -2278,3 +2278,10 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
+
+## 刑事上诉撤回与一审裁判生效
+
+[最高人民法院关于适用《中华人民共和国刑事诉讼法》的解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（法释〔2021〕1号，第 655 条规定自 2021 年 3 月 1 日起施行，法释〔2012〕21号同时废止）。[CriminalAppealWithdrawal](../CnLaw/Semantics/CriminalAppealWithdrawal.lean) 限唯一有效上诉、无抗诉、二审宣告裁判前。第 380 条规定判决十日、裁定五日，自接到文书次日起算。输入已核定的共同届满日和同一日历上的日序号，不处理异日届满、期限调整或第 385 条撤回抗诉。
+
+- 第 383 条第 1 至 3 款。以申请日分流，二审对事实认定、适用法律和量刑的综合结论由外部提供。未确定不等于确有错误。死刑立即执行被告人本人上诉且二审已开庭的特别限制优先，死缓不触发该限制。见 `duty`、`timely_iff`、`grant_iff`、`refusal_iff`、`pending_iff`。
+- 第 386 条。`effectiveDay` 要求期内已实际撤回，或期满后申请并经二审裁定准许且裁定书已送达上诉人。仅申请、跨期完成撤回而期内申请、记录倒序或不符上述路径均不推算。死刑及死缓另涉核准（参见第 423、424 条），不输出最终生效日。`none` 仅表示本模型不能确定。见 `withdrawal_iff`、`service_iff`、`missing_evidence`、`invalid_record_iff`、`refusal_blocks`、`never_early`、`last_day`、`judgment_examples`。

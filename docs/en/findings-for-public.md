@@ -1352,3 +1352,12 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## When does the original judgment take effect after a criminal appeal is withdrawn?
+
+Assume one valid appeal, no procuratorial protest, a common deadline and no separate approval requirement. Under Arts. 380, 383 and 386 of the [SPC Interpretation on the Criminal Procedure Law](https://www.court.gov.cn/zixun/xiangqing/286491.html) (Fa Shi [2021] No. 1, effective 1 March 2021), day 1 follows receipt of the written judgment. Assume the periods expire on day 10.
+
+- Withdrawal requested and completed on day 8 leaves the judgment effective from day 10. A request made before expiry on the last day must also be allowed.
+- The appellant applies on day 12. The appellate court finds the facts and application of law correct and the sentence appropriate. It grants withdrawal by ruling on day 14 and serves the written ruling on the appellant on day 16. The judgment takes effect on day 16. The ruling date alone is insufficient.
+
+After expiry, a definite error in the original judgment requires refusal and continued appellate proceedings. The same duty applies when a defendant sentenced to immediate execution appeals and seeks withdrawal after the appellate hearing opens but before pronouncement. The [Lean model](../../CnLaw/Semantics/CriminalAppealWithdrawal.lean) checks procedural boundaries without classifying a defect.

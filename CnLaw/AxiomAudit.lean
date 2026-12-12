@@ -3379,3 +3379,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Criminal Procedure Law Interpretation (2021), Arts. 383 and 386.
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.timely_iff
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.grant_iff
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.refusal_iff
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.pending_iff
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.withdrawal_iff
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.service_iff
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.missing_evidence
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.invalid_record_iff
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.last_day
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.refusal_blocks
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.never_early
+#print axioms CnLaw.Semantics.CriminalAppealWithdrawal.judgment_examples
