@@ -1220,3 +1220,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Must a court notify the legal aid agency for a defendant from a wealthy family?
+
+In an ordinary first-instance trial, the court must notify the agency for a 17-year-old defendant without retained counsel. Change only the age at trial to 18 and, absent other mandatory grounds, notice is discretionary under Legal Aid Law Art. 25(2) alone. Local rules or defense coverage pilots applicable at the time and place may still require notice. Criminal Procedure Law Arts. 35 and 278 and Legal Aid Law Arts. 24–25 distinguish general applications from official notification. This example checks a rule boundary and identifies no legislative defect. See `CriminalDefenseNotice` in this phase's legal mapping.

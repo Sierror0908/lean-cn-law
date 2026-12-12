@@ -3000,3 +3000,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Criminal defense notification and applications for legal aid.
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.aid_sources
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.duty_iff
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.each_ground
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.permission_iff
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.none_iff
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.notice_independent
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.retained_blocks
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.absent_iff
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.overlapping
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.application_iff
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.ordinary_age
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.review_boundary
+#print axioms CnLaw.Semantics.CriminalDefenseNotice.acceptance
