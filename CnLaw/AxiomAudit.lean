@@ -1869,6 +1869,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.monetary_relief_unknown
 
+-- SPC prepaid consumption interpretation, Article 14.
+#print axioms CnLaw.Semantics.PrepaidRefund.scope_iff
+#print axioms CnLaw.Semantics.PrepaidRefund.invalid_iff
+#print axioms CnLaw.Semantics.PrepaidRefund.swap_sources
+#print axioms CnLaw.Semantics.PrepaidRefund.later_first_receipt
+#print axioms CnLaw.Semantics.PrepaidRefund.valid_cases
+#print axioms CnLaw.Semantics.PrepaidRefund.statutory_iff
+#print axioms CnLaw.Semantics.PrepaidRefund.better_term
+#print axioms CnLaw.Semantics.PrepaidRefund.seventh_day
+#print axioms CnLaw.Semantics.PrepaidRefund.other_operator_before
+#print axioms CnLaw.Semantics.PrepaidRefund.eighth_day
+
 -- Consumer Rights Protection Law Art. 55(1), Regulations Art. 49 (phase 3).
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_floor
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_triple_lower_bound

@@ -307,3 +307,7 @@ Checked the full text of Article 44 against the Ministry of Justice database. Th
 ## Work injury insurance during secondment ([issue #590](https://github.com/lean-cn-law/lean-cn-law/issues/590))
 
 All four paragraphs of Article 43 of the Work Injury Insurance Regulations were checked and the excerpt digest pinned. The paragraph 3 model checks timing, accident injury and compensation arrangements separately, including negated and unresolved premises. This rule check adds no defect or amendment proposal.
+
+## Seven-day prepaid refunds ([issue #1178](https://github.com/lean-cn-law/lean-cn-law/issues/1178))
+
+Checked Articles 1, 14, 26 and 27 of SPC Fa Shi [2025] No. 4 for both sources of prior receipt at signing, the period from payment and more favourable terms. This rule check makes no defect finding.

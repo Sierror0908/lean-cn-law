@@ -1226,6 +1226,12 @@ The model and its 17 public theorems are in [`TortLiabilityBoundaries.lean`](../
 
 ---
 
+## Does taking the first class after signing defeat a seven-day refund claim?
+
+For a covered series of classes under [Article 14 of the prepaid consumption interpretation](https://www.court.gov.cn/zixun/xiangqing/459321.html), first receiving the same service after signing does not trigger the prior receipt exception. A claim for prepaid principal by the cutoff on day seven, counting from the day after payment, qualifies. If the consumer had already received the same service elsewhere when signing, the statutory seven-day rule alone gives no basis. Even then, an unconditional ten-day refund promise from payment covers day eight. Settlement is a separate question.
+
+---
+
 ## When the refund is due after notice on day seven
 
 Counting from the day after delivery, notice on day seven can be timely. After receiving accurate return information the consumer must promptly dispatch the goods. Receipt of the intact return starts the seller’s separate seven-day refund clock. The single-item cash example uses the amount actually paid. [Legal source](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [Interim Measures, Articles 10–13](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
