@@ -4686,3 +4686,218 @@ Corpus source: `corpus/civil_code_general.md` (Art. 196, lines 781-789; Art. 197
 | Art. 196-197 connection: the exemption is unaffected by a period agreement | `PrescriptionCase` | `art196_exempt_independent_of_period_agreement` |
 
 **Scope boundaries:** Not modeled: the case-by-case factual determination of infringement, obstruction, or danger; the registration effect and identification of real rights and registered movable rights; the amount and payment period of child support, maintenance, or family support; the specific content of the other statutes referenced by Art. 196(4); and the culpa in contrahendo or restitution consequences after an agreement is voided. This module does not repeat `CivilTimeLimits.lean`'s Arts. 188, 192, 195(1), or 199; the statutory period length is supplied using `CivilTimeLimits.lean`'s calendar convention (Art. 201 next-day start, closed interval), and this module only verifies the Art. 197 invalidity of agreements. Complementary to the same-batch `prescription-suspension-window` (Art. 194 suspension) and `prescription-special-start` (Arts. 190-191 commencement).
+
+---
+
+## Civil Code Limitation: Two Special Start Points (`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean`)
+
+Corpus sources: `corpus/civil_code_general.md` (Art. 188; Art. 190; Art. 191; Art. 201(1)). Positive rule verification (21 public theorems; complementary to `CivilTimeLimits.lean` (Art. 188 ordinary start; Arts. 200–204 end-day rules parameterized) and non-overlapping with the same-batch `prescription-suspension-window` (Art. 194) and `prescription-enum-lists` (Arts. 196–197)); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 190: start = the day the legal representation terminates; applies only if the act day is not later than the termination day; missing termination (`none`) leaves the period unstarted | `RepresentationClaim`, `representationStart`, `representationDeadline`, `representationDeadlineOf` | `art190_start_some_iff`, `art190_start_none_iff`, `art190_start_cliffs_concrete`, `art190_unstarted_none_iff` |
+| Art. 190: deadline determined solely by the termination day, never earlier than an act-day deadline | `representationDeadline`, `representationDeadlineOf` | `art190_deadline_determined_by_termination`, `art190_correct_anchor_not_earlier_than_harm` |
+| Art. 190 start-point difference: termination on day 50 vs. day 100 (deadlines 1145/1195), the same day-1150 request flips | `representationStatus`, `representationDeadlineOf` | `art190_termination_cliff_concrete`, `art190_harm_anchor_wrong_concrete` |
+| Art. 191: start = the eighteenth birthday; applies only if the assault preceded the birthday; an assault on or after it is inapplicable | `MinorAssaultClaim`, `minorAssaultStart`, `minorAssaultDeadline`, `minorAssaultDeadlineOf` | `art191_start_iff`, `art191_start_none_iff`, `art191_start_cliffs_concrete`, `art191_inapplicable_none_iff` |
+| Art. 191: deadline determined solely by the birthday, strictly later than an act-day deadline | `minorAssaultDeadlineOf` | `art191_deadline_determined_by_birthday`, `art191_correct_anchor_not_earlier_than_harm` |
+| Art. 191 three start states: reaching eighteen in the 99th/100th/101st month (days 2970/3000/3030), deadlines 4065/4095/4125 | `minorAssaultStart`, `minorAssaultStatus`, `minorAssaultDeadlineOf` | `art191_birthday_cliff_concrete`, `art191_harm_anchor_wrong_concrete` |
+| Period-length conservation (deadline − start ≡ 1095) and status consistency, `Option Nat` fallback | `threeYearDays`, `SpecialPeriodStatus`, `representationStatus`, `minorAssaultStatus`, `representationBarred`, `minorAssaultBarred` | `art190_window_length_conserved`, `art191_window_length_conserved`, `art190_status_consistency`, `art191_status_consistency`, `art190_unstarted_not_extinguished` |
+
+**Scope boundaries:** This module models only the two special start points of Arts. 190/191 and the three-year length (1095-day common-year approximation, commencing the next day under Art. 201(1), closed interval); Arts. 188, 192–195, 199 and the Arts. 200–204 end-day rules are modeled by `CivilTimeLimits.lean` and are not duplicated. Not modeled: fact-finding on the causes of termination of legal representation, fact-finding on sexual assault and the amount of damages, and the establishment or defences of the claims themselves; the three-year period is a 1095-day common-year approximation, with leap-year calendar computation and holiday deferral for individual cases remaining external determinations.
+
+---
+
+## Civil Code Period-End Corresponding-Day Rule & Statutory-Holiday Shift (`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean`)
+
+Corpus sources: `corpus/civil_code_general.md` (Art. 202 at line 807; Art. 203(1) at line 809; Art. 203(2) at line 811; quoted verbatim). **Article-number correction (third of three declarations)**: the fourth-batch menu and task prompt label this topic Civil Code 202/204 and describe the holiday-shift rule as Art. 204; verbatim checking shows that rule sits at Art. 203, while Art. 204 is the referring clause. Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 202: for periods computed by year or month, the corresponding day of the expiry month is the last day; lacking a corresponding day, the month-end is the last day | `Date`, `isLeapYear`, `daysInMonth`, `periodEndMonths`, `periodEndYears`, `periodEnd` | `art202_corresponding_day_cliff_concrete`, `art202_leap_day_cliff_concrete`, `art202_corresponding_day_iff`, `art202_no_clamp_when_corresponding_exists`, `art202_clamp_when_no_corresponding_day`, `art202_month_arithmetic`, `art202_years_months_combined` |
+| Art. 203(1): where the last day is a statutory holiday, the day after the holiday ends is the last day | `nextDate`, `isHolidayOf`, `adjustLastDay`, `periodLastDay` | `art203_holiday_shift_cliff_concrete`, `art203_holiday_shift_iff`, `art203_no_holiday_no_shift`, `art202_203_pipeline_cliff_concrete` |
+| Arts. 202 + 203 pipeline consistency (no shift off-holiday / shift to day after holiday end, one of the two) | `periodLastDay`, `periodEnd`, `adjustLastDay` | `art202_203_consistency`, `art202_203_pipeline_no_holiday`, `art202_203_pipeline_holiday` |
+| Art. 203(2): cutoff 24:00, or close of business where business hours exist (`Option Nat` minutes) | `deadlineMinute` | `art203_cutoff_none_midnight`, `art203_cutoff_some_business`, `art203_cutoff_within_day` |
+
+**Scope boundaries:** The module does not model Art. 200 units (hours), Art. 201 next-day start counting, or Art. 204's referring clause (law or party agreement prevails), which is a rule-of-application clause rather than a calendar computation; it does not determine the statutory-holiday calendar (State Council holiday notices, adjusted working days) or the concrete close-of-business time, both supplied by the caller as a `Date → Bool` predicate and an `Option Nat` parameter; and it does not model the intraday clock comparison at 24:00 (`CivilTimeLimits.afterClosing` already parameterizes it). **Complementarity (boundary declaration):** `CivilTimeLimits.lean` parameterizes the Art. 200–204 calendar as a `Calendar := Nat → Duration → Option Nat` input, and this module is the concrete implementation of that abstract interface for Arts. 202/203; it is complementary to `DivorceRegistration.lean` (Arts. 1076–1078, consuming the Art. 203 shift as a `coolingHolidayExtension` parameter) and `LegacyAcceptance.lean` (Arts. 201/203, consuming it as a `ClosingCalendar` parameter) — those modules treat the end-day adjustment as an external parameter while this module supplies its concrete calendar implementation.
+
+---
+
+## Civil Code Lessee Right of First Refusal, Auction Notice, and Damages Separation (`CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 726-728, lines 951-957; quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 726(1): house-lease preemption eligibility and exclusions for co-owner preemption and sale to close relatives | `SaleNoticeCase`, `hasPreemptionRight` | `art726_preemption_iff`, `art726_coowner_excludes_preemption`, `art726_close_relative_excludes_preemption`, `art726_non_house_excludes_preemption` |
+| Art. 726(2): 15-day closed reply period (Art. 201(1) next-day start), `none` notice/reply branches, and exercise-vs-waiver partition | `replyWindowDays`, `withinReplyWindow`, `deemedWaivedBySilence`, `canExercisePreemption` | `art726_no_notice_never_waived`, `art726_no_reply_after_notice_waived`, `art726_reply_window_iff`, `art726_notified_exercise_waiver_partition`, `art726_fifteen_day_window_concrete` |
+| Art. 727: five-day advance auction notice, `none` notice branch, and non-attendance deemed waiver | `auctionNoticeMinDays`, `AuctionNoticeCase`, `auctionNoticeTimely`, `auctionDeemedWaived` | `art727_no_notice_untimely`, `art727_timely_notice_iff`, `art727_unattended_timely_waived`, `art727_attended_never_waived`, `art727_five_day_auction_concrete` |
+| Art. 728: damages claim for non-notice or obstruction and invariance of third-party sale contract validity | `InfringementCase`, `canClaimDamages`, `thirdPartySaleEffective` | `art728_damages_iff`, `art728_third_party_sale_validity_invariant`, `art728_infringement_concrete` |
+
+**Scope boundaries:** Not modeled: factual determination of a reasonable advance notice period, holistic assessment of equivalent terms, kinship verification for close relatives, case-specific forms of other obstruction, quantification of damages, and Art. 203 holiday end-day adjustments (case-specific end-day adjustments must be verified separately). Non-overlapping and complementary to `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean` (Arts. 705, 707, 716-718) and `CnLaw/Semantics/CivilCommercial/Property/CoOwnershipPreemption.lean` (Art. 305).
+
+---
+
+## Civil Code Rent Arrears Demand, Reasonable Grace Period, and Lease Termination (`CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Art. 722, line 935; quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 722: rent payment conservation, timely full payment, and unpaid (`none`) / delayed default | `RentArrearsCase`, `arrearsFen`, `hasRentDefault` | `art722_rent_payment_conserved`, `art722_full_timely_payment_no_default`, `art722_unpaid_none_is_default` |
+| Art. 722 clause 1: just-cause defense blocking demand and termination, and demand-first prerequisite invariant | `canDemandPayment`, `RentArrearsCase.hasJustCause` | `art722_just_cause_blocks_demand`, `art722_just_cause_blocks_termination`, `art722_termination_implies_demand` |
+| Art. 722 clause 2: mandatory demand and positive grace period, `none` branches, closed cure period, and cure-vs-termination partition | `withinGracePeriod`, `curedWithinGrace`, `canTerminateLease` | `art722_no_demand_blocks_termination`, `art722_no_grace_blocks_termination`, `art722_zero_grace_blocks_termination`, `art722_grace_window_iff`, `art722_cured_in_grace_blocks_termination`, `art722_unpaid_after_demand_allows_termination`, `art722_post_demand_partition` |
+| Art. 722 concrete examples: 15-day grace period boundaries, `none` non-payment, just cause, and absent demand | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` |
+
+**Scope boundaries:** Not modeled: substantive assessment of just cause (such as simultaneous performance defense, rent reduction grounds, or force majeure), discretionary determination of reasonable grace duration, and Art. 203 holiday end-day adjustments (case-specific end-day adjustments must be verified separately). Non-overlapping and complementary to `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean` (Arts. 705, 707, 716-718) and `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean` (Arts. 563-566).
+
+---
+
+## Civil Code Loan Contract Formation and Three-Tier Interest Structure (`CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 679-680, lines 791-797; quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 679: natural-person loan formation upon disbursement (`none` unfunded/unagreed branches and non-natural contrast) | `LoanPartyType`, `LoanFormationCase`, `formationDay`, `isFormed` | `art679_natural_unfunded_not_formed`, `art679_natural_formed_at_disbursement`, `art679_natural_no_agreement_not_formed`, `art679_non_natural_formed_at_agreement`, `art679_formation_concrete` |
+| Art. 680(1): anti-usury compliance, `none` cap branch, and universal rate-split conservation | `rateCompliant`, `cappedRateBps`, `excessRateBps` | `art680_cap_none_unknown`, `art680_rate_compliant_iff`, `art680_usury_rejected`, `art680_rate_split_conserved` |
+| Art. 680(2)-(3): zero-interest rule for unstipulated loans, natural vs. non-natural bifurcation for unclear terms, supplemental agreement priority, and principal conservation | `InterestStipulation`, `InterestOutcome`, `resolveInterest`, `repaymentUnderOutcome` | `art680_none_agreed_always_zero`, `art680_unclear_natural_zero`, `art680_unclear_non_natural_external`, `art680_supplement_overrides_unclear`, `art680_zero_interest_repayment_conserved`, `art680_interest_structure_concrete` |
+
+**Scope boundaries:** Not modeled: specific statutory or regulatory interest-rate cap schedules for financial institutions, case-by-case valuation of trading practices, customs, or market interest rates, validity review of supplemental agreements, and factual determination of disbursement methods. Complementary and non-overlapping with `CnLaw/Semantics/CivilCommercial/Contracts/PrivateLending.lean` (SPC Private Lending Interpretation 4x LPR cap, pre-deducted interest, and compound interest rules).
+
+---
+
+## Civil Code Mandate Contract Termination at Will and Damages Scope (`CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Art. 933, line 1569; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 933 (first sentence): termination at will by principal or agent and party symmetry | `MandateParty`, `canTerminateAtWill`, `totalDamagesFen` | `art933_both_parties_can_terminate_at_will`, `art933_party_symmetry` |
+| Art. 933 (exemption clause): non-attributable cause exempts all compensation | `MandateTerminationCase.nonAttributableCause`, `directLossCompensable`, `expectationProfitCompensable` | `art933_non_attributable_exempts_all` |
+| Art. 933 (gratuitous mandate): improper-timing condition, direct loss only, never expectation profit | `MandateKind.gratuitous`, `MandateTerminationCase.improperTiming` | `art933_gratuitous_proper_timing_no_damages`, `art933_gratuitous_improper_timing_direct_only`, `art933_gratuitous_never_pays_expectation`, `art933_gratuitous_timing_concrete` |
+| Art. 933 (paid mandate): attributable termination compensates direct loss and expectation profit regardless of timing | `MandateKind.paid` | `art933_paid_compensates_direct_and_expectation`, `art933_paid_independent_of_improper_timing`, `art933_paid_vs_gratuitous_concrete` |
+| Missing-loss `Option Nat` `none` branches | `directLossFen`, `expectationProfitFen` | `art933_none_direct_loss_zero`, `art933_none_expectation_paid_direct_only`, `art933_both_none_zero_damages` |
+| Loss allocation conservation and paid vs. gratuitous comparison invariants | `uncompensatedLossFen`, `totalClaimedLossFen` | `art933_loss_allocation_conserved`, `art933_paid_ge_gratuitous`, `art933_paid_vs_gratuitous_gap` |
+
+**Scope boundaries:** Not modeled: factual determination of non-attributable causes, case-by-case assessment of improper timing in gratuitous mandates, evidentiary quantification of direct loss and expectation profit, foreseeability caps (Art. 584), mitigation duties (Art. 591), and judicial limitations on arbitrary termination in commercial mandates. Complementary to `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean` (Arts. 562-566).
+
+---
+
+## Civil Code Co-Owner Termination of Property Management and Handover Duty (`CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Art. 946, lines 1613-1615; Art. 949, lines 1625-1627) and `corpus/civil_code_general.md` (Art. 201(1)), quoted verbatim. Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 946(1): statutory 60-day default and contractual override (`Option Nat`) | `statutoryNoticeDays`, `effectiveNoticeDays` | `art946_default_notice_days_none`, `art946_contractual_notice_days_override` |
+| Art. 946(1), Art. 201(1): statutory joint decision, written notice, next-day counting biconditional, and concrete examples | `noticePeriodSatisfied`, `canTerminateProperly` | `art946_no_written_notice_fails`, `art946_without_joint_decision_fails`, `art946_termination_iff`, `art946_sixty_day_notice_concrete`, `art946_contractual_override_concrete` |
+| Art. 946(2): owner compensation, non-attributable exemption, `none` loss branch, and conservation | `ownerCompensationDueFen`, `providerSelfBorneLossFen` | `art946_non_attributable_exempts_owners`, `art946_attributable_owners_compensate`, `art946_none_provider_loss_zero`, `art946_provider_loss_conserved` |
+| Art. 949(2): handover breach barring post-termination fees, triggering owner damages, and fee conservation | `postTerminationFeeAllowedFen`, `forfeitedPostTerminationFeeFen`, `providerBreachDamagesFen` | `art949_breach_bars_post_termination_fee`, `art949_breach_triggers_owner_damages`, `art949_compliant_handover_no_breach_damages`, `art949_post_fee_conserved`, `art946_949_compensation_and_handover_concrete` |
+
+**Scope boundaries:** Does not duplicate Art. 278 quorum and ballot verification in `CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean` and `CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean`, which supply `statutoryJointDecision`. Statutory holiday end-day adjustments (Art. 203) must be verified separately alongside `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean`. Does not model factual findings on attributability or reasonable exit deadlines, Art. 950 interim service fee rates, or accounting for prepaid fee refunds under Property Service Judicial Interpretation Art. 3.
+
+---
+
+## Civil Code Brokerage Bypass Remuneration Obligation (`CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Art. 965, line 1677; Art. 963(1), line 1671; quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 965: four cumulative elements biconditional, trading opportunity or intermediary service sufficiency, and dichotomy | `BrokerContribution`, `usedBrokerContribution`, `jumpClauseTriggered` | `art965_trigger_iff`, `art965_trading_opportunity_suffices`, `art965_intermediary_service_suffices`, `art965_trigger_exhaustive` |
+| Art. 965: per-element omission leaves duty untriggered and payable remuneration `none` | `BrokerJumpCase`, `payableRemunerationFen` | `art965_no_accepted_service_not_triggered`, `art965_neither_contribution_not_triggered`, `art965_no_bypass_not_triggered`, `art965_no_direct_contract_not_triggered`, `art965_not_triggered_payable_none`, `art965_elements_concrete` |
+| Art. 965 & Art. 963(1): agreed fee priority, reasonable fee fallback, both-`none` preservation, and conservation | `baseRemunerationFen`, `unpaidClaimedFeeFen` | `art965_agreed_fee_takes_precedence`, `art965_fallback_to_reasonable_fee_when_agreed_none`, `art965_both_fees_none_returns_none`, `art965_remuneration_allocation_conserved`, `art965_fee_resolution_concrete` |
+
+**Scope boundaries:** Not modeled: factual exclusivity or public availability of trading opportunities, causation across multiple competing brokers offering the same listing, disguised contracting through relatives or affiliates, labor-based valuation of reasonable remuneration under Art. 963(1), liquidated damages adjustment, or Art. 964 necessary-expense claims.
+
+---
+
+## Civil Code Concealed Major Illness Marriage Annulment and One-Year Period (`CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean`)
+
+Corpus sources: `corpus/civil_code_family.md` (Art. 1053, lines 67-69) and `corpus/civil_code_general.md` (Art. 201(1), line 803), quoted verbatim. Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1053(1): biconditional and exclusions for annulment ground (major illness + non-disclosure before registration) | `ConcealedIllnessCase`, `hasAnnulmentGround`, `canAnnulMarriage` | `art1053_ground_iff`, `art1053_no_illness_no_ground`, `art1053_disclosed_no_ground` |
+| Art. 1053(2): explicit `none` branches for absent knowledge day or request day (`Option Nat`) | `isTimelyRequest`, `evaluateAnnulment`, `AnnulmentStatus` | `art1053_knowDay_none_not_started`, `art1053_requestDay_none_not_requested` |
+| Art. 1053(2) & Art. 201(1): day of knowledge excluded, next-day start, day 365 included, day 366 expired (365-day flat-year arithmetic approximation) | `oneYearDays`, `withinOneYearWindow` | `art1053_art201_know_day_excluded`, `art1053_art201_next_day_included`, `art1053_last_day_included`, `art1053_after_expiry_excluded` |
+| Span conservation, exhaustive temporal trichotomy, and state-machine consistency invariants | `withinOneYearWindow`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_window_span_conserved`, `art1053_temporal_partition_conserved`, `art1053_status_valid_iff_can_annul`, `art1053_status_expired_iff` |
+| Concrete `decide` examples across start/expiry boundaries and `none`/ground cases | `ConcealedIllnessCase`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_start_and_end_concrete`, `art1053_ground_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: medical classification of major illness, factual determination of constructive knowledge, burden of proof for pre-registration disclosure, holiday end-day extension (Art. 203) or leap-year calendar adjustments, Art. 1052 coercion annulment, or Art. 1054 property, damages, and child-custody consequences of annulment. Complementary to `CivilTimeLimits.lean` (general Arts. 152, 199), `MarriageInvalidity.lean` (Arts. 1047, 1051), and `DivorceCoolingOff.lean` / `DivorceRegistration.lean` / `DivorceLitigation.lean` (Arts. 1076-1082).
+
+---
+
+## Civil Code Post-Divorce Child Custody Age-Tier Principles (`CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1084, lines 211-215, all three paragraphs quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1084(1)-(2): invariance of parent-child relationship and upbringing/education/protection rights and duties | `CustodyCase`, `CustodyHolder`, `parentChildRelationPersists`, `bothParentsRetainDuties` | `art1084_relation_invariant_under_divorce_and_custodian` |
+| Art. 1084(3): conservation and biconditionals of the three statutory age tiers (`< 2`, `2..7`, `≥ 8`) | `infantAgeLimit`, `wishRespectAgeLimit`, `AgeTier`, `classifyAgeTier`, `tierIndicatorSum` | `art1084_age_tier_partition_conserved`, `art1084_under_two_iff`, `art1084_two_to_seven_iff`, `art1084_eight_or_older_iff` |
+| Explicit `none` branch when child's age is unknown (`Option Nat`) | `resolveCustodyRule`, `CustodyRule` | `art1084_age_none_unknown` |
+| Art. 1084(3) element biconditionals, disjointness, and combined custody rule resolution | `isMotherDirectPrinciple`, `requiresCourtBestInterest`, `mustRespectChildWish`, `resolveCustodyRule` | `art1084_mother_principle_iff`, `art1084_court_best_interest_iff`, `art1084_respect_wish_iff`, `art1084_mother_principle_and_wish_disjoint`, `art1084_resolve_under_two`, `art1084_resolve_two_to_seven_no_agreement`, `art1084_resolve_eight_or_older_no_agreement` |
+| Concrete `decide` examples at ages 1 vs 2, 7 vs 8, and `none` | `CustodyCase`, `classifyAgeTier`, `resolveCustodyRule` | `art1084_age_one_vs_two_concrete`, `art1084_age_seven_vs_eight_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: statutory exceptions where the mother is unsuitable for direct custody (e.g., Family Interpretation I Art. 44), case-by-case weighing of each parent's circumstances under the best-interest principle, evidentiary procedures for ascertaining the child's true wishes, Art. 1085 child support amounts, and Art. 1086 visitation rights. Complementary to `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, and `DivorceLitigation.lean` (Arts. 1076-1082).
+
+---
+
+## Civil Code Family Interpretation (I): Parental Home-Purchase Contribution Attribution (`CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean`)
+
+Corpus source: `corpus/civil_code_family_interp1.md` (Art. 29, lines 113 and 115) and `corpus/civil_code_family.md` (Arts. 1062(1)(4) and 1063(3), lines 97, 105, 111, and 117; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 29(1): pre-marriage personal gift default, explicit gift-to-both exception, and independence from post-marriage fields | `ParentalContributionCase`, `classifyContribution`, `personalOf` | `art29_pre_marriage_default_personal`, `art29_pre_marriage_explicit_both_joint`, `art29_pre_marriage_ignores_post_agreement` |
+| Art. 29(2) clause 1: post-marriage clear agreement governs attribution | `PostMarriageAgreement`, `classifyContribution` | `art29_post_marriage_clear_agreement_personal`, `art29_post_marriage_clear_agreement_joint`, `art29_post_marriage_clear_agreement_other`, `art29_post_marriage_clear_agreement_overrides_default` |
+| Art. 29(2) clause 2 with Civil Code Arts. 1062(1)(4) & 1063(3): no/unclear agreement defaults to joint property unless gift contract specifies one spouse | `giftContractExclusiveToOne`, `classifyContribution` | `art29_post_marriage_no_or_unclear_agreement_default_joint`, `art29_post_marriage_no_or_unclear_agreement_art1063_3_personal`, `art29_attribution_exhaustive` |
+| Share conservation in fen, `none` isolation, and concrete examples | `allocatedSharesFen`, `contributionFen` | `art29_allocated_shares_conserved`, `art29_contribution_none_returns_none`, `art29_personal_share_full_amount`, `art29_joint_share_even_exact_half`, `art29_pre_marriage_two_states_concrete`, `art29_post_marriage_agreement_and_default_concrete` |
+
+**Scope boundaries:** Not modeled: evidentiary determination of whether parents explicitly expressed a gift to both spouses or whether an agreement is clear; validity of the gift contract; loan-versus-gift characterization disputes; real-property title registration disputes; and discretionary divorce-stage compensation under Family Interpretation (II) (Fa Shi [2025] No. 1) Art. 8. Complementary to `CnLaw/Semantics/CivilCommercial/Family/SpousalProperty.lean`, which explicitly excludes parental home-purchase contributions.
+
+---
+
+## Civil Code Family Interpretation (I): Pre-Marriage Mortgage Joint-Repayment Compensation (`CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean`)
+
+Corpus source: `corpus/civil_code_family_interp1.md` (Art. 78, lines 293 and 295) and `corpus/civil_code_family.md` (Art. 1087(1), line 227; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 78(1): four statutory prerequisites, inapplicability on missing element, and agreement priority | `MortgageCase`, `meetsArt78Prerequisites`, `divorceOutcome` | `art78_prerequisites_iff`, `art78_missing_prerequisite_not_applicable`, `art78_agreement_first` |
+| Art. 78(2): no-agreement award to registered spouse, personal debt for remaining loan, and trichotomy | `DivorcePropertyOutcome`, `divorceOutcome`, `personalDebtOptionFen` | `art78_no_agreement_to_registered_party`, `art78_outcome_exhaustive`, `art78_agreement_or_inapplicable_no_court_comp` |
+| Art. 78(2) equal-division compensation: conservation, exact 2x bounds, even-fen equality, and monotonicity | `equalCompensationFen`, `registeredRetainedShareFen`, `compensationOptionFen`, `retainedShareOptionFen` | `art78_compensation_retained_conserved`, `art78_compensation_double_bounds`, `art78_compensation_even_exact_double`, `art78_compensation_monotone`, `art78_option_conservation` |
+| `Option Nat` unknown-amount isolation and concrete examples | `remainingLoanFen`, `jointRepayFen`, `appreciationFen` | `art78_joint_repay_none_no_comp`, `art78_appreciation_none_no_comp`, `art78_remaining_loan_none_no_debt`, `art78_compensation_and_debt_concrete`, `art78_prerequisites_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: real-estate market appraisal and appreciation-rate calculation methods; bank principal-and-interest ledger reconciliation; evidentiary tracing of pre-marriage down-payment funds; and case-by-case equitable deviation from equal division under Civil Code Art. 1087(1).
+
+---
+
+## Civil Code Family Interpretation (I): Child-Support Income Ratio Standards (`CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean`)
+
+Corpus source: `corpus/civil_code_family_interp1.md` (Art. 49, lines 177, 179, 181, and 183; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 49(2): single-child 20%-30% and multi-child <=50% biconditionals, inclusion, exact endpoints, and excess rules | `withinSingleChildRange`, `withinMultiChildCap` | `art49_single_child_range_iff`, `art49_multi_child_cap_iff`, `art49_single_child_within_multi_cap`, `art49_single_child_exact_endpoints`, `art49_multi_child_exact_cap`, `art49_single_child_above_30_exceeds`, `art49_multi_child_above_50_exceeds` |
+| Monthly income conservation and payer-retention floor within the 50% cap | `retainedIncomeFen` | `art49_income_split_conserved`, `art49_payer_retains_at_least_half` |
+| Art. 49(3)-(4): non-fixed income ratio parity and special-circumstance adjustment | `IncomeBasis`, `evalChildSupport` | `art49_nonfixed_same_ratio_as_fixed`, `art49_special_circumstance_allows_adjustment` |
+| Zero-child, `Option Nat` isolation, and 1-fen-precision concrete examples | `ChildSupportCase`, `SupportRatioVerdict` | `art49_zero_children_not_applicable`, `art49_income_none_undetermined`, `art49_proposed_none_undetermined`, `art49_single_child_boundaries_concrete`, `art49_multi_child_nonfixed_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: judicial weighting of the child's actual needs, parents' financial capacity, and local living standards under Art. 49(1); factual determination of special circumstances under Art. 49(4); evidentiary calculation of annual or industry-average income; and payment methods, property offset, or payment duration under Arts. 50-53.
+
+---
+
+## Civil Code Divorce Damages Statutory Grounds and No-Fault Prerequisite (`CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1091, lines 237-247, quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1091(1)-(5): five enumerated statutory fault grounds, mutual exclusivity, and established/unestablished count conservation | `FaultGround`, `groundItemNumber`, `allFaultGrounds`, `FaultGroundsProfile`, `establishedGroundCount`, `unestablishedGroundCount`, `hasAnyStatutoryGround` | `art1091_five_grounds_conserved`, `art1091_ground_item_injective`, `art1091_ground_partition_conserved`, `art1091_has_ground_iff_count_pos` |
+| Art. 1091: single-ground sufficiency, no-ground bar, divorce causation requirement, and claimant no-fault prerequisite | `DivorceDamagesCase`, `isNoFaultClaimant`, `canClaimDivorceDamages`, `noFaultProfile`, `singleGroundProfile` | `art1091_no_ground_bars_claim`, `art1091_each_single_ground_sufficient`, `art1091_divorce_causation_required`, `art1091_claimant_fault_bars_claim`, `art1091_claim_right_iff`, `art1091_claim_exhaustive` |
+| Art. 1091: recoverable claim ceiling (`Option Nat` in fen) with explicit `none`-branch preservation | `recoverableClaimCeilingFen` | `art1091_unspecified_amount_preserved_none`, `art1091_barred_claim_yields_none`, `art1091_valid_claim_preserves_amount` |
+| Art. 1091: concrete `decide` examples covering all five grounds, causation, mutual fault, and `none` amount | `canClaimDivorceDamages`, `recoverableClaimCeilingFen` | `art1091_five_grounds_and_none_concrete`, `art1091_causation_and_nofault_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination and evidentiary standards for bigamy, cohabitation, domestic violence, maltreatment/abandonment, or other major fault; discretionary quantification of material and moral damages; post-registration filing deadlines; and interaction with housework compensation (Art. 1088) or divorce economic aid (Art. 1090). Non-overlapping and complementary to `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, `DivorceLitigation.lean`, `SpousalProperty.lean`, `SpousalJointDebt.lean`, and sibling topic `HiddenCommonPropertyPenalty` (Art. 1092).

@@ -4710,3 +4710,218 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 196 条与第 197 条衔接：豁免定性不因期间约定而改变 | `PrescriptionCase` | `art196_exempt_independent_of_period_agreement` |
 
 **建模边界：**本模块不建模侵害、妨碍、危险是否存在的个案事实认定，不动产物权与登记的动产物权的登记效力与权利认定，抚养费/赡养费/扶养费的数额与给付期间，第（四）项「依法」所指其他法律规范的具体内容，以及约定无效后的缔约过失或返还后果。本模块不重复 `CivilTimeLimits.lean` 已建模的第 188、192、195(1)、199 条；法定期间长度以 `CivilTimeLimits.lean` 的日历口径（第 201 条次日起算、闭区间）输入，本模块仅就第 197 条约定无效作衔接核验。与同批 `prescription-suspension-window`（第 194 条中止）、`prescription-special-start`（第 190–191 条起算）分工互补。
+
+---
+
+## 《民法典》诉讼时效的两个特殊起算点（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSpecialStart.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 188 条、第 190 条、第 191 条、第 201 条第 1 款）。本专题为现行规则正面实现核验（21 条公开定理，与 `CivilTimeLimits.lean`（第 188 条普通起算、第 200–204 条末日规则参数化）互补，与同批 `prescription-suspension-window`（第 194 条）、`prescription-enum-lists`（第 196–197 条）不重叠），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 190 条：起算日 = 法定代理终止之日；行为日不晚于终止日方适用，终止日缺失（`none`）时期间不起算 | `RepresentationClaim`, `representationStart`, `representationDeadline`, `representationDeadlineOf` | `art190_start_some_iff`, `art190_start_none_iff`, `art190_start_cliffs_concrete`, `art190_unstarted_none_iff` |
+| 第 190 条：届满日仅由终止日决定，不早于以行为日起算的届满日 | `representationDeadline`, `representationDeadlineOf` | `art190_deadline_determined_by_termination`, `art190_correct_anchor_not_earlier_than_harm` |
+| 第 190 条起算时点差异：终止第 50 日与第 100 日（届满第 1145/1195 日），同一请求日第 1150 日存续与否相反 | `representationStatus`, `representationDeadlineOf` | `art190_termination_cliff_concrete`, `art190_harm_anchor_wrong_concrete` |
+| 第 191 条：起算日 = 年满十八周岁之日；行为日早于生日方适用，生日当天或之后不适用 | `MinorAssaultClaim`, `minorAssaultStart`, `minorAssaultDeadline`, `minorAssaultDeadlineOf` | `art191_start_iff`, `art191_start_none_iff`, `art191_start_cliffs_concrete`, `art191_inapplicable_none_iff` |
+| 第 191 条：届满日仅由生日决定，严格晚于以行为日起算的届满日 | `minorAssaultDeadlineOf` | `art191_deadline_determined_by_birthday`, `art191_correct_anchor_not_earlier_than_harm` |
+| 第 191 条起算三态：第 99/100/101 月满十八周岁（第 2970/3000/3030 日），届满第 4065/4095/4125 日 | `minorAssaultStart`, `minorAssaultStatus`, `minorAssaultDeadlineOf` | `art191_birthday_cliff_concrete`, `art191_harm_anchor_wrong_concrete` |
+| 期间长度守恒（届满日 − 起算日 ≡ 1095 日）与状态一致性、`Option Nat` 兜底 | `threeYearDays`, `SpecialPeriodStatus`, `representationStatus`, `minorAssaultStatus`, `representationBarred`, `minorAssaultBarred` | `art190_window_length_conserved`, `art191_window_length_conserved`, `art190_status_consistency`, `art191_status_consistency`, `art190_unstarted_not_extinguished` |
+
+**建模边界：**本模块仅建模第 190、191 条的两个特殊起算点与三年期间长度口径（`1095` 日平年整日近似，依第 201 条第 1 款次日起算、闭区间）；第 188 条普通起算、第 192–195 条、第 199 条与第 200–204 条末日规则由 `CivilTimeLimits.lean` 建模，本模块不重复。不建模法定代理终止事由的事实认定、性侵害事实认定与损害赔偿数额、请求权本身的成立与抗辩；三年按 `1095` 日平年整日近似，个案闰年日历核算与节假日顺延属外部核定。
+
+---
+
+## 《民法典》期间末日对应日规则与法定休假日顺延（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 202 条，第 807 行；第 203 条第 1 款，第 809 行；第 203 条第 2 款，第 811 行；全条逐字引用）。**条号更正（三处声明之三）**：第四批菜单与任务书将本主题标注为民法典 202/204，并把末日顺延规则描述为第 204 条；经逐字核对语料，该规则实际位于第 203 条，第 204 条为转致条款。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 202 条：按照年、月计算期间的，到期月的对应日为期间的最后一日；没有对应日的，月末日为期间的最后一日 | `Date`, `isLeapYear`, `daysInMonth`, `periodEndMonths`, `periodEndYears`, `periodEnd` | `art202_corresponding_day_cliff_concrete`, `art202_leap_day_cliff_concrete`, `art202_corresponding_day_iff`, `art202_no_clamp_when_corresponding_exists`, `art202_clamp_when_no_corresponding_day`, `art202_month_arithmetic`, `art202_years_months_combined` |
+| 第 203 条第 1 款：期间的最后一日是法定休假日的，以法定休假日结束的次日为期间的最后一日 | `nextDate`, `isHolidayOf`, `adjustLastDay`, `periodLastDay` | `art203_holiday_shift_cliff_concrete`, `art203_holiday_shift_iff`, `art203_no_holiday_no_shift`, `art202_203_pipeline_cliff_concrete` |
+| 第 202 条 + 第 203 条整链一致性（非休假日不调整 / 休假日顺延至结束次日，二者必居其一） | `periodLastDay`, `periodEnd`, `adjustLastDay` | `art202_203_consistency`, `art202_203_pipeline_no_holiday`, `art202_203_pipeline_holiday` |
+| 第 203 条第 2 款：期间的最后一日的截止时间为二十四时；有业务时间的，停止业务活动的时间为截止时间（`Option Nat` 分钟） | `deadlineMinute` | `art203_cutoff_none_midnight`, `art203_cutoff_some_business`, `art203_cutoff_within_day` |
+
+**建模边界：**本模块不建模第 200 条期间计量单位（小时）、第 201 条开始的当日不计入与次日起算、第 204 条“法律另有规定或者当事人另有约定的除外”的转致与约定优先（该条属法律适用条款，非日历计算规则）；不建模法定休假日的具体认定（国务院放假通知、调休与补班）与有业务时间的具体业务活动停止时点，二者分别以 `Date → Bool` 判定函数与 `Option Nat` 参数由调用方提供；不建模期间最后一日二十四时的时针比较（`CivilTimeLimits.afterClosing` 已参数化建模）。**互补关系（边界声明）**：`CivilTimeLimits.lean` 将第 200–204 条日历规则参数化为 `Calendar := Nat → Duration → Option Nat` 输入，本模块正是该抽象接口在第 202/203 条上的具体实现；与 `DivorceRegistration.lean`（第 1076–1078 条，以 `coolingHolidayExtension` 参数承载第 203 条顺延）、`LegacyAcceptance.lean`（第 201/203 条，以 `ClosingCalendar` 参数承载第 203 条顺延）分工互补——上述模块将末日调整作为外部参数消费，本模块提供其具体日历实现，条文与参数各司其职、互不重叠。
+
+---
+
+## 《民法典》房屋承租人优先购买权、拍卖五日前通知与侵害赔偿（`CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 726–728 条，第 951–957 行，全条逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 726 条第 1 款：租赁房屋优先购买权资格及按份共有人优先购买权、近亲属出售除外 | `SaleNoticeCase`, `hasPreemptionRight` | `art726_preemption_iff`, `art726_coowner_excludes_preemption`, `art726_close_relative_excludes_preemption`, `art726_non_house_excludes_preemption` |
+| 第 726 条第 2 款：十五日答复闭区间（第 201 条第 1 款次日起算）、未通知与未答复缺省分支、有效行使与视为放弃互斥穷尽 | `replyWindowDays`, `withinReplyWindow`, `deemedWaivedBySilence`, `canExercisePreemption` | `art726_no_notice_never_waived`, `art726_no_reply_after_notice_waived`, `art726_reply_window_iff`, `art726_notified_exercise_waiver_partition`, `art726_fifteen_day_window_concrete` |
+| 第 727 条：委托拍卖五日前通知、未通知分支及未参加拍卖视为放弃 | `auctionNoticeMinDays`, `AuctionNoticeCase`, `auctionNoticeTimely`, `auctionDeemedWaived` | `art727_no_notice_untimely`, `art727_timely_notice_iff`, `art727_unattended_timely_waived`, `art727_attended_never_waived`, `art727_five_day_auction_concrete` |
+| 第 728 条：未通知或其他妨害之赔偿请求权及第三人买卖合同效力不变性 | `InfringementCase`, `canClaimDamages`, `thirdPartySaleEffective` | `art728_damages_iff`, `art728_third_party_sale_validity_invariant`, `art728_infringement_concrete` |
+
+**建模边界：**本模块不建模“合理期限内通知”之合理性裁量、“同等条件”之价格与履行方式综合认定、近亲属范围之身份核定、其他妨害情形之个案事实认定、损害赔偿具体数额核算，以及第 203 条法定休假日顺延之个案日历调整（个案适用的末日调整须另行核定）。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean`（第 705、707、716–718 条）及 `CnLaw/Semantics/CivilCommercial/Property/CoOwnershipPreemption.lean`（第 305 条按份共有人优先购买权）条文不重叠、分工互补。
+
+---
+
+## 《民法典》承租人欠租催告、合理期限与解除权（`CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 722 条，第 935 行，全条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 722 条：租金数额守恒、足额按期支付与未支付（`none`）/迟延支付识别 | `RentArrearsCase`, `arrearsFen`, `hasRentDefault` | `art722_rent_payment_conserved`, `art722_full_timely_payment_no_default`, `art722_unpaid_none_is_default` |
+| 第 722 条前段：“无正当理由”要件对催告请求权与解除权的阻却 | `canDemandPayment`, `RentArrearsCase.hasJustCause` | `art722_just_cause_blocks_demand`, `art722_just_cause_blocks_termination`, `art722_termination_implies_demand` |
+| 第 722 条后段：催告与正数“合理期限”前置、`none` 缺省分支、补付闭区间及逾期解除互斥穷尽 | `withinGracePeriod`, `curedWithinGrace`, `canTerminateLease` | `art722_no_demand_blocks_termination`, `art722_no_grace_blocks_termination`, `art722_zero_grace_blocks_termination`, `art722_grace_window_iff`, `art722_cured_in_grace_blocks_termination`, `art722_unpaid_after_demand_allows_termination`, `art722_post_demand_partition` |
+| 第 722 条具体算例：15 日合理期限两侧、缺省未付、正当理由与未催告对照 | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` |
+
+**建模边界：**本模块不建模“无正当理由”之实体抗辩事由认定（如同时履行抗辩、减租事由或不可抗力），亦不建模“合理期限”具体日数之个案裁量标准及第 203 条法定休假日顺延之个案日历调整（个案适用的末日调整须另行核定）；上述裁量参数均显式外置。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean`（第 705、707、716–718 条）及 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean`（第 563–566 条合同解除一般规则）条文不重叠、分工互补。
+
+---
+
+## 《民法典》借款合同成立时点与利息三重结构（`CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 679–680 条，第 791–797 行，全条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 679 条：自然人之间借款合同自提供借款时成立（含未放款/未合意 `none` 分支与非自然人对照） | `LoanPartyType`, `LoanFormationCase`, `formationDay`, `isFormed` | `art679_natural_unfunded_not_formed`, `art679_natural_formed_at_disbursement`, `art679_natural_no_agreement_not_formed`, `art679_non_natural_formed_at_agreement`, `art679_formation_concrete` |
+| 第 680 条第 1 款：禁止高利放贷、外部上限 `none` 缺省分支与利率拆分守恒 | `rateCompliant`, `cappedRateBps`, `excessRateBps` | `art680_cap_none_unknown`, `art680_rate_compliant_iff`, `art680_usury_rejected`, `art680_rate_split_conserved` |
+| 第 680 条第 2、3 款：无约定一律无息、约定不明主客体分流、补充协议优先及无息本金守恒 | `InterestStipulation`, `InterestOutcome`, `resolveInterest`, `repaymentUnderOutcome` | `art680_none_agreed_always_zero`, `art680_unclear_natural_zero`, `art680_unclear_non_natural_external`, `art680_supplement_overrides_unclear`, `art680_zero_interest_repayment_conserved`, `art680_interest_structure_concrete` |
+
+**建模边界：**本模块不建模金融机构借款利率监管细则及国家有关规定具体上限之确定、交易方式/交易习惯/市场利率之个案估值核算、补充协议效力审查，以及借款交付方式（现金、转账、票据等）之事实认定。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/PrivateLending.lean`（民间借贷司法解释一年期 LPR 四倍上限、砍头息还原与复利双约束）层次互补、条文不重叠。
+
+---
+
+## 《民法典》委托合同任意解除权与损害赔偿范围（`CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 933 条，第 1569 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 933 条前段：委托人或受托人随时解除权与双方地位对称 | `MandateParty`, `canTerminateAtWill`, `totalDamagesFen` | `art933_both_parties_can_terminate_at_will`, `art933_party_symmetry` |
+| 第 933 条中段：不可归责于解除方的事由免除全部赔偿 | `MandateTerminationCase.nonAttributableCause`, `directLossCompensable`, `expectationProfitCompensable` | `art933_non_attributable_exempts_all` |
+| 第 933 条后段：无偿委托合同以解除时间不当为要件，仅赔偿直接损失、不赔履行利益 | `MandateKind.gratuitous`, `MandateTerminationCase.improperTiming` | `art933_gratuitous_proper_timing_no_damages`, `art933_gratuitous_improper_timing_direct_only`, `art933_gratuitous_never_pays_expectation`, `art933_gratuitous_timing_concrete` |
+| 第 933 条末段：有偿委托合同可归责解除赔偿直接损失与履行利益（不以解除时间不当为要件） | `MandateKind.paid` | `art933_paid_compensates_direct_and_expectation`, `art933_paid_independent_of_improper_timing`, `art933_paid_vs_gratuitous_concrete` |
+| 缺失损失分支（`Option Nat` 的 `none` 显式覆盖） | `directLossFen`, `expectationProfitFen` | `art933_none_direct_loss_zero`, `art933_none_expectation_paid_direct_only`, `art933_both_none_zero_damages` |
+| 损失分担守恒与有偿无偿比较不变量 | `uncompensatedLossFen`, `totalClaimedLossFen` | `art933_loss_allocation_conserved`, `art933_paid_ge_gratuitous`, `art933_paid_vs_gratuitous_gap` |
+
+**建模边界：**本模块不建模不可归责事由的个案事实认定、无偿委托解除时间是否不当的个案裁量、直接损失与履行利益的举证核算、第 584 条可预见性规则、第 591 条减损规则以及商事委托限制任意解除权的司法裁判路径。本模块与既有 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean`（第 562–566 条）分工互补。
+
+---
+
+## 《民法典》业主共同决定解聘物业服务人与退出移交（`CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 946 条，第 1613–1615 行；第 949 条，第 1625–1627 行）及 `corpus/civil_code_general.md`（第 201 条第 1 款，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 946 条第 1 款：法定默认 60 日与合同另有约定优先（`Option Nat`） | `statutoryNoticeDays`, `effectiveNoticeDays` | `art946_default_notice_days_none`, `art946_contractual_notice_days_override` |
+| 第 946 条第 1 款、第 201 条第 1 款：法定程序共同决定、书面通知与次日起算充要条件及两侧算例 | `noticePeriodSatisfied`, `canTerminateProperly` | `art946_no_written_notice_fails`, `art946_without_joint_decision_fails`, `art946_termination_iff`, `art946_sixty_day_notice_concrete`, `art946_contractual_override_concrete` |
+| 第 946 条第 2 款：解聘后损失赔偿、不可归责于业主免责与损失分担守恒 | `ownerCompensationDueFen`, `providerSelfBorneLossFen` | `art946_non_attributable_exempts_owners`, `art946_attributable_owners_compensate`, `art946_none_provider_loss_zero`, `art946_provider_loss_conserved` |
+| 第 949 条第 2 款：违反退出移交义务丧失终止后物业费请求权、触发业主损失赔偿与金额守恒 | `postTerminationFeeAllowedFen`, `forfeitedPostTerminationFeeFen`, `providerBreachDamagesFen` | `art949_breach_bars_post_termination_fee`, `art949_breach_triggers_owner_damages`, `art949_compliant_handover_no_breach_damages`, `art949_post_fee_conserved`, `art946_949_compensation_and_handover_concrete` |
+
+**建模边界：**本模块不重复 `CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean` 与 `CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean` 对第 278 条业主共同决定参与比例、同意比例与表决票的核验，而是将其结果作为 `statutoryJointDecision` 输入；期间末日遇法定休假日的顺延调整（第 203 条）须另行结合 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean` 核定；不建模不可归责事由与合理退出期限的个案事实认定、第 950 条接管前费率核算以及《物业服务司法解释》（法释〔2020〕17 号）第 3 条预收物业费退还账目清算。
+
+---
+
+## 《民法典》中介合同绕开中介人直接订立合同支付报酬（`CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 965 条，第 1677 行；第 963 条第 1 款，第 1671 行，逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 965 条：四项累积构成要件充要条件与交易机会/媒介服务择一满足 | `BrokerContribution`, `usedBrokerContribution`, `jumpClauseTriggered` | `art965_trigger_iff`, `art965_trading_opportunity_suffices`, `art965_intermediary_service_suffices`, `art965_trigger_exhaustive` |
+| 第 965 条：四项要件逐项缺失均不触发且应付报酬为 `none` | `BrokerJumpCase`, `payableRemunerationFen` | `art965_no_accepted_service_not_triggered`, `art965_neither_contribution_not_triggered`, `art965_no_bypass_not_triggered`, `art965_no_direct_contract_not_triggered`, `art965_not_triggered_payable_none`, `art965_elements_concrete` |
+| 第 965 条、第 963 条第 1 款：约定报酬优先、无约定时转合理报酬、双缺返 `none` 及分配守恒 | `baseRemunerationFen`, `unpaidClaimedFeeFen` | `art965_agreed_fee_takes_precedence`, `art965_fallback_to_reasonable_fee_when_agreed_none`, `art965_both_fees_none_returns_none`, `art965_remuneration_allocation_conserved`, `art965_fee_resolution_concrete` |
+
+**建模边界：**本模块不建模交易机会是否具独家性或可公开获取的事实认定、多家房产中介提供同一房源时的因果关系判断、借用近亲属或关联主体名义订立合同的实质主体认定、第 963 条第 1 款合理报酬的劳务估价，以及违约金酌减或第 964 条必要费用请求。
+
+---
+
+## 《民法典》隐瞒重大疾病可撤销婚姻与一年除斥期间（`CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1053 条，第 67–69 行）及 `corpus/civil_code_general.md`（第 201 条第 1 款，第 803 行），全条逐字引用。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1053 条第 1 款：一方患有重大疾病且婚前未如实告知的撤销事由充要条件及排除情形 | `ConcealedIllnessCase`, `hasAnnulmentGround`, `canAnnulMarriage` | `art1053_ground_iff`, `art1053_no_illness_no_ground`, `art1053_disclosed_no_ground` |
+| 第 1053 条第 2 款：知道之日或请求之日缺失（`Option Nat` 为 `none`）的未起算与未请求分支 | `isTimelyRequest`, `evaluateAnnulment`, `AnnulmentStatus` | `art1053_knowDay_none_not_started`, `art1053_requestDay_none_not_requested` |
+| 第 1053 条第 2 款、第 201 条第 1 款：知道当日不计入、次日起算、第 365 日有效与第 366 日届满消灭（平年整日算术近似 365 日） | `oneYearDays`, `withinOneYearWindow` | `art1053_art201_know_day_excluded`, `art1053_art201_next_day_included`, `art1053_last_day_included`, `art1053_after_expiry_excluded` |
+| 期间长度守恒、时点三分互斥穷尽与状态机一致性不变量 | `withinOneYearWindow`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_window_span_conserved`, `art1053_temporal_partition_conserved`, `art1053_status_valid_iff_can_annul`, `art1053_status_expired_iff` |
+| 起算与届满两侧及空值分支具体算例 | `ConcealedIllnessCase`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_start_and_end_concrete`, `art1053_ground_and_none_concrete` |
+
+**建模边界：**本模块不建模重大疾病的医学范围认定、是否属于应当知道的事实认定、婚前如实告知的举证责任、第 203 条法定节假日顺延与自然年闰年对应日核定（个案适用的末日调整须另行核定），亦不建模第 1052 条胁迫撤销及第 1054 条婚姻被撤销后的财产分割、损害赔偿与子女抚养后果。与 `CivilTimeLimits.lean`（一般第 152、199 条）、`MarriageInvalidity.lean`（第 1047、1051 条无效婚姻）及 `DivorceCoolingOff.lean` / `DivorceRegistration.lean` / `DivorceLitigation.lean`（第 1076–1082 条离婚规则）分工互补。
+
+---
+
+## 《民法典》离婚后子女抚养年龄分期原则（`CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1084 条，第 211–215 行，全条三款逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1084 条第 1、2 款：父母子女关系与抚养、教育、保护权义不因离婚或直接抚养方改变而消除 | `CustodyCase`, `CustodyHolder`, `parentChildRelationPersists`, `bothParentsRetainDuties` | `art1084_relation_invariant_under_divorce_and_custodian` |
+| 第 1084 条第 3 款：不满两周岁、二至七周岁、已满八周岁三段年龄分期守恒与充要条件 | `infantAgeLimit`, `wishRespectAgeLimit`, `AgeTier`, `classifyAgeTier`, `tierIndicatorSum` | `art1084_age_tier_partition_conserved`, `art1084_under_two_iff`, `art1084_two_to_seven_iff`, `art1084_eight_or_older_iff` |
+| 年龄未查明分支（`Option Nat` 为 `none`） | `resolveCustodyRule`, `CustodyRule` | `art1084_age_none_unknown` |
+| 第 1084 条第 3 款各要件充要条件、互斥关系与综合适用规则 | `isMotherDirectPrinciple`, `requiresCourtBestInterest`, `mustRespectChildWish`, `resolveCustodyRule` | `art1084_mother_principle_iff`, `art1084_court_best_interest_iff`, `art1084_respect_wish_iff`, `art1084_mother_principle_and_wish_disjoint`, `art1084_resolve_under_two`, `art1084_resolve_two_to_seven_no_agreement`, `art1084_resolve_eight_or_older_no_agreement` |
+| 两周岁（1 岁与 2 岁）及八周岁（7 岁与 8 岁）两侧与空值分支具体算例 | `CustodyCase`, `classifyAgeTier`, `resolveCustodyRule` | `art1084_age_one_vs_two_concrete`, `art1084_age_seven_vs_eight_and_none_concrete` |
+
+**建模边界：**本模块不建模母亲存在不宜直接抚养的例外情形（《婚姻家庭编解释（一）》第 44 条等）、双方的具体情况及最有利于未成年子女原则的综合裁量因素、子女真实意愿的查明方式，以及第 1085 条抚养费负担数额与第 1086 条探望权。与 `DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean`（第 1076–1082 条离婚程序与离婚请求权）分工互补。
+
+---
+
+## 《婚姻家庭编解释（一）》父母为子女购房出资归属与份额守恒（`CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean`）
+
+语料依据：`corpus/civil_code_family_interp1.md`（第 29 条，第 113、115 行），衔接 `corpus/civil_code_family.md`（第 1062 条第 1 款第 4 项、第 1063 条第 3 项，第 97、105、111、117 行，逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 29 条第 1 款：婚前父母出资个人赠与推定、明示赠与双方除外及独立适用 | `ParentalContributionCase`, `classifyContribution`, `personalOf` | `art29_pre_marriage_default_personal`, `art29_pre_marriage_explicit_both_joint`, `art29_pre_marriage_ignores_post_agreement` |
+| 第 29 条第 2 款前段：婚后父母出资有明确约定时依照约定处理 | `PostMarriageAgreement`, `classifyContribution` | `art29_post_marriage_clear_agreement_personal`, `art29_post_marriage_clear_agreement_joint`, `art29_post_marriage_clear_agreement_other`, `art29_post_marriage_clear_agreement_overrides_default` |
+| 第 29 条第 2 款后段衔接民法典第 1062(1)(4)、1063(3) 条：无约定或约定不明确时原则归共同所有，赠与合同确定只归一方的除外 | `giftContractExclusiveToOne`, `classifyContribution` | `art29_post_marriage_no_or_unclear_agreement_default_joint`, `art29_post_marriage_no_or_unclear_agreement_art1063_3_personal`, `art29_attribution_exhaustive` |
+| 出资分额守恒、未查明数额隔离与具体算例 | `allocatedSharesFen`, `contributionFen` | `art29_allocated_shares_conserved`, `art29_contribution_none_returns_none`, `art29_personal_share_full_amount`, `art29_joint_share_even_exact_half`, `art29_pre_marriage_two_states_concrete`, `art29_post_marriage_agreement_and_default_concrete` |
+
+**建模边界：**本模块不建模“明确表示赠与双方”或约定是否明确的个案证据认定、赠与合同效力审查、出资系借贷抑或赠与的性质争议、房屋不动产登记名义与所有权归属纠纷，以及《婚姻家庭编解释（二）》（法释〔2025〕1号）第 8 条离婚分割阶段的自由裁量补偿规则。与既有 `CnLaw/Semantics/CivilCommercial/Family/SpousalProperty.lean`（显式排除父母购房出资等特别情形）分工互补。
+
+---
+
+## 《婚姻家庭编解释（一）》婚前按揭婚后共同还贷补偿与分额守恒（`CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean`）
+
+语料依据：`corpus/civil_code_family_interp1.md`（第 78 条，第 293、295 行），衔接 `corpus/civil_code_family.md`（第 1087 条第 1 款，第 227 行，逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 78 条第 1 款：四项前置要件充要条件、要件缺失不适用与协议优先 | `MortgageCase`, `meetsArt78Prerequisites`, `divorceOutcome` | `art78_prerequisites_iff`, `art78_missing_prerequisite_not_applicable`, `art78_agreement_first` |
+| 第 78 条第 2 款：协议不成归登记一方、余贷归其个人债务及三态穷尽 | `DivorcePropertyOutcome`, `divorceOutcome`, `personalDebtOptionFen` | `art78_no_agreement_to_registered_party`, `art78_outcome_exhaustive`, `art78_agreement_or_inapplicable_no_court_comp` |
+| 第 78 条第 2 款均等基准补偿公式：守恒、精确二倍界、偶分精确平分与单调性 | `equalCompensationFen`, `registeredRetainedShareFen`, `compensationOptionFen`, `retainedShareOptionFen` | `art78_compensation_retained_conserved`, `art78_compensation_double_bounds`, `art78_compensation_even_exact_double`, `art78_compensation_monotone`, `art78_option_conservation` |
+| `Option Nat` 未查明数额隔离与具体算例 | `remainingLoanFen`, `jointRepayFen`, `appreciationFen` | `art78_joint_repay_none_no_comp`, `art78_appreciation_none_no_comp`, `art78_remaining_loan_none_no_debt`, `art78_compensation_and_debt_concrete`, `art78_prerequisites_and_none_concrete` |
+
+**建模边界：**本模块不建模不动产市场评估价与相对应增值率的个案测算方法、银行贷款本息明细对账、婚前首付款资金来源的证据认定，以及《民法典》第 1087 条第 1 款“照顾子女、女方和无过错方权益的原则”在个案中的偏离均等比例裁量。
+
+---
+
+## 《婚姻家庭编解释（一）》子女抚养费比例标准与月收入守恒（`CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean`）
+
+语料依据：`corpus/civil_code_family_interp1.md`（第 49 条，第 177、179、181、183 行，全条逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 49 条第 2 款：单子女 20%–30% 与多子女不超过 50% 比例充要条件、包含关系及整元精确端点 | `withinSingleChildRange`, `withinMultiChildCap` | `art49_single_child_range_iff`, `art49_multi_child_cap_iff`, `art49_single_child_within_multi_cap`, `art49_single_child_exact_endpoints`, `art49_multi_child_exact_cap`, `art49_single_child_above_30_exceeds`, `art49_multi_child_above_50_exceeds` |
+| 50% 上限内月收入分配守恒与给付方自留收入底线 | `retainedIncomeFen` | `art49_income_split_conserved`, `art49_payer_retains_at_least_half` |
+| 第 49 条第 3、4 款：无固定收入参照同等比例、特殊情况允许适当调整 | `IncomeBasis`, `evalChildSupport` | `art49_nonfixed_same_ratio_as_fixed`, `art49_special_circumstance_allows_adjustment` |
+| 零子女、`Option Nat` 未查明数额隔离与两侧各差 1 分具体算例 | `ChildSupportCase`, `SupportRatioVerdict` | `art49_zero_children_not_applicable`, `art49_income_none_undetermined`, `art49_proposed_none_undetermined`, `art49_single_child_boundaries_concrete`, `art49_multi_child_nonfixed_and_none_concrete` |
+
+**建模边界：**本模块不建模第 49 条第 1 款“子女的实际需要、父母双方的负担能力和当地的实际生活水平”的综合酌定权重、第 49 条第 4 款“有特殊情况”的个案事实认定、当年总收入或同行业平均收入的证据采集与折算方法，以及第 50–53 条的给付方式、财物折抵与给付期限。
+
+---
+
+## 《民法典》离婚损害赔偿五项法定情形与无过错方要件（`CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第一千零九十一条，第 237–247 行，全条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1091 条第（一）至（五）项：五项法定过错情形编号、互斥性与成立/未成立计数守恒 | `FaultGround`, `groundItemNumber`, `allFaultGrounds`, `FaultGroundsProfile`, `establishedGroundCount`, `unestablishedGroundCount`, `hasAnyStatutoryGround` | `art1091_five_grounds_conserved`, `art1091_ground_item_injective`, `art1091_ground_partition_conserved`, `art1091_has_ground_iff_count_pos` |
+| 第 1091 条：单项法定情形充分、无情形不成立、导致离婚要件与无过错方专属要件 | `DivorceDamagesCase`, `isNoFaultClaimant`, `canClaimDivorceDamages`, `noFaultProfile`, `singleGroundProfile` | `art1091_no_ground_bars_claim`, `art1091_each_single_ground_sufficient`, `art1091_divorce_causation_required`, `art1091_claimant_fault_bars_claim`, `art1091_claim_right_iff`, `art1091_claim_exhaustive` |
+| 第 1091 条：请求损害赔偿数额上限（`Option Nat` 单位：分）及未主张数额不静默归零 | `recoverableClaimCeilingFen` | `art1091_unspecified_amount_preserved_none`, `art1091_barred_claim_yields_none`, `art1091_valid_claim_preserves_amount` |
+| 第 1091 条：五项情形、因果关系、无过错方要件与 `none` 数额具体算例 | `canClaimDivorceDamages`, `recoverableClaimCeilingFen` | `art1091_five_grounds_and_none_concrete`, `art1091_causation_and_nofault_concrete` |
+
+**建模边界：**本模块不建模重婚、与他人同居、家庭暴力、虐待或遗弃及“有其他重大过错”的个案事实认定与证据标准，不建模物质损害与精神损害赔偿的具体数额裁量，亦不建模协议离婚后提出损害赔偿的期限及与离婚经济补偿（第 1088 条）、离婚经济帮助（第 1090 条）的竞合关系。与既有 `DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean`、`SpousalProperty.lean`、`SpousalJointDebt.lean` 以及同批 `HiddenCommonPropertyPenalty`（第 1092 条）条文不重叠、分工互补。
