@@ -10,7 +10,7 @@ import CnLawNational.N.Economic.S024.Part004
 /-!
 # CnLawNational.N.Economic.S024 — 中华人民共和国民用航空法（Layer-2 霍菲尔德规范语义层）
 
-经 Fail-Closed 路径校验与逐款原文引证校验：425 款规范节点，共 534 条霍菲尔德规范。
+经 Fail-Closed 路径校验与逐款原文引证校验：427 款规范节点，共 536 条霍菲尔德规范。
 -/
 
 namespace CnLawNational.N.Economic.S024
@@ -35,11 +35,11 @@ def items_chunk_5 : List Item :=
   [i_320, i_321, i_322, i_323, i_324, i_325, i_326, i_327, i_328, i_329, i_330, i_331, i_332, i_333, i_334, i_335, i_336, i_337, i_338, i_339, i_340, i_341, i_342, i_343, i_344, i_345, i_346, i_347, i_348, i_349, i_350, i_351, i_352, i_353, i_354, i_355, i_356, i_357, i_358, i_359, i_360, i_361, i_362, i_363, i_364, i_365, i_366, i_367, i_368, i_369, i_370, i_371, i_372, i_373, i_374, i_375, i_376, i_377, i_378, i_379, i_380, i_381, i_382, i_383]
 
 def items_chunk_6 : List Item :=
-  [i_384, i_385, i_386, i_387, i_388, i_389, i_390, i_391, i_392, i_393, i_394, i_395, i_396, i_397, i_398, i_399, i_400, i_401, i_402, i_403, i_404, i_405, i_406, i_407, i_408, i_409, i_410, i_411, i_412, i_413, i_414, i_415, i_416, i_417, i_418, i_419, i_420, i_421, i_422, i_423, i_424]
+  [i_384, i_385, i_386, i_387, i_388, i_389, i_390, i_391, i_392, i_393, i_394, i_395, i_396, i_397, i_398, i_399, i_400, i_401, i_402, i_403, i_404, i_405, i_406, i_407, i_408, i_409, i_410, i_411, i_412, i_413, i_414, i_415, i_416, i_417, i_418, i_419, i_420, i_421, i_422, i_423, i_424, i_425, i_426]
 
 def items : List Item := items_chunk_0 ++ (items_chunk_1 ++ (items_chunk_2 ++ (items_chunk_3 ++ (items_chunk_4 ++ (items_chunk_5 ++ items_chunk_6)))))
 
-theorem item_count : items.length = 425 := by
+theorem item_count : items.length = 427 := by
   unfold items
   have h0 : items_chunk_0.length = 64 := by decide
   have h1 : items_chunk_1.length = 64 := by decide
@@ -47,18 +47,18 @@ theorem item_count : items.length = 425 := by
   have h3 : items_chunk_3.length = 64 := by decide
   have h4 : items_chunk_4.length = 64 := by decide
   have h5 : items_chunk_5.length = 64 := by decide
-  have h6 : items_chunk_6.length = 41 := by decide
+  have h6 : items_chunk_6.length = 43 := by decide
   simp only [List.length_append, h0, h1, h2, h3, h4, h5, h6]
 
-theorem norm_count : normCount items = 534 := by
+theorem norm_count : normCount items = 536 := by
   unfold items
   have h0 : normCount items_chunk_0 = 76 := by decide
   have h1 : normCount items_chunk_1 = 91 := by decide
   have h2 : normCount items_chunk_2 = 66 := by decide
-  have h3 : normCount items_chunk_3 = 83 := by decide
-  have h4 : normCount items_chunk_4 = 90 := by decide
+  have h3 : normCount items_chunk_3 = 81 := by decide
+  have h4 : normCount items_chunk_4 = 92 := by decide
   have h5 : normCount items_chunk_5 = 79 := by decide
-  have h6 : normCount items_chunk_6 = 49 := by decide
+  have h6 : normCount items_chunk_6 = 51 := by decide
   simp only [normCount_append, h0, h1, h2, h3, h4, h5, h6]
 
 theorem all_items_valid : items.all (fun it => it.loc.valid) = true := by
