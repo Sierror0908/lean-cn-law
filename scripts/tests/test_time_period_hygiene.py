@@ -57,6 +57,41 @@ def meetsHoldingDays (days : Nat) : Bool := decide (180 ≤ days)
 """
         self.assertEqual(hygiene.scan_source("CnLaw/Semantics/Demo/Company.lean", source), [])
 
+    def test_mixed_unit_file_still_flags_month_approximation_while_exempting_literal_day_decl(self) -> None:
+        source = """import Init
+/-! 第一条：连续一百八十日以上持股。 -/
+def meetsHoldingDays (days : Nat) : Bool := decide (180 ≤ days)
+
+/-! 第二条：自知道之日起六个月内行使。 -/
+def sixMonthDeadline (startDay : Nat) : Nat := startDay + 180
+"""
+        findings = hygiene.scan_source("CnLaw/Semantics/Demo/MixedUnits.lean", source)
+        self.assertEqual([(f.line, f.decl_name, f.days) for f in findings], [
+            (6, "sixMonthDeadline", 180),
+        ])
+
+    def test_commented_import_does_not_bypass_guard(self) -> None:
+        source = """import Init
+/-!
+六个月内提出。
+import CnLaw.Kernel.TimePeriod
+-/
+def deadline (d : Nat) : Nat := d + 180
+"""
+        findings = hygiene.scan_source("CnLaw/Semantics/Demo/FakeImport.lean", source)
+        self.assertEqual([(f.line, f.decl_name, f.days) for f in findings], [
+            (6, "deadline", 180),
+        ])
+
+    def test_anonymous_and_parameterized_examples_immediately_after_def(self) -> None:
+        source = """import Init
+/-! 六个月内。 -/
+def deadline (d : Nat) : Nat := d + 1
+example : deadline 179 = 180 := by decide
+example (d : Nat) : deadline (d + 180) = d + 181 := by omega
+"""
+        self.assertEqual(hygiene.scan_source("CnLaw/Semantics/Demo/AnonExample.lean", source), [])
+
     def test_ignores_month_unit_comparisons_monetary_constants_and_theorems(self) -> None:
         source = """import Init
 /-! 有期徒刑六个月以上十五年以下（180 个月），罚金 180 元。 -/
@@ -98,11 +133,12 @@ def inlineDays : Nat := 180 -- time-period-approx-ok: explicit calibration basel
         self.assertEqual(findings[0].approved_reason, "legacy API compatibility witness")
         self.assertEqual(findings[1].approved_reason, "explicit calibration baseline")
 
-        empty_reason = """import Init
-/-! 六个月内提出。 -/
--- time-period-approx-ok:   
-def unapprovedDays : Nat := 180
-"""
+        empty_reason = (
+            "import Init\n"
+            "/-! 六个月内提出。 -/\n"
+            "-- time-period-approx-ok:" + "   \n"
+            "def unapprovedDays : Nat := 180\n"
+        )
         findings_bad = hygiene.scan_source("CnLaw/Semantics/Demo/EmptyReason.lean", empty_reason)
         self.assertEqual(len(findings_bad), 1)
         self.assertIsNone(findings_bad[0].approved_reason)

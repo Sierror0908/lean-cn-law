@@ -24,11 +24,14 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 APPROVAL_MARKER_RE = re.compile(r"--\s*time-period-approx-ok\s*:\s*(\S.+)")
-DECL_START_RE = re.compile(
+MODEL_DECL_START_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+)*"
-    r"(def|abbrev|structure|instance|theorem|lemma|example)\s+([A-Za-z_][A-Za-z0-9_']*)"
+    r"(def|abbrev|structure|instance)\b(?:\s+([A-Za-z_][A-Za-z0-9_']*))?"
 )
-MODEL_DECL_KINDS = frozenset({"def", "abbrev", "structure", "instance"})
+NON_MODEL_DECL_START_RE = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+)*"
+    r"(theorem|lemma|example|inductive|class|axiom|opaque|namespace|section|end)\b"
+)
 IMPORT_TIME_PERIOD_RE = re.compile(r"^\s*import\s+CnLaw\.Kernel\.TimePeriod\b", re.MULTILINE)
 
 # (fixed_days, statutory month/year pattern, literal-days statutory pattern, human label)
@@ -162,45 +165,75 @@ def strip_lean_comments_and_strings(source: str) -> list[str]:
 
 def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None) -> list[Finding]:
     """Scan a Lean Semantics module for fixed-day approximations of month/year periods."""
-    if IMPORT_TIME_PERIOD_RE.search(source):
+    raw_lines = source.splitlines()
+    code_lines = strip_lean_comments_and_strings(source)
+
+    # Check real Lean imports only after stripping comments and string literals.
+    if IMPORT_TIME_PERIOD_RE.search("\n".join(code_lines)):
         return []
 
     active_rules = [
-        (days, label)
+        (days, month_year_re, literal_days_re, label)
         for days, month_year_re, literal_days_re, label in PERIOD_RULES
-        if month_year_re.search(source) and not literal_days_re.search(source)
+        if month_year_re.search(source)
     ]
     if not active_rules:
         return []
-    rule_by_days = dict(active_rules)
+    rule_by_days = {
+        days: (month_year_re, literal_days_re, label)
+        for days, month_year_re, literal_days_re, label in active_rules
+    }
 
-    raw_lines = source.splitlines()
-    code_lines = strip_lean_comments_and_strings(source)
     findings: list[Finding] = []
 
     current_kind: str | None = None
     current_name: str = ""
     decl_approved: str | None = None
     pending_approval: str | None = None
+    pending_doc_lines: list[str] = []
+    decl_context_lines: list[str] = []
 
     for lineno, (raw, code) in enumerate(zip(raw_lines, code_lines), start=1):
         marker = APPROVAL_MARKER_RE.search(raw)
         line_approved = marker.group(1).strip() if marker else None
 
-        decl_match = DECL_START_RE.match(code)
-        if decl_match:
-            current_kind = decl_match.group(1)
-            current_name = decl_match.group(2)
+        non_model_match = NON_MODEL_DECL_START_RE.match(code)
+        model_match = None if non_model_match else MODEL_DECL_START_RE.match(code)
+
+        if non_model_match:
+            current_kind = non_model_match.group(1)
+            current_name = ""
+            decl_approved = None
+            pending_approval = None
+            pending_doc_lines = []
+            decl_context_lines = []
+            continue
+        if model_match:
+            current_kind = model_match.group(1)
+            current_name = model_match.group(2) or f"<{current_kind}>"
             decl_approved = line_approved or pending_approval
             pending_approval = None
+            decl_context_lines = [*pending_doc_lines, raw]
+            pending_doc_lines = []
         elif not code.strip():
             if line_approved:
                 pending_approval = line_approved
+            if raw.strip():
+                pending_doc_lines.append(raw)
+                if current_kind in {"def", "abbrev", "structure", "instance"}:
+                    decl_context_lines.append(raw)
+            else:
+                # Blank line resets detached pending annotations/docstrings for the next decl.
+                pending_doc_lines = []
+                pending_approval = None
             continue
         else:
             pending_approval = None
+            pending_doc_lines = []
+            if current_kind in {"def", "abbrev", "structure", "instance"}:
+                decl_context_lines.append(raw)
 
-        if current_kind not in MODEL_DECL_KINDS:
+        if current_kind not in {"def", "abbrev", "structure", "instance"}:
             continue
         if target_lines is not None and lineno not in target_lines:
             continue
@@ -223,15 +256,24 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
         if not has_context:
             continue
 
+        decl_context = "\n".join(decl_context_lines)
         approved = line_approved or decl_approved
         for days in relevant:
+            month_year_re, literal_days_re, label = rule_by_days[days]
+            # Exempt a declaration as a literal-day statutory rule ONLY when its own
+            # declaration/doc context explicitly cites the Chinese literal-day wording
+            # (e.g., "连续一百八十日以上") without citing the conflicting month/year unit.
+            # Mixed-unit files therefore cannot hide a month/year approximation behind
+            # an unrelated literal-day provision elsewhere in the same file.
+            if literal_days_re.search(decl_context) and not month_year_re.search(decl_context):
+                continue
             findings.append(
                 Finding(
                     path=rel_path,
                     line=lineno,
                     decl_name=current_name,
                     days=days,
-                    label=rule_by_days[days],
+                    label=label,
                     snippet=code.strip()[:100],
                     approved_reason=approved,
                 )
