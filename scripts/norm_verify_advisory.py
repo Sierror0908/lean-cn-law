@@ -56,6 +56,7 @@ def main() -> None:
         tmp = pathlib.Path(w)
         contents = f"""import {SHARED.replace('/', '.')}
 import CnLawNormVerify.Pilot
+import CnLawNormVerify.ExactTimePeriod
 import CnLaw.Semantics.Social.LaborContract.Basic
 open {NS}
 open CnLaw.Semantics.PrescriptionSuspensionWindow (sixMonthsDays)
@@ -80,6 +81,8 @@ example : Bound.disagreesAt {typed(synthetic, 'syntheticBasis')}
     10 = none := by decide
 example : Bound.disagreesAt {typed(deadline, 'suspensionBasis')} ⟨.ge, sixMonthsDays, .calendarDay, suspensionBasis⟩ sixMonthsDays =
     none := by decide
+example : Bound.disagreesAt {typed(deadline, 'suspensionBasis')} ⟨.ge, 6, .calendarMonth, suspensionBasis⟩ 6 =
+    some false := by decide
 example : Residual.assess (Facts := Nat) .unresolved .negated 0 =
     .undetermined := by decide
 example : Residual.assess (Facts := Nat) .unresolved .established 0 =
@@ -93,9 +96,10 @@ example : Residual.assess (.explicit (fun n : Nat => if n = 3 then .established 
         f.write_text(contents)
         subprocess.run(LEAN + [str(f)], cwd=ROOT, check=True)
     print("WARNING [synthetic, Lean witness] <10 calendar days vs ≤10: day 10.")
-    print("WARNING [Civil Code 194(2)] 6 calendar months vs 180 days: units differ; no automatic conversion.")
+    print("WARNING [Civil Code 194(2), legacy 180-day model] 6 calendar months vs 180 days: units differ; no automatic conversion.")
+    print("ALIGNED [Civil Code 194(2), StatutoryTimePeriodBridge] exact 6 calendar months (181–184 days, e.g. 2024-03-11 → 2024-09-11 = 184 days) + Art. 194(1)(5) residual preserved.")
     print(f"REVIEW [Civil Code 194(1), item 5] explicit residual, not automatically adjudicated: {residual['tail']}")
-    print("All three are informational; no PR/CI gate was changed.")
+    print("All checks are informational; no PR/CI gate was changed.")
 
 
 if __name__ == "__main__":
