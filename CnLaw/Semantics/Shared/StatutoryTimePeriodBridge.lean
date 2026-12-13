@@ -1,5 +1,6 @@
 import CnLaw.Kernel.TimePeriod
 import CnLaw.Kernel.Organization
+import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSuspensionWindow
 import CnLaw.Semantics.CivilCommercial.Contracts.CreditorRevocation
@@ -57,6 +58,7 @@ three PRC legal departments (without altering any existing module's public signa
 
 namespace CnLaw.Semantics.StatutoryTimePeriodBridge
 
+open CnLaw CnLaw.LawSource CnLaw.LegalModel
 open CnLaw.TimePeriod
 open CnLaw.Organization
 open CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod
@@ -455,7 +457,7 @@ combines exact `Ymd` calendar dates and fail-closed `DaySchedule` (from `CnLaw.K
 with explicit separation between Art. 194(1) items (1)–(4) (`listedObstacle`) and the item (5)
 residual clause `其他导致权利人不能行使请求权的障碍` (`otherResidual`, via `assessArt194Obstacle`).
 When `causeCleared = none`, the obstacle is still ongoing (pending). -/
-structure Art194ExactInput where
+@[legal_model] structure Art194ExactInput where
   periodStart : Ymd
   rawUnadjustedExpiry : Ymd
   originalEffectiveExpiry : Ymd
@@ -468,7 +470,7 @@ structure Art194ExactInput where
 
 /-- Exact Art. 194 suspension outcome preserving both pending obstacles and unassessed
 item-(5) open-enumeration residuals without silent default negation. -/
-inductive Art194ExactOutcome where
+@[legal_model] inductive Art194ExactOutcome where
   /-- Either obstacle ground is refuted, or obstacle occurred strictly before the final 6 months. -/
   | normal (expiry : Ymd)
   /-- Obstacle occurred within the final 6 calendar months and ground is confirmed, but cause not yet cleared. -/
@@ -489,7 +491,7 @@ inductive Art194ExactOutcome where
 - Computes post-clearing 6-calendar-month grace expiry via `TimePeriod.computePeriodEnd`
   (`.months 6`, `.excludeStartDay`, `holidayPolicy`, `sched`), failing closed on invalid dates
   or missing holiday schedule data. -/
-def evaluateArt194Exact (sched : DaySchedule) (inp : Art194ExactInput) :
+@[legal_model] def evaluateArt194Exact (sched : DaySchedule) (inp : Art194ExactInput) :
     TimeOutcome Art194ExactOutcome :=
   if !inp.periodStart.valid || !inp.rawUnadjustedExpiry.valid ||
      !inp.originalEffectiveExpiry.valid || !inp.obstacleStart.valid then
@@ -641,8 +643,11 @@ theorem art194_exact_unassessed_residual_stays_undetermined
 
 /-- Exact Gregorian input for PRC Civil Code Art. 541 (2020-05-28, eff. 2021-01-01):
 1-year relative period from `knownDay` capped by 5-year absolute period from `actDay`
-(both exclusion periods under Art. 199, immune to suspension and interruption). -/
-structure CreditorRevocationExactInput where
+(both exclusion periods under Art. 199, immune to suspension and interruption).
+Input convention: `knownDay = none` denotes a missing/unestablished knowledge date (insufficient
+evidence on when the creditor knew or should have known of the revocation ground); if the creditor
+first learns of the act on `exerciseDay`, pass `knownDay := some exerciseDay`. -/
+@[legal_model] structure CreditorRevocationExactInput where
   actDay : Option Ymd
   knownDay : Option Ymd
   exerciseDay : Option Ymd
@@ -652,8 +657,10 @@ structure CreditorRevocationExactInput where
 /-- Exact Gregorian evaluator for Civil Code Art. 541 using `TimePeriod.computePeriodEnd`.
 Short-circuits to `.extinguished` once `exerciseDay` exceeds the 5-year absolute cap
 (after verifying date validity and chronology) so a missing 1-year holiday schedule cannot
-obscure an already-extinguished 5-year ceiling. -/
-def evaluateCreditorRevocationExact (sched : DaySchedule) (inp : CreditorRevocationExactInput) :
+obscure an already-extinguished 5-year ceiling. When `knownDay = none` (unestablished knowledge
+date) and `exerciseDay` falls within the 5-year cap, the 1-year relative exclusion period cannot
+be verified, so evaluation fails closed to `.determined .undetermined` rather than `.timely`. -/
+@[legal_model] def evaluateCreditorRevocationExact (sched : DaySchedule) (inp : CreditorRevocationExactInput) :
     TimeOutcome RevocationPeriodStatus :=
   match inp.exerciseDay with
   | none => .determined .unexercised
@@ -671,7 +678,7 @@ def evaluateCreditorRevocationExact (sched : DaySchedule) (inp : CreditorRevocat
           | .determined fiveYrEnd =>
             match inp.knownDay with
             | none =>
-              .determined (if e.le fiveYrEnd then .timely else .extinguished)
+              .determined (if e.le fiveYrEnd then .undetermined else .extinguished)
             | some k =>
               if !k.valid then .unknown .invalidDate
               else if k.lt a || e.lt k then .determined .undetermined
@@ -715,11 +722,26 @@ theorem art541_exact_five_year_cap_extinguishes
     rcases hknown k rfl with ⟨hk, hka, hek⟩
     simp [ha, he, hchron, hfive, hk, hka, hek, hnotle]
 
+/-- Universal theorem: under Civil Code Art. 541, when `exerciseDay` falls within the exact
+5-year Gregorian cap from `actDay` (`e.le fiveYrEnd = true`) but `knownDay = none` (missing or
+unestablished knowledge date), the 1-year relative exclusion period cannot be verified, so
+`evaluateCreditorRevocationExact` fails closed to `.determined .undetermined` (never `.timely`). -/
+theorem art541_exact_missing_known_day_within_five_years_undetermined
+    {sched : DaySchedule} {a e fiveYrEnd : Ymd} {policy : HolidayPolicy}
+    (ha : a.valid = true) (he : e.valid = true)
+    (hchron : e.lt a = false)
+    (hfive : computePeriodEnd a (.years 5) .excludeStartDay policy sched = .determined fiveYrEnd)
+    (hwithin : e.le fiveYrEnd = true) :
+    evaluateCreditorRevocationExact sched ⟨some a, none, some e, policy⟩ =
+      .determined .undetermined := by
+  unfold evaluateCreditorRevocationExact
+  simp [ha, he, hchron, hfive, hwithin]
+
 /-! ## 4. Negotiable Instruments Law (2004) Art. 17 Exact Calendar Bridge -/
 
 /-- Exact `PeriodSpec` corresponding to each of the five PRC Negotiable Instruments Law
 (2004) Art. 17 bill-right limitation categories. -/
-def billRightPeriodSpec : BillRightCategory → PeriodSpec
+@[legal_model] def billRightPeriodSpec : BillRightCategory → PeriodSpec
   | .drawerOrAcceptorMaturity => .years 2
   | .sightDraftOrNoteIssue    => .years 2
   | .checkDrawerIssue         => .months 6
@@ -727,7 +749,7 @@ def billRightPeriodSpec : BillRightCategory → PeriodSpec
   | .reRecourseAgainstPrior   => .months 3
 
 /-- Exact Gregorian input for Negotiable Instruments Law Art. 17. -/
-structure BillLimitationExactInput where
+@[legal_model] structure BillLimitationExactInput where
   category : BillRightCategory
   startDay : Option Ymd
   exerciseDay : Option Ymd
@@ -737,7 +759,7 @@ structure BillLimitationExactInput where
 /-- Exact Gregorian evaluator for Negotiable Instruments Law Art. 17:
 preserves start-day exclusion (`d ≤ startDay ↦ .notYetStarted`), exact Gregorian period end
 with holiday rollover, and fail-closed `Option` for missing dates. -/
-def evalBillLimitationExact (sched : DaySchedule) (inp : BillLimitationExactInput) :
+@[legal_model] def evalBillLimitationExact (sched : DaySchedule) (inp : BillLimitationExactInput) :
     TimeOutcome (Option BillLimitationStatus) :=
   match inp.startDay, inp.exerciseDay with
   | some s, some d =>
@@ -769,7 +791,7 @@ theorem bill_six_month_exact_strictly_exceeds_approx
 /-- Exact Gregorian period specification for PRC Administrative Penalty Law (2021) Art. 36(1):
 2 years ordinarily, extended to 5 years when involving citizen life/health/financial security
 and causing harmful consequences. -/
-def adminPenaltyPeriodSpec (involvesLifeHealthFinanceSafety hasHarmfulConsequence : Bool) :
+@[legal_model] def adminPenaltyPeriodSpec (involvesLifeHealthFinanceSafety hasHarmfulConsequence : Bool) :
     PeriodSpec :=
   if involvesLifeHealthFinanceSafety && hasHarmfulConsequence then .years 5 else .years 2
 
@@ -781,7 +803,7 @@ def adminPenaltyPeriodSpec (involvesLifeHealthFinanceSafety hasHarmfulConsequenc
   contains no statutory holiday-rollover extension for the 2-year/5-year limitation period
   (Art. 85's working-day rule applies only to 2/3/5/7-day procedural deadlines); silently applying
   civil holiday rollover here would expand state punitive power to the detriment of respondents. -/
-def evalAdminPenaltyLimitationExact
+@[legal_model] def evalAdminPenaltyLimitationExact
     (sched : DaySchedule)
     (otherLawProvides involvesLifeHealthFinanceSafety hasHarmfulConsequence : Bool)
     (occurrenceDay endDay discoveryDay : Ymd)
@@ -868,6 +890,7 @@ theorem admin_penalty_exact_agrees_when_span_matches
 
 /-! ## 6. Civil Procedure Law (2023) Arts. 85, 212, 213, 215, 216 Retrial Adapter -/
 
+@[legal_auxiliary "Optional Ymd validity check shared by Civil Procedure Law retrial adapters."]
 private def optYmdValid : Option Ymd → Bool
   | none => true
   | some d => d.valid
@@ -878,7 +901,7 @@ Validates all provided `Ymd` arguments fail-closed (`.unknown .invalidDate` if a
 is invalid). Because `RetrialApplicationInput` already parameterizes `sixMonthDays` and
 `holidayExtensionDays`, the existing verified `evalRetrialApplication` engine runs with exact
 calendar dates and zero signature changes. -/
-def retrialApplicationExactInput
+@[legal_model] def retrialApplicationExactInput
     (sched : DaySchedule)
     (instrumentKind : EffectiveInstrumentKind)
     (mediationViolatedVoluntariness mediationContentViolatedLaw : Bool)
@@ -966,7 +989,7 @@ theorem retrialApplicationExactInput_deadline_exact
 /-- Populate `CivilRetrialWindow.RetrialReviewInput` (Civil Procedure Law Art. 215 three-month
 court review window) using exact Gregorian calendar days from `CnLaw.Kernel.TimePeriod`.
 Validates both `receiptDay` and `decisionDay` fail-closed. -/
-def retrialReviewExactInput
+@[legal_model] def retrialReviewExactInput
     (sched : DaySchedule)
     (receiptDay decisionDay : Option Ymd)
     (presidentApprovedExtensionDays : Nat := 0)
@@ -1041,13 +1064,26 @@ theorem statutory_time_period_bridge_concrete_regression :
     evaluateArt194Exact sched
       ⟨⟨2021, 5, 1⟩, ⟨2024, 5, 1⟩, ⟨2024, 5, 1⟩, ⟨2024, 2, 1⟩, some ⟨2024, 3, 11⟩,
         .negated, some .established, .noRollover⟩ = .determined (.extended ⟨2024, 9, 11⟩) ∧
-    -- 3. Civil Code Art. 541 5-year leap-year cap (1,826 days vs. 1,825 approx)
+    -- 3. Civil Code Art. 541 5-year leap-year cap (1,826 days vs. 1,825 approx) &
+    --    missing-knownDay fail-closed comparative witnesses (Issue #1854)
     evaluateCreditorRevocationExact sched
       ⟨some ⟨2021, 3, 11⟩, some ⟨2025, 10, 1⟩, some ⟨2026, 3, 11⟩, .noRollover⟩ =
         .determined .timely ∧
     evaluateCreditorRevocationExact sched
       ⟨some ⟨2021, 3, 11⟩, some ⟨2025, 10, 1⟩, some ⟨2026, 3, 12⟩, .noRollover⟩ =
         .determined .extinguished ∧
+    evaluateCreditorRevocationExact sched
+      ⟨some ⟨2021, 3, 11⟩, none, some ⟨2026, 3, 12⟩, .noRollover⟩ =
+        .determined .extinguished ∧
+    evaluateCreditorRevocationExact sched
+      ⟨some ⟨2021, 3, 11⟩, some ⟨2022, 3, 10⟩, some ⟨2024, 3, 12⟩, .noRollover⟩ =
+        .determined .extinguished ∧
+    evaluateCreditorRevocationExact sched
+      ⟨some ⟨2021, 3, 11⟩, some ⟨2023, 6, 7⟩, some ⟨2024, 3, 12⟩, .noRollover⟩ =
+        .determined .timely ∧
+    evaluateCreditorRevocationExact sched
+      ⟨some ⟨2021, 3, 11⟩, none, some ⟨2024, 3, 12⟩, .noRollover⟩ =
+        .determined .undetermined ∧
     evaluateRevocationPeriod
       ⟨some (⟨2021, 3, 11⟩ : Ymd).toOrdinal, some (⟨2025, 10, 1⟩ : Ymd).toOrdinal,
         some (⟨2026, 3, 11⟩ : Ymd).toOrdinal⟩ = .extinguished ∧
@@ -1092,5 +1128,91 @@ theorem statutory_time_period_bridge_concrete_regression :
       | .determined inp => evalRetrialApplication inp == some .expired
       | .unknown _ => false) = true := by
   decide
+
+/-! ## 8. Statutory Source Anchors & `LegalModel` Architecture Conformance Records -/
+
+@[legal_source] def civilCodeArt194Source : SourceText where
+  provision := ⟨.registered "cn_03_001", "2021-01-01", ⟨194, 0⟩, "1-2"⟩
+  quotation := "在诉讼时效期间的最后六个月内，因下列障碍，不能行使请求权的，诉讼时效中止：（一）不可抗力；（二）无民事行为能力人或者限制民事行为能力人没有法定代理人，或者法定代理人死亡、丧失民事行为能力、丧失代理权；（三）继承开始后未确定继承人或者遗产管理人；（四）权利人被义务人或者其他人控制；（五）其他导致权利人不能行使请求权的障碍。自中止时效的原因消除之日起满六个月，诉讼时效期间届满。"
+
+@[legal_source] def civilCodeArt541Source : SourceText where
+  provision := ⟨.registered "cn_03_001", "2021-01-01", ⟨541, 0⟩, "1"⟩
+  quotation := "撤销权自债权人知道或者应当知道撤销事由之日起一年内行使。自债务人的行为发生之日起五年内没有行使撤销权的，该撤销权消灭。"
+
+@[legal_source] def billLawArt17Source : SourceText where
+  provision := ⟨.registered "cn_03_009", "2004-08-28", ⟨17, 0⟩, "1"⟩
+  quotation := "票据权利在下列期限内不行使而消灭：（一）持票人对票据的出票人和承兑人的权利，自票据到期日起二年。见票即付的汇票、本票，自出票日起二年；（二）持票人对支票出票人的权利，自出票日起六个月；（三）持票人对前手的追索权，自被拒绝承兑或者被拒绝付款之日起六个月；（四）持票人对前手的再追索权，自清偿日或者被提起诉讼之日起三个月。"
+
+@[legal_source] def adminPenaltyArt36Source : SourceText where
+  provision := ⟨.registered "cn_04_026", "2021-07-15", ⟨36, 0⟩, "1-2"⟩
+  quotation := "违法行为在二年内未被发现的，不再给予行政处罚；涉及公民生命健康安全、金融安全且有危害后果的，上述期限延长至五年。法律另有规定的除外。前款规定的期限，从违法行为发生之日起计算；违法行为有连续或者继续状态的，从行为终了之日起计算。"
+
+@[legal_source] def civilProcArt216Source : SourceText where
+  provision := ⟨.registered "cn_09_003", "2024-01-01", ⟨216, 0⟩, "1"⟩
+  quotation := "当事人申请再审，应当在判决、裁定发生法律效力后六个月内提出；有本法第二百一十一条第一项、第三项、第十二项、第十三项规定情形的，自知道或者应当知道之日起六个月内提出。"
+
+@[legal_source] def civilProcArt215Source : SourceText where
+  provision := ⟨.registered "cn_09_003", "2024-01-01", ⟨215, 0⟩, "1"⟩
+  quotation := "人民法院应当自收到再审申请书之日起三个月内审查，符合本法规定的，裁定再审；不符合本法规定的，裁定驳回申请。有特殊情况需要延长的，由本院院长批准。"
+
+@[legal_model] def art194ExactModel : LegalModel (DaySchedule → Art194ExactInput → TimeOutcome Art194ExactOutcome) :=
+  ⟨{ source := civilCodeArt194Source, methods := [.literal, .systematic]
+     conclusion := "诉讼时效最后六个自然月内的中止障碍与原因消除后满六个自然月的宽限期按公历核算，并保留第（五）项兜底未决态。"
+     scopeNote := "仅桥接第 194 条及第 200–204 条公历期间核算，具体障碍事实由外部认定。"
+     externalFacts := ["法定节假日日历表、时效起止日、障碍发生与消除日、前四项及第（五）项兜底障碍认定。"] },
+    evaluateArt194Exact⟩
+
+@[legal_model] def art541ExactModel : LegalModel (DaySchedule → CreditorRevocationExactInput → TimeOutcome RevocationPeriodStatus) :=
+  ⟨{ source := civilCodeArt541Source, methods := [.literal]
+     conclusion := "公历一年相对期与五年绝对期取较早届满日；超五年恒消灭，五年内缺失知悉日 fail-closed 返回未定。"
+     scopeNote := "仅桥接第 199、541 条双除斥期间公历核算，不含实质撤销要件。"
+     assumptions := ["knownDay = none 表示知悉日缺失或证据不足；行使当日始知悉应传入 some exerciseDay。"]
+     externalFacts := ["法定节假日日历表、债务人行为日、债权人知道或应当知道日、撤销权行使日。"] },
+    evaluateCreditorRevocationExact⟩
+
+@[legal_model] def billRightPeriodSpecModel : LegalModel (BillRightCategory → PeriodSpec) :=
+  ⟨{ source := billLawArt17Source, methods := [.literal]
+     conclusion := "将票据法第十七条四项五档票据权利映射为精确公历二年、六个月与三个月期间规格。"
+     scopeNote := "仅定义第 17 条法定期间长度映射，不含起算日与届满判定。"
+     externalFacts := ["票据权利类别。"] },
+    billRightPeriodSpec⟩
+
+@[legal_model] def billLimitationExactModel : LegalModel (DaySchedule → BillLimitationExactInput → TimeOutcome (Option BillLimitationStatus)) :=
+  ⟨{ source := billLawArt17Source, methods := [.literal]
+     conclusion := "票据法第十七条五档票据权利时效按公历二年/六个月/三个月核算并保留缺失日期 fail-closed。"
+     scopeNote := "仅桥接第 17 条时效期限计算，不含第 18 条利益返还请求权实体认定。"
+     externalFacts := ["法定节假日日历表、票据权利类别、起算日、行使日。"] },
+    evalBillLimitationExact⟩
+
+@[legal_model] def adminPenaltyPeriodSpecModel : LegalModel (Bool → Bool → PeriodSpec) :=
+  ⟨{ source := adminPenaltyArt36Source, methods := [.literal]
+     conclusion := "普通违法行为追责时效为二年，涉及公民生命健康安全、金融安全且有危害后果的延长至五年。"
+     scopeNote := "仅定义第 36 条第 1 款二年/五年分档规格。"
+     externalFacts := ["是否涉及公民生命健康安全、金融安全以及是否造成危害后果。"] },
+    adminPenaltyPeriodSpec⟩
+
+@[legal_model] def adminPenaltyLimitationExactModel :
+    LegalModel (DaySchedule → Bool → Bool → Bool → Ymd → Ymd → Ymd → HolidayPolicy → TimeOutcome (Option Bool)) :=
+  ⟨{ source := adminPenaltyArt36Source, methods := [.literal]
+     conclusion := "行政处罚追责时效按公历二年/五年及连续违法行为终了日起算，默认不作节假日顺延且保留法律另有规定兜底。"
+     scopeNote := "仅桥接第 36 条追责时效核算，特别法另有规定时返回 none。"
+     externalFacts := ["是否存在法律另有规定、是否涉及生命健康或金融安全及危害后果、违法行为发生与终了日、发现日。"] },
+    @evalAdminPenaltyLimitationExact⟩
+
+@[legal_model] def retrialApplicationExactModel :
+    LegalModel (DaySchedule → EffectiveInstrumentKind → Bool → Bool → Option SpecialKnowledgeGround → Option Ymd → Option Ymd → Option Ymd → HolidayPolicy → TimeOutcome RetrialApplicationInput) :=
+  ⟨{ source := civilProcArt216Source, methods := [.literal, .systematic]
+     conclusion := "按公历六个月与第八十五条节假日顺延核算再审申请期限并适配既有再审评估模型。"
+     scopeNote := "仅负责公历跨度与节假日顺延适配，再审要件判定仍由 CivilRetrialWindow 执行。"
+     externalFacts := ["法定节假日日历表、裁判文书类型、特殊事由、生效日、知道日、申请日。"] },
+    @retrialApplicationExactInput⟩
+
+@[legal_model] def retrialReviewExactModel :
+    LegalModel (DaySchedule → Option Ymd → Option Ymd → Nat → HolidayPolicy → TimeOutcome RetrialReviewInput) :=
+  ⟨{ source := civilProcArt215Source, methods := [.literal]
+     conclusion := "按公历三个月与法定节假日顺延核算人民法院再审审查期限并适配既有审查评估模型。"
+     scopeNote := "仅负责公历三个月跨度适配，院长批准延长天数作为外部输入保留。"
+     externalFacts := ["法定节假日日历表、收到再审申请书日、裁定日、本院院长批准延长天数。"] },
+    @retrialReviewExactInput⟩
 
 end CnLaw.Semantics.StatutoryTimePeriodBridge
