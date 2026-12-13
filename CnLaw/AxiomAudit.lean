@@ -7782,6 +7782,31 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TerritorialSea.Passage.specialDuty_iff
 
 -- === CnLaw.Semantics.Criminal ===
+-- CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art36_cliffs_concrete
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art36p1_eligible_iff
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art36p2_authorized_iff
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art36p2_below_prefecture_negated
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art36p2_duration_valid_iff
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art36p2_incomplete_penalty_negated
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art40_vs_art41_art43_measures_split
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art42_art44_detention_iff
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art43_no_license_revocation_vs_arts39_41
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art46_art48_concrete
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art46_civil_independent_of_public_sanctions
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art46_civil_liability_iff
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art48_remedy_eligible_iff
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art50_effective_cliff_concrete
+#print axioms CnLaw.Semantics.AntiTelecomFraud.art50_in_force_iff
+#print axioms CnLaw.Semantics.AntiTelecomFraud.entityPenalty_fifty_wan_seam
+#print axioms CnLaw.Semantics.AntiTelecomFraud.entityPenalty_responsible_person_fine_iff
+#print axioms CnLaw.Semantics.AntiTelecomFraud.gainPenalty_cliffs_concrete
+#print axioms CnLaw.Semantics.AntiTelecomFraud.gainPenalty_detention_non_serious_split
+#print axioms CnLaw.Semantics.AntiTelecomFraud.gainPenalty_fallback_eq_ten_threshold
+#print axioms CnLaw.Semantics.AntiTelecomFraud.gainPenalty_max_continuous_at_threshold
+#print axioms CnLaw.Semantics.AntiTelecomFraud.gainPenalty_max_monotone
+#print axioms CnLaw.Semantics.AntiTelecomFraud.gainPenalty_min_step_at_threshold
+#print axioms CnLaw.Semantics.AntiTelecomFraud.gainPenalty_range_well_formed
 -- CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 #print axioms CnLaw.Semantics.CriminalApplicability.age_bands
 #print axioms CnLaw.Semantics.CriminalApplicability.birthday_boundaries

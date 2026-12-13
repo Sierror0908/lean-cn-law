@@ -26,7 +26,7 @@ Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 a
 | Public Question | Progress | Live Verified Ledger (Auto-Synced on Merge) |
 |---|---|---|
 | **300 National Laws: Baseline Formalization** | `██████████` **100%** | All **300 / 300** active national laws completed baseline formalization and full-network sweeps (**23,256** substantive articles, **48,546** verbatim-verified rules across static, dual-model semantic, and Z3 audits), plus a static audit baseline across **584** active State Council administrative regulations |
-| **Topic-level Semantic Modeling (Lean 4)** | `███████░░░` **67.3%** (national laws) | **202 / 300** national laws have a model and proof for at least one topic. Each law counts once, regardless of how many articles are modeled. The core library also includes 36 judicial interpretations, 16 administrative regulations and 38 departmental and local rules. It contains 12,584 public Lean proofs in total. |
+| **Topic-level Semantic Modeling (Lean 4)** | `███████░░░` **67.7%** (national laws) | **203 / 300** national laws have a model and proof for at least one topic. Each law counts once, regardless of how many articles are modeled. The core library also includes 36 judicial interpretations, 16 administrative regulations and 38 departmental and local rules. It contains 12,608 public Lean proofs in total. |
 | **Defect Discovery & Human Legal Review** | `█░░░░░░░░░` **2.2%** | **16** confirmed by human review · **710** machine-screened candidates awaiting human legal review (**500** backed by Lean 4 mathematical proofs) — [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html) · [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) |
 <!-- status-summary:end -->
 

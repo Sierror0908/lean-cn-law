@@ -627,6 +627,7 @@ import CnLaw.Semantics.Constitutional.StateCompensation.Discretion
 import CnLaw.Semantics.Constitutional.StateCompensation.StateCompensationProperty
 import CnLaw.Semantics.Constitutional.StateHonors.Revocation
 import CnLaw.Semantics.Constitutional.TerritorialSea.Passage
+import CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud
 import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 import CnLaw.Semantics.Criminal.GeneralProvisions.CriminalPrincipalScope
 import CnLaw.Semantics.Criminal.GeneralProvisions.Inchoate
