@@ -3,6 +3,10 @@ name: Sync Contributors Wall
 on:
   push:
     branches: [main]
+  # Observe PR verification requests from main. Never consume PR code or artifacts.
+  workflow_run:
+    workflows: ["Verify Lean 4 Formalization & Corpus Sync"]
+    types: [requested]
   issues:
     types: [opened]
   issue_comment:
@@ -16,25 +20,27 @@ on:
   discussion_comment:
     types: [created]
   schedule:
-    - cron: "17 3 * * *"
+    # Pick up contributions that arrived while a batch was being verified.
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   issues: read
   pull-requests: write
   discussions: read
 
-concurrency:
-  group: main-writeback
-  cancel-in-progress: false
-
 jobs:
   sync:
-    # Fork review events have a read-only token; main pushes and the daily
-    # scheduled scan still collect their contributions via the repository API.
+    # Keep one pending wall scan even when the separate status job is busy.
+    concurrency:
+      group: contributor-wall
+      cancel-in-progress: false
+    # The scheduled API scan also covers PRs that have no CI run yet.
     if: >-
       github.actor != 'github-actions[bot]' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request') &&
       (github.event_name != 'push' || (
         !contains(github.event.head_commit.message, '[skip ci]') &&
         !startsWith(github.event.head_commit.message, 'chore(sync):') &&
@@ -103,6 +109,7 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         id: writeback
         env:
+          USE_BUILTIN_TOKEN: ${{ secrets.SYNC_WRITE_TOKEN == '' }}
           GH_TOKEN: ${{ secrets.SYNC_WRITE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
@@ -119,9 +126,8 @@ jobs:
           echo "pushed_main=false" >> "$GITHUB_OUTPUT"
           echo "Direct push to protected main was rejected; falling back to rolling sync PR."
           git commit --amend -m "chore(contributors): sync equal contributor wall"
-          git push --force origin HEAD:refs/heads/bot/sync-contributors
-
-          existing_pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head bot/sync-contributors --state open --json number --jq '.[0].number // empty')"
+          branch=bot/sync-contributors
+          source scripts/publish_sync_branch.sh
           if [ -n "$existing_pr" ]; then
             gh pr edit "$existing_pr" --repo "$GITHUB_REPOSITORY" \
               --title "chore(contributors): sync equal contributor wall" \
@@ -133,7 +139,7 @@ jobs:
               --body 'Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering all equal contribution forms (commits, Co-authored-by, PRs, PR reviews, issues, comments, and GitHub Discussions).')"
             pr_num="${pr_url##*/}"
           fi
-          gh pr merge "$pr_num" --repo "$GITHUB_REPOSITORY" --auto --squash || true
+          verify_sync_branch "$pr_num"
           printf '\nProtected `main` required status checks; updated rolling contributor PR #%s (`bot/sync-contributors`).\n' "$pr_num" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Dispatch org website publish (Publish community website)

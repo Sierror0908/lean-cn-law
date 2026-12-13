@@ -663,6 +663,7 @@ def render_shell(
             '<a href="../defects/index.html">Defect Review</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
         )
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
     else:
@@ -688,6 +689,7 @@ def render_shell(
             '<a href="../defects/index.html">复核中心</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
         )
         brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
 
@@ -1829,6 +1831,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
             '<a href="index.html">复核中心</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
         )
     else:
         title = "Defect Review Center"
@@ -1878,6 +1881,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
             '<a href="index.html">Defect Review</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
         )
 
     review_callout = (

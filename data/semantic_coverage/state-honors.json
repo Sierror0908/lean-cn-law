@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_02_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.Revocation",
+    "theorem": "CnLaw.Semantics.StateHonors.enjoyment_cases"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.Revocation",
+    "theorem": "CnLaw.Semantics.StateHonors.grounds_iff"
+  }
+]

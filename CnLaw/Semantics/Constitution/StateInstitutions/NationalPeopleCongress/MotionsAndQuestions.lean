@@ -21,7 +21,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 /-! ## 第72条：依权限与程序提出议案 -/
 
 /-- 第72、73条按人大代表或常委会组成人员区分提出动作的身份，不代表同一人拥有两种资格。 -/
-@[legal_model] inductive Capacity where | deputy | committeeMember deriving DecidableEq, Repr
+@[legal_model, legal_non_action] inductive Capacity where | deputy | committeeMember deriving DecidableEq, Repr
 
 /-- 把提出者身份映射到相应机关，仅供核验提出范围与会期条件，不从机关直接推断现实身份。 -/
 @[legal_model] def Capacity.body : Capacity → OrgId
@@ -44,12 +44,27 @@ withinCompetence 和 procedure 分别表示议案在该机关职权范围内及�
       scopeNote := "职权范围及依法程序是独立事实条件。" }
     ((mayPropose))
 
+@[legal_model] def proposalCapacities : CnLaw.LegalModel (List Capacity) :=
+  CnLaw.LegalModel.mk proposalBinding.reading [.deputy,.committeeMember]
+
+@[legal_model] def proposalCapacityMapping : CnLaw.LegalModel.EnumerationMapping proposalCapacities :=
+  { entries := [("全国人民代表大会代表",[.deputy]), ("全国人民代表大会常务委员会组成人员",[.committeeMember])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
+
 /-! ## 第73条：质询与答复义务 -/
 
 /-- 第73条明列国务院及各部、各委员会，用 other 保留未在本条范围的比较对象。 -/
-@[legal_model] inductive Respondent where
+@[legal_model, legal_non_action] inductive Respondent where
   | stateCouncil | councilMinistry | councilCommission | other
   deriving DecidableEq, Repr
+
+/- other 为不在第73条明列范围的受质询对象。 -/
+attribute [legal_auxiliary "不属于本条明列受质询机关的比较标签"] Respondent.other
 
 /-- 第73条以对应会议期间、明列受质询对象及法律程序为共同前提，身份不自动生成权限。 -/
 @[legal_model] def mayInterpellate (capacity : Capacity) (sitting : OrgId → FactStatus) (target : Respondent)
@@ -71,5 +86,17 @@ withinCompetence 和 procedure 分别表示议案在该机关职权范围内及�
       conclusion := "人大代表或常委会组成人员在对应会议期间依法向国务院及部委质询，受质询机关必须答复。"
       scopeNote := "会议、程序与本次质询相对机关须核实。" }
     (((mayInterpellate, mustAnswer)))
+
+@[legal_model] def interpellationTargets : CnLaw.LegalModel (List Respondent) :=
+  CnLaw.LegalModel.mk interpellationModelBinding.reading [.stateCouncil,.councilMinistry,.councilCommission]
+
+@[legal_model] def interpellationTargetMapping : CnLaw.LegalModel.EnumerationMapping interpellationTargets :=
+  { entries := [("国务院或者",[.stateCouncil]), ("国务院各部",[.councilMinistry]), ("各委员会",[.councilCommission])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
 
 end CnLaw.Semantics.Constitution.MotionsAndQuestions

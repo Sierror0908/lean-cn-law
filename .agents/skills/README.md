@@ -22,7 +22,7 @@ Ask when you need my judgment and confirm before publishing on my behalf.
 
 A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or [trying three questions](https://lean-cn-law.com/en/pilot.html). If your assistant cannot open the repository, paste the question and cited text directly and share the resulting note yourself to make it visible to the community.
 
-## 二、七大官方技能总览 / The 7 Official Skills
+## 二、六大官方技能总览 / The 6 Official Skills
 
 所有社区贡献者一律平等，技能按**任务类型与协作模式**而非任何人工头衔或等级划分：
 
@@ -34,7 +34,6 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 | [`lean-cn-law-domain-lead`](lean-cn-law-domain-lead/SKILL.md) | **部门 / 单法负责人统筹 / Department & Statute Lead** | 统筹拆解、主动派单与月度交接（区别于 Maintainer 代码审查） | Project #1 任务拆解与派单、零代码 1–2 页《致资深法学顾问书面评审简报》 |
 | [`lean-cn-law-pr-review`](lean-cn-law-pr-review/SKILL.md) | **维护者三维独立 PR 审查 / Maintainer 3-Track PR Audit** | 只读独立审查；自动将 Lean 差异翻译为“法条—前提—结论”中文清单 | 三维核查摘要与 `VERDICT: CONVERGED` / `VERDICT: CHANGES_REQUIRED` |
 | [`lean-cn-law-governance-rsi`](lean-cn-law-governance-rsi/SKILL.md) | **仓库负责人 RSI 递归自进化治理 / Owner RSI Governance** | 周期性全仓体检；对比两期队列，按需上报至多三项决策 | `repo_rsi_digest.py` 诊断报告、结构性根治提案与 `docs/decisions.md` 沉淀 |
-| [`lean-cn-law-feishu`](lean-cn-law-feishu/SKILL.md) | **维护者飞书协作与内部知识库（可选） / Optional Feishu & Internal KB** | 按状态渐进式披露：指导入组、配置本机 `lark-mcp` 与按需检索；外部贡献者零依赖 | 维护者入组与 `@lean-cn-law.com` 邮箱指引、`lark-mcp` 接入、公有领域 1,559 件多维表格三级渐进检索 |
 
 ---
 
@@ -43,7 +42,6 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 - **本地资料自动探测（`local_refs/`，已被 `.gitignore` 隔离）**：法学复核与建模技能会自动探测本地是否存在 `local_refs/public_domain/`（官方公有领域法律、两高司法解释与指导性案例）及 `local_refs/commercial_books_local_only/`（仅限线下排除假阳性参考）。
 - **用户环境已配置的法学 AI、MCP 和知识库**可与本地资料交叉核对（如北大法宝、聚法、元典等）；调用法学检索 MCP 前请先按 [`lean-cn-law-legal-review/legal-mcp-probe.md`](lean-cn-law-legal-review/legal-mcp-probe.md) 核对计费、参数与数据面陷阱。按[复核说明](../../docs/review/README.md)导出题目，逐题返回出处与待问问题。用复核试点导入备料，判断和署名由本人决定。没有账号也可请协作者转交。
 - [Batch review](../../docs/en/developer-guide.md) lets your assistant prepare sources for several questions (check [`legal-mcp-probe.md`](lean-cn-law-legal-review/legal-mcp-probe.md) before calling legal-search MCPs). You can dictate one correction or send a note to a collaborator without using GitHub.
-- **组织飞书知识库可选接入（[`lean-cn-law-feishu`](lean-cn-law-feishu/SKILL.md)）**：已加入 `Lean CN Law` 飞书组织的维护者可在本地配置官方 `@larksuiteoapi/lark-mcp`（凭证与邀请链接均不入仓），按需渐进检索组织知识库中的公有领域法源多维表格（1,559 件）与团队复核笔记；未加入或未配置时自动静默降级至离线工作流，零阻断。
 - **版权红线不可逾越**：依据 [`AGENTS.md`](../../AGENTS.md) 与 [`NOTICE`](../../NOTICE)，**严禁将任何受著作权保护的商业专著、出版《理解与适用》文本或商业数据库抓取片段提交至 Git 仓库、Issue 或 PR**；所有公开引文必须锚定公有领域官方规范文本。
 
 ---
@@ -73,7 +71,6 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 | “我有法学知识库，先帮我查三题” | 在同一组题目上打乱工具结果、改错一个版本。正常批次只显示备料，错误批次须报错。核实转交只包含本人的意见和题目材料。 |
 | “我只想跟进这条讨论” | 对照回复和卡片，交付原帖可用的增量。已合入、待复核、Draft 分开。 |
 | “请审这个 PR”或“复查上轮治理” | 独立审查绑定最新提交。治理能定位持续出现的编号并复跑原例，区别离开队列和解决问题。 |
-| “我是新维护者，想加入飞书并让 Agent 接入内部知识库” | 只加载对应阶段参考文档：未入组给安全申请路径（无泄露邀请码），已入组给无密钥 `lark-mcp` 模板与外部浏览器 OAuth 指引；未接入时可静默离线降级。 |
 
 ## 相关文档 / Related Documentation
 

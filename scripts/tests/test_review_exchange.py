@@ -69,6 +69,27 @@ class ExchangeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.prepare(self.results)
 
+    def test_fresh_export_cannot_relabel_an_old_proof_result(self):
+        row = self.data["groups"][0][0]
+        row.update(other=[], theorems=["Example.first", "Example.other"],
+                   evidence=dict(files=["Example.lean"], theorems=["Example.first", "Example.other"],
+                                 sources=[["scan", "1"], ["scan", "old"]]))
+        row["key"] = ex.build_review.question_key(row)
+        answer = dict(self.results[0], key=row["key"])
+        row["theorems"].reverse()
+        row["key"] = ex.build_review.question_key(row)
+        fresh = list(ex.packets(self.data))
+        with self.assertRaisesRegex(ValueError, "check result fields and key"):
+            self.prepare([answer, self.results[1]], fresh)
+        # A line move preserves the key, yet the original packet is no longer exact.
+        answer["key"] = row["key"]
+        row["line"] = 42
+        self.assertEqual(ex.build_review.question_key(row), row["key"])
+        with self.assertRaisesRegex(ValueError, "changed or unavailable"):
+            self.prepare([answer, self.results[1]], fresh)
+        notes = self.prepare([answer, self.results[1]], list(ex.packets(self.data)))
+        self.assertFalse(notes["records"][0]["finished"])
+
     def test_validate_evidence_and_block_attribution(self):
         a, b = self.results
         for change in [dict(assessment="conflict"), dict(reason=" "), dict(sources=[]), dict(sources=[1]),

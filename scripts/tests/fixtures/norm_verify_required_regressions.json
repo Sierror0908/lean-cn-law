@@ -618,5 +618,236 @@
         "declaration": "NormSemanticsPilot.constitution"
       }
     ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentOfficeBinding"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentProjection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialOfficeBinding"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialProjection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.procuratorStagesBinding"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.approvalProjection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.quotationRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p1"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.quotationRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p2"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.historicalQuotationRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentText2018"
+      },
+      {
+        "text": "corpus/constitution-history/edition-2018.txt"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.historicalQuotationRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialText2018"
+      },
+      {
+        "text": "corpus/constitution-history/edition-2018.txt"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.historicalQuotationRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentText2004"
+      },
+      {
+        "text": "corpus/constitution-history/edition-2004.txt"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.historicalQuotationRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialText2004"
+      },
+      {
+        "text": "corpus/constitution-history/edition-2004.txt"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.unavailableExtractionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2004Art101p2"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.CentralMilitaryCommission.compositionBinding"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.CentralMilitaryCommission.compositionProjection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedPairsItem10"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedItem10Projection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedPairsItem11"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedItem11Projection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedPairsItem12"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedItem12Projection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedPairsItem13"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedItem13Projection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedPairsItem14"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedItem14Projection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedPairsItem15"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.ListedPowers.listedItem15Projection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
+  },
+  {
+    "function": "CnLawNormVerify.enumerationProjectionRegressions",
+    "arguments": [
+      {
+        "declaration": "CnLaw.Semantics.Constitution.CommitteeDistinctions.treatyPairs"
+      },
+      {
+        "declaration": "CnLaw.Semantics.Constitution.CommitteeDistinctions.treatyActionProjection"
+      },
+      {
+        "declaration": "NormSemanticsPilot.constitution"
+      }
+    ]
   }
 ]

@@ -67,9 +67,22 @@ open CnLaw CnLaw.DatedReference CnLaw.Semantics.OrganizationAuthority
       supporting := [⟨source2004Art124p1,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art129p1,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Amendment52,.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((amendment))
 
+/-- 本专题只选择经核对的2004、2018版，不扩展到未纳入本模型的其他历史正文。 -/
+@[legal_model] def supervisionVersionAt (day : Day) : CnLaw.Edition.Lookup :=
+  CnLaw.Edition.lookup [edition2004, edition2018] "cn_01_001" day
+
+@[legal_model] def supervisionVersionBinding :=
+  CnLaw.LegalModel.mk
+    { source := source2018Amendment52, methods := [.historical,.literal]
+      conclusion := "据已核对的修正案通过施行日，在2004版与2018版之间选择适用版别。"
+      scopeNote := "依既有版别元数据，只对本专题选入的两个版本及修正时间边界作判断。"
+      supporting := [⟨source2004Art124p1,.relatedProvision,"修正前法院条文。"⟩,
+        ⟨source2018Art124p1,.relatedProvision,"修正后新增监察条文。"⟩] }
+    supervisionVersionAt
+
 /-- 修正案通过施行的日期边界：前一日选旧版，当日选新版。 -/
-theorem amendmentDateBoundary : CnLaw.Edition.lookup [edition2004, edition2018] "cn_01_001" 20180310 = .unique edition2004 ∧
-    CnLaw.Edition.lookup [edition2004, edition2018] "cn_01_001" 20180311 = .unique edition2018 := by decide
+theorem amendmentDateBoundary : supervisionVersionAt 20180310 = .unique edition2004 ∧
+    supervisionVersionAt 20180311 = .unique edition2018 := by decide
 
 /-- 新增监察条款并非旧法院条款的后继；两版相同条号不能自动认定为同一条款。 -/
 theorem courtRenumbering : amendment.successors (edition2004.position ⟨124,0⟩ [1]) = [edition2018.position ⟨129,0⟩ [1]] ∧
@@ -87,7 +100,7 @@ example : amendment.successors? (edition2018.position ⟨124,0⟩ [1]) = none �
 
 /-- 第124条：国家和地方各级主任的每届任期与本级人大届期相同；仅国家监察委员会
 主任在本条有连续两届的上限。参数为已经核定的连续届数，不判断个案选举或任命效力。 -/
-@[legal_model] inductive Level where
+@[legal_model, legal_non_action] inductive Level where
   | national | local
   deriving DecidableEq, Repr
 
@@ -106,6 +119,18 @@ level 确定国家或地方层级，directorTerm、congressTerm 采用同一届�
       conclusion := "监察委员会主任每届任期同本级人大，国家监察委员会主任连续任职不得超过两届。"
       scopeNote := "两届限制仅国家监察委员会主任；个案职位及届数另查。" }
     ((directorTermWithinArt124))
+
+/-- 设立条文明列国家和地方监察委员会；层级映射不自行推出主任任职事实。 -/
+@[legal_model] def supervisionLevels : CnLaw.LegalModel (List Level) :=
+  ⟨{ source := source2018Art124p1, methods := [.literal]
+     conclusion := "宪法明列国家及地方各级监察委员会两类层级。"
+     scopeNote := "地方层级内具体机关及主任身份仍需核定。" }, [.national,.local]⟩
+@[legal_model] def supervisionLevelMapping : CnLaw.LegalModel.EnumerationMapping supervisionLevels :=
+  { entries := [("国家监察委员会",[.national]), ("地方各级监察委员会",[.local])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
 
 /-- 国家监察委员会主任：每届任期相等与连续届数上限为合取条件。 -/
 theorem nationalTerm_iff (d c n : Nat) :

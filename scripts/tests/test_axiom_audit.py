@@ -6,6 +6,7 @@ from __future__ import annotations
 import contextlib
 import io
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -20,6 +21,13 @@ import verify  # noqa: E402
 
 @unittest.skipUnless(shutil.which("lake") or (Path.home() / ".elan/bin/lake").exists(), "Lean toolchain required")
 class AxiomAuditSourceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        # The parser now lives in a compiled Lean library module: cold CI has
+        # not built the inventory yet when the Python tests are first run.
+        subprocess.run(verify.lean_cmd("lake build CnLawNormVerify.Inventory"),
+                       cwd=ROOT, check=True)
+
     def check_source(self, source: str, public: list[str]) -> set[str]:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

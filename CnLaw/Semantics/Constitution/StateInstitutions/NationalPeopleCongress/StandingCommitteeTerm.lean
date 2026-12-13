@@ -49,13 +49,21 @@ def committeeOfficeReading : CnLaw.Interpretation.Reading SourceText where
   externalFacts := ["具体人员的实际职务、身份与人数。"]
 
 /-- 第65条所列常委会组成职务类别，与具体机构人员数量和任职资格区分。 -/
-@[legal_model] inductive Office where
+@[legal_model, legal_non_action] inductive Office where
   | chair | viceChair | secretaryGeneral | member
   deriving DecidableEq, Repr
 
 /-- 直接绑定四款职务名单并保留逐款来源，使四类职务完整性可以独立核对；不能把四个类别当作四名实际组成人员。 -/
 @[legal_model] def committeeOfficeTypeModel : CnLaw.LegalModel (List Office) :=
   ⟨committeeOfficeReading, [.chair,.viceChair,.secretaryGeneral,.member]⟩
+
+@[legal_model] def committeeOfficeTypeMapping : CnLaw.LegalModel.EnumerationMapping committeeOfficeTypeModel :=
+  { entries := [("委员长，",[.chair]), ("副委员长若干人",[.viceChair]),
+      ("秘书长",[.secretaryGeneral]), ("委员若干人",[.member])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
 
 /-! ### 模型回归 -/
 -- 四款明列职务类型的数量为四，不是人员实有总数。

@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_074",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.measures_breach_iff"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.canteen_breaches_iff"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.FoodWaste.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.FoodWaste.edges1"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.correction_iff"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.fine_iff"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.fine_edges"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.warning_iff"
+  },
+  {
+    "law_id": "cn_04_074",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.FoodWaste.Enforcement",
+    "theorem": "CnLaw.Semantics.FoodWaste.implementation_boundary"
+  }
+]

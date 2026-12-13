@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.movement_iff"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.reportDue_iff"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.failure_iff"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.penalty_iff"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.pending_iff"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.fine_iff"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.exceptions"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier",
+    "theorem": "CnLaw.Semantics.FrontierHealthQuarantine.fine_edges"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.BorderGoods.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.BorderGoods.edges1"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.BorderGoods.edges2"
+  },
+  {
+    "law_id": "cn_04_009",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.BorderGoods.common_positive_iff"
+  }
+]

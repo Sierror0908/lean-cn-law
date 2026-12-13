@@ -96,9 +96,12 @@ class TriageWorkflowSecurityTests(unittest.TestCase):
         self.assertFalse(self.raw.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(b"\r\n", self.raw)
 
-    def test_uses_only_builtin_github_token(self) -> None:
-        secret_refs = set(re.findall(r"secrets\.([A-Za-z0-9_]+)", self.text))
-        self.assertEqual(secret_refs, {"GITHUB_TOKEN"})
+    def test_only_archive_job_uses_project_token(self) -> None:
+        triage, marker, archive = self.text.partition("\n  archive-done:\n")
+        self.assertTrue(marker)
+        pattern = r"secrets\.([A-Za-z0-9_]+)"
+        self.assertEqual(set(re.findall(pattern, triage)), {"GITHUB_TOKEN"})
+        self.assertEqual(set(re.findall(pattern, archive)), {"PROJECT_ARCHIVE_TOKEN"})
 
     def test_fork_safety_guards_present(self) -> None:
         self.assertIn("ref: main", self.text)

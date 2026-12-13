@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_04_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.Adjustment",
+    "theorem": "CnLaw.Semantics.CustomsRank.levels_exact"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.Adjustment",
+    "theorem": "CnLaw.Semantics.CustomsRank.single_rank_iff"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.Adjustment",
+    "theorem": "CnLaw.Semantics.CustomsRank.raise_iff"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.Adjustment",
+    "theorem": "CnLaw.Semantics.CustomsRank.lower_iff"
+  }
+]

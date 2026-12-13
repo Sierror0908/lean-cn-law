@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_05_008",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Export",
+    "theorem": "CnLaw.Semantics.ImportExportInspection.filing_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Export",
+    "theorem": "CnLaw.Semantics.ImportExportInspection.refile_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Export",
+    "theorem": "CnLaw.Semantics.ImportExportInspection.packaging_bar_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Export",
+    "theorem": "CnLaw.Semantics.ImportExportInspection.shipment_bar_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "34",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.commodityInspection_art34_zero_goods_value_collapses"
+  }
+]

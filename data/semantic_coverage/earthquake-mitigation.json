@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_033",
+    "article": "29",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.earthquake_art29_cross_province_short_term_no_publisher"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.SeismicMonitoring.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.SeismicMonitoring.edges1"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.major_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.assessment_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.assessment_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.competent_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.correction_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.fine_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.pending_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.outside_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.omission_iff_required"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.within_iff"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.stage_examples"
+  },
+  {
+    "law_id": "cn_04_033",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment",
+    "theorem": "CnLaw.Semantics.EarthquakeMitigation.fine_edges"
+  }
+]

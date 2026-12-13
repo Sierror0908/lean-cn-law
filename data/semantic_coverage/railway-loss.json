@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_05_009",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Railway.LossCompensation",
+    "theorem": "CnLaw.Semantics.Economic.Railway.LossCompensation.capped_full_iff"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Railway.LossCompensation",
+    "theorem": "CnLaw.Semantics.Economic.Railway.LossCompensation.exemption_iff"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "60",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.railway_art60_unit_fine_unbacked_by_criminal_art136"
+  }
+]

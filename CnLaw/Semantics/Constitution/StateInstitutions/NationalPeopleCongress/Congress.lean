@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.TimePeriod
 import CnLaw.Semantics.Shared.NumericBounds
@@ -26,12 +27,12 @@ open CnLaw.Semantics.ComparisonConditions CnLaw.TimePeriod
 /-! ## 共用类型（非独立法律判断） -/
 
 /-- 第59条第一款列举的代表选出单位。代表具体名额、选举资格与程序另依法律确定。 -/
-@[legal_model] inductive ElectingUnit where
+@[legal_model, legal_non_action] inductive ElectingUnit where
   | province | autonomousRegion | municipality | specialAdministrativeRegion | armedForces
   deriving DecidableEq, Repr
 
 /-- 主持全国人大代表选举、召集会议、选举国家监察委员会主任的机关。 -/
-@[legal_model] inductive Function where
+@[legal_model, legal_action] inductive Function where
   | presideDeputyElection | conveneSession | electSessionPresidium | electSupervisionDirector
   deriving DecidableEq, Repr
 
@@ -59,6 +60,15 @@ def electingUnitsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceTe
 
 @[legal_model] def electingUnitsModelBinding :=
   CnLaw.LegalModel.mk electingUnitsReading (electingUnits)
+
+@[legal_model] def electingUnitMapping : CnLaw.LegalModel.EnumerationMapping electingUnitsModelBinding :=
+  { entries := [("省",[.province]), ("自治区",[.autonomousRegion]), ("直辖市",[.municipality]), ("特别行政区",[.specialAdministrativeRegion]), ("军队",[.armedForces])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
 
 @[legal_source] def minorityRepresentationSource : CnLaw.LawSource.SourceText where
   provision := ⟨.registered "cn_01_001","2018-03-11",⟨59,0⟩,"1"⟩
@@ -125,6 +135,18 @@ def institutionFunctionsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.S
 
 @[legal_model] def institutionFunctionsModelBinding :=
   CnLaw.LegalModel.mk institutionFunctionsReading (Function.holder)
+
+@[legal_model] def institutionFunctions : CnLaw.LegalModel (List Function) :=
+  CnLaw.LegalModel.mk institutionFunctionsReading [.presideDeputyElection,.conveneSession,.electSessionPresidium,.electSupervisionDirector]
+
+@[legal_model] def institutionFunctionMapping : CnLaw.LegalModel.EnumerationMapping institutionFunctions :=
+  { entries := [("代表的选举由全国人民代表大会常务委员会主持",[.presideDeputyElection]), ("全国人民代表大会常务委员会召集",[.conveneSession]), ("选举主席团主持会议",[.electSessionPresidium]), ("选举国家监察委员会主任",[.electSupervisionDirector])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
 
 /-! ### 模型回归 -/
 
@@ -295,5 +317,17 @@ def presidiumReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText w
 example : presidiumMayChair npcOrgId true true = true := by decide
 -- 没有本次开会事实，即使选举条件输入为真也不能认定该次主持符合条文。
 example : presidiumMayChair npcOrgId false true = false := by decide
+
+/-! ## 共享动作概念的本条解释适配
+只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
+
+@[legal_model] def congressFunctionConcepts : CnLaw.LegalModel (Function → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
+  CnLaw.LegalModel.mk institutionFunctionsReading
+    (fun
+      | .presideDeputyElection => [.preside,.elect]
+      | .conveneSession => [.convene]
+      | .electSessionPresidium => [.elect]
+      | .electSupervisionDirector => [.elect])
+
 
 end CnLaw.Semantics.Constitution.Congress

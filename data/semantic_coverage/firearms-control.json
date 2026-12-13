@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_04_030",
+    "article": "30",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.tcm_art28_and_firearms_art30_prefecture_city_gap"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Penalties",
+    "theorem": "CnLaw.Semantics.FirearmsControl.rental_caps_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.Penalties",
+    "theorem": "CnLaw.Semantics.FirearmsControl.warning_without_additional_iff"
+  }
+]

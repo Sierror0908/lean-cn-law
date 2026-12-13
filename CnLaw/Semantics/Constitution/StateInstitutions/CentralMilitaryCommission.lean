@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.CommitteeLists
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Personnel
@@ -39,10 +40,10 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 /-! ## 第93条第2—5款：组成人员与人数表述 -/
 
 /-- 第93条第二至五款所列的三个职务类别：主席、副主席、委员。类型不含实际任职人，人数另由数量表述记录。 -/
-@[legal_model] inductive Seat where | chair | viceChair | member deriving DecidableEq
+@[legal_model, legal_non_action] inductive Seat where | chair | viceChair | member deriving DecidableEq
 
 /-- 第93条第3—5款的数量表述：一席为单数职务的模型读法，若干不设定具体人数。 -/
-@[legal_model] inductive NumberSpecified where | one | several deriving DecidableEq
+@[legal_model, legal_non_action] inductive NumberSpecified where | one | several deriving DecidableEq
 
 /-- 第93条明列主席、副主席和委员三类职务；列表表达组成类型，并非实际在任人员名册。 -/
 @[legal_model] def composition : List (Seat × NumberSpecified) :=
@@ -60,6 +61,27 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
        ⟨⟨⟨.registered "cn_01_001","2018-03-11",⟨93,0⟩,"4"⟩,"副主席若干人，"⟩,.relatedProvision,"副主席人数。"⟩,
        ⟨⟨⟨.registered "cn_01_001","2018-03-11",⟨93,0⟩,"5"⟩,"委员若干人。"⟩,.relatedProvision,"委员人数。"⟩] },
    composition⟩
+
+/-- 明列三类职务及其数量读法以各子款原文为依据；单数主席不是补写“一人”。 -/
+@[legal_model] def compositionMapping : CnLaw.LegalModel.EnumerationMapping compositionBinding :=
+  { entries := [("主席，",[(.chair,.one)]), ("副主席若干人",[(.viceChair,.several)]),
+      ("委员若干人",[(.member,.several)])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+/-- 真实组成核验只声明本条实际词义；抽取可省去主席后的逗号。
+漏项、错配、换序等一般行为由通用核验回归覆盖，不为本条另造反例。 -/
+@[norm_projection] def compositionProjection : CnLaw.LegalModel.EnumerationProjection compositionBinding :=
+  { relation := .composition, paragraphRelations := [.composition], actor := "中央军事委员会",
+    prerequisites := []
+    decode := fun text => do
+      guard (text.startsWith "由" && text.endsWith "组成")
+      ((text.drop 1 |>.dropEnd 2).toString.splitOn "、").mapM fun token => do
+        let canonical := if token == "主席" then "主席，" else token
+        let [value] ← compositionMapping.decode canonical | none
+        return value }
 
 /-! ## 第93条第6款：主席负责制 -/
 
@@ -99,7 +121,10 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
   if office == responsibleOffice then [npcOrgId,npcscOrgId] else []
 
 /-- 负责与报告工作是可区分的义务类型；第94条只明列前者。 -/
-@[legal_model] inductive Duty where | responsibility | reporting deriving DecidableEq
+@[legal_model, legal_action] inductive Duty where | responsibility | reporting deriving DecidableEq
+
+/- 报告工作为比较用的非本条义务类型，不以第94条的沉默否定其他法源。 -/
+attribute [legal_auxiliary "用于区别本条未列的报告工作义务，不是第94条明列"] Duty.reporting
 
 /-- 限定为第94条明文的义务类型。其他法源中的义务另行核对。
 在本条列明的负责对象中仅返回负责义务，不返回报告工作义务；受任职、相对机关的实际事实约束。 -/
@@ -122,6 +147,23 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
      scopeNote := "本条明列义务；其他法源另查。" },
    expressDuties⟩
 
+@[legal_model] def responsibilityMapping : CnLaw.LegalModel.EnumerationMapping responsibilityBinding :=
+  { entries := [("全国人民代表大会和", [npcOrgId]), ("全国人民代表大会常务委员会", [npcscOrgId])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+@[legal_model] def dutyBinding : CnLaw.LegalModel (List Duty) :=
+  CnLaw.LegalModel.mk militaryAccountabilityModelBinding.reading
+    (expressDuties .militaryChair npcOrgId)
+@[legal_model] def dutyMapping : CnLaw.LegalModel.EnumerationMapping dutyBinding :=
+  { entries := [("负责", [.responsibility])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
 /-! ## 模型回归 -/
 
 -- 第94条第一正例：军委主席对全国人大承担本条明示负责义务，不增加报告义务。
@@ -129,5 +171,15 @@ example : expressDuties .militaryChair npcOrgId = [.responsibility] := by decide
 
 -- 相同相对机关但职务换为总理，不能适用第94条；这不否定总理依其他条款承担责任。
 example : expressDuties .premier npcOrgId = [] := by decide
+
+/-! ## 共享动作概念的本条解释适配
+只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
+
+@[legal_model] def militaryDutyActionConcepts : CnLaw.LegalModel (Duty → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
+  CnLaw.LegalModel.mk militaryAccountabilityModelBinding.reading
+    (fun
+      | .responsibility => [.beResponsible]
+      | .reporting => [])
+
 
 end CnLaw.Semantics.Constitution.CentralMilitaryCommission

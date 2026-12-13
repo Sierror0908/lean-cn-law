@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_04_022",
+    "article": "31",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.prison_art31_fugitive_capture_after_30days_unsat"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.Prison.Leave",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Leave.visit_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.Prison.Leave",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Leave.duties_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.Prison.Leave",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Leave.special_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.Prison.Leave",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Leave.relaxation_iff"
+  }
+]

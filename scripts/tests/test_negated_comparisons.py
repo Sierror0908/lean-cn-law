@@ -21,6 +21,45 @@ def matches(text):
 
 
 class NegatedComparisonsTest(unittest.TestCase):
+    def test_negated_strict_bounds_include_equality(self):
+        for verbs, op, token_op in (
+            (("超过", "高于", "多于", "大于"), "<=", "le"),
+            (("低于", "少于", "小于"), ">=", "ge"),
+        ):
+            for verb in verbs:
+                for negation in ("未", "不", "不得"):
+                    quote = negation + verb + "十日"
+                    text = "期限" + quote + "。"
+                    end = 2 + len(quote)
+                    with self.subTest(quote=quote):
+                        self.assertEqual(matches(text), [(2, end, op, quote, DAY)])
+                        token = parse_at(text, 2, end)
+                        self.assertIsNotNone(token)
+                        self.assertEqual((token.op, token.amount, token.unit, token.text, token.span),
+                                         (token_op, 10, "calendarDay", quote, (2, end)))
+
+    def test_negation_prevents_spurious_strict_gap(self):
+        for left, left_op, right, right_op in (
+            ("未超过十日", "<=", "少于十日", "<"),
+            ("未低于十日", ">=", "超过十日", ">"),
+            ("超过十日", ">", "少于十日", "<"),
+        ):
+            text = left + "，" + right
+            with self.subTest(text=text):
+                self.assertEqual(matches(text), [(0, len(left), left_op, left, DAY),
+                                                 (len(left) + 1, len(text), right_op, right, DAY)])
+
+    def test_negated_ratio_captures_and_compound_prefixes(self):
+        for quote, op, groups in (
+            ("未高于百分之十", "<=", ("十", None, None, None, None)),
+            ("未少于三分之一", ">=", (None, "三", "一", None, None)),
+        ):
+            with self.subTest(quote=quote):
+                self.assertEqual(matches(quote), [(0, len(quote), op, quote, groups)])
+        for text in ("不得不超过十日", "不得不低于十日"):
+            with self.subTest(text=text):
+                self.assertEqual(matches(text), [])
+
     def test_negated_prefixes(self):
         for prefix in ("不满", "未满", "未达到"):
             quote = prefix + "十日"

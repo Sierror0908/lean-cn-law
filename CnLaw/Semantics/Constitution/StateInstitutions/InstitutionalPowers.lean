@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.InterpretiveAuthority
 import CnLaw.Semantics.Constitutional.Organization.Authority
@@ -67,7 +68,7 @@ theorem stateLegislativePower_iff (actor : OrgId) :
 
 
 /-- 第67条第1项包含两项职能，第4项单列解释法律。 -/
-@[legal_model] inductive StandingCommitteeFunction where
+@[legal_model, legal_action] inductive StandingCommitteeFunction where
   | interpretConstitution | superviseImplementation | interpretStatute
   deriving DecidableEq, Repr
 
@@ -115,6 +116,20 @@ theorem stateLegislativePower_iff (actor : OrgId) :
      scopeNote := "仅核对该项明列职能。" },
    ([.interpretConstitution,.superviseImplementation,.interpretStatute] : List StandingCommitteeFunction).filter
      (fun f => f.item == 4)⟩
+
+@[legal_model] def standingItem1Mapping : CnLaw.LegalModel.EnumerationMapping standingItem1Binding :=
+  { entries := [("解释宪法",[.interpretConstitution]), ("监督宪法的实施",[.superviseImplementation])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+@[legal_model] def standingItem4Mapping : CnLaw.LegalModel.EnumerationMapping standingItem4Binding :=
+  { entries := [("解释法律",[.interpretStatute])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
 
 /-- 对每一个建模内的三项职能，机关判定等价于常委会标识；职权对象及行权条件由其他模型限定。 -/
 theorem holdsArt67Function_iff (actor : OrgId) (f : StandingCommitteeFunction) :
@@ -189,5 +204,16 @@ theorem art89OtherPower_established_iff (e : Option FactStatus) :
   cases e with
   | none => decide
   | some s => cases s <;> decide
+
+/-! ## 共享动作概念的本条解释适配
+只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
+
+@[legal_model] def standingActionConcepts : CnLaw.LegalModel (StandingCommitteeFunction → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
+  CnLaw.LegalModel.mk standingFunctionsModelBinding.reading
+    (fun
+      | .interpretConstitution => [.interpret]
+      | .superviseImplementation => [.supervise,.implement]
+      | .interpretStatute => [.interpret])
+
 
 end CnLaw.Semantics.Constitution

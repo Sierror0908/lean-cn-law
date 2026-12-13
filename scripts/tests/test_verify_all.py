@@ -88,6 +88,17 @@ class VerifyAllTests(unittest.TestCase):
             for script in ("sync_registry.py", "build_defect_ledger.py", "build_site.py")
         ])
 
+    def test_dispatched_wall_check_uses_single_parent(self) -> None:
+        self.git.return_value = "c" * 40 + "\n"
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_dispatch"):
+            self.assertEqual(verify_all.main(["--stage", "topic", "--ci"]), 0)
+        self.git.assert_called_once_with(
+            ["git", "rev-parse", "--verify", "--end-of-options", "HEAD^1^{commit}"],
+            cwd=verify_all.ROOT, text=True,
+        )
+        for cmd in self.commands():
+            self.assertEqual(cmd[2:], ("--base", "c" * 40))
+
     def test_pr_without_merge_checkout_fails_before_checks(self) -> None:
         self.git.side_effect = subprocess.CalledProcessError(128, "git")
         with patch.dict(os.environ, GITHUB_EVENT_NAME="pull_request"):

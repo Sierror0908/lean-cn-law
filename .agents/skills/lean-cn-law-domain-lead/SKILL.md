@@ -77,5 +77,5 @@ description: "Department and single-statute lead coordination workflow for lean-
 ```
 
 ### 4. 顾问反馈回流闭环
-- 收到资深顾问的书面批注或口头反馈后，AI 负责将其整理为规范的中文复核记录，取得公开许可并确认署名方式后回写至对应部门复核 Issue（`#442`–`#449`）；已加入组织飞书的负责人也可按[`飞书协作技能`](../lean-cn-law-feishu/SKILL.md)将内部简报或复核备忘同步沉淀至组织知识库（可选，零外部依赖）。
+- 收到资深顾问的书面批注或口头反馈后，AI 负责将其整理为规范的中文复核记录，取得公开许可并确认署名方式后回写至对应部门复核 Issue（`#442`–`#449`）；
 - 若顾问意见推翻或修正了既有公开定性，立即交由维护者按 [`docs/maintainer-playbook.md`](../../../docs/maintainer-playbook.md) 登记入 [`docs/decisions.md`](../../../docs/decisions.md) 并派发模型纠偏任务。

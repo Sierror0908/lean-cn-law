@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_04_031",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.CivilAirDefense.Liability",
+    "theorem": "CnLaw.Semantics.CivilAirDefense.duty_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CivilAirDefense.Liability",
+    "theorem": "CnLaw.Semantics.CivilAirDefense.build_order_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CivilAirDefense.Liability",
+    "theorem": "CnLaw.Semantics.CivilAirDefense.build_plan_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CivilAirDefense.Liability",
+    "theorem": "CnLaw.Semantics.CivilAirDefense.correction_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CivilAirDefense.Liability",
+    "theorem": "CnLaw.Semantics.CivilAirDefense.fine_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CivilAirDefense.Liability",
+    "theorem": "CnLaw.Semantics.CivilAirDefense.compensation_iff"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CivilAirDefense.Liability",
+    "theorem": "CnLaw.Semantics.CivilAirDefense.no_fine"
+  },
+  {
+    "law_id": "cn_04_031",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CivilAirDefense.Liability",
+    "theorem": "CnLaw.Semantics.CivilAirDefense.disjoint_fines"
+  }
+]

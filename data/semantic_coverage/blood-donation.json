@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_04_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.Trading",
+    "theorem": "CnLaw.Semantics.BloodDonation.trade_iff"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.Trading",
+    "theorem": "CnLaw.Semantics.BloodDonation.namedSale_iff"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.Trading",
+    "theorem": "CnLaw.Semantics.BloodDonation.grounds_iff"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.BloodDonation.Trading",
+    "theorem": "CnLaw.Semantics.BloodDonation.fine_status"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.ClinicalBlood.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_032",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.ClinicalBlood.edges1"
+  }
+]

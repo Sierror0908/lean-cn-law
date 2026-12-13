@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_02_021",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.Display",
+    "theorem": "CnLaw.Semantics.NationalEmblem.prohibited_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.Display",
+    "theorem": "CnLaw.Semantics.NationalEmblem.excluded_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.Display",
+    "theorem": "CnLaw.Semantics.NationalEmblem.production_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.Display",
+    "theorem": "CnLaw.Semantics.NationalEmblem.standard_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.Display",
+    "theorem": "CnLaw.Semantics.NationalEmblem.unclassified_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.Display",
+    "theorem": "CnLaw.Semantics.NationalEmblem.duty_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.Display",
+    "theorem": "CnLaw.Semantics.NationalEmblem.failure_iff"
+  }
+]

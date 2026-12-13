@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_02_032",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
+    "theorem": "CnLaw.Semantics.EEZContinentalShelf.fishery_satisfied_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
+    "theorem": "CnLaw.Semantics.EEZContinentalShelf.resources_required_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval",
+    "theorem": "CnLaw.Semantics.EEZContinentalShelf.research_satisfied_iff"
+  }
+]

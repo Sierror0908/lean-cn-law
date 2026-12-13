@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_04_054",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority",
+    "theorem": "CnLaw.Semantics.DiplomaticPersonnel.diplomaticAmbassador_iff"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority",
+    "theorem": "CnLaw.Semantics.DiplomaticPersonnel.diplomaticOpinion_iff"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority",
+    "theorem": "CnLaw.Semantics.DiplomaticPersonnel.consularJunior_iff"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority",
+    "theorem": "CnLaw.Semantics.DiplomaticPersonnel.consularMission_iff"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority",
+    "theorem": "CnLaw.Semantics.DiplomaticPersonnel.missionRoles_iff"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority",
+    "theorem": "CnLaw.Semantics.DiplomaticPersonnel.seniorAuthority_iff"
+  },
+  {
+    "law_id": "cn_04_054",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority",
+    "theorem": "CnLaw.Semantics.DiplomaticPersonnel.stageChange_iff"
+  }
+]

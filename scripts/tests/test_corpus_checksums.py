@@ -12,7 +12,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_skeleton
 import verify
-from corpus_checksums import article_directory_digest, read_verified_corpus
+from corpus_checksums import (
+    _RESERVED_DOS_NAMES, _relative_path, article_directory_digest, read_verified_corpus,
+)
 from extract_definitions import definition_report
 from norm_sources import CorpusIndex, Position, Rejection
 
@@ -23,7 +25,27 @@ class CorpusChecksumsTests(unittest.TestCase):
         "C:corpus/test.md", "C:\\corpus\\test.md", "\\\\share\\corpus\\test.md",
         "../test.md", "corpus/../test.md", "corpus/./test.md", "corpus//test.md",
         "corpus/test.md/", "corpus/test.md:stream", "corpus/CON.md",
+        "corpus/nul.md", "corpus/COM1.md", "corpus/LPT9.txt", "corpus/CONIN$.md",
         "corpus/alias./test.md", "corpus/alias /test.md", "corpus/test\x00.md",
+    )
+
+    # Representative device-name sample for the path-level guard; the exhaustive 30-name set is
+    # pinned separately by test_reserved_device_name_set_matches_the_documented_names, so a future
+    # edit cannot silently narrow the accepted filename space.
+    reserved_device_paths = tuple(
+        f"corpus/{device}{extension}"
+        for device in ("CON", "PRN", "AUX", "NUL", "con", "nul", "CoN",
+                       "COM1", "COM9", "com2", "LPT1", "LPT9", "CONIN$", "CONOUT$",
+                       "COM\u00b9", "COM\u00b2", "COM\u00b3", "LPT\u00b9")
+        for extension in ("", ".md", ".tar.gz")
+    )
+
+    # Names that merely resemble a device must stay readable, otherwise the guard over-rejects
+    # and a legitimate corpus filename becomes unverifiable.
+    device_lookalike_paths = (
+        "corpus/CONGRESS.md", "corpus/content.md", "corpus/console.md", "corpus/COM0.md",
+        "corpus/COM10.md", "corpus/LPT0.md", "corpus/LPT10.md", "corpus/NULLE.md",
+        "corpus/auxiliary.md", "corpus/principal.md", "corpus/CONX.md", "corpus/第001条.md",
     )
 
     def setUp(self):
@@ -96,6 +118,24 @@ class CorpusChecksumsTests(unittest.TestCase):
             with self.subTest(name=name):
                 entry = dict(self.current, files_sha256={name: "0" * 64})
                 self.assert_rejected_before_read(entry, r"corpus/demo/files_sha256: invalid relative path")
+
+    def test_device_name_guard_matches_the_removed_standard_library_check(self):
+        for name in self.reserved_device_paths:
+            with self.subTest(name=name):
+                self.assertRaisesRegex(
+                    ValueError, "local_file: invalid relative path", _relative_path, name, "local_file",
+                )
+        for name in self.device_lookalike_paths:
+            with self.subTest(name=name):
+                self.assertEqual(str(_relative_path(name, "local_file")), name)
+
+    def test_reserved_device_name_set_matches_the_documented_names(self):
+        expected = frozenset(
+            {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"}
+            | {f"COM{suffix}" for suffix in "123456789\u00b9\u00b2\u00b3"}
+            | {f"LPT{suffix}" for suffix in "123456789\u00b9\u00b2\u00b3"}
+        )
+        self.assertEqual(_RESERVED_DOS_NAMES, expected)
 
     def test_rejects_linked_entries_and_ancestors(self):
         linked_file = self.root / "linked.md"

@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_04_034",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Obstructions",
+    "theorem": "CnLaw.Semantics.FireProtection.prohibited_iff"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "49",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.fireLaw_art46_art49_non_fire_rescue_compensation_gap"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Obstructions",
+    "theorem": "CnLaw.Semantics.FireProtection.passage_iff"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Obstructions",
+    "theorem": "CnLaw.Semantics.FireProtection.other_items_iff"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Obstructions",
+    "theorem": "CnLaw.Semantics.FireProtection.unit_iff"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Obstructions",
+    "theorem": "CnLaw.Semantics.FireProtection.personal_iff"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Obstructions",
+    "theorem": "CnLaw.Semantics.FireProtection.enforcement_iff"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.FireProducts.admissible_iff"
+  }
+]

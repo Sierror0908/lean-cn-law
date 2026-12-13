@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_05_010",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.QuantityLimits",
+    "theorem": "CnLaw.Semantics.TobaccoMonopoly.product_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.QuantityLimits",
+    "theorem": "CnLaw.Semantics.TobaccoMonopoly.breach22_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.QuantityLimits",
+    "theorem": "CnLaw.Semantics.TobaccoMonopoly.breach23_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.TobaccoMonopoly.QuantityLimits",
+    "theorem": "CnLaw.Semantics.TobaccoMonopoly.refer29_iff"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "41",
+    "module": "CnLaw.Findings.NationalZ3Discoveries",
+    "theorem": "CnLaw.Semantics.NationalZ3Discoveries.reconsideration_15day_clashes_with_art20"
+  },
+  {
+    "law_id": "cn_05_010",
+    "article": "41",
+    "module": "CnLaw.Findings.NationalZ3Discoveries",
+    "theorem": "CnLaw.Semantics.NationalZ3Discoveries.reconsideration_patched_consistent"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_07_014",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GridCosts",
+    "theorem": "CnLaw.Semantics.RenewableEnergy.positive_gap_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GridCosts",
+    "theorem": "CnLaw.Semantics.RenewableEnergy.zero_gap_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GridCosts",
+    "theorem": "CnLaw.Semantics.RenewableEnergy.purchase_status"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GridCosts",
+    "theorem": "CnLaw.Semantics.RenewableEnergy.recovery_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GridCosts",
+    "theorem": "CnLaw.Semantics.RenewableEnergy.application_iff"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.RenewableEnergy.GridCosts",
+    "theorem": "CnLaw.Semantics.RenewableEnergy.application_boundary"
+  },
+  {
+    "law_id": "cn_07_014",
+    "article": "30",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.renewableEnergy_art29_to_31_zero_loss_collapse"
+  }
+]

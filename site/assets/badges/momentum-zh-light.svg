@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="80" viewBox="0 0 294 80" role="img" aria-label="全球 LEAN 法律社区 — 贡献者数全球第 1">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4F8FD"/>
+    </linearGradient>
+    <radialGradient id="emblemGlow" cx="13%" cy="50%" r="34%">
+      <stop offset="0%" stop-color="#24B4CC" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#24B4CC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C89F5D"/><stop offset="50%" stop-color="#A97E41"/><stop offset="100%" stop-color="#86602F"/>
+    </linearGradient>
+    <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4A068" stop-opacity="0.74"/><stop offset="50%" stop-color="#1854C0" stop-opacity="0.30"/><stop offset="100%" stop-color="#B49060" stop-opacity="0.74"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="292.5" height="78.5" rx="11" fill="url(#cardBg)" stroke="url(#goldBorder)" stroke-width="1.15"/>
+  <rect x="0.75" y="0.75" width="292.5" height="78.5" rx="11" fill="url(#emblemGlow)"/>
+
+  <circle cx="38" cy="40" r="19" fill="none" stroke="url(#goldFill)" stroke-width="1" opacity="0.52"/>
+  <path d="M38,24.5 C39.3,33.8 44.2,38.7 53.5,40 C44.2,41.3 39.3,46.2 38,55.5 C36.7,46.2 31.8,41.3 22.5,40 C31.8,38.7 36.7,33.8 38,24.5 Z" fill="url(#goldFill)"/>
+  <path d="M38,31.5 C38.8,36.4 41.6,39.2 46.5,40 C41.6,40.8 38.8,43.6 38,48.5 C37.2,43.6 34.4,40.8 29.5,40 C34.4,39.2 37.2,36.4 38,31.5 Z" fill="#1B8CA8" opacity="0.86"/>
+
+  <line x1="69" y1="18" x2="69" y2="62" stroke="#B49060" stroke-opacity="0.26" stroke-width="0.85"/>
+
+  <text x="82" y="24.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" letter-spacing="0.05em" fill="#8F6B38">全球 LEAN 法律社区</text>
+  <text x="82" y="46.5" font-family="Georgia, 'Noto Serif SC', 'STZhongsong', 'PingFang SC', 'Microsoft YaHei', serif" font-size="15.5" font-weight="700" fill="#181830">贡献者数全球第 1</text>
+  <text x="82" y="64.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500" fill="#4A5C7A">超千份合并 PR · 获论文引用</text>
+</svg>

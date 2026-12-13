@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_02_042",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.required_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.omission_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.mannerBreach_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.versionBreach_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.omission_excludes_versionBreach"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.Performance",
+    "theorem": "CnLaw.Semantics.NationalAnthem.recording_unknown"
+  }
+]

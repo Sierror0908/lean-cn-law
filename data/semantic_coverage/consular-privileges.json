@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_02_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.officer_basis"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.noncivil_preserves_basis"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.realty_exception_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.contract_and_other_claims"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.civil_exception_blocks"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.invocable_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.execution_separate"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.staff_basis_iff"
+  },
+  {
+    "law_id": "cn_02_019",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction",
+    "theorem": "CnLaw.Semantics.ConsularPrivileges.unknown_role"
+  }
+]

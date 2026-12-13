@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_04_017",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment.level_injective"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment.administrative_ranges"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment.technical_ranges"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment.promotion_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.Adjustment.reassignment_iff"
+  }
+]

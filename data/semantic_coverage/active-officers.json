@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_04_014",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal.pairBan_iff"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal.homeBan_iff"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal",
+    "theorem": "CnLaw.Semantics.Administrative.ActiveOfficers.Recusal.recusal_iff"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "45",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.activeDutyOfficer_art45_art47_direct_deontic_conflict"
+  },
+  {
+    "law_id": "cn_04_014",
+    "article": "54",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.activeDutyOfficer_art54_1989_vs_2000_conflict"
+  }
+]

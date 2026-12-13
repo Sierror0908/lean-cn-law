@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_02_018",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.School",
+    "theorem": "CnLaw.Semantics.NationalFlag.daily_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.School",
+    "theorem": "CnLaw.Semantics.NationalFlag.festive_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.School",
+    "theorem": "CnLaw.Semantics.NationalFlag.weather_cases"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.School",
+    "theorem": "CnLaw.Semantics.NationalFlag.weekly_iff"
+  }
+]

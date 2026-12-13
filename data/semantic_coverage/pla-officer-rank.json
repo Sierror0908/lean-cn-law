@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_04_012",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.RankLoss",
+    "theorem": "CnLaw.Semantics.PlaOfficerRank.cancellation_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.RankLoss",
+    "theorem": "CnLaw.Semantics.PlaOfficerRank.deprivation_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.RankLoss",
+    "theorem": "CnLaw.Semantics.PlaOfficerRank.referral_iff"
+  }
+]

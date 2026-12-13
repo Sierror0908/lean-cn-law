@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_07_021",
+    "article": "33",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.blackSoil_art21_art33_unfiled_plan_unpenalized"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.ban_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.digging_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.seller_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.buyer_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.knowledge_boundary"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.volume_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.volume_endpoints"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.value_outside_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.value_endpoints"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.access_iff"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.special_boundary"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.special_pending"
+  },
+  {
+    "law_id": "cn_07_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.BlackSoil.Trade",
+    "theorem": "CnLaw.Semantics.BlackSoil.subFen_no_amount"
+  }
+]

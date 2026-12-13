@@ -35,6 +35,8 @@ from build_national_skeleton import (  # noqa: E402
     sec_name_for,
 )
 from national_norm_extract import art_key, norm_identity, norm_ws, validate_norm  # noqa: E402
+from norm_batch import unique_object  # noqa: E402
+from norm_sources import Rejection  # noqa: E402
 from parsers import Article, article_parts  # noqa: E402
 from verify_national import collect_declared_theorems  # noqa: E402
 
@@ -439,7 +441,10 @@ def main() -> int:
             continue
         raw_total += 1
         try:
-            obj = json.loads(line)
+            obj = json.loads(line, object_pairs_hook=unique_object)
+        except Rejection as exc:
+            rejected_counts[exc.code] += 1
+            continue
         except Exception:
             rejected_counts["invalid_json"] += 1
             continue

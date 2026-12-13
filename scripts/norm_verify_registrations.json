@@ -318,16 +318,79 @@
           ]
         },
         {
-          "function": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.localPersonnelRegressions",
+          "function": "CnLawNormVerify.quotationRegressions",
           "arguments": [
             {
-              "declaration": "NormSemanticsPilot.constitution"
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p1"
             },
             {
-              "text": "corpus/constitution-history/edition-2004.txt"
+              "declaration": "NormSemanticsPilot.constitution"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.quotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p2"
+            },
+            {
+              "declaration": "NormSemanticsPilot.constitution"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.historicalQuotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentText2018"
             },
             {
               "text": "corpus/constitution-history/edition-2018.txt"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.historicalQuotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialText2018"
+            },
+            {
+              "text": "corpus/constitution-history/edition-2018.txt"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.historicalQuotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentText2004"
+            },
+            {
+              "text": "corpus/constitution-history/edition-2004.txt"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.historicalQuotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialText2004"
+            },
+            {
+              "text": "corpus/constitution-history/edition-2004.txt"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.unavailableExtractionRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2004Art101p2"
+            },
+            {
+              "declaration": "NormSemanticsPilot.constitution"
             }
           ]
         }
@@ -355,8 +418,7 @@
         "CnLaw.Semantics.Constitution.CommitteeWork",
         "CnLaw.Semantics.Constitution.DeputyMandate",
         "CnLaw.Semantics.Constitution.DeputyProtection",
-        "CnLaw.Semantics.Constitution.MotionsAndQuestions",
-        "CnLaw.Semantics.Constitution.LocalOrgans.Personnel"
+        "CnLaw.Semantics.Constitution.MotionsAndQuestions"
       ],
       "sources": [
         "NormSemanticsPilot.constitution"

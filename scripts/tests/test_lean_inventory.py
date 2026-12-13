@@ -24,6 +24,7 @@ import verify  # noqa: E402
 class NativeTheoremInventoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        verify.run_cmd(verify.lean_cmd("lake build CnLawNormVerify.Inventory"), display_output=False)
         cls.directory = tempfile.TemporaryDirectory()
         cls.root = Path(cls.directory.name)
         (cls.root / "CnLaw").mkdir()
@@ -82,7 +83,8 @@ end InventoryOuter
         # Put the fixture package before the real project's CnLaw package.
         # Lake normally prepends the real package to an inherited LEAN_PATH.
         return verify.lean_cmd(
-            "lake env env LEAN_PATH=" + shlex.quote(verify.lean_file_path(self.root)) + " lean --stdin"
+            "lake env env LEAN_PATH=" + shlex.quote(verify.lean_file_path(self.root) + ":" +
+                verify.lean_file_path(ROOT / ".lake/build/lib/lean")) + " lean --stdin"
         )
 
     def collect(self, modules=None, *, replays=None, output=None):

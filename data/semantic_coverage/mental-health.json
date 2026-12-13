@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_059",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.Treatment",
+    "theorem": "CnLaw.Semantics.MentalHealth.Treatment.surgeryBan_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.Treatment",
+    "theorem": "CnLaw.Semantics.MentalHealth.Treatment.approvals_do_not_lift_ban"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.Treatment",
+    "theorem": "CnLaw.Semantics.MentalHealth.Treatment.listed_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.Treatment",
+    "theorem": "CnLaw.Semantics.MentalHealth.Treatment.ordinary_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.Treatment",
+    "theorem": "CnLaw.Semantics.MentalHealth.Treatment.urgentDuty_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.Treatment",
+    "theorem": "CnLaw.Semantics.MentalHealth.Treatment.urgent_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.Treatment",
+    "theorem": "CnLaw.Semantics.MentalHealth.Treatment.experimentBan_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.Treatment",
+    "theorem": "CnLaw.Semantics.MentalHealth.Treatment.consent_boundaries"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "44",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.mentalHealth_art44_para5_item2_discharge_gap"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.Counselling.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.Counselling.edges1"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "83",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.mentalHealth_art83_stale_gpcl_guardian_ref"
+  }
+]

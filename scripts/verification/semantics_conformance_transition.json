@@ -1,0 +1,37 @@
+{
+  "purpose": "Bounded transition window for in-flight pre-#1864 Ready PRs touching CnLaw/Semantics/*.lean (created before #1864 merged at 2026-12-13T15:44:34Z). Full strict enforcement remains active for all post-#1864 PRs, negative-control PR #1856, local invocations without a grandfathered PR number, and automatically resumes for all PRs after expires_on.",
+  "cutoff_pr": 1864,
+  "cutoff_commit": "9a66c258538367eaef163892ffdc7aa758810e7e",
+  "cutoff_merged_at": "2026-12-13T15:44:34Z",
+  "expires_on": "2026-12-20",
+  "excluded_negative_controls": [
+    1856
+  ],
+  "grandfathered_prs": [
+    1070,
+    1265,
+    1579,
+    1694,
+    1781,
+    1806,
+    1813,
+    1814,
+    1815,
+    1816,
+    1817,
+    1818,
+    1819,
+    1821,
+    1822,
+    1828,
+    1830,
+    1834,
+    1835,
+    1850,
+    1866,
+    1868,
+    1874,
+    1906,
+    1914
+  ]
+}

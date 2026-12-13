@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_04_051",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Release",
+    "theorem": "CnLaw.Semantics.DrugControl.earlyClearance_iff"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Release",
+    "theorem": "CnLaw.Semantics.DrugControl.recapture_blocks"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Release",
+    "theorem": "CnLaw.Semantics.DrugControl.extension_iff"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Release",
+    "theorem": "CnLaw.Semantics.DrugControl.extendedCeiling"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Release",
+    "theorem": "CnLaw.Semantics.DrugControl.mayOrder_iff"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Release",
+    "theorem": "CnLaw.Semantics.DrugControl.release_unknown"
+  }
+]

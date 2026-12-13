@@ -21,7 +21,8 @@
 /corpus/ @Penryn-wu @taohuang1998th-droid @Nimm0ny @ripple-zhu
 /reports/national_300_semantic_audit/ @Penryn-wu @taohuang1998th-droid @Nimm0ny @maix00 @ripple-zhu
 
-# Legal Semantics — all 8 PRC legal departments + shared primitives (domain maintainers only)
+# Legal Semantics — Constitution + all 8 PRC legal departments + shared primitives (domain maintainers only)
+/CnLaw/Semantics/Constitution/ @Penryn-wu @taohuang1998th-droid @Sierror0908 @ripple-zhu
 /CnLaw/Semantics/Constitutional/ @Penryn-wu @taohuang1998th-droid @Sierror0908 @ripple-zhu
 /CnLaw/Semantics/CivilCommercial/ @Penryn-wu @taohuang1998th-droid @weartem13 @tongkeliu @WenjieChenfromChina @ripple-zhu
 /CnLaw/Semantics/CivilCommercial/Bankruptcy/ @Penryn-wu @taohuang1998th-droid @weartem13 @ripple-zhu

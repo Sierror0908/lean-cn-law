@@ -117,15 +117,10 @@ class ReviewTests(unittest.TestCase):
 
     def test_browser_handoff_and_cross_group_notes(self):
         """Optional real DOM check with an isolated profile and offline inputs."""
-        browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
-        if not browser:
-            self.skipTest("Chrome or Chromium not on PATH")
         rows = [next(r for r in g if review.is_open(r)) for g in self.data["groups"] if any(map(review.is_open, g))]
         if len(rows) < 2:
             self.skipTest("Needs two open question groups")
         data = dict(self.data, groups=[[r] for r in rows], pilot=[rows[0]["id"]], practice=True)
-        payload = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
-        script = review.read(review.ROOT / "site/assets/review.js")
         probe = r"""
         (async () => {
           const el = id => document.getElementById(id);
@@ -157,15 +152,132 @@ class ReviewTests(unittest.TestCase):
             document.body.textContent="passed";
         })();
         """
+        self.run_pilot(data, probe)
+
+    def test_browser_changed_evidence_is_read_only(self):
+        row = dict(id="896a74238945", key="1" * 24, aliases=["alias"], title="First",
+                   dep="Test", headline="Question", edition="v1", proof="test.lean")
+        other = dict(row, id="second", key="2" * 24, aliases=[], title="Second")
+        closed = dict(other, id="closed", key="3" * 24, status="confirmed")
+        data = dict(groups=[[row, closed], [], [other], []], pilot=[row["id"]], practice=True,
+                    edition="v1", repo=review.REPO, date="test")
+        setup = """
+        const oldKey="f7c10669239ef3d6ece20697";
+        for(const name of ["done","seen"])localStorage.setItem("cnlaw.review."+name,JSON.stringify([oldKey]));
+        """
+        probe = r"""
+        (async () => {
+          const el=id=>document.getElementById(id);
+          const check=(ok,name)=>{if(!ok)throw Error(name);};
+          const [row,closed,other]=JSON.parse(el("review-data").textContent).groups.flat();
+          const old={id:row.id,key:oldKey,choice:"yes",finished:true,reason:"OLD <em>comment</em>",
+                     preparation:"OLD <img src=x>",sources:["https://github.com/old"]};
+          const ai={id:row.id,key:oldKey,choice:"",finished:false,reason:"",preparation:old.preparation};
+          const current={id:other.id,key:other.key,choice:"no",finished:true,reason:"Second note"};
+          const load=async(records,version="review-2/v1")=>{
+            const text=async()=>JSON.stringify({version,records});
+            Object.defineProperty(el("file"),"files",{configurable:true,value:[{size:500,text}]});
+            await el("file").onchange();
+          };
+          Object.defineProperty(navigator,"clipboard",{value:undefined});
+          let output;
+          window.Blob=class extends Blob {constructor(parts,opts){super(parts,opts);output=JSON.parse(parts[0]);}};
+          HTMLAnchorElement.prototype.click=()=>{};
+          const count=()=>el("done").querySelectorAll(".filled").length;
+          const blank=()=>!el("why").value && !el("decision").querySelector(":checked") &&
+            el("materials").hidden && !el("preparation").textContent &&
+            ["finish","copy","handoff"].every(id=>el(id).disabled);
+          check(!el("task").hidden && !el("earlier"),"old completion must not suppress sampling");
+          await load([ai]);
+          check(blank() && !count() && el("save").disabled && !el("history").hidden &&
+                el("earlier").textContent.includes(ai.preparation),"AI-only history");
+          await load([old]);
+          const second={...old,key:"a".repeat(24),reason:"OLD second",preparation:"X".repeat(10000)};
+          await load([second]);
+          await load([old]);
+          const historyIntact=()=>el("earlier") && el("earlier").querySelectorAll("details").length===3 &&
+            [old.reason,ai.preparation,second.reason,second.preparation].every(s=>el("earlier").textContent.includes(s));
+          check(historyIntact() && el("history").options.length===2,"keep distinct rounds, deduplicate repeats");
+          el("resume").click();
+          check(!el("task").hidden && blank() && !count() && el("save").disabled &&
+                el("earlier").textContent.includes(old.reason) && !JSON.stringify(localStorage).includes("OLD"),
+                "earlier answer stays private and pending after resuming");
+          await load([old,current,...["alias",closed.id,"missing"].map(id=>({...old,id}))]);
+          const earlier=el("earlier");
+          check(el("history").options.length===3 && count()===1 && blank(),"mixed batch");
+          check([old.reason,old.preparation,old.key,document.documentElement.lang==="en"?"Evidence key changed":"材料标识已变化"]
+                .every(value=>earlier.textContent.includes(value)) &&
+                !earlier.querySelector("img,em,a,input,textarea"),"literal read-only text");
+          await el("prepare").onclick();
+          check(!el("manualCopy").value.includes("OLD"),"AI prompt");
+          el("save").click();
+          check(output.records.length===1 && output.records[0].id===other.id,"only current record exported");
+          el("next").click();
+          check(!el("earlier") && el("why").value===current.reason && el("next").disabled,"current note");
+          el("prev").click();
+          for(const bad of [[old,old],[old,{...old,key:row.key}],[{...old,key:null}],[{...old,key:"x"}],
+                            [{...old,choice:"invalid"}],[{...ai,preparation:"x".repeat(10001)}],
+                            [{...old,reason:""}],[{...old,reason:1}],[{...old,finished:0}]]){
+            await load([current,...bad]);
+            check(el("earlier") && count()===1 && blank(),"atomic rejection");
+          }
+          await load([{...old,reason:"FOREIGN"},current],"review-2/v0");
+          check(historyIntact() && !el("earlier").textContent.includes("FOREIGN") && blank(),"wrong edition");
+          el("why").value="Fresh assessment"; el("why").oninput();
+          let asked=false;
+          window.confirm=()=>{asked=true;return false;};
+          await load([old]);
+          check(!asked && historyIntact() && el("why").value==="Fresh assessment" && el("finish").disabled,
+                "read-only import preserves dirty notes");
+          await load([current,{...old,reason:"CANCELLED"}]);
+          check(asked && historyIntact() && !el("earlier").textContent.includes("CANCELLED") &&
+                el("why").value==="Fresh assessment","keep dirty notes on cancelled replacement");
+          el("decision").querySelector('[value="no"]').click();
+          el("finish").click();
+          check(count()===2 && localStorage.getItem("cnlaw.review.done")===JSON.stringify([row.key]),"new completion");
+          for(const id of ["copy","handoff"]){
+            await el(id).onclick();
+            check(el("manualCopy").value.endsWith("Fresh assessment") && !el("manualCopy").value.includes("OLD"),id);
+          }
+          el("resume").click();
+          check(el("task").hidden,"new completion suppresses sampling");
+          el("history").value=row.id; el("history").onchange();
+          check(el("earlier") && el("why").value==="Fresh assessment","revisit both notes");
+          el("save").click();
+          check(output.records.length===2 && output.records.some(x=>x.key===row.key && x.finished && x.choice==="no") &&
+                !JSON.stringify(output).includes("OLD") && !JSON.stringify(output).includes(oldKey),"clean export");
+          await load(output.records,output.version);
+          check(!el("earlier") && count()===2 && el("why").value===current.reason,"reload current file");
+          el("next").click();
+          check(historyIntact() && el("why").value==="Fresh assessment","retain history on reimport");
+          await load([old]);
+          check(historyIntact() && count()===2 && el("why").value==="Fresh assessment","history after current");
+          await load([current]);
+          check(!el("earlier") && count()===1 && el("history").options.length===3,"other batch");
+          el("history").value=row.id; el("history").onchange();
+          check(historyIntact() && blank() && count()===1,"earlier question outside this batch");
+          document.body.textContent="passed";
+        })().catch(error=>document.body.textContent=error.message);
+        """
+        for lang in ("zh", "en"):
+            with self.subTest(lang=lang):
+                self.run_pilot(data, probe, lang, setup)
+
+    def run_pilot(self, data, probe, lang="zh", setup=""):
+        browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
+        if not browser:
+            self.skipTest("Chrome or Chromium not on PATH")
+        payload = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
+        script = review.read(review.ROOT / "site/assets/review.js")
         with tempfile.TemporaryDirectory() as tmp:
             page = Path(tmp, "pilot.html")
-            page.write_text(f'<meta charset="utf-8"><main id="review"></main>'
+            page.write_text(f'<html lang="{lang}"><meta charset="utf-8"><main id="review"></main>'
                             f'<script type="application/json" id="review-data">{payload}</script>'
-                            f'<script>{script}</script><script>{probe}</script>', encoding="utf-8")
+                            f'<script>{setup}</script><script>{script}</script><script>{probe}</script>', encoding="utf-8")
             result = subprocess.run([browser, "--headless", "--disable-background-networking",
                                      f"--user-data-dir={tmp}/profile", "--dump-dom", page.as_uri()],
                                     check=True, capture_output=True, timeout=40)
-            self.assertTrue(b"<body>passed</body>" in result.stdout, result.stderr[-500:])
+            self.assertIn(b"<body>passed</body>", result.stdout[-300:], result.stderr[-500:])
 
     def test_editorial_callout_and_scope_clarification(self):
         import build_site

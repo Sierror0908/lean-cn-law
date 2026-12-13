@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import stat
-from pathlib import Path, PurePosixPath, PureWindowsPath
+from pathlib import Path, PurePosixPath
 
 from parsers import china_law_article_paths
 
@@ -20,12 +20,29 @@ def _require_digest(relative_path: str, expected: str, actual: str) -> None:
         raise ValueError(f"Checksum mismatch for {relative_path}: expected {expected}, got {actual}")
 
 
+# `pathlib.PurePath.is_reserved()` was removed in Python 3.15. Its documented replacement,
+# `os.path.isreserved()`, is only available on Windows (`ntpath`) from Python 3.13, so it is absent
+# on the POSIX CI even after an interpreter upgrade. The sibling conditions in `_relative_path`
+# already reject empty segments, traversal, trailing dots and spaces, and every reserved character,
+# so the only part of the standard-library check left to reproduce is its DOS device name set.
+_RESERVED_DOS_NAMES = frozenset(
+    {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"}
+    | {f"COM{suffix}" for suffix in "123456789\xb9\xb2\xb3"}
+    | {f"LPT{suffix}" for suffix in "123456789\xb9\xb2\xb3"}
+)
+
+
+def _is_reserved_device_name(name: str) -> bool:
+    """Mirror Python 3.12's `pathlib` reserved-name check for one separator-free segment."""
+    return name.partition(".")[0].rstrip(" ").upper() in _RESERVED_DOS_NAMES
+
+
 def _relative_path(value: object, field: str) -> PurePosixPath:
     if not isinstance(value, str) or any(
         part in ("", ".", "..")
         or part.endswith((".", " "))
         or re.search(r'[<>:"\\|?*\x00-\x1f]', part)
-        or PureWindowsPath(part).is_reserved()
+        or _is_reserved_device_name(part)
         for part in value.split("/")
     ):
         raise ValueError(f"{field}: invalid relative path {value!r}")

@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_04_037",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Media",
+    "theorem": "CnLaw.Semantics.Meteorology.Media.dailyBreach_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Media",
+    "theorem": "CnLaw.Semantics.Meteorology.Media.transmissionBreach_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Media",
+    "theorem": "CnLaw.Semantics.Meteorology.Media.correctionAndWarning_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.Media",
+    "theorem": "CnLaw.Semantics.Meteorology.Media.fineChoice_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.WeatherBulletin.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.WeatherBulletin.edges1"
+  }
+]

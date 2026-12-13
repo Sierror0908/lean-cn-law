@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_02_028",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.procedure_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.lifting_routes"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.mustLift_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.returnDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.compensationDue_iff"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.either_event"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.return_pending"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MartialLaw.Lifting",
+    "theorem": "CnLaw.Semantics.Constitutional.MartialLaw.lifting_duty_before_return"
+  },
+  {
+    "law_id": "cn_02_028",
+    "article": "31",
+    "module": "CnLaw.Findings.NationalAudit.Constitutional",
+    "theorem": "CnLaw.Findings.NationalAudit.Constitutional.martialLaw_art31_non_martial_detention_lacks_art27_safeguard"
+  }
+]

@@ -1,6 +1,6 @@
 name: Triage & Auto-Label Issues and PRs
 
-# Absorbs community proposals #1463 (@Acfufu) and #1616 (@Penryn-wu) using ONLY
+# The triage job absorbs community proposals #1463 (@Acfufu) and #1616 (@Penryn-wu) using ONLY
 # the built-in GITHUB_TOKEN (zero extra secrets) with strict fork-safety guards:
 # - Always checks out trusted `main` with `persist-credentials: false`.
 # - Never checks out or executes untrusted fork PR code.
@@ -78,3 +78,27 @@ jobs:
               --event-name "$GITHUB_EVENT_NAME" \
               --repo "$GITHUB_REPOSITORY"
           fi
+
+  archive-done:
+    if: github.event_name == 'schedule' && github.repository == 'lean-cn-law/lean-cn-law'
+    permissions:
+      contents: read
+    concurrency: archive-project-done
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Archive completed Project items
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_ARCHIVE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::Skipping archive because PROJECT_ARCHIVE_TOKEN is not configured."
+            exit 0
+          fi
+          python3 scripts/archive_project_done.py --apply

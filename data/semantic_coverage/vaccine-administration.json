@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_069",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.cold_triggers"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.cold_bands"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.disease_control"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.both_conditions"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.other_triggers"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.other_bands"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.missing_value"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.unknown_cold"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines",
+    "theorem": "CnLaw.Semantics.VaccineAdministration.exclusive"
+  }
+]

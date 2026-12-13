@@ -256,6 +256,50 @@ class SyncRegistryTests(unittest.TestCase):
                 ],
             )
 
+    def test_renderers_keep_semantic_modules_named_like_generated_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            sources = {
+                "AxiomAudit.lean": "",
+                "Generated/Part001.lean": "",
+                "Generated/Nested/Part002.lean": "",
+                "Semantics/Constitution/AxiomAudit.lean":
+                    "theorem auditNamed : True := True.intro\n",
+                "Semantics/Constitution/Definitions.lean":
+                    "def definitionOnly : Nat := 1\n",
+                "Semantics/Constitution/Ordinary.lean":
+                    "theorem ordinary : True := True.intro\n",
+                "Semantics/Constitution/Part001.lean":
+                    "theorem partNamed : True := True.intro\n",
+                "Semantics/Constitution/Advisory.lean":
+                    "-- @norm-verify-advisory\n"
+                    "theorem advisoryOnly : True := True.intro\n",
+            }
+            for relative, source in sources.items():
+                path = root / "CnLaw" / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(source, encoding="utf-8")
+
+            self.assertEqual(
+                [line for line in sync_registry.render_cnlaw_root(root).splitlines()
+                 if line.startswith("import ")],
+                [
+                    "import CnLaw.Semantics.Constitution.AxiomAudit",
+                    "import CnLaw.Semantics.Constitution.Definitions",
+                    "import CnLaw.Semantics.Constitution.Ordinary",
+                    "import CnLaw.Semantics.Constitution.Part001",
+                ],
+            )
+            self.assertEqual(
+                [line for line in sync_registry.render_axiom_audit(root).splitlines()
+                 if line.startswith("#print axioms ")],
+                [
+                    "#print axioms auditNamed",
+                    "#print axioms ordinary",
+                    "#print axioms partNamed",
+                ],
+            )
+
     def test_scan_public_theorems_handles_lean_scopes_and_escapes(self) -> None:
         source = """namespace Outer.Inner
 section LocalSec
@@ -462,6 +506,73 @@ end Outer
         self.assertIn("**100%**", zh_no_norms)
         self.assertIn("baseline formalization and health checks", en_no_norms)
         self.assertNotIn("逐字核验规则", sync_registry.render_portal_progress_html(no_norms, lang="zh"))
+
+
+class SemanticsReachabilityGuardTests(unittest.TestCase):
+    def test_semantics_departments_synced_with_law_departments(self) -> None:
+        from law_departments import DEPARTMENT_NAMES
+
+        self.assertEqual(
+            set(sync_registry.SEMANTICS_DEPARTMENTS),
+            set(DEPARTMENT_NAMES) | {"Shared"},
+        )
+        for required in ("Constitution", "Constitutional", "Ecology", "Shared"):
+            self.assertIn(required, sync_registry.SEMANTICS_DEPARTMENTS)
+
+    def test_live_repository_semantics_reachability_passes_on_disk(self) -> None:
+        mods = sync_registry.validate_semantics_reachability(ROOT, check_on_disk=True)
+        self.assertGreaterEqual(len(mods), 900)
+        self.assertTrue(any(m.startswith("CnLaw.Semantics.Constitution.") for m in mods))
+        self.assertTrue(any(m.startswith("CnLaw.Semantics.Constitutional.") for m in mods))
+        self.assertTrue(any(m.startswith("CnLaw.Semantics.Ecology.") for m in mods))
+
+    def test_unknown_department_and_stray_file_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            typo = root / "CnLaw/Semantics/Constituion/Typo.lean"
+            typo.parent.mkdir(parents=True)
+            typo.write_text("theorem t : True := True.intro\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unknown semantics department 'Constituion'"):
+                sync_registry.validate_semantics_reachability(root)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            stray = root / "CnLaw/Semantics/Orphan.lean"
+            stray.parent.mkdir(parents=True)
+            stray.write_text("theorem t : True := True.intro\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "must reside under a SEMANTICS_DEPARTMENTS subdirectory"):
+                sync_registry.validate_semantics_reachability(root)
+
+    def test_dropped_module_and_stale_on_disk_imports_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            good = root / "CnLaw/Semantics/Constitution/Demo.lean"
+            good.parent.mkdir(parents=True)
+            good.write_text("theorem demo_ok : True := True.intro\n", encoding="utf-8")
+            advisory = root / "CnLaw/Semantics/Constitution/Advisory.lean"
+            advisory.write_text("-- @norm-verify-advisory\ntheorem adv : True := True.intro\n", encoding="utf-8")
+            (root / "CnLaw.lean").write_text("-- stale\n", encoding="utf-8")
+
+            # Generation-level guard passes for valid layout and skips advisory files.
+            self.assertEqual(
+                sync_registry.validate_semantics_reachability(root),
+                ["CnLaw.Semantics.Constitution.Demo"],
+            )
+            # Strict on-disk guard catches stale CnLaw.lean before sync.
+            with self.assertRaisesRegex(ValueError, "CnLaw.Semantics.Constitution.Demo"):
+                sync_registry.validate_semantics_reachability(root, check_on_disk=True)
+
+            # Once synced, strict on-disk guard passes.
+            self.assertEqual(sync_registry.run_sync(sync_imports=True, root=root), 0)
+            self.assertEqual(
+                sync_registry.validate_semantics_reachability(root, check_on_disk=True),
+                ["CnLaw.Semantics.Constitution.Demo"],
+            )
+
+            # If discover_cnlaw_modules omits any non-advisory semantics module, guard fails closed.
+            with patch.object(sync_registry, "discover_cnlaw_modules", return_value=[]):
+                with self.assertRaisesRegex(ValueError, "omitted by discover_cnlaw_modules"):
+                    sync_registry.validate_semantics_reachability(root)
 
 
 if __name__ == "__main__":

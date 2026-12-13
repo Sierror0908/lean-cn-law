@@ -26,12 +26,12 @@ open CnLaw.LawSource (SourceText)
 abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004, .amended2018]
 
 /-- 第65条末款的机关职务类别；跨版全集包含后版新增监察机关，具体版别另行筛选。 -/
-@[legal_model] inductive OfficeClass where
+@[legal_model, legal_non_action] inductive OfficeClass where
   | administration | supervision | adjudication | prosecution
   deriving DecidableEq, Repr
 
 /-- 第67条第6项逐版列举的监督机关，不将机关职务类别当作具体监督对象。 -/
-@[legal_model] inductive OversightTarget where
+@[legal_model, legal_non_action] inductive OversightTarget where
   | stateCouncil | militaryCommission | supervisionCommission | supremeCourt | supremeProcuratorate
   deriving DecidableEq, Repr
 
@@ -76,12 +76,30 @@ def incompatibilityReading (edition : Edition) : CnLaw.Interpretation.Reading So
 @[legal_model] def incompatibilityBinding : CnLaw.LegalModel (List OfficeClass) :=
   ⟨incompatibilityReading .amended2018, incompatibleOffices .amended2018⟩
 
+@[legal_model] def incompatibilityBindingMapping : CnLaw.LegalModel.EnumerationMapping incompatibilityBinding :=
+  { entries := [("国家行政机关",[.administration]), ("监察机关",[.supervision]), ("审判机关",[.adjudication]), ("检察机关",[.prosecution])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
+
 @[legal_model] def incompatibilityConditionsModelBinding : CnLaw.LegalModel
     (Option OfficeClass → FactStatus → FactStatus → FactStatus) :=
   ⟨incompatibilityReading .amended2018, expressIncompatibility .amended2018⟩
 
 @[legal_model] def historicIncompatibilityBinding : CnLaw.LegalModel (List OfficeClass) :=
   ⟨incompatibilityReading .amended2004, incompatibleOffices .amended2004⟩
+
+@[legal_model] def historicIncompatibilityBindingMapping : CnLaw.LegalModel.EnumerationMapping historicIncompatibilityBinding :=
+  { entries := [("国家行政机关",[.administration]), ("审判机关",[.adjudication]), ("检察机关",[.prosecution])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
 
 @[legal_model] def historicIncompatibilityConditionsModelBinding : CnLaw.LegalModel
     (Option OfficeClass → FactStatus → FactStatus → FactStatus) :=
@@ -131,11 +149,29 @@ def oversightReading (edition : Edition) : CnLaw.Interpretation.Reading SourceTe
 @[legal_model] def oversightBinding : CnLaw.LegalModel (List OversightTarget) :=
   ⟨oversightReading .amended2018, oversightTargets .amended2018⟩
 
+@[legal_model] def oversightBindingMapping : CnLaw.LegalModel.EnumerationMapping oversightBinding :=
+  { entries := [("国务院",[.stateCouncil]), ("中央军事委员会",[.militaryCommission]), ("国家监察委员会",[.supervisionCommission]), ("最高人民法院",[.supremeCourt]), ("最高人民检察院",[.supremeProcuratorate])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
+
 @[legal_model] def oversightActorModelBinding : CnLaw.LegalModel (OrgId → OversightTarget → Bool) :=
   ⟨oversightReading .amended2018, hasListedOversight .amended2018⟩
 
 @[legal_model] def historicOversightBinding : CnLaw.LegalModel (List OversightTarget) :=
   ⟨oversightReading .amended2004, oversightTargets .amended2004⟩
+
+@[legal_model] def historicOversightBindingMapping : CnLaw.LegalModel.EnumerationMapping historicOversightBinding :=
+  { entries := [("国务院",[.stateCouncil]), ("中央军事委员会",[.militaryCommission]), ("最高人民法院",[.supremeCourt]), ("最高人民检察院",[.supremeProcuratorate])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
 
 @[legal_model] def historicOversightActorModelBinding : CnLaw.LegalModel (OrgId → OversightTarget → Bool) :=
   ⟨oversightReading .amended2004, hasListedOversight .amended2004⟩

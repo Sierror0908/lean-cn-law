@@ -44,12 +44,19 @@ from typing import Any
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import norm_sources  # noqa: E402
+from norm_batch import string as validate_string  # noqa: E402
+
 from build_national_skeleton import load_live_300_complete  # noqa: E402
-from norm_batch import KINDS  # noqa: E402
+from norm_batch import KINDS, unique_object  # noqa: E402
+from norm_sources import Rejection  # noqa: E402
 from parsers import ARTICLE_LABEL_RE, Article, Paragraph, article_parts, parse_article_label  # noqa: E402
 
 SCHEMA = "cnlaw.national_norm.v1"
 PROMPT_VERSION = "cnlaw-national-norm-v1.0"
+# Earlier successful checkpoints may already have lost a duplicate field while
+# decoding. Their normalized records cannot establish unambiguous input.
+INPUT_VALIDATION_VERSION = "unique-json-keys-v1"
 VALID_KINDS = sorted(KINDS)
 
 SYSTEM_PROMPT = f"""你是一位严谨的中国成文法形式化规范抽取专家（对标 Lean 4 `CnLaw.Kernel.Norm` 霍菲尔德规范模型）。
@@ -134,8 +141,10 @@ def extract_json_object(raw: str) -> dict[str, Any]:
         if first != -1 and last != -1 and last > first:
             s = s[first : last + 1]
     try:
-        obj = json.loads(s)
+        obj = json.loads(s, object_pairs_hook=unique_object)
         return obj if isinstance(obj, dict) else {}
+    except Rejection:
+        raise  # Preserve the rejection reason through call_llm's retry path.
     except Exception:
         return {}
 
@@ -197,6 +206,19 @@ def validate_norm(
     """Fail-closed validation of one extracted norm against exact Layer-1 article & paragraph."""
     if not isinstance(raw_norm, dict):
         return None, "not_object"
+
+    # JSON escapes may decode to lone surrogates. Reject the entire rule before
+    # either its retained text or a diagnostic (such as unknown_kind) is written.
+    # Existing type checks below still govern non-string values and empty fields.
+    try:
+        for key in ("kind", "who", "what", "quote", "when", "amt", "scope", "cond", "exc"):
+            value = raw_norm.get(key)
+            values = value if key in ("cond", "exc") and isinstance(value, list) else [value]
+            for item in values:
+                if isinstance(item, str):
+                    validate_string(item, key, allow_empty=True)
+    except norm_sources.Rejection as exc:
+        return None, f"{exc.code}:{exc.field}"
 
     akey = normalize_article_key(raw_norm.get("article"))
     if akey is None:
@@ -440,7 +462,7 @@ def call_llm(
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+                data = json.loads(resp.read().decode("utf-8"), object_pairs_hook=unique_object)
             choice = data["choices"][0]
             finish = choice.get("finish_reason", "")
             content = (choice.get("message", {}).get("content") or "").strip()
@@ -516,7 +538,8 @@ def current_checkpoints(
             if requested is None or p.para_no in requested[ak]
         }
         payload = [
-            SCHEMA, PROMPT_VERSION, SYSTEM_PROMPT, id_key, sources[lid], lid, job["title_zh"],
+            SCHEMA, PROMPT_VERSION, SYSTEM_PROMPT, INPUT_VALIDATION_VERSION,
+            id_key, sources[lid], lid, job["title_zh"],
             [(ak, num, text, items) for (ak, num), (text, items) in paragraphs.items()],
         ]
         job["request_sha256"] = hashlib.sha256(json.dumps(payload, ensure_ascii=False).encode()).hexdigest()
@@ -529,7 +552,7 @@ def current_checkpoints(
     with path.open("rb") as fh:
         for line in fh:
             try:
-                rec = json.loads(line)
+                rec = json.loads(line, object_pairs_hook=unique_object)
             except ValueError:
                 skipped += 1
                 continue
@@ -553,6 +576,9 @@ def current_checkpoints(
                     break
                 try:
                     clean, _ = validate_norm(norm, lid, articles)
+                    # Replay retains the whole accepted record, including metadata
+                    # outside the normalized rule. It must be writable unchanged.
+                    json.dumps(norm, ensure_ascii=False).encode("utf-8")
                 except ValueError:
                     break
                 if (clean is None or (clean["article"], clean["para"]) not in paragraphs

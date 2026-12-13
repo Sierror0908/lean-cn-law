@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_04_070",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
+    "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.art35_iff"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
+    "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.agency_cases"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
+    "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.art36_iff"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
+    "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.supply_cases"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.CommercialCrypto.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.CommercialCrypto.edges1"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.CommercialCrypto.edges2"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.CommercialCrypto.common_positive_iff"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
+    "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.art39_iff"
+  },
+  {
+    "law_id": "cn_04_070",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Cryptography.AdditionalFines",
+    "theorem": "CnLaw.Semantics.Cryptography.AdditionalFines.recognition_cases"
+  }
+]

@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -120,6 +121,7 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         id: writeback
         env:
+          USE_BUILTIN_TOKEN: ${{ secrets.SYNC_WRITE_TOKEN == '' }}
           GH_TOKEN: ${{ secrets.SYNC_WRITE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
@@ -136,9 +138,8 @@ jobs:
           echo "pushed_main=false" >> "$GITHUB_OUTPUT"
           echo "Direct push to protected main was rejected; falling back to rolling sync PR."
           git commit --amend -m "chore(sync): refresh public progress ledger and generated registries"
-          git push --force origin HEAD:refs/heads/bot/sync-status
-
-          existing_pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head bot/sync-status --state open --json number --jq '.[0].number // empty')"
+          branch=bot/sync-status
+          source scripts/publish_sync_branch.sh
           if [ -n "$existing_pr" ]; then
             gh pr edit "$existing_pr" --repo "$GITHUB_REPOSITORY" \
               --title "chore(sync): refresh public progress ledger and generated registries" \
@@ -150,7 +151,7 @@ jobs:
               --body "Automated post-merge refresh of auto-generated registries, AxiomAudit, sharded legal mappings, Phase-3 report pages, and bilingual progress ledgers (never touches Lean proof code).")"
             pr_num="${pr_url##*/}"
           fi
-          gh pr merge "$pr_num" --repo "$GITHUB_REPOSITORY" --auto --squash || true
+          verify_sync_branch "$pr_num"
           printf '\nProtected `main` required status checks; updated rolling sync PR #%s (`bot/sync-status`).\n' "$pr_num" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Dispatch org website publish (Publish community website)

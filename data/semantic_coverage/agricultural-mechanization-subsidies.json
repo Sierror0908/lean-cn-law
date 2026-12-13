@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_036",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.purchase_routes_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.loan_only_affects_interest"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.fuel_recipient_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.purchase_does_not_settle_fuel"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.misuse_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.violation_without_act"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.recovery_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.zero_gains_preserves_principal"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.recovery_none_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.personal_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies.one_fen_boundary"
+  }
+]

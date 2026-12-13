@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_06_021",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Medical",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.matching_iff"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Medical",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.exemption_iff"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Medical",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.transfer_iff"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Medical",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.service_credit"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.MilitaryInsurance.Medical",
+    "theorem": "CnLaw.Semantics.MilitaryInsurance.withholding_iff"
+  },
+  {
+    "law_id": "cn_06_021",
+    "article": "43",
+    "module": "CnLaw.Findings.NationalAudit.Social",
+    "theorem": "CnLaw.Findings.NationalAudit.Social.militaryInsurance_art39_art43_spouse_confidentiality_gap"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_02_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.eligible_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.prohibited_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.listed_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.canInvoke_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.executionImmune_iff"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.execution_unresolved"
+  },
+  {
+    "law_id": "cn_02_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity",
+    "theorem": "CnLaw.Semantics.DiplomaticPrivileges.private_unlisted_split"
+  }
+]

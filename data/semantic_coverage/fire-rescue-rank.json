@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_04_068",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.Approval",
+    "theorem": "CnLaw.Semantics.FireRescueRank.tier_partition"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.Approval",
+    "theorem": "CnLaw.Semantics.FireRescueRank.initial_partition"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.Approval",
+    "theorem": "CnLaw.Semantics.FireRescueRank.promotion_partition"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.Approval",
+    "theorem": "CnLaw.Semantics.FireRescueRank.distinct_authorities_iff"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.Approval",
+    "theorem": "CnLaw.Semantics.FireRescueRank.reduction_partition"
+  }
+]

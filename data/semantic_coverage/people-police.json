@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_04_023",
+    "article": "2",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.policeLaw_art2_art18_lists_abolished_rtl_branch"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.Appointment",
+    "theorem": "CnLaw.Semantics.PeoplePolice.eligible_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.Appointment",
+    "theorem": "CnLaw.Semantics.PeoplePolice.either_bar"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.Appointment",
+    "theorem": "CnLaw.Semantics.PeoplePolice.age_unknown"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.Appointment",
+    "theorem": "CnLaw.Semantics.PeoplePolice.recruitment_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.Appointment",
+    "theorem": "CnLaw.Semantics.PeoplePolice.leadership_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.Appointment",
+    "theorem": "CnLaw.Semantics.PeoplePolice.leadership_exclusion"
+  }
+]

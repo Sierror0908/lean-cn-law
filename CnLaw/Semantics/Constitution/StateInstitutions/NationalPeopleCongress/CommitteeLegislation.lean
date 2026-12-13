@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers
 import CnLaw.Semantics.Constitutional.Legislation.Authority
@@ -24,7 +25,7 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority CnLaw.Semant
 
 /-! ## 共用立法动作类型 -/
 
-@[legal_model] inductive Action where | enact | amend | supplement deriving DecidableEq, Repr
+@[legal_model, legal_action] inductive Action where | enact | amend | supplement deriving DecidableEq, Repr
 
 /-! ## 第2项：制定、修改其他法律 -/
 
@@ -42,6 +43,17 @@ reservedToNpc 表示该法律是否依法属于人大保留；否定该事实才
      conclusion := "制定与修改应由全国人大制定以外的其他法律，不包括第三项的部分补充路径。"
      scopeNote := "只核验明列机关和法律类别；是否为全国人大保留须另核。"
      externalFacts := ["拟议法律是否应当由全国人大制定。"] }, otherLaw⟩
+
+/-- 两项权限的动作范围分别出自各自法条，不能因共用 Action 认定均可补充。 -/
+@[legal_model] def otherLawActions : CnLaw.LegalModel (List Action) :=
+  CnLaw.LegalModel.mk otherLawsModelBinding.reading [.enact,.amend]
+
+@[legal_model] def otherLawActionMapping : CnLaw.LegalModel.EnumerationMapping otherLawActions :=
+  { entries := [("制定和修改",[.enact,.amend])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
 
 -- 第2项保留类别未知，就不能确认属于常委会的“其他法律”。
 example : otherLaw npcscOrgId .enact .undetermined = .undetermined := by decide
@@ -67,6 +79,16 @@ npcEnacted、partialChange、recess 对应制定机关、部分变更、闭会�
      scopeNote := "四项事实均对应同一法案；不得以缺证认定不抵触。"
      externalFacts := ["全国人大制定、部分变更、闭会及基本原则抵触认定。"] }, npcLawChange⟩
 
+@[legal_model] def partialChangeActions : CnLaw.LegalModel (List Action) :=
+  CnLaw.LegalModel.mk partialNpcLawAmendmentModelBinding.reading [.supplement,.amend]
+
+@[legal_model] def partialChangeActionMapping : CnLaw.LegalModel.EnumerationMapping partialChangeActions :=
+  { entries := [("部分补充和修改",[.supplement,.amend])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
 /-- 对两个已知布尔输入复用立法法的计算。这里只证明计算一致，2023年立法法的时间效力另行判断。 -/
 private theorem known_partial_bridge (r conflict : Bool) :
     npcLawChange npcscOrgId .amend .established .established (.ofBool r) (.ofBool conflict) =
@@ -75,5 +97,16 @@ private theorem known_partial_bridge (r conflict : Bool) :
 
 -- 第3项即使制定主体、部分变更与闭会均已成立，基本原则抵触未知仍返回待定。
 example : npcLawChange npcscOrgId .amend .established .established .established .undetermined = .undetermined := by decide
+
+/-! ## 共享动作概念的本条解释适配
+只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
+
+@[legal_model] def legislativeActionConcepts : CnLaw.LegalModel (Action → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
+  CnLaw.LegalModel.mk { otherLawsModelBinding.reading with supporting := [⟨source2018Art67p1Item3,.relatedProvision,"部分补充和修改。"⟩] }
+    (fun
+      | .enact => [.enact]
+      | .amend => [.amend]
+      | .supplement => [.supplement])
+
 
 end CnLaw.Semantics.Constitution.CommitteeLegislation

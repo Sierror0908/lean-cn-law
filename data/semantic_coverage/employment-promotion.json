@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_06_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.prohibited_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.unresolved_conduct"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.prohibition_split"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.orders_when_agency"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.both_orders_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.fine_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.rejected_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.total_bounds"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.AgencyLiability",
+    "theorem": "CnLaw.Semantics.EmploymentPromotion.single_fine_iff"
+  }
+]

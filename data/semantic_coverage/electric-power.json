@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_025",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.misbilling_iff"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.pricing_iff"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.charges_iff"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.exception_pending"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.ElectricityEquipment.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.ElectricityEquipment.edges1"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.trigger_iff"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.measures_iff"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.fineFits_iff"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.fine_edges"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.surcharge_path"
+  },
+  {
+    "law_id": "cn_05_025",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.ElectricPower.Billing",
+    "theorem": "CnLaw.Semantics.ElectricPower.Billing.separate_prohibitions"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_06_011",
+    "article": "10",
+    "module": "CnLaw.Findings.NationalAudit.Social",
+    "theorem": "CnLaw.Findings.NationalAudit.Social.maternalHealth_art10_stale_marriage_law_ref"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal.establishment_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal.disputed_result_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal.qualification_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal.appointment_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal.recusal_iff"
+  },
+  {
+    "law_id": "cn_06_011",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal",
+    "theorem": "CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal.recusal_pending_iff"
+  }
+]

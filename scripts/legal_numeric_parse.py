@@ -128,15 +128,21 @@ def parse_cn_number(text: str) -> Fraction | None:
 
 def comparison_patterns(val_re: str) -> tuple[tuple[str, str], ...]:
     """Pair the existing scanner's boundary vocabulary with a caller's value shape."""
+    # Scanners run each pattern independently. Match 未超过 as a whole and
+    # prevent a second match on 超过, even inside a compound negation.
+    start = r"(?<!不)(?<!未)(?<!不得)"
+    negation = r"(?:未|不得|不)"
+    greater = r"(?:超过|高于|多于|大于)"
+    less = r"(?:低于|少于|小于)"
     return (
-        (rf"(?<!不)(?<!不得)(?:超过|高于|多于|大于){val_re}", ">"),
-        (rf"(?<!不)(?<!不得)(?:低于|少于|不满|不足|未满|未达到|小于){val_re}", "<"),
+        (rf"{start}{greater}{val_re}", ">"),
+        (rf"{start}(?:{less}|不满|不足|未满|未达到){val_re}", "<"),
         # Do not restart inside a negated prefix or its compound 满 form.
-        (rf"(?<!不)(?<!未)(?<!不得)(?:达到|年满|已满|(?<!年)(?<!已)满){val_re}(?:以上)?", ">="),
+        (rf"{start}(?:达到|年满|已满|(?<!年)(?<!已)满){val_re}(?:以上)?", ">="),
         (rf"{val_re}以上", ">="),
         (rf"{val_re}(?:以下|以内)", "<="),
-        (rf"(?:不超过|不得超过|不高于|不多于){val_re}", "<="),
-        (rf"(?:不少于|不得少于|不低于|不小于){val_re}", ">="),
+        (rf"{start}{negation}{greater}{val_re}", "<="),
+        (rf"{start}{negation}{less}{val_re}", ">="),
     )
 
 @dataclass(frozen=True)

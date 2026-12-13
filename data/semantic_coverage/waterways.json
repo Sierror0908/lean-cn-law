@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_05_046",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.assessmentDue_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.exception_edges"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.mayResubmit_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.bars_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.exempt_unassessed"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.reviewers_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.reviewer_edges"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.measures_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.enforcement_edges"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.fine_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.Waterways.Assessment",
+    "theorem": "CnLaw.Semantics.Waterways.Assessment.fine_edges"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterwayWorks.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterwayWorks.edges1"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterwayWorks.edges2"
+  },
+  {
+    "law_id": "cn_05_046",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterwayWorks.common_positive_iff"
+  }
+]

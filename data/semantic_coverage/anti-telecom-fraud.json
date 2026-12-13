@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_08_004",
+    "article": "36",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.art36p1_eligible_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "36",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.art36p2_authorized_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "38",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.gainPenalty_max_monotone"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "38",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.gainPenalty_detention_non_serious_split"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "39",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.entityPenalty_fifty_wan_seam"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "40",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.art40_vs_art41_art43_measures_split"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "41",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.entityPenalty_responsible_person_fine_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "42",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.gainPenalty_max_continuous_at_threshold"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "42",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.art42_art44_detention_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.art43_no_license_revocation_vs_arts39_41"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "44",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.gainPenalty_min_step_at_threshold"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "44",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.gainPenalty_cliffs_concrete"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "46",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.art46_civil_independent_of_public_sanctions"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "46",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.art46_civil_liability_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.art48_remedy_eligible_iff"
+  },
+  {
+    "law_id": "cn_08_004",
+    "article": "50",
+    "module": "CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud",
+    "theorem": "CnLaw.Semantics.AntiTelecomFraud.art50_in_force_iff"
+  }
+]

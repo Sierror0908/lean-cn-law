@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_04_039",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.LocalComparison.SixProvinceFamilyLeave",
+    "theorem": "CnLaw.Semantics.Social.LocalComparison.SixProvinceFamilyLeave.compliant_birth_strictly_exceeds_national_floor"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.LocalComparison.SixProvinceFamilyLeave",
+    "theorem": "CnLaw.Semantics.Social.LocalComparison.SixProvinceFamilyLeave.noncompliant_birth_keeps_national_floor"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions.prohibited_iff"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions.covered_iff"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions.for_others_boundary"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions.additional_effects"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions.no_range_iff"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions.assessment_range"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions.fine_permitted_iff"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions.endpoints_monotone"
+  },
+  {
+    "law_id": "cn_04_039",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions",
+    "theorem": "CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions.threshold_jump"
+  }
+]

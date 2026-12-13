@@ -88,3 +88,10 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
             for models in (["Fixture.ruleA"], ["Fixture.ruleA", "Fixture.ruleB"], []):
                 with self.subTest(models=models), self.assertRaisesRegex(ValueError, "Duplicate or overlapping"):
                     resolve_discovered([first, dict(second, models=models)], registered_sources(regs), regs)
+            # Two different typed aspects may legitimately derive from one
+            # legal model; same typed aspect still rejects overlap.
+            a = dict(first, meaningType="List Seat")
+            b = dict(second, meaningType="List NumberSpecified", models=["Fixture.ruleA"])
+            self.assertEqual(resolve_discovered([a, b], registered_sources(regs), regs), {})
+            with self.assertRaisesRegex(ValueError, "Duplicate or overlapping"):
+                resolve_discovered([a, dict(b, meaningType="List Seat")], registered_sources(regs), regs)

@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_02_045",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.OnlineProtection",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.OnlineProtection.requireMeasures_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.OnlineProtection",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.OnlineProtection.blocking_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.OnlineProtection",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.OnlineProtection.operatorEffect_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.OnlineProtection",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.OnlineProtection.mayReport_iff"
+  },
+  {
+    "law_id": "cn_02_045",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.HeroesMartyrs.OnlineProtection",
+    "theorem": "CnLaw.Semantics.HeroesMartyrs.OnlineProtection.mustHandle_iff"
+  }
+]

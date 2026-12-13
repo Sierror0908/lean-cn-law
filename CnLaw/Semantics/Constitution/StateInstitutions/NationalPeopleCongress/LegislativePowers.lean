@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Congress
 
@@ -30,7 +31,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 /-! ## 第62条第1—3项：立法及监督职权 -/
 
 /-- 第62条第1—3项明列的行为类别。立法与监督分别建模，不把监督等同制定法律。 -/
-@[legal_model] inductive Function where
+@[legal_model, legal_action] inductive Function where
   | amendConstitution | superviseImplementation | enactBasicLaw | amendBasicLaw
   deriving DecidableEq, Repr
 
@@ -58,6 +59,18 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
       supporting := [⟨source2018Art62p1Item2,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art62p1Item3,.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((holder))
 
+@[legal_model] def legislativeFunctions : CnLaw.LegalModel (List Function) :=
+  CnLaw.LegalModel.mk legislativeFunctionsModelBinding.reading [.amendConstitution,.superviseImplementation,.enactBasicLaw,.amendBasicLaw]
+
+@[legal_model] def legislativeFunctionMapping : CnLaw.LegalModel.EnumerationMapping legislativeFunctions :=
+  { entries := [("修改宪法",[.amendConstitution]), ("监督宪法的实施",[.superviseImplementation]), ("制定和修改",[.enactBasicLaw,.amendBasicLaw])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
+
 /-! ## 第64条：修宪提议与不同议案的表决（第一款法源复用） -/
 
 /-! ### 修宪提议 -/
@@ -81,7 +94,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 /-! ### 表决通过 -/
 
 /-- 第64条两种表决事项的分类，其通过门槛不同。 -/
-@[legal_model] inductive Motion where
+@[legal_model, legal_non_action] inductive Motion where
   | constitutionalAmendment | lawOrOtherBill
   deriving DecidableEq, Repr
 
@@ -105,5 +118,29 @@ motion 决定严格或包含等号的门槛；actor 须为全国人大，yes 不
       scopeNote := "只核验赞成票法定门槛，不等于会议出席条件或程序合法。"
       supporting := [⟨source2018Art64p2,.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((adoptedByVote))
+
+@[legal_model] def motionTypes : CnLaw.LegalModel (List Motion) :=
+  CnLaw.LegalModel.mk adoptionVoteModelBinding.reading [.constitutionalAmendment,.lawOrOtherBill]
+
+@[legal_model] def motionTypeMapping : CnLaw.LegalModel.EnumerationMapping motionTypes :=
+  { entries := [("宪法的修改",[.constitutionalAmendment]), ("法律和其他议案",[.lawOrOtherBill])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
+
+/-! ## 共享动作概念的本条解释适配
+只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
+
+@[legal_model] def legislativeFunctionConcepts : CnLaw.LegalModel (Function → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
+  CnLaw.LegalModel.mk legislativeFunctionsModelBinding.reading
+    (fun
+      | .amendConstitution => [.amend]
+      | .superviseImplementation => [.supervise,.implement]
+      | .enactBasicLaw => [.enact]
+      | .amendBasicLaw => [.amend])
+
 
 end CnLaw.Semantics.Constitution.LegislativePowers
