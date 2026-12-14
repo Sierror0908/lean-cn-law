@@ -8,7 +8,7 @@ from copy import deepcopy
 from collections import Counter
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePath
 import re
 import subprocess
 import sys
@@ -29,6 +29,13 @@ def lean_name(value: str) -> str:
     if not LEAN_NAME.fullmatch(value):
         raise ValueError(f"Invalid Lean declaration or module: {value!r}")
     return value
+
+
+def normalize_include_relpath(rel: str, *, path_cls: type[PurePath] | None = None) -> str:
+    rel_path = (Path if path_cls is None else path_cls)(rel)
+    if any("\\" in part for part in rel_path.parts):
+        raise ValueError(f"Corpus source path contains literal backslash: {rel!r}")
+    return rel_path.as_posix()
 
 
 def render_argument(argument: dict[str, str], output: Path) -> str:
@@ -76,7 +83,8 @@ def render_argument(argument: dict[str, str], output: Path) -> str:
         path = ROOT / argument["text"]
         if not path.resolve().is_relative_to(ROOT / "corpus") or not path.is_file():
             raise ValueError(f"Missing or invalid corpus source: {argument['text']}")
-        return f"(include_str {json.dumps(Path(os.path.relpath(path, output.parent)).as_posix())})"
+        rel = normalize_include_relpath(os.path.relpath(path, output.parent))
+        return f"(include_str {json.dumps(rel)})"
     raise ValueError(f"Unsupported argument registration: {argument}")
 
 
@@ -952,7 +960,7 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
             used.add(name)
             body = re.sub(
                 r'include_str "([^"]+)"',
-                lambda m: render_argument({"text": str((WITNESSES.parent / m[1]).resolve().relative_to(ROOT))}, output),
+                lambda m: render_argument({"text": (WITNESSES.parent / m[1]).resolve().relative_to(ROOT).as_posix()}, output),
                 sections[name],
             )
             body = render_witness_sources(body, source_projections.get(name, {}), output)

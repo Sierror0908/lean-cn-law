@@ -10,8 +10,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from build_norm_verify import (REGISTRATIONS, load_national_index, registered_sources,
-                               registration_candidates, resolve_discovered, render, with_validity_snapshots, national_validity_anchors)
+from build_norm_verify import (REGISTRATIONS, ROOT, load_national_index, normalize_include_relpath,
+                               registered_sources, registration_candidates, render, render_argument,
+                               resolve_discovered, with_validity_snapshots, national_validity_anchors)
 from legal_numeric_parse import parse_at
 from norm_verify_advisory import anchor, parse_diagnostic_span
 
@@ -601,3 +602,48 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
                         self.assertNotIn("ERROR", output.getvalue())
                     discover.assert_called_once_with({}, extra_modules=[owner])
                     coverage.assert_called_once()
+
+    def test_render_argument_uses_posix_separators_and_rejects_literal_backslashes(self):
+        import os
+        import tempfile
+        from generation import build_norm_verify as verifier
+
+        output = ROOT / "CnLaw/Generated/Constitution/NormVerify.lean"
+        rendered = render_argument({"text": "corpus/civil_code_general.md"}, output)
+        self.assertEqual(rendered, '(include_str "../../../corpus/civil_code_general.md")')
+        self.assertNotIn("\\\\", rendered)
+
+        # Verify Windows backslash separators normalize via PureWindowsPath on any host.
+        self.assertEqual(
+            normalize_include_relpath(r"..\..\..\corpus\civil_code_general.md", path_cls=pathlib.PureWindowsPath),
+            "../../../corpus/civil_code_general.md",
+        )
+        with patch.object(verifier.os.path, "relpath", return_value=r"..\..\..\corpus\civil_code_general.md"), \
+                patch.object(verifier, "Path", pathlib.PureWindowsPath):
+            simulated = render_argument({"text": "corpus/civil_code_general.md"}, output)
+        self.assertEqual(simulated, '(include_str "../../../corpus/civil_code_general.md")')
+        self.assertNotIn("\\\\", simulated)
+
+        # A literal backslash inside a POSIX filename component must never be rewritten
+        # into a directory separator pointing at a different file.
+        with self.assertRaisesRegex(ValueError, "literal backslash"):
+            normalize_include_relpath(r"../../../corpus/foo\bar.md", path_cls=pathlib.PurePosixPath)
+        with patch.object(verifier.os.path, "relpath", return_value=r"../../../corpus/foo\bar.md"), \
+                patch.object(verifier, "Path", pathlib.PurePosixPath):
+            with self.assertRaisesRegex(ValueError, "literal backslash"):
+                render_argument({"text": "corpus/civil_code_general.md"}, output)
+
+        if os.name == "posix":
+            with tempfile.TemporaryDirectory() as tmp:
+                root = pathlib.Path(tmp)
+                (root / "corpus/foo").mkdir(parents=True)
+                (root / "corpus/foo/bar.md").write_text("nested\n", encoding="utf-8")
+                (root / "corpus" / r"foo\bar.md").write_text("literal\n", encoding="utf-8")
+                out = root / "CnLaw/Generated/Constitution/NormVerify.lean"
+                with patch.object(verifier, "ROOT", root):
+                    self.assertEqual(
+                        render_argument({"text": "corpus/foo/bar.md"}, out),
+                        '(include_str "../../../corpus/foo/bar.md")',
+                    )
+                    with self.assertRaisesRegex(ValueError, "literal backslash"):
+                        render_argument({"text": r"corpus/foo\bar.md"}, out)
