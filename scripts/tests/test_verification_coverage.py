@@ -434,7 +434,7 @@ open CnLaw
 namespace TransitiveProbe
 @[legal_model] def baseRule : Nat := 1
 @[legal_model] def baseBinding : LegalModel Nat :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2025-01-01", ⟨1, 0⟩, "1"⟩, "第一条 基准规则"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2025-01-01", (.ordinary 1), "1"⟩, "第一条 基准规则"⟩
      methods := [.literal]
      conclusion := "基准规则结论"
      scopeNote := "对照范围" }, baseRule⟩
@@ -449,7 +449,7 @@ end TransitiveProbe
 open CnLaw
 namespace TransitiveProbe
 @[legal_source] def topSource : LawSource.SourceText :=
-  ⟨⟨.pending "fixture" "Fixture only", "2025-01-01", ⟨2, 0⟩, "1"⟩, "第二条 引用规则"⟩
+  ⟨⟨.pending "fixture" "Fixture only", "2025-01-01", (.ordinary 2), "1"⟩, "第二条 引用规则"⟩
 theorem topJudgment : baseRule = 1 := rfl
 end TransitiveProbe
 """

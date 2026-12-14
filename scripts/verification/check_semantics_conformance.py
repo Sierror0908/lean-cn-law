@@ -22,7 +22,8 @@ IMPORT_MODULE_RE = re.compile(
     re.MULTILINE,
 )
 ARCHITECTURE_TAG_RE = re.compile(
-    r"@\[(?:legal_model|legal_source|legal_auxiliary|norm_projection|legal_action|legal_non_action)\b"
+    r"@\[(?:legal_model|legal_source|legal_auxiliary|norm_projection|legal_action|legal_non_action"
+    r"|legal_validity_event|legal_edition_family|edition_selection|legal_provision_change|legal_versioned_model)\b"
 )
 
 
