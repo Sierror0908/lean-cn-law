@@ -199,4 +199,58 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
     ("ignored_without_range", toJson ignoredWithoutRange)]
   liftIO <| IO.println result.compress
 
+/-- Emit JSON inventory of explicit public theorems across arbitrary compiled modules
+    (used for the independent verification layer such as `CnLawNormVerify` and advisory
+    `CnLaw.Generated.*.NormVerify` modules, without coupling them to `CnLaw/AxiomAudit.lean`).
+    Fails closed if any target module is missing from imports, fails to parse, or declares
+    a custom `axiom`. -/
+def collectModuleTheorems (root : System.FilePath) (modules : Array Name) : CommandElabM Unit := do
+  let env ← getEnv
+  let mut sources : Std.HashMap Name String := {}
+  for mod in modules do
+    unless env.header.moduleNames.contains mod do
+      throwError "Target module was not imported for theorem inventory: {mod}"
+    let path := (mod.components.foldl (fun path part => path / part.getString!) root).addExtension "lean"
+    let source := (← liftIO <| IO.FS.readFile path).replace "\r\n" "\n"
+    let _ ← liftIO <| Parser.testParseModule env path.toString source
+    sources := sources.insert mod source
+
+  let mut entries : Array (Name × Name) := #[]
+  let mut ignoredWithoutRange := 0
+  for (name, ci) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? name | continue
+    let mod := env.header.moduleNames[idx.toNat]!
+    unless modules.contains mod do continue
+    if (match ci with | .axiomInfo _ => true | _ => false) then
+      throwError "Custom axiom declaration in audited module {mod}: {name}"
+    unless ci.isTheorem && !isPrivateName name && !env.isProjectionFn name do
+      continue
+    let some ranges ← findDeclarationRangesCore? name
+      | ignoredWithoutRange := ignoredWithoutRange + 1
+        continue
+    let source := sources[mod]!
+    let fileMap := source.toFileMap
+    let bytes := source.toUTF8.extract
+      (fileMap.ofPosition ranges.range.pos).byteIdx
+      (fileMap.ofPosition ranges.range.endPos).byteIdx
+    let some snippet := String.fromUTF8? bytes
+      | throwError "Invalid UTF-8 declaration range for {name} in {mod}"
+    match Parser.runParserCategory env `command snippet with
+    | .error message =>
+        throwError "Could not parse declaration range for {name} in {mod}: {message}"
+    | .ok stx =>
+        unless stx.isOfKind ``Parser.Command.declaration &&
+            stx[1].isOfKind ``Parser.Command.theorem do
+          continue
+        entries := entries.push (name, mod)
+
+  let sortedEntries := entries.qsort fun a b => a.1.toString < b.1.toString
+  let theorems := sortedEntries.map fun (name, mod) => Json.mkObj [
+    ("name", toJson name.toString), ("module", toJson mod.toString)]
+  let result := Json.mkObj [
+    ("modules", toJson <| modules.map Name.toString),
+    ("theorems", toJson theorems),
+    ("ignored_without_range", toJson ignoredWithoutRange)]
+  liftIO <| IO.println result.compress
+
 end CnLawAudit

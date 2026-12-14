@@ -1,0 +1,804 @@
+#!/usr/bin/env python3
+"""Fixed-Git-tree verification coverage audit, independent-layer axiom check, and explicit E2E dispatcher.
+
+Closes verification coverage gaps tracked in #2034:
+1. Independently enumerates every tracked `.lean` file and `scripts/tests/*.py` file from a
+   fixed Git tree (`git ls-tree -r -z <ref>`) and classifies every object with explicit
+   obligations or documented exemptions (failing closed on unclassified objects).
+2. Builds all independent-layer Lean modules (`CnLawNormVerify`, `CnLawNormVerify.*` including
+   `Pairing`, and advisory `CnLaw/Generated/**/NormVerify.lean`) and kernel-audits all explicit
+   public theorems using Lean's compiled environment metadata (`CnLawAudit.collectModuleTheorems`)
+   and strict axiom allowlist checking, without coupling core `CnLaw` to `CnLawNormVerify` or
+   `CnLawNational`.
+3. Provides explicit entrypoints, path-based trigger selection, and transparent status reporting
+   (`passed` / `not_run` / `exempt`) for opt-in Lean E2E tests (`norm_verify_lookup_e2e.py`,
+   `review_declarations_e2e.py`).
+4. Emits and verifies structured JSON evidence records binding commit SHA, Git tree OID, per-file
+   blob SHAs, built targets, audited theorem sets, and explicit E2E outcomes.
+"""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import fnmatch
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from verify import (  # noqa: E402
+    lean_cmd,
+    lean_file_path,
+    strip_lean_comments_and_strings,
+    verify_axiom_output_allowlist,
+)
+
+ADVISORY_MARKER = "-- @norm-verify-advisory"
+VALID_MODULE_PART = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+IMPORT_STMT_RE = re.compile(r"^\s*import\s+([A-Za-z_][A-Za-z0-9_.]*)\b", re.MULTILINE)
+
+DRAFT_REPLAY_PATHS: frozenset[str] = frozenset({
+    "results/draft_labor/Replay.lean",
+    "results/draft_schedule/Replay.lean",
+})
+
+DOCUMENTED_EXEMPTIONS: dict[str, dict[str, str]] = {
+    "scripts/norm_verify_witnesses.lean": {
+        "scope": "NormVerify witness template assembled into CnLaw/Generated/*/NormVerify.lean",
+        "reason": "Sections are spliced into generated modules by build_norm_verify.py and are not standalone-compilable.",
+        "alternative_check": (
+            "scripts/build_norm_verify.py --check + check_semantics_conformance.py "
+            "scripts_lean_violations + independent_norm_verify build & axiom audit"
+        ),
+    },
+    "results/norm_pilot/NormPilotCheck.lean": {
+        "scope": "Archived M3.3 pilot output rendered from results/norm_pilot/gemini_flash_pilot.jsonl",
+        "reason": "Frozen historical pilot artifact; norm_batch compilation is verified via Lean fixtures in verify.py.",
+        "alternative_check": "scripts/verification/verify.py (norm_batch fixture Lean compile) + purity scan",
+    },
+}
+
+EXPLICIT_E2E_TESTS: dict[str, dict[str, object]] = {
+    "scripts/tests/norm_verify_lookup_e2e.py": {
+        "command": ("scripts/tests/norm_verify_lookup_e2e.py",),
+        "trigger_globs": (
+            "CnLawNormVerify/Pairing.lean",
+            "CnLawNormVerify/Comparison.lean",
+            "CnLawNormVerify.lean",
+            "CnLaw/Generated/CivilCommercial/NormVerify.lean",
+            "scripts/tests/norm_verify_lookup_e2e.py",
+        ),
+        "reason": "Opt-in Lean lookup E2E that builds CnLawNormVerify.Pairing and national civil-code norm data (#1792).",
+    },
+    "scripts/tests/review_declarations_e2e.py": {
+        "command": ("scripts/tests/review_declarations_e2e.py",),
+        "trigger_globs": (
+            "CnLawNormVerify/ReviewDeclarations.lean",
+            "scripts/review_declarations.py",
+            "scripts/review_impact.py",
+            "scripts/tests/review_declarations_e2e.py",
+        ),
+        "reason": "Opt-in Lean declaration-tracking E2E that compiles isolated temporary Lean workspaces (#1793).",
+    },
+}
+
+
+@dataclass(frozen=True)
+class TreeSnapshot:
+    ref: str
+    commit_sha: str
+    tree_oid: str
+    blobs: dict[str, str]  # rel_path -> git blob SHA
+
+
+@dataclass(frozen=True)
+class CoveragePlan:
+    snapshot: TreeSnapshot
+    core_cnlaw: dict[str, str]
+    core_axiom_audit: dict[str, str]
+    national_src: dict[str, str]
+    national_axiom_audit: dict[str, str]
+    independent_norm_verify: dict[str, str]  # module_name -> rel_path
+    independent_blobs: dict[str, str]        # module_name -> blob_sha
+    independent_layers: dict[str, str]       # module_name -> "core" | "national"
+    judgment_replays: dict[str, str]
+    draft_replays: dict[str, str]
+    exemptions: dict[str, dict[str, str]]    # rel_path -> metadata + blob_sha
+    default_unit_tests: dict[str, str]
+    explicit_e2e_tests: dict[str, dict[str, object]]
+    unclassified_lean: tuple[str, ...]
+    unclassified_tests: tuple[str, ...]
+
+    def independent_modules_for_layer(self, layer: str) -> dict[str, str]:
+        if layer == "all":
+            return dict(self.independent_norm_verify)
+        if layer not in {"core", "national"}:
+            raise ValueError(f"Unsupported independent layer: {layer!r}")
+        return {
+            mod: path
+            for mod, path in self.independent_norm_verify.items()
+            if self.independent_layers[mod] == layer
+        }
+
+
+def module_name_for_path(rel_path: str) -> str:
+    if not rel_path.endswith(".lean"):
+        raise RuntimeError(f"Expected .lean path, got: {rel_path}")
+    parts = Path(rel_path).with_suffix("").parts
+    if not parts or any(not VALID_MODULE_PART.fullmatch(part) for part in parts):
+        raise RuntimeError(f"Unsupported Lean module path: {rel_path}")
+    return ".".join(parts)
+
+
+def git_tree_snapshot(ref: str = "HEAD", root: Path = ROOT) -> TreeSnapshot:
+    commit_sha = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}"],
+        cwd=root,
+        text=True,
+    ).strip()
+    tree_oid = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "--end-of-options", f"{ref}^{{tree}}"],
+        cwd=root,
+        text=True,
+    ).strip()
+    raw = subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", commit_sha],
+        cwd=root,
+    )
+    blobs: dict[str, str] = {}
+    for entry in raw.split(b"\x00"):
+        if not entry:
+            continue
+        meta, sep, path_bytes = entry.partition(b"\t")
+        if not sep:
+            raise RuntimeError(f"Malformed git ls-tree entry: {entry!r}")
+        parts = meta.decode("ascii").split()
+        if len(parts) != 3:
+            raise RuntimeError(f"Malformed git ls-tree metadata: {meta!r}")
+        _, obj_type, blob_sha = parts
+        if obj_type != "blob":
+            continue
+        blobs[path_bytes.decode("utf-8")] = blob_sha
+    return TreeSnapshot(ref=ref, commit_sha=commit_sha, tree_oid=tree_oid, blobs=blobs)
+
+
+def _blob_text(blob_sha: str, root: Path = ROOT) -> str:
+    raw = subprocess.check_output(["git", "cat-file", "blob", blob_sha], cwd=root)
+    return raw.decode("utf-8", errors="replace")
+
+
+def _blob_starts_with_advisory_marker(blob_sha: str, root: Path = ROOT) -> bool:
+    text = _blob_text(blob_sha, root)
+    first_line = text.splitlines()[0].strip() if text else ""
+    return first_line == ADVISORY_MARKER
+
+
+def _independent_layer_for_blob(blob_sha: str, root: Path = ROOT) -> str:
+    """Partition independent modules that import the full CnLawNational root into the national layer."""
+    cleaned = strip_lean_comments_and_strings(_blob_text(blob_sha, root))
+    imports = set(IMPORT_STMT_RE.findall(cleaned))
+    if imports & {"CnLawNational", "CnLawNational.N.Index", "CnLawNational.S.Index"}:
+        return "national"
+    return "core"
+
+
+def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
+    core_cnlaw: dict[str, str] = {}
+    core_axiom_audit: dict[str, str] = {}
+    national_src: dict[str, str] = {}
+    national_axiom_audit: dict[str, str] = {}
+    independent_norm_verify: dict[str, str] = {}
+    independent_blobs: dict[str, str] = {}
+    independent_layers: dict[str, str] = {}
+    judgment_replays: dict[str, str] = {}
+    draft_replays: dict[str, str] = {}
+    exemptions: dict[str, dict[str, str]] = {}
+    default_unit_tests: dict[str, str] = {}
+    explicit_e2e_tests: dict[str, dict[str, object]] = {}
+    unclassified_lean: list[str] = []
+    unclassified_tests: list[str] = []
+
+    for rel_path, blob_sha in sorted(snapshot.blobs.items()):
+        if rel_path.endswith(".lean"):
+            if rel_path == "CnLaw/AxiomAudit.lean":
+                core_axiom_audit[rel_path] = blob_sha
+            elif rel_path == "CnLawNational/AxiomAudit.lean":
+                national_axiom_audit[rel_path] = blob_sha
+            elif rel_path == "CnLawNormVerify.lean" or rel_path.startswith("CnLawNormVerify/"):
+                mod = module_name_for_path(rel_path)
+                independent_norm_verify[mod] = rel_path
+                independent_blobs[mod] = blob_sha
+                independent_layers[mod] = _independent_layer_for_blob(blob_sha, root)
+            elif rel_path.startswith("CnLaw/Generated/") and _blob_starts_with_advisory_marker(blob_sha, root):
+                mod = module_name_for_path(rel_path)
+                independent_norm_verify[mod] = rel_path
+                independent_blobs[mod] = blob_sha
+                independent_layers[mod] = _independent_layer_for_blob(blob_sha, root)
+            elif rel_path in ("CnLaw.lean", "Main.lean") or rel_path.startswith("CnLaw/"):
+                core_cnlaw[rel_path] = blob_sha
+            elif rel_path == "CnLawNational.lean" or rel_path.startswith("CnLawNational/"):
+                national_src[rel_path] = blob_sha
+            elif rel_path.startswith("scripts/judgments/") and "/" not in rel_path[len("scripts/judgments/"):]:
+                judgment_replays[rel_path] = blob_sha
+            elif rel_path in DRAFT_REPLAY_PATHS:
+                draft_replays[rel_path] = blob_sha
+            elif rel_path in DOCUMENTED_EXEMPTIONS:
+                exemptions[rel_path] = {**DOCUMENTED_EXEMPTIONS[rel_path], "blob_sha": blob_sha}
+            else:
+                unclassified_lean.append(rel_path)
+        elif rel_path.startswith("scripts/tests/") and rel_path.endswith(".py"):
+            name = Path(rel_path).name
+            if "/" in rel_path[len("scripts/tests/"):]:
+                unclassified_tests.append(rel_path)
+            elif name.startswith("test_") or name == "__init__.py":
+                default_unit_tests[rel_path] = blob_sha
+            elif rel_path in EXPLICIT_E2E_TESTS:
+                explicit_e2e_tests[rel_path] = {**EXPLICIT_E2E_TESTS[rel_path], "blob_sha": blob_sha}
+            else:
+                unclassified_tests.append(rel_path)
+
+    return CoveragePlan(
+        snapshot=snapshot,
+        core_cnlaw=core_cnlaw,
+        core_axiom_audit=core_axiom_audit,
+        national_src=national_src,
+        national_axiom_audit=national_axiom_audit,
+        independent_norm_verify=independent_norm_verify,
+        independent_blobs=independent_blobs,
+        independent_layers=independent_layers,
+        judgment_replays=judgment_replays,
+        draft_replays=draft_replays,
+        exemptions=exemptions,
+        default_unit_tests=default_unit_tests,
+        explicit_e2e_tests=explicit_e2e_tests,
+        unclassified_lean=tuple(unclassified_lean),
+        unclassified_tests=tuple(unclassified_tests),
+    )
+
+
+def assert_all_classified(plan: CoveragePlan) -> None:
+    issues: list[str] = []
+    if plan.unclassified_lean:
+        issues.append("Unclassified .lean files:\n  " + "\n  ".join(plan.unclassified_lean))
+    if plan.unclassified_tests:
+        issues.append("Unclassified scripts/tests/*.py files:\n  " + "\n  ".join(plan.unclassified_tests))
+    missing_explicit = sorted(set(EXPLICIT_E2E_TESTS) - set(plan.explicit_e2e_tests))
+    if missing_explicit:
+        issues.append("Configured explicit E2E tests missing from tree:\n  " + "\n  ".join(missing_explicit))
+    if issues:
+        raise RuntimeError("\n".join(issues))
+
+
+def _use_native_lake() -> bool:
+    return shutil.which("lake") is not None
+
+
+def _run_lake(
+    lake_args: list[str],
+    *,
+    cwd: Path = ROOT,
+    input_text: str | None = None,
+    display_output: bool = True,
+) -> str:
+    if _use_native_lake():
+        cmd = ["lake", *lake_args]
+    else:
+        cmd = lean_cmd("lake " + " ".join(lake_args))
+    print(f"+ {' '.join(cmd)}", flush=True)
+    proc = subprocess.run(
+        cmd,
+        cwd=cwd,
+        input=input_text,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if display_output or proc.returncode != 0:
+        print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
+    if proc.returncode != 0:
+        raise RuntimeError(f"Command failed with exit code {proc.returncode}: {' '.join(cmd)}")
+    return proc.stdout
+
+
+def _lean_root_arg(path: Path) -> str:
+    if _use_native_lake():
+        return path.as_posix()
+    return lean_file_path(path)
+
+
+def check_independent_purity(plan: CoveragePlan, root: Path = ROOT) -> None:
+    paths = [
+        root / rel_path
+        for rel_path in sorted(
+            list(plan.independent_norm_verify.values())
+            + [p for p in plan.exemptions if p == "results/norm_pilot/NormPilotCheck.lean"]
+        )
+    ]
+    sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")
+    axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
+    bad: list[str] = []
+    for path in paths:
+        cleaned = strip_lean_comments_and_strings(path.read_text(encoding="utf-8"))
+        if sorry_pat.search(cleaned):
+            bad.append(f"{path.relative_to(root).as_posix()}: contains sorry/admit/native_decide")
+        if axiom_pat.search(cleaned):
+            bad.append(f"{path.relative_to(root).as_posix()}: contains custom axiom declaration")
+    if bad:
+        raise RuntimeError("Independent-layer purity check failed:\n  " + "\n  ".join(bad))
+    print(
+        f"Verified independent-layer purity across {len(paths)} Lean files "
+        "(0 sorry/admit/native_decide, 0 custom axiom declarations)."
+    )
+
+
+def build_independent_targets(
+    plan: CoveragePlan,
+    root: Path = ROOT,
+    *,
+    layer: str = "all",
+) -> dict[str, dict[str, str]]:
+    selected = plan.independent_modules_for_layer(layer)
+    modules = sorted(selected)
+    if not modules:
+        raise RuntimeError(f"No independent-layer Lean modules discovered for layer {layer!r}.")
+    _run_lake(["build", *modules], cwd=root)
+    return {
+        mod: {
+            "path": selected[mod],
+            "blob_sha": plan.independent_blobs[mod],
+            "layer": plan.independent_layers[mod],
+            "status": "passed",
+        }
+        for mod in modules
+    }
+
+
+def collect_independent_theorems(
+    modules: list[str],
+    root: Path = ROOT,
+    *,
+    require_nonempty: bool = True,
+) -> list[dict[str, str]]:
+    _run_lake(["build", "CnLawNormVerify.Inventory"], cwd=root, display_output=False)
+    sorted_mods = sorted(modules)
+    imports = "\n".join(f"import {mod}" for mod in sorted_mods)
+    if "CnLawNormVerify.Inventory" not in sorted_mods:
+        imports += "\nimport CnLawNormVerify.Inventory"
+    mod_array = "#[" + ", ".join(f"`{mod}" for mod in sorted_mods) + "]"
+    root_literal = json.dumps(_lean_root_arg(root), ensure_ascii=False)
+    source = (
+        f"{imports}\n\n"
+        "open Lean Elab Command\n"
+        f"run_cmd CnLawAudit.collectModuleTheorems {root_literal} {mod_array}\n"
+    )
+    output = _run_lake(["env", "lean", "--stdin"], cwd=root, input_text=source, display_output=False)
+    try:
+        payload = json.loads(output)
+    except json.JSONDecodeError as error:
+        raise RuntimeError(f"collectModuleTheorems returned malformed JSON:\n{output[:400]}") from error
+    if not isinstance(payload, dict) or not isinstance(payload.get("theorems"), list):
+        raise RuntimeError(f"Invalid collectModuleTheorems payload: {payload!r}")
+    returned_mods = payload.get("modules")
+    if not isinstance(returned_mods, list) or set(returned_mods) != set(sorted_mods):
+        raise RuntimeError(
+            f"collectModuleTheorems module mismatch: expected {sorted_mods!r}, got {returned_mods!r}"
+        )
+    seen: set[str] = set()
+    theorems: list[dict[str, str]] = []
+    for record in payload["theorems"]:
+        if (
+            not isinstance(record, dict)
+            or not isinstance(record.get("name"), str)
+            or not record["name"]
+            or record.get("module") not in set(sorted_mods)
+        ):
+            raise RuntimeError(f"Invalid theorem record: {record!r}")
+        name = record["name"]
+        if name in seen:
+            raise RuntimeError(f"Duplicate theorem record: {name}")
+        seen.add(name)
+        theorems.append({"name": name, "module": record["module"]})
+    if require_nonempty and not theorems:
+        raise RuntimeError("Independent-layer inventory found 0 public theorems.")
+    print(
+        f"Verified independent-layer native inventory: {len(theorems)} explicit public theorems "
+        f"across {len(sorted_mods)} modules."
+    )
+    return theorems
+
+
+def audit_independent_axioms(
+    plan: CoveragePlan,
+    theorems: list[dict[str, str]],
+    root: Path = ROOT,
+) -> dict[str, dict[str, str]]:
+    if not theorems:
+        print("Verified independent-layer kernel axiom allowlist: 0 explicit public theorems in selected layer.")
+        return {}
+    theorem_mods = sorted({item["module"] for item in theorems})
+    lines = [f"import {mod}" for mod in theorem_mods]
+    lines.append("")
+    for item in sorted(theorems, key=lambda rec: rec["name"]):
+        lines.append(f"#print axioms {item['name']}")
+    source = "\n".join(lines) + "\n"
+    audit_out = _run_lake(["env", "lean", "--stdin"], cwd=root, input_text=source, display_output=False)
+    if "sorryAx" in audit_out or "error:" in audit_out:
+        raise RuntimeError(f"Independent-layer axiom audit reported errors:\n{audit_out}")
+    expected_set = {item["name"] for item in theorems}
+    verify_axiom_output_allowlist(audit_out, expected_set)
+    print(
+        f"Verified independent-layer kernel axiom allowlist {{propext, Classical.choice, Quot.sound}} "
+        f"for all {len(expected_set)} public theorems."
+    )
+    return {
+        item["name"]: {
+            "module": item["module"],
+            "path": plan.independent_norm_verify[item["module"]],
+            "blob_sha": plan.independent_blobs[item["module"]],
+            "status": "passed",
+        }
+        for item in sorted(theorems, key=lambda rec: rec["name"])
+    }
+
+
+def changed_paths_since(base: str, head: str = "HEAD", root: Path = ROOT) -> list[str]:
+    raw = subprocess.check_output(
+        ["git", "diff", "--name-only", "-z", "--diff-filter=ACMRT", base, head],
+        cwd=root,
+    )
+    return sorted({p for p in raw.decode("utf-8").split("\x00") if p})
+
+
+def select_explicit_e2e_tests(
+    plan: CoveragePlan,
+    *,
+    changed_paths: list[str] | None = None,
+    run_all: bool = False,
+) -> dict[str, dict[str, object]]:
+    selected: dict[str, dict[str, object]] = {}
+    for rel_path, spec in sorted(plan.explicit_e2e_tests.items()):
+        globs = tuple(spec["trigger_globs"])  # type: ignore[arg-type]
+        if run_all:
+            selected[rel_path] = {
+                "should_run": True,
+                "matched_paths": ["*"],
+                "reason": "explicit --run-all-explicit",
+            }
+        elif changed_paths is None:
+            selected[rel_path] = {
+                "should_run": False,
+                "matched_paths": [],
+                "reason": "no comparison base supplied (--no-base); trigger evaluation skipped",
+            }
+        else:
+            matched = [
+                changed for changed in changed_paths
+                if any(fnmatch.fnmatch(changed, pattern) for pattern in globs)
+            ]
+            selected[rel_path] = {
+                "should_run": bool(matched),
+                "matched_paths": matched,
+                "reason": (
+                    f"triggered by {', '.join(matched)}"
+                    if matched
+                    else "trigger paths untouched"
+                ),
+            }
+    return selected
+
+
+def run_explicit_e2e_tests(
+    plan: CoveragePlan,
+    selection: dict[str, dict[str, object]],
+    root: Path = ROOT,
+) -> dict[str, dict[str, object]]:
+    results: dict[str, dict[str, object]] = {}
+    for rel_path, spec in sorted(plan.explicit_e2e_tests.items()):
+        decision = selection[rel_path]
+        entry: dict[str, object] = {
+            "commit_sha": plan.snapshot.commit_sha,
+            "blob_sha": spec["blob_sha"],
+            "trigger_globs": list(spec["trigger_globs"]),  # type: ignore[arg-type]
+            "matched_paths": list(decision["matched_paths"]),  # type: ignore[arg-type]
+            "reason": decision["reason"],
+        }
+        if not decision["should_run"]:
+            entry["status"] = "not_run"
+            print(f"EXPLICIT E2E [not_run] {rel_path}: {decision['reason']}")
+        else:
+            cmd = [sys.executable, *spec["command"]]  # type: ignore[misc]
+            print(f"+ {' '.join(cmd)}", flush=True)
+            proc = subprocess.run(cmd, cwd=root)
+            if proc.returncode != 0:
+                entry["status"] = "failed"
+                raise RuntimeError(f"Explicit E2E test failed ({proc.returncode}): {rel_path}")
+            entry["status"] = "passed"
+            print(f"EXPLICIT E2E [passed] {rel_path}: {decision['reason']}")
+        results[rel_path] = entry
+    return results
+
+
+def build_evidence_record(
+    plan: CoveragePlan,
+    *,
+    built_targets: dict[str, dict[str, str]],
+    audited_theorems: dict[str, dict[str, str]],
+    explicit_tests: dict[str, dict[str, object]],
+    layer: str = "all",
+) -> dict[str, object]:
+    return {
+        "schema": "cnlaw.verification_coverage.v1",
+        "commit_sha": plan.snapshot.commit_sha,
+        "tree_oid": plan.snapshot.tree_oid,
+        "layer": layer,
+        "counts": {
+            "core_cnlaw": len(plan.core_cnlaw),
+            "national_src": len(plan.national_src),
+            "independent_norm_verify": len(plan.independent_modules_for_layer(layer)),
+            "judgment_replays": len(plan.judgment_replays),
+            "draft_replays": len(plan.draft_replays),
+            "exemptions": len(plan.exemptions),
+            "default_unit_tests": len(plan.default_unit_tests),
+            "explicit_e2e_tests": len(plan.explicit_e2e_tests),
+            "independent_public_theorems": len(audited_theorems),
+        },
+        "built_targets": built_targets,
+        "audited_theorems": audited_theorems,
+        "explicit_tests": explicit_tests,
+        "exemptions": plan.exemptions,
+    }
+
+
+def verify_evidence_record(
+    evidence: dict[str, object],
+    plan: CoveragePlan,
+    expected_theorems: dict[str, str],
+    *,
+    required_e2e: set[str] | None = None,
+    layer: str = "all",
+) -> None:
+    """Fail closed if evidence is stale, missing targets/theorems, swapped, or skips triggered E2E."""
+    assert_all_classified(plan)
+    errors: list[str] = []
+
+    if evidence.get("schema") != "cnlaw.verification_coverage.v1":
+        errors.append(f"Unsupported evidence schema: {evidence.get('schema')!r}")
+
+    ev_commit = evidence.get("commit_sha")
+    ev_tree = evidence.get("tree_oid")
+    if ev_commit != plan.snapshot.commit_sha:
+        errors.append(
+            f"Stale evidence commit_sha: recorded {ev_commit!r}, expected {plan.snapshot.commit_sha!r}"
+        )
+    if ev_tree != plan.snapshot.tree_oid:
+        errors.append(
+            f"Stale evidence tree_oid: recorded {ev_tree!r}, expected {plan.snapshot.tree_oid!r}"
+        )
+    if evidence.get("layer", "all") != layer:
+        errors.append(
+            f"Evidence layer mismatch: recorded {evidence.get('layer')!r}, expected {layer!r}"
+        )
+
+    built = evidence.get("built_targets")
+    if not isinstance(built, dict):
+        errors.append("Evidence missing dict 'built_targets'")
+    else:
+        expected_mods = set(plan.independent_modules_for_layer(layer))
+        actual_mods = set(built)
+        missing_mods = sorted(expected_mods - actual_mods)
+        extra_mods = sorted(actual_mods - expected_mods)
+        if missing_mods:
+            errors.append(f"Missing built targets: {missing_mods}")
+        if extra_mods:
+            errors.append(f"Unexpected built targets: {extra_mods}")
+        for mod in sorted(expected_mods & actual_mods):
+            rec = built[mod]
+            if not isinstance(rec, dict) or rec.get("status") != "passed":
+                errors.append(f"Build target not passed: {mod} ({rec!r})")
+            elif rec.get("blob_sha") != plan.independent_blobs[mod]:
+                errors.append(
+                    f"Stale build target blob_sha for {mod}: recorded {rec.get('blob_sha')!r}, "
+                    f"expected {plan.independent_blobs[mod]!r}"
+                )
+
+    audited = evidence.get("audited_theorems")
+    if not isinstance(audited, dict):
+        errors.append("Evidence missing dict 'audited_theorems'")
+    else:
+        expected_names = set(expected_theorems)
+        actual_names = set(audited)
+        missing_thms = sorted(expected_names - actual_names)
+        extra_thms = sorted(actual_names - expected_names)
+        if missing_thms:
+            errors.append(f"Missing audited theorems: {missing_thms}")
+        if extra_thms:
+            errors.append(f"Unexpected audited theorems: {extra_thms}")
+        for name in sorted(expected_names & actual_names):
+            rec = audited[name]
+            expected_mod = expected_theorems[name]
+            expected_blob = plan.independent_blobs.get(expected_mod)
+            if not isinstance(rec, dict) or rec.get("status") != "passed":
+                errors.append(f"Audited theorem not passed: {name} ({rec!r})")
+            elif rec.get("module") != expected_mod:
+                errors.append(
+                    f"Audited theorem module mismatch for {name}: recorded {rec.get('module')!r}, "
+                    f"expected {expected_mod!r}"
+                )
+            elif expected_blob is not None and rec.get("blob_sha") != expected_blob:
+                errors.append(
+                    f"Stale audited theorem blob_sha for {name}: recorded {rec.get('blob_sha')!r}, "
+                    f"expected {expected_blob!r}"
+                )
+
+    explicit = evidence.get("explicit_tests")
+    if not isinstance(explicit, dict):
+        errors.append("Evidence missing dict 'explicit_tests'")
+    else:
+        expected_tests = set(plan.explicit_e2e_tests)
+        actual_tests = set(explicit)
+        if expected_tests != actual_tests:
+            missing_t = sorted(expected_tests - actual_tests)
+            extra_t = sorted(actual_tests - expected_tests)
+            if missing_t:
+                errors.append(f"Missing explicit test entries: {missing_t}")
+            if extra_t:
+                errors.append(f"Unexpected explicit test entries: {extra_t}")
+        for rel_path in sorted(expected_tests & actual_tests):
+            rec = explicit[rel_path]
+            if not isinstance(rec, dict) or rec.get("status") not in {"passed", "not_run", "exempt"}:
+                errors.append(f"Invalid explicit test status for {rel_path}: {rec!r}")
+                continue
+            if rec.get("commit_sha") != plan.snapshot.commit_sha:
+                errors.append(
+                    f"Stale explicit test commit_sha for {rel_path}: recorded {rec.get('commit_sha')!r}, "
+                    f"expected {plan.snapshot.commit_sha!r}"
+                )
+            if rec.get("blob_sha") != plan.explicit_e2e_tests[rel_path]["blob_sha"]:
+                errors.append(
+                    f"Stale explicit test blob_sha for {rel_path}: recorded {rec.get('blob_sha')!r}, "
+                    f"expected {plan.explicit_e2e_tests[rel_path]['blob_sha']!r}"
+                )
+            if required_e2e and rel_path in required_e2e and rec.get("status") != "passed":
+                errors.append(
+                    f"Triggered explicit E2E test must have status 'passed': {rel_path} "
+                    f"(got {rec.get('status')!r})"
+                )
+
+    if errors:
+        raise RuntimeError("Verification coverage evidence check failed:\n  " + "\n  ".join(errors))
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ref", default="HEAD", help="Git commit/tree ref to classify (default: HEAD)")
+    parser.add_argument(
+        "--check-classification",
+        action="store_true",
+        help="Verify fixed-tree classification and zero unclassified Lean/test files without invoking Lean",
+    )
+    parser.add_argument(
+        "--audit-independent",
+        action="store_true",
+        help="Build independent-layer modules (including Pairing) and kernel-audit all public theorems",
+    )
+    parser.add_argument(
+        "--layer",
+        choices=("all", "core", "national"),
+        default="all",
+        help="Independent-layer partition to build and audit (core excludes full-CnLawNational tools; national checks those tools)",
+    )
+    parser.add_argument(
+        "--run-triggered",
+        action="store_true",
+        help="Run opt-in explicit E2E tests whose trigger paths changed since --base",
+    )
+    parser.add_argument(
+        "--run-all-explicit",
+        action="store_true",
+        help="Run all opt-in explicit E2E tests unconditionally",
+    )
+    baseline = parser.add_mutually_exclusive_group()
+    baseline.add_argument("--base", help="Base Git ref for trigger path detection")
+    baseline.add_argument("--no-base", action="store_true", help="Mark explicit E2E triggers as unevaluated")
+    parser.add_argument("--write-evidence", type=Path, help="Write structured JSON evidence record to this path")
+    parser.add_argument("--verify-evidence", type=Path, help="Verify a JSON evidence record against --ref")
+    args = parser.parse_args(argv)
+
+    snapshot = git_tree_snapshot(args.ref, ROOT)
+    plan = classify_tree(snapshot, ROOT)
+    assert_all_classified(plan)
+    print(
+        f"Fixed-tree classification passed ({snapshot.commit_sha[:10]}): "
+        f"core={len(plan.core_cnlaw)}, national={len(plan.national_src)}, "
+        f"independent={len(plan.independent_norm_verify)}, replays={len(plan.judgment_replays) + len(plan.draft_replays)}, "
+        f"exempt={len(plan.exemptions)}, unit_tests={len(plan.default_unit_tests)}, "
+        f"explicit_e2e={len(plan.explicit_e2e_tests)}, unclassified=0."
+    )
+
+    if args.check_classification and not (args.audit_independent or args.run_triggered or args.run_all_explicit or args.verify_evidence):
+        return 0
+
+    built_targets: dict[str, dict[str, str]] = {}
+    audited_theorems: dict[str, dict[str, str]] = {}
+    theorems_list: list[dict[str, str]] = []
+
+    if args.audit_independent or args.verify_evidence:
+        check_independent_purity(plan, ROOT)
+        layer_modules = sorted(plan.independent_modules_for_layer(args.layer))
+        built_targets = build_independent_targets(plan, ROOT, layer=args.layer)
+        theorems_list = collect_independent_theorems(
+            layer_modules,
+            ROOT,
+            require_nonempty=(args.layer in {"all", "core"}),
+        )
+        if args.audit_independent:
+            audited_theorems = audit_independent_axioms(plan, theorems_list, ROOT)
+
+    changed: list[str] | None = None
+    if args.base:
+        changed = changed_paths_since(args.base, args.ref, ROOT)
+    selection = select_explicit_e2e_tests(
+        plan,
+        changed_paths=changed,
+        run_all=args.run_all_explicit,
+    )
+    if args.run_triggered or args.run_all_explicit:
+        explicit_results = run_explicit_e2e_tests(plan, selection, ROOT)
+    else:
+        explicit_results = {
+            rel_path: {
+                "commit_sha": plan.snapshot.commit_sha,
+                "blob_sha": spec["blob_sha"],
+                "trigger_globs": list(spec["trigger_globs"]),  # type: ignore[arg-type]
+                "matched_paths": list(selection[rel_path]["matched_paths"]),  # type: ignore[arg-type]
+                "reason": selection[rel_path]["reason"],
+                "status": "not_run",
+            }
+            for rel_path, spec in sorted(plan.explicit_e2e_tests.items())
+        }
+
+    expected_theorem_map = {item["name"]: item["module"] for item in theorems_list}
+    required_e2e = {
+        rel_path for rel_path, decision in selection.items() if decision["should_run"]
+    }
+
+    if args.write_evidence:
+        evidence = build_evidence_record(
+            plan,
+            built_targets=built_targets,
+            audited_theorems=audited_theorems,
+            explicit_tests=explicit_results,
+            layer=args.layer,
+        )
+        verify_evidence_record(
+            evidence, plan, expected_theorem_map, required_e2e=required_e2e, layer=args.layer
+        )
+        args.write_evidence.parent.mkdir(parents=True, exist_ok=True)
+        args.write_evidence.write_text(
+            json.dumps(evidence, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        print(f"Wrote verified coverage evidence record to {args.write_evidence}.")
+
+    if args.verify_evidence:
+        loaded = json.loads(args.verify_evidence.read_text(encoding="utf-8"))
+        verify_evidence_record(
+            loaded, plan, expected_theorem_map, required_e2e=required_e2e, layer=args.layer
+        )
+        print(f"Verified coverage evidence record against {snapshot.commit_sha[:10]}: {args.verify_evidence}.")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

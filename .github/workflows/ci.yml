@@ -163,6 +163,13 @@ jobs:
         if: needs.scope.outputs.docs_only != 'true' && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
         run: python3 scripts/check_semantics_conformance.py --base "$(git rev-parse HEAD^1)"
 
+      - name: Verify independent-layer coverage, Pairing build & axiom audit (core layer)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 scripts/verify_coverage.py --audit-independent --layer core --run-triggered --base "$(git rev-parse HEAD^1)"
+          else
+            python3 scripts/verify_coverage.py --audit-independent --layer core --run-triggered --no-base
+          fi
 
   verify-regressions:
     needs: scope
@@ -410,6 +417,9 @@ jobs:
       - name: Verify 300-statute CnLawNational library & axiom audit
         if: needs.scope.outputs.docs_only != 'true'
         run: python3 scripts/verify_all.py --stage national
+
+      - name: Verify independent-layer national tools build & axiom audit
+        run: python3 scripts/verify_coverage.py --audit-independent --layer national --no-base
 
   report-sync-results:
     # Rulesets ignore workflow_dispatch job checks. Report their actual results

@@ -5,6 +5,7 @@ from datetime import date, datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,13 @@ ROOT = Path(__file__).resolve().parents[2]
 TRANSITION_MANIFEST = Path(__file__).resolve().with_name("semantics_conformance_transition.json")
 NORMVERIFY_TRANSITION_MANIFEST = Path(__file__).resolve().with_name("normverify_transition.json")
 sys.path.insert(0, str(ROOT / "scripts"))
+
+from verify import strip_lean_comments_and_strings  # noqa: E402
+
+IMPORT_MODULE_RE = re.compile(r"^\s*import\s+([A-Za-z_][A-Za-z0-9_.]*)\b", re.MULTILINE)
+ARCHITECTURE_TAG_RE = re.compile(
+    r"@\[(?:legal_model|legal_source|legal_auxiliary|norm_projection|legal_action|legal_non_action)\b"
+)
 
 
 def complete_source_articles(source: dict):
@@ -190,12 +198,59 @@ def new_gate_transition_for_base(base: str, pr_number: int | None) -> tuple[bool
     return new_gate_transition(pr_number, paths)
 
 
-def changed_modules(base):
+def _semantics_import_graph(root: Path = ROOT) -> tuple[dict[str, set[str]], set[str]]:
+    """Build reverse-import edges among CnLaw/Semantics modules and locate architecture-tagged modules."""
+    semantics_dir = root / "CnLaw" / "Semantics"
+    if not semantics_dir.is_dir():
+        return {}, set()
+    files = sorted(semantics_dir.rglob("*.lean"))
+    known_modules = {
+        ".".join(path.relative_to(root).with_suffix("").parts)
+        for path in files
+    }
+    reverse_imports: dict[str, set[str]] = {}
+    tagged_modules: set[str] = set()
+    for path in files:
+        mod = ".".join(path.relative_to(root).with_suffix("").parts)
+        cleaned = strip_lean_comments_and_strings(path.read_text(encoding="utf-8"))
+        if ARCHITECTURE_TAG_RE.search(cleaned):
+            tagged_modules.add(mod)
+        for imported in IMPORT_MODULE_RE.findall(cleaned):
+            if imported in known_modules:
+                reverse_imports.setdefault(imported, set()).add(mod)
+    return reverse_imports, tagged_modules
+
+
+def transitive_tagged_reverse_dependents(seed_modules: list[str], root: Path = ROOT) -> list[str]:
+    """Find architecture-tagged Semantics modules that transitively import any seed module."""
+    if not seed_modules:
+        return []
+    reverse_imports, tagged_modules = _semantics_import_graph(root)
+    visited = set(seed_modules)
+    queue = list(seed_modules)
+    dependents: set[str] = set()
+    while queue:
+        current = queue.pop()
+        for importer in reverse_imports.get(current, ()):
+            if importer in visited:
+                continue
+            visited.add(importer)
+            queue.append(importer)
+            if importer in tagged_modules:
+                dependents.add(importer)
+    return sorted(dependents)
+
+
+def changed_modules(base, root=ROOT, head="HEAD", *, include_reverse_deps: bool = True):
     output = subprocess.check_output(
-        ["git", "diff", "--name-only", "-z", "--diff-filter=ACMR", base, "HEAD", "--", "CnLaw/Semantics"],
-        cwd=ROOT,
+        ["git", "diff", "--name-only", "-z", "--diff-filter=ACMRT", base, head, "--", "CnLaw/Semantics"],
+        cwd=root,
     )
-    return sorted({p[:-5].replace("/", ".") for p in output.decode().split("\0") if p.endswith(".lean")})
+    direct = sorted({p[:-5].replace("/", ".") for p in output.decode().split("\0") if p.endswith(".lean")})
+    if not include_reverse_deps or not direct:
+        return direct
+    extra = transitive_tagged_reverse_dependents(direct, root=root)
+    return sorted(set(direct) | set(extra))
 
 
 def scripts_lean_violations(base, root=ROOT, head="HEAD"):

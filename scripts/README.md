@@ -5,7 +5,7 @@
 | 目录 | 本次已归位的实现 |
 | --- | --- |
 | `generation/` | NormVerify 生成器、静态站点文件输出与 Pages 发布目录检查 |
-| `verification/` | 架构门禁、全量及全国库核验驱动 |
+| `verification/` | 架构门禁、全量及全国库核验驱动、独立验证层覆盖与公理审计（`verify_coverage.py`） |
 | `reporting/` | 全国 Norm 位置缺口与张力证据查询 |
 | `tests/` | 工具回归测试与数据夹具 |
 
