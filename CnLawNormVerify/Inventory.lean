@@ -211,8 +211,7 @@ def collectModuleTheorems (root : System.FilePath) (modules : Array Name) : Comm
     unless env.header.moduleNames.contains mod do
       throwError "Target module was not imported for theorem inventory: {mod}"
     let path := (mod.components.foldl (fun path part => path / part.getString!) root).addExtension "lean"
-    let source := (← liftIO <| IO.FS.readFile path).replace "\r\n" "\n"
-    let _ ← liftIO <| Parser.testParseModule env path.toString source
+    let (source, _) ← liftIO <| parseCheckedFile env path
     sources := sources.insert mod source
 
   let mut entries : Array (Name × Name) := #[]
@@ -241,7 +240,7 @@ def collectModuleTheorems (root : System.FilePath) (modules : Array Name) : Comm
     | .ok stx =>
         unless stx.isOfKind ``Parser.Command.declaration &&
             stx[1].isOfKind ``Parser.Command.theorem do
-          continue
+          throwError "Unsupported public theorem declaration for {name} in {mod}: {stx.getKind}"
         entries := entries.push (name, mod)
 
   let sortedEntries := entries.qsort fun a b => a.1.toString < b.1.toString

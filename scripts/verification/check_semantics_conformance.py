@@ -17,7 +17,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from verify import strip_lean_comments_and_strings  # noqa: E402
 
-IMPORT_MODULE_RE = re.compile(r"^\s*import\s+([A-Za-z_][A-Za-z0-9_.]*)\b", re.MULTILINE)
+IMPORT_MODULE_RE = re.compile(
+    r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_.]*)\b",
+    re.MULTILINE,
+)
 ARCHITECTURE_TAG_RE = re.compile(
     r"@\[(?:legal_model|legal_source|legal_auxiliary|norm_projection|legal_action|legal_non_action)\b"
 )
@@ -241,6 +244,21 @@ def transitive_tagged_reverse_dependents(seed_modules: list[str], root: Path = R
     return sorted(dependents)
 
 
+def _had_architecture_tags_at_ref(ref: str, module: str, root: Path = ROOT) -> bool:
+    """Return True if `module` existed at `ref` and already carried Semantics architecture tags."""
+    rel_path = module.replace(".", "/") + ".lean"
+    proc = subprocess.run(
+        ["git", "show", f"{ref}:{rel_path}"],
+        cwd=root,
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return False
+    cleaned = strip_lean_comments_and_strings(proc.stdout.decode("utf-8", errors="replace"))
+    return bool(ARCHITECTURE_TAG_RE.search(cleaned))
+
+
 def changed_modules(base, root=ROOT, head="HEAD", *, include_reverse_deps: bool = True):
     output = subprocess.check_output(
         ["git", "diff", "--name-only", "-z", "--diff-filter=ACMRT", base, head, "--", "CnLaw/Semantics"],
@@ -249,7 +267,12 @@ def changed_modules(base, root=ROOT, head="HEAD", *, include_reverse_deps: bool 
     direct = sorted({p[:-5].replace("/", ".") for p in output.decode().split("\0") if p.endswith(".lean")})
     if not include_reverse_deps or not direct:
         return direct
-    extra = transitive_tagged_reverse_dependents(direct, root=root)
+    # Only modules that already carried architecture tags at `base` can cause a
+    # transitive conformance breakage in untouched upper modules while passing on
+    # their own (e.g. removing/reclassifying a bound @[legal_model]). Migrating a
+    # previously untagged legacy shared module must not fail on untouched debt.
+    tagged_base_seeds = [m for m in direct if _had_architecture_tags_at_ref(base, m, root=root)]
+    extra = transitive_tagged_reverse_dependents(tagged_base_seeds, root=root)
     return sorted(set(direct) | set(extra))
 
 

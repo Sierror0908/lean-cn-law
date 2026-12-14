@@ -149,10 +149,29 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
 
     def test_classification_reads_fixed_git_blob_not_dirty_worktree(self) -> None:
         advisory = self.root / "CnLaw/Generated/CivilCommercial/NormVerify.lean"
-        advisory.write_text("-- marker removed only in dirty working tree\n", encoding="utf-8")
+        advisory.write_text("-- marker removed only in dirty working tree\n", encoding="utf-8", newline="\n")
         snap = verify_coverage.git_tree_snapshot("HEAD", self.root)
         plan = verify_coverage.classify_tree(snap, self.root)
         self.assertIn("CnLaw.Generated.CivilCommercial.NormVerify", plan.independent_norm_verify)
+        with self.assertRaisesRegex(RuntimeError, r"Working tree diverges[\s\S]*CivilCommercial/NormVerify\.lean"):
+            verify_coverage.assert_worktree_matches_blobs(
+                {"CnLaw/Generated/CivilCommercial/NormVerify.lean": plan.independent_blobs["CnLaw.Generated.CivilCommercial.NormVerify"]},
+                root=self.root,
+            )
+
+    def test_rejects_misplaced_advisory_marker_outside_generated_norm_verify(self) -> None:
+        sneaky = self.root / "CnLaw/Semantics/Sneaky.lean"
+        sneaky.parent.mkdir(parents=True, exist_ok=True)
+        sneaky.write_text(
+            "-- @norm-verify-advisory\ntheorem bypass : True := True.intro\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        _git(self.root, "add", "CnLaw/Semantics/Sneaky.lean")
+        _git(self.root, "commit", "-qm", "add misplaced advisory marker")
+        plan = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
+        with self.assertRaisesRegex(RuntimeError, r"Unexpected '-- @norm-verify-advisory'[\s\S]*CnLaw/Semantics/Sneaky\.lean"):
+            verify_coverage.assert_all_classified(plan)
 
     def test_evidence_rejects_removed_build_target(self) -> None:
         plan, expected_theorems, evidence = self._baseline_plan_and_evidence()
@@ -277,6 +296,25 @@ class IncrementalConformanceSelectionTests(unittest.TestCase):
         self.assertEqual(
             expanded,
             ["CnLaw.Semantics.Shared.Base", "CnLaw.Semantics.Shared.Top"],
+        )
+
+    def test_migrating_untagged_legacy_shared_does_not_pull_in_untouched_importers(self) -> None:
+        self._write("CnLaw/Semantics/Shared/LegacyBase.lean", "def legacyFine : Nat := 100\n")
+        self._write(
+            "CnLaw/Semantics/Shared/PartialImporter.lean",
+            "import CnLaw.Semantics.Shared.LegacyBase\n@[legal_model] def importedVal : Nat := legacyFine\n",
+        )
+        _git(self.root, "add", "CnLaw/Semantics")
+        _git(self.root, "commit", "-qm", "legacy base with partial importer")
+        base = _git(self.root, "rev-parse", "HEAD").strip()
+
+        self._write("CnLaw/Semantics/Shared/LegacyBase.lean", "@[legal_model] def legacyFine : Nat := 100\n")
+        _git(self.root, "add", "CnLaw/Semantics/Shared/LegacyBase.lean")
+        _git(self.root, "commit", "-qm", "migrate legacy base")
+
+        self.assertEqual(
+            check_semantics_conformance.changed_modules(base, root=self.root, include_reverse_deps=True),
+            ["CnLaw.Semantics.Shared.LegacyBase"],
         )
 
     def test_changed_modules_includes_git_type_change_T(self) -> None:

@@ -42,7 +42,10 @@ from verify import (  # noqa: E402
 
 ADVISORY_MARKER = "-- @norm-verify-advisory"
 VALID_MODULE_PART = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-IMPORT_STMT_RE = re.compile(r"^\s*import\s+([A-Za-z_][A-Za-z0-9_.]*)\b", re.MULTILINE)
+IMPORT_STMT_RE = re.compile(
+    r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_.]*)\b",
+    re.MULTILINE,
+)
 
 DRAFT_REPLAY_PATHS: frozenset[str] = frozenset({
     "results/draft_labor/Replay.lean",
@@ -115,6 +118,7 @@ class CoveragePlan:
     explicit_e2e_tests: dict[str, dict[str, object]]
     unclassified_lean: tuple[str, ...]
     unclassified_tests: tuple[str, ...]
+    misplaced_advisory: tuple[str, ...] = ()
 
     def independent_modules_for_layer(self, layer: str) -> dict[str, str]:
         if layer == "all":
@@ -204,6 +208,7 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
     explicit_e2e_tests: dict[str, dict[str, object]] = {}
     unclassified_lean: list[str] = []
     unclassified_tests: list[str] = []
+    misplaced_advisory: list[str] = []
 
     for rel_path, blob_sha in sorted(snapshot.blobs.items()):
         if rel_path.endswith(".lean"):
@@ -216,13 +221,18 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
                 independent_norm_verify[mod] = rel_path
                 independent_blobs[mod] = blob_sha
                 independent_layers[mod] = _independent_layer_for_blob(blob_sha, root)
-            elif rel_path.startswith("CnLaw/Generated/") and _blob_starts_with_advisory_marker(blob_sha, root):
-                mod = module_name_for_path(rel_path)
-                independent_norm_verify[mod] = rel_path
-                independent_blobs[mod] = blob_sha
-                independent_layers[mod] = _independent_layer_for_blob(blob_sha, root)
             elif rel_path in ("CnLaw.lean", "Main.lean") or rel_path.startswith("CnLaw/"):
-                core_cnlaw[rel_path] = blob_sha
+                has_marker = _blob_starts_with_advisory_marker(blob_sha, root)
+                if has_marker:
+                    if rel_path.startswith("CnLaw/Generated/") and rel_path.endswith("NormVerify.lean"):
+                        mod = module_name_for_path(rel_path)
+                        independent_norm_verify[mod] = rel_path
+                        independent_blobs[mod] = blob_sha
+                        independent_layers[mod] = _independent_layer_for_blob(blob_sha, root)
+                    else:
+                        misplaced_advisory.append(rel_path)
+                else:
+                    core_cnlaw[rel_path] = blob_sha
             elif rel_path == "CnLawNational.lean" or rel_path.startswith("CnLawNational/"):
                 national_src[rel_path] = blob_sha
             elif rel_path.startswith("scripts/judgments/") and "/" not in rel_path[len("scripts/judgments/"):]:
@@ -260,11 +270,17 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
         explicit_e2e_tests=explicit_e2e_tests,
         unclassified_lean=tuple(unclassified_lean),
         unclassified_tests=tuple(unclassified_tests),
+        misplaced_advisory=tuple(misplaced_advisory),
     )
 
 
 def assert_all_classified(plan: CoveragePlan) -> None:
     issues: list[str] = []
+    if plan.misplaced_advisory:
+        issues.append(
+            "Unexpected '-- @norm-verify-advisory' marker outside CnLaw/Generated/**/NormVerify.lean "
+            "(would bypass verify.py):\n  " + "\n  ".join(plan.misplaced_advisory)
+        )
     if plan.unclassified_lean:
         issues.append("Unclassified .lean files:\n  " + "\n  ".join(plan.unclassified_lean))
     if plan.unclassified_tests:
@@ -316,28 +332,56 @@ def _lean_root_arg(path: Path) -> str:
 
 
 def check_independent_purity(plan: CoveragePlan, root: Path = ROOT) -> None:
-    paths = [
-        root / rel_path
-        for rel_path in sorted(
-            list(plan.independent_norm_verify.values())
-            + [p for p in plan.exemptions if p == "results/norm_pilot/NormPilotCheck.lean"]
-        )
+    entries: list[tuple[str, str]] = [
+        (rel_path, plan.independent_blobs[mod])
+        for mod, rel_path in sorted(plan.independent_norm_verify.items(), key=lambda kv: kv[1])
     ]
+    if "results/norm_pilot/NormPilotCheck.lean" in plan.exemptions:
+        entries.append(
+            (
+                "results/norm_pilot/NormPilotCheck.lean",
+                plan.exemptions["results/norm_pilot/NormPilotCheck.lean"]["blob_sha"],
+            )
+        )
     sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")
     axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
     bad: list[str] = []
-    for path in paths:
-        cleaned = strip_lean_comments_and_strings(path.read_text(encoding="utf-8"))
+    for rel_path, blob_sha in entries:
+        cleaned = strip_lean_comments_and_strings(_blob_text(blob_sha, root))
         if sorry_pat.search(cleaned):
-            bad.append(f"{path.relative_to(root).as_posix()}: contains sorry/admit/native_decide")
+            bad.append(f"{rel_path}: contains sorry/admit/native_decide")
         if axiom_pat.search(cleaned):
-            bad.append(f"{path.relative_to(root).as_posix()}: contains custom axiom declaration")
+            bad.append(f"{rel_path}: contains custom axiom declaration")
     if bad:
         raise RuntimeError("Independent-layer purity check failed:\n  " + "\n  ".join(bad))
     print(
-        f"Verified independent-layer purity across {len(paths)} Lean files "
+        f"Verified independent-layer purity across {len(entries)} fixed-tree Lean files "
         "(0 sorry/admit/native_decide, 0 custom axiom declarations)."
     )
+
+
+def assert_worktree_matches_blobs(
+    rel_to_blob: dict[str, str],
+    root: Path = ROOT,
+) -> None:
+    """Fail closed if compiled files on disk diverge from the fixed Git tree being audited."""
+    mismatched: list[str] = []
+    for rel_path, expected_blob in sorted(rel_to_blob.items()):
+        disk_path = root / rel_path
+        if not disk_path.is_file():
+            mismatched.append(f"{rel_path} (missing on disk)")
+            continue
+        actual_blob = subprocess.check_output(
+            ["git", "hash-object", str(disk_path)],
+            cwd=root,
+            text=True,
+        ).strip()
+        if actual_blob != expected_blob:
+            mismatched.append(f"{rel_path} (disk {actual_blob[:10]} != tree {expected_blob[:10]})")
+    if mismatched:
+        raise RuntimeError(
+            "Working tree diverges from audited Git tree ref:\n  " + "\n  ".join(mismatched)
+        )
 
 
 def build_independent_targets(
@@ -350,6 +394,10 @@ def build_independent_targets(
     modules = sorted(selected)
     if not modules:
         raise RuntimeError(f"No independent-layer Lean modules discovered for layer {layer!r}.")
+    assert_worktree_matches_blobs(
+        {selected[mod]: plan.independent_blobs[mod] for mod in modules},
+        root=root,
+    )
     _run_lake(["build", *modules], cwd=root)
     return {
         mod: {
