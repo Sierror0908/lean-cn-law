@@ -173,6 +173,18 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Unexpected '-- @norm-verify-advisory'[\s\S]*CnLaw/Semantics/Sneaky\.lean"):
             verify_coverage.assert_all_classified(plan)
 
+    def test_evidence_rejects_tampered_counts_or_exemptions(self) -> None:
+        plan, expected_theorems, evidence = self._baseline_plan_and_evidence()
+        bad_counts = copy.deepcopy(evidence)
+        bad_counts["counts"]["independent_public_theorems"] = 999
+        with self.assertRaisesRegex(RuntimeError, r"Evidence counts mismatch"):
+            verify_coverage.verify_evidence_record(bad_counts, plan, expected_theorems)
+
+        bad_exempt = copy.deepcopy(evidence)
+        bad_exempt["exemptions"].pop("scripts/norm_verify_witnesses.lean")
+        with self.assertRaisesRegex(RuntimeError, r"Evidence exemptions differ"):
+            verify_coverage.verify_evidence_record(bad_exempt, plan, expected_theorems)
+
     def test_evidence_rejects_removed_build_target(self) -> None:
         plan, expected_theorems, evidence = self._baseline_plan_and_evidence()
         mutated = copy.deepcopy(evidence)
@@ -469,6 +481,70 @@ end TransitiveProbe
             with_reverse_dep = self._run_audit(root, [base_mod, top_mod])
             self.assertNotEqual(with_reverse_dep.returncode, 0)
             self.assertIn("TransitiveProbe.topJudgment: theorem statement has no bound legal model", with_reverse_dep.stdout)
+
+    def test_collect_module_theorems_accepts_scoped_mutual_and_rejects_macro_and_rec_depth(self) -> None:
+        subprocess.run(["lake", "build", "CnLawNormVerify.Inventory"], cwd=ROOT, check=True)
+        env = os.environ.copy()
+        lean_path = subprocess.check_output(
+            ["lake", "env", sys.executable, "-c", "import os; print(os.environ.get('LEAN_PATH', ''))"],
+            cwd=ROOT,
+            text=True,
+        ).strip()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            env["LEAN_PATH"] = str(root) + os.pathsep + lean_path
+
+            def compile_and_collect(mod: str, body: str) -> subprocess.CompletedProcess[str]:
+                src = root / f"{mod}.lean"
+                src.write_text(body, encoding="utf-8", newline="\n")
+                subprocess.run(
+                    ["lean", "--root=" + str(root), "-o", str(src.with_suffix(".olean")), str(src)],
+                    cwd=ROOT,
+                    env=env,
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                )
+                driver = (
+                    f"import {mod}\n"
+                    "import CnLawNormVerify.Inventory\n"
+                    "open Lean Elab Command\n"
+                    f'run_cmd CnLawAudit.collectModuleTheorems "{root.as_posix()}" #[`{mod}]\n'
+                )
+                return subprocess.run(
+                    ["lean", "--stdin"],
+                    cwd=ROOT,
+                    env=env,
+                    input=driver,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                )
+
+            ok_res = compile_and_collect(
+                "ValidLayerProbe",
+                "set_option pp.universes true in\ntheorem scoped_ok : True := True.intro\n"
+                "mutual\n  theorem mutual_ok : True := True.intro\nend\n"
+                "@[simp] theorem attr_ok : True := True.intro\n",
+            )
+            self.assertEqual(ok_res.returncode, 0, ok_res.stdout + ok_res.stderr)
+            for name in ("scoped_ok", "mutual_ok", "attr_ok"):
+                self.assertIn(f'"{name}"', ok_res.stdout)
+
+            macro_res = compile_and_collect(
+                "MacroBypassProbe",
+                'macro "sneaky_thm" : command => `(theorem hidden_public : True := True.intro)\nsneaky_thm\n',
+            )
+            self.assertNotEqual(macro_res.returncode, 0)
+            self.assertIn("Unsupported public theorem declaration", macro_res.stdout + macro_res.stderr)
+
+            rec_res = compile_and_collect(
+                "RecDepthProbe",
+                "set_option maxRecDepth 4096\ntheorem rec_ok : True := True.intro\n",
+            )
+            self.assertNotEqual(rec_res.returncode, 0)
+            self.assertIn("module-level set_option maxRecDepth is forbidden", rec_res.stdout + rec_res.stderr)
 
 
 if __name__ == "__main__":

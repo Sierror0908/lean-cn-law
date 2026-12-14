@@ -72,6 +72,7 @@ EXPLICIT_E2E_TESTS: dict[str, dict[str, object]] = {
     "scripts/tests/norm_verify_lookup_e2e.py": {
         "command": ("scripts/tests/norm_verify_lookup_e2e.py",),
         "trigger_globs": (
+            "CnLawNormVerify/Adapter.lean",
             "CnLawNormVerify/Pairing.lean",
             "CnLawNormVerify/Comparison.lean",
             "CnLawNormVerify.lean",
@@ -721,6 +722,24 @@ def verify_evidence_record(
                     f"(got {rec.get('status')!r})"
                 )
 
+    expected_counts = {
+        "core_cnlaw": len(plan.core_cnlaw),
+        "national_src": len(plan.national_src),
+        "independent_norm_verify": len(plan.independent_modules_for_layer(layer)),
+        "judgment_replays": len(plan.judgment_replays),
+        "draft_replays": len(plan.draft_replays),
+        "exemptions": len(plan.exemptions),
+        "default_unit_tests": len(plan.default_unit_tests),
+        "explicit_e2e_tests": len(plan.explicit_e2e_tests),
+        "independent_public_theorems": len(expected_theorems),
+    }
+    if evidence.get("counts") != expected_counts:
+        errors.append(
+            f"Evidence counts mismatch: recorded {evidence.get('counts')!r}, expected {expected_counts!r}"
+        )
+    if evidence.get("exemptions") != plan.exemptions:
+        errors.append("Evidence exemptions differ from fixed-tree documented exemptions")
+
     if errors:
         raise RuntimeError("Verification coverage evidence check failed:\n  " + "\n  ".join(errors))
 
@@ -760,6 +779,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--write-evidence", type=Path, help="Write structured JSON evidence record to this path")
     parser.add_argument("--verify-evidence", type=Path, help="Verify a JSON evidence record against --ref")
     args = parser.parse_args(argv)
+    if args.write_evidence and not args.audit_independent:
+        parser.error("--write-evidence requires --audit-independent")
 
     snapshot = git_tree_snapshot(args.ref, ROOT)
     plan = classify_tree(snapshot, ROOT)
