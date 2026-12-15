@@ -3,9 +3,11 @@
 
 Checks newly added or modified `CnLaw/Semantics/**/*.lean` code lines for fixed-day
 approximations (90 / 180 / 365 / 730 / 1095 / 1825 days) paired with statutory
-month/year text (e.g., "六个月", "一年", "五年") when `CnLaw.Kernel.TimePeriod` is
-not imported and the statute does not literally specify that exact day count
-(e.g., Company Law "连续一百八十日以上").
+month/year text (e.g., "六个月", "一年", "五年") on a per-declaration basis when
+the declaration does not cite a literal statutory day count (e.g., Company Law
+"连续一百八十日以上") and is not explicitly annotated with
+`-- time-period-approx-ok: <reason>`. Importing `CnLaw.Kernel.TimePeriod` does not
+waive unannotated fixed-day approximations elsewhere in the same file.
 
 Usage:
   python scripts/check_time_period_hygiene.py --check-topic --base origin/main
@@ -32,7 +34,7 @@ NON_MODEL_DECL_START_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+)*"
     r"(theorem|lemma|example|inductive|class|axiom|opaque|namespace|section|end)\b"
 )
-IMPORT_TIME_PERIOD_RE = re.compile(r"^\s*import\s+CnLaw\.Kernel\.TimePeriod\b", re.MULTILINE)
+STANDALONE_ATTR_LINE_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)+$")
 
 # (fixed_days, statutory month/year pattern, literal-days statutory pattern, human label)
 # Note: PRC statutes write literal statutory day counts in Chinese numerals
@@ -168,10 +170,6 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
     raw_lines = source.splitlines()
     code_lines = strip_lean_comments_and_strings(source)
 
-    # Check real Lean imports only after stripping comments and string literals.
-    if IMPORT_TIME_PERIOD_RE.search("\n".join(code_lines)):
-        return []
-
     active_rules = [
         (days, month_year_re, literal_days_re, label)
         for days, month_year_re, literal_days_re, label in PERIOD_RULES
@@ -215,6 +213,13 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
             pending_approval = None
             decl_context_lines = [*pending_doc_lines, raw]
             pending_doc_lines = []
+        elif STANDALONE_ATTR_LINE_RE.match(code):
+            # Standalone attribute lines (e.g. `@[simp]` on its own line) attach to the
+            # immediately following declaration, so preserve pending docs and opt-out markers.
+            if line_approved:
+                pending_approval = line_approved
+            pending_doc_lines.append(raw)
+            continue
         elif not code.strip():
             if line_approved:
                 pending_approval = line_approved

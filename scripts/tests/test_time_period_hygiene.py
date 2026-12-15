@@ -43,12 +43,89 @@ def deadline (startDay : Nat) : Nat := startDay + 180
                 findings = hygiene.scan_source("CnLaw/Semantics/Demo/Case.lean", src)
                 self.assertEqual([f.days for f in findings], [expected_days])
 
-    def test_allows_modules_importing_time_period_kernel(self) -> None:
+    def test_time_period_import_does_not_waive_unannotated_fixed_day_decls(self) -> None:
         source = """import CnLaw.Kernel.TimePeriod
-/-! 六个月与五年精确公历桥接，对照旧 180 / 1825 近似。 -/
+/-! 六个月与五年精确公历桥接。 -/
+def exactDeadline (start : Ymd) : Option Ymd := computePeriodEnd start (.months 6)
+def deadline (d : Nat) : Nat := d + 180
+-- time-period-approx-ok: legacy calibration baseline
 def legacyComparisonDays : Nat := 180
 """
-        self.assertEqual(hygiene.scan_source("CnLaw/Semantics/Demo/Bridge.lean", source), [])
+        findings = hygiene.scan_source("CnLaw/Semantics/Demo/Bridge.lean", source)
+        self.assertEqual(
+            [(f.line, f.decl_name, f.days, f.approved_reason) for f in findings],
+            [
+                (4, "deadline", 180, None),
+                (6, "legacyComparisonDays", 180, "legacy calibration baseline"),
+            ],
+        )
+
+    def test_standalone_attribute_lines_preserve_docstrings_and_opt_out_markers(self) -> None:
+        inline_literal = """import Init
+/-- 另一项规定六个月，保留自然月数。 -/
+def prescribedMonths : Nat := 6
+
+/-- 连续一百八十日以上持股。 -/
+@[simp] def holdingDays : Nat := 180
+"""
+        multiline_literal = """import Init
+/-- 另一项规定六个月，保留自然月数。 -/
+def prescribedMonths : Nat := 6
+
+/-- 连续一百八十日以上持股。 -/
+@[simp]
+@[inline]
+def holdingDays : Nat := 180
+"""
+        self.assertEqual(hygiene.scan_source("CnLaw/Semantics/Demo/InlineLit.lean", inline_literal), [])
+        self.assertEqual(hygiene.scan_source("CnLaw/Semantics/Demo/MultilineLit.lean", multiline_literal), [])
+
+        inline_opt_out = """import Init
+/-! 六个月内提出。 -/
+-- time-period-approx-ok: legacy calibration witness
+@[simp] def legacyDays : Nat := 180
+"""
+        multiline_opt_out = """import Init
+/-! 六个月内提出。 -/
+-- time-period-approx-ok: legacy calibration witness
+@[simp]
+@[inline]
+def legacyDays : Nat := 180
+"""
+        inline_findings = hygiene.scan_source("CnLaw/Semantics/Demo/InlineOptOut.lean", inline_opt_out)
+        multiline_findings = hygiene.scan_source("CnLaw/Semantics/Demo/MultilineOptOut.lean", multiline_opt_out)
+        self.assertEqual(
+            [(f.decl_name, f.days, f.approved_reason) for f in inline_findings],
+            [("legacyDays", 180, "legacy calibration witness")],
+        )
+        self.assertEqual(
+            [(f.decl_name, f.days, f.approved_reason) for f in multiline_findings],
+            [(f.decl_name, f.days, f.approved_reason) for f in inline_findings],
+        )
+
+        # Blank lines and unrelated declarations must still isolate detached docs/markers.
+        detached_blank = """import Init
+/-! 六个月内提出。 -/
+-- time-period-approx-ok: detached comment
+
+@[simp]
+def unapprovedDays : Nat := 180
+"""
+        detached_decl = """import Init
+/-- 连续一百八十日以上持股。 -/
+def unrelatedHelper : Nat := 1
+@[simp]
+def unapprovedSixMonthDays : Nat := 180
+/-! 另一项规定六个月内行使。 -/
+"""
+        blank_findings = hygiene.scan_source("CnLaw/Semantics/Demo/DetachedBlank.lean", detached_blank)
+        self.assertEqual([(f.decl_name, f.days, f.approved_reason) for f in blank_findings], [
+            ("unapprovedDays", 180, None),
+        ])
+        decl_findings = hygiene.scan_source("CnLaw/Semantics/Demo/DetachedDecl.lean", detached_decl)
+        self.assertEqual([(f.decl_name, f.days, f.approved_reason) for f in decl_findings], [
+            ("unapprovedSixMonthDays", 180, None),
+        ])
 
     def test_allows_literal_statutory_day_counts(self) -> None:
         source = """import Init
