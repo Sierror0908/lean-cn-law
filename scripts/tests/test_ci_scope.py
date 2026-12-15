@@ -232,5 +232,6 @@ class WorkflowTests(unittest.TestCase):
             self.assertIn("needs.scope.outputs.docs_only != 'true'", header)
         for step in (core + national).split("      - name:"):
             if any(key in step for key in ("elan", "actions/cache", "lake_cache_key", "--stage core-proofs",
-                                           "--stage departments", "--stage national", "check_semantics_conformance")):
+                                           "--stage departments", "--stage national", "check_semantics_conformance",
+                                           "verify_coverage.py")):
                 self.assertIn("if: needs.scope.outputs.docs_only != 'true'", step)

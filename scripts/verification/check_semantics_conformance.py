@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,14 +18,32 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from verify import strip_lean_comments_and_strings  # noqa: E402
 
+ARCHITECTURE_TAGS: frozenset[str] = frozenset({
+    "legal_source",
+    "legal_model",
+    "legal_organization",
+    "legal_organization_use",
+    "legal_organization_distinction",
+    "legal_action",
+    "legal_non_action",
+    "legal_validity_event",
+    "legal_edition_family",
+    "edition_selection",
+    "legal_provision_change",
+    "norm_projection",
+    "norm_verify_defer",
+    "legal_auxiliary",
+    "legal_versioned_model",
+    "legal_versioned_mapping",
+})
 IMPORT_MODULE_RE = re.compile(
-    r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_.]*)\b",
+    r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?"
+    r"((?:«[^»\n]+»|[A-Za-z_][A-Za-z0-9_]*)(?:\.(?:«[^»\n]+»|[A-Za-z0-9_]+))*)",
     re.MULTILINE,
 )
-ARCHITECTURE_TAG_RE = re.compile(
-    r"@\[(?:legal_model|legal_source|legal_auxiliary|norm_projection|legal_action|legal_non_action"
-    r"|legal_validity_event|legal_edition_family|edition_selection|legal_provision_change|legal_versioned_model)\b"
-)
+ATTR_BLOCK_START_RE = re.compile(r"(?:@|\battribute\s+)\[")
+IDENT_TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+_LEAN_METADATA_BUILT: bool = False
 
 
 def complete_source_articles(source: dict):
@@ -202,37 +221,187 @@ def new_gate_transition_for_base(base: str, pr_number: int | None) -> tuple[bool
     return new_gate_transition(pr_number, paths)
 
 
-def _semantics_import_graph(root: Path = ROOT) -> tuple[dict[str, set[str]], set[str]]:
-    """Build reverse-import edges among CnLaw/Semantics modules and locate architecture-tagged modules."""
+def _normalize_lean_module_name(raw_name: str) -> str:
+    return ".".join(part.strip("«»") for part in raw_name.split("."))
+
+
+def _python_parse_imports(cleaned: str) -> list[str]:
+    return [_normalize_lean_module_name(m) for m in IMPORT_MODULE_RE.findall(cleaned)]
+
+
+def _python_has_architecture_tags(cleaned: str) -> bool:
+    for match in ATTR_BLOCK_START_RE.finditer(cleaned):
+        idx = match.end()
+        depth = 1
+        while idx < len(cleaned) and depth > 0:
+            ch = cleaned[idx]
+            if ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+            idx += 1
+        body = cleaned[match.end(): max(match.end(), idx - 1)]
+        if any(tok in ARCHITECTURE_TAGS for tok in IDENT_TOKEN_RE.findall(body)):
+            return True
+    return False
+
+
+def _ensure_lean_metadata_tools() -> bool:
+    global _LEAN_METADATA_BUILT
+    if _LEAN_METADATA_BUILT:
+        return True
+    if shutil.which("lake") is None:
+        return False
+    proc = subprocess.run(
+        ["lake", "build", "CnLawNormVerify.Inventory", "CnLaw.Kernel.LegalModel.Attributes"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    if proc.returncode != 0:
+        return False
+    _LEAN_METADATA_BUILT = True
+    return True
+
+
+def _lean_parse_imports(root: Path, rel_paths: list[str]) -> dict[str, list[str]] | None:
+    """Parse Lean module import headers via Lean's own `Lean.Elab.parseImports`."""
+    if not rel_paths or not _ensure_lean_metadata_tools():
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        payload_path = Path(tmp) / "imports_req.json"
+        payload_path.write_text(
+            json.dumps({"root": root.resolve().as_posix(), "paths": rel_paths}, ensure_ascii=False),
+            encoding="utf-8",
+            newline="\n",
+        )
+        driver = (
+            "import CnLawNormVerify.Inventory\n"
+            "open Lean Elab Command\n"
+            f"run_cmd CnLawAudit.collectModuleImportsFile {json.dumps(payload_path.as_posix())}\n"
+        )
+        proc = subprocess.run(
+            ["lake", "env", "lean", "--stdin"],
+            cwd=ROOT,
+            input=driver,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+    if proc.returncode != 0:
+        return None
+    try:
+        parsed = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    return {
+        k: [str(item) for item in v]
+        for k, v in parsed.items()
+        if isinstance(v, list)
+    }
+
+
+def _lean_parse_source_attributes(entries: list[tuple[str, str]]) -> dict[str, list[str] | None] | None:
+    """Parse Lean declaration attributes via Lean's module parser with LegalModel.Attributes."""
+    if not entries or not _ensure_lean_metadata_tools():
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        payload_path = Path(tmp) / "attrs_req.json"
+        payload_path.write_text(
+            json.dumps([{"label": label, "source": src} for label, src in entries], ensure_ascii=False),
+            encoding="utf-8",
+            newline="\n",
+        )
+        driver = (
+            "import CnLaw.Kernel.LegalModel.Attributes\n"
+            "import CnLawNormVerify.Inventory\n"
+            "open Lean Elab Command\n"
+            f"run_cmd CnLawAudit.collectSourceAttributesFile {json.dumps(payload_path.as_posix())}\n"
+        )
+        proc = subprocess.run(
+            ["lake", "env", "lean", "--stdin"],
+            cwd=ROOT,
+            input=driver,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+    if proc.returncode != 0:
+        return None
+    try:
+        parsed = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    return {
+        k: ([str(item) for item in v] if isinstance(v, list) else None)
+        for k, v in parsed.items()
+    }
+
+
+def _sources_with_architecture_tags(entries: list[tuple[str, str]]) -> set[str]:
+    """Return labels whose Lean source carries any Semantics architecture attribute."""
+    if not entries:
+        return set()
+    lean_attrs = _lean_parse_source_attributes(entries)
+    tagged: set[str] = set()
+    for label, src in entries:
+        attrs = lean_attrs.get(label) if lean_attrs is not None else None
+        if attrs is not None:
+            if any(attr in ARCHITECTURE_TAGS for attr in attrs):
+                tagged.add(label)
+        else:
+            cleaned = strip_lean_comments_and_strings(src)
+            if _python_has_architecture_tags(cleaned):
+                tagged.add(label)
+    return tagged
+
+
+def _semantics_reverse_imports(root: Path = ROOT) -> tuple[dict[str, set[str]], dict[str, Path]]:
+    """Build reverse-import edges among CnLaw/Semantics modules using Lean's header parser."""
     semantics_dir = root / "CnLaw" / "Semantics"
     if not semantics_dir.is_dir():
-        return {}, set()
+        return {}, {}
     files = sorted(semantics_dir.rglob("*.lean"))
-    known_modules = {
-        ".".join(path.relative_to(root).with_suffix("").parts)
-        for path in files
-    }
-    reverse_imports: dict[str, set[str]] = {}
-    tagged_modules: set[str] = set()
+    rel_to_mod: dict[str, str] = {}
+    mod_to_path: dict[str, Path] = {}
+    rel_paths: list[str] = []
     for path in files:
+        rel = path.relative_to(root).as_posix()
         mod = ".".join(path.relative_to(root).with_suffix("").parts)
-        cleaned = strip_lean_comments_and_strings(path.read_text(encoding="utf-8"))
-        if ARCHITECTURE_TAG_RE.search(cleaned):
-            tagged_modules.add(mod)
-        for imported in IMPORT_MODULE_RE.findall(cleaned):
+        rel_to_mod[rel] = mod
+        mod_to_path[mod] = path
+        rel_paths.append(rel)
+    known_modules = set(mod_to_path)
+    lean_imports = _lean_parse_imports(root, rel_paths)
+    reverse_imports: dict[str, set[str]] = {}
+    for rel, mod in rel_to_mod.items():
+        if lean_imports is not None and rel in lean_imports:
+            imported_mods = lean_imports[rel]
+        else:
+            cleaned = strip_lean_comments_and_strings(mod_to_path[mod].read_text(encoding="utf-8"))
+            imported_mods = _python_parse_imports(cleaned)
+        for imported in imported_mods:
             if imported in known_modules:
                 reverse_imports.setdefault(imported, set()).add(mod)
-    return reverse_imports, tagged_modules
+    return reverse_imports, mod_to_path
 
 
 def transitive_tagged_reverse_dependents(seed_modules: list[str], root: Path = ROOT) -> list[str]:
     """Find architecture-tagged Semantics modules that transitively import any seed module."""
     if not seed_modules:
         return []
-    reverse_imports, tagged_modules = _semantics_import_graph(root)
+    reverse_imports, mod_to_path = _semantics_reverse_imports(root)
     visited = set(seed_modules)
     queue = list(seed_modules)
-    dependents: set[str] = set()
+    reachable: list[str] = []
     while queue:
         current = queue.pop()
         for importer in reverse_imports.get(current, ()):
@@ -240,24 +409,27 @@ def transitive_tagged_reverse_dependents(seed_modules: list[str], root: Path = R
                 continue
             visited.add(importer)
             queue.append(importer)
-            if importer in tagged_modules:
-                dependents.add(importer)
-    return sorted(dependents)
+            reachable.append(importer)
+    if not reachable:
+        return []
+    entries = [(mod, mod_to_path[mod].read_text(encoding="utf-8")) for mod in sorted(reachable)]
+    return sorted(_sources_with_architecture_tags(entries))
 
 
-def _had_architecture_tags_at_ref(ref: str, module: str, root: Path = ROOT) -> bool:
-    """Return True if `module` existed at `ref` and already carried Semantics architecture tags."""
-    rel_path = module.replace(".", "/") + ".lean"
-    proc = subprocess.run(
-        ["git", "show", f"{ref}:{rel_path}"],
-        cwd=root,
-        capture_output=True,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return False
-    cleaned = strip_lean_comments_and_strings(proc.stdout.decode("utf-8", errors="replace"))
-    return bool(ARCHITECTURE_TAG_RE.search(cleaned))
+def _tagged_modules_at_ref(ref: str, modules: list[str], root: Path = ROOT) -> list[str]:
+    """Return modules that existed at `ref` and already carried Semantics architecture tags."""
+    entries: list[tuple[str, str]] = []
+    for module in modules:
+        rel_path = module.replace(".", "/") + ".lean"
+        proc = subprocess.run(
+            ["git", "show", f"{ref}:{rel_path}"],
+            cwd=root,
+            capture_output=True,
+            check=False,
+        )
+        if proc.returncode == 0:
+            entries.append((module, proc.stdout.decode("utf-8", errors="replace")))
+    return sorted(_sources_with_architecture_tags(entries))
 
 
 def changed_modules(base, root=ROOT, head="HEAD", *, include_reverse_deps: bool = True):
@@ -272,7 +444,7 @@ def changed_modules(base, root=ROOT, head="HEAD", *, include_reverse_deps: bool 
     # transitive conformance breakage in untouched upper modules while passing on
     # their own (e.g. removing/reclassifying a bound @[legal_model]). Migrating a
     # previously untagged legacy shared module must not fail on untouched debt.
-    tagged_base_seeds = [m for m in direct if _had_architecture_tags_at_ref(base, m, root=root)]
+    tagged_base_seeds = _tagged_modules_at_ref(base, direct, root=root)
     extra = transitive_tagged_reverse_dependents(tagged_base_seeds, root=root)
     return sorted(set(direct) | set(extra))
 

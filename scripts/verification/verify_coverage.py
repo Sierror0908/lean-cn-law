@@ -20,6 +20,7 @@ Closes verification coverage gaps tracked in #2034:
 from __future__ import annotations
 
 import argparse
+import ast
 from dataclasses import dataclass
 import fnmatch
 import json
@@ -29,6 +30,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -93,6 +95,8 @@ EXPLICIT_E2E_TESTS: dict[str, dict[str, object]] = {
     },
 }
 
+ZERO_CASE_TEST_EXEMPTIONS: dict[str, str] = {}
+
 
 @dataclass(frozen=True)
 class TreeSnapshot:
@@ -120,6 +124,7 @@ class CoveragePlan:
     unclassified_lean: tuple[str, ...]
     unclassified_tests: tuple[str, ...]
     misplaced_advisory: tuple[str, ...] = ()
+    zero_case_tests: tuple[str, ...] = ()
 
     def independent_modules_for_layer(self, layer: str) -> dict[str, str]:
         if layer == "all":
@@ -194,6 +199,22 @@ def _independent_layer_for_blob(blob_sha: str, root: Path = ROOT) -> str:
     return "core"
 
 
+def _python_test_blob_has_unittest_cases(source: str, rel_path: str) -> bool:
+    """Return True if a Python test blob defines a unittest TestCase class with test* methods or load_tests."""
+    try:
+        tree = ast.parse(source, filename=rel_path)
+    except SyntaxError:
+        return False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef):
+            for item in node.body:
+                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and item.name.startswith("test"):
+                    return True
+        elif isinstance(node, ast.FunctionDef) and node.name == "load_tests":
+            return True
+    return False
+
+
 def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
     core_cnlaw: dict[str, str] = {}
     core_axiom_audit: dict[str, str] = {}
@@ -210,6 +231,7 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
     unclassified_lean: list[str] = []
     unclassified_tests: list[str] = []
     misplaced_advisory: list[str] = []
+    zero_case_tests: list[str] = []
 
     for rel_path, blob_sha in sorted(snapshot.blobs.items()):
         if rel_path.endswith(".lean"):
@@ -246,12 +268,21 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
                 unclassified_lean.append(rel_path)
         elif rel_path.startswith("scripts/tests/") and rel_path.endswith(".py"):
             name = Path(rel_path).name
+            stem = Path(rel_path).stem
             if "/" in rel_path[len("scripts/tests/"):]:
                 unclassified_tests.append(rel_path)
-            elif name.startswith("test_") or name == "__init__.py":
+            elif name == "__init__.py":
                 default_unit_tests[rel_path] = blob_sha
             elif rel_path in EXPLICIT_E2E_TESTS:
                 explicit_e2e_tests[rel_path] = {**EXPLICIT_E2E_TESTS[rel_path], "blob_sha": blob_sha}
+            elif name.startswith("test_") and stem.isidentifier():
+                if (
+                    rel_path not in ZERO_CASE_TEST_EXEMPTIONS
+                    and not _python_test_blob_has_unittest_cases(_blob_text(blob_sha, root), rel_path)
+                ):
+                    zero_case_tests.append(rel_path)
+                else:
+                    default_unit_tests[rel_path] = blob_sha
             else:
                 unclassified_tests.append(rel_path)
 
@@ -272,6 +303,7 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
         unclassified_lean=tuple(unclassified_lean),
         unclassified_tests=tuple(unclassified_tests),
         misplaced_advisory=tuple(misplaced_advisory),
+        zero_case_tests=tuple(zero_case_tests),
     )
 
 
@@ -286,11 +318,91 @@ def assert_all_classified(plan: CoveragePlan) -> None:
         issues.append("Unclassified .lean files:\n  " + "\n  ".join(plan.unclassified_lean))
     if plan.unclassified_tests:
         issues.append("Unclassified scripts/tests/*.py files:\n  " + "\n  ".join(plan.unclassified_tests))
+    if plan.zero_case_tests:
+        issues.append(
+            "Default test files with 0 discoverable unittest TestCase methods "
+            "(not executed by run_regressions.py):\n  " + "\n  ".join(plan.zero_case_tests)
+        )
     missing_explicit = sorted(set(EXPLICIT_E2E_TESTS) - set(plan.explicit_e2e_tests))
     if missing_explicit:
         issues.append("Configured explicit E2E tests missing from tree:\n  " + "\n  ".join(missing_explicit))
     if issues:
         raise RuntimeError("\n".join(issues))
+
+
+def verify_default_unit_test_discovery(plan: CoveragePlan, root: Path = ROOT) -> dict[str, int]:
+    """Compare fixed-tree default unit test files against actual unittest discovery (run_regressions.py)."""
+    assert_all_classified(plan)
+    assert_worktree_matches_blobs(plan.default_unit_tests, root=root)
+    probe = (
+        "import json, sys, unittest\n"
+        "from pathlib import Path\n"
+        "root = Path(sys.argv[1]).resolve()\n"
+        "sys.path.insert(0, str(root))\n"
+        "loader = unittest.TestLoader()\n"
+        "suite = loader.discover(str(root / 'scripts/tests'))\n"
+        "def iter_cases(s):\n"
+        "    for item in s:\n"
+        "        if isinstance(item, unittest.TestSuite):\n"
+        "            yield from iter_cases(item)\n"
+        "        else:\n"
+        "            yield item\n"
+        "counts = {}\n"
+        "for test in iter_cases(suite):\n"
+        "    mod_name = test.__class__.__module__\n"
+        "    if mod_name == 'unittest.loader':\n"
+        "        continue\n"
+        "    top = mod_name.split('.')[0]\n"
+        "    rel = f'scripts/tests/{top}.py'\n"
+        "    counts[rel] = counts.get(rel, 0) + 1\n"
+        "print(json.dumps({'errors': list(loader.errors), 'counts': counts}))\n"
+    )
+    proc = subprocess.run(
+        [sys.executable, "-c", probe, str(root)],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"unittest discovery probe failed ({proc.returncode}):\n{proc.stdout}\n{proc.stderr}"
+        )
+    payload = json.loads(proc.stdout)
+    loader_errors = payload.get("errors", [])
+    if loader_errors:
+        raise RuntimeError("unittest discovery reported import/load errors:\n  " + "\n  ".join(loader_errors))
+    discovered: dict[str, int] = {
+        k: int(v) for k, v in payload.get("counts", {}).items() if int(v) > 0
+    }
+    expected = {
+        rel_path
+        for rel_path in plan.default_unit_tests
+        if Path(rel_path).name != "__init__.py" and rel_path not in ZERO_CASE_TEST_EXEMPTIONS
+    }
+    discovered_files = set(discovered)
+    missing = sorted(expected - discovered_files)
+    unexpected = sorted(discovered_files - expected)
+    issues: list[str] = []
+    if missing:
+        issues.append(
+            "Fixed-tree test files produced 0 cases under unittest discovery:\n  "
+            + "\n  ".join(missing)
+        )
+    if unexpected:
+        issues.append(
+            "unittest discovery found test files absent from fixed-tree default_unit_tests:\n  "
+            + "\n  ".join(unexpected)
+        )
+    if issues:
+        raise RuntimeError("\n".join(issues))
+    total_cases = sum(discovered.values())
+    print(
+        f"Verified unittest discovery parity: {len(discovered)}/{len(expected)} fixed-tree test files "
+        f"({total_cases} discovered test cases, 0 loader errors)."
+    )
+    return discovered
 
 
 def _use_native_lake() -> bool:
@@ -458,9 +570,15 @@ def collect_independent_theorems(
         theorems.append({"name": name, "module": record["module"]})
     if require_nonempty and not theorems:
         raise RuntimeError("Independent-layer inventory found 0 public theorems.")
+    kernel_audited = payload.get("kernel_audited_theorem_constants")
+    extra_msg = (
+        f" (all {kernel_audited} compiled theorem constants kernel-checked via Lean.collectAxioms)"
+        if isinstance(kernel_audited, int)
+        else ""
+    )
     print(
         f"Verified independent-layer native inventory: {len(theorems)} explicit public theorems "
-        f"across {len(sorted_mods)} modules."
+        f"across {len(sorted_mods)} modules{extra_msg}."
     )
     return theorems
 
@@ -501,7 +619,7 @@ def audit_independent_axioms(
 
 def changed_paths_since(base: str, head: str = "HEAD", root: Path = ROOT) -> list[str]:
     raw = subprocess.check_output(
-        ["git", "diff", "--name-only", "-z", "--diff-filter=ACMRT", base, head],
+        ["git", "diff", "--name-only", "--no-renames", "-z", "--diff-filter=ACDMRT", base, head],
         cwd=root,
     )
     return sorted({p for p in raw.decode("utf-8").split("\x00") if p})
@@ -545,6 +663,49 @@ def select_explicit_e2e_tests(
     return selected
 
 
+def _run_structured_unittest_file(test_path: Path, root: Path) -> dict[str, int]:
+    """Execute a unittest test file in an isolated subprocess and return exact run/skip/failure counts."""
+    runner = (
+        "import importlib.util, json, sys, unittest\n"
+        "from pathlib import Path\n"
+        "test_file = Path(sys.argv[1]).resolve()\n"
+        "out_file = Path(sys.argv[2]).resolve()\n"
+        "root = Path(sys.argv[3]).resolve()\n"
+        "sys.path.insert(0, str(root))\n"
+        "sys.path.insert(0, str(test_file.parent))\n"
+        "spec = importlib.util.spec_from_file_location('_cnlaw_explicit_e2e', test_file)\n"
+        "if spec is None or spec.loader is None:\n"
+        "    raise RuntimeError(f'Unable to load test module: {test_file}')\n"
+        "mod = importlib.util.module_from_spec(spec)\n"
+        "spec.loader.exec_module(mod)\n"
+        "suite = unittest.TestLoader().loadTestsFromModule(mod)\n"
+        "result = unittest.TextTestRunner(verbosity=2).run(suite)\n"
+        "skipped = len(result.skipped)\n"
+        "summary = {\n"
+        "    'tests_run': result.testsRun,\n"
+        "    'executed': max(0, result.testsRun - skipped),\n"
+        "    'skipped': skipped,\n"
+        "    'failures': len(result.failures),\n"
+        "    'errors': len(result.errors),\n"
+        "    'unexpected_successes': len(result.unexpectedSuccesses),\n"
+        "}\n"
+        "out_file.write_text(json.dumps(summary), encoding='utf-8')\n"
+        "raise SystemExit(0 if result.wasSuccessful() else 1)\n"
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        out_path = Path(tmp) / "e2e_result.json"
+        cmd = [sys.executable, "-c", runner, str(test_path), str(out_path), str(root)]
+        print(f"+ {sys.executable} {test_path.relative_to(root).as_posix()} (structured unittest)", flush=True)
+        proc = subprocess.run(cmd, cwd=root)
+        if not out_path.is_file():
+            raise RuntimeError(
+                f"Explicit E2E test exited ({proc.returncode}) without producing a unittest result summary: {test_path}"
+            )
+        summary = json.loads(out_path.read_text(encoding="utf-8"))
+        summary["returncode"] = proc.returncode
+        return {k: int(v) for k, v in summary.items()}
+
+
 def run_explicit_e2e_tests(
     plan: CoveragePlan,
     selection: dict[str, dict[str, object]],
@@ -564,14 +725,40 @@ def run_explicit_e2e_tests(
             entry["status"] = "not_run"
             print(f"EXPLICIT E2E [not_run] {rel_path}: {decision['reason']}")
         else:
-            cmd = [sys.executable, *spec["command"]]  # type: ignore[misc]
-            print(f"+ {' '.join(cmd)}", flush=True)
-            proc = subprocess.run(cmd, cwd=root)
-            if proc.returncode != 0:
+            # Verify the executed test file on disk matches the audited Git tree blob before running.
+            assert_worktree_matches_blobs({rel_path: str(spec["blob_sha"])}, root=root)
+            summary = _run_structured_unittest_file(root / rel_path, root)
+            entry.update({
+                "tests_run": summary["tests_run"],
+                "executed": summary["executed"],
+                "skipped": summary["skipped"],
+                "failures": summary["failures"],
+                "errors": summary["errors"],
+                "unexpected_successes": summary["unexpected_successes"],
+            })
+            if (
+                summary["returncode"] != 0
+                or summary["failures"] > 0
+                or summary["errors"] > 0
+                or summary["unexpected_successes"] > 0
+            ):
                 entry["status"] = "failed"
-                raise RuntimeError(f"Explicit E2E test failed ({proc.returncode}): {rel_path}")
+                raise RuntimeError(
+                    f"Explicit E2E test failed (rc={summary['returncode']}, "
+                    f"failures={summary['failures']}, errors={summary['errors']}): {rel_path}"
+                )
+            if summary["tests_run"] == 0 or summary["executed"] == 0 or summary["skipped"] > 0:
+                entry["status"] = "skipped"
+                raise RuntimeError(
+                    f"Triggered explicit E2E test did not execute all required cases "
+                    f"(executed={summary['executed']}, skipped={summary['skipped']}, "
+                    f"tests_run={summary['tests_run']}): {rel_path}"
+                )
             entry["status"] = "passed"
-            print(f"EXPLICIT E2E [passed] {rel_path}: {decision['reason']}")
+            print(
+                f"EXPLICIT E2E [passed] {rel_path} "
+                f"(executed={summary['executed']}, skipped={summary['skipped']}): {decision['reason']}"
+            )
         results[rel_path] = entry
     return results
 
@@ -721,6 +908,29 @@ def verify_evidence_record(
                     f"Triggered explicit E2E test must have status 'passed': {rel_path} "
                     f"(got {rec.get('status')!r})"
                 )
+            if rec.get("status") == "passed":
+                executed = rec.get("executed")
+                tests_run = rec.get("tests_run")
+                skipped = rec.get("skipped")
+                failures = rec.get("failures")
+                err_count = rec.get("errors")
+                if (
+                    type(executed) is not int
+                    or type(tests_run) is not int
+                    or type(skipped) is not int
+                    or type(failures) is not int
+                    or type(err_count) is not int
+                    or executed < 1
+                    or skipped != 0
+                    or failures != 0
+                    or err_count != 0
+                    or tests_run != executed
+                ):
+                    errors.append(
+                        f"Passed explicit E2E test lacks full unskipped execution counts for {rel_path}: "
+                        f"tests_run={tests_run!r}, executed={executed!r}, skipped={skipped!r}, "
+                        f"failures={failures!r}, errors={err_count!r}"
+                    )
 
     expected_counts = {
         "core_cnlaw": len(plan.core_cnlaw),
@@ -751,6 +961,11 @@ def main(argv: list[str] | None = None) -> int:
         "--check-classification",
         action="store_true",
         help="Verify fixed-tree classification and zero unclassified Lean/test files without invoking Lean",
+    )
+    parser.add_argument(
+        "--check-test-discovery",
+        action="store_true",
+        help="Compare fixed-tree default unit test files file-by-file against live unittest discovery",
     )
     parser.add_argument(
         "--audit-independent",
@@ -793,7 +1008,12 @@ def main(argv: list[str] | None = None) -> int:
         f"explicit_e2e={len(plan.explicit_e2e_tests)}, unclassified=0."
     )
 
-    if args.check_classification and not (args.audit_independent or args.run_triggered or args.run_all_explicit or args.verify_evidence):
+    if args.check_test_discovery:
+        verify_default_unit_test_discovery(plan, ROOT)
+
+    if args.check_classification and not (
+        args.audit_independent or args.run_triggered or args.run_all_explicit or args.verify_evidence
+    ):
         return 0
 
     built_targets: dict[str, dict[str, str]] = {}

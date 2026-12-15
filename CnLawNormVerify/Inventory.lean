@@ -199,49 +199,98 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
     ("ignored_without_range", toJson ignoredWithoutRange)]
   liftIO <| IO.println result.compress
 
+private def allowedKernelAxioms : Array Name :=
+  #[``propext, ``Classical.choice, ``Quot.sound]
+
+/-- Extract byte spans of explicit non-private `theorem` declarations from a parsed command. -/
+private partial def explicitPublicTheoremSpans (cmd : Syntax) : Array (Nat × Nat) :=
+  let kind := cmd.getKind
+  if kind == ``Parser.Command.declaration then
+    let decl := cmd[1]
+    if decl.isOfKind ``Parser.Command.theorem then
+      if cmd[0][2][0].isOfKind ``Parser.Command.private then #[]
+      else
+        match decl[1][0].getRange? with
+        | some span => #[(span.start.byteIdx, span.stop.byteIdx)]
+        | none => #[]
+    else #[]
+  else if kind == ``Parser.Command.mutual then
+    cmd[1].getArgs.foldl (fun acc child => acc ++ explicitPublicTheoremSpans child) #[]
+  else if kind == ``Parser.Command.in then
+    explicitPublicTheoremSpans cmd[0] ++ explicitPublicTheoremSpans cmd[2]
+  else #[]
+
 /-- Emit JSON inventory of explicit public theorems across arbitrary compiled modules
     (used for the independent verification layer such as `CnLawNormVerify` and advisory
     `CnLaw.Generated.*.NormVerify` modules, without coupling them to `CnLaw/AxiomAudit.lean`).
-    Fails closed if any target module is missing from imports, fails to parse, or declares
-    a custom `axiom`. -/
+    Fails closed if any target module is missing from imports, fails to parse, declares
+    a custom `axiom`, omits an explicit source theorem, or has ANY theorem constant
+    (including private, `_private.*`, projection, or range-less generated theorems)
+    depending on an axiom outside `{propext, Classical.choice, Quot.sound}`. -/
 def collectModuleTheorems (root : System.FilePath) (modules : Array Name) : CommandElabM Unit := do
   let env ← getEnv
   let mut sources : Std.HashMap Name String := {}
+  let mut expectedSpans : Std.HashMap Name (Array (Nat × Nat)) := {}
   for mod in modules do
     unless env.header.moduleNames.contains mod do
       throwError "Target module was not imported for theorem inventory: {mod}"
     let path := (mod.components.foldl (fun path part => path / part.getString!) root).addExtension "lean"
-    let (source, _) ← liftIO <| parseCheckedFile env path
+    let (source, commands) ← liftIO <| parseCheckedFile env path
     sources := sources.insert mod source
+    let mut spans := #[]
+    for cmd in commands do
+      spans := spans ++ explicitPublicTheoremSpans cmd
+    expectedSpans := expectedSpans.insert mod spans
 
   let mut entries : Array (Name × Name) := #[]
+  let mut coveredSpans : Std.HashMap Name (Array (Nat × Nat)) := {}
   let mut ignoredWithoutRange := 0
+  let mut kernelAuditedTheorems := 0
   for (name, ci) in env.constants.toList do
     let some idx := env.getModuleIdxFor? name | continue
     let mod := env.header.moduleNames[idx.toNat]!
     unless modules.contains mod do continue
     if (match ci with | .axiomInfo _ => true | _ => false) then
       throwError "Custom axiom declaration in audited module {mod}: {name}"
-    unless ci.isTheorem && !isPrivateName name && !env.isProjectionFn name do
+    unless ci.isTheorem do
       continue
+    -- Kernel-audit EVERY theorem constant in the audited modules regardless of name or source range.
+    kernelAuditedTheorems := kernelAuditedTheorems + 1
+    let axioms ← Lean.collectAxioms name
+    for ax in axioms do
+      unless allowedKernelAxioms.contains ax do
+        throwError "Disallowed axiom '{ax}' used by theorem constant {name} in {mod}"
     let some ranges ← findDeclarationRangesCore? name
-      | ignoredWithoutRange := ignoredWithoutRange + 1
+      | if !isPrivateName name && !env.isProjectionFn name then
+          ignoredWithoutRange := ignoredWithoutRange + 1
         continue
     let source := sources[mod]!
     let fileMap := source.toFileMap
-    let bytes := source.toUTF8.extract
-      (fileMap.ofPosition ranges.range.pos).byteIdx
-      (fileMap.ofPosition ranges.range.endPos).byteIdx
-    let some snippet := String.fromUTF8? bytes
-      | throwError "Invalid UTF-8 declaration range for {name} in {mod}"
-    match Parser.runParserCategory env `command snippet with
-    | .error message =>
-        throwError "Could not parse declaration range for {name} in {mod}: {message}"
-    | .ok stx =>
-        unless stx.isOfKind ``Parser.Command.declaration &&
-            stx[1].isOfKind ``Parser.Command.theorem do
-          throwError "Unsupported public theorem declaration for {name} in {mod}: {stx.getKind}"
-        entries := entries.push (name, mod)
+    let span := ((fileMap.ofPosition ranges.selectionRange.pos).byteIdx,
+      (fileMap.ofPosition ranges.selectionRange.endPos).byteIdx)
+    if (expectedSpans.getD mod #[]).contains span then
+      let bytes := source.toUTF8.extract
+        (fileMap.ofPosition ranges.range.pos).byteIdx
+        (fileMap.ofPosition ranges.range.endPos).byteIdx
+      let some snippet := String.fromUTF8? bytes
+        | throwError "Invalid UTF-8 declaration range for {name} in {mod}"
+      match Parser.runParserCategory env `command snippet with
+      | .error message =>
+          throwError "Could not parse declaration range for {name} in {mod}: {message}"
+      | .ok stx =>
+          unless stx.isOfKind ``Parser.Command.declaration &&
+              stx[1].isOfKind ``Parser.Command.theorem &&
+              !stx[0][2][0].isOfKind ``Parser.Command.private do
+            throwError "Unsupported public theorem declaration for {name} in {mod}: {stx.getKind}"
+          entries := entries.push (name, mod)
+          coveredSpans := coveredSpans.insert mod ((coveredSpans.getD mod #[]).push span)
+    else if !isPrivateName name && !env.isProjectionFn name then
+      throwError "Unsupported public theorem declaration for {name} in {mod}: no corresponding explicit source theorem"
+
+  for mod in modules do
+    for span in expectedSpans.getD mod #[] do
+      unless (coveredSpans.getD mod #[]).contains span do
+        throwError "Explicit public theorem in {mod} at byte {span.1} is missing from compiled inventory"
 
   let sortedEntries := entries.qsort fun a b => a.1.toString < b.1.toString
   let theorems := sortedEntries.map fun (name, mod) => Json.mkObj [
@@ -249,7 +298,90 @@ def collectModuleTheorems (root : System.FilePath) (modules : Array Name) : Comm
   let result := Json.mkObj [
     ("modules", toJson <| modules.map Name.toString),
     ("theorems", toJson theorems),
-    ("ignored_without_range", toJson ignoredWithoutRange)]
+    ("ignored_without_range", toJson ignoredWithoutRange),
+    ("kernel_audited_theorem_constants", toJson kernelAuditedTheorems)]
   liftIO <| IO.println result.compress
+
+private partial def firstAttrToken : Syntax → Array String
+  | .atom _ val => #[val]
+  | .ident _ _ val _ => #[val.toString]
+  | .node _ _ args => args.foldl (fun acc a => if acc.isEmpty then firstAttrToken a else acc) #[]
+  | .missing => #[]
+
+private partial def collectAttrNames (stx : Syntax) : Array String :=
+  let here :=
+    if stx.getKind == ``Parser.Term.attrInstance then
+      let attr := stx[1]
+      if attr.getKind == ``Parser.Attr.simple then
+        #[attr[0].getId.toString]
+      else
+        firstAttrToken attr
+    else #[]
+  match stx with
+  | .node _ _ args => args.foldl (fun acc a => acc ++ collectAttrNames a) here
+  | _ => here
+
+/-- Parse Lean import headers from a JSON request file `{"root": "...", "paths": [...]}`
+    using Lean's own `Lean.Elab.parseImports`. -/
+def collectModuleImportsFile (reqPath : System.FilePath) : CommandElabM Unit := do
+  let raw ← liftIO <| IO.FS.readFile reqPath
+  let payload ← match Json.parse raw with
+    | .ok j => pure j
+    | .error err => throwError "Invalid JSON request for collectModuleImportsFile: {err}"
+  let rootStr ← match payload.getObjValAs? String "root" with
+    | .ok s => pure s
+    | .error err => throwError "Missing 'root' in collectModuleImportsFile request: {err}"
+  let paths ← match payload.getObjValAs? (Array String) "paths" with
+    | .ok ps => pure ps
+    | .error err => throwError "Missing 'paths' in collectModuleImportsFile request: {err}"
+  let root : System.FilePath := rootStr
+  let mut rows : List (String × Json) := []
+  for rel in paths do
+    let path := root / rel
+    let source := (← liftIO <| IO.FS.readFile path).replace "\r\n" "\n"
+    let (imps, _, _) ← liftIO <| Lean.Elab.parseImports source (some path.toString)
+    let mods := imps.map fun (imp : Import) => imp.module.toString
+    rows := (rel, toJson mods) :: rows
+  liftIO <| IO.println (Json.mkObj rows.reverse).compress
+
+/-- Parse Lean attribute names from a JSON request file `[{"label": "...", "source": "..."}, ...]`
+    using Lean's own module parser. Callers importing `CnLaw.Kernel.LegalModel.Attributes` get
+    full support for custom parametric attributes such as `@[legal_auxiliary "..."]`.
+    If an individual entry uses module-local syntax that fails standalone parsing, emit `null`
+    for that entry so the caller can apply a safe fallback without aborting the batch. -/
+def collectSourceAttributesFile (reqPath : System.FilePath) : CommandElabM Unit := do
+  let env ← getEnv
+  let raw ← liftIO <| IO.FS.readFile reqPath
+  let payload ← match Json.parse raw with
+    | .ok j => pure j
+    | .error err => throwError "Invalid JSON request for collectSourceAttributesFile: {err}"
+  let entries ← match payload.getArr? with
+    | .ok arr => pure arr
+    | .error err => throwError "Expected JSON array for collectSourceAttributesFile: {err}"
+  let mut rows : List (String × Json) := []
+  for entry in entries do
+    let label ← match entry.getObjValAs? String "label" with
+      | .ok s => pure s
+      | .error err => throwError "Missing 'label' in collectSourceAttributesFile entry: {err}"
+    let rawSource ← match entry.getObjValAs? String "source" with
+      | .ok s => pure s
+      | .error err => throwError "Missing 'source' in collectSourceAttributesFile entry: {err}"
+    let source := rawSource.replace "\r\n" "\n"
+    let parsedOpt ← liftIO <|
+      try
+        let stx ← Parser.testParseModule env label source
+        pure (some stx)
+      catch _ =>
+        pure none
+    match parsedOpt with
+    | some parsed =>
+        let mut uniq : Array String := #[]
+        for attr in collectAttrNames parsed do
+          unless uniq.contains attr do
+            uniq := uniq.push attr
+        rows := (label, toJson uniq) :: rows
+    | none =>
+        rows := (label, Json.null) :: rows
+  liftIO <| IO.println (Json.mkObj rows.reverse).compress
 
 end CnLawAudit
