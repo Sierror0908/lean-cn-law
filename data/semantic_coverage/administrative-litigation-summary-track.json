@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "82",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.amount_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "82",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.cent_boundary"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "82",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.merits_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "82",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.disclosure_and_investigation"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "82",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.consultation_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "82",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.silence_requires_expiry"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "82",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.access_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "82",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.exclusions_override"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "83",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.completion_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "83",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.time_and_seats"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "84",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.transfer_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "84",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.complex_performance"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "84",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.ruling_alone"
+  }
+]

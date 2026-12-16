@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_04_011",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.handling_iff"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.inquiry_without_result"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.no_receipt"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.use_iff"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.supplementary_cannot_replace"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.additional_necessity"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.ordinary_review"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.succession_review"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.archive_alone"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.archive_missing"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.restriction_iff"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.priority_only"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.no_consent_iff"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.consent_not_compliance"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.use_without_publication"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.deposit_routes"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Archives.UseAndPublication",
+    "theorem": "CnLaw.Semantics.Archives.UseAndPublication.deposit_not_consent"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_09_003",
+    "article": "202",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.filing_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "202",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.local_court_and_contents"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "203",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.issue_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "186",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.exit_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "186",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.distinct_addressees"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "186",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.claim_suffices"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "203",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.declaration_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "203",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.no_parallel_exit"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "203",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.end_of_notice"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "203",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.missing_end"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "203",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.request_blocks"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "204",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.eligibility_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "204",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.new_judgment_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "204",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty",
+    "theorem": "CnLaw.Semantics.CivilProcedure.OwnerlessProperty.heir_awaits_review"
+  }
+]

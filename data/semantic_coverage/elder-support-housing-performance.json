@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_06_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.supporter_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.spouse_only"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.delegation_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.no_consent_to_arrangement"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.housing_violation_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.rented_only"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.repair_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.ownership_unresolved"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.asset_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.relative_conceals_gift"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.supervisor_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.urge_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance",
+    "theorem": "CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.independent_triggers"
+  }
+]

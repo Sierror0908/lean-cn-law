@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_062",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.destination_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.late_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.last_counted_day"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.grant_steps"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.refusal_steps"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.no_reasons"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.not_enough"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.pivotal"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.qualify_one"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.review_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.review_controls"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.reassessment_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.resubmit_iff"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.separate_routes"
+  },
+  {
+    "law_id": "cn_04_062",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Film.ScreeningReview",
+    "theorem": "CnLaw.Semantics.Film.ScreeningReview.objection_without_permit"
+  }
+]

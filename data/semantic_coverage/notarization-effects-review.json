@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_04_047",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.reliance_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.rebuttal_threshold"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.enforcement_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.undertaking_required"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.improper_performance"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.independent_checks"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.full_service"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.parties_only"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.no_general_invalidity"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.regulation_suffices"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.review_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.wrong_office"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.separate_routes"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.correction_only"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.unresolved_content"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.ruling_exception"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.document_challenge"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Notarization.EffectsAndReview",
+    "theorem": "CnLaw.Semantics.Notarization.EffectsAndReview.distinct_remedies"
+  }
+]

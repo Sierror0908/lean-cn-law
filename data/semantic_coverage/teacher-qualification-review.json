@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.bar_iff"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.no_cross_count"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.independent_deprivation"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.incomplete_record"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.loss_requires_prior"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.entry_iff"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.exam_without_recognition"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.loss_excludes_entry"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.terms_after_signature"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.unequal_terms"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.coverage_iff"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.scores_alone"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.voices_iff"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.basis_independent"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.Teachers.QualificationReview",
+    "theorem": "CnLaw.Semantics.Teachers.QualificationReview.result_despite_omitted_students"
+  }
+]

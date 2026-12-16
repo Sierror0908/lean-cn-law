@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_06_007",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.pay_gap_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.benefits_independent"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.discrimination_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.training"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.special_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.adverse_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.pay_cut_needs_cause"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.extension_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.requested_end"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.uncertain_exception"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.labor_ground_iff"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.nursing_after_leave"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry",
+    "theorem": "CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.leave_and_childbirth"
+  }
+]

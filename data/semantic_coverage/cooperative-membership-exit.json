@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_03_021",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.different_notice"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.special_controls"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.missed_both"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.processing_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.acceptance_blocks"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.unresolved_petition"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.hearing_necessary"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.vote_alone"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.delegates_can_approve"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.before_close"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.either_at_close"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.continuation_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.agreement_overrides"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.account_entries"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.allocation_at_close"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.independent_balances"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit",
+    "theorem": "CnLaw.Semantics.Cooperative.MembershipExit.debt_scope"
+  }
+]

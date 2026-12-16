@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_09_007",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.composition_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.sole_not_compulsory"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "32",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.notice_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "32",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.no_restart"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.grounds_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.relationship_needs_risk"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.agent_kin_suffices"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.notice_methods"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.decision_methods"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.oral_record"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "34",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.dismissal_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "34",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.contact_both"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "34",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal",
+    "theorem": "CnLaw.Semantics.LaborArbitration.FormationRecusal.kinship_not_dismissal"
+  }
+]

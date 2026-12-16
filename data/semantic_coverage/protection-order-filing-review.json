@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_06_023",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.oral_route"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.omission_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.written_suffices"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.venue_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.occurrence_alone"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.timely_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.late_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.urgency_matters"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.order_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.late_regardless_of_form"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.reconsider_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.spent_right"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.respondent_against_rejection"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.applicant_against_rejection"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.non_suspension_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview",
+    "theorem": "CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.review_and_execution"
+  }
+]

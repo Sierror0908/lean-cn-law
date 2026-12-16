@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_06_004",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.textbook_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.other_education_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.family_only"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.special_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.attached_class"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.preschool_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.admission_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.stage_difference"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.request_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.order_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.relative_alone"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.correction_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.discipline_iff"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief",
+    "theorem": "CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.restriction_without_refusal"
+  }
+]

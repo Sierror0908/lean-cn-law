@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_040",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.grounds_iff"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.pending_request"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.revocation_suffices"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.assistance_requires_placement"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.placement_without_assistance"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.cause_controls_organizer"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.unverified_annulment"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.debt_termination"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.funds_conserved"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.refund_shortfall"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.other_debt_positive"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.one_fen_for_other"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.surplus_iff"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.cancellation_alone"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure",
+    "theorem": "CnLaw.Semantics.PrivateEducation.SchoolClosure.seal_evidence"
+  }
+]

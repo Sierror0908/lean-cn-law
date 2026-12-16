@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_03_016",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.instrument_controls"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.settlor_last"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.priority_exclusive"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.earlier_uncertain"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.no_transfer"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.recipient_needed"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.statutory_transfer"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.respondent_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.distinct_execution"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.wrong_addressee"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.no_underlying_right"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.claim_needs_recipient"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.release_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.unlisted"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.misconduct_defeats_release"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.Termination",
+    "theorem": "CnLaw.Semantics.Trust.Termination.unresolved_objections"
+  }
+]

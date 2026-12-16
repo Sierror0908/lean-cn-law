@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_09_009",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.referral_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.before_acceptance"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.guidance_alone"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.start_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.refusal_prevails"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.silence_not_consent"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.rights_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.ending_protected"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.private_request_distinct"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.pending_end_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.pending_advice_iff"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.independent_duties"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "3",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess",
+    "theorem": "CnLaw.Semantics.PeopleMediation.VoluntaryProcess.access_before_failure"
+  }
+]

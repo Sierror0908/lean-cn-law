@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_008",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.home_access"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.nonlocal_links"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.unknown_home"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.no_double_location"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.refusal_iff"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.missing_capacity"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.support_separate"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.education_no_defence"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.omission_without_expulsion"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.sanction_iff"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.refusal_correction"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.expulsion_correction"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.correction_without_sanction"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess",
+    "theorem": "CnLaw.Semantics.CompulsoryEducation.SchoolAccess.textbook_missing_responsibility"
+  }
+]

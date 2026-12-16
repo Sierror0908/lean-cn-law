@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_04_067",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.free_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.other_basis"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.prohibited_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.loan_record"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.stop_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.intervention_not_enough"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.price_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.disguised_space_charge"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.direct_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.sold_loan_record"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.harm_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.overdue_only"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights",
+    "theorem": "CnLaw.Semantics.PublicLibrary.ReaderRights.unrelated_harm"
+  }
+]

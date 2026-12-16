@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_056",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.file_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.missing_transmission"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.suggestion_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.separate_initiators"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.region_pair"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.no_pooling"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.suggestion_suffices"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.majority_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.tie_fails"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.vote_controls"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.consultation_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.public_controls"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.report_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.NationalList.submission_not_publication"
+  }
+]
