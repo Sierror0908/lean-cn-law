@@ -1,6 +1,5 @@
 import CnLaw.Kernel.StatutoryHolidayCalendar
 import CnLaw.Kernel.LegalModel.Attributes
-import CnLaw.Semantics.Shared.StatutoryTimePeriodBridge
 import CnLaw.Semantics.Shared.StatutoryHolidayCalendarBridge
 import CnLaw.Semantics.Procedural.Arbitration.AwardSetAside
 import CnLaw.Semantics.CivilCommercial.Contracts.SuretyshipContract
@@ -61,7 +60,6 @@ namespace CnLaw.Semantics.ExactPeriodRetrospectiveBridge
 
 open CnLaw CnLaw.LawSource CnLaw.LegalModel
 open CnLaw.TimePeriod
-open CnLaw.Semantics.StatutoryTimePeriodBridge
 open CnLaw.Semantics.StatutoryHolidayCalendarBridge
 open CnLaw.Semantics.ArbitrationAwardSetAside
 open CnLaw.Semantics.SuretyshipContract
@@ -234,20 +232,28 @@ theorem addYearsClamped_three_years_ordinal_bounds {d d' : Ymd}
         simp_all <;> omega
   · simp [hv] at h
 
+/-- Validate an optional calendar date: `none` is vacuously valid, while `some d` requires `d.valid`. -/
+@[legal_auxiliary "可选公历日期合法性校验辅助函数，确保任意非空非法日期一律失效关闭"]
+private def optionYmdValid : Option Ymd → Bool
+  | none => true
+  | some d => d.valid
+
 /-! ## 2. Arbitration Law (2025) Arts. 72–73 & Legacy Art. 59 (`AwardSetAside`) -/
 
 /-- Exact Gregorian + `StatutoryHolidayCalendar` adapter for Arbitration Law (2025) Art. 72
-(3 calendar months) or legacy Art. 59 (`months = 6`) feeding `SetAsideWindowInput`. -/
+(3 calendar months) or legacy Art. 59 (`months = 6`) feeding `SetAsideWindowInput`.
+Fails closed to `.unknown .invalidDate` if any supplied `Ymd` is invalid (even when the
+paired date is `none`). -/
 @[legal_model] def setAsideWindowExactInput
     (cal : StatutoryHolidayCalendar)
     (receiptDay applicationDay : Option Ymd)
     (months : Nat := 3)
     (policy : HolidayPolicy := .rolloverToNextWorkday) :
     TimeOutcome SetAsideWindowInput :=
-  match receiptDay, applicationDay with
-  | some r, some a =>
-    if !r.valid || !a.valid then .unknown .invalidDate
-    else
+  if !optionYmdValid receiptDay || !optionYmdValid applicationDay then .unknown .invalidDate
+  else
+    match receiptDay, applicationDay with
+    | some r, some a =>
       match computeRawPeriodEnd r (.months months) .excludeStartDay cal.classify with
       | .unknown reason => .unknown reason
       | .determined rawEnd =>
@@ -260,25 +266,26 @@ theorem addYearsClamped_three_years_ordinal_bounds {d d' : Ymd}
             windowDays := rawEnd.toOrdinal - r.toOrdinal
             holidayExtensionDays := adjEnd.toOrdinal - rawEnd.toOrdinal
           }
-  | _, _ =>
-    .determined {
-      receiptDay := receiptDay.map Ymd.toOrdinal
-      applicationDay := applicationDay.map Ymd.toOrdinal
-      windowDays := 0
-      holidayExtensionDays := 0
-    }
+    | _, _ =>
+      .determined {
+        receiptDay := receiptDay.map Ymd.toOrdinal
+        applicationDay := applicationDay.map Ymd.toOrdinal
+        windowDays := 0
+        holidayExtensionDays := 0
+      }
 
 /-- Exact Gregorian + `StatutoryHolidayCalendar` adapter for Arbitration Law (2025) Art. 73
-(2 calendar months court adjudication window) feeding `AdjudicationPeriodInput`. -/
+(2 calendar months court adjudication window) feeding `AdjudicationPeriodInput`.
+Fails closed to `.unknown .invalidDate` if any supplied `Ymd` is invalid. -/
 @[legal_model] def adjudicationPeriodExactInput
     (cal : StatutoryHolidayCalendar)
     (acceptanceDay rulingDay : Option Ymd)
     (policy : HolidayPolicy := .rolloverToNextWorkday) :
     TimeOutcome AdjudicationPeriodInput :=
-  match acceptanceDay, rulingDay with
-  | some acc, some rul =>
-    if !acc.valid || !rul.valid then .unknown .invalidDate
-    else
+  if !optionYmdValid acceptanceDay || !optionYmdValid rulingDay then .unknown .invalidDate
+  else
+    match acceptanceDay, rulingDay with
+    | some acc, some rul =>
       match computeRawPeriodEnd acc (.months 2) .excludeStartDay cal.classify with
       | .unknown reason => .unknown reason
       | .determined rawEnd =>
@@ -291,13 +298,13 @@ theorem addYearsClamped_three_years_ordinal_bounds {d d' : Ymd}
             adjudicationDays := rawEnd.toOrdinal - acc.toOrdinal
             holidayExtensionDays := adjEnd.toOrdinal - rawEnd.toOrdinal
           }
-  | _, _ =>
-    .determined {
-      acceptanceDay := acceptanceDay.map Ymd.toOrdinal
-      rulingDay := rulingDay.map Ymd.toOrdinal
-      adjudicationDays := 0
-      holidayExtensionDays := 0
-    }
+    | _, _ =>
+      .determined {
+        acceptanceDay := acceptanceDay.map Ymd.toOrdinal
+        rulingDay := rulingDay.map Ymd.toOrdinal
+        adjudicationDays := 0
+        holidayExtensionDays := 0
+      }
 
 /-- Universal divergence theorem for legacy Arbitration Law 6-month set-aside window:
 for EVERY valid receipt date `r`, application date `a`, and `StatutoryHolidayCalendar`,
@@ -307,7 +314,7 @@ theorem arbitration_legacy_six_months_strictly_exceeds_180
     (h : setAsideWindowExactInput cal (some r) (some a) 6 policy = .determined inp) :
     legacySixMonthSetAsideDays < inp.windowDays + inp.holidayExtensionDays := by
   unfold setAsideWindowExactInput at h
-  by_cases hinv : (!r.valid || !a.valid) = true
+  by_cases hinv : (!optionYmdValid (some r) || !optionYmdValid (some a)) = true
   · simp [hinv] at h
   · simp only [hinv, Bool.false_eq_true, ↓reduceIte] at h
     cases hraw : computeRawPeriodEnd r (.months 6) .excludeStartDay cal.classify with
@@ -320,16 +327,12 @@ theorem arbitration_legacy_six_months_strictly_exceeds_180
         simp only [hadj, TimeOutcome.determined.injEq] at h
         subst h
         have hgt := (StatutoryHolidayCalendar.six_months_strictly_exceeds_180_days hadj).1
-        have hraw_gt : r.toOrdinal + 180 < rawEnd.toOrdinal := by
-          unfold computeRawPeriodEnd at hraw
-          have hrv : r.valid = true := by cases hr : r.valid <;> simp_all
-          simp only [hrv, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hraw
-          cases hadd : r.addMonthsClamped? 6 with
-          | none => simp [hadd] at hraw
-          | some mEnd =>
-            simp only [hadd, TimeOutcome.determined.injEq] at hraw
-            subst hraw
-            exact (six_calendar_months_never_180_days hadd).1
+        have hraw_noRoll : cal.computePeriodEnd r (.months 6) .excludeStartDay .noRollover =
+            .determined rawEnd := by
+          unfold StatutoryHolidayCalendar.computePeriodEnd TimePeriod.computePeriodEnd
+          rw [hraw]
+        have hraw_gt : r.toOrdinal + 180 < rawEnd.toOrdinal :=
+          (StatutoryHolidayCalendar.six_months_strictly_exceeds_180_days hraw_noRoll).1
         have hle : rawEnd.toOrdinal ≤ adjEnd.toOrdinal := by
           unfold StatutoryHolidayCalendar.computePeriodEnd TimePeriod.computePeriodEnd at hadj
           rw [hraw] at hadj
@@ -346,53 +349,60 @@ theorem arbitration_legacy_six_months_strictly_exceeds_180
 
 /-! ## 3. Civil Code Art. 692(2) Guarantee Period (`SuretyshipContract`) -/
 
+/-- Exact calendar guarantee-period clause for Civil Code Art. 692(2), eliminating
+inconsistent combinations of `GuaranteePeriodClause` and a separate `Option Ymd`. -/
+@[legal_auxiliary "第 692 条第 2 款精确公历保证期间条款输入结构，消除约定形态与日期参数的不一致组合"]
+inductive ExactGuaranteePeriodClause where
+  | noneOrUnclear
+  | untilPaidOff
+  | agreedEndDay (endDay : Ymd)
+  deriving DecidableEq, Repr
+
 /-- Exact Gregorian 6-month default guarantee period under Civil Code Art. 692(1)–(2):
 - Art. 692(1): guarantee period admits no suspension, interruption, or extension;
 - Art. 692(2): absent/unclear agreement, "until paid off" (Guaranty Interp Art. 32), or
   agreed expiry on or before main-debt due date defaults to **6 calendar months** from `due`.
-  Defaults to `.noRollover`; callers may pass `.rolloverToNextWorkday` with `cal` when
-  testing Art. 203(1) holiday rollover. -/
+  Fails closed to `.unknown .invalidDate` if any supplied `Ymd` (`due` or `agreedEndDay`) is invalid. -/
 @[legal_model] def effectiveGuaranteePeriodEndExact
     (cal : StatutoryHolidayCalendar) (due : Option Ymd)
-    (agreedEnd : Option Ymd) (clause : GuaranteePeriodClause)
+    (clause : ExactGuaranteePeriodClause)
     (policy : HolidayPolicy := .noRollover) : TimeOutcome (Option Ymd) :=
-  match due with
-  | none => .determined none
-  | some d =>
-    if !d.valid then .unknown .invalidDate
-    else
+  let clauseValid := match clause with
+    | .agreedEndDay g => g.valid
+    | _ => true
+  if !optionYmdValid due || !clauseValid then .unknown .invalidDate
+  else
+    match due with
+    | none => .determined none
+    | some d =>
       let defaultSixMonths :=
         match cal.computePeriodEnd d (.months 6) .excludeStartDay policy with
         | .unknown reason => .unknown reason
         | .determined endDay => .determined (some endDay)
       match clause with
       | .noneOrUnclear | .untilPaidOff => defaultSixMonths
-      | .agreedEndDay _ =>
-        match agreedEnd with
-        | none => .determined none
-        | some g =>
-          if !g.valid then .unknown .invalidDate
-          else if g.le d then defaultSixMonths
-          else .determined (some g)
+      | .agreedEndDay g =>
+        if g.le d then defaultSixMonths
+        else .determined (some g)
 
 /-- Universal divergence theorem for Civil Code Art. 692(2): for EVERY valid main-debt due
 date `d` and EVERY `StatutoryHolidayCalendar`, the exact 6-month default guarantee period
 ends strictly after the legacy `d + 180` approximation. -/
 theorem surety_default_six_months_strictly_exceeds_180
     {cal : StatutoryHolidayCalendar} {d endDay : Ymd} {policy : HolidayPolicy}
-    (h : effectiveGuaranteePeriodEndExact cal (some d) none .noneOrUnclear policy =
+    (h : effectiveGuaranteePeriodEndExact cal (some d) .noneOrUnclear policy =
       .determined (some endDay)) :
     d.toOrdinal + 180 < endDay.toOrdinal := by
   unfold effectiveGuaranteePeriodEndExact at h
   by_cases hv : d.valid = true
-  · simp only [hv, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at h
+  · simp only [optionYmdValid, hv, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte] at h
     cases hc : cal.computePeriodEnd d (.months 6) .excludeStartDay policy with
     | unknown _ => simp [hc] at h
     | determined e =>
       simp only [hc, TimeOutcome.determined.injEq, Option.some.injEq] at h
       subst h
       exact (StatutoryHolidayCalendar.six_months_strictly_exceeds_180_days hc).1
-  · simp [hv] at h
+  · simp [optionYmdValid, hv] at h
 
 /-! ## 4. Civil Code Art. 305 & Property Interp (I) Art. 11(4) (`CoOwnershipPreemption`) -/
 
@@ -421,14 +431,14 @@ when either date is missing. -/
 @[legal_model] def lostPropertyRecoveryTimelyExact
     (cal : StatutoryHolidayCalendar) (knownDay claimDay : Option Ymd)
     (policy : HolidayPolicy := .rolloverToNextWorkday) : TimeOutcome (Option Bool) :=
-  match knownDay, claimDay with
-  | some k, some c =>
-    if !k.valid || !c.valid then .unknown .invalidDate
-    else
+  if !optionYmdValid knownDay || !optionYmdValid claimDay then .unknown .invalidDate
+  else
+    match knownDay, claimDay with
+    | some k, some c =>
       match cal.computePeriodEnd k (.years 2) .excludeStartDay policy with
       | .unknown reason => .unknown reason
       | .determined endDay => .determined (some (k.le c && c.le endDay))
-  | _, _ => .determined none
+    | _, _ => .determined none
 
 /-- Exact Gregorian 1-year public-notice escheat evaluation (Civil Code Art. 318):
 returns `.ownerCanStillClaim` if claimed or `queryDay ≤ pubDay + 1 calendar year`,
@@ -498,19 +508,20 @@ compares `exerciseDay` against the exact 1-calendar-year deadline from `knownGro
     (demandEndDay : Option Ymd := none)
     (policy : HolidayPolicy := .rolloverToNextWorkday) :
     TimeOutcome TerminationRightStatus :=
-  match knownGroundDay, exerciseDay with
-  | none, _ => .determined .undeterminedNoStart
-  | some _, none => .determined .unexercised
-  | some k, some e =>
-    if !k.valid || !e.valid then .unknown .invalidDate
-    else
+  if !optionYmdValid knownGroundDay || !optionYmdValid exerciseDay || !optionYmdValid demandEndDay then
+    .unknown .invalidDate
+  else
+    match knownGroundDay, exerciseDay with
+    | none, _ => .determined .undeterminedNoStart
+    | some _, none => .determined .unexercised
+    | some k, some e =>
       match cal.computePeriodEnd k (.years 1) .excludeStartDay policy with
       | .unknown reason => .unknown reason
       | .determined oneYearEnd =>
         let effEnd :=
           match demandEndDay with
           | none => oneYearEnd
-          | some d => if d.valid && d.le oneYearEnd then d else oneYearEnd
+          | some d => if d.le oneYearEnd then d else oneYearEnd
         if e.lt k then .determined .undeterminedNoStart
         else if e.le effEnd then .determined .alive
         else .determined .extinguished
@@ -549,7 +560,7 @@ Art. 152(2) 5-year absolute outer ceiling from `actDay`. -/
     (actDay : Ymd) (coercionEndDay : Option Ymd) (claimDay : Ymd)
     (policy : HolidayPolicy := .rolloverToNextWorkday) :
     TimeOutcome RevocationStatus :=
-  if !actDay.valid || !claimDay.valid then .unknown .invalidDate
+  if !actDay.valid || !claimDay.valid || !optionYmdValid coercionEndDay then .unknown .invalidDate
   else
     match cal.computePeriodEnd actDay (.years 5) .excludeStartDay policy with
     | .unknown reason => .unknown reason
@@ -559,13 +570,11 @@ Art. 152(2) 5-year absolute outer ceiling from `actDay`. -/
         match coercionEndDay with
         | none => .determined .unterminated
         | some cEnd =>
-          if !cEnd.valid then .unknown .invalidDate
-          else
-            match cal.computePeriodEnd cEnd (.years 1) .excludeStartDay policy with
-            | .unknown reason => .unknown reason
-            | .determined oneYearEnd =>
-              let effEnd := minYmd oneYearEnd fiveYearEnd
-              .determined (if claimDay.le effEnd then .timely else .extinguished)
+          match cal.computePeriodEnd cEnd (.years 1) .excludeStartDay policy with
+          | .unknown reason => .unknown reason
+          | .determined oneYearEnd =>
+            let effEnd := minYmd oneYearEnd fiveYearEnd
+            .determined (if claimDay.le effEnd then .timely else .extinguished)
 
 /-! ## 11. Civil Code Arts. 190 & 191 Special Limitation Start (`PrescriptionSpecialStart`) -/
 
@@ -591,14 +600,14 @@ representation) and 191 (minor victim's 18th birthday) with `StatutoryHolidayCal
     (knowDay requestDay : Option Ymd)
     (policy : HolidayPolicy := .rolloverToNextWorkday) :
     TimeOutcome AnnulmentStatus :=
-  if !hasMajorDisease || !concealedBeforeRegistration then .determined .noGround
+  if !optionYmdValid knowDay || !optionYmdValid requestDay then .unknown .invalidDate
+  else if !hasMajorDisease || !concealedBeforeRegistration then .determined .noGround
   else
     match knowDay, requestDay with
     | none, _ => .determined .periodNotStarted
     | some _, none => .determined .notRequested
     | some k, some r =>
-      if !k.valid || !r.valid then .unknown .invalidDate
-      else if r.le k then .determined .prematureOnKnowDay
+      if r.le k then .determined .prematureOnKnowDay
       else
         match cal.computePeriodEnd k (.years 1) .excludeStartDay policy with
         | .unknown reason => .unknown reason
@@ -611,27 +620,27 @@ representation) and 191 (minor victim's 18th birthday) with `StatutoryHolidayCal
 @[legal_model] def hasFullTwoYearSeparationExact
     (cal : StatutoryHolidayCalendar) (sepStart evalDay : Option Ymd)
     (policy : HolidayPolicy := .noRollover) : TimeOutcome Bool :=
-  match sepStart, evalDay with
-  | some s, some e =>
-    if !s.valid || !e.valid then .unknown .invalidDate
-    else
+  if !optionYmdValid sepStart || !optionYmdValid evalDay then .unknown .invalidDate
+  else
+    match sepStart, evalDay with
+    | some s, some e =>
       match cal.computePeriodEnd s (.years 2) .excludeStartDay policy with
       | .unknown reason => .unknown reason
       | .determined twoYearEnd => .determined (twoYearEnd.le e)
-  | _, _ => .determined false
+    | _, _ => .determined false
 
 /-- Exact Gregorian 1-year post-denial separation check under Civil Code Art. 1079(5). -/
 @[legal_model] def hasFullOneYearPostDenialSeparationExact
     (cal : StatutoryHolidayCalendar) (sepStart evalDay : Option Ymd)
     (policy : HolidayPolicy := .noRollover) : TimeOutcome Bool :=
-  match sepStart, evalDay with
-  | some s, some e =>
-    if !s.valid || !e.valid then .unknown .invalidDate
-    else
+  if !optionYmdValid sepStart || !optionYmdValid evalDay then .unknown .invalidDate
+  else
+    match sepStart, evalDay with
+    | some s, some e =>
       match cal.computePeriodEnd s (.years 1) .excludeStartDay policy with
       | .unknown reason => .unknown reason
       | .determined oneYearEnd => .determined (oneYearEnd.le e)
-  | _, _ => .determined false
+    | _, _ => .determined false
 
 /-- Exact Gregorian husband divorce-filing bar under Civil Code Art. 1082:
 1 calendar year after childbirth or 6 calendar months after pregnancy termination
@@ -718,7 +727,7 @@ theorem retrospective_twelve_modules_divergence_witnesses :
           evalAdjudicationPeriod inp == some .overdueAdjudicationPeriod
       | .unknown _ => false) = true ∧
     -- 2. Civil Code Art. 692(2) Suretyship & Property Interp Art. 11(4) Preemption (184d vs 180d)
-    effectiveGuaranteePeriodEndExact emptyCal (some ⟨2024, 3, 11⟩) none .noneOrUnclear .noRollover =
+    effectiveGuaranteePeriodEndExact emptyCal (some ⟨2024, 3, 11⟩) .noneOrUnclear .noRollover =
       .determined (some ⟨2024, 9, 11⟩) ∧
     preemptionFallbackSixMonthEndExact emptyCal ⟨2024, 3, 11⟩ .noRollover =
       .determined ⟨2024, 9, 11⟩ ∧
@@ -759,7 +768,15 @@ theorem retrospective_twelve_modules_divergence_witnesses :
     isHusbandDivorceFilingBarredExact emptyCal false false false none (some ⟨2024, 3, 11⟩) (some ⟨2024, 9, 11⟩) .noRollover =
       .determined true ∧
     isHusbandDivorceFilingBarred
-      ⟨false, false, false, none, some (⟨2024, 3, 11⟩ : Ymd).toOrdinal, some (⟨2024, 9, 11⟩ : Ymd).toOrdinal⟩ = false := by
+      ⟨false, false, false, none, some (⟨2024, 3, 11⟩ : Ymd).toOrdinal, some (⟨2024, 9, 11⟩ : Ymd).toOrdinal⟩ = false ∧
+    -- 9. Fail-closed invalid-date checks (including single-sided Option Ymd and optional demandEndDay)
+    setAsideWindowExactInput emptyCal (some ⟨2024, 2, 30⟩) none 3 .noRollover = .unknown .invalidDate ∧
+    effectiveGuaranteePeriodEndExact emptyCal none (.agreedEndDay ⟨2024, 2, 30⟩) .noRollover = .unknown .invalidDate ∧
+    lostPropertyRecoveryTimelyExact emptyCal (some ⟨2024, 2, 30⟩) none .noRollover = .unknown .invalidDate ∧
+    evaluateTerminationRightPeriodExact emptyCal (some ⟨2023, 3, 11⟩) (some ⟨2023, 6, 1⟩) (some ⟨2024, 2, 30⟩) .noRollover =
+      .unknown .invalidDate ∧
+    evaluateDuressRevocationExact emptyCal ⟨2020, 1, 1⟩ (some ⟨2024, 2, 30⟩) ⟨2026, 1, 1⟩ .noRollover =
+      .unknown .invalidDate := by
   decide
 
 /-! ## 15. Statutory Source Anchors & `LegalModel` Conformance Records -/
@@ -849,7 +866,7 @@ theorem retrospective_twelve_modules_divergence_witnesses :
     @adjudicationPeriodExactInput⟩
 
 @[legal_model] def suretyGuaranteeEndExactModel :
-    LegalModel (StatutoryHolidayCalendar → Option Ymd → Option Ymd → GuaranteePeriodClause → HolidayPolicy → TimeOutcome (Option Ymd)) :=
+    LegalModel (StatutoryHolidayCalendar → Option Ymd → ExactGuaranteePeriodClause → HolidayPolicy → TimeOutcome (Option Ymd)) :=
   ⟨{ source := civilCodeArt692p2Source, methods := [.literal]
      conclusion := "无约定、约定不明或早于/同时于主债务届满时，保证期间按主债务履行期限届满之日起六个公历月核算。"
      scopeNote := "仅核算第 692 条第 2 款法定六个月默认保证期间，不含第 693 条行权事实判定。"
