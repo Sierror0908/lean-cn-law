@@ -28,6 +28,41 @@ def deadline (startDay : Nat) : Nat := startDay + 180
             (4, "deadline", 180, None),
         ])
 
+    def test_period_names_and_elapsed_comparisons_are_time_context(self) -> None:
+        source = """/-- 六个月内提出。 -/
+def sixMonths : Nat := 180
+def halfYear : Nat := 180
+def timely (elapsed : Nat) : Bool := elapsed ≤ 180
+def monthlyFee : Nat := 180
+def feeForSixMonths : Nat := 180
+def measure (elapsedMonths : Nat) : Bool := elapsedMonths ≤ 180
+def countdown (elapsedSeconds : Nat) : Bool := elapsedSeconds ≤ 180
+def annualFee (months : Nat) : Bool := months ≤ 180
+"""
+        self.assertEqual(
+            [(f.decl_name, f.advisory_only) for f in hygiene.scan_source("Demo.lean", source)],
+            [("sixMonths", False), ("halfYear", False), ("timely", False)],
+        )
+
+    def test_day_products_respect_offsets_filters_and_literal_precedence(self) -> None:
+        source = """/-- 一年、二年、六个月。 -/
+def deadlineDays : Nat := 6 * 30
+def twoYears : Nat := 365 * 2
+def graceDays : Nat := 30 * 6 + 180
+def duration : Nat := 2 * 365 + 365
+def fee : Nat := 6 * 30
+def days : Nat := 16 * 30
+def cutoff : String := "6 * 30"
+"""
+        self.assertEqual(
+            [(f.line, f.days, f.advisory_only) for f in hygiene.scan_source("Demo.lean", source)],
+            [(2, 180, True), (3, 730, True), (4, 180, False), (5, 365, False), (5, 730, True)],
+        )
+        self.assertEqual(hygiene.scan_source("Demo.lean", source, {6, 7, 8}), [])
+        unrelated = "/-- 一年。 -/\ndef twoYears : Nat := 365 * 2"
+        self.assertEqual(hygiene.scan_source("Demo.lean", unrelated), [])
+        self.assertEqual([f.days for f in hygiene.scan_source("Demo.lean", unrelated + " + 365")], [365])
+
     def test_flags_all_six_month_year_pairs(self) -> None:
         cases = [
             ("三个月内", "def threeMonthDays : Nat := 90", 90),
@@ -377,6 +412,17 @@ def deadline (d : Nat) : String × Nat := ("-- time-period-approx-ok: placeholde
                 self.assertNotIn("ADVISORY", output.getvalue())
                 self.assertIn("(eligible): fixed-day 365", output.getvalue())
                 self.assertIn("(deadline): fixed-day 180", output.getvalue())
+
+    def test_product_is_advisory_without_weakening_literal_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            path = root / "Demo.lean"
+            for expr, rc in (("6 * 30", 0), ("6 * 30 + 180", 1)):
+                path.write_text(f"/-- 六个月内。 -/\ndef deadlineDays : Nat := {expr}\n", encoding="utf-8")
+                output = io.StringIO()
+                with patch.object(hygiene, "ROOT", root), contextlib.redirect_stdout(output):
+                    self.assertEqual(hygiene.main(["--files", str(path)]), rc)
+                self.assertIn("ADVISORY" if rc == 0 else "ERROR", output.getvalue())
 
     def test_check_topic_without_base_is_noop(self) -> None:
         buf = io.StringIO()

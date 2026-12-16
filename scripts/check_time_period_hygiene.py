@@ -8,6 +8,7 @@ the declaration does not cite a literal statutory day count (e.g., Company Law
 "连续一百八十日以上") and is not explicitly annotated with
 `-- time-period-approx-ok: <reason>`. Importing `CnLaw.Kernel.TimePeriod` does not
 waive unannotated fixed-day approximations elsewhere in the same file.
+Simple 30-day month and 365-day year products are advisory only.
 
 Usage:
   python scripts/check_time_period_hygiene.py --check-topic --base origin/main
@@ -86,9 +87,12 @@ PERIOD_RULES: tuple[tuple[int, re.Pattern[str], re.Pattern[str], str], ...] = (
 TIME_CONTEXT_RE = re.compile(
     r"(?:day|days|date|period|limit|limitation|window|expiry|expire|deadline|cutoff|"
     r"timeout|duration|grace|notice|retention|suspension|prescrip|"
-    r"revocat|retrial|cooling|avoidance|guarantee|preempt)",
+    r"revocat|retrial|cooling|avoidance|guarantee|preempt|(?<![\w'])elapsed(?![\w']))",
     re.IGNORECASE,
 )
+# Restrict these cues to the declaration itself: feeForSixMonths and
+# elapsedMonths do not mean the constant is a number of days.
+PERIOD_NAME_RE = re.compile(r"(?:three|six|half|one|two|five)_?(?:months?|years?)", re.IGNORECASE)
 MONTH_UNIT_COMPARE_RE = re.compile(
     r"\bmonths?\b\s*(?:≤|<=|<|≥|>=|>|==|=)\s*(90|180)\b|"
     r"\b(90|180)\b\s*(?:≤|<=|<|≥|>=|>|==|=)\s*\bmonths?\b",
@@ -96,6 +100,13 @@ MONTH_UNIT_COMPARE_RE = re.compile(
 )
 DAY_ARITH_RE = re.compile(r"[+\-]\s*(90|180|365|730|1095|1825)\b|\b(90|180|365|730|1095|1825)\s*[+\-]")
 NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_'])(90|180|365|730|1095|1825)(?![A-Za-z0-9_'])")
+
+
+# Only explicit month/year conversions, not arbitrary constant expressions.
+# Both operands must be standalone numerals, not suffixes of Lean identifiers.
+DAY_PRODUCT_RE = re.compile(
+    r"(?<![\w'.])(3|6|30|2|5|365)\s*\*\s*(3|6|30|2|5|365)(?![\w'.])"
+)
 
 
 @dataclass(frozen=True)
@@ -107,6 +118,7 @@ class Finding:
     label: str
     snippet: str
     approved_reason: str | None = None
+    advisory_only: bool = False
 
 
 def lean_lines(source: str) -> Iterator[tuple[str, str, str | None]]:
@@ -271,15 +283,28 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
         # days ≤ 180 can appear in the very same expression.
         numeric_code = QUOTED_ID_RE.sub(" ", code)
         month_offsets = {m.start(1) if m[1] else m.start(2) for m in MONTH_UNIT_COMPARE_RE.finditer(numeric_code)}
-        matched_numbers = {int(m[1]) for m in NUMBER_RE.finditer(numeric_code) if m.start() not in month_offsets}
-        relevant = sorted(n for n in matched_numbers if n in rule_by_days)
+        products = set()
+        factor_offsets = set()
+        for product in DAY_PRODUCT_RE.finditer(numeric_code):
+            days = int(product[1]) * int(product[2])
+            if days in {n for n, *_ in PERIOD_RULES}:
+                products.add(days)
+                factor_offsets.update((product.start(1), product.start(2)))
+        # A 365 factor in a two-year product is not a one-year literal. A
+        # separate literal on the same line still takes precedence over advice.
+        matched_numbers = {
+            int(m[1]) for m in NUMBER_RE.finditer(numeric_code)
+            if m.start() not in month_offsets and m.start() not in factor_offsets
+        }
+        relevant = sorted((matched_numbers | products) & rule_by_days.keys())
         if not relevant:
             continue
 
         # Require time/period context on the line or enclosing declaration name,
         # or direct day arithmetic (+/- N), to avoid flagging monetary/ratio constants.
         has_context = (
-            bool(TIME_CONTEXT_RE.search(current_name))
+            bool(PERIOD_NAME_RE.fullmatch(current_name))
+            or bool(TIME_CONTEXT_RE.search(current_name))
             or bool(TIME_CONTEXT_RE.search(code))
             or bool(DAY_ARITH_RE.search(numeric_code))
         )
@@ -307,6 +332,7 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
                     label=label,
                     snippet=code.strip()[:100],
                     approved_reason=approved,
+                    advisory_only=days not in matched_numbers,
                 )
             )
     return findings
@@ -402,13 +428,19 @@ def main(argv: list[str] | None = None) -> int:
             scanned_files += 1
             findings.extend(scan_source(rel_path, full_path.read_text(encoding="utf-8")))
 
-    unapproved = [f for f in findings if f.approved_reason is None]
+    unapproved = [f for f in findings if f.approved_reason is None and not f.advisory_only]
+    products = [f for f in findings if f.approved_reason is None and f.advisory_only]
     approved = [f for f in findings if f.approved_reason is not None]
 
     for f in approved:
         print(
             f"ADVISORY {f.path}:{f.line} ({f.decl_name}): fixed-day {f.days} "
             f"[{f.label}] explicitly annotated ({f.approved_reason})"
+        )
+    for f in products:
+        print(
+            f"ADVISORY {f.path}:{f.line} ({f.decl_name}): possible fixed-day product {f.days} "
+            f"[{f.label}] -> {f.snippet}"
         )
     for f in unapproved:
         tag = "DEBT" if args.inventory else "ERROR"
@@ -430,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Time-period hygiene check passed ({scanned_files} file(s) scanned, "
         f"{len(unapproved)} {'legacy debt item(s)' if args.inventory else 'blocking issue(s)'}, "
-        f"{len(approved)} explicitly annotated)."
+        f"{len(approved)} explicitly annotated, {len(products)} product hint(s))."
     )
     return 0
 
