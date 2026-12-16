@@ -635,7 +635,7 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
 
         if os.name == "posix":
             with tempfile.TemporaryDirectory() as tmp:
-                root = pathlib.Path(tmp)
+                root = pathlib.Path(tmp).resolve()
                 (root / "corpus/foo").mkdir(parents=True)
                 (root / "corpus/foo/bar.md").write_text("nested\n", encoding="utf-8")
                 (root / "corpus" / r"foo\bar.md").write_text("literal\n", encoding="utf-8")
@@ -647,3 +647,33 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
                     )
                     with self.assertRaisesRegex(ValueError, "literal backslash"):
                         render_argument({"text": r"corpus/foo\bar.md"}, out)
+                    (root / "corpus" / r"foo\bar").mkdir()
+                    with self.assertRaisesRegex(ValueError, "literal backslash"):
+                        render_argument({"text": r"corpus/foo\bar/../foo/bar.md"}, out)
+
+    def test_render_argument_keeps_validated_target_across_symlink_and_parent(self):
+        import os
+        import tempfile
+        from generation import build_norm_verify as verifier
+
+        if os.name != "posix":
+            self.skipTest("POSIX directory symlink semantics")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp).resolve()
+            corpus = root / "corpus"
+            (corpus / "sub/nest").mkdir(parents=True)
+            (corpus / "alias").symlink_to("sub/nest", target_is_directory=True)
+            (corpus / "sub/x.md").write_text("validated\n", encoding="utf-8")
+            (corpus / "x.md").write_text("decoy\n", encoding="utf-8")
+            (root / "outside.md").write_text("outside\n", encoding="utf-8")
+            out = root / "CnLaw/Generated/Constitution/NormVerify.lean"
+            with patch.object(verifier, "ROOT", root):
+                for source in ("corpus/alias/../x.md", "corpus/sub/nest/../x.md"):
+                    with self.subTest(source=source):
+                        self.assertEqual(
+                            render_argument({"text": source}, out),
+                            '(include_str "../../../corpus/sub/x.md")',
+                        )
+                for source in ("corpus/alias/../../../outside.md", "corpus/missing/../x.md"):
+                    with self.subTest(source=source), self.assertRaisesRegex(ValueError, "invalid corpus"):
+                        render_argument({"text": source}, out)
