@@ -28,6 +28,7 @@ def _init_mini_repo(root: Path) -> None:
     _git(root, "config", "user.email", "test@example.invalid")
     _git(root, "config", "user.name", "test")
     files = {
+        ".gitignore": ".lake/\n__pycache__/\n*.pyc\nlake-manifest.json\n",
         "CnLaw.lean": "import CnLaw.Kernel.Sample\n",
         "Main.lean": "def main : IO Unit := pure ()\n",
         "CnLaw/Kernel/Sample.lean": "theorem sample : True := True.intro\n",
@@ -87,7 +88,12 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         plan = verify_coverage.classify_tree(snap, self.root)
         verify_coverage.assert_all_classified(plan)
         built = {
-            mod: {"path": path, "blob_sha": plan.independent_blobs[mod], "status": "passed"}
+            mod: {
+                "path": path,
+                "blob_sha": plan.independent_blobs[mod],
+                "layer": plan.independent_layers[mod],
+                "status": "passed",
+            }
             for mod, path in sorted(plan.independent_norm_verify.items())
         }
         expected_theorems = {
@@ -263,6 +269,12 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         self.assertFalse(sel_review["scripts/tests/norm_verify_lookup_e2e.py"]["should_run"])
         self.assertTrue(sel_review["scripts/tests/review_declarations_e2e.py"]["should_run"])
 
+        sel_social = verify_coverage.select_explicit_e2e_tests(
+            plan, changed_paths=["CnLaw/Findings/NationalAudit/Social.lean"],
+        )
+        self.assertFalse(sel_social["scripts/tests/norm_verify_lookup_e2e.py"]["should_run"])
+        self.assertTrue(sel_social["scripts/tests/review_declarations_e2e.py"]["should_run"])
+
         # Triggered E2E cannot pass validation with status='not_run'.
         with self.assertRaisesRegex(RuntimeError, r"Triggered explicit E2E test must have status 'passed'"):
             verify_coverage.verify_evidence_record(
@@ -286,6 +298,7 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
             "skipped": 0,
             "failures": 0,
             "errors": 0,
+            "unexpected_successes": 0,
         })
         verify_coverage.verify_evidence_record(
             evidence,
@@ -293,6 +306,95 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
             expected_theorems,
             required_e2e={"scripts/tests/norm_verify_lookup_e2e.py"},
         )
+
+    def test_evidence_rejects_unexpected_successes_and_metadata_tampering(self) -> None:
+        plan, expected_theorems, evidence = self._baseline_plan_and_evidence()
+        evidence["explicit_tests"]["scripts/tests/norm_verify_lookup_e2e.py"].update({
+            "status": "passed",
+            "tests_run": 1,
+            "executed": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "unexpected_successes": 0,
+        })
+        verify_coverage.verify_evidence_record(evidence, plan, expected_theorems)
+
+        # 1) unexpected_successes = 1 (or bool) must fail closed on replay.
+        bad_unexp = copy.deepcopy(evidence)
+        bad_unexp["explicit_tests"]["scripts/tests/norm_verify_lookup_e2e.py"]["unexpected_successes"] = 1
+        with self.assertRaisesRegex(RuntimeError, r"unexpected_successes=1"):
+            verify_coverage.verify_evidence_record(bad_unexp, plan, expected_theorems)
+
+        bad_bool = copy.deepcopy(evidence)
+        bad_bool["explicit_tests"]["scripts/tests/norm_verify_lookup_e2e.py"]["unexpected_successes"] = False
+        with self.assertRaisesRegex(RuntimeError, r"unexpected_successes=False"):
+            verify_coverage.verify_evidence_record(bad_bool, plan, expected_theorems)
+
+        # 2) Tampered built_target path or layer must fail closed.
+        bad_build_path = copy.deepcopy(evidence)
+        bad_build_path["built_targets"]["CnLawNormVerify.Pairing"]["path"] = "CnLawNormVerify/Other.lean"
+        with self.assertRaisesRegex(RuntimeError, r"Build target path mismatch for CnLawNormVerify\.Pairing"):
+            verify_coverage.verify_evidence_record(bad_build_path, plan, expected_theorems)
+
+        bad_build_layer = copy.deepcopy(evidence)
+        bad_build_layer["built_targets"]["CnLawNormVerify.Pairing"]["layer"] = "national"
+        with self.assertRaisesRegex(RuntimeError, r"Build target layer mismatch for CnLawNormVerify\.Pairing"):
+            verify_coverage.verify_evidence_record(bad_build_layer, plan, expected_theorems)
+
+        # 3) Tampered audited_theorem path must fail closed.
+        bad_thm_path = copy.deepcopy(evidence)
+        bad_thm_path["audited_theorems"]["pair_ok"]["path"] = "CnLawNormVerify/Wrong.lean"
+        with self.assertRaisesRegex(RuntimeError, r"Audited theorem path mismatch for pair_ok"):
+            verify_coverage.verify_evidence_record(bad_thm_path, plan, expected_theorems)
+
+        # 4) Tampered explicit test trigger_globs must fail closed.
+        bad_globs = copy.deepcopy(evidence)
+        bad_globs["explicit_tests"]["scripts/tests/review_declarations_e2e.py"]["trigger_globs"] = []
+        with self.assertRaisesRegex(RuntimeError, r"trigger_globs mismatch"):
+            verify_coverage.verify_evidence_record(bad_globs, plan, expected_theorems)
+
+        # 5) Bool masquerading as int in counts must fail closed.
+        bad_count_bool = copy.deepcopy(evidence)
+        bad_count_bool["counts"]["core_cnlaw"] = True
+        with self.assertRaisesRegex(RuntimeError, r"Evidence counts mismatch"):
+            verify_coverage.verify_evidence_record(bad_count_bool, plan, expected_theorems)
+
+    def test_e2e_dirty_dependency_is_isolated_and_cannot_forge_pass(self) -> None:
+        from unittest.mock import patch
+
+        dep = self.root / "scripts/review_impact.py"
+        dep.write_text("VALUE = 'broken'\n", encoding="utf-8", newline="\n")
+        e2e = self.root / "scripts/tests/review_declarations_e2e.py"
+        e2e.write_text(
+            "import sys, unittest\n"
+            "from pathlib import Path\n"
+            "sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))\n"
+            "import review_impact\n\n"
+            "class DepCheckE2E(unittest.TestCase):\n"
+            "    def test_dep(self):\n"
+            "        self.assertEqual(review_impact.VALUE, 'fixed')\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        _git(self.root, "add", "scripts/review_impact.py", "scripts/tests/review_declarations_e2e.py")
+        _git(self.root, "commit", "-qm", "commit broken review_impact dep")
+        base_before = _git(self.root, "rev-parse", "HEAD~1").strip()
+
+        # Fix ONLY the working tree copy of scripts/review_impact.py without committing.
+        dep.write_text("VALUE = 'fixed'\n", encoding="utf-8", newline="\n")
+
+        # 1) Direct runner fails closed because the working tree diverges from HEAD.
+        plan = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
+        sel = verify_coverage.select_explicit_e2e_tests(plan, run_all=True)
+        with self.assertRaisesRegex(RuntimeError, r"Working tree diverges[\s\S]*scripts/review_impact\.py"):
+            verify_coverage.run_explicit_e2e_tests(plan, sel, self.root)
+
+        # 2) CLI main() materializes an isolated checkout of committed HEAD, so the broken
+        #    committed review_impact.py still runs and fails despite the dirty working tree fix.
+        with patch.object(verify_coverage, "ROOT", self.root):
+            with self.assertRaisesRegex(RuntimeError, r"Explicit E2E test failed[\s\S]*review_declarations_e2e\.py"):
+                verify_coverage.main(["--ref", "HEAD", "--base", base_before, "--run-triggered"])
 
     def test_explicit_e2e_runner_blocks_skipped_cases_and_dirty_worktree(self) -> None:
         base = _git(self.root, "rev-parse", "HEAD").strip()
@@ -409,6 +511,52 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         plan_zero = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
         with self.assertRaisesRegex(RuntimeError, r"0 discoverable unittest TestCase methods[\s\S]*test_module_functions\.py"):
             verify_coverage.assert_all_classified(plan_zero)
+        with self.assertRaisesRegex(RuntimeError, r"produced 0 cases under unittest discovery[\s\S]*test_module_functions\.py"):
+            verify_coverage.verify_default_unit_test_discovery(plan_zero, self.root)
+        mod_funcs.unlink()
+        _git(self.root, "add", "-u", "scripts/tests/test_module_functions.py")
+        _git(self.root, "commit", "-qm", "remove module-level test function")
+
+        # TestCase implementing only runTest() is genuinely discovered by unittest and must pass.
+        runtest_file = self.root / "scripts/tests/test_runtest.py"
+        runtest_file.write_text(
+            "import unittest\n\n"
+            "class RunTestOnly(unittest.TestCase):\n"
+            "    def runTest(self):\n"
+            "        self.assertTrue(True)\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        _git(self.root, "add", "scripts/tests/test_runtest.py")
+        _git(self.root, "commit", "-qm", "add runTest-only unittest file")
+        plan_rt = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
+        verify_coverage.assert_all_classified(plan_rt)
+        counts_rt = verify_coverage.verify_default_unit_test_discovery(plan_rt, self.root)
+        self.assertEqual(counts_rt["scripts/tests/test_runtest.py"], 1)
+
+        # Inherited TestCase subclass without local def test* is accepted by live unittest discovery.
+        helper_base = self.root / "scripts/shared_test_base.py"
+        helper_base.write_text(
+            "import unittest\n\n"
+            "class SharedBase(unittest.TestCase):\n"
+            "    def test_inherited(self):\n"
+            "        self.assertTrue(True)\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        inherited_file = self.root / "scripts/tests/test_inherited.py"
+        inherited_file.write_text(
+            "import scripts.shared_test_base as shared_base\n\n"
+            "class ChildSuite(shared_base.SharedBase):\n"
+            "    pass\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        _git(self.root, "add", "scripts/shared_test_base.py", "scripts/tests/test_inherited.py")
+        _git(self.root, "commit", "-qm", "add inherited unittest file")
+        plan_inh = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
+        counts_inh = verify_coverage.verify_default_unit_test_discovery(plan_inh, self.root)
+        self.assertEqual(counts_inh["scripts/tests/test_inherited.py"], 1)
 
 
 class IncrementalConformanceSelectionTests(unittest.TestCase):
@@ -523,9 +671,67 @@ class IncrementalConformanceSelectionTests(unittest.TestCase):
         # Also works via Python fallback if Lean metadata helper is unavailable.
         from unittest.mock import patch
         with patch.object(check_semantics_conformance, "_lean_parse_imports", return_value=None), \
-                patch.object(check_semantics_conformance, "_lean_parse_source_attributes", return_value=None):
+                patch.object(check_semantics_conformance, "_lean_parse_source_imports", return_value=None), \
+                patch.object(check_semantics_conformance, "_lean_parse_source_attributes", return_value=None), \
+                patch.object(check_semantics_conformance, "_lean_parse_source_summaries", return_value=None):
             fallback = check_semantics_conformance.changed_modules(base, root=self.root, include_reverse_deps=True)
         self.assertEqual(fallback, ["CnLaw.Semantics.Shared.Base", "CnLaw.Semantics.Shared.Top"])
+
+    def test_changed_modules_tracks_proof_only_top_and_renamed_base(self) -> None:
+        from unittest.mock import patch
+
+        self._write("CnLaw/Semantics/Shared/Base.lean", "@[legal_model] def baseRule : Nat := 1\n")
+        self._write("CnLaw/Semantics/Shared/Mid.lean", "import CnLaw.Semantics.Shared.Base\ndef mid : Nat := baseRule\n")
+        self._write(
+            "CnLaw/Semantics/Shared/ProofOnlyTop.lean",
+            "import CnLaw.Semantics.Shared.Mid\ntheorem topJudgment : baseRule = 1 := rfl\n",
+        )
+        self._write(
+            "CnLaw/Semantics/Shared/TaggedTop.lean",
+            "import CnLaw.Semantics.Shared.Mid\n@[legal_source] def topSrc : Nat := 0\ntheorem taggedJudgment : baseRule = 1 := rfl\n",
+        )
+        _git(self.root, "add", "CnLaw/Semantics")
+        _git(self.root, "commit", "-qm", "baseline with proof-only and tagged top")
+        base = _git(self.root, "rev-parse", "HEAD").strip()
+
+        # Rename Base -> BaseV2 while reclassifying and updating Mid's import.
+        (self.root / "CnLaw/Semantics/Shared/Base.lean").unlink()
+        self._write("CnLaw/Semantics/Shared/BaseV2.lean", '@[legal_auxiliary "helper"] def baseRule : Nat := 1\n')
+        self._write("CnLaw/Semantics/Shared/Mid.lean", "import CnLaw.Semantics.Shared.BaseV2\ndef mid : Nat := baseRule\n")
+        _git(self.root, "add", "-u", "CnLaw/Semantics/Shared/Base.lean")
+        _git(self.root, "add", "CnLaw/Semantics/Shared/BaseV2.lean", "CnLaw/Semantics/Shared/Mid.lean")
+        _git(self.root, "commit", "-qm", "rename base and update mid")
+
+        expected = [
+            "CnLaw.Semantics.Shared.BaseV2",
+            "CnLaw.Semantics.Shared.Mid",
+            "CnLaw.Semantics.Shared.ProofOnlyTop",
+            "CnLaw.Semantics.Shared.TaggedTop",
+        ]
+        self.assertEqual(
+            check_semantics_conformance.changed_modules(base, root=self.root, include_reverse_deps=True),
+            expected,
+        )
+        with patch.object(check_semantics_conformance, "_lean_parse_imports", return_value=None), \
+                patch.object(check_semantics_conformance, "_lean_parse_source_imports", return_value=None), \
+                patch.object(check_semantics_conformance, "_lean_parse_source_attributes", return_value=None), \
+                patch.object(check_semantics_conformance, "_lean_parse_source_summaries", return_value=None):
+            self.assertEqual(
+                check_semantics_conformance.changed_modules(base, root=self.root, include_reverse_deps=True),
+                expected,
+            )
+
+    def test_filter_new_reverse_dep_errors_ignores_preexisting_baseline_errors(self) -> None:
+        pre = ["ERROR Legacy.old: pre-existing issue"]
+        head = [
+            "ERROR Legacy.old: pre-existing issue",
+            "ERROR TransitiveProbe.topJudgment: theorem statement has no bound legal model",
+        ]
+        self.assertEqual(
+            check_semantics_conformance.filter_new_reverse_dep_errors(head, pre),
+            ["ERROR TransitiveProbe.topJudgment: theorem statement has no bound legal model"],
+        )
+        self.assertEqual(check_semantics_conformance.filter_new_reverse_dep_errors(pre, pre), [])
 
 
 @unittest.skipUnless(shutil.which("lake"), "Lake is required for real Lean 3-layer conformance counterexample")
@@ -784,6 +990,230 @@ end TransitiveProbe
             )
             self.assertNotEqual(rangeless_sorry.returncode, 0)
             self.assertIn("Disallowed axiom 'sorryAx'", rangeless_sorry.stdout + rangeless_sorry.stderr)
+
+            # Lean 4 `module` file: implicitly private `theorem x` is excluded from public inventory
+            # (so `#print axioms` never fails on internal private names), while `public theorem y`,
+            # `public section` theorems, and `public theorem _private.*` ARE listed and audited.
+            module_vis_res = compile_and_collect(
+                "ModuleVisibilityProbe",
+                "module\n"
+                "theorem x : True := .intro\n"
+                "public theorem y : True := .intro\n"
+                "public section\n"
+                "theorem z : True := .intro\n"
+                "private theorem w : True := .intro\n"
+                "end\n"
+                "public theorem _private.issue2034_mod : True := .intro\n",
+            )
+            self.assertEqual(module_vis_res.returncode, 0, module_vis_res.stdout + module_vis_res.stderr)
+            import json as _json
+            mod_payload = _json.loads(module_vis_res.stdout)
+            pub_names = sorted(item["name"] for item in mod_payload["theorems"])
+            self.assertEqual(pub_names, ["_private.issue2034_mod", "y", "z"])
+            self.assertGreaterEqual(mod_payload["kernel_audited_theorem_constants"], 5)
+
+            # Implicitly private theorem in a `module` file carrying sorryAx MUST still fail closed!
+            module_priv_sorry = compile_and_collect(
+                "ModuleImplicitPrivateSorryProbe",
+                "module\n"
+                "theorem hidden_sorry : True := sorryAx True false\n"
+                "public theorem y : True := .intro\n",
+            )
+            self.assertNotEqual(module_priv_sorry.returncode, 0)
+            self.assertIn("Disallowed axiom 'sorryAx'", module_priv_sorry.stdout + module_priv_sorry.stderr)
+
+    def test_three_layer_proof_only_top_and_renamed_base_caught_end_to_end(self) -> None:
+        """Real Lean E2E regressions for P1-2 (proof-only Top) and P1-3 (renamed Base -> BaseV2)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _git(root, "init", "-q")
+            _git(root, "config", "user.email", "test@example.invalid")
+            _git(root, "config", "user.name", "test")
+            pkg = root / "CnLaw" / "Semantics" / "Shared"
+            pkg.mkdir(parents=True)
+            for entry in (ROOT / ".lake/build/lib/lean/CnLaw").iterdir():
+                if entry.name != "Semantics":
+                    (root / "CnLaw" / entry.name).symlink_to(entry, target_is_directory=entry.is_dir())
+            (pkg / "ActionVocabulary.olean").symlink_to(
+                ROOT / ".lake/build/lib/lean/CnLaw/Semantics/Shared/ActionVocabulary.olean"
+            )
+
+            base_mod = "CnLaw.Semantics.Shared.TransitiveBaseFixture"
+            base_v2_mod = "CnLaw.Semantics.Shared.TransitiveBaseFixtureV2"
+            mid_mod = "CnLaw.Semantics.Shared.TransitiveMidFixture"
+            top_mod = "CnLaw.Semantics.Shared.TransitiveTopFixture"
+            lean_path = subprocess.check_output(
+                ["lake", "env", sys.executable, "-c", "import os; print(os.environ.get('LEAN_PATH', ''))"],
+                cwd=ROOT,
+                text=True,
+            ).strip()
+
+            def compile_mod(mod: str, body: str) -> str:
+                rel = mod.replace(".", "/") + ".lean"
+                src = root / rel
+                src.write_text(body, encoding="utf-8", newline="\n")
+                env = os.environ.copy()
+                env["LEAN_PATH"] = str(root) + os.pathsep + lean_path
+                subprocess.run(
+                    ["lean", "--root=" + str(root), "-o", str(src.with_suffix(".olean")), str(src)],
+                    cwd=ROOT,
+                    env=env,
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                )
+                return rel
+
+            base_before = """import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Semantics.Shared.ActionVocabulary
+open CnLaw
+namespace TransitiveProbe
+@[inline, legal_model] def baseRule : Nat := 1
+@[legal_model] def baseBinding : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2025-01-01", (.ordinary 1), "1"⟩, "第一条 基准规则"⟩
+     methods := [.literal]
+     conclusion := "基准规则结论"
+     scopeNote := "对照范围" }, baseRule⟩
+end TransitiveProbe
+"""
+            mid_before = f"import {base_mod}\n"
+            # Proof-only Top: NO architecture tags at all, only a theorem depending on baseRule.
+            top_proof_only = f"""import {mid_mod}
+namespace TransitiveProbe
+theorem topJudgment : baseRule = 1 := rfl
+end TransitiveProbe
+"""
+            base_rel = compile_mod(base_mod, base_before)
+            mid_rel = compile_mod(mid_mod, mid_before)
+            top_rel = compile_mod(top_mod, top_proof_only)
+            _git(root, "add", base_rel, mid_rel, top_rel)
+            _git(root, "commit", "-qm", "baseline proof-only three-layer")
+            base_sha = _git(root, "rev-parse", "HEAD").strip()
+
+            baseline = self._run_audit(root, [base_mod, top_mod])
+            self.assertEqual(baseline.returncode, 0, baseline.stdout + baseline.stderr)
+
+            # Case 1 (P1-2): Reclassify Base in place; proof-only Top MUST be selected and fail auditSemantics.
+            base_after = """import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Semantics.Shared.ActionVocabulary
+open CnLaw
+namespace TransitiveProbe
+@[legal_auxiliary "refactored pure helper"] def baseRule : Nat := 1
+end TransitiveProbe
+"""
+            compile_mod(base_mod, base_after)
+            compile_mod(mid_mod, mid_before)
+            compile_mod(top_mod, top_proof_only)
+            _git(root, "add", base_rel)
+            _git(root, "commit", "-qm", "reclassify base with proof-only top")
+            sel_proof = check_semantics_conformance.changed_modules(base_sha, root=root, include_reverse_deps=True)
+            self.assertEqual(sel_proof, [base_mod, top_mod])
+            audit_proof = self._run_audit(root, sel_proof)
+            self.assertNotEqual(audit_proof.returncode, 0)
+            self.assertIn("TransitiveProbe.topJudgment: theorem statement has no bound legal model", audit_proof.stdout)
+
+            # Case 2 (P1-3): Rename Base -> BaseV2 while reclassifying and updating Mid's import.
+            (root / base_rel).unlink()
+            (root / base_rel).with_suffix(".olean").unlink(missing_ok=True)
+            base_v2_rel = compile_mod(base_v2_mod, base_after)
+            compile_mod(mid_mod, f"import {base_v2_mod}\n")
+            compile_mod(top_mod, top_proof_only)
+            _git(root, "add", "-u", base_rel)
+            _git(root, "add", base_v2_rel, mid_rel)
+            _git(root, "commit", "-qm", "rename base to BaseV2 and rewire mid")
+            sel_rename = check_semantics_conformance.changed_modules(base_sha, root=root, include_reverse_deps=True)
+            self.assertEqual(sel_rename, [base_v2_mod, mid_mod, top_mod])
+            audit_rename = self._run_audit(root, sel_rename)
+            self.assertNotEqual(audit_rename.returncode, 0)
+            self.assertIn("TransitiveProbe.topJudgment: theorem statement has no bound legal model", audit_rename.stdout)
+
+    def test_fixed_tree_lean_dependency_isolation_blocks_cross_commit_and_dirty_dep(self) -> None:
+        """Real Lean E2E regression for P1-1: cross-commit A/B and uncommitted dependency edits."""
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            repo.mkdir()
+            _init_mini_repo(repo)
+            # Populate minimal real Lake project including real CnLawNormVerify/Inventory.lean.
+            shutil.copy(ROOT / "lean-toolchain", repo / "lean-toolchain")
+            shutil.copy(ROOT / "CnLawNormVerify/Inventory.lean", repo / "CnLawNormVerify/Inventory.lean")
+            (repo / "lakefile.toml").write_text(
+                'name = "CnLaw"\n'
+                '[[lean_lib]]\nname = "CnLaw"\n'
+                '[[lean_lib]]\nname = "CnLawNormVerify"\n',
+                encoding="utf-8",
+                newline="\n",
+            )
+            (repo / "CnLaw/Support.lean").write_text(
+                "def support : Bool := false\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            (repo / "CnLawNormVerify/Pairing.lean").write_text(
+                "import CnLaw.Support\n"
+                "theorem sample : support = true := rfl\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            _git(
+                repo,
+                "add",
+                "lean-toolchain",
+                "lakefile.toml",
+                "CnLawNormVerify/Inventory.lean",
+                "CnLaw/Support.lean",
+                "CnLawNormVerify/Pairing.lean",
+            )
+            _git(repo, "commit", "-qm", "commit A: broken support dep")
+            commit_a = _git(repo, "rev-parse", "HEAD").strip()
+
+            # Commit B fixes ONLY CnLaw/Support.lean (Pairing.lean itself is unchanged!).
+            (repo / "CnLaw/Support.lean").write_text(
+                "def support : Bool := true\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            _git(repo, "add", "CnLaw/Support.lean")
+            _git(repo, "commit", "-qm", "commit B: fixed support dep")
+
+            ev_b = tmp_path / "ev_b.json"
+            ev_a = tmp_path / "ev_a.json"
+            ev_dirty = tmp_path / "ev_dirty.json"
+
+            with patch.object(verify_coverage, "ROOT", repo):
+                # 1) Clean commit B passes and writes/verifies valid evidence.
+                rc_b = verify_coverage.main([
+                    "--ref", "HEAD", "--layer", "core", "--audit-independent", "--write-evidence", str(ev_b),
+                ])
+                self.assertEqual(rc_b, 0)
+                self.assertTrue(ev_b.is_file())
+                rc_b_verify = verify_coverage.main([
+                    "--ref", "HEAD", "--layer", "core", "--verify-evidence", str(ev_b),
+                ])
+                self.assertEqual(rc_b_verify, 0)
+
+                # 2) On clean commit B, auditing `--ref HEAD^` (commit A) MUST build A in isolation and FAIL.
+                with self.assertRaisesRegex(RuntimeError, r"Command failed"):
+                    verify_coverage.main([
+                        "--ref", "HEAD^", "--layer", "core", "--audit-independent", "--write-evidence", str(ev_a),
+                    ])
+                self.assertFalse(ev_a.exists())
+
+                # 3) On broken commit A with dirty working-tree fix in CnLaw/Support.lean, auditing HEAD MUST FAIL.
+                _git(repo, "checkout", "-q", commit_a)
+                (repo / "CnLaw/Support.lean").write_text(
+                    "def support : Bool := true\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+                with self.assertRaisesRegex(RuntimeError, r"Command failed"):
+                    verify_coverage.main([
+                        "--ref", "HEAD", "--layer", "core", "--audit-independent", "--write-evidence", str(ev_dirty),
+                    ])
+                self.assertFalse(ev_dirty.exists())
 
 
 if __name__ == "__main__":

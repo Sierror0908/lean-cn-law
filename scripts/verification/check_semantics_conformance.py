@@ -1,5 +1,6 @@
 """Required incremental architecture check; semantic agreement is a separate advisory."""
 import argparse
+from collections import Counter
 import hashlib
 from datetime import date, datetime, timezone
 import json
@@ -9,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,18 +45,28 @@ IMPORT_MODULE_RE = re.compile(
 )
 ATTR_BLOCK_START_RE = re.compile(r"(?:@|\battribute\s+)\[")
 IDENT_TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+THEOREM_DECL_RE = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|noncomputable|partial|unsafe|meta|scoped|local)\s+)*"
+    r"(?:theorem|lemma)\b",
+    re.MULTILINE,
+)
+NON_THEOREM_DECL_RE = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|noncomputable|partial|unsafe|meta|scoped|local)\s+)*"
+    r"(?:def|abbrev|opaque|instance|inductive|structure|class)\b",
+    re.MULTILINE,
+)
 _LEAN_METADATA_BUILT: bool = False
 
 
-def complete_source_articles(source: dict):
+def complete_source_articles(source: dict, root: Path = ROOT):
     """Read independently pinned source articles; no model quotation as authority."""
     text = source.get("complete_text")
     if text is None:
         return []
     from parsers import parse_single_markdown
-    manifest = (ROOT / text["manifest"]).resolve()
+    manifest = (root / text["manifest"]).resolve()
     file = (manifest.parent / text["file"]).resolve()
-    if not (manifest.is_relative_to(ROOT / "corpus") and file.is_relative_to(ROOT / "corpus")):
+    if not (manifest.is_relative_to(root / "corpus") and file.is_relative_to(root / "corpus")):
         raise ValueError("Complete source evidence must be in the corpus")
     [row] = [r for r in json.loads(manifest.read_text(encoding="utf-8"))
              if r["file"] == text["file"]]
@@ -64,13 +76,13 @@ def complete_source_articles(source: dict):
     raw = file.read_bytes()
     if hashlib.sha256(raw).hexdigest() != row["body_sha256"]:
         raise ValueError(f"Complete source digest mismatch: {file}")
-    return parse_single_markdown(source["law"], file, file.relative_to(ROOT).as_posix(), source_bytes=raw)
+    return parse_single_markdown(source["law"], file, file.relative_to(root).as_posix(), source_bytes=raw)
 
 
-def complete_source_rows(source: dict) -> list[str]:
+def complete_source_rows(source: dict, root: Path = ROOT) -> list[str]:
     """Lean source anchors for the independent structural check."""
     from parsers import lean_article_id, child_paths, ITEM_RE, parse_cn_numeral
-    articles = complete_source_articles(source)
+    articles = complete_source_articles(source, root=root)
     q = lambda x: json.dumps(x, ensure_ascii=False)
     result = []
     for article in articles:
@@ -92,9 +104,12 @@ def complete_source_rows(source: dict) -> list[str]:
     return result
 
 
-def structural_snapshot_inputs() -> tuple[list[str], str, str]:
+def structural_snapshot_inputs(root: Path = ROOT) -> tuple[list[str], str, str]:
     """Reuse independently reviewed snapshot metadata; import skeletons only."""
-    records = json.loads((ROOT / "scripts/norm_verify_registrations.json").read_text(encoding="utf-8"))["sources"]
+    reg_path = root / "scripts/norm_verify_registrations.json"
+    if not reg_path.is_file():
+        return [], "[]", "[]"
+    records = json.loads(reg_path.read_text(encoding="utf-8"))["sources"]
     imports, values, complete = set(), [], []
     for source in records:
         statute, fingerprint = source["statute"], source["fingerprint"]
@@ -105,7 +120,7 @@ def structural_snapshot_inputs() -> tuple[list[str], str, str]:
         quote = lambda key: json.dumps(source[key], ensure_ascii=False)
         values.append(f"⟨⟨{quote('law')}, {quote('edition')}⟩, {statute}, "
                       f"{quote('effective')}, {fingerprint}, {quote('sha256')}⟩")
-        complete.extend(complete_source_rows(source))
+        complete.extend(complete_source_rows(source, root=root))
     # Bound elaboration depth without changing the Lean proof budget.
     chunks = ["[" + ",\n".join(complete[i:i+64]) + "]" for i in range(0,len(complete),64)]
     rendered_complete = "(List.flatten [" + ",\n".join(chunks) + "])"
@@ -246,6 +261,10 @@ def _python_has_architecture_tags(cleaned: str) -> bool:
     return False
 
 
+def _python_is_proof_only_module(cleaned: str) -> bool:
+    return bool(THEOREM_DECL_RE.search(cleaned)) and not bool(NON_THEOREM_DECL_RE.search(cleaned))
+
+
 def _ensure_lean_metadata_tools() -> bool:
     global _LEAN_METADATA_BUILT
     if _LEAN_METADATA_BUILT:
@@ -281,6 +300,46 @@ def _lean_parse_imports(root: Path, rel_paths: list[str]) -> dict[str, list[str]
             "import CnLawNormVerify.Inventory\n"
             "open Lean Elab Command\n"
             f"run_cmd CnLawAudit.collectModuleImportsFile {json.dumps(payload_path.as_posix())}\n"
+        )
+        proc = subprocess.run(
+            ["lake", "env", "lean", "--stdin"],
+            cwd=ROOT,
+            input=driver,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+    if proc.returncode != 0:
+        return None
+    try:
+        parsed = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    return {
+        k: [str(item) for item in v]
+        for k, v in parsed.items()
+        if isinstance(v, list)
+    }
+
+
+def _lean_parse_source_imports(entries: list[tuple[str, str]]) -> dict[str, list[str]] | None:
+    """Parse Lean import headers from in-memory sources via `Lean.Elab.parseImports`."""
+    if not entries or not _ensure_lean_metadata_tools():
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        payload_path = Path(tmp) / "source_imports_req.json"
+        payload_path.write_text(
+            json.dumps([{"label": label, "source": src} for label, src in entries], ensure_ascii=False),
+            encoding="utf-8",
+            newline="\n",
+        )
+        driver = (
+            "import CnLawNormVerify.Inventory\n"
+            "open Lean Elab Command\n"
+            f"run_cmd CnLawAudit.collectSourceImportsFile {json.dumps(payload_path.as_posix())}\n"
         )
         proc = subprocess.run(
             ["lake", "env", "lean", "--stdin"],
@@ -346,6 +405,46 @@ def _lean_parse_source_attributes(entries: list[tuple[str, str]]) -> dict[str, l
     }
 
 
+def _lean_parse_source_summaries(entries: list[tuple[str, str]]) -> dict[str, dict | None] | None:
+    """Parse Lean attributes and theorem/non-theorem declaration summary via Lean's parser."""
+    if not entries or not _ensure_lean_metadata_tools():
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        payload_path = Path(tmp) / "summary_req.json"
+        payload_path.write_text(
+            json.dumps([{"label": label, "source": src} for label, src in entries], ensure_ascii=False),
+            encoding="utf-8",
+            newline="\n",
+        )
+        driver = (
+            "import CnLaw.Kernel.LegalModel.Attributes\n"
+            "import CnLawNormVerify.Inventory\n"
+            "open Lean Elab Command\n"
+            f"run_cmd CnLawAudit.collectSourceSummaryFile {json.dumps(payload_path.as_posix())}\n"
+        )
+        proc = subprocess.run(
+            ["lake", "env", "lean", "--stdin"],
+            cwd=ROOT,
+            input=driver,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+    if proc.returncode != 0:
+        return None
+    try:
+        parsed = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    return {
+        k: (v if isinstance(v, dict) else None)
+        for k, v in parsed.items()
+    }
+
+
 def _sources_with_architecture_tags(entries: list[tuple[str, str]]) -> set[str]:
     """Return labels whose Lean source carries any Semantics architecture attribute."""
     if not entries:
@@ -364,8 +463,63 @@ def _sources_with_architecture_tags(entries: list[tuple[str, str]]) -> set[str]:
     return tagged
 
 
+def _sources_requiring_reverse_conformance(entries: list[tuple[str, str]]) -> set[str]:
+    """Return labels that either carry Semantics architecture tags or are proof-only modules."""
+    if not entries:
+        return set()
+    lean_summaries = _lean_parse_source_summaries(entries)
+    selected: set[str] = set()
+    for label, src in entries:
+        summary = lean_summaries.get(label) if lean_summaries is not None else None
+        if isinstance(summary, dict):
+            attrs = summary.get("attrs", [])
+            has_tag = isinstance(attrs, list) and any(str(a) in ARCHITECTURE_TAGS for a in attrs)
+            proof_only = bool(summary.get("has_theorem")) and not bool(summary.get("has_non_theorem_decl"))
+            if has_tag or proof_only:
+                selected.add(label)
+        else:
+            cleaned = strip_lean_comments_and_strings(src)
+            if _python_has_architecture_tags(cleaned) or _python_is_proof_only_module(cleaned):
+                selected.add(label)
+    return selected
+
+
+def _git_batch_read_blobs(blob_shas: list[str], root: Path = ROOT) -> dict[str, str]:
+    """Read multiple Git blobs in a single `git cat-file --batch` invocation."""
+    if not blob_shas:
+        return {}
+    unique_shas = list(dict.fromkeys(blob_shas))
+    contents: dict[str, str] = {}
+    with subprocess.Popen(
+        ["git", "cat-file", "--batch"],
+        cwd=root,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    ) as proc:
+        assert proc.stdin is not None and proc.stdout is not None and proc.stderr is not None
+        proc.stdin.write(("\n".join(unique_shas) + "\n").encode("ascii"))
+        proc.stdin.close()
+        for sha in unique_shas:
+            header = proc.stdout.readline()
+            if not header:
+                break
+            parts = header.decode("ascii").strip().split()
+            if len(parts) < 3 or parts[1] != "blob":
+                continue
+            size = int(parts[2])
+            raw = proc.stdout.read(size)
+            proc.stdout.read(1)  # trailing LF
+            contents[sha] = raw.decode("utf-8", errors="replace")
+        stderr_out = proc.stderr.read().decode("utf-8", errors="replace")
+        rc = proc.wait()
+    if rc != 0:
+        raise RuntimeError(f"git cat-file --batch failed ({rc}): {stderr_out}")
+    return contents
+
+
 def _semantics_reverse_imports(root: Path = ROOT) -> tuple[dict[str, set[str]], dict[str, Path]]:
-    """Build reverse-import edges among CnLaw/Semantics modules using Lean's header parser."""
+    """Build reverse-import edges among CnLaw/Semantics modules on disk using Lean's header parser."""
     semantics_dir = root / "CnLaw" / "Semantics"
     if not semantics_dir.is_dir():
         return {}, {}
@@ -394,14 +548,53 @@ def _semantics_reverse_imports(root: Path = ROOT) -> tuple[dict[str, set[str]], 
     return reverse_imports, mod_to_path
 
 
-def transitive_tagged_reverse_dependents(seed_modules: list[str], root: Path = ROOT) -> list[str]:
-    """Find architecture-tagged Semantics modules that transitively import any seed module."""
-    if not seed_modules:
-        return []
-    reverse_imports, mod_to_path = _semantics_reverse_imports(root)
-    visited = set(seed_modules)
-    queue = list(seed_modules)
-    reachable: list[str] = []
+def _semantics_reverse_imports_at_ref(ref: str, root: Path = ROOT) -> dict[str, set[str]]:
+    """Build reverse-import edges among CnLaw/Semantics modules as committed at `ref`."""
+    proc = subprocess.run(
+        ["git", "ls-tree", "-r", "-z", ref, "--", "CnLaw/Semantics"],
+        cwd=root,
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return {}
+    mod_to_blob: dict[str, str] = {}
+    for entry in proc.stdout.split(b"\x00"):
+        if not entry:
+            continue
+        meta, sep, path_bytes = entry.partition(b"\t")
+        if not sep:
+            continue
+        parts = meta.decode("ascii").split()
+        if len(parts) != 3 or parts[1] != "blob":
+            continue
+        rel = path_bytes.decode("utf-8")
+        if not rel.endswith(".lean"):
+            continue
+        mod = rel[:-5].replace("/", ".")
+        mod_to_blob[mod] = parts[2]
+    if not mod_to_blob:
+        return {}
+    blob_texts = _git_batch_read_blobs(list(mod_to_blob.values()), root=root)
+    entries = [(mod, blob_texts.get(blob, "")) for mod, blob in sorted(mod_to_blob.items())]
+    known_modules = set(mod_to_blob)
+    lean_imports = _lean_parse_source_imports(entries)
+    reverse_imports: dict[str, set[str]] = {}
+    for mod, src in entries:
+        if lean_imports is not None and mod in lean_imports:
+            imported_mods = lean_imports[mod]
+        else:
+            imported_mods = _python_parse_imports(strip_lean_comments_and_strings(src))
+        for imported in imported_mods:
+            if imported in known_modules:
+                reverse_imports.setdefault(imported, set()).add(mod)
+    return reverse_imports
+
+
+def _walk_reverse_dependents(seeds: set[str], reverse_imports: dict[str, set[str]]) -> set[str]:
+    visited = set(seeds)
+    queue = list(seeds)
+    reached: set[str] = set()
     while queue:
         current = queue.pop()
         for importer in reverse_imports.get(current, ()):
@@ -409,11 +602,36 @@ def transitive_tagged_reverse_dependents(seed_modules: list[str], root: Path = R
                 continue
             visited.add(importer)
             queue.append(importer)
-            reachable.append(importer)
+            reached.add(importer)
+    return reached
+
+
+def transitive_tagged_reverse_dependents(
+    seed_modules: list[str],
+    root: Path = ROOT,
+    *,
+    base: str | None = None,
+) -> list[str]:
+    """Find architecture-tagged or proof-only Semantics modules that transitively import any seed.
+
+    When `base` is provided, traces reverse dependencies in BOTH the baseline Git tree and the
+    current tree so renames/moves/deletions of underlying modules still reach surviving upstream
+    modules.
+    """
+    if not seed_modules:
+        return []
+    reverse_head, mod_to_path = _semantics_reverse_imports(root)
+    seed_set = set(seed_modules)
+    reached_base: set[str] = set()
+    if base is not None:
+        reverse_base = _semantics_reverse_imports_at_ref(base, root=root)
+        reached_base = _walk_reverse_dependents(seed_set, reverse_base)
+    reached_head = _walk_reverse_dependents(seed_set | reached_base, reverse_head)
+    reachable = sorted(((reached_base | reached_head) - seed_set) & set(mod_to_path))
     if not reachable:
         return []
-    entries = [(mod, mod_to_path[mod].read_text(encoding="utf-8")) for mod in sorted(reachable)]
-    return sorted(_sources_with_architecture_tags(entries))
+    entries = [(mod, mod_to_path[mod].read_text(encoding="utf-8")) for mod in reachable]
+    return sorted(_sources_requiring_reverse_conformance(entries))
 
 
 def _tagged_modules_at_ref(ref: str, modules: list[str], root: Path = ROOT) -> list[str]:
@@ -433,19 +651,29 @@ def _tagged_modules_at_ref(ref: str, modules: list[str], root: Path = ROOT) -> l
 
 
 def changed_modules(base, root=ROOT, head="HEAD", *, include_reverse_deps: bool = True):
+    # Direct modules: added, copied, modified, renamed-to, or type-changed modules existing in `head`.
     output = subprocess.check_output(
         ["git", "diff", "--name-only", "-z", "--diff-filter=ACMRT", base, head, "--", "CnLaw/Semantics"],
         cwd=root,
     )
     direct = sorted({p[:-5].replace("/", ".") for p in output.decode().split("\0") if p.endswith(".lean")})
-    if not include_reverse_deps or not direct:
+    if not include_reverse_deps:
+        return direct
+    # Preserve pre-rename and deleted paths via `--no-renames` + `D` so renaming/deleting a
+    # baseline-tagged module still traces its surviving upstream consumers.
+    all_output = subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", "-z", "--diff-filter=ACDMRT", base, head, "--", "CnLaw/Semantics"],
+        cwd=root,
+    )
+    all_changed = sorted({p[:-5].replace("/", ".") for p in all_output.decode().split("\0") if p.endswith(".lean")})
+    if not all_changed:
         return direct
     # Only modules that already carried architecture tags at `base` can cause a
     # transitive conformance breakage in untouched upper modules while passing on
-    # their own (e.g. removing/reclassifying a bound @[legal_model]). Migrating a
-    # previously untagged legacy shared module must not fail on untouched debt.
-    tagged_base_seeds = _tagged_modules_at_ref(base, direct, root=root)
-    extra = transitive_tagged_reverse_dependents(tagged_base_seeds, root=root)
+    # their own (e.g. removing/reclassifying/renaming a bound @[legal_model]).
+    # Migrating a previously untagged legacy shared module must not fail on untouched debt.
+    tagged_base_seeds = _tagged_modules_at_ref(base, all_changed, root=root)
+    extra = transitive_tagged_reverse_dependents(tagged_base_seeds, root=root, base=base)
     return sorted(set(direct) | set(extra))
 
 
@@ -552,6 +780,99 @@ def module_build_batches(imports, platform=None):
     return batches
 
 
+def filter_new_reverse_dep_errors(head_errors: list[str], baseline_errors: list[str]) -> list[str]:
+    """Return error lines newly introduced in untouched reverse-dependent modules vs baseline."""
+    remaining = Counter(baseline_errors)
+    new_errors: list[str] = []
+    for err in head_errors:
+        if remaining[err] > 0:
+            remaining[err] -= 1
+        else:
+            new_errors.append(err)
+    return new_errors
+
+
+def _extract_error_lines(stdout: str) -> list[str]:
+    return [line for line in stdout.splitlines() if line.startswith("ERROR ")]
+
+
+def _extract_failing_modules(stdout: str) -> list[str]:
+    failing: list[str] = []
+    for line in stdout.splitlines():
+        m = re.match(r"^ARCHITECTURE REVIEW ([A-Za-z0-9_.]+): (\d+) issue\(s\)$", line)
+        if m and int(m.group(2)) > 0:
+            failing.append(m.group(1))
+    return failing
+
+
+def _baseline_errors_for_modules(
+    base: str,
+    modules: list[str],
+    *,
+    new_gate_advisory: bool = False,
+    root: Path = ROOT,
+) -> list[str]:
+    """Run advisory `auditSemantics` on `modules` in an isolated checkout of `base`."""
+    if not modules:
+        return []
+    with tempfile.TemporaryDirectory(prefix="cnlaw-conf-base-") as tmp:
+        tmp_path = Path(tmp)
+        tar_path = tmp_path / "base.tar"
+        work_dir = tmp_path / "work"
+        work_dir.mkdir()
+        subprocess.run(
+            ["git", "archive", "--format=tar", f"--output={tar_path}", base],
+            cwd=root,
+            check=True,
+        )
+        with tarfile.open(tar_path, "r:") as tf:
+            try:
+                tf.extractall(work_dir, filter="data")
+            except TypeError:
+                tf.extractall(work_dir)
+        tar_path.unlink(missing_ok=True)
+        existing = [
+            m for m in modules
+            if (work_dir / (m.replace(".", "/") + ".lean")).is_file()
+        ]
+        if not existing:
+            return []
+        owners = edition_owner_candidates(work_dir)
+        org_owners = organization_owner_candidates(work_dir)
+        structural_imports, structures, complete_sources = structural_snapshot_inputs(work_dir)
+        imports = sorted(set(existing) | owners | org_owners | set(structural_imports))
+        env = os.environ.copy()
+        for var in ("LEAN_PATH", "LEAN_SRC_PATH", "PYTHONPATH"):
+            env.pop(var, None)
+        for batch in module_build_batches(imports):
+            subprocess.run(
+                ["lake", "build", "CnLawNormVerify.Conformance", *batch],
+                cwd=work_dir,
+                env=env,
+                check=True,
+            )
+        driver = tmp_path / "AuditBase.lean"
+        driver.write_text(
+            "".join(f"import {m}\n" for m in imports)
+            + "import CnLawNormVerify.Conformance\n"
+            + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in existing) + "]"
+            + ' "." true false ' + structures + " " + complete_sources
+            + (" true" if new_gate_advisory else "") + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        proc = subprocess.run(
+            ["lake", "env", "lean", str(driver)],
+            cwd=work_dir,
+            env=env,
+            check=True,
+            stdout=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+        )
+        return _extract_error_lines(proc.stdout)
+
+
 def main(argv: list[str] | None = None):
     parser = argparse.ArgumentParser(__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -588,6 +909,8 @@ def main(argv: list[str] | None = None):
     advisory_transition = False
     expires_on = None
     pr_number = None
+    direct_modules: list[str] = []
+    reverse_dep_modules: list[str] = []
     if args.inventory:
         modules = sorted(".".join(p.relative_to(ROOT).with_suffix("").parts)
                          for p in (ROOT / "CnLaw/Semantics").rglob("*.lean"))
@@ -598,7 +921,9 @@ def main(argv: list[str] | None = None):
                 "New or rewritten Lean is not allowed in scripts; move it to its owning "
                 "Lean library or reviewed test module:\n" + "\n".join(violations)
             )
-        modules = changed_modules(args.base)
+        direct_modules = changed_modules(args.base, include_reverse_deps=False)
+        modules = changed_modules(args.base, include_reverse_deps=True)
+        reverse_dep_modules = sorted(set(modules) - set(direct_modules))
         pr_number = detect_pr_number(args.pr_number)
         advisory_transition, expires_on = is_grandfathered_pr(
             pr_number, manifest_path=args.transition_manifest
@@ -623,16 +948,74 @@ def main(argv: list[str] | None = None):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *batch],
                        cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
-        driver = Path(tmp) / "Audit.lean"
-        driver.write_text("".join(f"import {m}\n" for m in imports)
-                          + "import CnLawNormVerify.Conformance\n"
-                          + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
-                          + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else ' "." false false')
-                          + ' ' + structures + ' ' + complete_sources + (" true" if new_gate_advisory else "") + "\n",
-                          encoding="utf-8")
-        if advisory_transition:
+        if advisory_transition or args.inventory or not reverse_dep_modules:
+            driver = Path(tmp) / "Audit.lean"
+            driver.write_text("".join(f"import {m}\n" for m in imports)
+                              + "import CnLawNormVerify.Conformance\n"
+                              + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
+                              + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else ' "." false false')
+                              + ' ' + structures + ' ' + complete_sources + (" true" if new_gate_advisory else "") + "\n",
+                              encoding="utf-8")
+            if advisory_transition:
+                proc = subprocess.run(
+                    ["lake", "env", "lean", str(driver)],
+                    cwd=ROOT,
+                    check=False,
+                    stdout=subprocess.PIPE,
+                    text=True,
+                    encoding="utf-8",
+                )
+                sys.stdout.write(proc.stdout)
+                if proc.returncode:
+                    raise subprocess.CalledProcessError(proc.returncode, proc.args, output=proc.stdout)
+                error_count = sum(1 for line in proc.stdout.splitlines() if line.startswith("ERROR "))
+                if error_count:
+                    warning = (
+                        f"Pre-#1864 grandfathered PR #{pr_number}: {error_count} Semantics conformance "
+                        f"diagnostic(s) recorded as migration debt under bounded transition window "
+                        f"(expires {expires_on})."
+                    )
+                    print(f"::warning::{warning}")
+                    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+                    if summary_path:
+                        with open(summary_path, "a", encoding="utf-8") as fh:
+                            fh.write(
+                                f"\n### Semantics 架构过渡期提示（PR #{pr_number}）\n"
+                                f"- 过渡窗口截止日期：`{expires_on}`（到期自动恢复严格门禁）\n"
+                                f"- 本次记录存量迁移诊断：**{error_count}** 项（详见步骤日志）\n"
+                            )
+                else:
+                    print(
+                        f"Pre-#1864 grandfathered PR #{pr_number} passed strict Semantics conformance "
+                        f"with 0 structural issues."
+                    )
+            else:
+                subprocess.run(["lake", "env", "lean", str(driver)], cwd=ROOT, check=True)
+        else:
+            # 1) Directly changed modules are always strictly enforced.
+            if direct_modules:
+                direct_driver = Path(tmp) / "AuditDirect.lean"
+                direct_driver.write_text(
+                    "".join(f"import {m}\n" for m in imports)
+                    + "import CnLawNormVerify.Conformance\n"
+                    + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in direct_modules) + "]"
+                    + ' "." false false ' + structures + " " + complete_sources
+                    + (" true" if new_gate_advisory else "") + "\n",
+                    encoding="utf-8",
+                )
+                subprocess.run(["lake", "env", "lean", str(direct_driver)], cwd=ROOT, check=True)
+            # 2) Untouched reverse-dependent modules (tagged or proof-only) block on NEW regressions vs base.
+            rev_driver = Path(tmp) / "AuditReverseDeps.lean"
+            rev_driver.write_text(
+                "".join(f"import {m}\n" for m in imports)
+                + "import CnLawNormVerify.Conformance\n"
+                + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in reverse_dep_modules) + "]"
+                + ' "." true false ' + structures + " " + complete_sources
+                + (" true" if new_gate_advisory else "") + "\n",
+                encoding="utf-8",
+            )
             proc = subprocess.run(
-                ["lake", "env", "lean", str(driver)],
+                ["lake", "env", "lean", str(rev_driver)],
                 cwd=ROOT,
                 check=False,
                 stdout=subprocess.PIPE,
@@ -642,29 +1025,23 @@ def main(argv: list[str] | None = None):
             sys.stdout.write(proc.stdout)
             if proc.returncode:
                 raise subprocess.CalledProcessError(proc.returncode, proc.args, output=proc.stdout)
-            error_count = sum(1 for line in proc.stdout.splitlines() if line.startswith("ERROR "))
-            if error_count:
-                warning = (
-                    f"Pre-#1864 grandfathered PR #{pr_number}: {error_count} Semantics conformance "
-                    f"diagnostic(s) recorded as migration debt under bounded transition window "
-                    f"(expires {expires_on})."
+            head_errors = _extract_error_lines(proc.stdout)
+            if head_errors:
+                failing_mods = _extract_failing_modules(proc.stdout) or reverse_dep_modules
+                baseline_errors = _baseline_errors_for_modules(
+                    args.base, failing_mods, new_gate_advisory=new_gate_advisory, root=ROOT
                 )
-                print(f"::warning::{warning}")
-                summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-                if summary_path:
-                    with open(summary_path, "a", encoding="utf-8") as fh:
-                        fh.write(
-                            f"\n### Semantics 架构过渡期提示（PR #{pr_number}）\n"
-                            f"- 过渡窗口截止日期：`{expires_on}`（到期自动恢复严格门禁）\n"
-                            f"- 本次记录存量迁移诊断：**{error_count}** 项（详见步骤日志）\n"
-                        )
-            else:
+                new_errors = filter_new_reverse_dep_errors(head_errors, baseline_errors)
+                if new_errors:
+                    raise SystemExit(
+                        "Transitive conformance regression(s) introduced in untouched reverse-dependent "
+                        f"Semantics modules ({len(new_errors)} new vs {args.base}):\n  "
+                        + "\n  ".join(new_errors)
+                    )
                 print(
-                    f"Pre-#1864 grandfathered PR #{pr_number} passed strict Semantics conformance "
-                    f"with 0 structural issues."
+                    f"ADVISORY: {len(head_errors)} diagnostic(s) in untouched reverse-dependent module(s) "
+                    f"were already pre-existing at {args.base}; 0 new regressions."
                 )
-        else:
-            subprocess.run(["lake", "env", "lean", str(driver)], cwd=ROOT, check=True)
     return 0
 
 

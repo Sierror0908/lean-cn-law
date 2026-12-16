@@ -85,12 +85,16 @@ class CompiledDeclarations(unittest.TestCase):
         window = ns + "inArt82DoubleWageWindow"
         baseline = self.collect(source, root)
         self.assertIn(window, baseline[root]["deps"])
-        premise = source.replace(name + " (hireMonth : Nat) :", name +
+        old_sig = name + " (hireMonth : Nat) :"
+        self.assertEqual(source.count(old_sig), 1, f"Expected exactly 1 occurrence of {old_sig!r} in Social.lean")
+        premise = source.replace(old_sig, name +
                                  " (hireMonth : Nat) (_h : hireMonth < 2007 * 12 + 1) :")
         changed = self.collect(premise, root)
         self.assertNotEqual(baseline[root]["type"], changed[root]["type"])
         self.assertEqual(review_impact.declaration_changes(baseline, changed)[1][root], [root])
-        changed = self.collect(source.replace("hireMonth + 1 ≤ m", "hireMonth + 1 < m"), root)
+        old_window = "hireMonth + 1 ≤ m"
+        self.assertEqual(source.count(old_window), 1, f"Expected exactly 1 occurrence of {old_window!r} in Social.lean")
+        changed = self.collect(source.replace(old_window, "hireMonth + 1 < m"), root)
         self.assertEqual(baseline[root], changed[root])
         self.assertNotEqual(baseline[window]["value"], changed[window]["value"])
         self.assertEqual(review_impact.declaration_changes(baseline, changed)[1][root], [root, window])

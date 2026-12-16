@@ -37,17 +37,24 @@ private partial def checkRecDepthCommand (path : System.FilePath) (fileMap : Fil
     return depth - 1
   | _ => return depth
 
-/-- Parse commands and check that none overrides the module's recursion limit. -/
-private def parseCheckedFile (env : Environment) (path : System.FilePath) :
-    IO (String × Array Syntax) := do
+/-- Parse commands, module-system header flag, and check that none overrides the recursion limit. -/
+private def parseCheckedFileWithModuleFlag (env : Environment) (path : System.FilePath) :
+    IO (String × Bool × Array Syntax) := do
   -- Match the source positions used by compiled declarations.
   let source := (← IO.FS.readFile path).replace "\r\n" "\n"
   let parsed ← Parser.testParseModule env path.toString source
+  let isModule := !parsed[0][0].isNone
   let commands := parsed[1].getArgs
   let fileMap := source.toFileMap
   let mut depth := 0
   for cmd in commands do
     depth ← checkRecDepthCommand path fileMap depth cmd
+  return (source, isModule, commands)
+
+/-- Parse commands and check that none overrides the module's recursion limit. -/
+private def parseCheckedFile (env : Environment) (path : System.FilePath) :
+    IO (String × Array Syntax) := do
+  let (source, _, commands) ← parseCheckedFileWithModuleFlag env path
   return (source, commands)
 
 /-- The supported command subset contains no user-defined command elaborators. -/
@@ -202,31 +209,72 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
 private def allowedKernelAxioms : Array Name :=
   #[``propext, ``Classical.choice, ``Quot.sound]
 
-/-- Extract byte spans of explicit non-private `theorem` declarations from a parsed command. -/
-private partial def explicitPublicTheoremSpans (cmd : Syntax) : Array (Nat × Nat) :=
+private def declVisibilityKind (cmd : Syntax) : Option SyntaxNodeKind :=
+  let vis := cmd[0][2]
+  if vis.isNone then none else some vis[0].getKind
+
+private def isExplicitPublicTheorem (cmd : Syntax) (isModule : Bool) (inPublicSection : Bool) : Bool :=
+  match declVisibilityKind cmd with
+  | some k =>
+      if k == ``Parser.Command.private then false
+      else if k == ``Parser.Command.public then true
+      else !isModule || inPublicSection
+  | none => !isModule || inPublicSection
+
+/-- Extract byte spans of explicit public `theorem` declarations from a parsed command,
+    respecting Lean 4 `module` implicit-private visibility and `public section` scopes. -/
+private partial def explicitPublicTheoremSpans (cmd : Syntax) (isModule : Bool)
+    (inPublicSection : Bool) : Array (Nat × Nat) :=
   let kind := cmd.getKind
   if kind == ``Parser.Command.declaration then
     let decl := cmd[1]
     if decl.isOfKind ``Parser.Command.theorem then
-      if cmd[0][2][0].isOfKind ``Parser.Command.private then #[]
+      if !isExplicitPublicTheorem cmd isModule inPublicSection then #[]
       else
         match decl[1][0].getRange? with
         | some span => #[(span.start.byteIdx, span.stop.byteIdx)]
         | none => #[]
     else #[]
   else if kind == ``Parser.Command.mutual then
-    cmd[1].getArgs.foldl (fun acc child => acc ++ explicitPublicTheoremSpans child) #[]
+    cmd[1].getArgs.foldl (fun acc child => acc ++ explicitPublicTheoremSpans child isModule inPublicSection) #[]
   else if kind == ``Parser.Command.in then
-    explicitPublicTheoremSpans cmd[0] ++ explicitPublicTheoremSpans cmd[2]
+    explicitPublicTheoremSpans cmd[0] isModule inPublicSection ++
+      explicitPublicTheoremSpans cmd[2] isModule inPublicSection
   else #[]
+
+/-- Walk top-level commands while tracking `public section` / `section` / `namespace` / `end` scopes. -/
+private def collectExplicitPublicTheoremSpans (commands : Array Syntax) (isModule : Bool) :
+    Array (Nat × Nat) := Id.run do
+  let mut spans : Array (Nat × Nat) := #[]
+  let mut publicStack : Array Bool := #[]
+  for cmd in commands do
+    let inPublic := publicStack.back?.getD false
+    match cmd.getKind with
+    | ``Parser.Command.section =>
+        let isPubSec := !cmd[0][1].isNone
+        let count := max 1 cmd[2][0].getId.getNumParts
+        for _ in [:count] do
+          publicStack := publicStack.push (inPublic || isPubSec)
+    | ``Parser.Command.namespace =>
+        let count := max 1 cmd[1].getId.getNumParts
+        for _ in [:count] do
+          publicStack := publicStack.push inPublic
+    | ``Parser.Command.end =>
+        let count := max 1 cmd[1][0].getId.getNumParts
+        for _ in [:count] do
+          if !publicStack.isEmpty then
+            publicStack := publicStack.pop
+    | _ =>
+        spans := spans ++ explicitPublicTheoremSpans cmd isModule inPublic
+  return spans
 
 /-- Emit JSON inventory of explicit public theorems across arbitrary compiled modules
     (used for the independent verification layer such as `CnLawNormVerify` and advisory
     `CnLaw.Generated.*.NormVerify` modules, without coupling them to `CnLaw/AxiomAudit.lean`).
     Fails closed if any target module is missing from imports, fails to parse, declares
     a custom `axiom`, omits an explicit source theorem, or has ANY theorem constant
-    (including private, `_private.*`, projection, or range-less generated theorems)
-    depending on an axiom outside `{propext, Classical.choice, Quot.sound}`. -/
+    (including private, implicitly-private `module`, `_private.*`, projection, or range-less
+    generated theorems) depending on an axiom outside `{propext, Classical.choice, Quot.sound}`. -/
 def collectModuleTheorems (root : System.FilePath) (modules : Array Name) : CommandElabM Unit := do
   let env ← getEnv
   let mut sources : Std.HashMap Name String := {}
@@ -235,12 +283,9 @@ def collectModuleTheorems (root : System.FilePath) (modules : Array Name) : Comm
     unless env.header.moduleNames.contains mod do
       throwError "Target module was not imported for theorem inventory: {mod}"
     let path := (mod.components.foldl (fun path part => path / part.getString!) root).addExtension "lean"
-    let (source, commands) ← liftIO <| parseCheckedFile env path
+    let (source, isModule, commands) ← liftIO <| parseCheckedFileWithModuleFlag env path
     sources := sources.insert mod source
-    let mut spans := #[]
-    for cmd in commands do
-      spans := spans ++ explicitPublicTheoremSpans cmd
-    expectedSpans := expectedSpans.insert mod spans
+    expectedSpans := expectedSpans.insert mod (collectExplicitPublicTheoremSpans commands isModule)
 
   let mut entries : Array (Name × Name) := #[]
   let mut coveredSpans : Std.HashMap Name (Array (Nat × Nat)) := {}
@@ -380,6 +425,97 @@ def collectSourceAttributesFile (reqPath : System.FilePath) : CommandElabM Unit 
           unless uniq.contains attr do
             uniq := uniq.push attr
         rows := (label, toJson uniq) :: rows
+    | none =>
+        rows := (label, Json.null) :: rows
+  liftIO <| IO.println (Json.mkObj rows.reverse).compress
+
+/-- Parse Lean import headers from an in-memory JSON request file
+    `[{"label": "...", "source": "..."}, ...]` using `Lean.Elab.parseImports`. -/
+def collectSourceImportsFile (reqPath : System.FilePath) : CommandElabM Unit := do
+  let raw ← liftIO <| IO.FS.readFile reqPath
+  let payload ← match Json.parse raw with
+    | .ok j => pure j
+    | .error err => throwError "Invalid JSON request for collectSourceImportsFile: {err}"
+  let entries ← match payload.getArr? with
+    | .ok arr => pure arr
+    | .error err => throwError "Expected JSON array for collectSourceImportsFile: {err}"
+  let mut rows : List (String × Json) := []
+  for entry in entries do
+    let label ← match entry.getObjValAs? String "label" with
+      | .ok s => pure s
+      | .error err => throwError "Missing 'label' in collectSourceImportsFile entry: {err}"
+    let rawSource ← match entry.getObjValAs? String "source" with
+      | .ok s => pure s
+      | .error err => throwError "Missing 'source' in collectSourceImportsFile entry: {err}"
+    let source := rawSource.replace "\r\n" "\n"
+    let (imps, _, _) ← liftIO <| Lean.Elab.parseImports source (some label)
+    let mods := imps.map fun (imp : Import) => imp.module.toString
+    rows := (label, toJson mods) :: rows
+  liftIO <| IO.println (Json.mkObj rows.reverse).compress
+
+private partial def collectDeclKinds (cmd : Syntax) : (Bool × Bool) :=
+  let kind := cmd.getKind
+  if kind == ``Parser.Command.declaration then
+    let dk := cmd[1].getKind
+    if dk == ``Parser.Command.theorem then (true, false)
+    else if #[``Parser.Command.definition, ``Parser.Command.abbrev, ``Parser.Command.opaque,
+        ``Parser.Command.instance, ``Parser.Command.inductive, ``Parser.Command.classInductive,
+        ``Parser.Command.structure].contains dk then (false, true)
+    else (false, false)
+  else if kind == ``Parser.Command.mutual then
+    cmd[1].getArgs.foldl (fun (ht, hd) child =>
+      let (ct, cd) := collectDeclKinds child
+      (ht || ct, hd || cd)) (false, false)
+  else if kind == ``Parser.Command.in then
+    let (t1, d1) := collectDeclKinds cmd[0]
+    let (t2, d2) := collectDeclKinds cmd[2]
+    (t1 || t2, d1 || d2)
+  else (false, false)
+
+/-- Parse Lean attribute names AND declaration summary (whether the module declares theorems
+    and/or non-theorem authored declarations) from `[{"label": "...", "source": "..."}, ...]`.
+    Emits `null` for entries that fail standalone parsing so callers can apply a safe fallback. -/
+def collectSourceSummaryFile (reqPath : System.FilePath) : CommandElabM Unit := do
+  let env ← getEnv
+  let raw ← liftIO <| IO.FS.readFile reqPath
+  let payload ← match Json.parse raw with
+    | .ok j => pure j
+    | .error err => throwError "Invalid JSON request for collectSourceSummaryFile: {err}"
+  let entries ← match payload.getArr? with
+    | .ok arr => pure arr
+    | .error err => throwError "Expected JSON array for collectSourceSummaryFile: {err}"
+  let mut rows : List (String × Json) := []
+  for entry in entries do
+    let label ← match entry.getObjValAs? String "label" with
+      | .ok s => pure s
+      | .error err => throwError "Missing 'label' in collectSourceSummaryFile entry: {err}"
+    let rawSource ← match entry.getObjValAs? String "source" with
+      | .ok s => pure s
+      | .error err => throwError "Missing 'source' in collectSourceSummaryFile entry: {err}"
+    let source := rawSource.replace "\r\n" "\n"
+    let parsedOpt ← liftIO <|
+      try
+        let stx ← Parser.testParseModule env label source
+        pure (some stx)
+      catch _ =>
+        pure none
+    match parsedOpt with
+    | some parsed =>
+        let mut uniq : Array String := #[]
+        for attr in collectAttrNames parsed do
+          unless uniq.contains attr do
+            uniq := uniq.push attr
+        let mut hasTheorem := false
+        let mut hasNonTheoremDecl := false
+        for cmd in parsed[1].getArgs do
+          let (ht, hd) := collectDeclKinds cmd
+          hasTheorem := hasTheorem || ht
+          hasNonTheoremDecl := hasNonTheoremDecl || hd
+        rows := (label, Json.mkObj [
+          ("attrs", toJson uniq),
+          ("has_theorem", toJson hasTheorem),
+          ("has_non_theorem_decl", toJson hasNonTheoremDecl)
+        ]) :: rows
     | none =>
         rows := (label, Json.null) :: rows
   liftIO <| IO.println (Json.mkObj rows.reverse).compress

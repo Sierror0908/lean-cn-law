@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+from contextlib import contextmanager
 from dataclasses import dataclass
 import fnmatch
 import json
@@ -30,7 +31,9 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
+from typing import Iterator
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -79,6 +82,8 @@ EXPLICIT_E2E_TESTS: dict[str, dict[str, object]] = {
             "CnLawNormVerify/Comparison.lean",
             "CnLawNormVerify.lean",
             "CnLaw/Generated/CivilCommercial/NormVerify.lean",
+            "lean-toolchain",
+            "lakefile.toml",
             "scripts/tests/norm_verify_lookup_e2e.py",
         ),
         "reason": "Opt-in Lean lookup E2E that builds CnLawNormVerify.Pairing and national civil-code norm data (#1792).",
@@ -87,8 +92,12 @@ EXPLICIT_E2E_TESTS: dict[str, dict[str, object]] = {
         "command": ("scripts/tests/review_declarations_e2e.py",),
         "trigger_globs": (
             "CnLawNormVerify/ReviewDeclarations.lean",
+            "CnLaw/Findings/NationalAudit/Social.lean",
+            "lean-toolchain",
             "scripts/review_declarations.py",
             "scripts/review_impact.py",
+            "scripts/verify.py",
+            "scripts/verification/verify.py",
             "scripts/tests/review_declarations_e2e.py",
         ),
         "reason": "Opt-in Lean declaration-tracking E2E that compiles isolated temporary Lean workspaces (#1793).",
@@ -200,7 +209,7 @@ def _independent_layer_for_blob(blob_sha: str, root: Path = ROOT) -> str:
 
 
 def _python_test_blob_has_unittest_cases(source: str, rel_path: str) -> bool:
-    """Return True if a Python test blob defines a unittest TestCase class with test* methods or load_tests."""
+    """Return True if a Python test blob defines TestCase test*/runTest methods or load_tests."""
     try:
         tree = ast.parse(source, filename=rel_path)
     except SyntaxError:
@@ -208,7 +217,9 @@ def _python_test_blob_has_unittest_cases(source: str, rel_path: str) -> bool:
     for node in ast.walk(tree):
         if isinstance(node, ast.ClassDef):
             for item in node.body:
-                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and item.name.startswith("test"):
+                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and (
+                    item.name.startswith("test") or item.name == "runTest"
+                ):
                     return True
         elif isinstance(node, ast.FunctionDef) and node.name == "load_tests":
             return True
@@ -307,7 +318,11 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
     )
 
 
-def assert_all_classified(plan: CoveragePlan) -> None:
+def assert_all_classified(
+    plan: CoveragePlan,
+    *,
+    allow_zero_case_for_live_discovery: bool = False,
+) -> None:
     issues: list[str] = []
     if plan.misplaced_advisory:
         issues.append(
@@ -318,7 +333,7 @@ def assert_all_classified(plan: CoveragePlan) -> None:
         issues.append("Unclassified .lean files:\n  " + "\n  ".join(plan.unclassified_lean))
     if plan.unclassified_tests:
         issues.append("Unclassified scripts/tests/*.py files:\n  " + "\n  ".join(plan.unclassified_tests))
-    if plan.zero_case_tests:
+    if plan.zero_case_tests and not allow_zero_case_for_live_discovery:
         issues.append(
             "Default test files with 0 discoverable unittest TestCase methods "
             "(not executed by run_regressions.py):\n  " + "\n  ".join(plan.zero_case_tests)
@@ -330,36 +345,167 @@ def assert_all_classified(plan: CoveragePlan) -> None:
         raise RuntimeError("\n".join(issues))
 
 
-def verify_default_unit_test_discovery(plan: CoveragePlan, root: Path = ROOT) -> dict[str, int]:
-    """Compare fixed-tree default unit test files against actual unittest discovery (run_regressions.py)."""
-    assert_all_classified(plan)
-    assert_worktree_matches_blobs(plan.default_unit_tests, root=root)
+def _sanitized_subprocess_env() -> dict[str, str]:
+    """Return an environment stripped of external Python/Lean search path overrides."""
+    env = os.environ.copy()
+    for var in ("PYTHONPATH", "LEAN_PATH", "LEAN_SRC_PATH"):
+        env.pop(var, None)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    return env
+
+
+def _worktree_dirtiness(
+    commit_sha: str,
+    root: Path = ROOT,
+    *,
+    ignore_paths: set[Path] | None = None,
+) -> list[str]:
+    """Return reasons why `root` does not cleanly match `commit_sha` on disk."""
+    ignored = {p.resolve() for p in (ignore_paths or set())}
+    issues: list[str] = []
+    head_proc = subprocess.run(
+        ["git", "rev-parse", "--verify", "HEAD"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if head_proc.returncode != 0:
+        issues.append("Unable to resolve repository HEAD")
+        return issues
+    head_sha = head_proc.stdout.strip()
+    if head_sha != commit_sha:
+        issues.append(f"HEAD ({head_sha[:10]}) != audited commit ({commit_sha[:10]})")
+
+    raw = subprocess.check_output(
+        ["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"],
+        cwd=root,
+    )
+    tokens = raw.split(b"\x00")
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        i += 1
+        if not tok:
+            continue
+        status = tok[:2].decode("ascii", errors="replace")
+        rel = tok[3:].decode("utf-8", errors="replace")
+        if status[0] in ("R", "C") or status[1] in ("R", "C"):
+            if i < len(tokens):
+                i += 1
+        if status == "??":
+            if (root / rel).resolve() in ignored:
+                continue
+            issues.append(f"{rel} (untracked file in working tree)")
+        else:
+            issues.append(f"{rel} (working tree status {status.strip()!r})")
+    return issues
+
+
+def assert_worktree_matches_commit_cleanly(
+    commit_sha: str,
+    root: Path = ROOT,
+    *,
+    ignore_paths: set[Path] | None = None,
+) -> None:
+    """Fail closed if HEAD or any tracked/untracked file in `root` diverges from `commit_sha`."""
+    issues = _worktree_dirtiness(commit_sha, root=root, ignore_paths=ignore_paths)
+    if issues:
+        raise RuntimeError(
+            "Working tree diverges from audited Git tree ref:\n  " + "\n  ".join(issues)
+        )
+
+
+@contextmanager
+def isolated_commit_workspace(
+    snapshot: TreeSnapshot,
+    root: Path = ROOT,
+    *,
+    ignore_paths: set[Path] | None = None,
+) -> Iterator[Path]:
+    """Yield an execution root guaranteed to match `snapshot.commit_sha` hermetically.
+
+    Reuses `root` only when `HEAD == snapshot.commit_sha` and the working tree has zero
+    modifications or extraneous untracked files; otherwise materializes a fresh checkout
+    of `snapshot.commit_sha` via `git archive` with isolated build cache and import paths.
+    """
+    issues = _worktree_dirtiness(snapshot.commit_sha, root=root, ignore_paths=ignore_paths)
+    if not issues:
+        yield root
+        return
+    with tempfile.TemporaryDirectory(prefix="cnlaw-fixed-tree-") as tmp:
+        tmp_path = Path(tmp)
+        tar_path = tmp_path / "tree.tar"
+        work_dir = tmp_path / "work"
+        work_dir.mkdir()
+        subprocess.run(
+            ["git", "archive", "--format=tar", f"--output={tar_path}", snapshot.commit_sha],
+            cwd=root,
+            check=True,
+        )
+        with tarfile.open(tar_path, "r:") as tf:
+            try:
+                tf.extractall(work_dir, filter="data")
+            except TypeError:
+                tf.extractall(work_dir)
+        tar_path.unlink(missing_ok=True)
+        print(
+            f"Materialized isolated fixed-tree checkout of {snapshot.commit_sha[:10]} "
+            f"({len(issues)} working-tree difference(s) from audited ref).",
+            flush=True,
+        )
+        yield work_dir
+
+
+def verify_default_unit_test_discovery(
+    plan: CoveragePlan,
+    root: Path = ROOT,
+    *,
+    exec_root: Path | None = None,
+) -> dict[str, int]:
+    """Compare fixed-tree default unit test files against live unittest discovery (run_regressions.py).
+
+    Live `unittest.TestLoader().discover()` is authoritative for whether a `test_*.py` file
+    actually produces test cases (supporting `runTest`, inherited `TestCase` subclasses, and
+    `load_tests`), while still failing closed on 0-case files, invalid filenames, and loader errors.
+    """
+    assert_all_classified(plan, allow_zero_case_for_live_discovery=True)
+    if exec_root is None:
+        assert_worktree_matches_commit_cleanly(plan.snapshot.commit_sha, root=root)
+        run_root = root
+    else:
+        run_root = exec_root
     probe = (
         "import json, sys, unittest\n"
         "from pathlib import Path\n"
         "root = Path(sys.argv[1]).resolve()\n"
         "sys.path.insert(0, str(root))\n"
-        "loader = unittest.TestLoader()\n"
-        "suite = loader.discover(str(root / 'scripts/tests'))\n"
         "def iter_cases(s):\n"
         "    for item in s:\n"
         "        if isinstance(item, unittest.TestSuite):\n"
         "            yield from iter_cases(item)\n"
         "        else:\n"
         "            yield item\n"
-        "counts = {}\n"
-        "for test in iter_cases(suite):\n"
-        "    mod_name = test.__class__.__module__\n"
-        "    if mod_name == 'unittest.loader':\n"
-        "        continue\n"
-        "    top = mod_name.split('.')[0]\n"
-        "    rel = f'scripts/tests/{top}.py'\n"
-        "    counts[rel] = counts.get(rel, 0) + 1\n"
-        "print(json.dumps({'errors': list(loader.errors), 'counts': counts}))\n"
+        "class TrackingLoader(unittest.TestLoader):\n"
+        "    def __init__(self):\n"
+        "        super().__init__()\n"
+        "        self.counts = {}\n"
+        "    def loadTestsFromModule(self, module, *args, **kwargs):\n"
+        "        suite = super().loadTestsFromModule(module, *args, **kwargs)\n"
+        "        mod_file = getattr(module, '__file__', None)\n"
+        "        if mod_file:\n"
+        "            rel = Path(mod_file).resolve().relative_to(root).as_posix()\n"
+        "            n = sum(1 for t in iter_cases(suite) if t.__class__.__module__ != 'unittest.loader')\n"
+        "            self.counts[rel] = self.counts.get(rel, 0) + n\n"
+        "        return suite\n"
+        "loader = TrackingLoader()\n"
+        "loader.discover(str(root / 'scripts/tests'))\n"
+        "print(json.dumps({'errors': list(loader.errors), 'counts': loader.counts}))\n"
     )
     proc = subprocess.run(
-        [sys.executable, "-c", probe, str(root)],
-        cwd=root,
+        [sys.executable, "-B", "-c", probe, str(run_root)],
+        cwd=run_root,
+        env=_sanitized_subprocess_env(),
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -378,7 +524,7 @@ def verify_default_unit_test_discovery(plan: CoveragePlan, root: Path = ROOT) ->
     }
     expected = {
         rel_path
-        for rel_path in plan.default_unit_tests
+        for rel_path in (set(plan.default_unit_tests) | set(plan.zero_case_tests))
         if Path(rel_path).name != "__init__.py" and rel_path not in ZERO_CASE_TEST_EXEMPTIONS
     }
     discovered_files = set(discovered)
@@ -424,6 +570,7 @@ def _run_lake(
     proc = subprocess.run(
         cmd,
         cwd=cwd,
+        env=_sanitized_subprocess_env(),
         input=input_text,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -502,16 +649,18 @@ def build_independent_targets(
     root: Path = ROOT,
     *,
     layer: str = "all",
+    exec_root: Path | None = None,
 ) -> dict[str, dict[str, str]]:
     selected = plan.independent_modules_for_layer(layer)
     modules = sorted(selected)
     if not modules:
         raise RuntimeError(f"No independent-layer Lean modules discovered for layer {layer!r}.")
-    assert_worktree_matches_blobs(
-        {selected[mod]: plan.independent_blobs[mod] for mod in modules},
-        root=root,
-    )
-    _run_lake(["build", *modules], cwd=root)
+    if exec_root is None:
+        assert_worktree_matches_commit_cleanly(plan.snapshot.commit_sha, root=root)
+        run_root = root
+    else:
+        run_root = exec_root
+    _run_lake(["build", *modules], cwd=run_root)
     return {
         mod: {
             "path": selected[mod],
@@ -694,9 +843,9 @@ def _run_structured_unittest_file(test_path: Path, root: Path) -> dict[str, int]
     )
     with tempfile.TemporaryDirectory() as tmp:
         out_path = Path(tmp) / "e2e_result.json"
-        cmd = [sys.executable, "-c", runner, str(test_path), str(out_path), str(root)]
+        cmd = [sys.executable, "-B", "-c", runner, str(test_path), str(out_path), str(root)]
         print(f"+ {sys.executable} {test_path.relative_to(root).as_posix()} (structured unittest)", flush=True)
-        proc = subprocess.run(cmd, cwd=root)
+        proc = subprocess.run(cmd, cwd=root, env=_sanitized_subprocess_env())
         if not out_path.is_file():
             raise RuntimeError(
                 f"Explicit E2E test exited ({proc.returncode}) without producing a unittest result summary: {test_path}"
@@ -710,8 +859,19 @@ def run_explicit_e2e_tests(
     plan: CoveragePlan,
     selection: dict[str, dict[str, object]],
     root: Path = ROOT,
+    *,
+    exec_root: Path | None = None,
 ) -> dict[str, dict[str, object]]:
     results: dict[str, dict[str, object]] = {}
+    any_to_run = any(bool(selection[rel_path]["should_run"]) for rel_path in plan.explicit_e2e_tests)
+    if any_to_run:
+        if exec_root is None:
+            assert_worktree_matches_commit_cleanly(plan.snapshot.commit_sha, root=root)
+            run_root = root
+        else:
+            run_root = exec_root
+    else:
+        run_root = exec_root or root
     for rel_path, spec in sorted(plan.explicit_e2e_tests.items()):
         decision = selection[rel_path]
         entry: dict[str, object] = {
@@ -725,9 +885,7 @@ def run_explicit_e2e_tests(
             entry["status"] = "not_run"
             print(f"EXPLICIT E2E [not_run] {rel_path}: {decision['reason']}")
         else:
-            # Verify the executed test file on disk matches the audited Git tree blob before running.
-            assert_worktree_matches_blobs({rel_path: str(spec["blob_sha"])}, root=root)
-            summary = _run_structured_unittest_file(root / rel_path, root)
+            summary = _run_structured_unittest_file(run_root / rel_path, run_root)
             entry.update({
                 "tests_run": summary["tests_run"],
                 "executed": summary["executed"],
@@ -819,7 +977,7 @@ def verify_evidence_record(
         errors.append(
             f"Stale evidence tree_oid: recorded {ev_tree!r}, expected {plan.snapshot.tree_oid!r}"
         )
-    if evidence.get("layer", "all") != layer:
+    if "layer" not in evidence or evidence.get("layer") != layer:
         errors.append(
             f"Evidence layer mismatch: recorded {evidence.get('layer')!r}, expected {layer!r}"
         )
@@ -840,7 +998,18 @@ def verify_evidence_record(
             rec = built[mod]
             if not isinstance(rec, dict) or rec.get("status") != "passed":
                 errors.append(f"Build target not passed: {mod} ({rec!r})")
-            elif rec.get("blob_sha") != plan.independent_blobs[mod]:
+                continue
+            if rec.get("path") != plan.independent_norm_verify[mod]:
+                errors.append(
+                    f"Build target path mismatch for {mod}: recorded {rec.get('path')!r}, "
+                    f"expected {plan.independent_norm_verify[mod]!r}"
+                )
+            if rec.get("layer") != plan.independent_layers[mod]:
+                errors.append(
+                    f"Build target layer mismatch for {mod}: recorded {rec.get('layer')!r}, "
+                    f"expected {plan.independent_layers[mod]!r}"
+                )
+            if rec.get("blob_sha") != plan.independent_blobs[mod]:
                 errors.append(
                     f"Stale build target blob_sha for {mod}: recorded {rec.get('blob_sha')!r}, "
                     f"expected {plan.independent_blobs[mod]!r}"
@@ -861,15 +1030,22 @@ def verify_evidence_record(
         for name in sorted(expected_names & actual_names):
             rec = audited[name]
             expected_mod = expected_theorems[name]
+            expected_path = plan.independent_norm_verify.get(expected_mod)
             expected_blob = plan.independent_blobs.get(expected_mod)
             if not isinstance(rec, dict) or rec.get("status") != "passed":
                 errors.append(f"Audited theorem not passed: {name} ({rec!r})")
-            elif rec.get("module") != expected_mod:
+                continue
+            if rec.get("module") != expected_mod:
                 errors.append(
                     f"Audited theorem module mismatch for {name}: recorded {rec.get('module')!r}, "
                     f"expected {expected_mod!r}"
                 )
-            elif expected_blob is not None and rec.get("blob_sha") != expected_blob:
+            if expected_path is not None and rec.get("path") != expected_path:
+                errors.append(
+                    f"Audited theorem path mismatch for {name}: recorded {rec.get('path')!r}, "
+                    f"expected {expected_path!r}"
+                )
+            if expected_blob is not None and rec.get("blob_sha") != expected_blob:
                 errors.append(
                     f"Stale audited theorem blob_sha for {name}: recorded {rec.get('blob_sha')!r}, "
                     f"expected {expected_blob!r}"
@@ -903,6 +1079,12 @@ def verify_evidence_record(
                     f"Stale explicit test blob_sha for {rel_path}: recorded {rec.get('blob_sha')!r}, "
                     f"expected {plan.explicit_e2e_tests[rel_path]['blob_sha']!r}"
                 )
+            expected_globs = list(plan.explicit_e2e_tests[rel_path]["trigger_globs"])  # type: ignore[arg-type]
+            if rec.get("trigger_globs") != expected_globs:
+                errors.append(
+                    f"Explicit test trigger_globs mismatch for {rel_path}: recorded {rec.get('trigger_globs')!r}, "
+                    f"expected {expected_globs!r}"
+                )
             if required_e2e and rel_path in required_e2e and rec.get("status") != "passed":
                 errors.append(
                     f"Triggered explicit E2E test must have status 'passed': {rel_path} "
@@ -914,22 +1096,26 @@ def verify_evidence_record(
                 skipped = rec.get("skipped")
                 failures = rec.get("failures")
                 err_count = rec.get("errors")
+                unexpected_successes = rec.get("unexpected_successes")
                 if (
                     type(executed) is not int
                     or type(tests_run) is not int
                     or type(skipped) is not int
                     or type(failures) is not int
                     or type(err_count) is not int
+                    or type(unexpected_successes) is not int
                     or executed < 1
                     or skipped != 0
                     or failures != 0
                     or err_count != 0
+                    or unexpected_successes != 0
                     or tests_run != executed
                 ):
                     errors.append(
                         f"Passed explicit E2E test lacks full unskipped execution counts for {rel_path}: "
                         f"tests_run={tests_run!r}, executed={executed!r}, skipped={skipped!r}, "
-                        f"failures={failures!r}, errors={err_count!r}"
+                        f"failures={failures!r}, errors={err_count!r}, "
+                        f"unexpected_successes={unexpected_successes!r}"
                     )
 
     expected_counts = {
@@ -943,9 +1129,14 @@ def verify_evidence_record(
         "explicit_e2e_tests": len(plan.explicit_e2e_tests),
         "independent_public_theorems": len(expected_theorems),
     }
-    if evidence.get("counts") != expected_counts:
+    ev_counts = evidence.get("counts")
+    if (
+        not isinstance(ev_counts, dict)
+        or not all(type(v) is int for v in ev_counts.values())
+        or ev_counts != expected_counts
+    ):
         errors.append(
-            f"Evidence counts mismatch: recorded {evidence.get('counts')!r}, expected {expected_counts!r}"
+            f"Evidence counts mismatch: recorded {ev_counts!r}, expected {expected_counts!r}"
         )
     if evidence.get("exemptions") != plan.exemptions:
         errors.append("Evidence exemptions differ from fixed-tree documented exemptions")
@@ -999,7 +1190,7 @@ def main(argv: list[str] | None = None) -> int:
 
     snapshot = git_tree_snapshot(args.ref, ROOT)
     plan = classify_tree(snapshot, ROOT)
-    assert_all_classified(plan)
+    assert_all_classified(plan, allow_zero_case_for_live_discovery=args.check_test_discovery)
     print(
         f"Fixed-tree classification passed ({snapshot.commit_sha[:10]}): "
         f"core={len(plan.core_cnlaw)}, national={len(plan.national_src)}, "
@@ -1008,29 +1199,25 @@ def main(argv: list[str] | None = None) -> int:
         f"explicit_e2e={len(plan.explicit_e2e_tests)}, unclassified=0."
     )
 
-    if args.check_test_discovery:
-        verify_default_unit_test_discovery(plan, ROOT)
-
-    if args.check_classification and not (
-        args.audit_independent or args.run_triggered or args.run_all_explicit or args.verify_evidence
-    ):
+    needs_execution = bool(
+        args.check_test_discovery
+        or args.audit_independent
+        or args.verify_evidence
+        or args.run_triggered
+        or args.run_all_explicit
+    )
+    if not needs_execution:
         return 0
+
+    ignore_paths: set[Path] = set()
+    if args.write_evidence:
+        ignore_paths.add(args.write_evidence.resolve())
+    if args.verify_evidence:
+        ignore_paths.add(args.verify_evidence.resolve())
 
     built_targets: dict[str, dict[str, str]] = {}
     audited_theorems: dict[str, dict[str, str]] = {}
     theorems_list: list[dict[str, str]] = []
-
-    if args.audit_independent or args.verify_evidence:
-        check_independent_purity(plan, ROOT)
-        layer_modules = sorted(plan.independent_modules_for_layer(args.layer))
-        built_targets = build_independent_targets(plan, ROOT, layer=args.layer)
-        theorems_list = collect_independent_theorems(
-            layer_modules,
-            ROOT,
-            require_nonempty=(args.layer in {"all", "core"}),
-        )
-        if args.audit_independent:
-            audited_theorems = audit_independent_axioms(plan, theorems_list, ROOT)
 
     changed: list[str] | None = None
     if args.base:
@@ -1040,20 +1227,44 @@ def main(argv: list[str] | None = None) -> int:
         changed_paths=changed,
         run_all=args.run_all_explicit,
     )
-    if args.run_triggered or args.run_all_explicit:
-        explicit_results = run_explicit_e2e_tests(plan, selection, ROOT)
-    else:
-        explicit_results = {
-            rel_path: {
-                "commit_sha": plan.snapshot.commit_sha,
-                "blob_sha": spec["blob_sha"],
-                "trigger_globs": list(spec["trigger_globs"]),  # type: ignore[arg-type]
-                "matched_paths": list(selection[rel_path]["matched_paths"]),  # type: ignore[arg-type]
-                "reason": selection[rel_path]["reason"],
-                "status": "not_run",
+
+    with isolated_commit_workspace(snapshot, ROOT, ignore_paths=ignore_paths) as exec_root:
+        if args.check_test_discovery:
+            verify_default_unit_test_discovery(plan, ROOT, exec_root=exec_root)
+
+        if args.check_classification and not (
+            args.audit_independent or args.run_triggered or args.run_all_explicit or args.verify_evidence
+        ):
+            return 0
+
+        if args.audit_independent or args.verify_evidence:
+            check_independent_purity(plan, ROOT)
+            layer_modules = sorted(plan.independent_modules_for_layer(args.layer))
+            built_targets = build_independent_targets(
+                plan, ROOT, layer=args.layer, exec_root=exec_root
+            )
+            theorems_list = collect_independent_theorems(
+                layer_modules,
+                exec_root,
+                require_nonempty=(args.layer in {"all", "core"}),
+            )
+            if args.audit_independent:
+                audited_theorems = audit_independent_axioms(plan, theorems_list, exec_root)
+
+        if args.run_triggered or args.run_all_explicit:
+            explicit_results = run_explicit_e2e_tests(plan, selection, ROOT, exec_root=exec_root)
+        else:
+            explicit_results = {
+                rel_path: {
+                    "commit_sha": plan.snapshot.commit_sha,
+                    "blob_sha": spec["blob_sha"],
+                    "trigger_globs": list(spec["trigger_globs"]),  # type: ignore[arg-type]
+                    "matched_paths": list(selection[rel_path]["matched_paths"]),  # type: ignore[arg-type]
+                    "reason": selection[rel_path]["reason"],
+                    "status": "not_run",
+                }
+                for rel_path, spec in sorted(plan.explicit_e2e_tests.items())
             }
-            for rel_path, spec in sorted(plan.explicit_e2e_tests.items())
-        }
 
     expected_theorem_map = {item["name"]: item["module"] for item in theorems_list}
     required_e2e = {
