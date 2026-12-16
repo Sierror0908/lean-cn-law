@@ -1669,9 +1669,11 @@ end PendingGateFixture
         for label, bad_source, expected in [
             ("builtin_key", '.pending "network_data_security_regulation" "网络数据安全管理条例"', "law 'network_data_security_regulation' is already registered"),
             ("trimmed_key", '.pending " network_data_security_regulation " "网络数据安全管理条例"', "law 'network_data_security_regulation' is already registered"),
+            ("fullwidth_key", '.pending "\u3000network_data_security_regulation\u00a0" "占位名称"', "law 'network_data_security_regulation' is already registered"),
             ("national_300_id", '.pending "cn_05_064" "未登记占位名"', "law 'cn_05_064' is already registered"),
             ("exact_title", '.pending "custom_key" "网络数据安全管理条例"', "is already registered as network_data_security_regulation"),
             ("guillemet_title", '.pending "custom_key" "《 网络数据安全管理条例 》"', "is already registered as network_data_security_regulation"),
+            ("fullwidth_title", '.pending "custom_key" "\u3000《\u3000网络数据安全管理条例\u00a0》"', "is already registered as network_data_security_regulation"),
             ("halfwidth_parens_title", '.pending "custom_key" "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释(二)"', "is already registered as construction_contract_interp2"),
             ("shared_manifest_national_title", '.pending "custom_key" "中华人民共和国公司法"', "company_law / cn_03_007"),
         ]:
@@ -1793,6 +1795,19 @@ theorem negated_same_model_allowed :
       (fun c => modelA.expected c = true) (fun c => modelA.expected c = true) := by
   intro ⟨_, _, h⟩; rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> exact h2 h1
 
+theorem negated_let_bound_comparison :
+    let question := CnLaw.Interpretation.DisagreeOn (fun _ : Case => True)
+      (fun c => modelA.expected c = true) (fun c => modelA.expected c = true)
+    ¬ question := by
+  dsimp only
+  intro ⟨_, _, h⟩; rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> exact h2 h1
+
+@[legal_auxiliary "candidate comparison lemma"]
+theorem candidate_param (r : CnLaw.Interpretation.Candidate Case) :
+    ¬ CnLaw.Interpretation.DisagreeOn (fun _ : Case => True)
+      (fun c => r.id = r.id ∧ r.holds c) (fun c => r.id = r.id ∧ r.holds c) := by
+  intro ⟨_, _, h⟩; rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> exact h2 h1
+
 @[legal_auxiliary "polymorphic comparison lemma"]
 theorem poly_lemma (D R₁ R₂ : Case → Prop) (h : CnLaw.Interpretation.EquivalentOn D R₁ R₂) :
     ¬ CnLaw.Interpretation.DisagreeOn D R₁ R₂ :=
@@ -1831,6 +1846,42 @@ theorem bad :
       (fun c => modelA.expected c = true ∨ c.extra = true) :=
   ⟨⟨false, true, 0⟩, trivial, Or.inr ⟨Or.inr rfl, by decide⟩⟩
 """, "DisagreeOn compares the exact same modeled rule call(s)"),
+            ("same_call_via_rule_alias", """
+@[legal_auxiliary "rule alias"] abbrev aliasRule := modelA.expected
+theorem bad :
+    CnLaw.Interpretation.DisagreeOn (fun _ : Case => True)
+      (fun c => modelA.expected c = true)
+      (fun c => aliasRule c = true ∨ c.extra = true) :=
+  ⟨⟨false, true, 0⟩, trivial, Or.inr ⟨Or.inr rfl, by decide⟩⟩
+""", "DisagreeOn compares the exact same modeled rule call(s)"),
+            ("unused_rule_arguments", """
+theorem bad :
+    CnLaw.Interpretation.DisagreeOn (fun _ : Case => True)
+      (fun c => let _ := modelA.expected c; c.flag = true)
+      (fun c => True ∧ (fun _ : Bool => c.extra = true) (modelB.expected c)) :=
+  ⟨⟨false, true, 0⟩, trivial, Or.inr ⟨⟨trivial, rfl⟩, by decide⟩⟩
+""", "DisagreeOn left rule predicate does not reference a modeled rule definition"),
+            ("let_bound_comparison", """
+theorem bad :
+    modelA.expected witness = false ∧
+    (let cmp := @CnLaw.Interpretation.DisagreeOn Case
+     cmp (fun _ => True) (fun c => c.flag = true) (fun c => c.extra = true)) :=
+  ⟨rfl, ⟨witness, trivial, Or.inr ⟨rfl, by decide⟩⟩⟩
+""", "DisagreeOn left rule predicate does not reference a modeled rule definition"),
+            ("lambda_bound_comparison", """
+theorem bad :
+    modelA.expected witness = false ∧
+    (fun r s => @CnLaw.Interpretation.DisagreeOn Case (fun _ => True) r s)
+      (fun c => c.flag = true) (fun c => c.extra = true) :=
+  ⟨rfl, ⟨witness, trivial, Or.inr ⟨rfl, by decide⟩⟩⟩
+""", "DisagreeOn left rule predicate does not reference a modeled rule definition"),
+            ("identity_wrapped_comparison", """
+theorem bad :
+    modelA.expected witness = false ∧
+    (id (@CnLaw.Interpretation.DisagreeOn Case)) (fun _ => True)
+      (fun c => c.flag = true) (fun c => c.extra = true) :=
+  ⟨rfl, ⟨witness, trivial, Or.inr ⟨rfl, by decide⟩⟩⟩
+""", "DisagreeOn left rule predicate does not reference a modeled rule definition"),
             ("domain_param_poison", """
 theorem bad (D : Case → Prop) (h : D witness) :
     modelA.expected witness = false ∧
@@ -1852,6 +1903,24 @@ theorem bad :
       (fun c => modelB.quotation = "rule B" ∧ c.extra = true) :=
   ⟨⟨false, true, 0⟩, trivial, Or.inr ⟨⟨rfl, rfl⟩, by decide⟩⟩
 """, "DisagreeOn left rule predicate does not reference a modeled rule definition"),
+            ("metadata_only_param", """
+theorem bad (r : CnLaw.Interpretation.Candidate Case) :
+    modelA.expected witness = false ∧
+    CnLaw.Interpretation.DisagreeOn (fun _ : Case => True)
+      (fun c => r.id = r.id ∧ c.flag = true)
+      (fun c => r.id = r.id ∧ c.extra = true) :=
+  ⟨rfl, ⟨witness, trivial, Or.inr ⟨⟨rfl, rfl⟩, by simp [witness]⟩⟩⟩
+""", "DisagreeOn left rule predicate does not reference a modeled rule definition"),
+            ("metadata_only_helpers", """
+@[legal_auxiliary "metadata only"] def metaA (c : Case) : Prop :=
+  modelA.quotation = "rule A" ∧ c.flag = true
+@[legal_auxiliary "metadata only"] def metaB (c : Case) : Prop :=
+  modelB.quotation = "rule B" ∧ c.extra = true
+@[legal_auxiliary "helper comparison"]
+theorem bad :
+    CnLaw.Interpretation.DisagreeOn (fun _ : Case => True) metaA metaB :=
+  ⟨⟨false, true, 0⟩, trivial, Or.inr ⟨⟨rfl, rfl⟩, by simp [metaA]⟩⟩
+""", "neither directly nor transitively depend on any bound LegalModel rule"),
             ("two_unbound_aux_funcs", """
 @[legal_auxiliary "both sides unbound"]
 theorem bad :
@@ -1894,6 +1963,8 @@ theorem bad :
                 r = self.audit(base + snippet + "\nend RuleComparisonFixture\n")
                 self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
                 self.assertIn(expected, r.stdout)
+                if label == "unused_rule_arguments":
+                    self.assertIn("DisagreeOn right rule predicate does not reference a modeled rule definition", r.stdout)
 
     def test_auxiliary_anti_escape_and_guillemet_audit(self):
         base = """
@@ -1950,6 +2021,13 @@ def «hidden_rule» (x : Nat) : Nat := x + 1
             ("guillemet_with_space_unclassified_def", """
 def «hidden rule» (x : Nat) : Nat := x + 1
 """, "«hidden rule»: unclassified authored declaration"),
+            ("root_qualified_unclassified_def", """
+def _root_.«hidden_rule» (x : Nat) : Nat := x + 1
+""", "hidden_rule: unclassified authored declaration"),
+            ("root_qualified_aux_theorem", """
+@[legal_auxiliary "hiding a bound rule"]
+theorem _root_.«hidden theorem» : items.length = 2 := rfl
+""", "«hidden theorem»: theorem referencing a bound legal_model definition"),
         ]
         for label, snippet, expected in negatives:
             with self.subTest(case=label):

@@ -86,33 +86,40 @@ def registered_law_catalog_inputs(root: Path = ROOT) -> str:
     pairs: list[tuple[str, str]] = []
     seen: set[tuple[str, str]] = set()
 
-    def add(law_id: str | None, title_zh: str | None) -> None:
-        if not isinstance(law_id, str) or not law_id.strip():
-            return
-        lid = law_id.strip()
-        title = title_zh.strip() if isinstance(title_zh, str) else ""
-        row = (lid, title)
-        if row not in seen:
-            seen.add(row)
-            pairs.append(row)
+    def unique_fields(fields):
+        obj = dict(fields)
+        if len(obj) != len(fields):
+            raise ValueError("duplicate JSON field")
+        return obj
 
-    manifest_path = root / "corpus/manifest.json"
-    if manifest_path.is_file():
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        for bucket in ("corpora", "historical_editions"):
-            for entry in manifest.get(bucket, []):
-                if isinstance(entry, dict):
-                    add(entry.get("id"), entry.get("title_zh"))
+    def add_source(filename: str, id_key: str, primary: str, *optional: str) -> None:
+        try:
+            data = json.loads((root / filename).read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"{filename}: cannot load registered law catalog: {exc}") from exc
+        if not isinstance(data, dict):
+            raise ValueError(f"{filename}: expected a JSON object")
+        for bucket in (primary, *optional):
+            entries = data.get(bucket, [])
+            if not isinstance(entries, list):
+                raise ValueError(f"{filename}: {bucket} must be a list")
+            if bucket == primary and not entries:
+                raise ValueError(f"{filename}: missing or empty {bucket}")
+            for index, entry in enumerate(entries):
+                location = f"{filename}: {bucket}[{index}]"
+                if not isinstance(entry, dict):
+                    raise ValueError(f"{location} must be an object")
+                for key in (id_key, "title_zh"):
+                    value = entry.get(key)
+                    if not isinstance(value, str) or not value.strip():
+                        raise ValueError(f"{location}.{key} must be a non-empty string")
+                row = (entry[id_key].strip(), entry["title_zh"].strip())
+                if row not in seen:
+                    seen.add(row)
+                    pairs.append(row)
 
-    national_index_path = root / "reports/national_300_skeleton_index.json"
-    if national_index_path.is_file():
-        national = json.loads(national_index_path.read_text(encoding="utf-8"))
-        for entry in national.get("statutes", []):
-            if isinstance(entry, dict):
-                add(entry.get("law_id"), entry.get("title_zh"))
-
-    if not pairs:
-        return "[]"
+    add_source("corpus/manifest.json", "id", "corpora", "historical_editions")
+    add_source("reports/national_300_skeleton_index.json", "law_id", "statutes")
     q = lambda x: json.dumps(x, ensure_ascii=False)
     rendered = [f"({q(lid)}, {q(title)})" for lid, title in pairs]
     chunks = ["[" + ",\n".join(rendered[i:i + 64]) + "]" for i in range(0, len(rendered), 64)]

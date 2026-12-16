@@ -273,6 +273,8 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             self.assertEqual(len(captured_drivers), 2)
             self.assertIn('#eval auditSemantics ["CnLaw.Semantics.Demo"] "." true true', captured_drivers[0])
             self.assertNotIn('"." true', captured_drivers[1])
+            for driver in captured_drivers:
+                self.assertIn(f"(registeredCatalog := {conformance.registered_law_catalog_inputs()})", driver)
             self.assertIn("::warning::Pre-#1864 grandfathered PR #1868: 2 Semantics conformance", buf.getvalue())
             self.assertIn("PR #1868", summary_file.read_text(encoding="utf-8"))
 
@@ -310,6 +312,45 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
                     "--transition-manifest", str(manifest),
                 ])
             self.assertIn("fatal type error", buf.getvalue())
+
+    def test_registered_law_catalog_rejects_missing_or_partial_sources(self) -> None:
+        current = {"id": "demo", "title_zh": "示例"}
+        national = {"law_id": "cn_demo", "title_zh": "示例"}
+        manifest = {"corpora": [current]}
+        index = {"statutes": [national]}
+
+        def render(corpus=manifest, report=index):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                for name, data in (("corpus/manifest.json", corpus),
+                                   ("reports/national_300_skeleton_index.json", report)):
+                    if data is not None:
+                        path = root / name
+                        path.parent.mkdir()
+                        path.write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf-8")
+                return conformance.registered_law_catalog_inputs(root)
+
+        for source, key, filename in (("corpus", "corpora", "manifest.json"),
+                                      ("report", "statutes", "national_300_skeleton_index.json")):
+            for bad in (None, "{", [], {}, {key: []}, {key: {}}):
+                with self.subTest(source=source, bad=bad), self.assertRaisesRegex(ValueError, filename):
+                    render(**{source: bad})
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            render('{"corpora": [], "corpora": [{"id": "demo", "title_zh": "示例"}]}')
+        with self.assertRaisesRegex(ValueError, "historical_editions"):
+            render({**manifest, "historical_editions": {}})
+
+        for key, row in (("corpora", current), ("historical_editions", current), ("statutes", national)):
+            for bad in (None, {"title_zh": "缺编号"}, {**row, "title_zh": " "}, {**row, "title_zh": 5}):
+                with self.subTest(bucket=key, bad=bad), self.assertRaisesRegex(ValueError, rf"{key}\[1\]"):
+                    if key == "statutes":
+                        render(report={key: [row, bad]})
+                    else:
+                        render({**manifest, key: [row, bad]})
+
+        # An empty archive is valid. Collapse only identical pairs, keeping both IDs for one title.
+        self.assertEqual(render({"corpora": [current, current], "historical_editions": []}),
+                         '(List.flatten [[("demo", "示例"),\n("cn_demo", "示例")]])')
 
     def test_registered_law_catalog_inputs_loads_manifest_historical_and_national(self) -> None:
         rendered = conformance.registered_law_catalog_inputs()

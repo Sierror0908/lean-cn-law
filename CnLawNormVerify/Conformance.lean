@@ -84,7 +84,9 @@ private def dependencies (env : Environment) (roots : Array Name) : Std.HashSet 
   return seen
 
 /-- 覆盖法律判断的依赖遍历；不将单纯复用引文的另一模型算为判断依赖。 -/
-private def meaningDependencies (env : Environment) (roots : Array Name) : MetaM (Std.HashSet Name) := do
+private def meaningDependencies (env : Environment) (roots : Array Name)
+    (references : ConstantInfo → MetaM (Array Name) := modelMeaningReferences) :
+    MetaM (Std.HashSet Name) := do
   let mut todo := roots
   let mut seen : Std.HashSet Name := {}
   let mut i := 0
@@ -94,19 +96,29 @@ private def meaningDependencies (env : Environment) (roots : Array Name) : MetaM
     if seen.contains n || !ordinary (moduleOf env n) then continue
     seen := seen.insert n
     if let some c := env.find? n then
-      todo := todo ++ (← modelMeaningReferences c)
+      todo := todo ++ (← references c)
       match c with
       | .inductInfo d => todo := todo ++ d.ctors.toArray
       | .ctorInfo d => todo := todo.push d.induct
       | _ => pure ()
   return seen
 
+/-- Trim Unicode whitespace at the edges only. Chinese catalog entries can have
+ideographic or non-breaking spaces copied from the original document. -/
+private def trimLawLabel (s : String) : String :=
+  let ws := fun (c : Char) =>
+    let n := c.toNat
+    (9 ≤ n && n ≤ 13) || n == 32 || n == 0x85 || n == 0xA0 || n == 0x1680 ||
+      (0x2000 ≤ n && n ≤ 0x200A) || n == 0x2028 || n == 0x2029 ||
+      n == 0x202F || n == 0x205F || n == 0x3000
+  ((s.dropWhile ws).dropEndWhile ws).toString
+
 private def normalizeLawTitle (s : String) : String :=
-  let s := s.trimAscii.toString
+  let s := trimLawLabel s
   let s := match s.dropPrefix? "《", s.dropSuffix? "》" with
     | some rest, some _ =>
       match rest.toString.dropSuffix? "》" with
-      | some inner => inner.toString.trimAscii.toString
+      | some inner => trimLawLabel inner.toString
       | none => s
     | _, _ => s
   (s.replace "(" "（").replace ")" "）"
@@ -117,13 +129,13 @@ private def registeredPendingDiagnostic? (registeredIds : Std.HashSet String)
     (registeredTitles : Std.HashMap String (List String)) (p : Provision) : Option String :=
   match p.law with
   | .pending key title =>
-    let trimmedKey := key.trimAscii.toString
+    let trimmedKey := trimLawLabel key
     if registeredIds.contains trimmedKey then
       some s!"law '{trimmedKey}' is already registered; use LawIdentity.registered \"{trimmedKey}\" instead of .pending"
     else
       let normTitle := normalizeLawTitle title
       if let some ids := registeredTitles.get? normTitle then
-        some s!"law '{title.trimAscii.toString}' is already registered as {String.intercalate " / " ids}; use LawIdentity.registered instead of .pending"
+        some s!"law '{trimLawLabel title}' is already registered as {String.intercalate " / " ids}; use LawIdentity.registered instead of .pending"
       else none
   | .registered _ => none
 
@@ -182,6 +194,18 @@ private partial def unfoldSemanticsRuleHead (env : Environment)
     (e : Expr) : MetaM (Expr × Std.HashSet Name) := do
   let e := e.consumeMData
   let fn := e.getAppFn
+  -- Inspect a locally abstracted comparison at its call site, with its actual
+  -- predicates. An identity wrapper can also hide the head of an application.
+  if e.isApp then
+    let reduced ← match fn with
+      | .lam .. => pure (some fn)
+      | .mdata _ b => pure (some b)
+      | .letE _ _ v b _ => pure (some (b.instantiate1 v))
+      | .fvar id => id.getValue?
+      | .const ``id _ => Meta.unfoldDefinition? fn
+      | _ => pure none
+    if let some f := reduced then
+      return ← unfoldSemanticsRuleHead env directRuleCompDefs unfolded (f.beta e.getAppArgs)
   if let some name := fn.constName? then
     if ordinary (moduleOf env name) && !unfolded.contains name then
       let shouldUnfold ← do
@@ -194,26 +218,23 @@ private partial def unfoldSemanticsRuleHead (env : Environment)
           return ← unfoldSemanticsRuleHead env directRuleCompDefs (unfolded.insert name) next
   return (e, unfolded)
 
-/-- Resolve local `let`-bound `fvar`s from `LCtx` so `let r := ...` predicates
-and `let D' := D` domain aliases are inspected through their actual definitions. -/
-private partial def zetaExpandLetFVars (e : Expr)
-    (seen : Std.HashSet FVarId := {}) : MetaM Expr := do
-  match e with
-  | .fvar id =>
-    if seen.contains id then return e
-    if let some decl := (← getLCtx).find? id then
-      if let some val := decl.value? then
-        return ← zetaExpandLetFVars val (seen.insert id)
-    return e
-  | .mdata _ b => zetaExpandLetFVars b seen
-  | .app f a => return .app (← zetaExpandLetFVars f seen) (← zetaExpandLetFVars a seen)
-  | .lam n d b bi => return .lam n (← zetaExpandLetFVars d seen) (← zetaExpandLetFVars b seen) bi
-  | .forallE n d b bi => return .forallE n (← zetaExpandLetFVars d seen) (← zetaExpandLetFVars b seen) bi
-  | .letE n t v b nd =>
-    return .letE n (← zetaExpandLetFVars t seen) (← zetaExpandLetFVars v seen)
-      (← zetaExpandLetFVars b seen) nd
-  | .proj s i b => return .proj s i (← zetaExpandLetFVars b seen)
-  | _ => return e
+/-- Compute the effective predicate before checking references. Unused let values
+and discarded arguments are not evidence that a rule decides the result. Expand
+non-model abbreviations, preserving the identity of actual rule definitions. -/
+private def normalizeRulePredicate (env : Environment) (e : Expr) : MetaM Expr :=
+  Meta.transform e (pre := fun t => do
+    match t with
+    | .mdata _ b => return .visit b
+    | .letE _ _ v b _ => return .visit (b.instantiate1 v)
+    | .fvar id =>
+      if let some v ← id.getValue? then return .visit v
+    | .const d _ =>
+      if d == ``id || (ordinary (moduleOf env d) && !modelTag.hasTag env d && !env.isProjectionFn d &&
+          (← isReducible d) && !(← Meta.isRecursiveDefinition d)) then
+        if let some v ← Meta.unfoldDefinition? t then return .visit v
+    | _ => pure ()
+    return .continue)
+    (post := fun t => return if t.isHeadBetaTarget then .visit t.headBeta else .done t)
 
 private partial def stripMData (e : Expr) : Expr :=
   match e with
@@ -225,31 +246,25 @@ private partial def stripMData (e : Expr) : Expr :=
   | .proj s i b => .proj s i (stripMData b)
   | _ => e
 
-private partial def headBetaZeta (e : Expr) (fuel : Nat := 32) : MetaM Expr := do
-  if fuel == 0 then return e
-  let e := e.consumeMData
-  match e with
-  | .letE _ _ val body _ => headBetaZeta (body.instantiate1 val) (fuel - 1)
-  | .fvar id =>
-    if let some decl := (← getLCtx).find? id then
-      if let some val := decl.value? then
-        return ← headBetaZeta val (fuel - 1)
-    return e
-  | .app .. =>
-    let fn ← headBetaZeta e.getAppFn (fuel - 1)
-    let args := e.getAppArgs
-    if fn.isLambda then
-      headBetaZeta (fn.beta args) (fuel - 1)
-    else
-      return mkAppN fn args
-  | _ => return e
-
 private def isMetadataProjectionName (n : Name) : Bool :=
   n == ``LegalModel.reading || n == ``LegalModel.provision ||
   n == ``LegalModel.quotation || n == ``LegalModel.supporting ||
   n == ``CnLaw.Interpretation.Candidate.id || n == ``CnLaw.Interpretation.Candidate.provisionId ||
   n == ``CnLaw.Interpretation.Candidate.methods || n == ``CnLaw.Interpretation.Candidate.basis ||
   n == ``CnLaw.Interpretation.Candidate.status || n == ``CnLaw.Interpretation.Candidate.isCurrent
+
+private def isMetadataField (s : Name) (idx : Nat) : Bool :=
+  (s == ``LegalModel && idx == 0) || (s == ``CnLaw.Interpretation.Candidate && idx < 5)
+
+/-- A parameter used only for its metadata does not supply a rule. -/
+private def usesRuleParam (e : Expr) (params : Array FVarId) : Bool :=
+  !params.isEmpty && (e.findExt? fun t =>
+    if !t.hasFVar then .done else
+    match t with
+    | .fvar id => if params.contains id then .found else .done
+    | .proj s idx _ => if isMetadataField s idx then .done else .visit
+    | .app .. => if t.getAppFn.constName?.any isMetadataProjectionName then .done else .visit
+    | _ => .visit).isSome
 
 /-- Collect modeled rule constants in `CnLaw.Semantics`, ignoring non-judgment
 metadata projections (such as `LegalModel.quotation` or `Candidate.status`). -/
@@ -259,7 +274,7 @@ private partial def collectSemanticsRuleConstants (env : Environment) (e : Expr)
   | .const d _ =>
     if ordinary (moduleOf env d) && !env.isProjectionFn d && isDefnInfo env d then #[d] else #[]
   | .proj s idx b =>
-    if (s == ``LegalModel && idx == 0) || (s == ``CnLaw.Interpretation.Candidate && idx < 5) then #[]
+    if isMetadataField s idx then #[]
     else collectSemanticsRuleConstants env b
   | .app .. =>
     let fn := e.getAppFn
@@ -273,6 +288,15 @@ private partial def collectSemanticsRuleConstants (env : Environment) (e : Expr)
     collectSemanticsRuleConstants env t ++ collectSemanticsRuleConstants env v ++
       collectSemanticsRuleConstants env b
   | _ => #[]
+
+/-- Apply the same metadata exclusion inside helper definitions as at the
+comparison site. Keep the existing field-aware traversal for models. -/
+private def comparisonReferences (env : Environment) (c : ConstantInfo) : MetaM (Array Name) := do
+  if let .defnInfo d := c then
+    let ty ← Meta.whnf d.type
+    unless ty.isAppOf ``LegalModel || ty.isAppOf ``LegalModel.Versioned do
+      return collectSemanticsRuleConstants env (← normalizeRulePredicate env d.value)
+  modelMeaningReferences c
 
 private partial def collectFVars (e : Expr) : Std.HashSet FVarId :=
   match e with
@@ -330,7 +354,7 @@ private partial def analyzeRuleBody (env : Environment) (xId : FVarId)
       (#[stripMData e], false)
     else (#[], false)
   | .proj s idx b =>
-    if (s == ``LegalModel && idx == 0) || (s == ``CnLaw.Interpretation.Candidate && idx < 5) then
+    if isMetadataField s idx then
       (#[], false)
     else analyzeRuleBody env xId b
   | .app .. =>
@@ -392,14 +416,13 @@ private partial def decoupledRuleComparisonSides (env : Environment)
       let nextFVars := if isParam then ruleFVars.push fvar.fvarId! else ruleFVars
       return fromDom ++ (← decoupledRuleComparisonSides env covered directRuleCompDefs
         moduleHasRoots nextFVars isPositive unfolded (body.instantiate1 fvar))
-  | .letE name ty val body _ =>
+  | .letE _ ty val body _ =>
     let fromTy ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
       ruleFVars isPositive unfolded ty
-    let fromVal ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
-      ruleFVars isPositive unfolded val
-    Meta.withLetDecl name ty val fun fvar =>
-      return fromTy ++ fromVal ++ (← decoupledRuleComparisonSides env covered directRuleCompDefs
-        moduleHasRoots ruleFVars isPositive unfolded (body.instantiate1 fvar))
+    -- A bound proposition can be used under negation or as an antecedent.
+    -- Its polarity is determined by each occurrence in the body.
+    return fromTy ++ (← decoupledRuleComparisonSides env covered directRuleCompDefs
+      moduleHasRoots ruleFVars isPositive unfolded (body.instantiate1 val))
   | .mdata _ b | .proj _ _ b =>
     decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
       ruleFVars isPositive unfolded b
@@ -421,13 +444,13 @@ private partial def decoupledRuleComparisonSides (env : Environment)
       let isDisagree := fn.isConstOf ``CnLaw.Interpretation.DisagreeOn
       let kind := if isDisagree then "DisagreeOn" else "EquivalentOn"
       let caseTy := args[0]!
-      let domExpr ← zetaExpandLetFVars args[1]!
+      let domExpr ← normalizeRulePredicate env args[1]!
       let domFVars := collectFVars domExpr
       let effRuleFVars := ruleFVars.filter (fun id => !domFVars.contains id)
-      let leftExpr ← zetaExpandLetFVars args[2]!
-      let rightExpr ← zetaExpandLetFVars args[3]!
-      let leftByParam := leftExpr.hasAnyFVar (fun id => effRuleFVars.contains id)
-      let rightByParam := rightExpr.hasAnyFVar (fun id => effRuleFVars.contains id)
+      let leftExpr ← normalizeRulePredicate env args[2]!
+      let rightExpr ← normalizeRulePredicate env args[3]!
+      let leftByParam := usesRuleParam leftExpr effRuleFVars
+      let rightByParam := usesRuleParam rightExpr effRuleFVars
       let leftConsts := collectSemanticsRuleConstants env leftExpr
       let rightConsts := collectSemanticsRuleConstants env rightExpr
       let leftGrounded ← if leftByParam then pure true
@@ -440,15 +463,15 @@ private partial def decoupledRuleComparisonSides (env : Environment)
         issues := issues.push s!"{kind} right rule predicate does not reference a modeled rule definition in CnLaw.Semantics"
       if leftGrounded && rightGrounded && moduleHasRoots && !leftByParam && !rightByParam then
         let pairConsts := (leftConsts ++ rightConsts).toList.eraseDups.toArray
-        let pairDeps ← meaningDependencies env pairConsts
+        let pairDeps ← meaningDependencies env pairConsts (comparisonReferences env)
         let reachesBound := pairDeps.toList.any fun k =>
           covered.contains k && modelTag.hasTag env k && isDefnInfo env k
         unless reachesBound do
           issues := issues.push s!"{kind} compares two predicates that neither directly nor transitively depend on any bound LegalModel rule"
       if isDisagree && isPositive && leftGrounded && rightGrounded && !leftByParam && !rightByParam then
         let sameCallIssue ← Meta.withLocalDeclD `x caseTy fun x => do
-          let body₁ ← headBetaZeta (mkApp leftExpr x)
-          let body₂ ← headBetaZeta (mkApp rightExpr x)
+          let body₁ := (mkApp leftExpr x).headBeta
+          let body₂ := (mkApp rightExpr x).headBeta
           let (calls₁, out₁) := analyzeRuleBody env x.fvarId! body₁
           let (calls₂, out₂) := analyzeRuleBody env x.fvarId! body₂
           if !calls₁.isEmpty && sameExprSet calls₁ calls₂ &&
@@ -766,7 +789,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
   for s in structures do
     registeredInstruments := registeredInstruments.insert s.reference.instrument
   for (id, title) in registeredCatalog do
-    let tid := id.trimAscii.toString
+    let tid := trimLawLabel id
     unless tid.isEmpty do
       registeredInstruments := registeredInstruments.insert tid
       registeredTitles := addRegisteredTitle registeredTitles tid title
@@ -1238,9 +1261,10 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       -- declarations have a different name from that range. Strip guillemets on
       -- both sides so French-quoted declarations (including names with spaces)
       -- cannot bypass the audit loop.
-      let cleanName := (n.toString.replace "«" "").replace "»" ""
-      let cleanSelected := (selected.replace "«" "").replace "»" ""
-      let authored := cleanName == cleanSelected || cleanName.endsWith ("." ++ cleanSelected)
+      let cleanName := ((privateToUserName n).toString.replace "«" "").replace "»" ""
+      let absolute := selected.startsWith "_root_."
+      let cleanSelected := ((selected.dropPrefix "_root_.").toString.replace "«" "").replace "»" ""
+      let authored := cleanName == cleanSelected || (!absolute && cleanName.endsWith ("." ++ cleanSelected))
       unless authored do continue
       let refs := c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])
       -- Detect the actual typed constructor, not arbitrary numeric tuples.
