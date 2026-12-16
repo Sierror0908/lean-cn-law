@@ -238,8 +238,10 @@ private partial def explicitPublicTheoremSpans (cmd : Syntax) (isModule : Bool)
   else if kind == ``Parser.Command.mutual then
     cmd[1].getArgs.foldl (fun acc child => acc ++ explicitPublicTheoremSpans child isModule inPublicSection) #[]
   else if kind == ``Parser.Command.in then
+    -- `public section in cmd` exports only the nested command, including chained `in`s.
+    let opensPublic := cmd[0].isOfKind ``Parser.Command.section && !cmd[0][0][1].isNone
     explicitPublicTheoremSpans cmd[0] isModule inPublicSection ++
-      explicitPublicTheoremSpans cmd[2] isModule inPublicSection
+      explicitPublicTheoremSpans cmd[2] isModule (inPublicSection || opensPublic)
   else #[]
 
 /-- Walk top-level commands while tracking `public section` / `section` / `namespace` / `end` scopes. -/
@@ -338,8 +340,12 @@ def collectModuleTheorems (root : System.FilePath) (modules : Array Name) : Comm
         throwError "Explicit public theorem in {mod} at byte {span.1} is missing from compiled inventory"
 
   let sortedEntries := entries.qsort fun a b => a.1.toString < b.1.toString
+  -- `#print axioms` accepts source identifiers but reports canonical names.
+  -- Quote each component to keep identifiers such as «end» valid even across imports.
   let theorems := sortedEntries.map fun (name, mod) => Json.mkObj [
-    ("name", toJson name.toString), ("module", toJson mod.toString)]
+    ("name", toJson name.toString),
+    ("print_name", toJson (Name.toStringWithSep "." true name (fun _ => true))),
+    ("module", toJson mod.toString)]
   let result := Json.mkObj [
     ("modules", toJson <| modules.map Name.toString),
     ("theorems", toJson theorems),

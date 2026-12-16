@@ -22,12 +22,13 @@ from __future__ import annotations
 import argparse
 import ast
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import fnmatch
 import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -287,13 +288,14 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
             elif rel_path in EXPLICIT_E2E_TESTS:
                 explicit_e2e_tests[rel_path] = {**EXPLICIT_E2E_TESTS[rel_path], "blob_sha": blob_sha}
             elif name.startswith("test_") and stem.isidentifier():
+                # An inherited suite can lack local methods. Count its file once
+                # and leave the case count for the loader to confirm.
+                default_unit_tests[rel_path] = blob_sha
                 if (
                     rel_path not in ZERO_CASE_TEST_EXEMPTIONS
                     and not _python_test_blob_has_unittest_cases(_blob_text(blob_sha, root), rel_path)
                 ):
                     zero_case_tests.append(rel_path)
-                else:
-                    default_unit_tests[rel_path] = blob_sha
             else:
                 unclassified_tests.append(rel_path)
 
@@ -335,8 +337,8 @@ def assert_all_classified(
         issues.append("Unclassified scripts/tests/*.py files:\n  " + "\n  ".join(plan.unclassified_tests))
     if plan.zero_case_tests and not allow_zero_case_for_live_discovery:
         issues.append(
-            "Default test files with 0 discoverable unittest TestCase methods "
-            "(not executed by run_regressions.py):\n  " + "\n  ".join(plan.zero_case_tests)
+            "Static scan found 0 discoverable unittest TestCase methods "
+            "(use --check-test-discovery to confirm):\n  " + "\n  ".join(plan.zero_case_tests)
         )
     missing_explicit = sorted(set(EXPLICIT_E2E_TESTS) - set(plan.explicit_e2e_tests))
     if missing_explicit:
@@ -345,12 +347,16 @@ def assert_all_classified(
         raise RuntimeError("\n".join(issues))
 
 
-def _sanitized_subprocess_env() -> dict[str, str]:
+def _sanitized_subprocess_env(*, bytecode_dir: str | None = None) -> dict[str, str]:
     """Return an environment stripped of external Python/Lean search path overrides."""
     env = os.environ.copy()
     for var in ("PYTHONPATH", "LEAN_PATH", "LEAN_SRC_PATH"):
         env.pop(var, None)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
+    # -B prevents writes only. A same-size edit within one second can leave
+    # a valid-looking timestamp cache for a different version of the source.
+    if bytecode_dir is not None:
+        env["PYTHONPYCACHEPREFIX"] = bytecode_dir
     return env
 
 
@@ -462,6 +468,7 @@ def verify_default_unit_test_discovery(
     root: Path = ROOT,
     *,
     exec_root: Path | None = None,
+    pending_only: bool = False,
 ) -> dict[str, int]:
     """Compare fixed-tree default unit test files against live unittest discovery (run_regressions.py).
 
@@ -475,6 +482,10 @@ def verify_default_unit_test_discovery(
         run_root = root
     else:
         run_root = exec_root
+    # Only the core job installs every test dependency. Other jobs need to
+    # resolve statically inconclusive files, without importing unrelated suites.
+    files = plan.zero_case_tests if pending_only else plan.default_unit_tests
+    patterns = [Path(p).name for p in files] if pending_only else ["test*.py"]
     probe = (
         "import json, sys, unittest\n"
         "from pathlib import Path\n"
@@ -499,18 +510,20 @@ def verify_default_unit_test_discovery(
         "            self.counts[rel] = self.counts.get(rel, 0) + n\n"
         "        return suite\n"
         "loader = TrackingLoader()\n"
-        "loader.discover(str(root / 'scripts/tests'))\n"
+        "for pattern in sys.argv[2:]:\n"
+        "    loader.discover(str(root / 'scripts/tests'), pattern=pattern)\n"
         "print(json.dumps({'errors': list(loader.errors), 'counts': loader.counts}))\n"
     )
-    proc = subprocess.run(
-        [sys.executable, "-B", "-c", probe, str(run_root)],
-        cwd=run_root,
-        env=_sanitized_subprocess_env(),
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        check=False,
-    )
+    with tempfile.TemporaryDirectory() as tmp:
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", probe, str(run_root), *patterns],
+            cwd=run_root,
+            env=_sanitized_subprocess_env(bytecode_dir=tmp),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
     if proc.returncode != 0:
         raise RuntimeError(
             f"unittest discovery probe failed ({proc.returncode}):\n{proc.stdout}\n{proc.stderr}"
@@ -524,7 +537,7 @@ def verify_default_unit_test_discovery(
     }
     expected = {
         rel_path
-        for rel_path in (set(plan.default_unit_tests) | set(plan.zero_case_tests))
+        for rel_path in files
         if Path(rel_path).name != "__init__.py" and rel_path not in ZERO_CASE_TEST_EXEMPTIONS
     }
     discovered_files = set(discovered)
@@ -565,7 +578,10 @@ def _run_lake(
     if _use_native_lake():
         cmd = ["lake", *lake_args]
     else:
-        cmd = lean_cmd("lake " + " ".join(lake_args))
+        # The WSL launcher starts in the main checkout. Explicitly enter the
+        # audited checkout even when the host subprocess already uses cwd.
+        project = shlex.quote(lean_file_path(cwd.resolve()))
+        cmd = lean_cmd(f"cd {project} && {shlex.join(['lake', *lake_args])}")
     print(f"+ {' '.join(cmd)}", flush=True)
     proc = subprocess.run(
         cmd,
@@ -713,10 +729,14 @@ def collect_independent_theorems(
         ):
             raise RuntimeError(f"Invalid theorem record: {record!r}")
         name = record["name"]
+        # Older --ref snapshots expose only the canonical name.
+        print_name = record.get("print_name", name)
+        if not isinstance(print_name, str) or not print_name:
+            raise RuntimeError(f"Invalid theorem print name: {record!r}")
         if name in seen:
             raise RuntimeError(f"Duplicate theorem record: {name}")
         seen.add(name)
-        theorems.append({"name": name, "module": record["module"]})
+        theorems.append({"name": name, "print_name": print_name, "module": record["module"]})
     if require_nonempty and not theorems:
         raise RuntimeError("Independent-layer inventory found 0 public theorems.")
     kernel_audited = payload.get("kernel_audited_theorem_constants")
@@ -744,11 +764,9 @@ def audit_independent_axioms(
     lines = [f"import {mod}" for mod in theorem_mods]
     lines.append("")
     for item in sorted(theorems, key=lambda rec: rec["name"]):
-        lines.append(f"#print axioms {item['name']}")
+        lines.append(f"#print axioms {item['print_name']}")
     source = "\n".join(lines) + "\n"
     audit_out = _run_lake(["env", "lean", "--stdin"], cwd=root, input_text=source, display_output=False)
-    if "sorryAx" in audit_out or "error:" in audit_out:
-        raise RuntimeError(f"Independent-layer axiom audit reported errors:\n{audit_out}")
     expected_set = {item["name"] for item in theorems}
     verify_axiom_output_allowlist(audit_out, expected_set)
     print(
@@ -845,7 +863,7 @@ def _run_structured_unittest_file(test_path: Path, root: Path) -> dict[str, int]
         out_path = Path(tmp) / "e2e_result.json"
         cmd = [sys.executable, "-B", "-c", runner, str(test_path), str(out_path), str(root)]
         print(f"+ {sys.executable} {test_path.relative_to(root).as_posix()} (structured unittest)", flush=True)
-        proc = subprocess.run(cmd, cwd=root, env=_sanitized_subprocess_env())
+        proc = subprocess.run(cmd, cwd=root, env=_sanitized_subprocess_env(bytecode_dir=tmp))
         if not out_path.is_file():
             raise RuntimeError(
                 f"Explicit E2E test exited ({proc.returncode}) without producing a unittest result summary: {test_path}"
@@ -1190,7 +1208,14 @@ def main(argv: list[str] | None = None) -> int:
 
     snapshot = git_tree_snapshot(args.ref, ROOT)
     plan = classify_tree(snapshot, ROOT)
-    assert_all_classified(plan, allow_zero_case_for_live_discovery=args.check_test_discovery)
+    needs_execution = bool(
+        args.check_test_discovery
+        or args.audit_independent
+        or args.verify_evidence
+        or args.run_triggered
+        or args.run_all_explicit
+    )
+    assert_all_classified(plan, allow_zero_case_for_live_discovery=needs_execution)
     print(
         f"Fixed-tree classification passed ({snapshot.commit_sha[:10]}): "
         f"core={len(plan.core_cnlaw)}, national={len(plan.national_src)}, "
@@ -1199,13 +1224,6 @@ def main(argv: list[str] | None = None) -> int:
         f"explicit_e2e={len(plan.explicit_e2e_tests)}, unclassified=0."
     )
 
-    needs_execution = bool(
-        args.check_test_discovery
-        or args.audit_independent
-        or args.verify_evidence
-        or args.run_triggered
-        or args.run_all_explicit
-    )
     if not needs_execution:
         return 0
 
@@ -1229,8 +1247,12 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     with isolated_commit_workspace(snapshot, ROOT, ignore_paths=ignore_paths) as exec_root:
-        if args.check_test_discovery:
-            verify_default_unit_test_discovery(plan, ROOT, exec_root=exec_root)
+        if args.check_test_discovery or plan.zero_case_tests:
+            verify_default_unit_test_discovery(
+                plan, ROOT, exec_root=exec_root, pending_only=not args.check_test_discovery
+            )
+            # Evidence validation must use the loader's verdict on this tree.
+            plan = replace(plan, zero_case_tests=())
 
         if args.check_classification and not (
             args.audit_independent or args.run_triggered or args.run_all_explicit or args.verify_evidence

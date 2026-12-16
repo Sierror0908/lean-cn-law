@@ -6,6 +6,7 @@ from __future__ import annotations
 import copy
 import os
 from pathlib import Path
+import py_compile
 import shutil
 import subprocess
 import sys
@@ -360,6 +361,47 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Evidence counts mismatch"):
             verify_coverage.verify_evidence_record(bad_count_bool, plan, expected_theorems)
 
+    def test_shell_lake_launcher_enters_isolated_checkout(self) -> None:
+        from unittest.mock import patch
+
+        with (
+            patch.object(verify_coverage, "_use_native_lake", return_value=False),
+            patch.object(verify_coverage, "lean_file_path", return_value="/mnt/c/isolated tree") as path,
+            patch.object(verify_coverage, "lean_cmd", return_value=["wsl", "bash"]) as launcher,
+            patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "")),
+        ):
+            verify_coverage._run_lake(["env", "lean", "--stdin"], cwd=self.root)
+        path.assert_called_once_with(self.root.resolve())
+        launcher.assert_called_once_with("cd '/mnt/c/isolated tree' && lake env lean --stdin")
+
+    def test_discovery_and_explicit_tests_ignore_stale_bytecode(self) -> None:
+        # A checkout can replace source in the same second without changing its size.
+        # Git ignores the old timestamp-based cache, even with a clean worktree.
+        paths = ["scripts/tests/test_sample.py", "scripts/tests/review_declarations_e2e.py"]
+        for rel, before, after in (
+            (paths[0], "test_ok", "demo_ok"),
+            (paths[1], "(True)", "(0==1)"),
+        ):
+            path = self.root / rel
+            old = path.read_text(encoding="utf-8")
+            new = old.replace(before, after)
+            self.assertNotEqual(old, new)
+            self.assertEqual(len(old), len(new))
+            stamp = path.stat().st_mtime_ns
+            py_compile.compile(str(path), doraise=True,
+                               invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+            path.write_text(new, encoding="utf-8", newline="\n")
+            os.utime(path, ns=(stamp, stamp))
+        _git(self.root, "add", *paths)
+        _git(self.root, "commit", "-qm", "replace test sources without changing size or mtime")
+        self.assertEqual(_git(self.root, "status", "--porcelain"), "")
+        plan = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
+        with self.assertRaisesRegex(RuntimeError, "produced 0 cases"):
+            verify_coverage.verify_default_unit_test_discovery(plan, self.root)
+        selection = verify_coverage.select_explicit_e2e_tests(plan, changed_paths=paths)
+        with self.assertRaisesRegex(RuntimeError, "Explicit E2E test failed"):
+            verify_coverage.run_explicit_e2e_tests(plan, selection, self.root)
+
     def test_e2e_dirty_dependency_is_isolated_and_cannot_forge_pass(self) -> None:
         from unittest.mock import patch
 
@@ -482,6 +524,9 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         self.assertTrue(sel_del["scripts/tests/norm_verify_lookup_e2e.py"]["should_run"])
 
     def test_default_test_classification_and_unittest_discovery_reject_unrunnable_files(self) -> None:
+        import json
+        from unittest.mock import patch
+
         # Baseline passes both classification and live unittest discovery parity.
         plan_ok = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
         counts = verify_coverage.verify_default_unit_test_discovery(plan_ok, self.root)
@@ -513,6 +558,9 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
             verify_coverage.assert_all_classified(plan_zero)
         with self.assertRaisesRegex(RuntimeError, r"produced 0 cases under unittest discovery[\s\S]*test_module_functions\.py"):
             verify_coverage.verify_default_unit_test_discovery(plan_zero, self.root)
+        with patch.object(verify_coverage, "ROOT", self.root):
+            with self.assertRaisesRegex(RuntimeError, r"produced 0 cases under unittest discovery"):
+                verify_coverage.main(["--audit-independent", "--layer", "national", "--no-base"])
         mod_funcs.unlink()
         _git(self.root, "add", "-u", "scripts/tests/test_module_functions.py")
         _git(self.root, "commit", "-qm", "remove module-level test function")
@@ -558,6 +606,29 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         counts_inh = verify_coverage.verify_default_unit_test_discovery(plan_inh, self.root)
         self.assertEqual(counts_inh["scripts/tests/test_inherited.py"], 1)
 
+        # National CI does not pass --check-test-discovery. Evidence must count
+        # inherited suites and preserve the live discovery result on replay.
+        # A separate core-only suite requires a dependency absent from national.
+        sample = self.root / "scripts/tests/test_sample.py"
+        sample.write_text("import missing_core_dependency\n" + sample.read_text(encoding="utf-8"),
+                          encoding="utf-8", newline="\n")
+        _git(self.root, "add", "scripts/tests/test_sample.py")
+        _git(self.root, "commit", "-qm", "model a core-only test dependency")
+        national = ["--layer", "national", "--no-base"]
+        evidence = self.root / "coverage.json"
+        inventory = {"modules": ["CnLawNormVerify.NationalTool"], "theorems": []}
+        with (
+            patch.object(verify_coverage, "ROOT", self.root),
+            patch.object(verify_coverage, "_run_lake", return_value=json.dumps(inventory)),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "missing_core_dependency"):
+                verify_coverage.main(["--check-test-discovery"])
+            self.assertEqual(verify_coverage.main([
+                *national, "--audit-independent", "--write-evidence", str(evidence),
+            ]), 0)
+            self.assertEqual(json.loads(evidence.read_text(encoding="utf-8"))["counts"]["default_unit_tests"], 3)
+            self.assertEqual(verify_coverage.main([*national, "--verify-evidence", str(evidence)]), 0)
+
 
 class IncrementalConformanceSelectionTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -572,6 +643,58 @@ class IncrementalConformanceSelectionTests(unittest.TestCase):
         path = self.root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
+
+    def test_inventory_budget_is_local_and_preserves_structural_imports(self) -> None:
+        from unittest.mock import patch
+
+        check = check_semantics_conformance
+        self._write("CnLaw/Semantics/Example.lean", "")
+        drivers = []
+
+        def capture(cmd, **kwargs):
+            if cmd[:3] == ["lake", "env", "lean"]:
+                drivers.append(Path(cmd[3]).read_text(encoding="utf-8"))
+            return subprocess.CompletedProcess(cmd, 0)
+
+        with (
+            patch.object(check, "ROOT", self.root),
+            patch.object(check, "structural_snapshot_inputs", return_value=(["CnLawNational.Sample"], "[]", "[]")),
+            patch.object(check, "edition_reverse_dependents", return_value=set()) as dependents,
+            patch.object(check, "edition_owner_candidates", return_value=set()),
+            patch.object(check, "organization_owner_candidates", return_value=set()),
+            patch.object(check, "changed_edition_candidates", return_value=set()),
+            patch.object(check, "scripts_lean_violations", return_value=[]),
+            patch.object(check, "changed_modules", return_value=["CnLaw.Semantics.Example"]),
+            patch.object(check, "detect_pr_number", return_value=None),
+            patch.object(subprocess, "run", side_effect=capture),
+        ):
+            self.assertEqual(check.main(["--inventory"]), 0)
+            dependents.assert_not_called()
+            self.assertEqual(check.main(["--base", "HEAD"]), 0)
+            dependents.assert_called_once()
+        inventory, incremental = drivers
+        self.assertIn("import CnLawNational.Sample\n", inventory)
+        self.assertRegex(inventory, r'set_option maxHeartbeats [1-9]\d* in\n#eval auditSemantics \["CnLaw.Semantics.Example"\] "\." true false')
+        self.assertNotIn("maxHeartbeats", incremental)
+        self.assertIn('#eval auditSemantics ["CnLaw.Semantics.Example"] "." false false', incremental)
+
+    def test_git_batch_reads_while_writing_and_rejects_incomplete_output(self) -> None:
+        from unittest.mock import patch
+
+        first, second = "a" * 40, "b" * 40
+        payload = "法\n".encode("utf-8")
+        reply = f"{first} blob {len(payload)}\n".encode() + payload + f"\n{second} blob 0\n\n".encode()
+        with patch.object(subprocess, "run") as run:
+            run.return_value = subprocess.CompletedProcess([], 0, reply, b"")
+            self.assertEqual(
+                check_semantics_conformance._git_batch_read_blobs([first, first, second], self.root),
+                {first: "法\n", second: ""},
+            )
+            self.assertEqual(run.call_args.kwargs["input"], f"{first}\n{second}\n".encode())
+            self.assertTrue(run.call_args.kwargs["capture_output"])
+            run.return_value.stdout = reply[:-1]
+            with self.assertRaisesRegex(RuntimeError, "truncated blob"):
+                check_semantics_conformance._git_batch_read_blobs([first, second], self.root)
 
     def test_changed_modules_expands_transitive_tagged_dependents_and_skips_legacy(self) -> None:
         self._write("CnLaw/Semantics/Shared/Base.lean", "@[legal_model] def baseRule : Nat := 1\n")
@@ -720,6 +843,37 @@ class IncrementalConformanceSelectionTests(unittest.TestCase):
                 check_semantics_conformance.changed_modules(base, root=self.root, include_reverse_deps=True),
                 expected,
             )
+
+    def test_untagged_reexport_rechecks_mixed_theorem_importer(self) -> None:
+        from unittest.mock import patch
+
+        self._write(
+            "CnLaw/Semantics/Shared/Base.lean",
+            '@[legal_model] def A.rule : Nat := 1\n@[legal_auxiliary "helper"] def B.rule : Nat := 1\n',
+        )
+        mid = "CnLaw/Semantics/Shared/Mid.lean"
+        exports = "import CnLaw.Semantics.Shared.Base\nnamespace API\nexport A (rule)\nend API\n"
+        self._write(mid, exports)
+        self._write(
+            "CnLaw/Semantics/Shared/Top.lean",
+            "import CnLaw.Semantics.Shared.Mid\nlocal instance : Inhabited (Fin 5) := ⟨0⟩\n"
+            "theorem judgment : API.rule = 1 := rfl\n",
+        )
+        _git(self.root, "add", "CnLaw/Semantics")
+        _git(self.root, "commit", "-qm", "re-export model")
+        self._write(mid, exports.replace("export A", "export B"))
+        _git(self.root, "add", mid)
+        _git(self.root, "commit", "-qm", "redirect the re-export")
+        expected = ["CnLaw.Semantics.Shared.Mid", "CnLaw.Semantics.Shared.Top"]
+        self.assertEqual(check_semantics_conformance.changed_modules("HEAD^", root=self.root), expected)
+        with patch.object(check_semantics_conformance, "_ensure_lean_metadata_tools", return_value=False):
+            self.assertEqual(check_semantics_conformance.changed_modules("HEAD^", root=self.root), expected)
+
+    def test_matching_text_in_another_importer_is_not_preexisting_debt(self) -> None:
+        extract = check_semantics_conformance._extract_error_lines
+        before = extract("ARCHITECTURE REVIEW CnLaw.Semantics.A: 1 issue(s)\nERROR shared\n")
+        after = extract("ARCHITECTURE REVIEW CnLaw.Semantics.B: 1 issue(s)\nERROR shared\n")
+        self.assertEqual(check_semantics_conformance.filter_new_reverse_dep_errors(after, before), after)
 
     def test_filter_new_reverse_dep_errors_ignores_preexisting_baseline_errors(self) -> None:
         pre = ["ERROR Legacy.old: pre-existing issue"]
@@ -992,8 +1146,8 @@ end TransitiveProbe
             self.assertIn("Disallowed axiom 'sorryAx'", rangeless_sorry.stdout + rangeless_sorry.stderr)
 
             # Lean 4 `module` file: implicitly private `theorem x` is excluded from public inventory
-            # (so `#print axioms` never fails on internal private names), while `public theorem y`,
-            # `public section` theorems, and `public theorem _private.*` ARE listed and audited.
+            # (so `#print axioms` never fails on internal private names). A local `public section in`
+            # exports its nested theorem, including a quoted keyword, but not the next one.
             module_vis_res = compile_and_collect(
                 "ModuleVisibilityProbe",
                 "module\n"
@@ -1003,14 +1157,27 @@ end TransitiveProbe
                 "theorem z : True := .intro\n"
                 "private theorem w : True := .intro\n"
                 "end\n"
+                "public section in\n"
+                "set_option pp.universes true in\n"
+                "theorem «end» : True := .intro\n"
+                "theorem hidden_after_in : True := .intro\n"
                 "public theorem _private.issue2034_mod : True := .intro\n",
             )
             self.assertEqual(module_vis_res.returncode, 0, module_vis_res.stdout + module_vis_res.stderr)
             import json as _json
             mod_payload = _json.loads(module_vis_res.stdout)
             pub_names = sorted(item["name"] for item in mod_payload["theorems"])
-            self.assertEqual(pub_names, ["_private.issue2034_mod", "y", "z"])
-            self.assertGreaterEqual(mod_payload["kernel_audited_theorem_constants"], 5)
+            self.assertEqual(pub_names, ["_private.issue2034_mod", "end", "y", "z"])
+            self.assertGreaterEqual(mod_payload["kernel_audited_theorem_constants"], 7)
+            # Quoted source identifiers must parse and round-trip to the canonical inventory.
+            commands = "".join(f"#print axioms {row['print_name']}\n" for row in mod_payload["theorems"])
+            audit = subprocess.run(
+                ["lean", "--stdin"], cwd=ROOT, env=env,
+                input="import ModuleVisibilityProbe\n" + commands,
+                capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
+            verify_coverage.verify_axiom_output_allowlist(audit.stdout, set(pub_names))
 
             # Implicitly private theorem in a `module` file carrying sorryAx MUST still fail closed!
             module_priv_sorry = compile_and_collect(
