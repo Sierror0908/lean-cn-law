@@ -24,6 +24,32 @@ def _git(root: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=root, text=True)
 
 
+def _copy_local_lean_import_closure(src_root: Path, dst_root: Path, entry_rel: str) -> list[str]:
+    """Copy `entry_rel` and all transitively imported local `.lean` files from `src_root` to `dst_root`."""
+    queue: list[str] = [Path(entry_rel).as_posix()]
+    copied: set[str] = set()
+    while queue:
+        rel = queue.pop(0)
+        if rel in copied:
+            continue
+        src_path = src_root / rel
+        if not src_path.is_file():
+            raise FileNotFoundError(f"Expected Lean module missing from {src_root}: {rel}")
+        dst_path = dst_root / rel
+        dst_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_path, dst_path)
+        copied.add(rel)
+
+        cleaned = verify_coverage.strip_lean_comments_and_strings(
+            src_path.read_text(encoding="utf-8")
+        )
+        for mod in verify_coverage.IMPORT_STMT_RE.findall(cleaned):
+            candidate_rel = Path(*mod.split(".")).with_suffix(".lean").as_posix()
+            if candidate_rel not in copied and (src_root / candidate_rel).is_file():
+                queue.append(candidate_rel)
+    return sorted(copied)
+
+
 def _init_mini_repo(root: Path) -> None:
     _git(root, "init", "-q")
     _git(root, "config", "user.email", "test@example.invalid")
@@ -149,20 +175,26 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         self.assertEqual(nat_mods, {"CnLawNormVerify.NationalTool"})
         verify_coverage.verify_evidence_record(evidence, plan, expected_theorems)
 
-        # Unclassified .lean file fails closed with exact path.
+        # Unclassified .lean files (including unknown tools/ files) fail closed with exact paths.
         sneaky_lean = self.root / "Scratch" / "Unverified.lean"
         sneaky_lean.parent.mkdir(parents=True)
         sneaky_lean.write_text("theorem hidden : True := True.intro\n", encoding="utf-8", newline="\n")
-        _git(self.root, "add", "Scratch/Unverified.lean")
+        unknown_tool_lean = self.root / "tools" / "unknown-pilot" / "Sample.lean"
+        unknown_tool_lean.parent.mkdir(parents=True)
+        unknown_tool_lean.write_text("theorem unverified_tool : True := True.intro\n", encoding="utf-8", newline="\n")
+        _git(self.root, "add", "Scratch/Unverified.lean", "tools/unknown-pilot/Sample.lean")
         _git(self.root, "commit", "-qm", "add unclassified lean")
         plan2 = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
-        with self.assertRaisesRegex(RuntimeError, r"Scratch/Unverified\.lean"):
+        with self.assertRaisesRegex(
+            RuntimeError,
+            r"Unclassified \.lean files:[\s\S]*Scratch/Unverified\.lean[\s\S]*tools/unknown-pilot/Sample\.lean",
+        ):
             verify_coverage.assert_all_classified(plan2)
 
         # Unclassified scripts/tests/*.py file also fails closed with exact path.
         sneaky_test = self.root / "scripts" / "tests" / "orphan_e2e.py"
         sneaky_test.write_text("# orphan\n", encoding="utf-8", newline="\n")
-        _git(self.root, "rm", "-q", "Scratch/Unverified.lean")
+        _git(self.root, "rm", "-q", "Scratch/Unverified.lean", "tools/unknown-pilot/Sample.lean")
         _git(self.root, "add", "scripts/tests/orphan_e2e.py")
         _git(self.root, "commit", "-qm", "add unclassified test")
         plan3 = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
@@ -378,6 +410,7 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         # A checkout can replace source in the same second without changing its size.
         # Git ignores the old timestamp-based cache, even with a clean worktree.
         paths = ["scripts/tests/test_sample.py", "scripts/tests/review_declarations_e2e.py"]
+        stamps: list[tuple[Path, int]] = []
         for rel, before, after in (
             (paths[0], "test_ok", "demo_ok"),
             (paths[1], "(True)", "(0==1)"),
@@ -391,9 +424,14 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
             py_compile.compile(str(path), doraise=True,
                                invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
             path.write_text(new, encoding="utf-8", newline="\n")
-            os.utime(path, ns=(stamp, stamp))
+            # Ensure Git stages the same-size content reliably across filesystems (e.g. NTFS),
+            # then restore the original mtime so the stale .pyc timestamp matches the new file.
+            os.utime(path, ns=(stamp + 2_000_000_000, stamp + 2_000_000_000))
+            stamps.append((path, stamp))
         _git(self.root, "add", *paths)
         _git(self.root, "commit", "-qm", "replace test sources without changing size or mtime")
+        for path, stamp in stamps:
+            os.utime(path, ns=(stamp, stamp))
         self.assertEqual(_git(self.root, "status", "--porcelain"), "")
         plan = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
         with self.assertRaisesRegex(RuntimeError, "produced 0 cases"):
@@ -1295,6 +1333,57 @@ end TransitiveProbe
             self.assertNotEqual(audit_rename.returncode, 0)
             self.assertIn("TransitiveProbe.topJudgment: theorem statement has no bound legal model", audit_rename.stdout)
 
+    def test_copy_local_lean_import_closure_handles_transitive_local_imports(self) -> None:
+        """Fixture helper must copy transitive local imports (e.g. CnLaw.Syntax.*) and ignore comments/Lean."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            src = tmp_path / "src"
+            dst = tmp_path / "dst"
+            (src / "CnLawNormVerify").mkdir(parents=True)
+            (src / "CnLaw" / "Syntax").mkdir(parents=True)
+            (src / "CnLawNormVerify" / "Inventory.lean").write_text(
+                "import Lean\n"
+                "-- import CnLaw.Syntax.CommentedOut\n"
+                "import CnLaw.Syntax.Article\n"
+                'def note := "import CnLaw.Syntax.InString"\n',
+                encoding="utf-8",
+                newline="\n",
+            )
+            (src / "CnLaw" / "Syntax" / "Article.lean").write_text(
+                "import CnLaw.Syntax.EditionRegistry\n"
+                "def articleTag : Nat := 1\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            (src / "CnLaw" / "Syntax" / "EditionRegistry.lean").write_text(
+                "def editionTag : Nat := 1\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            (src / "CnLaw" / "Syntax" / "CommentedOut.lean").write_text(
+                "def ignored : Nat := 0\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            (src / "CnLaw" / "Syntax" / "InString.lean").write_text(
+                "def ignored2 : Nat := 0\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            copied = _copy_local_lean_import_closure(src, dst, "CnLawNormVerify/Inventory.lean")
+            self.assertEqual(
+                copied,
+                [
+                    "CnLaw/Syntax/Article.lean",
+                    "CnLaw/Syntax/EditionRegistry.lean",
+                    "CnLawNormVerify/Inventory.lean",
+                ],
+            )
+            for rel in copied:
+                self.assertTrue((dst / rel).is_file())
+            self.assertFalse((dst / "CnLaw/Syntax/CommentedOut.lean").exists())
+            self.assertFalse((dst / "CnLaw/Syntax/InString.lean").exists())
+
     def test_fixed_tree_lean_dependency_isolation_blocks_cross_commit_and_dirty_dep(self) -> None:
         """Real Lean E2E regression for P1-1: cross-commit A/B and uncommitted dependency edits."""
         from unittest.mock import patch
@@ -1304,13 +1393,24 @@ end TransitiveProbe
             repo = tmp_path / "repo"
             repo.mkdir()
             _init_mini_repo(repo)
-            # Populate minimal real Lake project including real CnLawNormVerify/Inventory.lean.
+            # Populate minimal real Lake project including real CnLawNormVerify/Inventory.lean
+            # and its full transitive local import closure so future Inventory imports stay self-contained.
             shutil.copy(ROOT / "lean-toolchain", repo / "lean-toolchain")
-            shutil.copy(ROOT / "CnLawNormVerify/Inventory.lean", repo / "CnLawNormVerify/Inventory.lean")
+            inventory_closure = _copy_local_lean_import_closure(
+                ROOT, repo, "CnLawNormVerify/Inventory.lean"
+            )
+            lib_roots = sorted(
+                {"CnLaw", "CnLawNormVerify"}
+                | {
+                    Path(rel).parts[0] if len(Path(rel).parts) > 1 else Path(rel).stem
+                    for rel in inventory_closure
+                }
+            )
+            lakefile_lines = ['name = "CnLaw"']
+            for lib in lib_roots:
+                lakefile_lines.append(f'[[lean_lib]]\nname = "{lib}"')
             (repo / "lakefile.toml").write_text(
-                'name = "CnLaw"\n'
-                '[[lean_lib]]\nname = "CnLaw"\n'
-                '[[lean_lib]]\nname = "CnLawNormVerify"\n',
+                "\n".join(lakefile_lines) + "\n",
                 encoding="utf-8",
                 newline="\n",
             )
@@ -1330,7 +1430,7 @@ end TransitiveProbe
                 "add",
                 "lean-toolchain",
                 "lakefile.toml",
-                "CnLawNormVerify/Inventory.lean",
+                *inventory_closure,
                 "CnLaw/Support.lean",
                 "CnLawNormVerify/Pairing.lean",
             )

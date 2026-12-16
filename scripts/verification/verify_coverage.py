@@ -332,7 +332,12 @@ def assert_all_classified(
             "(would bypass verify.py):\n  " + "\n  ".join(plan.misplaced_advisory)
         )
     if plan.unclassified_lean:
-        issues.append("Unclassified .lean files:\n  " + "\n  ".join(plan.unclassified_lean))
+        issues.append(
+            "Unclassified .lean files:\n  "
+            + "\n  ".join(plan.unclassified_lean)
+            + "\n  (Assign each file to an explicit verification bucket or add a documented entry "
+            "with scope/reason/alternative_check in scripts/verification/verify_coverage.py)"
+        )
     if plan.unclassified_tests:
         issues.append("Unclassified scripts/tests/*.py files:\n  " + "\n  ".join(plan.unclassified_tests))
     if plan.zero_case_tests and not allow_zero_case_for_live_discovery:
