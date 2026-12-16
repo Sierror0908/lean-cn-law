@@ -174,7 +174,7 @@ theorem nextDate_agrees_with_nextDay
 
 /-- Civil Code Arts. 202 + 203(1) pipeline bridged to a multi-year `StatutoryHolidayCalendar`.
 Computes the exact Art. 202 corresponding/month-end date for `years` years and `months` months
-(requiring `years + months > 0` so zero-length periods fail closed as `.invalidPeriod`) and
+(requiring `years + months > 0` so zero-length periods fail closed as `.nonPositivePeriod`) and
 rolls over statutory holidays using `cal.computePeriodEnd` (failing closed to
 `.missingHolidayData` on uncovered dates and `.scheduleConflict` on contradictory notices). -/
 @[legal_model] def periodLastDayWithCalendar

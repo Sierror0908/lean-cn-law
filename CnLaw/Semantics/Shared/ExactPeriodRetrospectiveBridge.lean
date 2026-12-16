@@ -251,6 +251,7 @@ paired date is `none`). -/
     (policy : HolidayPolicy := .rolloverToNextWorkday) :
     TimeOutcome SetAsideWindowInput :=
   if !optionYmdValid receiptDay || !optionYmdValid applicationDay then .unknown .invalidDate
+  else if months == 0 then .unknown .nonPositivePeriod
   else
     match receiptDay, applicationDay with
     | some r, some a =>
@@ -317,6 +318,8 @@ theorem arbitration_legacy_six_months_strictly_exceeds_180
   by_cases hinv : (!optionYmdValid (some r) || !optionYmdValid (some a)) = true
   · simp [hinv] at h
   · simp only [hinv, Bool.false_eq_true, ↓reduceIte] at h
+    have h6 : ((6 == 0) : Bool) = false := by decide
+    simp only [h6, Bool.false_eq_true, ↓reduceIte] at h
     cases hraw : computeRawPeriodEnd r (.months 6) .excludeStartDay cal.classify with
     | unknown _ => simp [hraw] at h
     | determined rawEnd =>
@@ -511,20 +514,25 @@ compares `exerciseDay` against the exact 1-calendar-year deadline from `knownGro
   if !optionYmdValid knownGroundDay || !optionYmdValid exerciseDay || !optionYmdValid demandEndDay then
     .unknown .invalidDate
   else
-    match knownGroundDay, exerciseDay with
-    | none, _ => .determined .undeterminedNoStart
-    | some _, none => .determined .unexercised
-    | some k, some e =>
-      match cal.computePeriodEnd k (.years 1) .excludeStartDay policy with
-      | .unknown reason => .unknown reason
-      | .determined oneYearEnd =>
-        let effEnd :=
-          match demandEndDay with
-          | none => oneYearEnd
-          | some d => if d.le oneYearEnd then d else oneYearEnd
-        if e.lt k then .determined .undeterminedNoStart
-        else if e.le effEnd then .determined .alive
-        else .determined .extinguished
+    match exerciseDay with
+    | none => .determined .unexercised
+    | some e =>
+      match knownGroundDay with
+      | none =>
+        match demandEndDay with
+        | none => .determined .undeterminedNoStart
+        | some d => .determined (if e.le d then .alive else .extinguished)
+      | some k =>
+        match cal.computePeriodEnd k (.years 1) .excludeStartDay policy with
+        | .unknown reason => .unknown reason
+        | .determined oneYearEnd =>
+          let effEnd :=
+            match demandEndDay with
+            | none => oneYearEnd
+            | some d => if d.le oneYearEnd then d else oneYearEnd
+          if e.lt k then .determined .undeterminedNoStart
+          else if e.le effEnd then .determined .alive
+          else .determined .extinguished
 
 /-! ## 9. Civil Code Art. 621(2) Sale Inspection Limit (`SaleInspectionPeriod`) -/
 
@@ -537,14 +545,14 @@ subject to quality-guarantee period precedence and Art. 621(3) seller bad-faith 
     (sellerKnewOrShouldKnow : Bool := false)
     (policy : HolidayPolicy := .rolloverToNextWorkday) :
     TimeOutcome InspectionNoticeResult :=
-  if !deliveryDay.valid || !noticeDay.valid then .unknown .invalidDate
+  if !deliveryDay.valid || !noticeDay.valid || !optionYmdValid qualityGuaranteeEnd then
+    .unknown .invalidDate
   else if sellerKnewOrShouldKnow then .determined .unrestrictedSellerBadFaith
   else if noticeDay.lt deliveryDay then .determined .undetermined
   else
     match qualityGuaranteeEnd with
     | some qg =>
-      if !qg.valid then .unknown .invalidDate
-      else .determined (if noticeDay.le qg then .timelyNotice else .deemedConforming)
+      .determined (if noticeDay.le qg then .timelyNotice else .deemedConforming)
     | none =>
       match cal.computePeriodEnd deliveryDay (.years 2) .excludeStartDay policy with
       | .unknown reason => .unknown reason
@@ -650,32 +658,32 @@ representation) and 191 (minor victim's 18th birthday) with `StatutoryHolidayCal
     (filedByWife courtDeemsNecessary wifeIsPregnant : Bool)
     (childbirthDay pregnancyTerminationDay filingDay : Option Ymd)
     (policy : HolidayPolicy := .noRollover) : TimeOutcome Bool :=
-  if filedByWife || courtDeemsNecessary then .determined false
+  if !optionYmdValid childbirthDay || !optionYmdValid pregnancyTerminationDay || !optionYmdValid filingDay then
+    .unknown .invalidDate
+  else if filedByWife || courtDeemsNecessary then .determined false
   else if wifeIsPregnant then .determined true
   else
     match filingDay with
     | none => .determined false
     | some f =>
-      if !f.valid then .unknown .invalidDate
-      else
-        let checkBirth : TimeOutcome Bool :=
-          match childbirthDay with
-          | none => .determined false
-          | some b =>
-            match cal.computePeriodEnd b (.years 1) .excludeStartDay policy with
-            | .unknown reason => .unknown reason
-            | .determined endDay => .determined (b.le f && f.le endDay)
-        let checkTerm : TimeOutcome Bool :=
-          match pregnancyTerminationDay with
-          | none => .determined false
-          | some t =>
-            match cal.computePeriodEnd t (.months 6) .excludeStartDay policy with
-            | .unknown reason => .unknown reason
-            | .determined endDay => .determined (t.le f && f.le endDay)
-        match checkBirth, checkTerm with
-        | .unknown r, _ => .unknown r
-        | _, .unknown r => .unknown r
-        | .determined b1, .determined b2 => .determined (b1 || b2)
+      let checkBirth : TimeOutcome Bool :=
+        match childbirthDay with
+        | none => .determined false
+        | some b =>
+          match cal.computePeriodEnd b (.years 1) .excludeStartDay policy with
+          | .unknown reason => .unknown reason
+          | .determined endDay => .determined (b.le f && f.le endDay)
+      let checkTerm : TimeOutcome Bool :=
+        match pregnancyTerminationDay with
+        | none => .determined false
+        | some t =>
+          match cal.computePeriodEnd t (.months 6) .excludeStartDay policy with
+          | .unknown reason => .unknown reason
+          | .determined endDay => .determined (t.le f && f.le endDay)
+      match checkBirth, checkTerm with
+      | .unknown r, _ => .unknown r
+      | _, .unknown r => .unknown r
+      | .determined b1, .determined b2 => .determined (b1 || b2)
 
 /-- Universal divergence theorem for Civil Code Art. 1082: for EVERY valid pregnancy-termination
 date `t` and EVERY `StatutoryHolidayCalendar`, when the exact 6-month period resolves to `endDay`,
@@ -693,8 +701,8 @@ theorem art1082_six_months_bar_strictly_exceeds_180
   have hlt : t.lt endDay = true := (toOrdinal_lt_iff ht hendV).mp (by omega)
   refine ⟨hgt, ?_⟩
   unfold isHusbandDivorceFilingBarredExact
-  simp only [Bool.or_self, Bool.false_eq_true, ↓reduceIte, hendV, Bool.not_true, h,
-    Ymd.le, hlt, Bool.or_true, beq_self_eq_true, Bool.true_or, Bool.and_self]
+  simp only [optionYmdValid, ht, hendV, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+    ↓reduceIte, h, Ymd.le, hlt, Bool.or_true, beq_self_eq_true, Bool.true_or, Bool.and_self]
 
 /-! ## 14. Concrete Divergence & Regression Witnesses Across All 12 Upgraded Modules -/
 
@@ -769,13 +777,21 @@ theorem retrospective_twelve_modules_divergence_witnesses :
       .determined true ∧
     isHusbandDivorceFilingBarred
       ⟨false, false, false, none, some (⟨2024, 3, 11⟩ : Ymd).toOrdinal, some (⟨2024, 9, 11⟩ : Ymd).toOrdinal⟩ = false ∧
-    -- 9. Fail-closed invalid-date checks (including single-sided Option Ymd and optional demandEndDay)
+    -- 9. Fail-closed invalid-date, zero-period & Art. 564(2) demand-only checks
     setAsideWindowExactInput emptyCal (some ⟨2024, 2, 30⟩) none 3 .noRollover = .unknown .invalidDate ∧
+    setAsideWindowExactInput emptyCal none none 0 .noRollover = .unknown .nonPositivePeriod ∧
     effectiveGuaranteePeriodEndExact emptyCal none (.agreedEndDay ⟨2024, 2, 30⟩) .noRollover = .unknown .invalidDate ∧
     lostPropertyRecoveryTimelyExact emptyCal (some ⟨2024, 2, 30⟩) none .noRollover = .unknown .invalidDate ∧
     evaluateTerminationRightPeriodExact emptyCal (some ⟨2023, 3, 11⟩) (some ⟨2023, 6, 1⟩) (some ⟨2024, 2, 30⟩) .noRollover =
       .unknown .invalidDate ∧
+    evaluateTerminationRightPeriodExact emptyCal none none none .noRollover = .determined .unexercised ∧
+    evaluateTerminationRightPeriodExact emptyCal none (some ⟨2024, 5, 1⟩) (some ⟨2024, 4, 30⟩) .noRollover =
+      .determined .extinguished ∧
+    evaluateSaleInspectionOuterLimitExact emptyCal ⟨2023, 3, 11⟩ ⟨2023, 3, 11⟩ (some ⟨2024, 2, 30⟩) true .noRollover =
+      .unknown .invalidDate ∧
     evaluateDuressRevocationExact emptyCal ⟨2020, 1, 1⟩ (some ⟨2024, 2, 30⟩) ⟨2026, 1, 1⟩ .noRollover =
+      .unknown .invalidDate ∧
+    isHusbandDivorceFilingBarredExact emptyCal true false false (some ⟨2024, 2, 30⟩) none none .noRollover =
       .unknown .invalidDate := by
   decide
 
@@ -824,6 +840,10 @@ theorem retrospective_twelve_modules_divergence_witnesses :
 @[legal_source] def civilCodeArt152p1Source : SourceText where
   provision := ⟨.registered "cn_03_001", "2021-01-01", 152, "1"⟩
   quotation := "有下列情形之一的，撤销权消灭：（一）当事人自知道或者应当知道撤销事由之日起一年内、重大误解的当事人自知道或者应当知道撤销事由之日起九十日内没有行使撤销权；（二）当事人受胁迫，自胁迫行为终止之日起一年内没有行使撤销权；（三）当事人知道撤销事由后明确表示或者以自己的行为表明放弃撤销权。"
+
+@[legal_source] def civilCodeArt152p2Source : SourceText where
+  provision := ⟨.registered "cn_03_001", "2021-01-01", 152, "2"⟩
+  quotation := "当事人自民事法律行为发生之日起五年内没有行使撤销权的，撤销权消灭。"
 
 @[legal_source] def civilCodeArt190Source : SourceText where
   provision := ⟨.registered "cn_03_001", "2021-01-01", 190, "1"⟩
@@ -932,6 +952,7 @@ theorem retrospective_twelve_modules_divergence_witnesses :
 @[legal_model] def duressRevocationExactModel :
     LegalModel (StatutoryHolidayCalendar → Ymd → Option Ymd → Ymd → HolidayPolicy → TimeOutcome RevocationStatus) :=
   ⟨{ source := civilCodeArt152p1Source, methods := [.literal, .systematic]
+     supporting := [⟨civilCodeArt152p2Source, .relatedProvision, "第 152 条第 2 款规定自民事法律行为发生之日起五年的绝对除斥上限。"⟩]
      conclusion := "胁迫撤销权按胁迫行为终止之日起一年公历除斥期间核算，并受民事法律行为发生之日起五年公历绝对上限约束。"
      scopeNote := "仅核算第 152 条胁迫撤销一年期与五年上限，不含胁迫事实认定。"
      externalFacts := ["法定节假日日历表、民事法律行为发生日、胁迫行为终止日与撤销权行使日。"] },

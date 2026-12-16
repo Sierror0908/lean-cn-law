@@ -14,7 +14,7 @@
 | 《民法典》第 1077 条、第 203 条 · `DivorceRegistration.Periods` | 依次依多年度节假日历核算离婚冷静期 30 日与离婚证共同申请期 30 日顺延天数，全称证成两段届满日均为有效工作日且序数严格对齐。 | `divorcePeriodsOfHoliday`、`divorcePeriodsOfHoliday_sound` |
 | 《民法典》第 188、194、195、199 条 · `StatutoryTimePeriod` | 提供直接接收 `StatutoryHolidayCalendar` 的普通诉讼时效、二十年最长保护期与除斥期间入口，证成二十年上限约束。 | `evaluateCivilOrdinaryLimitationWithCalendar`、`evaluateCivilLongStopWithCalendar`、`evaluateCivilExclusionWithCalendar`、`civil_ordinary_limitation_with_calendar_bounded` |
 
-2024–2025 国务院办公厅官方放假通知（国办发明电〔2023〕7号、国办发明电〔2024〕12号）回放见证（`OfficialReplay.holiday_calendar_bridge_concrete_witnesses`）：`2023-11-01 + 6个月 = 2024-05-01` 顺延五一假期至 `2024-05-06`；调休上班周六 `2024-05-11` 不顺延；`2024-07-01 + 3个月 = 2024-10-01` 顺延国庆假期至 `2024-10-08`；`2024-07-01 + 6个月 = 2025-01-01` 跨年顺延至 `2025-01-02`；未覆盖年份 `2026-01-01` 失效关闭为 `.missingHolidayData`。
+2024–2025 国务院办公厅全量官方放假通知（国办发明电〔2023〕7号、国办发明电〔2024〕12号）回放见证（`OfficialReplay.holiday_calendar_bridge_concrete_witnesses`）：`2024-01-10 + 1个月 = 2024-02-10` 顺延春节假期至调休周日 `2024-02-18`；`2023-11-01 + 6个月 = 2024-05-01` 顺延五一假期至 `2024-05-06`；调休上班周六 `2024-05-11` 不顺延；`2024-05-10 + 1个月 = 2024-06-10` 顺延端午至 `2024-06-11`；`2024-07-01 + 3个月 = 2024-10-01` 顺延国庆假期至 `2024-10-08`；`2024-07-01 + 6个月 = 2025-01-01` 跨年顺延至 `2025-01-02`；`2024-12-28 + 1个月 = 2025-01-28` 顺延 2025 春节至 `2025-02-05`；未覆盖年份 `2026-01-01` 失效关闭为 `.missingHolidayData`。
 
 ## 二、全仓早期固定天数近似回溯抽检与 12 模块合批精确公历升级
 
