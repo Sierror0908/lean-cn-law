@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 import re
@@ -25,10 +26,15 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-APPROVAL_MARKER_RE = re.compile(r"--\s*time-period-approx-ok\s*:\s*(\S.+)")
+APPROVAL_MARKER_RE = re.compile(r"--\s*time-period-approx-ok\s*:\s*(\S.*)")
+RAW_STRING_RE = re.compile(r'''(?<![\w'.])r(#+)"''')
+CHAR_RE = re.compile(r"""(?<![\w'])'(?:[^'\\]|\\.)'""")
+QUOTED_ID_RE = re.compile(r"«[^»]*»")
+STATUTORY_SOURCE_RE = re.compile(r"第\s*[\d一二三四五六七八九十百千万零〇]+\s*条|法条|原文|明文")
+APPROXIMATION_RE = re.compile(r"近似|折算|换算|粗算|暂按|估算|约为|approx", re.IGNORECASE)
 MODEL_DECL_START_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+)*"
-    r"(def|abbrev|structure|instance)\b(?:\s+([A-Za-z_][A-Za-z0-9_']*))?"
+    rf"(def|abbrev|structure|instance)\b(?:\s+([A-Za-z_][A-Za-z0-9_']*|{QUOTED_ID_RE.pattern}))?"
 )
 NON_MODEL_DECL_START_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|partial\s+)*"
@@ -37,10 +43,7 @@ NON_MODEL_DECL_START_RE = re.compile(
 STANDALONE_ATTR_LINE_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)+$")
 
 # (fixed_days, statutory month/year pattern, literal-days statutory pattern, human label)
-# Note: PRC statutes write literal statutory day counts in Chinese numerals
-# (e.g., "连续一百八十日以上", "九十日内"), whereas approximation comments write
-# Arabic digits like "按 180 日近似" or "365 日近似". Matching Chinese statutory
-# day forms avoids letting an approximation note mask itself as a literal-day statute.
+# Accept Arabic day counts only with an explicit local statutory reference (see scan_source).
 PERIOD_RULES: tuple[tuple[int, re.Pattern[str], re.Pattern[str], str], ...] = (
     (
         90,
@@ -87,8 +90,8 @@ TIME_CONTEXT_RE = re.compile(
     re.IGNORECASE,
 )
 MONTH_UNIT_COMPARE_RE = re.compile(
-    r"\bmonths?\b\s*(?:≤|<=|<|≥|>=|>|==|=)\s*(?:90|180)\b|"
-    r"\b(?:90|180)\b\s*(?:≤|<=|<|≥|>=|>|==|=)\s*\bmonths?\b",
+    r"\bmonths?\b\s*(?:≤|<=|<|≥|>=|>|==|=)\s*(90|180)\b|"
+    r"\b(90|180)\b\s*(?:≤|<=|<|≥|>=|>|==|=)\s*\bmonths?\b",
     re.IGNORECASE,
 )
 DAY_ARITH_RE = re.compile(r"[+\-]\s*(90|180|365|730|1095|1825)\b|\b(90|180|365|730|1095|1825)\s*[+\-]")
@@ -106,70 +109,92 @@ class Finding:
     approved_reason: str | None = None
 
 
-def strip_lean_comments_and_strings(source: str) -> list[str]:
-    """Return per-line code text with Lean comments and string literals blanked out."""
-    out_chars: list[str] = []
-    i = 0
-    n = len(source)
-    block_depth = 0
-    in_string = False
-    while i < n:
-        ch = source[i]
-        nxt = source[i + 1] if i + 1 < n else ""
-        if block_depth > 0:
-            if ch == "/" and nxt == "-":
-                block_depth += 1
-                out_chars.extend((" ", " "))
+def lean_lines(source: str) -> Iterator[tuple[str, str, str | None]]:
+    """Keep code positions, local documentation and real line-comment approvals separate."""
+    depth = 0
+    string_end = ""
+    # One brace depth per nested s!"…" string: 0 in its text, >0 in a {term}.
+    # Terms can contain strings and comments of their own.
+    interpolations: list[int] = []
+    after_bang = False
+    for line in source.splitlines():
+        code = list(line)
+        comments: list[str] = []
+        approval = None
+        i = 0
+        while i < len(line):
+            start = i
+            if depth:
+                if line.startswith("/-", i):
+                    depth += 1
+                    i += 2
+                elif line.startswith("-/", i):
+                    depth -= 1
+                    i += 2
+                else:
+                    i += 1
+                if not interpolations:
+                    comments.append(line[start:i])
+            elif string_end:
+                if line.startswith(string_end, i):
+                    if interpolations and interpolations[-1] == 0:
+                        interpolations.pop()
+                    i += len(string_end)
+                    string_end = ""
+                elif string_end == '"' and line[i] == "\\":
+                    i = min(i + 2, len(line))
+                elif interpolations and interpolations[-1] == 0 and line[i] == "{":
+                    interpolations[-1] = 1
+                    string_end = ""
+                    i += 1
+                else:
+                    i += 1
+            elif line.startswith("/-", i):
+                depth = 1
+                if not interpolations:
+                    comments.append(" /-")
                 i += 2
-            elif ch == "-" and nxt == "/":
-                block_depth -= 1
-                out_chars.extend((" ", " "))
-                i += 2
-            elif ch == "\n":
-                out_chars.append("\n")
+            elif line.startswith("--", i):
+                if not interpolations:
+                    comments.append(" " + line[i:])
+                    marker = APPROVAL_MARKER_RE.match(line, i)
+                    if marker:
+                        approval = marker.group(1).strip()
+                i = len(line)
+            elif line[i] == "«" and (ident := QUOTED_ID_RE.match(line, i)):
+                i = ident.end()
+                after_bang = False
+                if not interpolations:
+                    continue  # Preserve the name as time context, without lexing its contents.
+            elif line[i] == '"' or line[i] == "«":
+                if line[i] == '"' and after_bang:
+                    interpolations.append(0)
+                after_bang = False
+                string_end = '"' if line[i] == '"' else "»"
                 i += 1
+            elif line[i] == "r" and (raw := RAW_STRING_RE.match(line, i)):
+                string_end = '"' + raw.group(1)
+                i = raw.end()
+            elif line[i] == "'" and (char := CHAR_RE.match(line, i)):
+                i = char.end()
             else:
-                out_chars.append(" ")
+                if not line[i].isspace():
+                    after_bang = line[i] == "!"
                 i += 1
-            continue
-        if in_string:
-            if ch == "\\" and i + 1 < n:
-                out_chars.extend((" ", "\n" if nxt == "\n" else " "))
-                i += 2
-            elif ch == '"':
-                in_string = False
-                out_chars.append(" ")
-                i += 1
-            elif ch == "\n":
-                out_chars.append("\n")
-                i += 1
-            else:
-                out_chars.append(" ")
-                i += 1
-            continue
-        if ch == "/" and nxt == "-":
-            block_depth = 1
-            out_chars.extend((" ", " "))
-            i += 2
-        elif ch == "-" and nxt == "-":
-            while i < n and source[i] != "\n":
-                out_chars.append(" ")
-                i += 1
-        elif ch == '"':
-            in_string = True
-            out_chars.append(" ")
-            i += 1
-        else:
-            out_chars.append(ch)
-            i += 1
-    return "".join(out_chars).splitlines()
+                if not interpolations:
+                    continue
+                if line[start] == "{":
+                    interpolations[-1] += 1
+                elif line[start] == "}":
+                    interpolations[-1] -= 1
+                    if interpolations[-1] == 0:
+                        string_end = '"'
+            code[start:i] = " " * (i - start)
+        yield "".join(code), "".join(comments), approval
 
 
 def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None) -> list[Finding]:
     """Scan a Lean Semantics module for fixed-day approximations of month/year periods."""
-    raw_lines = source.splitlines()
-    code_lines = strip_lean_comments_and_strings(source)
-
     active_rules = [
         (days, month_year_re, literal_days_re, label)
         for days, month_year_re, literal_days_re, label in PERIOD_RULES
@@ -190,11 +215,9 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
     pending_approval: str | None = None
     pending_doc_lines: list[str] = []
     decl_context_lines: list[str] = []
+    decl_doc = ""
 
-    for lineno, (raw, code) in enumerate(zip(raw_lines, code_lines), start=1):
-        marker = APPROVAL_MARKER_RE.search(raw)
-        line_approved = marker.group(1).strip() if marker else None
-
+    for lineno, (code, comment, line_approved) in enumerate(lean_lines(source), start=1):
         non_model_match = NON_MODEL_DECL_START_RE.match(code)
         model_match = None if non_model_match else MODEL_DECL_START_RE.match(code)
 
@@ -211,22 +234,23 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
             current_name = model_match.group(2) or f"<{current_kind}>"
             decl_approved = line_approved or pending_approval
             pending_approval = None
-            decl_context_lines = [*pending_doc_lines, raw]
+            decl_doc = "\n".join(pending_doc_lines)
+            decl_context_lines = [decl_doc, comment]
             pending_doc_lines = []
         elif STANDALONE_ATTR_LINE_RE.match(code):
             # Standalone attribute lines (e.g. `@[simp]` on its own line) attach to the
             # immediately following declaration, so preserve pending docs and opt-out markers.
             if line_approved:
                 pending_approval = line_approved
-            pending_doc_lines.append(raw)
+            pending_doc_lines.append(comment)
             continue
         elif not code.strip():
             if line_approved:
                 pending_approval = line_approved
-            if raw.strip():
-                pending_doc_lines.append(raw)
+            if comment.strip():
+                pending_doc_lines.append(comment)
                 if current_kind in {"def", "abbrev", "structure", "instance"}:
-                    decl_context_lines.append(raw)
+                    decl_context_lines.append(comment)
             else:
                 # Blank line resets detached pending annotations/docstrings for the next decl.
                 pending_doc_lines = []
@@ -236,19 +260,20 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
             pending_approval = None
             pending_doc_lines = []
             if current_kind in {"def", "abbrev", "structure", "instance"}:
-                decl_context_lines.append(raw)
+                decl_context_lines.append(comment)
 
         if current_kind not in {"def", "abbrev", "structure", "instance"}:
             continue
         if target_lines is not None and lineno not in target_lines:
             continue
 
-        matched_numbers = {int(m.group(1)) for m in NUMBER_RE.finditer(code)}
+        # Exempt occurrences before deduplicating values: months ≤ 180 and
+        # days ≤ 180 can appear in the very same expression.
+        numeric_code = QUOTED_ID_RE.sub(" ", code)
+        month_offsets = {m.start(1) if m[1] else m.start(2) for m in MONTH_UNIT_COMPARE_RE.finditer(numeric_code)}
+        matched_numbers = {int(m[1]) for m in NUMBER_RE.finditer(numeric_code) if m.start() not in month_offsets}
         relevant = sorted(n for n in matched_numbers if n in rule_by_days)
         if not relevant:
-            continue
-
-        if MONTH_UNIT_COMPARE_RE.search(code):
             continue
 
         # Require time/period context on the line or enclosing declaration name,
@@ -256,7 +281,7 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
         has_context = (
             bool(TIME_CONTEXT_RE.search(current_name))
             or bool(TIME_CONTEXT_RE.search(code))
-            or bool(DAY_ARITH_RE.search(code))
+            or bool(DAY_ARITH_RE.search(numeric_code))
         )
         if not has_context:
             continue
@@ -265,13 +290,14 @@ def scan_source(rel_path: str, source: str, target_lines: set[int] | None = None
         approved = line_approved or decl_approved
         for days in relevant:
             month_year_re, literal_days_re, label = rule_by_days[days]
-            # Exempt a declaration as a literal-day statutory rule ONLY when its own
-            # declaration/doc context explicitly cites the Chinese literal-day wording
-            # (e.g., "连续一百八十日以上") without citing the conflicting month/year unit.
-            # Mixed-unit files therefore cannot hide a month/year approximation behind
-            # an unrelated literal-day provision elsewhere in the same file.
-            if literal_days_re.search(decl_context) and not month_year_re.search(decl_context):
-                continue
+            # A separate provision can activate a rule for the module. Require
+            # local evidence of literal days; a bare "90 天" or an approximation
+            # note is insufficient. Mixed units stay visible for review.
+            if not month_year_re.search(decl_context) and not APPROXIMATION_RE.search(decl_context):
+                if literal_days_re.search(decl_context):
+                    continue
+                if STATUTORY_SOURCE_RE.search(decl_doc) and re.search(rf"(?<!\d){days}\s*[日天]", decl_doc):
+                    continue
             findings.append(
                 Finding(
                     path=rel_path,

@@ -179,6 +179,70 @@ example : 100 + 180 = 280 := by decide
 """
         self.assertEqual(hygiene.scan_source("CnLaw/Semantics/Demo/NonDay.lean", source), [])
 
+    def test_month_comparison_exempts_only_its_own_number(self) -> None:
+        for expr, expected in (
+            ("months ≤ 180 ∧ days ≤ 365", [365]),
+            ("months ≤ 180 ∧\n  days ≤ 365", [365]),
+            ("180 ≥ months ∧ days ≤ 180", [180]),
+            ("days ≤ 180 ∧ months ≤ 180", [180]),
+            ("months ≤ 180 ∧ 90 ≤ months ∧ days > 0", []),
+        ):
+            with self.subTest(expr=expr):
+                source = ("/-- 一年、六个月、三个月，另检查月龄。 -/\n"
+                          f"def eligible (months days : Nat) : Prop := {expr}\n")
+                self.assertEqual([f.days for f in hygiene.scan_source("Demo.lean", source)], expected)
+
+    def test_opt_out_requires_a_real_line_comment(self) -> None:
+        source = '''/-! 六个月内提出。 -/
+def stringDays : String × Nat := ("-- time-period-approx-ok: placeholder", 180)
+def rawDays : String × Nat := (r#"example " -- time-period-approx-ok: placeholder"#, 180)
+/- nested /- -- time-period-approx-ok: ignored -/ -/
+def blockDays : Nat := 180
+def mixedDays : Nat := 180 /- -- time-period-approx-ok: ignored -/ -- time-period-approx-ok: 旧版对照
+'''
+        self.assertEqual([(f.decl_name, f.approved_reason) for f in hygiene.scan_source("Demo.lean", source)], [
+            ("stringDays", None), ("rawDays", None), ("blockDays", None), ("mixedDays", "旧版对照"),
+        ])
+
+    def test_interpolated_strings_cannot_approve_approximations(self) -> None:
+        source = '''/-! 期限六个月。 -/
+def firstDays (d : Nat) : String × Nat := (s!"{"-- time-period-approx-ok: demo"}", d + 180)
+def lastDays (d : Nat) : Nat × String := (d + 180, s!"{"-- time-period-approx-ok: demo"}")
+def nestedDays : String × Nat := (s!"{s!"{"-- time-period-approx-ok: demo"}"}", 180)
+def realDays : String × Nat := (s!"{"-- time-period-approx-ok: demo"}", 180) -- time-period-approx-ok: 旧版对照
+'''
+        self.assertEqual([(f.decl_name, f.approved_reason) for f in hygiene.scan_source("Demo.lean", source)], [
+            ("firstDays", None), ("lastDays", None), ("nestedDays", None), ("realDays", "旧版对照"),
+        ])
+
+    def test_quoted_identifiers_keep_only_their_time_context(self) -> None:
+        source = '''/-! 期限六个月。 -/
+def «deadline» : Nat := 180
+def «deadline 180» : Nat := 1
+def «deadline -- time-period-approx-ok: demo» : Nat :=
+  180
+'''
+        self.assertEqual([(f.decl_name, f.approved_reason) for f in hygiene.scan_source("Demo.lean", source)], [
+            ("«deadline»", None), ("«deadline -- time-period-approx-ok: demo»", None),
+        ])
+
+    def test_literal_day_documentation_is_local_and_cannot_excuse_approximation(self) -> None:
+        source = """/-- 另一项规定三个月。 -/
+def termMonths : Nat := 3
+/-- 第 22 条明文列举二孩、三孩（90 天）。 -/
+@[inline]
+def extendedDays : Nat := 90
+/-- 第 22 条按 90 日近似。 -/
+def approxDays : Nat := 90
+/-- 规定三个月，明文另列 90 天。 -/
+def mixedDays : Nat := 90
+/-- 90 天。 -/
+def unexplainedDays : Nat := 90
+def quotedDays : String × Nat := ("明文列举 90 天", 90)
+"""
+        self.assertEqual([f.decl_name for f in hygiene.scan_source("Demo.lean", source)],
+                         ["approxDays", "mixedDays", "unexplainedDays", "quotedDays"])
+
     def test_approximation_comment_with_arabic_digits_does_not_bypass_check(self) -> None:
         source = """import Init
 /-! 法条规定六个月内；本模块按 180 日近似。 -/
@@ -280,6 +344,39 @@ class TimePeriodHygieneIncrementalCliTests(unittest.TestCase):
             with patch.object(hygiene, "ROOT", repo), contextlib.redirect_stdout(buf2):
                 self.assertEqual(hygiene.main(["--check-topic", "--base", base_sha]), 0)
             self.assertIn("ADVISORY", buf2.getvalue())
+
+    def test_incremental_check_isolates_months_literal_days_and_approval_comments(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.run_git(repo, "init")
+            self.run_git(repo, "config", "user.email", "test@example.invalid")
+            self.run_git(repo, "config", "user.name", "Test")
+            path = repo / "CnLaw/Semantics/Demo/Mixed.lean"
+            path.parent.mkdir(parents=True)
+            before = """/-! 另增 1–3 个月，另有一年、六个月的期限。 -/
+
+/-- 第 22 条明文列举二孩、三孩（90 天）。 -/
+def extendedDays : Option Nat := some 90
+"""
+            path.write_text(before, encoding="utf-8")
+            self.run_git(repo, "add", "--", str(path))
+            self.run_git(repo, "commit", "-m", "base")
+            base = self.run_git(repo, "rev-parse", "HEAD")
+            after = before.replace("some 90", "some (90 : Nat)") + """
+def eligible (months days : Nat) : Prop := months ≤ 180 ∧ days ≤ 365
+def deadline (d : Nat) : String × Nat := ("-- time-period-approx-ok: placeholder", d + 180)
+"""
+            path.write_text(after, encoding="utf-8")
+            self.run_git(repo, "add", "--", str(path))
+            self.run_git(repo, "commit", "-m", "edit daily rule and add approximations")
+            for args in (["--check-topic", "--base", base], ["--files", str(path)]):
+                output = io.StringIO()
+                with patch.object(hygiene, "ROOT", repo), contextlib.redirect_stdout(output):
+                    self.assertEqual(hygiene.main(args), 1)
+                self.assertNotIn("extendedDays", output.getvalue())
+                self.assertNotIn("ADVISORY", output.getvalue())
+                self.assertIn("(eligible): fixed-day 365", output.getvalue())
+                self.assertIn("(deadline): fixed-day 180", output.getvalue())
 
     def test_check_topic_without_base_is_noop(self) -> None:
         buf = io.StringIO()
