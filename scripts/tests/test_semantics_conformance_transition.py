@@ -311,6 +311,15 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
                 ])
             self.assertIn("fatal type error", buf.getvalue())
 
+    def test_registered_law_catalog_inputs_loads_manifest_historical_and_national(self) -> None:
+        rendered = conformance.registered_law_catalog_inputs()
+        self.assertTrue(rendered.startswith("(List.flatten ["))
+        self.assertIn('("network_data_security_regulation", "网络数据安全管理条例")', rendered)
+        self.assertIn('("legislation_law_2015", "中华人民共和国立法法（2015年修正）")', rendered)
+        self.assertIn('("cn_05_064", "中华人民共和国个人信息保护法")', rendered)
+        self.assertIn('("company_law", "中华人民共和国公司法")', rendered)
+        self.assertIn('("cn_03_007", "中华人民共和国公司法")', rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

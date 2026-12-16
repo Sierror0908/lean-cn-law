@@ -101,6 +101,370 @@ private def meaningDependencies (env : Environment) (roots : Array Name) : MetaM
       | _ => pure ()
   return seen
 
+private def normalizeLawTitle (s : String) : String :=
+  let s := s.trimAscii.toString
+  let s := match s.dropPrefix? "《", s.dropSuffix? "》" with
+    | some rest, some _ =>
+      match rest.toString.dropSuffix? "》" with
+      | some inner => inner.toString.trimAscii.toString
+      | none => s
+    | _, _ => s
+  (s.replace "(" "（").replace ")" "）"
+
+/-- Reject `.pending` keys or exact official titles that already match a registered
+instrument, preventing silent bypass of edition, family, validity, and snapshot checks. -/
+private def registeredPendingDiagnostic? (registeredIds : Std.HashSet String)
+    (registeredTitles : Std.HashMap String (List String)) (p : Provision) : Option String :=
+  match p.law with
+  | .pending key title =>
+    let trimmedKey := key.trimAscii.toString
+    if registeredIds.contains trimmedKey then
+      some s!"law '{trimmedKey}' is already registered; use LawIdentity.registered \"{trimmedKey}\" instead of .pending"
+    else
+      let normTitle := normalizeLawTitle title
+      if let some ids := registeredTitles.get? normTitle then
+        some s!"law '{title.trimAscii.toString}' is already registered as {String.intercalate " / " ids}; use LawIdentity.registered instead of .pending"
+      else none
+  | .registered _ => none
+
+private def isDefnInfo (env : Environment) (d : Name) : Bool :=
+  match env.find? d with
+  | some (.defnInfo _) => true
+  | _ => false
+
+/-- Collect constants in `e` while unfolding non-model reducible aliases in
+`CnLaw.Semantics`, entering binders safely and tracking unfolded names so
+neither deep ASTs nor `abbrev` aliases can hide bound `@[legal_model]` refs. -/
+private partial def collectExpandedConstants (env : Environment) (e : Expr)
+    (unfolded : Std.HashSet Name := {}) : MetaM (Std.HashSet Name) := do
+  let e := e.consumeMData
+  match e with
+  | .const name _ =>
+    if ordinary (moduleOf env name) && !modelTag.hasTag env name && !unfolded.contains name then
+      if ← isReducible name then
+        if let some next ← Meta.unfoldDefinition? e then
+          return ← collectExpandedConstants env next (unfolded.insert name)
+    return ({} : Std.HashSet Name).insert name
+  | .app .. =>
+    let fn := e.getAppFn
+    if let some name := fn.constName? then
+      if ordinary (moduleOf env name) && !modelTag.hasTag env name && !unfolded.contains name then
+        if ← isReducible name then
+          if let some next ← Meta.unfoldDefinition? e then
+            return ← collectExpandedConstants env next (unfolded.insert name)
+    let mut acc ← collectExpandedConstants env fn unfolded
+    for arg in e.getAppArgs do
+      let sub ← collectExpandedConstants env arg unfolded
+      acc := sub.fold (fun s k => s.insert k) acc
+    return acc
+  | .lam name dom body bi =>
+    let dSet ← collectExpandedConstants env dom unfolded
+    let bSet ← Meta.withLocalDecl name bi dom fun fvar =>
+      collectExpandedConstants env (body.instantiate1 fvar) unfolded
+    return bSet.fold (fun s k => s.insert k) dSet
+  | .forallE name dom body bi =>
+    let dSet ← collectExpandedConstants env dom unfolded
+    let bSet ← Meta.withLocalDecl name bi dom fun fvar =>
+      collectExpandedConstants env (body.instantiate1 fvar) unfolded
+    return bSet.fold (fun s k => s.insert k) dSet
+  | .letE name ty val body _ =>
+    let tSet ← collectExpandedConstants env ty unfolded
+    let vSet ← collectExpandedConstants env val unfolded
+    let bSet ← Meta.withLetDecl name ty val fun fvar =>
+      collectExpandedConstants env (body.instantiate1 fvar) unfolded
+    let acc := vSet.fold (fun s k => s.insert k) tSet
+    return bSet.fold (fun s k => s.insert k) acc
+  | .proj _ _ b => collectExpandedConstants env b unfolded
+  | _ => return {}
+
+private partial def unfoldSemanticsRuleHead (env : Environment)
+    (directRuleCompDefs : Std.HashSet Name) (unfolded : Std.HashSet Name)
+    (e : Expr) : MetaM (Expr × Std.HashSet Name) := do
+  let e := e.consumeMData
+  let fn := e.getAppFn
+  if let some name := fn.constName? then
+    if ordinary (moduleOf env name) && !unfolded.contains name then
+      let shouldUnfold ← do
+        if ← isReducible name then pure true
+        else if isDefnInfo env name && !directRuleCompDefs.isEmpty then
+          pure ((dependencies env #[name]).toList.any directRuleCompDefs.contains)
+        else pure false
+      if shouldUnfold then
+        if let some next ← Meta.unfoldDefinition? e then
+          return ← unfoldSemanticsRuleHead env directRuleCompDefs (unfolded.insert name) next
+  return (e, unfolded)
+
+/-- Resolve local `let`-bound `fvar`s from `LCtx` so `let r := ...` predicates
+and `let D' := D` domain aliases are inspected through their actual definitions. -/
+private partial def zetaExpandLetFVars (e : Expr)
+    (seen : Std.HashSet FVarId := {}) : MetaM Expr := do
+  match e with
+  | .fvar id =>
+    if seen.contains id then return e
+    if let some decl := (← getLCtx).find? id then
+      if let some val := decl.value? then
+        return ← zetaExpandLetFVars val (seen.insert id)
+    return e
+  | .mdata _ b => zetaExpandLetFVars b seen
+  | .app f a => return .app (← zetaExpandLetFVars f seen) (← zetaExpandLetFVars a seen)
+  | .lam n d b bi => return .lam n (← zetaExpandLetFVars d seen) (← zetaExpandLetFVars b seen) bi
+  | .forallE n d b bi => return .forallE n (← zetaExpandLetFVars d seen) (← zetaExpandLetFVars b seen) bi
+  | .letE n t v b nd =>
+    return .letE n (← zetaExpandLetFVars t seen) (← zetaExpandLetFVars v seen)
+      (← zetaExpandLetFVars b seen) nd
+  | .proj s i b => return .proj s i (← zetaExpandLetFVars b seen)
+  | _ => return e
+
+private partial def stripMData (e : Expr) : Expr :=
+  match e with
+  | .mdata _ b => stripMData b
+  | .app f a => .app (stripMData f) (stripMData a)
+  | .lam n d b bi => .lam n (stripMData d) (stripMData b) bi
+  | .forallE n d b bi => .forallE n (stripMData d) (stripMData b) bi
+  | .letE n t v b nd => .letE n (stripMData t) (stripMData v) (stripMData b) nd
+  | .proj s i b => .proj s i (stripMData b)
+  | _ => e
+
+private partial def headBetaZeta (e : Expr) (fuel : Nat := 32) : MetaM Expr := do
+  if fuel == 0 then return e
+  let e := e.consumeMData
+  match e with
+  | .letE _ _ val body _ => headBetaZeta (body.instantiate1 val) (fuel - 1)
+  | .fvar id =>
+    if let some decl := (← getLCtx).find? id then
+      if let some val := decl.value? then
+        return ← headBetaZeta val (fuel - 1)
+    return e
+  | .app .. =>
+    let fn ← headBetaZeta e.getAppFn (fuel - 1)
+    let args := e.getAppArgs
+    if fn.isLambda then
+      headBetaZeta (fn.beta args) (fuel - 1)
+    else
+      return mkAppN fn args
+  | _ => return e
+
+private def isMetadataProjectionName (n : Name) : Bool :=
+  n == ``LegalModel.reading || n == ``LegalModel.provision ||
+  n == ``LegalModel.quotation || n == ``LegalModel.supporting ||
+  n == ``CnLaw.Interpretation.Candidate.id || n == ``CnLaw.Interpretation.Candidate.provisionId ||
+  n == ``CnLaw.Interpretation.Candidate.methods || n == ``CnLaw.Interpretation.Candidate.basis ||
+  n == ``CnLaw.Interpretation.Candidate.status || n == ``CnLaw.Interpretation.Candidate.isCurrent
+
+/-- Collect modeled rule constants in `CnLaw.Semantics`, ignoring non-judgment
+metadata projections (such as `LegalModel.quotation` or `Candidate.status`). -/
+private partial def collectSemanticsRuleConstants (env : Environment) (e : Expr) : Array Name :=
+  match e with
+  | .mdata _ b => collectSemanticsRuleConstants env b
+  | .const d _ =>
+    if ordinary (moduleOf env d) && !env.isProjectionFn d && isDefnInfo env d then #[d] else #[]
+  | .proj s idx b =>
+    if (s == ``LegalModel && idx == 0) || (s == ``CnLaw.Interpretation.Candidate && idx < 5) then #[]
+    else collectSemanticsRuleConstants env b
+  | .app .. =>
+    let fn := e.getAppFn
+    if fn.constName?.any isMetadataProjectionName then #[]
+    else
+      let fromFn := collectSemanticsRuleConstants env fn
+      e.getAppArgs.foldl (fun acc a => acc ++ collectSemanticsRuleConstants env a) fromFn
+  | .lam _ d b _ | .forallE _ d b _ =>
+    collectSemanticsRuleConstants env d ++ collectSemanticsRuleConstants env b
+  | .letE _ t v b _ =>
+    collectSemanticsRuleConstants env t ++ collectSemanticsRuleConstants env v ++
+      collectSemanticsRuleConstants env b
+  | _ => #[]
+
+private partial def collectFVars (e : Expr) : Std.HashSet FVarId :=
+  match e with
+  | .fvar id => ({} : Std.HashSet FVarId).insert id
+  | .mdata _ b | .proj _ _ b => collectFVars b
+  | .app f a => (collectFVars f).fold (fun s k => s.insert k) (collectFVars a)
+  | .lam _ d b _ | .forallE _ d b _ => (collectFVars d).fold (fun s k => s.insert k) (collectFVars b)
+  | .letE _ t v b _ =>
+    let s := (collectFVars t).fold (fun s k => s.insert k) (collectFVars v)
+    s.fold (fun acc k => acc.insert k) (collectFVars b)
+  | _ => {}
+
+private def isRuleParamType (ty : Expr) : MetaM Bool := do
+  let ty ← Meta.whnf ty
+  if ty.isAppOf ``CnLaw.Interpretation.Candidate || ty.isAppOf ``LegalModel ||
+      ty.isAppOf ``LegalModel.Versioned then
+    return true
+  if ty.isForall then
+    return ← Meta.forallTelescope ty fun _ ret => return (← Meta.whnf ret).isProp
+  return false
+
+private def isCallableOrBoundRuleDecl (env : Environment) (covered : Std.HashSet Name)
+    (d : Name) : MetaM Bool := do
+  if covered.contains d && modelTag.hasTag env d && isDefnInfo env d then
+    return true
+  let some (.defnInfo info) := env.find? d | return false
+  let ty ← Meta.whnf info.type
+  return ty.isForall || ty.isAppOf ``CnLaw.Interpretation.Candidate ||
+    ty.isAppOf ``LegalModel || ty.isAppOf ``LegalModel.Versioned
+
+private def isKernelRuleDispatcher (env : Environment) (e : Expr) : Bool :=
+  let fn := e.getAppFn
+  match fn with
+  | .const n _ =>
+    (n == ``LegalModel.expected || n == ``LegalModel.Versioned.expectedAt ||
+      n == ``LegalModel.Versioned.expectedAt? || n == ``LegalModel.expectedAtEdition? ||
+      n == ``LegalModel.expectedAtSupportedEdition || n == ``CnLaw.Interpretation.Candidate.holds) &&
+    e.getAppArgs.any (fun a => !(collectSemanticsRuleConstants env a).isEmpty)
+  | .proj s idx b =>
+    ((s == ``LegalModel && idx == 1) || (s == ``CnLaw.Interpretation.Candidate && idx == 6)) &&
+    !(collectSemanticsRuleConstants env b).isEmpty
+  | _ => false
+
+/-- Extract maximal modeled rule call expressions and whether the case variable `xId`
+appears outside those modeled calls (e.g., an unmodeled inline field predicate). -/
+private partial def analyzeRuleBody (env : Environment) (xId : FVarId)
+    (e : Expr) : Array Expr × Bool :=
+  let e := e.consumeMData
+  if isKernelRuleDispatcher env e then
+    (#[stripMData e], false)
+  else match e with
+  | .fvar id => (#[], id == xId)
+  | .const d _ =>
+    if ordinary (moduleOf env d) && !env.isProjectionFn d && isDefnInfo env d then
+      (#[stripMData e], false)
+    else (#[], false)
+  | .proj s idx b =>
+    if (s == ``LegalModel && idx == 0) || (s == ``CnLaw.Interpretation.Candidate && idx < 5) then
+      (#[], false)
+    else analyzeRuleBody env xId b
+  | .app .. =>
+    let fn := e.getAppFn
+    if fn.constName?.any isMetadataProjectionName then (#[], false)
+    else if fn.constName?.any (fun d =>
+        ordinary (moduleOf env d) && !env.isProjectionFn d && isDefnInfo env d) then
+      (#[stripMData e], false)
+    else
+      let (fnCalls, fnOut) := analyzeRuleBody env xId fn
+      e.getAppArgs.foldl (fun (calls, out) a =>
+        let (c, o) := analyzeRuleBody env xId a
+        (calls ++ c, out || o)) (fnCalls, fnOut)
+  | .lam _ d b _ | .forallE _ d b _ =>
+    let (dc, do_) := analyzeRuleBody env xId d
+    let (bc, bo) := analyzeRuleBody env xId b
+    (dc ++ bc, do_ || bo)
+  | .letE _ t v b _ =>
+    let (tc, to_) := analyzeRuleBody env xId t
+    let (vc, vo) := analyzeRuleBody env xId v
+    let (bc, bo) := analyzeRuleBody env xId b
+    (tc ++ vc ++ bc, to_ || vo || bo)
+  | _ => (#[], false)
+
+private def sameExprSet (a b : Array Expr) : Bool :=
+  a.all (fun x => b.any (· == x)) && b.all (fun y => a.any (· == y))
+
+private def mayMentionRuleComparison (env : Environment)
+    (directRuleCompDefs : Std.HashSet Name) (e : Expr) : Bool :=
+  let direct := e.getUsedConstants
+  if direct.contains ``CnLaw.Interpretation.DisagreeOn ||
+      direct.contains ``CnLaw.Interpretation.EquivalentOn then true
+  else if directRuleCompDefs.isEmpty then false
+  else
+    let deps := dependencies env direct
+    deps.toList.any directRuleCompDefs.contains
+
+private partial def decoupledRuleComparisonSides (env : Environment)
+    (covered : Std.HashSet Name) (directRuleCompDefs : Std.HashSet Name)
+    (moduleHasRoots : Bool) (ruleFVars : Array FVarId) (isPositive : Bool)
+    (unfolded : Std.HashSet Name) (e : Expr) : MetaM (Array String) := do
+  let (e, unfolded) ← unfoldSemanticsRuleHead env directRuleCompDefs unfolded e
+  match e with
+  | .forallE name domain body bi =>
+    let domIsProp ← try Meta.isProp domain catch _ => pure false
+    let fromDom ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
+      ruleFVars (if domIsProp then !isPositive else isPositive) unfolded domain
+    let isParam ← if domIsProp then pure false else isRuleParamType domain
+    Meta.withLocalDecl name bi domain fun fvar => do
+      let nextFVars := if isParam then ruleFVars.push fvar.fvarId! else ruleFVars
+      return fromDom ++ (← decoupledRuleComparisonSides env covered directRuleCompDefs
+        moduleHasRoots nextFVars isPositive unfolded (body.instantiate1 fvar))
+  | .lam name domain body bi =>
+    let domIsProp ← try Meta.isProp domain catch _ => pure false
+    let fromDom ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
+      ruleFVars isPositive unfolded domain
+    let isParam ← if domIsProp then pure false else isRuleParamType domain
+    Meta.withLocalDecl name bi domain fun fvar => do
+      let nextFVars := if isParam then ruleFVars.push fvar.fvarId! else ruleFVars
+      return fromDom ++ (← decoupledRuleComparisonSides env covered directRuleCompDefs
+        moduleHasRoots nextFVars isPositive unfolded (body.instantiate1 fvar))
+  | .letE name ty val body _ =>
+    let fromTy ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
+      ruleFVars isPositive unfolded ty
+    let fromVal ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
+      ruleFVars isPositive unfolded val
+    Meta.withLetDecl name ty val fun fvar =>
+      return fromTy ++ fromVal ++ (← decoupledRuleComparisonSides env covered directRuleCompDefs
+        moduleHasRoots ruleFVars isPositive unfolded (body.instantiate1 fvar))
+  | .mdata _ b | .proj _ _ b =>
+    decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
+      ruleFVars isPositive unfolded b
+  | .app .. =>
+    let mut issues : Array String := #[]
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if fn.isConstOf ``Not && args.size == 1 then
+      return ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
+        ruleFVars (!isPositive) unfolded args[0]!
+    if fn.isConstOf ``Iff && args.size == 2 then
+      let left ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
+        ruleFVars false unfolded args[0]!
+      let right ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots
+        ruleFVars false unfolded args[1]!
+      return left ++ right
+    if (fn.isConstOf ``CnLaw.Interpretation.DisagreeOn ||
+        fn.isConstOf ``CnLaw.Interpretation.EquivalentOn) && args.size >= 4 then
+      let isDisagree := fn.isConstOf ``CnLaw.Interpretation.DisagreeOn
+      let kind := if isDisagree then "DisagreeOn" else "EquivalentOn"
+      let caseTy := args[0]!
+      let domExpr ← zetaExpandLetFVars args[1]!
+      let domFVars := collectFVars domExpr
+      let effRuleFVars := ruleFVars.filter (fun id => !domFVars.contains id)
+      let leftExpr ← zetaExpandLetFVars args[2]!
+      let rightExpr ← zetaExpandLetFVars args[3]!
+      let leftByParam := leftExpr.hasAnyFVar (fun id => effRuleFVars.contains id)
+      let rightByParam := rightExpr.hasAnyFVar (fun id => effRuleFVars.contains id)
+      let leftConsts := collectSemanticsRuleConstants env leftExpr
+      let rightConsts := collectSemanticsRuleConstants env rightExpr
+      let leftGrounded ← if leftByParam then pure true
+        else leftConsts.anyM (isCallableOrBoundRuleDecl env covered)
+      let rightGrounded ← if rightByParam then pure true
+        else rightConsts.anyM (isCallableOrBoundRuleDecl env covered)
+      unless leftGrounded do
+        issues := issues.push s!"{kind} left rule predicate does not reference a modeled rule definition in CnLaw.Semantics"
+      unless rightGrounded do
+        issues := issues.push s!"{kind} right rule predicate does not reference a modeled rule definition in CnLaw.Semantics"
+      if leftGrounded && rightGrounded && moduleHasRoots && !leftByParam && !rightByParam then
+        let pairConsts := (leftConsts ++ rightConsts).toList.eraseDups.toArray
+        let pairDeps ← meaningDependencies env pairConsts
+        let reachesBound := pairDeps.toList.any fun k =>
+          covered.contains k && modelTag.hasTag env k && isDefnInfo env k
+        unless reachesBound do
+          issues := issues.push s!"{kind} compares two predicates that neither directly nor transitively depend on any bound LegalModel rule"
+      if isDisagree && isPositive && leftGrounded && rightGrounded && !leftByParam && !rightByParam then
+        let sameCallIssue ← Meta.withLocalDeclD `x caseTy fun x => do
+          let body₁ ← headBetaZeta (mkApp leftExpr x)
+          let body₂ ← headBetaZeta (mkApp rightExpr x)
+          let (calls₁, out₁) := analyzeRuleBody env x.fvarId! body₁
+          let (calls₂, out₂) := analyzeRuleBody env x.fvarId! body₂
+          if !calls₁.isEmpty && sameExprSet calls₁ calls₂ &&
+              (out₁ || out₂ || stripMData body₁ == stripMData body₂) then
+            return some "DisagreeOn compares the exact same modeled rule call(s) with unmodeled inline predicates instead of two distinct modeled rules or candidate readings"
+          return none
+        if let some msg := sameCallIssue then
+          issues := issues.push msg
+    issues := issues ++ (← decoupledRuleComparisonSides env covered directRuleCompDefs
+      moduleHasRoots ruleFVars isPositive unfolded fn)
+    for arg in args do
+      issues := issues ++ (← decoupledRuleComparisonSides env covered directRuleCompDefs
+        moduleHasRoots ruleFVars isPositive unfolded arg)
+    return issues
+  | _ => return #[]
+
 /-- Finite constructor heads of a nonrecursive authored sum; values of payloads
 are checked by explicit source-bound slices, not inferred from constructor names. -/
 private def enumerationConstructors (n : Name) : MetaM (List Name) := do
@@ -329,7 +693,8 @@ private def itemPathMismatch (source : SourceText)
 unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (advisory : Bool := false) (strictValidity : Bool := false)
     (structures : List NormSemanticsPilot.SourceStructure := [])
     (completeSources : List NormSemanticsPilot.CompleteSourceEvidence := [])
-    (newGateAdvisory : Bool := false) : MetaM Unit := do
+    (newGateAdvisory : Bool := false)
+    (registeredCatalog : List (String × String) := []) : MetaM Unit := do
   let env ← getEnv
   let mut errors : Array String := #[]
   let mut roots : Array Name := #[]
@@ -379,6 +744,32 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       let message := s!"{family.declaration}: edition identity must have one owning module for {family.instrument}"
       validityIncomplete := validityIncomplete.insert family.moduleName
         ((validityIncomplete.getD family.moduleName #[]).push message)
+  let mut registeredInstruments : Std.HashSet String := {}
+  let mut registeredTitles : Std.HashMap String (List String) := {}
+  let addRegisteredTitle (m : Std.HashMap String (List String)) (id title : String) :=
+    let norm := normalizeLawTitle title
+    if norm.isEmpty then m
+    else
+      let existing := m.getD norm []
+      if existing.contains id then m else m.insert norm (existing ++ [id])
+  for ref in CnLaw.Generated.ValidityEvents.knownEditions do
+    registeredInstruments := registeredInstruments.insert ref.instrument
+  for ver in CnLaw.Generated.EditionHistory.versions do
+    registeredInstruments := registeredInstruments.insert ver.instrument
+  for ver in CnLaw.Generated.ValidityEvents.nationalVersions do
+    registeredInstruments := registeredInstruments.insert ver.instrument
+  for st in CnLaw.Generated.ValidityEvents.checkedNationalFragments do
+    registeredInstruments := registeredInstruments.insert st.id
+    registeredTitles := addRegisteredTitle registeredTitles st.id st.titleZh
+  for f in families do
+    registeredInstruments := registeredInstruments.insert f.instrument
+  for s in structures do
+    registeredInstruments := registeredInstruments.insert s.reference.instrument
+  for (id, title) in registeredCatalog do
+    let tid := id.trimAscii.toString
+    unless tid.isEmpty do
+      registeredInstruments := registeredInstruments.insert tid
+      registeredTitles := addRegisteredTitle registeredTitles tid title
   for i in [:env.header.moduleNames.size] do
     let m := env.header.moduleNames[i]!.toString
     if !ordinary m then continue
@@ -424,6 +815,14 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
               ((validityIncomplete.getD owner #[]).push message)
         else if modules.contains m then
           IO.println s!"REVIEW pending law identity: {message}"
+      if modules.contains m then
+        let mut seenPending : Std.HashSet String := {}
+        for prov in p :: support.map (·.provision) do
+          if let some msg := registeredPendingDiagnostic? registeredInstruments registeredTitles prov then
+            unless seenPending.contains msg do
+              seenPending := seenPending.insert msg
+              incomplete := incomplete.insert m ((incomplete.getD m #[]).push
+                s!"{decl}: {msg}")
       if modules.contains m && (p.edition.trimAscii.isEmpty || !knownEdition p || !familyEditionKnown families p || !support.all (fun s => !s.provision.edition.trimAscii.isEmpty && knownEdition s.provision && familyEditionKnown families s.provision)) then
         validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push
           s!"{decl}: unregistered edition for known legal source family")
@@ -751,14 +1150,23 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         incomplete := incomplete.insert m ((incomplete.getD m #[]).push s!"{decl}: missing complete EnumerationMapping")
   let covered := dependencies env roots
   let judgmentCovered ← meaningDependencies env roots
+  let mut rootModules : Std.HashSet String := {}
+  for root in roots do
+    rootModules := rootModules.insert (moduleOf env root)
   let mut byModule : Std.HashMap String (Array (Name × ConstantInfo)) := {}
   let mut sourceUsers : Std.HashMap Name (Array Name) := {}
+  let mut directRuleCompDefs : Std.HashSet Name := {}
   let mut metadataOwners := families.map (fun f => (f.instrument, f.moduleName))
   for (n, c) in env.constants.toList do
     let m := moduleOf env n
     if modules.contains m then
       byModule := byModule.insert m ((byModule.getD m #[]).push (n, c))
     if ordinary m then
+      if let .defnInfo info := c then
+        let defRefs := info.type.getUsedConstants ++ info.value.getUsedConstants
+        if defRefs.contains ``CnLaw.Interpretation.DisagreeOn ||
+            defRefs.contains ``CnLaw.Interpretation.EquivalentOn then
+          directRuleCompDefs := directRuleCompDefs.insert n
       if (← findDeclarationRangesCore? n).isSome then
         for dep in (c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])).toList.eraseDups do
           if sourceTag.hasTag env dep && n != dep then
@@ -827,8 +1235,12 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       let some r ← findDeclarationRangesCore? n | continue
       let selected := String.Pos.Raw.extract src (fmap.ofPosition r.selectionRange.pos) (fmap.ofPosition r.selectionRange.endPos)
       -- The compiler supplies the original identifier range; generated deriving
-      -- declarations have a different name from that range.
-      let authored := n.toString == selected || n.toString.endsWith ("." ++ selected)
+      -- declarations have a different name from that range. Strip guillemets on
+      -- both sides so French-quoted declarations (including names with spaces)
+      -- cannot bypass the audit loop.
+      let cleanName := (n.toString.replace "«" "").replace "»" ""
+      let cleanSelected := (selected.replace "«" "").replace "»" ""
+      let authored := cleanName == cleanSelected || cleanName.endsWith ("." ++ cleanSelected)
       unless authored do continue
       let refs := c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])
       -- Detect the actual typed constructor, not arbitrary numeric tuples.
@@ -870,9 +1282,18 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
                   strictErrors := strictErrors.push message
       -- Public proof statements must depend on an actual bound legal model;
       -- proof-body references alone do not justify a new normative assertion.
+      let moduleHasRoots := rootModules.contains m
       if let .thmInfo _ := c then
+        if mayMentionRuleComparison env directRuleCompDefs c.type then
+          for issue in ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots #[] true {} c.type do
+            errors := errors.push s!"{n}: {issue}"
         if let some reason := auxiliaryTag.getParam? env n then
-          IO.println s!"REVIEW auxiliary theorem {n}: {reason}"
+          let expandedConsts ← collectExpandedConstants env c.type
+          if expandedConsts.toList.any (fun d =>
+              covered.contains d && modelTag.hasTag env d && isDefnInfo env d) then
+            errors := errors.push s!"{n}: theorem referencing a bound legal_model definition cannot be classified as legal_auxiliary (remove @[legal_auxiliary])"
+          else
+            IO.println s!"REVIEW auxiliary theorem {n}: {reason}"
         else if !(c.type.getUsedConstants.any (fun d =>
             (covered.contains d && modelTag.hasTag env d) ||
             (match env.find? d with
@@ -880,6 +1301,11 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
              | _ => false))) then
           errors := errors.push s!"{n}: theorem statement has no bound legal model (classify a pure helper or bind its legal judgment)"
         continue
+      if let .defnInfo info := c then
+        let returnsProp ← Meta.forallTelescope info.type fun _ ret => return (← Meta.whnf ret).isProp
+        if returnsProp && mayMentionRuleComparison env directRuleCompDefs info.value then
+          for issue in ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots #[] true {} info.value do
+            errors := errors.push s!"{n}: {issue}"
       let model := modelTag.hasTag env n
       let source := sourceTag.hasTag env n
       let auxiliary := (auxiliaryTag.getParam? env n).isSome || editionSelectionTag.hasTag env n
@@ -995,6 +1421,8 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
           errors := errors.push message
       if directType.isConstOf ``SourceText then
         let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
+        if let some msg := registeredPendingDiagnostic? registeredInstruments registeredTitles s.provision then
+          errors := errors.push s!"{n}: {msg}"
         if let some message := itemPathMismatch s structures then
           let issue := s!"{n}: {message}"
           strictErrors := strictErrors.push issue
@@ -1010,6 +1438,12 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
           (← Meta.mkAppM ``LegalModel.provision #[mkConst n])
         let support ← Meta.evalExpr (List SourceText) (mkApp (mkConst ``List [0]) (mkConst ``SourceText))
           (← Meta.mkAppM ``LegalModel.supporting #[mkConst n])
+        let mut seenPending : Std.HashSet String := {}
+        for prov in p :: support.map (·.provision) do
+          if let some msg := registeredPendingDiagnostic? registeredInstruments registeredTitles prov then
+            unless seenPending.contains msg do
+              seenPending := seenPending.insert msg
+              errors := errors.push s!"{n}: {msg}"
         let meaning ← Meta.whnf directType.getAppArgs[0]!
         let related := p.law :: support.map (·.provision.law)
         for identity in editionFamilyProblems env families n related do
@@ -1078,7 +1512,15 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
           (!model && (actionTypeTag.hasTag env n || nonActionTypeTag.hasTag env n || validityEventTag.hasTag env n)) ||
           (model && (source || auxiliary || projection)) || (source && (auxiliary || projection)) ||
           (auxiliary && (projection || reading || result.isAppOf ``LegalModel ||
-            result.isAppOf ``LegalModel.EnumerationProjection || result.isConstOf ``SourceText)) then
+            result.isAppOf ``LegalModel.Versioned ||
+            result.isAppOf ``LegalModel.EnumerationMapping ||
+            result.isAppOf ``LegalModel.EnumerationProjection ||
+            result.isConstOf ``LegalModel.HistoricalQuotationProjection ||
+            result.isAppOf ``CnLaw.Edition.Family ||
+            result.isAppOf ``CnLaw.Organization.IdentityNames ||
+            result.isAppOf ``CnLaw.Organization.OrganizationReferences ||
+            result.isAppOf ``CnLaw.Organization.IdentityDistinction ||
+            result.isConstOf ``SourceText)) then
         errors := errors.push s!"{n}: incompatible classification"
       else if model then
         let ctors ← enumerationConstructors n

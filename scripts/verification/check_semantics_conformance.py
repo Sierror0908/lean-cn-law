@@ -81,6 +81,44 @@ def structural_snapshot_inputs() -> tuple[list[str], str, str]:
     return sorted(imports), "[" + ", ".join(values) + "]", rendered_complete
 
 
+def registered_law_catalog_inputs(root: Path = ROOT) -> str:
+    """Render registered `(law_id, title_zh)` pairs from corpus manifest and national index."""
+    pairs: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+
+    def add(law_id: str | None, title_zh: str | None) -> None:
+        if not isinstance(law_id, str) or not law_id.strip():
+            return
+        lid = law_id.strip()
+        title = title_zh.strip() if isinstance(title_zh, str) else ""
+        row = (lid, title)
+        if row not in seen:
+            seen.add(row)
+            pairs.append(row)
+
+    manifest_path = root / "corpus/manifest.json"
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for bucket in ("corpora", "historical_editions"):
+            for entry in manifest.get(bucket, []):
+                if isinstance(entry, dict):
+                    add(entry.get("id"), entry.get("title_zh"))
+
+    national_index_path = root / "reports/national_300_skeleton_index.json"
+    if national_index_path.is_file():
+        national = json.loads(national_index_path.read_text(encoding="utf-8"))
+        for entry in national.get("statutes", []):
+            if isinstance(entry, dict):
+                add(entry.get("law_id"), entry.get("title_zh"))
+
+    if not pairs:
+        return "[]"
+    q = lambda x: json.dumps(x, ensure_ascii=False)
+    rendered = [f"({q(lid)}, {q(title)})" for lid, title in pairs]
+    chunks = ["[" + ",\n".join(rendered[i:i + 64]) + "]" for i in range(0, len(rendered), 64)]
+    return "(List.flatten [" + ",\n".join(chunks) + "])"
+
+
 def _is_positive_int(value) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value > 0
 
@@ -367,6 +405,7 @@ def main(argv: list[str] | None = None):
     organization_owners = organization_owner_candidates()
     changed_owners = changed_edition_candidates(modules, owners, args.base)
     structural_imports, structures, complete_sources = structural_snapshot_inputs()
+    registered_catalog = registered_law_catalog_inputs()
     imports = sorted(set(modules) | owners | organization_owners | edition_reverse_dependents(changed_owners) | set(structural_imports))
     for batch in module_build_batches(imports):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *batch],
@@ -377,7 +416,8 @@ def main(argv: list[str] | None = None):
                           + "import CnLawNormVerify.Conformance\n"
                           + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
                           + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else ' "." false false')
-                          + ' ' + structures + ' ' + complete_sources + (" true" if new_gate_advisory else "") + "\n",
+                          + ' ' + structures + ' ' + complete_sources + (" true" if new_gate_advisory else "")
+                          + f" (registeredCatalog := {registered_catalog})\n",
                           encoding="utf-8")
         if advisory_transition:
             proc = subprocess.run(
