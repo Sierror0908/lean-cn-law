@@ -30,7 +30,8 @@ public signature:
 3. **`LegacyAcceptance.ClosingCalendar` (Civil Code Art. 1124(2) + Art. 203)**:
    - Direct `StatutoryHolidayCalendar` instantiation of `LegacyAcceptance.ClosingCalendar`
      mapping 60-day nominal expiries through `cal.adjustForHoliday`, proving soundness and
-     fail-closed `.unestablished` when calendar coverage is absent.
+     an unknown deadline when the nominal expiry is uncovered. With a known anchor, day-level
+     assessment through day 60 remains independent of rollover.
 4. **`DivorceRegistration.Periods` (Civil Code Art. 1077 + Art. 203)**:
    - Direct `StatutoryHolidayCalendar` computation of both Art. 1077(1) cooling-off 30-day
      and Art. 1077(2) certificate-application 30-day holiday extensions into
@@ -366,11 +367,26 @@ theorem civilTimeLimitsCalendarOfHoliday_lastDay_eq
       some endDay.toOrdinal :=
   gregorianArt201Calendar_lastDay_eq hv hcomp
 
+/-- An unresolved calculation never supplies a fallback duration to the downstream calendar. -/
+theorem civilTimeLimitsCalendarOfHoliday_unknown_none
+    {cal : StatutoryHolidayCalendar} {start : Ymd}
+    {dur : CivilTimeLimits.Duration} {policy : HolidayPolicy} {reason : TimeUnknownReason}
+    (hv : start.valid = true)
+    (h : cal.computePeriodEnd start (toPeriodSpec dur) .excludeStartDay policy = .unknown reason) :
+    CivilTimeLimits.lastDay (civilTimeLimitsCalendarOfHoliday cal policy) start.toOrdinal dur =
+      none := by
+  unfold CivilTimeLimits.lastDay civilTimeLimitsCalendarOfHoliday gregorianArt201Calendar
+  rw [ofOrdinal?_toOrdinal_eq_some hv]
+  dsimp only
+  unfold StatutoryHolidayCalendar.computePeriodEnd at h
+  rw [h]
+  rfl
+
 /-! ## 3. `LegacyAcceptance.ClosingCalendar` ↔ `StatutoryHolidayCalendar` (Civil Code Art. 1124(2)) -/
 
 /-- Instantiate `LegacyAcceptance.ClosingCalendar` (Civil Code Art. 1124(2) + Art. 203(1))
-directly from a multi-year `StatutoryHolidayCalendar`. Uncovered dates or schedule conflicts
-fail closed to `none`, causing `LegacyAcceptance.deadline` and `assess` to remain `.unestablished`. -/
+directly from a multi-year `StatutoryHolidayCalendar`. An uncovered or conflicting closing date
+gives `deadline = none`. Given an anchor, `assess` needs that deadline only after day 60. -/
 @[legal_model] def legacyClosingCalendarOfHoliday
     (cal : StatutoryHolidayCalendar) (holidayFuel : Nat := 60) :
     LegacyAcceptance.ClosingCalendar :=
@@ -419,6 +435,24 @@ theorem legacyClosingCalendarOfHoliday_uncovered_none
   dsimp only
   rw [StatutoryHolidayCalendar.adjustForHoliday_uncovered_fails_closed cal nominal holidayFuel hnomV huncov]
   rfl
+
+/-- With a known anchor and an uncovered nominal expiry, the day-level check accepts
+day 60 and cannot classify any later day without the rollover calculation. -/
+theorem legacy_uncovered_assessment_boundary
+    {cal : StatutoryHolidayCalendar} {first nominal : Ymd} {holidayFuel : Nat}
+    {r : LegacyAcceptance.Reading} {death day : Nat} {k : LegacyAcceptance.Knowledge}
+    (ha : LegacyAcceptance.anchor r death k = some first.toOrdinal)
+    (hadd : first.addDays? 60 = some nominal) (huncov : cal.isCovered nominal = false)
+    (hlater : first.toOrdinal + 60 < day) :
+    LegacyAcceptance.assess (legacyClosingCalendarOfHoliday cal holidayFuel) r death k
+      (first.toOrdinal + 60) = .within ∧
+    LegacyAcceptance.assess (legacyClosingCalendarOfHoliday cal holidayFuel) r death k day =
+      .unestablished := by
+  have hd := legacyClosingCalendarOfHoliday_uncovered_none (holidayFuel := holidayFuel) hadd huncov
+  constructor
+  · exact LegacyAcceptance.known_first_sixty _ _ _ _ _ _ ha (by omega) (by omega)
+  · have hlo : ¬ day < first.toOrdinal := by omega
+    simp [LegacyAcceptance.assess, ha, hlo, Nat.not_le.mpr hlater, hd]
 
 /-! ## 4. `DivorceRegistration.Periods` ↔ `StatutoryHolidayCalendar` (Civil Code Art. 1077) -/
 
@@ -677,6 +711,23 @@ theorem holiday_calendar_bridge_concrete_witnesses :
       | .unknown _ => false) = true := by
   decide
 
+/-- Replay a covered and an uncovered New Year through two downstream APIs.
+The second divorce window depends on the adjusted end of the first. -/
+theorem downstream_new_year_boundaries :
+    CivilTimeLimits.lastDay (civilTimeLimitsCalendarOfHoliday replayCalendar2024To2025)
+        (⟨2024, 1, 1⟩ : Ymd).toOrdinal .oneYear = some (⟨2025, 1, 2⟩ : Ymd).toOrdinal ∧
+    CivilTimeLimits.lastDay (civilTimeLimitsCalendarOfHoliday replayCalendar2024To2025)
+        (⟨2025, 1, 1⟩ : Ymd).toOrdinal .oneYear = none ∧
+    CivilTimeLimits.lastDay (civilTimeLimitsCalendarOfHoliday replayCalendar2024To2025 .noRollover)
+        (⟨2025, 1, 1⟩ : Ymd).toOrdinal .oneYear = some (⟨2026, 1, 1⟩ : Ymd).toOrdinal ∧
+    (match divorcePeriodsOfHoliday replayCalendar2024To2025 ⟨2024, 11, 2⟩ with
+      | .determined p => p.coolingHolidayExtension == 0 && p.certificateHolidayExtension == 1
+      | .unknown _ => false) = true ∧
+    (match divorcePeriodsOfHoliday replayCalendar2024To2025 ⟨2025, 11, 2⟩ with
+      | .unknown .missingHolidayData => true
+      | _ => false) = true := by
+  decide
+
 end OfficialReplay
 
 /-! ## 7. Statutory Source Anchors & `LegalModel` Conformance Records -/
@@ -714,7 +765,7 @@ end OfficialReplay
     LegalModel (StatutoryHolidayCalendar → HolidayPolicy → CivilTimeLimits.Calendar) :=
   ⟨{ source := civilCodeArt203p1Source, methods := [.literal, .systematic]
      supporting := [⟨civilCodeArt202Source, .relatedProvision, "第 202 条确定按年、月计算期间的对应日或月末日。"⟩]
-     conclusion := "将多年度法定节假日历直接注入 CivilTimeLimits.Calendar 接口，保持未覆盖日期失效关闭。"
+     conclusion := "将多年度法定节假日历接入 CivilTimeLimits.Calendar。需要顺延而日历未覆盖时返回 none，禁用顺延时仅按公历计算。"
      scopeNote := "仅提供日历接口实例，具体请求权成立与时效中断事由由 CivilTimeLimits 既有模型核定。"
      externalFacts := ["经核验的多年度法定节假日日历表及是否适用节假日顺延的策略。"] },
     @civilTimeLimitsCalendarOfHoliday⟩
@@ -723,7 +774,7 @@ end OfficialReplay
     LegalModel (StatutoryHolidayCalendar → Nat → LegacyAcceptance.ClosingCalendar) :=
   ⟨{ source := civilCodeArt1124p2Source, methods := [.literal, .systematic]
      supporting := [⟨civilCodeArt203p1Source, .relatedProvision, "第 203 条第 1 款规定受遗赠六十日期间末日逢法定休假日顺延至次日。"⟩]
-     conclusion := "将受遗赠六十日名义届满日接入多年度法定节假日历顺延核算；缺日历数据时返回 none 以维持未定态。"
+     conclusion := "六十日名义届满日缺少日历覆盖时，顺延末日返回 none。起算日已知时，按日判断至第六十日仍在期内，此后为未定。"
      scopeNote := "仅提供第 1124 条第 2 款名义届满日顺延日历，不含受遗赠知悉日争议裁断。"
      externalFacts := ["经核验的多年度法定节假日日历表与受遗赠人知道受遗赠之日。"] },
     @legacyClosingCalendarOfHoliday⟩

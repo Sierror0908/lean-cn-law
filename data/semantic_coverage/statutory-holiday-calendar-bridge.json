@@ -51,13 +51,13 @@
     "law_id": "cn_09_004",
     "article": "72",
     "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
-    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.arbitration_legacy_six_months_strictly_exceeds_180"
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art72_exact_three_month_boundary"
   },
   {
     "law_id": "cn_09_004",
     "article": "73",
     "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
-    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.addMonthsClamped_two_months_ordinal_bounds"
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art73_exact_two_month_boundary"
   },
   {
     "law_id": "cn_03_001",
@@ -81,7 +81,7 @@
     "law_id": "cn_03_001",
     "article": "190",
     "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
-    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.addYearsClamped_three_years_ordinal_bounds"
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art190_191_exact_three_year_boundary"
   },
   {
     "law_id": "cn_03_001",

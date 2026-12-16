@@ -19,9 +19,10 @@ import CnLaw.Semantics.CivilCommercial.Family.DivorceLitigation
 
 Batched exact-calendar and multi-year `StatutoryHolidayCalendar` (#2003) retrospective upgrade
 resolving all 12 remaining unbridged early fixed-day approximation modules identified in the
-full-repository audit for Issue #2260 (complementing the 5 modules already bridged in
-`CnLaw.Semantics.StatutoryTimePeriodBridge`, achieving 17/17 complete retrospective coverage
-without altering any legacy module's public signatures):
+Issue #2260 inventory. Together with the five modules already bridged in
+`CnLaw.Semantics.StatutoryTimePeriodBridge`, this provides adapters for the 12 + 5 modules
+in that inventory only. Legacy signatures and existing callers are unchanged. Callers
+must opt into the exact adapters to use calendar-based deadlines:
 
 1. **Universal Calendar Span Bounds (2-Month & 3-Year Additions)**:
    - `addMonthsClamped_two_months_ordinal_bounds`: `59 ≤ d' - d ≤ 62` (fixed `60` diverges both ways);
@@ -307,6 +308,17 @@ Fails closed to `.unknown .invalidDate` if any supplied `Ymd` is invalid. -/
         holidayExtensionDays := 0
       }
 
+/-- Art. 73 (2025 revision): the raw two-month anniversary and the next day
+give different adjudication statuses before any holiday adjustment. -/
+theorem art73_exact_two_month_boundary :
+    let cal := StatutoryHolidayCalendar.empty "no-rollover-only"
+    let ruleOn := fun day =>
+      (adjudicationPeriodExactInput cal (some ⟨2026, 3, 1⟩) (some day)
+        .noRollover).map evalAdjudicationPeriod
+    ruleOn ⟨2026, 5, 1⟩ = .determined (some .withinAdjudicationPeriod) ∧
+    ruleOn ⟨2026, 5, 2⟩ = .determined (some .overdueAdjudicationPeriod) := by
+  decide
+
 /-- Universal divergence theorem for legacy Arbitration Law 6-month set-aside window:
 for EVERY valid receipt date `r`, application date `a`, and `StatutoryHolidayCalendar`,
 the exact 6-month `setAsideWindowExactInput` span strictly exceeds `legacySixMonthSetAsideDays` (`180` days). -/
@@ -504,24 +516,35 @@ theorem art462_exact_immune_to_suspension_interruption
 
 /-- Exact Gregorian 1-year statutory termination-right exclusion period (Civil Code Art. 564(2)):
 compares `exerciseDay` against the exact 1-calendar-year deadline from `knownGroundDay`
-(and any earlier demand-plus-grace expiry `demandEndDay`). -/
+(and any earlier demand-plus-grace expiry `demandEndDay`). Without a known ground,
+an expiry alone can show lateness but cannot establish that the window has opened. -/
 @[legal_model] def evaluateTerminationRightPeriodExact
     (cal : StatutoryHolidayCalendar)
     (knownGroundDay exerciseDay : Option Ymd)
     (demandEndDay : Option Ymd := none)
-    (policy : HolidayPolicy := .rolloverToNextWorkday) :
+    (policy : HolidayPolicy := .rolloverToNextWorkday)
+    (demandDay : Option Ymd := none) :
     TimeOutcome TerminationRightStatus :=
-  if !optionYmdValid knownGroundDay || !optionYmdValid exerciseDay || !optionYmdValid demandEndDay then
+  let reversedDemand := match demandDay, demandEndDay with
+    | some start, some finish => finish.lt start
+    | _, _ => false
+  if !optionYmdValid knownGroundDay || !optionYmdValid exerciseDay ||
+      !optionYmdValid demandDay || !optionYmdValid demandEndDay then
     .unknown .invalidDate
+  else if reversedDemand then .unknown .chronologyViolation
   else
     match exerciseDay with
     | none => .determined .unexercised
     | some e =>
       match knownGroundDay with
       | none =>
-        match demandEndDay with
-        | none => .determined .undeterminedNoStart
-        | some d => .determined (if e.le d then .alive else .extinguished)
+        match demandDay, demandEndDay with
+        | _, none => .determined .undeterminedNoStart
+        | none, some d => .determined (if d.lt e then .extinguished else .undeterminedNoStart)
+        | some dm, some d =>
+          if e.lt dm then .determined .undeterminedNoStart
+          else if d.lt e then .determined .extinguished
+          else .determined .alive
       | some k =>
         match cal.computePeriodEnd k (.years 1) .excludeStartDay policy with
         | .unknown reason => .unknown reason
@@ -533,6 +556,34 @@ compares `exerciseDay` against the exact 1-calendar-year deadline from `knownGro
           if e.lt k then .determined .undeterminedNoStart
           else if e.le effEnd then .determined .alive
           else .determined .extinguished
+
+/-- The end of the demand window alone cannot establish a timely exercise. -/
+theorem termination_missing_starts_never_alive
+    (cal : StatutoryHolidayCalendar) (policy : HolidayPolicy) (e d : Option Ymd) :
+    evaluateTerminationRightPeriodExact cal none e d policy ≠ .determined .alive := by
+  cases e <;> cases d <;> simp [evaluateTerminationRightPeriodExact, optionYmdValid] <;>
+    split <;> simp_all <;> split <;> simp
+
+/-- With only a documented demand window, the exact adapter agrees with
+the original evaluator for every exercise date, including dates before the demand. -/
+theorem termination_demand_only_agrees
+    (cal : StatutoryHolidayCalendar) (policy : HolidayPolicy) {dm d e : Ymd}
+    (hm : dm.valid = true) (hd : d.valid = true) (he : e.valid = true)
+    (ordered : dm.toOrdinal ≤ d.toOrdinal) :
+    evaluateTerminationRightPeriodExact cal none (some e) (some d) policy (some dm) =
+      .determined (evaluateTerminationRightPeriod
+        ⟨none, none, some dm.toOrdinal, some (d.toOrdinal - dm.toOrdinal), some e.toOrdinal⟩) := by
+  have total : dm.toOrdinal + (d.toOrdinal - dm.toOrdinal) = d.toOrdinal := by omega
+  simp [evaluateTerminationRightPeriodExact, optionYmdValid, he, hm, hd,
+    ← toOrdinal_lt_iff hd hm, ← toOrdinal_lt_iff he hm, ← toOrdinal_lt_iff hd he,
+    Nat.not_lt.mpr ordered, evaluateTerminationRightPeriod, total]
+  split
+  · rfl
+  · split
+    · rename_i h
+      rw [ite_eq_right (Nat.not_le.mpr h)]
+    · rename_i h
+      rw [ite_eq_left (Nat.le_of_not_gt h)]
 
 /-! ## 9. Civil Code Art. 621(2) Sale Inspection Limit (`SaleInspectionPeriod`) -/
 
@@ -569,6 +620,7 @@ Art. 152(2) 5-year absolute outer ceiling from `actDay`. -/
     (policy : HolidayPolicy := .rolloverToNextWorkday) :
     TimeOutcome RevocationStatus :=
   if !actDay.valid || !claimDay.valid || !optionYmdValid coercionEndDay then .unknown .invalidDate
+  else if claimDay.lt actDay then .unknown .chronologyViolation
   else
     match cal.computePeriodEnd actDay (.years 5) .excludeStartDay policy with
     | .unknown reason => .unknown reason
@@ -584,6 +636,15 @@ Art. 152(2) 5-year absolute outer ceiling from `actDay`. -/
             let effEnd := minYmd oneYearEnd fiveYearEnd
             .determined (if claimDay.le effEnd then .timely else .extinguished)
 
+/-- A request before the act is chronologically inconsistent regardless of
+holiday coverage or whether coercion has ended. -/
+theorem duress_claim_before_act_rejected
+    (cal : StatutoryHolidayCalendar) (policy : HolidayPolicy) {act claim : Ymd}
+    {coercionEnd : Option Ymd} (ha : act.valid = true) (hc : claim.valid = true)
+    (hv : ∀ d ∈ coercionEnd, d.valid = true) (h : claim.lt act = true) :
+    evaluateDuressRevocationExact cal act coercionEnd claim policy = .unknown .chronologyViolation := by
+  cases coercionEnd <;> simp_all [evaluateDuressRevocationExact, optionYmdValid]
+
 /-! ## 11. Civil Code Arts. 190 & 191 Special Limitation Start (`PrescriptionSpecialStart`) -/
 
 /-- Exact Gregorian 3-year limitation deadline for Civil Code Arts. 190 (end of statutory
@@ -598,6 +659,25 @@ representation) and 191 (minor victim's 18th birthday) with `StatutoryHolidayCal
     match cal.computePeriodEnd s (.years 3) .excludeStartDay policy with
     | .unknown reason => .unknown reason
     | .determined endDay => .determined (some endDay)
+
+/-- The distinct Art. 190 and 191 anchors can each initiate the Art. 188(1)
+three-year period. The leap day makes this raw deadline one day later than
+the 1,095-day approximation. A missing anchor stays undetermined. -/
+theorem art190_191_exact_three_year_boundary :
+    let cal := StatutoryHolidayCalendar.empty "no-rollover-only"
+    let start := (⟨2023, 3, 11⟩ : Ymd).toOrdinal
+    let expiry := fun (anchor : Option Nat) =>
+      specialPeriodDeadlineExact cal (anchor.bind Ymd.ofOrdinal?) .noRollover
+    expiry (representationStart start (some start)) = .determined (some ⟨2026, 3, 11⟩) ∧
+    expiry (minorAssaultStart (start - 1) start) = .determined (some ⟨2026, 3, 11⟩) ∧
+    expiry (representationStart start none) = .determined none ∧
+    expiry (minorAssaultStart start start) = .determined none ∧
+    (⟨2026, 3, 11⟩ : Ymd).toOrdinal = specialPeriodDeadline start + 1 := by
+  have hv : (⟨2023, 3, 11⟩ : Ymd).valid = true := by decide
+  have hs : (⟨2023, 3, 11⟩ : Ymd).toOrdinal - 1 < (⟨2023, 3, 11⟩ : Ymd).toOrdinal := by decide
+  simp only [representationStart, minorAssaultStart, Nat.le_refl, Nat.lt_irrefl, hs,
+    ↓reduceIte, Option.bind_some, Option.bind_none, ofOrdinal?_toOrdinal_eq_some hv]
+  decide
 
 /-! ## 12. Civil Code Art. 1053(2) Concealed-Illness Marriage Annulment (`ConcealedIllnessMarriage`) -/
 
@@ -723,7 +803,7 @@ legacy hardcoded `60`/`90`/`180`/`365`/`730`/`1095`-day approximations across al
 theorem retrospective_twelve_modules_divergence_witnesses :
     let cal := OfficialReplay.replayCalendar2024To2025
     let emptyCal := StatutoryHolidayCalendar.empty "no-rollover-only"
-    -- 1. Arbitration Law Arts. 72-73 (2m = 59d / 62d; 3m + National Day rollover to 2024-10-08)
+    -- Arithmetic replay only. The 2024 holiday fixture predates the revised Art. 72.
     ((⟨2023, 3, 1⟩ : Ymd).toOrdinal - (⟨2023, 1, 1⟩ : Ymd).toOrdinal = 59) ∧
     ((⟨2024, 9, 1⟩ : Ymd).toOrdinal - (⟨2024, 7, 1⟩ : Ymd).toOrdinal = 62) ∧
     (match setAsideWindowExactInput cal (some ⟨2024, 7, 1⟩) (some ⟨2024, 10, 8⟩) 3 .rolloverToNextWorkday with
@@ -787,6 +867,18 @@ theorem retrospective_twelve_modules_divergence_witnesses :
     evaluateTerminationRightPeriodExact emptyCal none none none .noRollover = .determined .unexercised ∧
     evaluateTerminationRightPeriodExact emptyCal none (some ⟨2024, 5, 1⟩) (some ⟨2024, 4, 30⟩) .noRollover =
       .determined .extinguished ∧
+    evaluateTerminationRightPeriodExact emptyCal none (some ⟨2024, 4, 1⟩) (some ⟨2024, 4, 30⟩) .noRollover =
+      .determined .undeterminedNoStart ∧
+    evaluateTerminationRightPeriodExact emptyCal none (some ⟨2024, 4, 1⟩) (some ⟨2024, 4, 30⟩)
+        .noRollover (some ⟨2024, 4, 10⟩) = .determined .undeterminedNoStart ∧
+    evaluateTerminationRightPeriodExact emptyCal none (some ⟨2024, 4, 1⟩) (some ⟨2024, 4, 30⟩)
+        .noRollover (some ⟨2024, 4, 1⟩) = .determined .alive ∧
+    evaluateTerminationRightPeriodExact emptyCal none (some ⟨2024, 4, 1⟩) (some ⟨2024, 4, 30⟩)
+        .noRollover (some ⟨2024, 5, 1⟩) = .unknown .chronologyViolation ∧
+    evaluateTerminationRightPeriodExact emptyCal none none none .noRollover (some ⟨2024, 2, 30⟩) =
+      .unknown .invalidDate ∧
+    evaluateDuressRevocationExact emptyCal ⟨2024, 3, 1⟩ (some ⟨2024, 3, 3⟩) ⟨2024, 2, 29⟩ .noRollover =
+      .unknown .chronologyViolation ∧
     evaluateSaleInspectionOuterLimitExact emptyCal ⟨2023, 3, 11⟩ ⟨2023, 3, 11⟩ (some ⟨2024, 2, 30⟩) true .noRollover =
       .unknown .invalidDate ∧
     evaluateDuressRevocationExact emptyCal ⟨2020, 1, 1⟩ (some ⟨2024, 2, 30⟩) ⟨2026, 1, 1⟩ .noRollover =
@@ -845,6 +937,10 @@ theorem retrospective_twelve_modules_divergence_witnesses :
   provision := ⟨.registered "cn_03_001", "2021-01-01", 152, "2"⟩
   quotation := "当事人自民事法律行为发生之日起五年内没有行使撤销权的，撤销权消灭。"
 
+@[legal_source] def civilCodeArt188p1Source : SourceText where
+  provision := ⟨.registered "cn_03_001", "2021-01-01", 188, "1"⟩
+  quotation := "向人民法院请求保护民事权利的诉讼时效期间为三年。法律另有规定的，依照其规定。"
+
 @[legal_source] def civilCodeArt190Source : SourceText where
   provision := ⟨.registered "cn_03_001", "2021-01-01", 190, "1"⟩
   quotation := "无民事行为能力人或者限制民事行为能力人对其法定代理人的请求权的诉讼时效期间，自该法定代理终止之日起计算。"
@@ -870,12 +966,23 @@ theorem retrospective_twelve_modules_divergence_witnesses :
   quotation := "女方在怀孕期间、分娩后一年内或者终止妊娠后六个月内，男方不得提出离婚；但是，女方提出离婚或者人民法院认为确有必要受理男方离婚请求的除外。"
 
 @[legal_model] def setAsideWindowExactModel :
-    LegalModel (StatutoryHolidayCalendar → Option Ymd → Option Ymd → Nat → HolidayPolicy → TimeOutcome SetAsideWindowInput) :=
+    LegalModel (StatutoryHolidayCalendar → Option Ymd → Option Ymd → HolidayPolicy → TimeOutcome SetAsideWindowInput) :=
   ⟨{ source := arbLaw2025Art72Source, methods := [.literal, .systematic]
-     conclusion := "按公历三个月（或旧法六个月）与多年度节假日历顺延核算撤销仲裁裁决申请期限并适配既有 SetAsideWindowInput。"
-     scopeNote := "仅负责公历跨度与节假日顺延核算，实体撤销事由仍由 ArbitrationAwardSetAside 判定。"
+     conclusion := "按现行第七十二条固定使用公历三个月，结合多年度节假日历核算撤销仲裁裁决申请期限。"
+     scopeNote := "仅用于已核定适用现行法的申请。旧法六个月仅在通用适配器中作对照，实体撤销事由仍由 ArbitrationAwardSetAside 判定。"
      externalFacts := ["多年度法定节假日日历表、收到裁决书之日、提出撤销申请之日。"] },
-    @setAsideWindowExactInput⟩
+    fun cal receipt application policy => setAsideWindowExactInput cal receipt application 3 policy⟩
+
+/-- Art. 72 (2025 revision): check the three-month model from the effective
+date of the revision. This witness isolates month arithmetic from holiday rollover. -/
+theorem art72_exact_three_month_boundary :
+    let cal := StatutoryHolidayCalendar.empty "no-rollover-only"
+    let applyOn := fun day =>
+      (setAsideWindowExactModel.expected cal (some ⟨2026, 3, 1⟩) (some day) .noRollover).map evalSetAsideWindow
+    applyOn ⟨2026, 3, 1⟩ = .determined (some .excludedStartOrPrior) ∧
+    applyOn ⟨2026, 6, 1⟩ = .determined (some .timely) ∧
+    applyOn ⟨2026, 6, 2⟩ = .determined (some .expired) := by
+  decide
 
 @[legal_model] def adjudicationPeriodExactModel :
     LegalModel (StatutoryHolidayCalendar → Option Ymd → Option Ymd → HolidayPolicy → TimeOutcome AdjudicationPeriodInput) :=
@@ -934,11 +1041,11 @@ theorem retrospective_twelve_modules_divergence_witnesses :
     @isPossessionRecoveryAliveExact⟩
 
 @[legal_model] def terminationPeriodExactModel :
-    LegalModel (StatutoryHolidayCalendar → Option Ymd → Option Ymd → Option Ymd → HolidayPolicy → TimeOutcome TerminationRightStatus) :=
+    LegalModel (StatutoryHolidayCalendar → Option Ymd → Option Ymd → Option Ymd → HolidayPolicy → Option Ymd → TimeOutcome TerminationRightStatus) :=
   ⟨{ source := civilCodeArt564p2Source, methods := [.literal]
      conclusion := "法定解除权无约定或法定期间时，按知道或者应当知道解除事由之日起一年公历除斥期间核算，并与催告合理期限取早。"
-     scopeNote := "仅核算第 564 条第 2 款期间边界，不含实质解除事由成立判定。"
-     externalFacts := ["法定节假日日历表、知道解除事由日、催告合理期限届满日与行使日。"] },
+     scopeNote := "仅核算第 564 条第 2 款期间边界。知道日与催告日均缺失时，仅凭届满日不能认定行使在期限内。"
+     externalFacts := ["法定节假日日历表、知道解除事由日、催告日、催告合理期限届满日与行使日。"] },
     @evaluateTerminationRightPeriodExact⟩
 
 @[legal_model] def saleInspectionLimitExactModel :
@@ -961,7 +1068,8 @@ theorem retrospective_twelve_modules_divergence_witnesses :
 @[legal_model] def specialPrescriptionDeadlineExactModel :
     LegalModel (StatutoryHolidayCalendar → Option Ymd → HolidayPolicy → TimeOutcome (Option Ymd)) :=
   ⟨{ source := civilCodeArt190Source, methods := [.literal, .systematic]
-     supporting := [⟨civilCodeArt191Source, .relatedProvision, "第 191 条规定未成年人受性侵害损害赔偿请求权自年满十八周岁起算三年。"⟩]
+     supporting := [⟨civilCodeArt188p1Source, .relatedProvision, "第 188 条第 1 款规定三年普通诉讼时效，法律另有规定的除外。"⟩,
+                    ⟨civilCodeArt191Source, .relatedProvision, "第 191 条规定未成年人受性侵害损害赔偿请求权自受害人年满十八周岁之日起算。"⟩]
      conclusion := "第 190、191 条特殊起算点后的三年普通诉讼时效按公历三年（1095 或 1096 日）与节假日顺延核算。"
      scopeNote := "仅核算公历三年届满日，不含二十年最长保护期及中止中断事件序列。"
      externalFacts := ["法定节假日日历表、法定代理终止日或受害人年满十八周岁之日。"] },
