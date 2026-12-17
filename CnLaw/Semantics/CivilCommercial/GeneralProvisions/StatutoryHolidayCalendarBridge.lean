@@ -2,42 +2,19 @@ import CnLaw.Kernel.StatutoryHolidayCalendar
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PeriodEndDayAdjust
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod
-import CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptance
-import CnLaw.Semantics.CivilCommercial.Family.DivorceRegistration
 
 /-!
-# CnLaw.Semantics.StatutoryHolidayCalendarBridge
+# CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryHolidayCalendarBridge
 
-Non-breaking cross-module bridge connecting the compositional multi-year statutory holiday
-calendar kernel `CnLaw.Kernel.StatutoryHolidayCalendar` (#2003, tracking #2260) to existing
-verified PRC Civil Code period and holiday-rollover modules without breaking any existing
-public signature:
+Non-breaking Civil Code General Provisions bridge connecting the multi-year statutory holiday
+calendar kernel `CnLaw.Kernel.StatutoryHolidayCalendar` (#2003, tracking #2260) to:
 
-1. **`PeriodEndDayAdjust` (Civil Code Arts. 202–203)**:
-   - Lossless bijection `PeriodEndDayAdjust.Date ↔ TimePeriod.Ymd`;
-   - Universal equivalence proofs showing that for every valid Gregorian date `start`,
-     `PeriodEndDayAdjust.periodEndMonths`, `periodEndYears`, `periodEnd`, and `nextDate`
-     agree identically with `TimePeriod.Ymd.addMonthsClamped?`, `addYearsClamped?`, and
-     `nextDay?`;
-   - Multi-year fail-closed holiday-calendar pipeline `periodLastDayWithCalendar` replacing
-     manual caller-supplied `(isHoliday, holidayEnd)` with `StatutoryHolidayCalendar`, proving
-     soundness, first-workday minimality, exact agreement on workdays and holiday blocks,
-     fail-closed `.missingHolidayData` on uncovered dates, and `.scheduleConflict` on
-     contradictory notices.
-2. **`CivilTimeLimits.Calendar` (Civil Code Arts. 200–204)**:
-   - Direct `StatutoryHolidayCalendar` instantiation of `CivilTimeLimits.Calendar` with
-     universal soundness and uncovered fail-closed theorems.
-3. **`LegacyAcceptance.ClosingCalendar` (Civil Code Art. 1124(2) + Art. 203)**:
-   - Direct `StatutoryHolidayCalendar` instantiation of `LegacyAcceptance.ClosingCalendar`
-     mapping 60-day nominal expiries through `cal.adjustForHoliday`, proving soundness and
-     an unknown deadline when the nominal expiry is uncovered. With a known anchor, day-level
-     assessment through day 60 remains independent of rollover.
-4. **`DivorceRegistration.Periods` (Civil Code Art. 1077 + Art. 203)**:
-   - Direct `StatutoryHolidayCalendar` computation of both Art. 1077(1) cooling-off 30-day
-     and Art. 1077(2) certificate-application 30-day holiday extensions into
-     `DivorceRegistration.Periods`, proving exact ordinal alignment and workday soundness.
-5. **`StatutoryTimePeriod` Convenience Hooks (Civil Code Arts. 188, 194, 195, 199)**:
-   - Direct `StatutoryHolidayCalendar` entrypoints delegating to `cal.classify`.
+1. **`PeriodEndDayAdjust` (Civil Code Arts. 202–203)**: lossless `Date ↔ Ymd` bijection,
+   universal equivalence proofs for month/year/next-day arithmetic, and fail-closed
+   `periodLastDayWithCalendar`;
+2. **`CivilTimeLimits.Calendar` (Civil Code Arts. 200–204)**: direct calendar instantiation;
+3. **`StatutoryTimePeriod` (Civil Code Arts. 188, 194, 195, 199)**: direct multi-year
+   calendar wrappers for ordinary limitation, 20-year long-stop ceiling, and exclusion periods.
 -/
 
 namespace CnLaw.Semantics.StatutoryHolidayCalendarBridge
@@ -46,8 +23,6 @@ open CnLaw CnLaw.LawSource CnLaw.LegalModel
 open CnLaw.TimePeriod
 open CnLaw.Semantics.PeriodEndDayAdjust
 open CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryTimePeriod
-open CnLaw.Semantics.LegacyAcceptance
-open CnLaw.Semantics.DivorceRegistration
 
 /-! ## 1. `PeriodEndDayAdjust` (`Date`) ↔ `TimePeriod` (`Ymd`) & `StatutoryHolidayCalendar` -/
 
@@ -382,149 +357,7 @@ theorem civilTimeLimitsCalendarOfHoliday_unknown_none
   rw [h]
   rfl
 
-/-! ## 3. `LegacyAcceptance.ClosingCalendar` ↔ `StatutoryHolidayCalendar` (Civil Code Art. 1124(2)) -/
-
-/-- Instantiate `LegacyAcceptance.ClosingCalendar` (Civil Code Art. 1124(2) + Art. 203(1))
-directly from a multi-year `StatutoryHolidayCalendar`. An uncovered or conflicting closing date
-gives `deadline = none`. Given an anchor, `assess` needs that deadline only after day 60. -/
-@[legal_model] def legacyClosingCalendarOfHoliday
-    (cal : StatutoryHolidayCalendar) (holidayFuel : Nat := 60) :
-    LegacyAcceptance.ClosingCalendar :=
-  fun nominalOrd =>
-    match Ymd.ofOrdinal? nominalOrd with
-    | none => none
-    | some d =>
-      match cal.adjustForHoliday d holidayFuel with
-      | .determined res => some res.toOrdinal
-      | .unknown _ => none
-
-/-- Universal soundness of `legacyClosingCalendarOfHoliday`: whenever `first` is valid and
-the 60-day nominal expiry `nominal = first + 60d` rolls over under `cal` to `res`,
-`LegacyAcceptance.deadline` yields `some res.toOrdinal` with verified workday and minimality. -/
-theorem legacyClosingCalendarOfHoliday_deadline_eq
-    {cal : StatutoryHolidayCalendar} {first nominal res : Ymd} {holidayFuel : Nat}
-    (hadd : first.addDays? 60 = some nominal)
-    (hadj : cal.adjustForHoliday nominal holidayFuel = .determined res) :
-    LegacyAcceptance.deadline (legacyClosingCalendarOfHoliday cal holidayFuel) first.toOrdinal =
-      some res.toOrdinal ∧
-    res.valid = true ∧
-    cal.classify res = .workday ∧
-    nominal.toOrdinal ≤ res.toOrdinal := by
-  have ⟨_, hnomV, hord⟩ := addDays?_spec hadd
-  have ⟨_, hresV, hresW, hle, _⟩ := adjustForHoliday_sound hadj
-  refine ⟨?_, hresV, hresW, hle⟩
-  unfold LegacyAcceptance.deadline legacyClosingCalendarOfHoliday
-  dsimp only
-  rw [← hord, ofOrdinal?_toOrdinal_eq_some hnomV]
-  dsimp only
-  rw [hadj]
-  simp [hle]
-
-/-- Fail-closed coverage boundary for `legacyClosingCalendarOfHoliday`: if `cal` does not
-cover the 60-day nominal expiry `nominal`, `LegacyAcceptance.deadline` returns `none`. -/
-theorem legacyClosingCalendarOfHoliday_uncovered_none
-    {cal : StatutoryHolidayCalendar} {first nominal : Ymd} {holidayFuel : Nat}
-    (hadd : first.addDays? 60 = some nominal)
-    (huncov : cal.isCovered nominal = false) :
-    LegacyAcceptance.deadline (legacyClosingCalendarOfHoliday cal holidayFuel) first.toOrdinal =
-      none := by
-  have ⟨_, hnomV, hord⟩ := addDays?_spec hadd
-  unfold LegacyAcceptance.deadline legacyClosingCalendarOfHoliday
-  dsimp only
-  rw [← hord, ofOrdinal?_toOrdinal_eq_some hnomV]
-  dsimp only
-  rw [StatutoryHolidayCalendar.adjustForHoliday_uncovered_fails_closed cal nominal holidayFuel hnomV huncov]
-  rfl
-
-/-- With a known anchor and an uncovered nominal expiry, the day-level check accepts
-day 60 and cannot classify any later day without the rollover calculation. -/
-theorem legacy_uncovered_assessment_boundary
-    {cal : StatutoryHolidayCalendar} {first nominal : Ymd} {holidayFuel : Nat}
-    {r : LegacyAcceptance.Reading} {death day : Nat} {k : LegacyAcceptance.Knowledge}
-    (ha : LegacyAcceptance.anchor r death k = some first.toOrdinal)
-    (hadd : first.addDays? 60 = some nominal) (huncov : cal.isCovered nominal = false)
-    (hlater : first.toOrdinal + 60 < day) :
-    LegacyAcceptance.assess (legacyClosingCalendarOfHoliday cal holidayFuel) r death k
-      (first.toOrdinal + 60) = .within ∧
-    LegacyAcceptance.assess (legacyClosingCalendarOfHoliday cal holidayFuel) r death k day =
-      .unestablished := by
-  have hd := legacyClosingCalendarOfHoliday_uncovered_none (holidayFuel := holidayFuel) hadd huncov
-  constructor
-  · exact LegacyAcceptance.known_first_sixty _ _ _ _ _ _ ha (by omega) (by omega)
-  · have hlo : ¬ day < first.toOrdinal := by omega
-    simp [LegacyAcceptance.assess, ha, hlo, Nat.not_le.mpr hlater, hd]
-
-/-! ## 4. `DivorceRegistration.Periods` ↔ `StatutoryHolidayCalendar` (Civil Code Art. 1077) -/
-
-/-- Compute `DivorceRegistration.Periods` (Civil Code Art. 1077(1) 30-day cooling-off period
-and Art. 1077(2) subsequent 30-day joint certificate-application period, each subject to
-Art. 203(1) statutory holiday rollover) directly from a multi-year `StatutoryHolidayCalendar`. -/
-@[legal_model] def divorcePeriodsOfHoliday
-    (cal : StatutoryHolidayCalendar) (applicationDay : Ymd) (holidayFuel : Nat := 60) :
-    TimeOutcome DivorceRegistration.Periods :=
-  match cal.computePeriodEnd applicationDay (.days 30) .excludeStartDay .rolloverToNextWorkday holidayFuel with
-  | .unknown reason => .unknown reason
-  | .determined coolingAdj =>
-    match cal.computePeriodEnd coolingAdj (.days 30) .excludeStartDay .rolloverToNextWorkday holidayFuel with
-    | .unknown reason => .unknown reason
-    | .determined certAdj =>
-      .determined {
-        coolingHolidayExtension := coolingAdj.toOrdinal - (applicationDay.toOrdinal + 30)
-        certificateHolidayExtension := certAdj.toOrdinal - (coolingAdj.toOrdinal + 30)
-      }
-
-/-- Universal soundness of `divorcePeriodsOfHoliday`: whenever both 30-day windows resolve
-under `cal` to `coolingAdj` and `certAdj`, the resulting `DivorceRegistration.Periods`
-satisfies exact ordinal alignment (`applicationDay + coolingEnd = coolingAdj`,
-`applicationDay + certificateEnd = certAdj`) and both endpoints are valid `.workday`s. -/
-theorem divorcePeriodsOfHoliday_sound
-    {cal : StatutoryHolidayCalendar} {appDay coolingAdj certAdj : Ymd} {holidayFuel : Nat}
-    (h1 : cal.computePeriodEnd appDay (.days 30) .excludeStartDay .rolloverToNextWorkday holidayFuel =
-      .determined coolingAdj)
-    (h2 : cal.computePeriodEnd coolingAdj (.days 30) .excludeStartDay .rolloverToNextWorkday holidayFuel =
-      .determined certAdj) :
-    ∃ p : DivorceRegistration.Periods,
-      divorcePeriodsOfHoliday cal appDay holidayFuel = .determined p ∧
-      appDay.toOrdinal + DivorceRegistration.coolingEnd p = coolingAdj.toOrdinal ∧
-      appDay.toOrdinal + DivorceRegistration.certificateEnd p = certAdj.toOrdinal ∧
-      coolingAdj.valid = true ∧ cal.classify coolingAdj = .workday ∧
-      certAdj.valid = true ∧ cal.classify certAdj = .workday := by
-  have ⟨hcV, hcW, raw1, hraw1, hle1, _⟩ := StatutoryHolidayCalendar.rollover_sound_and_minimal h1
-  have ⟨hfV, hfW, raw2, hraw2, hle2, _⟩ := StatutoryHolidayCalendar.rollover_sound_and_minimal h2
-  have hord1 : raw1.toOrdinal = appDay.toOrdinal + 30 := by
-    unfold computeRawPeriodEnd at hraw1
-    by_cases hv : appDay.valid = true
-    · simp only [hv, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hraw1
-      cases hadd : appDay.addDays? 30 with
-      | none => simp [hadd] at hraw1
-      | some r =>
-        simp only [hadd, TimeOutcome.determined.injEq] at hraw1
-        subst hraw1
-        exact (addDays?_spec hadd).2.2
-    · simp [hv] at hraw1
-  have hord2 : raw2.toOrdinal = coolingAdj.toOrdinal + 30 := by
-    unfold computeRawPeriodEnd at hraw2
-    simp only [hcV, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hraw2
-    cases hadd : coolingAdj.addDays? 30 with
-    | none => simp [hadd] at hraw2
-    | some r =>
-      simp only [hadd, TimeOutcome.determined.injEq] at hraw2
-      subst hraw2
-      exact (addDays?_spec hadd).2.2
-  refine ⟨{
-      coolingHolidayExtension := coolingAdj.toOrdinal - (appDay.toOrdinal + 30)
-      certificateHolidayExtension := certAdj.toOrdinal - (coolingAdj.toOrdinal + 30)
-    }, ?_, ?_, ?_, hcV, hcW, hfV, hfW⟩
-  · unfold divorcePeriodsOfHoliday
-    simp only [h1, h2]
-  · unfold DivorceRegistration.coolingEnd
-    dsimp only
-    omega
-  · unfold DivorceRegistration.certificateEnd DivorceRegistration.coolingEnd
-    dsimp only
-    omega
-
-/-! ## 5. `StatutoryTimePeriod` Direct `StatutoryHolidayCalendar` Wrappers -/
+/-! ## 3. `StatutoryTimePeriod` Direct `StatutoryHolidayCalendar` Wrappers -/
 
 /-- Civil Code Arts. 188, 194, 195, 197, 200–204 ordinary limitation evaluator accepting a
 multi-year `StatutoryHolidayCalendar` directly. -/
@@ -570,167 +403,7 @@ theorem civil_ordinary_limitation_with_calendar_bounded
     st.effectiveExpiry.toOrdinal ≤ cap.toOrdinal :=
   civil_ordinary_limitation_bounded_by_twenty_year_cap h hcap
 
-/-! ## 6. Official 2024–2025 State Council Notice Replay Witnesses -/
-
-namespace OfficialReplay
-
-/-- Complete public-domain 2024 official holiday notice entry transcribed verbatim from
-《国务院办公厅关于2024年部分节假日安排的通知》(国办发明电〔2023〕7号, 2023-10-25),
-covering `2024-01-01..2024-12-31` with all seven official holiday blocks and all eight
-makeup working weekends (consistent with `CnLaw.Examples.PrcStateCouncilHolidays2024To2025`). -/
-@[legal_auxiliary "国务院办公厅2024年放假通知全量公有领域条目，仅用于回放校验"]
-def notice2024Entry : AnnualHolidayEntry := {
-  targetYear := 2024
-  rangeStart := ⟨2024, 1, 1⟩
-  rangeEnd := ⟨2024, 12, 31⟩
-  statutoryHolidays := [
-    -- 元旦: 1月1日放假，与周末连休
-    ⟨2024, 1, 1⟩,
-    -- 春节: 2月10日至17日放假调休，共8天
-    ⟨2024, 2, 10⟩, ⟨2024, 2, 11⟩, ⟨2024, 2, 12⟩, ⟨2024, 2, 13⟩,
-    ⟨2024, 2, 14⟩, ⟨2024, 2, 15⟩, ⟨2024, 2, 16⟩, ⟨2024, 2, 17⟩,
-    -- 清明节: 4月4日至6日放假调休，共3天
-    ⟨2024, 4, 4⟩, ⟨2024, 4, 5⟩, ⟨2024, 4, 6⟩,
-    -- 劳动节: 5月1日至5日放假调休，共5天
-    ⟨2024, 5, 1⟩, ⟨2024, 5, 2⟩, ⟨2024, 5, 3⟩, ⟨2024, 5, 4⟩, ⟨2024, 5, 5⟩,
-    -- 端午节: 6月10日放假，与周末连休
-    ⟨2024, 6, 10⟩,
-    -- 中秋节: 9月15日至17日放假调休，共3天
-    ⟨2024, 9, 15⟩, ⟨2024, 9, 16⟩, ⟨2024, 9, 17⟩,
-    -- 国庆节: 10月1日至7日放假调休，共7天
-    ⟨2024, 10, 1⟩, ⟨2024, 10, 2⟩, ⟨2024, 10, 3⟩, ⟨2024, 10, 4⟩,
-    ⟨2024, 10, 5⟩, ⟨2024, 10, 6⟩, ⟨2024, 10, 7⟩
-  ]
-  workingWeekends := [
-    ⟨2024, 2, 4⟩, ⟨2024, 2, 18⟩,
-    ⟨2024, 4, 7⟩,
-    ⟨2024, 4, 28⟩, ⟨2024, 5, 11⟩,
-    ⟨2024, 9, 14⟩,
-    ⟨2024, 9, 29⟩, ⟨2024, 10, 12⟩
-  ]
-  weekendsAreHolidays := true
-  provenance := {
-    documentNumber := "国办发明电〔2023〕7号"
-    issuedDate := some ⟨2023, 10, 25⟩
-    officialUrl := "https://www.gov.cn/zhengce/content/202310/content_6911527.htm"
-    publicDomainOfficialNotice := true
-  }
-}
-
-/-- Complete public-domain 2025 official holiday notice entry transcribed verbatim from
-《国务院办公厅关于2025年部分节假日安排的通知》(国办发明电〔2024〕12号, 2024-11-12),
-covering `2025-01-01..2025-12-31` with all six official holiday blocks and all five
-makeup working weekends (consistent with `CnLaw.Examples.PrcStateCouncilHolidays2024To2025`). -/
-@[legal_auxiliary "国务院办公厅2025年放假通知全量公有领域条目，仅用于跨年与全年回放校验"]
-def notice2025Entry : AnnualHolidayEntry := {
-  targetYear := 2025
-  rangeStart := ⟨2025, 1, 1⟩
-  rangeEnd := ⟨2025, 12, 31⟩
-  statutoryHolidays := [
-    -- 元旦: 1月1日（周三）放假1天，不调休
-    ⟨2025, 1, 1⟩,
-    -- 春节: 1月28日至2月4日放假调休，共8天
-    ⟨2025, 1, 28⟩, ⟨2025, 1, 29⟩, ⟨2025, 1, 30⟩, ⟨2025, 1, 31⟩,
-    ⟨2025, 2, 1⟩, ⟨2025, 2, 2⟩, ⟨2025, 2, 3⟩, ⟨2025, 2, 4⟩,
-    -- 清明节: 4月4日至6日放假，共3天
-    ⟨2025, 4, 4⟩, ⟨2025, 4, 5⟩, ⟨2025, 4, 6⟩,
-    -- 劳动节: 5月1日至5日放假调休，共5天
-    ⟨2025, 5, 1⟩, ⟨2025, 5, 2⟩, ⟨2025, 5, 3⟩, ⟨2025, 5, 4⟩, ⟨2025, 5, 5⟩,
-    -- 端午节: 5月31日至6月2日放假，共3天
-    ⟨2025, 5, 31⟩, ⟨2025, 6, 1⟩, ⟨2025, 6, 2⟩,
-    -- 国庆节、中秋节: 10月1日至8日放假调休，共8天
-    ⟨2025, 10, 1⟩, ⟨2025, 10, 2⟩, ⟨2025, 10, 3⟩, ⟨2025, 10, 4⟩,
-    ⟨2025, 10, 5⟩, ⟨2025, 10, 6⟩, ⟨2025, 10, 7⟩, ⟨2025, 10, 8⟩
-  ]
-  workingWeekends := [
-    ⟨2025, 1, 26⟩, ⟨2025, 2, 8⟩,
-    ⟨2025, 4, 27⟩,
-    ⟨2025, 9, 28⟩, ⟨2025, 10, 11⟩
-  ]
-  weekendsAreHolidays := true
-  provenance := {
-    documentNumber := "国办发明电〔2024〕12号"
-    issuedDate := some ⟨2024, 11, 12⟩
-    officialUrl := "https://www.gov.cn/zhengce/content/202411/content_6986382.htm"
-    publicDomainOfficialNotice := true
-  }
-}
-
-/-- Composed complete 2024–2025 multi-year replay calendar built via `StatutoryHolidayCalendar.merge`. -/
-@[legal_auxiliary "组合2024与2025全量官方通知的多年度测试日历"]
-def replayCalendar2024To2025 : StatutoryHolidayCalendar :=
-  StatutoryHolidayCalendar.merge
-    { calendarId := "cn-state-council-2024-replay", entries := [notice2024Entry] }
-    { calendarId := "cn-state-council-2025-replay", entries := [notice2025Entry] }
-    "cn-state-council-2024-2025-replay"
-
-/-- End-to-end concrete verification across `PeriodEndDayAdjust`, `LegacyAcceptance`,
-`DivorceRegistration`, and `CivilTimeLimits` on the complete 2024–2025 holiday calendar:
-1. Both full-year entries are well-formed and carry official provenance;
-2. `PeriodEndDayAdjust`: `2024-01-10 + 1m = 2024-02-10` rolls over Spring Festival (Feb 10–17)
-   to makeup Sunday `2024-02-18`; `2023-11-01 + 6m = 2024-05-01` rolls over Labor Day (May 1–5)
-   to `2024-05-06`; `2024-04-11 + 1m = 2024-05-11` (makeup Saturday) does NOT roll over;
-   `2024-05-10 + 1m = 2024-06-10` rolls over Dragon Boat to `2024-06-11`;
-   `2024-07-01 + 3m = 2024-10-01` rolls over National Day (Oct 1–7) to `2024-10-08`;
-   `2024-07-01 + 6m = 2025-01-01` crosses into 2025 and rolls to `2025-01-02`;
-   `2024-12-28 + 1m = 2025-01-28` rolls over 2025 Spring Festival to `2025-02-05`;
-   uncovered `2026-01-01` fails closed to `.missingHolidayData`;
-3. `LegacyAcceptance`: `2024-03-02 + 60d = 2024-05-01` rolls over to `2024-05-06` (`.within`
-   on May 6, `.late` on May 7);
-4. `DivorceRegistration`: `applicationDay = 2024-04-01` yields `coolingHolidayExtension = 5`
-   (`2024-05-01 → 2024-05-06`) and `certificateHolidayExtension = 0` (`2024-06-05` Wednesday). -/
-theorem holiday_calendar_bridge_concrete_witnesses :
-    replayCalendar2024To2025.entriesWellFormed = true ∧
-    replayCalendar2024To2025.allOfficialProvenance = true ∧
-    periodLastDayWithCalendar replayCalendar2024To2025 ⟨2024, 1, 10⟩ 0 1 =
-      .determined ⟨2024, 2, 18⟩ ∧
-    periodLastDayWithCalendar replayCalendar2024To2025 ⟨2023, 11, 1⟩ 0 6 =
-      .determined ⟨2024, 5, 6⟩ ∧
-    periodLastDayWithCalendar replayCalendar2024To2025 ⟨2024, 4, 11⟩ 0 1 =
-      .determined ⟨2024, 5, 11⟩ ∧
-    periodLastDayWithCalendar replayCalendar2024To2025 ⟨2024, 5, 10⟩ 0 1 =
-      .determined ⟨2024, 6, 11⟩ ∧
-    periodLastDayWithCalendar replayCalendar2024To2025 ⟨2024, 7, 1⟩ 0 3 =
-      .determined ⟨2024, 10, 8⟩ ∧
-    periodLastDayWithCalendar replayCalendar2024To2025 ⟨2024, 7, 1⟩ 0 6 =
-      .determined ⟨2025, 1, 2⟩ ∧
-    periodLastDayWithCalendar replayCalendar2024To2025 ⟨2024, 12, 28⟩ 0 1 =
-      .determined ⟨2025, 2, 5⟩ ∧
-    periodLastDayWithCalendar replayCalendar2024To2025 ⟨2025, 7, 1⟩ 0 6 =
-      .unknown .missingHolidayData ∧
-    LegacyAcceptance.deadline (legacyClosingCalendarOfHoliday replayCalendar2024To2025)
-        (⟨2024, 3, 2⟩ : Ymd).toOrdinal = some (⟨2024, 5, 6⟩ : Ymd).toOrdinal ∧
-    LegacyAcceptance.assess (legacyClosingCalendarOfHoliday replayCalendar2024To2025)
-        .caseDeath (⟨2024, 3, 2⟩ : Ymd).toOrdinal (.afterOpening (some (⟨2024, 3, 2⟩ : Ymd).toOrdinal))
-        (⟨2024, 5, 6⟩ : Ymd).toOrdinal = .within ∧
-    LegacyAcceptance.assess (legacyClosingCalendarOfHoliday replayCalendar2024To2025)
-        .caseDeath (⟨2024, 3, 2⟩ : Ymd).toOrdinal (.afterOpening (some (⟨2024, 3, 2⟩ : Ymd).toOrdinal))
-        (⟨2024, 5, 7⟩ : Ymd).toOrdinal = .late ∧
-    (match divorcePeriodsOfHoliday replayCalendar2024To2025 ⟨2024, 4, 1⟩ with
-      | .determined p => p.coolingHolidayExtension == 5 && p.certificateHolidayExtension == 0
-      | .unknown _ => false) = true := by
-  decide
-
-/-- Replay a covered and an uncovered New Year through two downstream APIs.
-The second divorce window depends on the adjusted end of the first. -/
-theorem downstream_new_year_boundaries :
-    CivilTimeLimits.lastDay (civilTimeLimitsCalendarOfHoliday replayCalendar2024To2025)
-        (⟨2024, 1, 1⟩ : Ymd).toOrdinal .oneYear = some (⟨2025, 1, 2⟩ : Ymd).toOrdinal ∧
-    CivilTimeLimits.lastDay (civilTimeLimitsCalendarOfHoliday replayCalendar2024To2025)
-        (⟨2025, 1, 1⟩ : Ymd).toOrdinal .oneYear = none ∧
-    CivilTimeLimits.lastDay (civilTimeLimitsCalendarOfHoliday replayCalendar2024To2025 .noRollover)
-        (⟨2025, 1, 1⟩ : Ymd).toOrdinal .oneYear = some (⟨2026, 1, 1⟩ : Ymd).toOrdinal ∧
-    (match divorcePeriodsOfHoliday replayCalendar2024To2025 ⟨2024, 11, 2⟩ with
-      | .determined p => p.coolingHolidayExtension == 0 && p.certificateHolidayExtension == 1
-      | .unknown _ => false) = true ∧
-    (match divorcePeriodsOfHoliday replayCalendar2024To2025 ⟨2025, 11, 2⟩ with
-      | .unknown .missingHolidayData => true
-      | _ => false) = true := by
-  decide
-
-end OfficialReplay
-
-/-! ## 7. Statutory Source Anchors & `LegalModel` Conformance Records -/
+/-! ## 4. Statutory Source Anchors & `LegalModel` Conformance Records -/
 
 @[legal_source] def civilCodeArt202Source : SourceText where
   provision := ⟨.registered "cn_03_001", "2021-01-01", 202, "1"⟩
@@ -740,17 +413,13 @@ end OfficialReplay
   provision := ⟨.registered "cn_03_001", "2021-01-01", 203, "1"⟩
   quotation := "期间的最后一日是法定休假日的，以法定休假日结束的次日为期间的最后一日。"
 
-@[legal_source] def civilCodeArt1077p1Source : SourceText where
-  provision := ⟨.registered "cn_03_001", "2021-01-01", 1077, "1"⟩
-  quotation := "自婚姻登记机关收到离婚登记申请之日起三十日内，任何一方不愿意离婚的，可以向婚姻登记机关撤回离婚登记申请。"
+@[legal_source] def civilCodeArt188p2Source : SourceText where
+  provision := ⟨.registered "cn_03_001", "2021-01-01", 188, "2"⟩
+  quotation := "诉讼时效期间自权利人知道或者应当知道权利受到损害以及义务人之日起计算。法律另有规定的，依照其规定。但是，自权利受到损害之日起超过二十年的，人民法院不予保护，有特殊情况的，人民法院可以根据权利人的申请决定延长。"
 
-@[legal_source] def civilCodeArt1077p2Source : SourceText where
-  provision := ⟨.registered "cn_03_001", "2021-01-01", 1077, "2"⟩
-  quotation := "前款规定期限届满后三十日内，双方应当亲自到婚姻登记机关申请发给离婚证；未申请的，视为撤回离婚登记申请。"
-
-@[legal_source] def civilCodeArt1124p2Source : SourceText where
-  provision := ⟨.registered "cn_03_001", "2021-01-01", 1124, "2"⟩
-  quotation := "受遗赠人应当在知道受遗赠后六十日内，作出接受或者放弃受遗赠的表示；到期没有表示的，视为放弃受遗赠。"
+@[legal_source] def civilCodeArt199Source : SourceText where
+  provision := ⟨.registered "cn_03_001", "2021-01-01", 199, "1"⟩
+  quotation := "法律规定或者当事人约定的撤销权、解除权等权利的存续期间，除法律另有规定外，自权利人知道或者应当知道权利产生之日起计算，不适用有关诉讼时效中止、中断和延长的规定。存续期间届满，撤销权、解除权等权利消灭。"
 
 @[legal_model] def periodLastDayWithCalendarModel :
     LegalModel (StatutoryHolidayCalendar → PeriodEndDayAdjust.Date → Nat → Nat → Nat → TimeOutcome PeriodEndDayAdjust.Date) :=
@@ -769,34 +438,6 @@ end OfficialReplay
      scopeNote := "仅提供日历接口实例，具体请求权成立与时效中断事由由 CivilTimeLimits 既有模型核定。"
      externalFacts := ["经核验的多年度法定节假日日历表及是否适用节假日顺延的策略。"] },
     @civilTimeLimitsCalendarOfHoliday⟩
-
-@[legal_model] def legacyClosingCalendarOfHolidayModel :
-    LegalModel (StatutoryHolidayCalendar → Nat → LegacyAcceptance.ClosingCalendar) :=
-  ⟨{ source := civilCodeArt1124p2Source, methods := [.literal, .systematic]
-     supporting := [⟨civilCodeArt203p1Source, .relatedProvision, "第 203 条第 1 款规定受遗赠六十日期间末日逢法定休假日顺延至次日。"⟩]
-     conclusion := "六十日名义届满日缺少日历覆盖时，顺延末日返回 none。起算日已知时，按日判断至第六十日仍在期内，此后为未定。"
-     scopeNote := "仅提供第 1124 条第 2 款名义届满日顺延日历，不含受遗赠知悉日争议裁断。"
-     externalFacts := ["经核验的多年度法定节假日日历表与受遗赠人知道受遗赠之日。"] },
-    @legacyClosingCalendarOfHoliday⟩
-
-@[legal_model] def divorcePeriodsOfHolidayModel :
-    LegalModel (StatutoryHolidayCalendar → Ymd → Nat → TimeOutcome DivorceRegistration.Periods) :=
-  ⟨{ source := civilCodeArt1077p1Source, methods := [.literal, .systematic]
-     supporting := [
-       ⟨civilCodeArt1077p2Source, .relatedProvision, "第 1077 条第 2 款规定冷静期届满后三十日内共同申请离婚证。"⟩,
-       ⟨civilCodeArt203p1Source, .relatedProvision, "第 203 条第 1 款规定两段三十日期间末日逢法定休假日依次顺延。"⟩]
-     conclusion := "依据多年度法定节假日历依次核算离婚冷静期与发证申请期的第 203 条顺延天数并输出 DivorceRegistration.Periods。"
-     scopeNote := "仅核算两段三十日期间的节假日顺延天数，婚姻合意与实地申请事实由 DivorceRegistration 既有模型判定。"
-     externalFacts := ["经核验的多年度法定节假日日历表与婚姻登记机关收到离婚登记申请之日。"] },
-    @divorcePeriodsOfHoliday⟩
-
-@[legal_source] def civilCodeArt188p2Source : SourceText where
-  provision := ⟨.registered "cn_03_001", "2021-01-01", 188, "2"⟩
-  quotation := "诉讼时效期间自权利人知道或者应当知道权利受到损害以及义务人之日起计算。法律另有规定的，依照其规定。但是，自权利受到损害之日起超过二十年的，人民法院不予保护，有特殊情况的，人民法院可以根据权利人的申请决定延长。"
-
-@[legal_source] def civilCodeArt199Source : SourceText where
-  provision := ⟨.registered "cn_03_001", "2021-01-01", 199, "1"⟩
-  quotation := "法律规定或者当事人约定的撤销权、解除权等权利的存续期间，除法律另有规定外，自权利人知道或者应当知道权利产生之日起计算，不适用有关诉讼时效中止、中断和延长的规定。存续期间届满，撤销权、解除权等权利消灭。"
 
 @[legal_model] def civilOrdinaryLimitationWithCalendarModel :
     LegalModel (Ymd → Ymd → List LimitationEvent → StatutoryHolidayCalendar → Option Ymd → HolidayPolicy → TimeOutcome PeriodState) :=

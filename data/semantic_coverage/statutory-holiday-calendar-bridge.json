@@ -2,91 +2,97 @@
   {
     "law_id": "cn_03_001",
     "article": "202",
-    "module": "CnLaw.Semantics.Shared.StatutoryHolidayCalendarBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryHolidayCalendarBridge",
     "theorem": "CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodEndMonths_agrees_with_addMonthsClamped"
   },
   {
     "law_id": "cn_03_001",
     "article": "202",
-    "module": "CnLaw.Semantics.Shared.StatutoryHolidayCalendarBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryHolidayCalendarBridge",
     "theorem": "CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodEndYears_agrees_with_addYearsClamped"
   },
   {
     "law_id": "cn_03_001",
     "article": "203",
-    "module": "CnLaw.Semantics.Shared.StatutoryHolidayCalendarBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryHolidayCalendarBridge",
     "theorem": "CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodLastDayWithCalendar_sound_and_minimal"
   },
   {
     "law_id": "cn_03_001",
     "article": "203",
-    "module": "CnLaw.Semantics.Shared.StatutoryHolidayCalendarBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryHolidayCalendarBridge",
     "theorem": "CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodLastDayWithCalendar_uncovered_fails_closed"
   },
   {
     "law_id": "cn_03_001",
     "article": "203",
-    "module": "CnLaw.Semantics.Shared.StatutoryHolidayCalendarBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryHolidayCalendarBridge",
     "theorem": "CnLaw.Semantics.StatutoryHolidayCalendarBridge.periodLastDayWithCalendar_conflict_fails_closed"
   },
   {
     "law_id": "cn_03_001",
     "article": "1124",
-    "module": "CnLaw.Semantics.Shared.StatutoryHolidayCalendarBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptanceHolidayBridge",
     "theorem": "CnLaw.Semantics.StatutoryHolidayCalendarBridge.legacyClosingCalendarOfHoliday_deadline_eq"
   },
   {
     "law_id": "cn_03_001",
     "article": "1077",
-    "module": "CnLaw.Semantics.Shared.StatutoryHolidayCalendarBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.Family.DivorceRegistrationHolidayBridge",
     "theorem": "CnLaw.Semantics.StatutoryHolidayCalendarBridge.divorcePeriodsOfHoliday_sound"
   },
   {
     "law_id": "cn_03_001",
     "article": "188",
-    "module": "CnLaw.Semantics.Shared.StatutoryHolidayCalendarBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.StatutoryHolidayCalendarBridge",
     "theorem": "CnLaw.Semantics.StatutoryHolidayCalendarBridge.civil_ordinary_limitation_with_calendar_bounded"
   },
   {
     "law_id": "cn_09_004",
     "article": "72",
-    "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.AwardSetAsideExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art72_exact_three_month_boundary"
   },
   {
     "law_id": "cn_09_004",
     "article": "73",
-    "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.AwardSetAsideExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art73_exact_two_month_boundary"
   },
   {
     "law_id": "cn_03_001",
     "article": "692",
-    "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.SuretyshipContractExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.surety_default_six_months_strictly_exceeds_180"
   },
   {
     "law_id": "cn_03_001",
     "article": "305",
-    "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPreemptionExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.coownership_preemption_six_months_strictly_exceeds_180"
   },
   {
     "law_id": "cn_03_001",
     "article": "462",
-    "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.UsufructHabitationPossessionExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art462_exact_immune_to_suspension_interruption"
   },
   {
     "law_id": "cn_03_001",
+    "article": "621",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.SaleInspectionPeriodExactPeriod",
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.sale_inspection_missing_reasonable_never_timely"
+  },
+  {
+    "law_id": "cn_03_001",
     "article": "190",
-    "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSpecialStartExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art190_191_exact_three_year_boundary"
   },
   {
     "law_id": "cn_03_001",
     "article": "1082",
-    "module": "CnLaw.Semantics.Shared.ExactPeriodRetrospectiveBridge",
+    "module": "CnLaw.Semantics.CivilCommercial.Family.DivorceLitigationExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art1082_six_months_bar_strictly_exceeds_180"
   }
 ]
