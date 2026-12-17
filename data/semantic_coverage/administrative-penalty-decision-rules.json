@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_026",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.specification_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.fine_range"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.unresolved_fine"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.regional_difference"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.distinct_caps"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.mitigation_absent"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.grounds_differ"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.correction_limits"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.proof_required"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.conflicting_reports"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.first_offence"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Shared.StatutoryTimePeriodBridge",
+    "theorem": "CnLaw.Semantics.StatutoryTimePeriodBridge.admin_penalty_exact_agrees_when_span_matches"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteFine",
+    "theorem": "CnLaw.Semantics.AdministrativeOnSiteFine.fine_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteFine",
+    "theorem": "CnLaw.Semantics.AdministrativeOnSiteFine.warning_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.decision_late"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.DecisionRules",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.DecisionRules.decision_unknown"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.Hearing",
+    "theorem": "CnLaw.Semantics.PenaltyHearing.inform_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.Hearing",
+    "theorem": "CnLaw.Semantics.PenaltyHearing.organize_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.Hearing",
+    "theorem": "CnLaw.Semantics.PenaltyHearing.notices_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.Hearing",
+    "theorem": "CnLaw.Semantics.PenaltyHearing.two_deadlines"
+  }
+]
