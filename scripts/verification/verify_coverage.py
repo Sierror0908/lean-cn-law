@@ -779,6 +779,15 @@ def build_independent_targets(
     }
 
 
+def _independent_import_batches(modules: list[str]) -> list[list[str]]:
+    # Both CLIs export a root-level main. Never import them in the same Lean
+    # process, including when both have public theorems to audit.
+    origins = "CnLawNormVerify.ReviewProofOrigins"
+    if origins in modules and "CnLawNormVerify.ReviewDeclarations" in modules:
+        return [sorted(m for m in modules if m != origins), [origins]]
+    return [sorted(modules)]
+
+
 def collect_independent_theorems(
     modules: list[str],
     root: Path = ROOT,
@@ -786,7 +795,21 @@ def collect_independent_theorems(
     require_nonempty: bool = True,
 ) -> list[dict[str, str]]:
     _run_lake(["build", "CnLawNormVerify.Inventory"], cwd=root, display_output=False)
-    sorted_mods = sorted(modules)
+    seen: set[str] = set()
+    theorems: list[dict[str, str]] = []
+    for batch in _independent_import_batches(modules):
+        for record in _collect_inventory_batch(batch, root):
+            name = record["name"]
+            if name in seen:
+                raise RuntimeError(f"Duplicate theorem record: {name}")
+            seen.add(name)
+            theorems.append(record)
+    if require_nonempty and not theorems:
+        raise RuntimeError("Independent-layer inventory found 0 public theorems.")
+    return theorems
+
+
+def _collect_inventory_batch(sorted_mods: list[str], root: Path) -> list[dict[str, str]]:
     imports = "\n".join(f"import {mod}" for mod in sorted_mods)
     if "CnLawNormVerify.Inventory" not in sorted_mods:
         imports += "\nimport CnLawNormVerify.Inventory"
@@ -809,7 +832,6 @@ def collect_independent_theorems(
         raise RuntimeError(
             f"collectModuleTheorems module mismatch: expected {sorted_mods!r}, got {returned_mods!r}"
         )
-    seen: set[str] = set()
     theorems: list[dict[str, str]] = []
     for record in payload["theorems"]:
         if (
@@ -824,12 +846,7 @@ def collect_independent_theorems(
         print_name = record.get("print_name", name)
         if not isinstance(print_name, str) or not print_name:
             raise RuntimeError(f"Invalid theorem print name: {record!r}")
-        if name in seen:
-            raise RuntimeError(f"Duplicate theorem record: {name}")
-        seen.add(name)
         theorems.append({"name": name, "print_name": print_name, "module": record["module"]})
-    if require_nonempty and not theorems:
-        raise RuntimeError("Independent-layer inventory found 0 public theorems.")
     kernel_audited = payload.get("kernel_audited_theorem_constants")
     extra_msg = (
         f" (all {kernel_audited} compiled theorem constants kernel-checked via Lean.collectAxioms)"
@@ -851,18 +868,19 @@ def audit_independent_axioms(
     if not theorems:
         print("Verified independent-layer kernel axiom allowlist: 0 explicit public theorems in selected layer.")
         return {}
-    theorem_mods = sorted({item["module"] for item in theorems})
-    lines = [f"import {mod}" for mod in theorem_mods]
-    lines.append("")
-    for item in sorted(theorems, key=lambda rec: rec["name"]):
-        lines.append(f"#print axioms {item['print_name']}")
-    source = "\n".join(lines) + "\n"
-    audit_out = _run_lake(["env", "lean", "--stdin"], cwd=root, input_text=source, display_output=False)
-    expected_set = {item["name"] for item in theorems}
-    verify_axiom_output_allowlist(audit_out, expected_set)
+    theorem_mods = {item["module"] for item in theorems}
+    for batch in _independent_import_batches(list(theorem_mods)):
+        selected = [item for item in theorems if item["module"] in batch]
+        lines = [f"import {mod}" for mod in batch]
+        lines.append("")
+        for item in sorted(selected, key=lambda rec: rec["name"]):
+            lines.append(f"#print axioms {item['print_name']}")
+        source = "\n".join(lines) + "\n"
+        audit_out = _run_lake(["env", "lean", "--stdin"], cwd=root, input_text=source, display_output=False)
+        verify_axiom_output_allowlist(audit_out, {item["name"] for item in selected})
     print(
         f"Verified independent-layer kernel axiom allowlist {{propext, Classical.choice, Quot.sound}} "
-        f"for all {len(expected_set)} public theorems."
+        f"for all {len(theorems)} public theorems."
     )
     return {
         item["name"]: {

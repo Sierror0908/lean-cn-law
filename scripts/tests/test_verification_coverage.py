@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import os
 from pathlib import Path
 import py_compile
@@ -293,6 +294,17 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
             r"Stale evidence commit_sha[\s\S]*Stale evidence tree_oid[\s\S]*Stale build target blob_sha for CnLawNormVerify\.Pairing",
         ):
             verify_coverage.verify_evidence_record(old_evidence, new_plan, expected_theorems)
+
+    def test_cli_inventory_requires_unique_theorems_across_batches(self) -> None:
+        from unittest.mock import patch
+
+        modules = ["CnLawNormVerify.ReviewDeclarations", "CnLawNormVerify.ReviewProofOrigins"]
+        batches = [[{"module": mod, "name": "duplicate", "print_name": "duplicate"}] for mod in modules]
+        with patch.object(verify_coverage, "_run_lake"), patch.object(
+            verify_coverage, "_collect_inventory_batch", side_effect=batches
+        ):
+            with self.assertRaisesRegex(RuntimeError, "Duplicate theorem record"):
+                verify_coverage.collect_independent_theorems(modules)
 
     def test_followup_triggers_cover_the_replay_protocol(self) -> None:
         import review_followup
@@ -1503,6 +1515,16 @@ end TransitiveProbe
                 encoding="utf-8",
                 newline="\n",
             )
+            # Both real CLI tools export a root-level main. Each fixture also
+            # contributes a theorem so the inventory and #print must cover both.
+            cli_proofs = {"ReviewDeclarations": "decl_ok", "ReviewProofOrigins": "origins_ok"}
+            for module, proof in cli_proofs.items():
+                rel = f"CnLawNormVerify/{module}.lean"
+                (repo / rel).write_text(
+                    f"def main : IO Unit := pure ()\ntheorem {proof} : True := True.intro\n",
+                    encoding="utf-8",
+                )
+                _git(repo, "add", rel)
             _git(
                 repo,
                 "add",
@@ -1535,6 +1557,10 @@ end TransitiveProbe
                 ])
                 self.assertEqual(rc_b, 0)
                 self.assertTrue(ev_b.is_file())
+                audited = json.loads(ev_b.read_text(encoding="utf-8"))["audited_theorems"]
+                for module, proof in cli_proofs.items():
+                    self.assertEqual(audited[proof]["module"], f"CnLawNormVerify.{module}")
+                    self.assertEqual(audited[proof]["status"], "passed")
                 rc_b_verify = verify_coverage.main([
                     "--ref", "HEAD", "--layer", "core", "--verify-evidence", str(ev_b),
                 ])
