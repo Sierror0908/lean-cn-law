@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_060",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.announcement_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.petition_steps"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.right_before_filing"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.finality_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.missing_result"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.refusal_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.station_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.provision_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.order_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.county_boundary"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.within_limit"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.over_limit"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.missing_duration"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.release_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.at_cap_release"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.early_release"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.split_authority"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.provincial_decision"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.unknown_group"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.Measures",
+    "theorem": "CnLaw.Semantics.Counterterrorism.Measures.publicity_iff"
+  }
+]

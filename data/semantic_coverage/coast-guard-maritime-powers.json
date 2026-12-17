@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_073",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.boarding_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.distinct_grounds"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.foreign_review"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.administrative_check"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.criminal_pursuit"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.no_verified_actor"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.departure_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.escalation_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.government_purpose"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.designation_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.unknown_level"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.notice_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.omissions_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.cumulative_duties"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.release_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.staffing_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.staffing_boundary"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.unknown_count"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers.unknown_count_pending"
+  }
+]

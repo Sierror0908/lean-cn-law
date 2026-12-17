@@ -1,0 +1,230 @@
+[
+  {
+    "law_id": "cn_05_020",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art13_stateTradingBreach_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art13_quota_exception_changes_outcome"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art13p3_customsRefusal_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art40p1_trigger_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art40p1_domestic_subject_excluded"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art40p2_evasion_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art40p2_requires_measure_and_evasion"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.prohibition_months_art40p1_unspecified"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art71_fineCap_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art71_fineCap_edges"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art71_seriousMeasure_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art71_seriousMeasure_day_boundary"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art71_revocation_divergence"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.TradeFiling.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.TradeFiling.edges1"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.fallback_goods_never_applies"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.fallbackFine_below_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.fallbackFine_atOrAbove_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.fallbackFine_threshold_step"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.fallbackFine_bounds_monotone"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.prohibition_months_art73_74_75_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art73_quota_refusal_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art73_quota_refusal_day_boundary"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.fallback_tech_service_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art74_prohibition_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art75_prohibition_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.fallback_art76_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.fallback_dept_rule_asymmetry"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.fallback_unverified_preemption_pending"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.prohibition_months_art76_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.prohibition_months_art76_strictly_wider"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art76_prohibition_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art77_block_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art77_excludes_art71"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art77_excludes_restriction_only"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art77_term_boundary"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art82_applicable_iff"
+  },
+  {
+    "law_id": "cn_05_020",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.ForeignTrade.RestrictionsAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.ForeignTrade.art82_separate_customs_boundary"
+  }
+]

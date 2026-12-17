@@ -39,6 +39,8 @@ def NormSemanticsPilot.civilCode : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",950,0,"1","物业服务合同终止后，在业主或者业主大会选聘的新物业服务人或者决定自行管理的业主接管之前，原物业服务人应当继续处理物业服务事项，并可以请求业主支付该期间的物业费。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition"],"spans":[[11,28],[30,39]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"2","学校、医疗机构、妇女联合会"],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[0,2],[3,7],[8,13]],"unmappedClauses":[]}
+
 section
 /-! Local #1023 pilot. Only this test imports both libraries.
 The edition is explicitly declared by the caller's checked dataset adapter, not inferred

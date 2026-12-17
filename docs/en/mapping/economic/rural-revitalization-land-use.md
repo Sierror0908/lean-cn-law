@@ -1,0 +1,18 @@
+## Rural land use, village consolidation and urban household registration
+
+[Law of the People’s Republic of China on the Promotion of Rural Revitalization](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=88908) (`cn_05_060`, adopted and promulgated on 2021-04-29, effective from 2021-06-01). Checked on 2026-12-17 against the text marked in force by the Ministry of Commerce. The quoted passages match the repository’s pinned copy.
+
+Module `CnLaw.Semantics.Economic.RuralRevitalization.LandUse`, namespace `CnLaw.Semantics.RuralRevitalization.LandUse`.
+
+| Provision | Question and result | Theorems |
+| --- | --- | --- |
+| 14.1 | Strict controls cover conversion of agricultural land to construction land, including land other than cropland. A separate rule covers conversion of cropland to forest, garden land or another agricultural use. Unchanged provincial cropland area meets the quantity target. Quality must still improve. | `construction_iff`, `other_farm_iff`, `targets_iff`, `area_edges` |
+| 38.2 | Check whether the same occupation of land is for housing, involves cropland and is unlawful. Even if Article 14 applies and the first two facts are established, unresolved unlawfulness leaves the prohibition unresolved. | `housing_iff`, `control_without_illegality_evidence` |
+| 51.1 | For a county or township government abolishing or merging villages within its jurisdiction, check disregard of farmers’ wishes and breach of statutory procedure separately. The alternative and cumulative tests give opposite definite answers exactly when one breach is established and the other ruled out. | `merger_notice`, `merger_difference`, `merger_scope` |
+| 55.2 | A local government at or above county level triggers the prohibition by conditioning a farmer’s urban registration on surrender of any right to contracted land management, homestead use or collective income distribution. If all listed conditions are ruled out, other potentially covered conditions still require assessment. | `settlement_iff`, `settlement_scope`, `residual_rights` |
+| 61.1 | Compare the share of land use rights conveyance revenue invested in agriculture and rural areas. Only a strict rise counts. With a common denominator, a numerator change of 1 separates a rise or fall from equality. Missing comparable data, a denominator of 0 or a numerator above the denominator leaves the result open. | `increase_iff`, `invalid_share`, `share_edges` |
+| 67.3 | The same plot of collective construction land for business purposes needs both a spatial plan designating industrial, commercial or other business use and lawful registration. This test concerns the plot alone and does not establish transaction validity. | `parcel_iff`, `registration_needed` |
+
+Conflicting or insufficient evidence for a fact is entered as unknown. Under Articles 51 and 55 the government-specific result remains open if the actor or matter falls outside the stated scope or is uncertain. Article 51 also allows a separate test of conduct. The repository’s structured record assigns the prohibition to all organizations and individuals. The final clause does not expressly name that group. General applicability awaits review. Requiring both breaches is a counterfactual test only. No conflict between authoritative interpretations is asserted.
+
+Article 14 yields no parcel-specific offset calculation here. Article 51 is not extended to all relocations. Article 55 neither decides homestead transfers nor requires actual surrender. Article 61 uses exact shares for externally verified periods and accounting bases without imposing a uniform minimum. The existing reporting module covers Articles 70 and 71. Independent machine comparison of provisions against rules and legal review remain pending.

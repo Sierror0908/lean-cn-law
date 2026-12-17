@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_07_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.SeabedContract.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "26",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.deepSea_art11_art26_no_damage_breach_unpenalized"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.permitReview_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.permitDeadline_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.authorization_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.contractCopyFiling_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.priorConsent_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.changeFiling_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.art10_consent_filing_asymmetry"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.revocation_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.compensation_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.art24Fine_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.art26Fine_iff"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.art26_no_damage_no_fine"
+  },
+  {
+    "law_id": "cn_07_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability",
+    "theorem": "CnLaw.Semantics.DeepSeabed.art24_strictly_below_art26"
+  }
+]

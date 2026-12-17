@@ -12,7 +12,7 @@ Closes verification coverage gaps tracked in #2034:
    `CnLawNational`.
 3. Provides explicit entrypoints, path-based trigger selection, and transparent status reporting
    (`passed` / `not_run` / `exempt`) for opt-in Lean E2E tests (`norm_verify_lookup_e2e.py`,
-   `review_declarations_e2e.py`).
+   `review_declarations_e2e.py`, `review_followup_inputs_e2e.py`).
 4. Emits and verifies structured JSON evidence records binding commit SHA, Git tree OID, per-file
    blob SHAs, built targets, audited theorem sets, and explicit E2E outcomes.
 """
@@ -67,6 +67,41 @@ DOCUMENTED_EXEMPTIONS: dict[str, dict[str, str]] = {
             "scripts_lean_violations + independent_norm_verify build & axiom audit"
         ),
     },
+    "tests/fixtures/review-proof/CnLaw/Fixture.lean": {
+        "scope": "Synthetic declaration ownership fixture, not a production Lean module",
+        "reason": "The review binding tests copy this source to an isolated checkout.",
+        "alternative_check": "test_review_proof_bindings.py and the fixed-blob purity scan",
+    },
+    "scripts/tests/proof_version_fixtures.py": {
+        "scope": "Shared synthetic proof version inputs",
+        "reason": "Imported fixture builders, not a unittest suite.",
+        "alternative_check": "test_review_proof_version.py and test_review_proof_bindings.py",
+    },
+    "scripts/tests/review_binding_followup_example.py": {
+        "scope": "Synthetic binding composition example",
+        "reason": "Prints an example report at module load; it has no test cases.",
+        "alternative_check": "test_review_binding_followup.py",
+    },
+    "scripts/tests/review_pages_dom.py": {
+        "scope": "Optional jsdom simulation of the review page probes",
+        "reason": "Standalone launcher requiring a checkout argument and jsdom.",
+        "alternative_check": "python scripts/tests/review_pages_dom.py . (Node + jsdom)",
+    },
+    "scripts/tests/review_progress_e2e.py": {
+        "scope": "Manual browser and pinned upstream comparison",
+        "reason": "Requires Playwright, Chromium and a second clean upstream checkout.",
+        "alternative_check": "Set REVIEW_CHROMIUM and REVIEW_UPSTREAM_ROOT, run python scripts/tests/review_progress_e2e.py",
+    },
+    "scripts/tests/review_proof_e2e.py": {
+        "scope": "Manual combined compiler and browser proof-version suite",
+        "reason": "The full suite requires Playwright and real Chromium in addition to Lean.",
+        "alternative_check": "python scripts/tests/review_proof_e2e.py -v with Lean and Chromium",
+    },
+    "scripts/tests/review_proof_public_e2e.py": {
+        "scope": "Manual replay against freshly compiled public evidence",
+        "reason": "Requires a separate public checkout and its matching evidence.",
+        "alternative_check": "Set PROOF_PUBLIC_CHECKOUT and PROOF_PUBLIC_EVIDENCE, run python scripts/tests/review_proof_public_e2e.py",
+    },
     "results/norm_pilot/NormPilotCheck.lean": {
         "scope": "Archived M3.3 pilot output rendered from results/norm_pilot/gemini_flash_pilot.jsonl",
         "reason": "Frozen historical pilot artifact; norm_batch compilation is verified via Lean fixtures in verify.py.",
@@ -88,6 +123,56 @@ EXPLICIT_E2E_TESTS: dict[str, dict[str, object]] = {
             "scripts/tests/norm_verify_lookup_e2e.py",
         ),
         "reason": "Opt-in Lean lookup E2E that builds CnLawNormVerify.Pairing and national civil-code norm data (#1792).",
+    },
+    "scripts/tests/review_followup_inputs_e2e.py": {
+        "command": ("scripts/tests/review_followup_inputs_e2e.py",),
+        # Keep this audit policy independent of the live checkout: importing the
+        # replay worker here would let an unstaged edit suppress a fixed-ref run.
+        # The coverage tests compare this list with the worker's input closure.
+        "trigger_globs": (
+            ".github/workflows/review-evidence-followup.yml",
+            "CnLawNormVerify/ReviewDeclarations.lean",
+            "lake-manifest.json",
+            "lakefile.lean",
+            "lakefile.toml",
+            "lean-toolchain",
+            "scripts/build_defect_ledger.py",
+            "scripts/build_national_skeleton.py",
+            "scripts/build_review.py",
+            "scripts/build_skeleton.py",
+            "scripts/china_law_mirror.py",
+            "scripts/citation_index.py",
+            "scripts/civil_sources.py",
+            "scripts/civil_structure.py",
+            "scripts/corpus_checksums.py",
+            "scripts/court_sources.py",
+            "scripts/dated_references.py",
+            "scripts/law_departments.py",
+            "scripts/national_batch_audit.py",
+            "scripts/norm_batch.py",
+            "scripts/norm_sources.py",
+            "scripts/numeric_rule_trace.py",
+            "scripts/parsers.py",
+            "scripts/pension_payment_schedule.py",
+            "scripts/practice_portal.py",
+            "scripts/review_declarations.py",
+            "scripts/review_exchange.py",
+            "scripts/review_followup.py",
+            "scripts/review_followup_worker.py",
+            "scripts/review_impact.py",
+            "scripts/review_ledger.py",
+            "scripts/review_queue.py",
+            "scripts/semantic_coverage.py",
+            "scripts/sync_registry.py",
+            "scripts/topic_base.py",
+            "scripts/verification/__init__.py",
+            "scripts/verification/verify.py",
+            "scripts/verify.py",
+            "scripts/review_bindings.py",
+            "scripts/tests/test_review_followup.py",
+            "scripts/tests/review_followup_inputs_e2e.py",
+        ),
+        "reason": "Real Lean replay of embedded inputs and declaration dependencies (#2043).",
     },
     "scripts/tests/review_declarations_e2e.py": {
         "command": ("scripts/tests/review_declarations_e2e.py",),
@@ -270,7 +355,10 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
                     core_cnlaw[rel_path] = blob_sha
             elif rel_path == "CnLawNational.lean" or rel_path.startswith("CnLawNational/"):
                 national_src[rel_path] = blob_sha
-            elif rel_path.startswith("scripts/judgments/") and "/" not in rel_path[len("scripts/judgments/"):]:
+            elif (
+                rel_path == "Tests/Judgments/PropertyOvercharge.lean"
+                or (rel_path.startswith("scripts/judgments/") and "/" not in rel_path[len("scripts/judgments/"):])
+            ):
                 judgment_replays[rel_path] = blob_sha
             elif rel_path in DRAFT_REPLAY_PATHS:
                 draft_replays[rel_path] = blob_sha
@@ -287,6 +375,8 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
                 default_unit_tests[rel_path] = blob_sha
             elif rel_path in EXPLICIT_E2E_TESTS:
                 explicit_e2e_tests[rel_path] = {**EXPLICIT_E2E_TESTS[rel_path], "blob_sha": blob_sha}
+            elif rel_path in DOCUMENTED_EXEMPTIONS:
+                exemptions[rel_path] = {**DOCUMENTED_EXEMPTIONS[rel_path], "blob_sha": blob_sha}
             elif name.startswith("test_") and stem.isidentifier():
                 # An inherited suite can lack local methods. Count its file once
                 # and leave the case count for the loader to confirm.
@@ -617,13 +707,9 @@ def check_independent_purity(plan: CoveragePlan, root: Path = ROOT) -> None:
         (rel_path, plan.independent_blobs[mod])
         for mod, rel_path in sorted(plan.independent_norm_verify.items(), key=lambda kv: kv[1])
     ]
-    if "results/norm_pilot/NormPilotCheck.lean" in plan.exemptions:
-        entries.append(
-            (
-                "results/norm_pilot/NormPilotCheck.lean",
-                plan.exemptions["results/norm_pilot/NormPilotCheck.lean"]["blob_sha"],
-            )
-        )
+    for rel_path in ("results/norm_pilot/NormPilotCheck.lean", "tests/fixtures/review-proof/CnLaw/Fixture.lean"):
+        if rel_path in plan.exemptions:
+            entries.append((rel_path, plan.exemptions[rel_path]["blob_sha"]))
     sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")
     axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
     bad: list[str] = []
@@ -1228,6 +1314,9 @@ def main(argv: list[str] | None = None) -> int:
         f"exempt={len(plan.exemptions)}, unit_tests={len(plan.default_unit_tests)}, "
         f"explicit_e2e={len(plan.explicit_e2e_tests)}, unclassified=0."
     )
+
+    for path, info in sorted(plan.exemptions.items()):
+        print(f"EXEMPT [not_run] {path}: {info['reason']} Alternative: {info['alternative_check']}")
 
     if not needs_execution:
         return 0

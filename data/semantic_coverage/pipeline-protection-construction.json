@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_043",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.canal_overlap"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.five_metre_readings"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.spacing_breach"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.dredging_exception"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.mining_no_exception"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.blast_exception"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.missing_evidence"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.zone_edges"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.blast_concurrence"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.missing_distances"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.failed_negotiation"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.all_required"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.notice_limit"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.notice_edges"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.tunnel_only_notice"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.starts_control"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.concurrent_starts"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.double_tie"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.PipelineProtection.Construction",
+    "theorem": "CnLaw.Semantics.Economic.PipelineProtection.Construction.passage_roles"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_02_053",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability.oathCeremonyRequirementDue_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability.violatesArt37_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability.lowerNorm_excluded_from_art37_item5"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability.violatesArt37_negated_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability.item5_unknownTier"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability.penaltyReferral_disagree_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability.enforcement_missingFacts"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability.art39DisciplineDue_iff"
+  },
+  {
+    "law_id": "cn_02_053",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability.inForceOn_iff"
+  }
+]

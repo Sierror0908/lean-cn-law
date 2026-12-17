@@ -88,6 +88,12 @@ def _init_mini_repo(root: Path) -> None:
             "    def test_ok(self):\n"
             "        self.assertTrue(True)\n"
         ),
+        "scripts/tests/review_followup_inputs_e2e.py": (
+            "import unittest\n\n"
+            "class InputsE2E(unittest.TestCase):\n"
+            "    def test_ok(self):\n"
+            "        self.assertTrue(True)\n"
+        ),
         "scripts/tests/review_declarations_e2e.py": (
             "import unittest\n\n"
             "class ReviewE2E(unittest.TestCase):\n"
@@ -287,6 +293,78 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
             r"Stale evidence commit_sha[\s\S]*Stale evidence tree_oid[\s\S]*Stale build target blob_sha for CnLawNormVerify\.Pairing",
         ):
             verify_coverage.verify_evidence_record(old_evidence, new_plan, expected_theorems)
+
+    def test_followup_triggers_cover_the_replay_protocol(self) -> None:
+        import review_followup
+
+        entry = "scripts/tests/review_followup_inputs_e2e.py"
+        expected = {
+            *review_followup.RUNNER_FILES, *review_followup.PROTOCOL_FILES,
+            *review_followup.BUILD_CONFIG, "scripts/review_bindings.py",
+            "scripts/tests/test_review_followup.py", entry,
+        }
+        configured = verify_coverage.EXPLICIT_E2E_TESTS[entry]["trigger_globs"]
+        self.assertEqual(expected - set(configured), set())
+        self.assertEqual(len(configured), len(set(configured)))
+
+    def test_followup_inputs_trigger_and_missing_entry(self) -> None:
+        plan, expected, evidence = self._baseline_plan_and_evidence()
+        entry = "scripts/tests/review_followup_inputs_e2e.py"
+        self.assertEqual(plan.explicit_e2e_tests[entry]["blob_sha"], plan.snapshot.blobs[entry])
+        for path in (
+            entry, "scripts/review_followup.py", "scripts/review_followup_worker.py",
+            "scripts/tests/test_review_followup.py", "scripts/review_bindings.py",
+            "scripts/review_declarations.py", "CnLawNormVerify/ReviewDeclarations.lean",
+            "scripts/sync_registry.py", "lean-toolchain", "lakefile.toml", "lake-manifest.json",
+            ".github/workflows/review-evidence-followup.yml",
+        ):
+            with self.subTest(path=path):
+                selected = verify_coverage.select_explicit_e2e_tests(plan, changed_paths=[path])
+                self.assertEqual(selected[entry]["matched_paths"], [path])
+                self.assertTrue(selected[entry]["should_run"])
+        unrelated = verify_coverage.select_explicit_e2e_tests(plan, changed_paths=["docs/STATUS.md"])
+        self.assertFalse(unrelated[entry]["should_run"])
+        with self.assertRaisesRegex(RuntimeError, "Triggered explicit E2E.*review_followup_inputs"):
+            verify_coverage.verify_evidence_record(evidence, plan, expected, required_e2e={entry})
+        _git(self.root, "rm", "-q", entry)
+        _git(self.root, "commit", "-qm", "remove required entry")
+        incomplete = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
+        with self.assertRaisesRegex(RuntimeError, "missing from tree:[\\s\\S]*review_followup_inputs"):
+            verify_coverage.assert_all_classified(incomplete)
+
+    def test_review_helpers_and_external_suites_are_not_passing_unittests(self) -> None:
+        paths = [
+            "tests/fixtures/review-proof/CnLaw/Fixture.lean",
+            "scripts/tests/proof_version_fixtures.py",
+            "scripts/tests/review_binding_followup_example.py",
+            "scripts/tests/review_pages_dom.py",
+            "scripts/tests/review_progress_e2e.py",
+            "scripts/tests/review_proof_e2e.py",
+            "scripts/tests/review_proof_public_e2e.py",
+        ]
+        replay = "Tests/Judgments/PropertyOvercharge.lean"
+        for rel in paths:
+            target = self.root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.touch()
+        _git(self.root, "add", *paths)
+        # Preserve both Tests/ and tests/ even on a case-insensitive checkout.
+        blob = _git(self.root, "hash-object", "-w", paths[0]).strip()
+        _git(self.root, "update-index", "--add", "--cacheinfo", "100644", blob, replay)
+        _git(self.root, "commit", "-qm", "review fixtures and replay")
+        plan, expected, evidence = self._baseline_plan_and_evidence()
+        self.assertIn(replay, plan.judgment_replays)
+        for rel in paths:
+            with self.subTest(rel=rel):
+                self.assertNotIn(rel, plan.default_unit_tests)
+                self.assertNotIn(rel, evidence["explicit_tests"])
+                meta = evidence["exemptions"][rel]
+                self.assertEqual(meta["blob_sha"], plan.snapshot.blobs[rel])
+                self.assertTrue(all(meta[key] for key in ("scope", "reason", "alternative_check")))
+        evidence["exemptions"] = copy.deepcopy(evidence["exemptions"])
+        evidence["exemptions"][paths[-1]]["blob_sha"] = "0" * 40
+        with self.assertRaisesRegex(RuntimeError, "Evidence exemptions differ"):
+            verify_coverage.verify_evidence_record(evidence, plan, expected)
 
     def test_explicit_e2e_triggers_and_required_status_enforcement(self) -> None:
         plan, expected_theorems, evidence = self._baseline_plan_and_evidence()

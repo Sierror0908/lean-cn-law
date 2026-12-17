@@ -6,9 +6,12 @@ from __future__ import annotations
 import copy
 import io
 import json
+import os
 import sys
+import tempfile
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from collections import defaultdict
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -56,11 +59,11 @@ class ManifestTests(unittest.TestCase):
         )
         self.assertEqual(
             manifest["content_sha256"],
-            "9260fdb78edf26c2168cc25c9fb6740a90942ee3ae241d6f491ae421acf6ef69",
+            "9f4c8ff5080457969b52194d312544b17ea4bf96bee2da03d62e7c948a0599cb",
         )
         self.assertEqual(
             manifest["coverage_sha256"],
-            "bfeefeec5530346c43d69d0d5d6c69643cb21ceb1c5d6e254c3c06e4499892ed",
+            "e0d13b9e8f83e7f63bb0e3dc73c8474b9b470cccebc275a3e23ed12051ce7564",
         )
         sample = next(
             entry
@@ -123,16 +126,77 @@ class ManifestTests(unittest.TestCase):
 
     def test_coverage_growth_is_tolerated(self) -> None:
         records = articles.load_coverage_records(ROOT)
+        existing_entry = self.validated["articles"][0]
         grown = records + [
+            {
+                "law_id": existing_entry["law_id"],
+                "article": existing_entry["article"],
+                "module": "CnLaw.Semantics.Future.Module",
+                "theorem": "CnLaw.Semantics.Future.Module.same_article_thm",
+            },
             {
                 "law_id": "cn_04_062",
                 "article": "1",
                 "module": "CnLaw.Semantics.Future.Module",
                 "theorem": "CnLaw.Semantics.Future.Module.thm",
-            }
+            },
+            {
+                "law_id": "cn_07_001",
+                "article": "133_1",
+                "module": "CnLaw.Semantics.Future.Module",
+                "theorem": "CnLaw.Semantics.Future.Module.inserted_thm",
+            },
+            {
+                "law_id": "cn_02_028",
+                "article": "body",
+                "module": "CnLaw.Semantics.Future.Module",
+                "theorem": "CnLaw.Semantics.Future.Module.body_thm",
+            },
         ]
         with patch.object(articles, "load_coverage_records", return_value=grown):
             articles.validate_manifest(self.raw, ROOT)
+
+    def test_load_coverage_records_accepts_inserted_and_body_articles(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cov_dir = root / articles.COVERAGE_REL
+            cov_dir.mkdir(parents=True)
+            (cov_dir / "sample.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "law_id": "cn_07_001",
+                            "article": "133_1",
+                            "module": "CnLaw.Semantics.Criminal.Sample",
+                            "theorem": "CnLaw.Semantics.Criminal.Sample.a",
+                        },
+                        {
+                            "law_id": "cn_02_028",
+                            "article": "body",
+                            "module": "CnLaw.Semantics.Constitutional.Sample",
+                            "theorem": "CnLaw.Semantics.Constitutional.Sample.b",
+                        },
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            loaded = articles.load_coverage_records(root)
+            self.assertEqual([r["article"] for r in loaded], ["133_1", "body"])
+            (cov_dir / "bad.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "law_id": "cn_07_001",
+                            "article": "133-1",
+                            "module": "CnLaw.Semantics.Criminal.Sample",
+                            "theorem": "CnLaw.Semantics.Criminal.Sample.bad",
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(articles.ManifestError, "invalid article key"):
+                articles.load_coverage_records(root)
 
     def test_coverage_removal_of_manifested_key_is_rejected(self) -> None:
         key = (self.validated["articles"][0]["law_id"], self.validated["articles"][0]["article"])
@@ -150,10 +214,70 @@ class ManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(articles.ManifestError, "coverage snapshot"):
             articles.validate_manifest(manifest, ROOT)
 
-    def test_snapshot_theorem_total_is_bounded_by_coverage(self) -> None:
-        manifest = self.after_tamper(lambda m: m["totals"].update(theorems=1_000_000))
-        with self.assertRaisesRegex(articles.ManifestError, "exceed coverage"):
+    def test_snapshot_theorem_total_must_equal_snapshot(self) -> None:
+        for bad_total in (1_000_000, 1):
+            with self.subTest(theorems=bad_total):
+                manifest = self.after_tamper(lambda m: m["totals"].update(theorems=bad_total))
+                manifest["content_sha256"] = articles._content_digest(manifest)
+                with self.assertRaisesRegex(articles.ManifestError, "manifest totals"):
+                    articles.validate_manifest(manifest, ROOT)
+
+    def test_shrunk_manifest_with_recomputed_digests_is_rejected(self) -> None:
+        snapshot = articles.load_coverage_snapshot(ROOT)
+        manifest = copy.deepcopy(self.raw)
+        gone = manifest["articles"].pop()
+        gone_key = (gone["law_id"], gone["article"])
+        remaining = [r for r in snapshot if (r["law_id"], r["article"]) != gone_key]
+        manifest["totals"]["articles"] -= 1
+        manifest["totals"]["paragraphs"] -= len(gone["paragraphs"])
+        manifest["totals"]["items"] -= sum(len(p["items"]) for p in gone["paragraphs"])
+        manifest["totals"]["laws"] = len({e["law_id"] for e in manifest["articles"]})
+        manifest["totals"]["theorems"] = len(remaining)
+        manifest["coverage_sha256"] = articles.coverage_digest(remaining)
+        manifest["content_sha256"] = articles._content_digest(manifest)
+        with self.assertRaisesRegex(articles.ManifestError, "coverage snapshot"):
             articles.validate_manifest(manifest, ROOT)
+
+    def test_snapshot_theorem_removal_while_article_stays_covered_is_rejected(self) -> None:
+        snapshot = articles.load_coverage_snapshot(ROOT)
+        target = snapshot[0]
+        records = [
+            record
+            for record in articles.load_coverage_records(ROOT)
+            if record["theorem"] != target["theorem"]
+        ] + [
+            {
+                "law_id": target["law_id"],
+                "article": target["article"],
+                "module": target["module"],
+                "theorem": "CnLaw.Semantics.Future.Replacement",
+            }
+        ]
+        with patch.object(articles, "load_coverage_records", return_value=records), \
+                self.assertRaisesRegex(articles.ManifestError, "absent from data/semantic_coverage"):
+            articles.validate_manifest(self.validated, ROOT)
+
+    def test_tampered_coverage_snapshot_is_rejected(self) -> None:
+        raw_snapshot = json.loads((ROOT / articles.SNAPSHOT_REL).read_text(encoding="utf-8"))
+        self.assertEqual(len(articles.validate_coverage_snapshot(raw_snapshot)), 1471)
+
+        bad_digest = copy.deepcopy(raw_snapshot)
+        bad_digest["coverage_sha256"] = "0" * 64
+        with self.assertRaisesRegex(articles.ManifestError, "coverage_sha256"):
+            articles.validate_coverage_snapshot(bad_digest)
+
+        shrunk_snapshot = copy.deepcopy(raw_snapshot)
+        shrunk_snapshot["records"].pop()
+        with self.assertRaisesRegex(articles.ManifestError, "snapshot totals"):
+            articles.validate_coverage_snapshot(shrunk_snapshot)
+
+        unsorted_snapshot = copy.deepcopy(raw_snapshot)
+        unsorted_snapshot["records"][0], unsorted_snapshot["records"][1] = (
+            unsorted_snapshot["records"][1],
+            unsorted_snapshot["records"][0],
+        )
+        with self.assertRaisesRegex(articles.ManifestError, "deterministically ordered"):
+            articles.validate_coverage_snapshot(unsorted_snapshot)
 
     def test_mirror_recheck_tolerates_coverage_growth(self) -> None:
         grown = copy.deepcopy(self.raw)
@@ -183,6 +307,95 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(articles.main(["--check", "--mirror", str(ROOT)]), 1)
         self.assertIn("differs from a fresh extraction", err.getvalue())
 
+    def test_write_with_relative_manifest_updates_snapshot_and_roundtrips_check(self) -> None:
+        skeleton = articles.load_skeleton(ROOT)
+        snapshot = articles.load_coverage_snapshot(ROOT)
+        live = articles.load_coverage_records(ROOT)
+        new_record = {
+            "law_id": snapshot[0]["law_id"],
+            "article": snapshot[0]["article"],
+            "module": "CnLaw.Semantics.Future.Module",
+            "theorem": "CnLaw.Semantics.Future.Module.roundtrip_thm",
+        }
+        grown_records = sorted(snapshot + [new_record], key=articles._record_sort_key)
+        grown_live = live + [new_record]
+        grown_manifest = copy.deepcopy(self.raw)
+        grown_manifest["totals"]["theorems"] = len(grown_records)
+        grown_manifest["coverage_sha256"] = articles.coverage_digest(grown_records)
+        grown_manifest["content_sha256"] = articles._content_digest(grown_manifest)
+
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as cleanup:
+            sandbox = Path(tmp)
+            manifest_path = sandbox / articles.MANIFEST_REL
+            snapshot_path = sandbox / articles.SNAPSHOT_REL
+            manifest_path.parent.mkdir(parents=True, exist_ok=True)
+            manifest_path.write_text(articles.serialize_manifest(self.raw), encoding="utf-8")
+            snapshot_path.write_text(
+                articles.serialize_manifest(articles.build_coverage_snapshot(snapshot)),
+                encoding="utf-8",
+            )
+            cleanup.callback(os.chdir, Path.cwd())
+            os.chdir(sandbox)
+            with patch.object(articles, "ROOT", sandbox), \
+                    patch.object(articles, "load_skeleton", return_value=skeleton), \
+                    patch.object(articles, "load_coverage_records", return_value=grown_live), \
+                    patch.object(
+                        articles,
+                        "_extract_manifest_and_records",
+                        return_value=(grown_manifest, grown_records),
+                    ):
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(
+                        articles.main(["--write", "--manifest", articles.MANIFEST_REL]),
+                        0,
+                    )
+                self.assertEqual(
+                    articles.load_coverage_snapshot(sandbox),
+                    grown_records,
+                )
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(
+                        articles.main(["--check", "--manifest", articles.MANIFEST_REL]),
+                        0,
+                    )
+                self.assertIn(f"{len(grown_records)} theorems", out.getvalue())
+
+                # Both a normalized relative path and a hard link identify the same output.
+                hard_link = sandbox / "alias.json"
+                os.link(manifest_path, hard_link)
+                for alias in ("missing/../" + articles.MANIFEST_REL, hard_link.name):
+                    with self.subTest(alias=alias):
+                        snapshot_path.unlink()
+                        with redirect_stdout(io.StringIO()):
+                            self.assertEqual(articles.main(["--write", "--manifest", alias]), 0)
+                            self.assertEqual(articles.main(["--check", "--manifest", alias]), 0)
+                        self.assertEqual(articles.load_coverage_snapshot(sandbox), grown_records)
+                        with redirect_stderr(io.StringIO()):
+                            self.assertEqual(articles.main([
+                                "--write", "--manifest", alias, "--snapshot", articles.MANIFEST_REL
+                            ]), 1)
+                        self.assertEqual(manifest_path.read_text(encoding="utf-8"),
+                                         articles.serialize_manifest(grown_manifest))
+
+                # New names differing only in case may identify one file or two.
+                with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    result = articles.main(["--write", "--manifest", "New.json", "--snapshot", "new.json"])
+                self.assertEqual(result, 1 if Path("New.json").samefile("new.json") else 0)
+                self.assertEqual(Path("New.json").read_text(encoding="utf-8"),
+                                 articles.serialize_manifest(grown_manifest))
+
+                # Writing to a non-default manifest path leaves the checked-in snapshot untouched.
+                snapshot_path.write_text("sentinel", encoding="utf-8")
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(
+                        articles.main(["--write", "--manifest", "custom/manifest.json"]),
+                        0,
+                    )
+                self.assertTrue((sandbox / "custom/manifest.json").is_file())
+                self.assertEqual(snapshot_path.read_text(encoding="utf-8"), "sentinel")
+
 
 class BuildTests(unittest.TestCase):
     @classmethod
@@ -201,9 +414,36 @@ class BuildTests(unittest.TestCase):
             [path.relative_to(ROOT).as_posix() for path in self.text_by_path],
             [builder.PROGRESS_REL, builder.EXPLAIN_REL],
         )
-        for path, text in self.outputs:
+        # Generated theorem-map assets are volatile hotspots synced post-merge by
+        # sync-status.yml; topic PRs adding docs/mapping/ or coverage shards keep
+        # checked-in files at base (enforced by build_site.py --check-topic).
+        for path, assignment, keys in (
+            (ROOT / builder.PROGRESS_REL, "PROGRESS", {"asOf", "totals", "fields", "byNode"}),
+            (
+                ROOT / builder.EXPLAIN_REL,
+                "EXPLAIN",
+                {"asOf", "stats", "modules", "glossary", "laws", "lawText"},
+            ),
+        ):
             self.assertTrue(path.is_file(), path)
-            self.assertEqual(path.read_bytes(), text.encode("utf-8"), path)
+            checked_in = parse_assignment(path.read_text(encoding="utf-8"), assignment)
+            self.assertEqual(set(checked_in), keys, path)
+        checked_in_explain = parse_assignment(
+            (ROOT / builder.EXPLAIN_REL).read_text(encoding="utf-8"), "EXPLAIN"
+        )
+        for key in (
+            "pinnedMirrorCommit",
+            "skeletonSha256",
+            "lawsCovered",
+            "articlesCovered",
+            "theorems",
+            "modules",
+        ):
+            self.assertEqual(checked_in_explain["stats"][key], self.stats[key], key)
+        manifest = articles.load_validated_manifest(ROOT)
+        self.assertEqual(self.stats["manifestContentSha256"], manifest["content_sha256"])
+        self.assertEqual(self.stats["coverageSha256"], manifest["coverage_sha256"])
+
         self.assertEqual(
             self.stats,
             self.explain["stats"],
@@ -216,25 +456,35 @@ class BuildTests(unittest.TestCase):
             "articlesCovered": 635,
             "theorems": 1471,
             "modules": 235,
-            "glossaryMappingNodes": 4422,
-            "coverageWithMapping": 1195,
-            "coverageWithoutDesc": 276,
             "lawTextEmbedded": 635,
             "paragraphsEmbedded": 1174,
             "itemsEmbedded": 575,
-            "mappingDocsScanned": 423,
-            "mappingDocsWithEntries": 251,
             "atlasNodes": 33213,
             "atlasAudited": 14318,
             "atlasDefs": 18693,
             "atlasExtra": 202,
             "atlasEdges": 91616,
             "atlasEdgesAuditedOnly": 2355,
-            "relatedNodes": 4648,
             "pinnedMirrorCommit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
         }
         for key, value in expected.items():
             self.assertEqual(self.stats[key], value, key)
+        self.assertGreaterEqual(self.stats["relatedNodes"], self.stats["theorems"])
+        self.assertEqual(
+            self.stats["relatedNodes"],
+            self.stats["relatedDefs"] + self.stats["relatedAudited"] + self.stats["relatedExtra"],
+        )
+        self.assertGreater(self.stats["mappingDocsWithEntries"], 0)
+        self.assertGreaterEqual(
+            self.stats["mappingDocsScanned"], self.stats["mappingDocsWithEntries"]
+        )
+        self.assertEqual(self.stats["glossaryNodes"], len(self.explain["glossary"]))
+        self.assertEqual(self.stats["glossaryMappingNodes"], len(self.explain["glossary"]))
+        self.assertGreater(self.stats["coverageWithMapping"], 0)
+        self.assertEqual(
+            self.stats["coverageWithMapping"] + self.stats["coverageWithoutDesc"],
+            self.stats["theorems"],
+        )
         self.assertEqual(self.explain["asOf"], "2026-12-12")
         self.assertEqual(
             set(self.explain),
@@ -292,9 +542,15 @@ class BuildTests(unittest.TestCase):
 
     def test_glossary_uses_only_mapping_descriptions(self) -> None:
         glossary = self.explain["glossary"]
-        self.assertEqual(len(glossary), 4422)
-        self.assertEqual(self.stats["coverageWithMapping"], 1195)
-        self.assertEqual(self.stats["coverageWithoutDesc"], 1471 - 1195)
+        self.assertGreater(len(glossary), 0)
+        self.assertEqual(len(glossary), self.stats["glossaryMappingNodes"])
+        self.assertEqual(len(glossary), self.stats["glossaryNodes"])
+        self.assertGreater(self.stats["coverageWithMapping"], 0)
+        self.assertLessEqual(self.stats["coverageWithMapping"], self.stats["theorems"])
+        self.assertEqual(
+            self.stats["coverageWithMapping"] + self.stats["coverageWithoutDesc"],
+            self.stats["theorems"],
+        )
         for name, entry in glossary.items():
             with self.subTest(name=name):
                 self.assertEqual(entry["src"], "mapping")
@@ -304,8 +560,9 @@ class BuildTests(unittest.TestCase):
 
     def test_progress_and_law_cards_agree(self) -> None:
         by_node = self.progress["byNode"]
-        self.assertEqual(len(by_node), 1471)
-        self.assertEqual(self.progress["totals"]["theorems"], 1471)
+        self.assertEqual(self.stats["theorems"], 1471)
+        self.assertEqual(len(by_node), self.stats["theorems"])
+        self.assertEqual(self.progress["totals"]["theorems"], self.stats["theorems"])
         self.assertEqual(self.progress["totals"]["laws"], 300)
         self.assertEqual(self.progress["totals"]["articlesCovered"], 635)
         seen = set()
@@ -326,24 +583,221 @@ class BuildTests(unittest.TestCase):
             builder.build_theorem_map(ROOT)
 
     def test_build_rejects_atlas_axiom_audit_mismatch(self) -> None:
+        atlas = builder.load_atlas(ROOT)
+        audited_names = {node[4] for node in atlas["nodes"] if node[3] == 0}
         audit_names = builder.load_axiom_audit_names(ROOT)
-        missing = {sorted(audit_names)[0]}
+        missing = {sorted(audited_names)[0]}
         with patch.object(
             builder, "load_axiom_audit_names", return_value=audit_names - missing
         ), self.assertRaisesRegex(builder.TheoremMapError, "AxiomAudit"):
             builder.build_theorem_map(ROOT)
 
+    def test_build_tolerates_axiom_audit_growth(self) -> None:
+        audit_names = builder.load_axiom_audit_names(ROOT)
+        grown = audit_names | {"CnLaw.Semantics.Future.Module.new_audited_theorem"}
+        with patch.object(builder, "load_axiom_audit_names", return_value=grown):
+            outputs, stats = builder.build_theorem_map(ROOT)
+        self.assertEqual(stats, self.stats)
+        self.assertEqual(outputs, self.outputs)
+
+    def test_build_rejects_snapshot_theorem_absent_from_atlas(self) -> None:
+        snap = articles.load_coverage_snapshot(ROOT)
+        live = articles.load_coverage_records(ROOT)
+        altered_snap = copy.deepcopy(snap)
+        altered_snap[0]["theorem"] = "CnLaw.X.ghost"
+        altered_live = [r for r in live if r["theorem"] != snap[0]["theorem"]] + [altered_snap[0]]
+        with patch.object(builder, "load_coverage_snapshot", return_value=altered_snap), \
+                patch.object(builder, "load_coverage_records", return_value=altered_live), \
+                self.assertRaisesRegex(builder.TheoremMapError, "absent from atlas"):
+            builder.build_theorem_map(ROOT)
+
+    def test_build_rejects_unaudited_snapshot_theorem(self) -> None:
+        atlas = builder.load_atlas(ROOT)
+        unaudited = next(node[4] for node in atlas["nodes"] if node[3] == 2)
+        snap = articles.load_coverage_snapshot(ROOT)
+        live = articles.load_coverage_records(ROOT)
+        altered_snap = copy.deepcopy(snap)
+        altered_snap[0]["theorem"] = unaudited
+        altered_live = [r for r in live if r["theorem"] != snap[0]["theorem"]] + [altered_snap[0]]
+        with patch.object(builder, "load_coverage_snapshot", return_value=altered_snap), \
+                patch.object(builder, "load_coverage_records", return_value=altered_live), \
+                self.assertRaisesRegex(builder.TheoremMapError, "not audited"):
+            builder.build_theorem_map(ROOT)
+
+    def test_build_ignores_post_snapshot_in_atlas_theorem_growth(self) -> None:
+        atlas = builder.load_atlas(ROOT)
+        live = articles.load_coverage_records(ROOT)
+        covered = {r["theorem"] for r in live}
+        spare = next(node[4] for node in atlas["nodes"] if node[3] == 0 and node[4] not in covered)
+        manifest = articles.load_validated_manifest(ROOT)
+        entry = manifest["articles"][0]
+        grown_live = live + [
+            {
+                "law_id": entry["law_id"],
+                "article": entry["article"],
+                "module": spare.rsplit(".", 1)[0],
+                "theorem": spare,
+            }
+        ]
+        with patch.object(articles, "load_coverage_records", return_value=grown_live), \
+                patch.object(builder, "load_coverage_records", return_value=grown_live):
+            outputs, stats = builder.build_theorem_map(ROOT)
+        self.assertEqual(stats, self.stats)
+        self.assertEqual(outputs, self.outputs)
+
+    def test_build_rejects_snapshot_theorem_removed_from_live_coverage(self) -> None:
+        snap = articles.load_coverage_snapshot(ROOT)
+        live = [r for r in articles.load_coverage_records(ROOT) if r["theorem"] != snap[0]["theorem"]]
+        with patch.object(builder, "load_coverage_records", return_value=live), \
+                self.assertRaisesRegex(builder.TheoremMapError, "absent from live coverage"):
+            builder.build_theorem_map(ROOT)
+
+    def test_build_rejects_mismatched_manifest_theorems_total(self) -> None:
+        manifest = copy.deepcopy(articles.load_validated_manifest(ROOT))
+        manifest["totals"]["theorems"] = 1
+        with patch.object(builder, "load_validated_manifest", return_value=manifest), \
+                self.assertRaisesRegex(builder.TheoremMapError, "theorems"):
+            builder.build_theorem_map(ROOT)
+
     def test_cli_check_and_failure_exit_codes(self) -> None:
-        out = io.StringIO()
-        with redirect_stdout(out):
-            self.assertEqual(builder.main(["--check"]), 0)
-        self.assertIn("246/300 laws, 635/23258 article texts, 1471 theorems", out.getvalue())
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = Path(tmp)
+            sandbox_outputs = [
+                (sandbox / path.relative_to(ROOT), text) for path, text in self.outputs
+            ]
+            with patch.object(builder, "ROOT", sandbox), patch.object(
+                builder, "build_theorem_map", return_value=(sandbox_outputs, self.stats)
+            ):
+                err = io.StringIO()
+                with redirect_stderr(err):
+                    self.assertEqual(builder.main(["--check"]), 1)
+                self.assertIn("Out-of-date theorem map assets", err.getvalue())
+
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(builder.main(["--write"]), 0)
+                self.assertIn("Theorem map assets written", out.getvalue())
+
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(builder.main(["--check"]), 0)
+                self.assertIn(
+                    f"246/300 laws, 635/23258 article texts, {self.stats['theorems']} theorems",
+                    out.getvalue(),
+                )
+
+                explain_path = sandbox / builder.EXPLAIN_REL
+                explain_path.write_text(
+                    explain_path.read_text(encoding="utf-8") + " ", encoding="utf-8"
+                )
+                err = io.StringIO()
+                with redirect_stderr(err):
+                    self.assertEqual(builder.main(["--check"]), 1)
+                self.assertIn(builder.EXPLAIN_REL, err.getvalue())
+
         err = io.StringIO()
         with patch.object(
             builder, "build_theorem_map", side_effect=builder.TheoremMapError("launch gate")
         ), redirect_stderr(err):
             self.assertEqual(builder.main(["--check"]), 1)
         self.assertIn("launch gate", err.getvalue())
+
+    def test_mapping_scopes_are_local_and_order_independent(self) -> None:
+        names = ["CnLaw.Semantics.PaymentOrderClaims.ineffective",
+                 "CnLaw.Semantics.CustodyClaims.notice_iff",
+                 "CnLaw.Semantics.A.shared", "CnLaw.Semantics.B.shared"]
+        by_name = {name: i for i, name in enumerate(names)}
+        short_to = defaultdict(list)
+        for i, name in enumerate(names):
+            short_to[name.split(".")[-1]].append(i)
+
+        def mapped(header, rows, column="定理"):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                doc = root / builder.MAPPING_DIR / "sample.md"
+                doc.parent.mkdir(parents=True)
+                doc.write_text(f"{header}\n| 说明 | {column} |\n| --- | --- |\n{rows}", encoding="utf-8")
+                entries, _ = builder.parse_mapping_docs(root, names, by_name, short_to)
+                return set(entries)
+
+        # custody-claims.md separates the label from the value by a blank line.
+        for label in ("命名空间：\n\n", "- Lean 模块：", "**模块**：", "模块与命名空间均为 "):
+            with self.subTest(label=label):
+                self.assertEqual(mapped(label + "`CnLaw.Semantics.CustodyClaims`\n"
+                                        "[相关文件](PaymentOrderClaims.lean)",
+                                        "| 已认定措施无效 | `ineffective` |\n"
+                                        "| 通知义务的判定 | `notice_iff` |"), {1})
+        for header in ("", "命名空间 `CnLaw.Semantics.PaymentOrderClaims`"):
+            self.assertEqual(mapped(header,
+                "| 补登记 `CnLaw.Semantics.Future`，下同。| `ineffective` |\n"
+                "| 承接上一条的模块 | `ineffective` |"), set())
+        for first, second in (("A", "B"), ("B", "A")):
+            header = f"命名空间 `CnLaw.Semantics.{first}`、`CnLaw.Semantics.{second}`"
+            self.assertEqual(mapped(header, "| 不能按顺序选定 | `shared` |"), set())
+            self.assertEqual(mapped(header, "| 显式全名可定位 | `CnLaw.Semantics.B.shared` |"), {3})
+            self.assertEqual(mapped("", f"| 模块 `CnLaw.Semantics.{first}`、"
+                                        f"`CnLaw.Semantics.{second}` | `shared` |"), set())
+        self.assertEqual(mapped("", "| 省略模块名 | `ineffective` |",
+                                "公开定理（`CnLaw.Semantics.Future.*`）"), set())
+        self.assertEqual(mapped("命名空间 `CnLaw.Semantics.A`", "| 应以表头为准 | `shared` |",
+                                "公开定理（`CnLaw.Semantics.B.*`）"), {3})
+        self.assertEqual(mapped("", "| 模块为 `CnLaw.Semantics.B` | `shared` |",
+                                "公开定理（`CnLaw.Semantics.A.*`）"), {3})
+        self.assertEqual(mapped("命名空间 `CnLaw.Semantics.A`",
+            "| 仅参考 `CnLaw.Semantics.B` 的说明 | `shared` |"), {2})
+
+    def test_parse_mapping_docs_blocks_cross_namespace_short_fallback(self) -> None:
+        atlas = builder.load_atlas(ROOT)
+        name_of = [node[4] for node in atlas["nodes"]]
+        by_name = {name: index for index, name in enumerate(name_of)}
+        short_to: dict[str, list[int]] = defaultdict(list)
+        for index, name in enumerate(name_of):
+            short_to[name.split(".")[-1]].append(index)
+
+        sale_refusal = "CnLaw.Semantics.SaleExcess.refusal_notice_iff"
+        flood_gap_1 = "CnLaw.Findings.NationalAudit.Economic.flood_art52_art62_private_actor_sanction_gap"
+        flood_gap_2 = "CnLaw.Findings.NationalAudit.Economic.flood_art33_art58_omits_plan_content_and_flat_roof"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = Path(tmp)
+            mapping_dir = sandbox / builder.MAPPING_DIR / "future"
+            mapping_dir.mkdir(parents=True)
+            (mapping_dir / "scoped.md").write_text(
+                "\n".join(
+                    [
+                        "---",
+                        "模块 `CnLaw.Semantics.Future.CrossTest`，命名空间 `CnLaw.Semantics.Future.CrossTest`。",
+                        "",
+                        "| 条款 | 规则 | 定理 |",
+                        "| --- | --- | --- |",
+                        "| 第1条 | 尚待进入图谱的同名定理不应连到买卖合同 | `refusal_notice_iff` |",
+                        "| 第52条 | `CnLaw.Findings.NationalAudit.Economic`，下同。显式跨模块补登记行 | `flood_art52_art62_private_actor_sanction_gap` |",
+                        "| 第33条 | 承接下同的同组补登记行 | `flood_art33_art58_omits_plan_content_and_flat_roof` |",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            entries, docs_scanned = builder.parse_mapping_docs(sandbox, name_of, by_name, short_to)
+            self.assertEqual(docs_scanned, 1)
+            self.assertNotIn(by_name[sale_refusal], entries)
+            self.assertIn(by_name[flood_gap_1], entries)
+            self.assertIn(by_name[flood_gap_2], entries)
+
+            # Legacy docs without namespace/module declarations still fall back to unique short names.
+            (mapping_dir / "legacy.md").write_text(
+                "\n".join(
+                    [
+                        "| 条款 | 规则 | 定理 |",
+                        "| --- | --- | --- |",
+                        "| 第1条 | 未声明命名空间的历史映射文档仍可匹配唯一短名 | `refusal_notice_iff` |",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            legacy_entries, legacy_docs = builder.parse_mapping_docs(sandbox, name_of, by_name, short_to)
+            self.assertEqual(legacy_docs, 2)
+            self.assertIn(by_name[sale_refusal], legacy_entries)
+            self.assertEqual(legacy_entries[by_name[sale_refusal]]["doc"], "docs/mapping/future/legacy.md")
 
 
 class PageTests(unittest.TestCase):
@@ -361,9 +815,11 @@ class PageTests(unittest.TestCase):
         self.assertIn('data-lawtab="network" aria-pressed="true"', page)
         self.assertIn('data-lawtab="browse" aria-pressed="false"', page)
         self.assertIn('<div data-lawtab-panel="browse" hidden>', page)
-        self.assertIn('data-scope="all" aria-pressed="false"', page)
+        self.assertIn('data-scope="all" aria-pressed="true"', page)
         self.assertIn('data-scope="audited" aria-pressed="false"', page)
-        self.assertIn('data-scope="deep" aria-pressed="true"', page)
+        self.assertIn('data-scope="deep" aria-pressed="false"', page)
+        self.assertIn("证明网络 · 默认定理全图 33,213 个声明", page)
+        self.assertIn("口径：默认「定理全图」点亮 33,213 个声明", page)
         self.assertIn('data-atlas', page)
         self.assertIn('data-lawlist', page)
         self.assertIn('data-lawdetail', page)
@@ -372,16 +828,17 @@ class PageTests(unittest.TestCase):
 
     def test_zh_page_discloses_coverage_and_placeholders(self) -> None:
         page = self.zh
+        stats = self.stats
         for needle in (
             "246 / 300",
             "54",
             "635 / 23,258",
-            "1,471",
-            "1,195 / 1,471",
-            "276 条待补占位",
+            f"{stats['theorems']:,}",
+            f"{stats['coverageWithMapping']:,} / {stats['theorems']:,}",
+            f"{stats['coverageWithoutDesc']} 条待补占位",
             "1,174 款、575 项",
-            "其中 1,471 条深度建模定理分布在 235 个 Lean 模块",
-            "扫描 423 份文档，251 份有条目",
+            f"其中 {stats['theorems']:,} 条深度建模定理分布在 {stats['modules']} 个 Lean 模块",
+            f"扫描 {stats['mappingDocsScanned']} 份文档，{stats['mappingDocsWithEntries']} 份有条目",
             "33,213 个声明（18,693 个定义/类型、202 条额外定理）与 91,616 条依赖边",
             "8cfb75cfc5f3",
             "不编造原文与释义",
@@ -403,7 +860,9 @@ class PageTests(unittest.TestCase):
         self.assertIn("Law titles and statutory texts are kept in their official Chinese wording", page)
         self.assertIn('href="../../theorem-map/index.html"', page)
         self.assertIn('data-lawtab="network" aria-pressed="true"', page)
-        self.assertIn('data-scope="deep" aria-pressed="true"', page)
+        self.assertIn('data-scope="all" aria-pressed="true"', page)
+        self.assertIn("Proof network · 33,213 declarations by default", page)
+        self.assertIn("Scope: the default All declarations view shows all 33,213 declarations", page)
         self.assertNotIn("CURATED", page)
 
     def test_asset_script_order_and_shared_shell(self) -> None:
@@ -418,13 +877,29 @@ class PageTests(unittest.TestCase):
             ]
             positions = [page.index(asset) for asset in order]
             self.assertEqual(positions, sorted(positions))
-            self.assertIn('theorem-map.css?v=20261216', page)
+            self.assertIn('theorem-map.css?v=20261217', page)
+            self.assertIn('engine-core.js?v=20261217', page)
+            self.assertIn('engine-app.js?v=20261217', page)
             self.assertIn('app.js?v=20261210a', page)
             self.assertIn('id="themeToggle"', page)
             self.assertIn('class="site-header"', page)
             self.assertIn('class="site-footer"', page)
             self.assertIn('href="index.html">定理地图</a>' if page == self.zh else 'href="index.html">Theorem Map</a>', page)
             self.assertIn('href="../index.html">门户' if page == self.zh else 'href="../index.html">Portal', page)
+
+    def test_default_all_scope_and_progress_overlay_wiring(self) -> None:
+        app = (ROOT / "site/assets/theorem-map/engine-app.js").read_text(encoding="utf-8")
+        core = (ROOT / "site/assets/theorem-map/engine-core.js").read_text(encoding="utf-8")
+        css = (ROOT / "site/assets/theorem-map/theorem-map.css").read_text(encoding="utf-8")
+        self.assertIn("scope: 'all'", app)
+        self.assertNotIn("__TM_PREVIEW", app)
+        self.assertIn("ring: true, ringMode: 'both', ringSoft: true, ringFade: fade", app)
+        self.assertIn("ringSoft", core)
+        self.assertIn("trackA", core)
+        self.assertIn("A.chipW", app)
+        self.assertIn("tip.offsetWidth", app)
+        for selector in (".theorem-map .atlas-prog", ".theorem-map .atlas-chip-tip"):
+            self.assertIn(selector, css)
 
 
 class EditionStructureFixTests(unittest.TestCase):

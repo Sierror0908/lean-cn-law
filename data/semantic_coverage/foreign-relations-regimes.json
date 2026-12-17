@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_02_051",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.treaty_conclusion_permitted_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.treaty_valid_conclusion_still_barred_by_implementation_harm"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.countermeasure_trigger_divergence"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.final_decision_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.domestic_compliance_required_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.domestic_duties_by_object"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.domestic_compliance_divergence"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelations.in_force_iff"
+  }
+]

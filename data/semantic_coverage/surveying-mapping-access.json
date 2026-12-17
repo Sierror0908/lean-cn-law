@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_018",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.maritime_limits"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.domestic_requirements"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.inconsistent_location"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.qualification_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.prohibition_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.wrong_subject"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.external_review"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.supply_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.exception_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.priority"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.paid_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.free_still_reviewed"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.defence_comparison"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.publication_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.consultation_matters"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.trigger_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.military_consent"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.uncertain_point"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.Access",
+    "theorem": "CnLaw.Semantics.SurveyingMapping.Access.central_only"
+  }
+]

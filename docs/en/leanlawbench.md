@@ -68,3 +68,27 @@ An independent executor should derive its own `task-receipt/0.1-draft` after dec
 The development task `boundary/reviewOnTime` moved to version 2 when its original source binding was restored. Re-export dev tasks and start a fresh run. The other three batch hashes are unchanged. A missing or repeated ID, version mismatch, swapped task digest or batch drift causes exit 2. For example, `semantic_mutation/constitutional-01` still hashes to `6509afca887c51299a63b0b0229077e01a00bd4c9ca469fdc2ab00a5bfc918c6`.
 
 `plan-downstream` accepts only the full mutation batch. It asks the mutation engine to reselect edits in dry-run mode, reconstructs both source digests and compares the targets before emitting a receipt. The module plans list direct consumers and unchecked sources at the current checkout. No downstream compilation occurs. Keep actual baseline and mutant evidence separate.
+
+## Checking one direct-import run
+
+Start in a clean Git checkout containing the collector. Collection requires a native Linux or WSL2 filesystem such as ext4, readable `/proc`, `findmnt` and the pinned Lean toolchain. Keep the checkout and output on Linux, with output outside the repository. The collector builds the planned dependencies from scratch, hashes sources and objects and checks them again with Lake builds disabled. Direct Lean invocations run serially with a 120-second timeout each (override with `--timeout`). Keep logs and run directories local.
+
+```sh
+BASE=$(git rev-parse HEAD)
+OUT=$(mktemp -d "$HOME/bench.XXXXXXXX")
+python3 scripts/leanlawbench_tasks.py export mutation > "$OUT/tasks.json"
+python3 scripts/leanlawbench_tasks.py receipt mutation "$OUT/tasks.json" > "$OUT/receipt.json"
+python3 scripts/leanlawbench_tasks.py check-receipt mutation "$OUT/receipt.json"
+python3 scripts/leanlawbench_tasks.py plan-downstream "$OUT/tasks.json" > "$OUT/plan.json"
+python3 scripts/downstream_evidence.py collect --base "$BASE" --tasks "$OUT/tasks.json" --out "$OUT/run" > "$OUT/collected.json"
+python3 scripts/downstream_evidence.py verify --base "$BASE" --tasks "$OUT/tasks.json" --run "$OUT/run" > "$OUT/report.json"
+```
+
+On any supported Python platform, `verify` uses the same clean commit to reconstruct tasks, edits and plans for one run. It invokes neither Lean nor recorded commands. Missing, reordered or mismatched records fail verification. Each collection has its own `run_id`. Success establishes record consistency only. It cannot authenticate the runner or detect a wholesale rewrite with recomputed hashes. For independent replication, collect from another clean checkout of the same commit and compare call order, outcome, first rejection and reasons for skipped calls per task.
+
+These 32 historical survivors passed both local checks and the downstream checks then in scope. They cannot estimate overall detection rates. At `507a4c4d`, the plan lists 13 downstream calls across four baselines and 103 mutant calls. Of the latter, 48 repeat selection conditions and 55 cover four files added to the earlier plan. These are planned counts. The scanner covers ordinary direct imports in CnLaw, CnLawNormVerify and scripts/judgments, excluding aggregate roots and transitive recompilation. Standalone witnesses are compiled without invoking main.
+
+- `no_direct_importers` means local success and an empty plan with no known gaps.
+- `complete_no_new_rejection` means both versions passed a nonempty plan.
+- `downstream_proof_rejected` requires a passing baseline and local mutant, with the first failure attributable to a downstream proof. Remaining calls stop by protocol.
+- `incomplete` preserves baseline or local failure, timeout, environment errors, unconfirmed loading or coverage gaps. Inspect calls, reasons and skipped steps under `records`, then consult the numbered logs.

@@ -1,0 +1,30 @@
+## Mineral rights, time limits and operating permits
+
+[Mineral Resources Law of the PRC](https://www.mee.gov.cn/ywgz/fgbz/fl/202511/t20251107_1132286.shtml) · cn_07_005 · revised 2024-11-08 · under Article 80, effective 2025-07-01. On 2026-12-17 the quoted text matched the Ministry of Ecology and Environment publication and the pinned mirror.
+
+Module `CnLaw.Semantics.Ecology.MineralResources.Rights` · Namespace `CnLaw.Semantics.MineralResources.Rights`
+
+| Article | Conditions and limits | Proof |
+| --- | --- | --- |
+| 17(1) | Tender, auction and listing qualify as competitive. Agreement requires specific permission by law, administrative regulation or State Council provision. Other methods may qualify through competition or permission. | `grant_routes` |
+| 22(1,3) | For a qualifying application, lawful entry creates the right even if the certificate is outstanding. Without entry, creation fails absent a statutory exception. Special effects require separate review. | `entry_controls` |
+| 24(1) | The ordinary initial 5 years plus 5 per renewal give, for 0 to 3 renewals, a total of 5 to 20 years. No ordinary duration is returned for 4 renewals, missing counts or an applicable or unresolved special rule. | `ordinary_ceiling`, `exceptional_or_missing` |
+| 24(1,2) | After 2 renewals the expiry screen still requires substantive work or justification. After 3 no ordinary slot remains. A history of 4 requires separate review. No work or no substantive work without justification triggers refusal at expiry. | `refusal_iff`, `renewal_boundary` |
+| 25(2) / 24(2) | Add actual retention to the endpoint. At the ordinary maximum, compare 19, 20 and 21 years each plus the same retention. Missing data, zero term or retention exceeding elapsed time are unresolved. Suspension delays review without supplying work or justification. | `clock_unknown`, `suspended_endpoint`, `suspension_delays_review` |
+| 24(3,4) | A mining term of 29 or 30 years fits, 31 exceeds the cap. Ordinary renewal separately requires expiry and remaining recoverable resources in the registered area. For either right, non-application or lawful refusal at expiry supplies a ground for extinction. A refusal on a nonexistent application remains unresolved. | `mining_limits`, `expiry_routes` |
+| 25(1,2) | Ordinary conversion applications require proven recoverable resources during the term. Temporary inability due to public need, force majeure or other special circumstances allows retention applications. A qualifying request obliges the original granting authority to act. | `conversion_and_retention` |
+| 26(1) | Check actual recovery and fair, reasonable compensation where the original granting authority acts before expiry for public need. Liability outside this setting remains open. | `recovery_boundary` |
+| 28(1.1–1.3) | State-funded exploration, exploration by a mining right holder within the registered area for mining needs, or another applicable provision can each dispense with the exploration right. | `survey_inside` |
+| 29(1.1–1.3,2) | Personal domestic use and construction by the contractor within the approved area and period for project needs both require sand, stone or clay usable only as ordinary building material. Both trigger provincial supervision requirements. The third ground alone dispenses with the mining right without triggering the second paragraph. | `construction_limits`, `separate_supervision` |
+| 33(1) | Under the general procedure, holders need a compliant plan, approval by the original granting authority and the matching permit before work. Registration and an exploration permit alone do not suffice for mining. | `registration_without_permit`, `prerequisites` |
+| 28 / 29 / 33(1) | State-funded exploration and domestic sand extraction test the personal scope of the prohibition below. | `exempt_divergence` |
+
+### What the inputs establish
+
+Use exact whole years only. Do not round partial periods. A 1-year lawful retention moves the ordinary maximum endpoint to 21 elapsed years. An application alone adds no time. The model does not calculate dates, infer a maximum retention, decide renewal approval or infer cancellation registration from expiry. Unknown evidence stays open unless another fact settles the test. Check one material at a time. Conflicting individual and contractor identities leave both extraction outputs open.
+
+[Implementing Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=1815&Query=) (effective 2026-06-15), Articles 15–18, allow extra renewals with departmental consent for oil, natural gas and other designated strategic resources. Applicability is external. Application timing, area reductions and exceptions to signing a mining contract require separate checks. Articles 23–24 guide state funding, deeper or upper areas and disposal of excavated materials. [Ministry of Natural Resources notice](https://www.cgs.gov.cn/zcwj/202611/t20261120_873031.html) (effective 2026-12-15), item 26, informs the external assessment of substantive work. [Supreme People’s Court interpretation](https://www.court.gov.cn/fabu/xiangqing/487001.html) (effective 2026-02-01), Articles 1 and 8, distinguish contract effect from acquisition by entry.
+
+### Question for legal review
+
+For an exempt operator without the corresponding right or permit, carrying the holder subject through Article 33 leaves the prohibition untriggered. Reading the prohibition independently triggers it. With no reading selected the result remains unresolved. Both prohibit unlicensed operations by holders under the general procedure. Neither decides overall permission. Regulations Articles 23 and 28–30 support examining the holder limitation first. State-funded exploration uses a project assignment, ordinary applications require a right certificate, and registration and permit applications may be combined. The two readings test wording, without claiming conflicting authoritative interpretations or a confirmed defect. Special operations under Article 36 are outside this test.

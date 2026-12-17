@@ -1,0 +1,8 @@
+[
+  {
+    "law_id": "cn_02_013",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MeritMedal.Regulation",
+    "theorem": "CnLaw.Semantics.MeritMedal.approval_organ_separation"
+  }
+]

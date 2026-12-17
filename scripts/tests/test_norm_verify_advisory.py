@@ -10,13 +10,351 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from build_norm_verify import (REGISTRATIONS, load_national_index, registered_sources,
-                               registration_candidates, resolve_discovered, render, with_validity_snapshots, national_validity_anchors)
+from build_norm_verify import (REGISTRATIONS, ROOT, load_national_index, normalize_include_relpath,
+                               registered_sources, registration_candidates, render, render_argument,
+                               resolve_discovered, with_validity_snapshots, national_validity_anchors)
 from legal_numeric_parse import parse_at
 from norm_verify_advisory import anchor, parse_diagnostic_span
 
 
+def parsed_article_units(body):
+    from parsers import parse_single_markdown
+    from generation.build_norm_verify import independently_pinned_units
+    articles = parse_single_markdown("fixture", pathlib.Path("fixture.md"), "fixture.md",
+                                     source_bytes=body.encode("utf-8"))
+    return independently_pinned_units({}, 1, 0, parsed_articles=articles)
+
+
+def excerpt_mappings(excerpts):
+    from generation.build_norm_verify import text_mapping_inventory
+    return text_mapping_inventory([
+        dict(law="fixture", edition="v1", article=1, suffix=0, paragraph=path,
+             quotation=quote, module="Fixture.A", declaration=f"Fixture.rule_{i}",
+             directModel=True, registration="registered", mappedText=[dict(terms=words)])
+        for i, (path, quote, words) in enumerate(excerpts)])
+
+
+def article_mappings(units, terms):
+    return excerpt_mappings((path, units[path], [term]) for path, term in terms.items())
+
+
 class NormVerifyAdvisoryTest(unittest.TestCase):
+    def test_repeated_excerpt_cannot_gain_coverage_from_two_longer_quotes(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        unit = "甲机关；乙机关。"
+        units = parsed_article_units("第一条 "+unit+"\n"+unit)
+        for left, right, expected in (("甲", "乙", 8), ("甲机关", "乙", 10), ("甲机关", "乙机关", 12)):
+            with self.subTest(left=left, right=right):
+                excerpts = [("1", "甲机关；", [left]), ("1", "乙机关。", [right]),
+                            ("1", "机关", ["机关"]), ("2", unit, [unit])]
+                mappings = excerpt_mappings(excerpts)
+                records = [dict(path=p, quote=q, verified=True) for p, q, _ in excerpts]
+                result = full_article_conclusion(units, mappings, records, mappings)
+                self.assertEqual((result["mapped"], result["extracted"]), (expected, expected))
+                self.assertEqual(result["status"], "complete" if expected == 12 else "partial")
+                self.assertEqual(result["ambiguousSourceSpans"],
+                                 [dict(start=1, end=3, text="机关"), dict(start=5, end=7, text="机关")])
+                row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+                self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+
+    def test_subitem_addresses_excluded_but_body_numbers_remain_material(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        for label in ("1.", "1．", "1、", "（1）"):
+            for quantity in ("", "1份"):
+                with self.subTest(label=label, quantity=quantity):
+                    item = f"（一）公开：\n{label}核对{quantity}。"
+                    units = parsed_article_units(f"第一条 甲：\n{item}\n乙：\n{item}")
+                    mappings = excerpt_mappings([("1", units["1"], ["甲"]), ("2", units["2"], ["乙"]),
+                                                 ("1.1", item, ["公开", "核对"]), ("2.1", item, ["公开", "核对"])])
+                    records = [dict(path=p, quote=item, verified=True) for p in ("1.1", "2.1")]
+                    result = full_article_conclusion(units, mappings, records, mappings[2:])
+                    row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+                    errors = complete_article_errors([], [row], {"Fixture.A"})
+                    if quantity:
+                        error, = errors
+                        self.assertEqual([g["text"] for g in error["sourceGaps"]], ["1份", "1份"])
+                    else:
+                        self.assertEqual(errors, [])
+                        self.assertEqual(result["material"], 10)
+
+    def test_duplicate_subitem_numbers_are_not_trusted_addresses(self):
+        from generation.build_norm_verify import full_article_conclusion
+        units = parsed_article_units("第一条 甲：\n（一）公开：\n1.核对。\n1.报送。")
+        result = full_article_conclusion(units, [], [], [])
+        self.assertEqual(result["material"], 9)
+
+    def test_repeated_numbered_items_use_structural_offsets(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        for second in ("公开", "报送"):
+            units = parsed_article_units("第一条 甲：\n（一）公开。\n乙：\n（一）"+second+"。")
+            mappings = article_mappings(units, {"1": "甲", "2": "乙", "1.1": "公开", "2.1": second})
+            verified = [r for r in mappings if "." in r["key"][4]]
+            for parent_records in (False, True):
+                with self.subTest(second=second, parent_records=parent_records):
+                    records = [dict(path=p.split(".")[0] if parent_records else p,
+                                    quote=units[p], verified=True) for p in ("1.1", "2.1")]
+                    result = full_article_conclusion(units, mappings, records, verified)
+                    self.assertEqual((result["material"], result["mapped"], result["extracted"]), (6, 6, 4))
+                    # The child projections do not verify the two introductions.
+                    self.assertEqual(result["status"], "partial")
+                    self.assertEqual(result["unmappedSourceSpans"], [])
+                    self.assertEqual(result["ambiguousSourceSpans"], [])
+                    self.assertFalse(result["unresolvedMappingLocation"])
+                    row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+                    self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+
+    def test_item_address_exclusion_preserves_unmapped_body_numerals(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = parsed_article_units("第一条 甲：\n（一）公开一结果。\n乙：\n（一）公开一结果。")
+        mappings = article_mappings(units, {"1": "甲", "2": "乙", "1.1": "公开", "2.1": "公开"})
+        records = [dict(path=p, quote=units[p], verified=True) for p in ("1.1", "2.1")]
+        result = full_article_conclusion(units, mappings, records, mappings[2:])
+        gaps = [dict(start=8, end=11, text="一结果"), dict(start=21, end=24, text="一结果")]
+        self.assertEqual(result["material"], 12)
+        self.assertEqual(result["unmappedSourceSpans"], gaps)
+        row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+        error, = complete_article_errors([], [row], {"Fixture.A"})
+        self.assertEqual(error["sourceGaps"], gaps)
+
+    def test_mapping_candidates_stay_in_the_registered_paragraph(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        for first, term, possible, mapped in (
+            ("机关。", "机关", [], 4),
+            ("机关机关机关。", "机关机关", [dict(start=0, end=6, text="机关机关机关")], 2),
+        ):
+            with self.subTest(first=first):
+                units = parsed_article_units("第一条 "+first+"\n通知机关。")
+                mappings = article_mappings(units, {"1": term, "2": "通知"})
+                records = [dict(path=p, quote=units[p], verified=False) for p in ("1", "2")]
+                result = full_article_conclusion(units, mappings, records, [])
+                self.assertEqual(result["mapped"], mapped)
+                self.assertEqual(result["ambiguousSourceSpans"], possible)
+                self.assertFalse(result["unresolvedMappingLocation"])
+                row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+                error, = complete_article_errors([], [row], {"Fixture.A"})
+                self.assertEqual(error["sourceGaps"],
+                                 [dict(start=len(first)+3, end=len(first)+5, text="机关")])
+        # A model explicitly bound to path 0 can have candidates across paragraphs.
+        units = parsed_article_units("第一条 机关。\n通知机关。")
+        mappings = article_mappings(units, {"0": "机关", "2": "通知"})
+        records = [dict(path=p, quote=units[p], verified=False) for p in ("1", "2")]
+        result = full_article_conclusion(units, mappings, records, [])
+        self.assertEqual(result["ambiguousSourceSpans"],
+                         [dict(start=0, end=2, text="机关"), dict(start=6, end=8, text="机关")])
+        row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+        self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+
+    def test_multiline_repeated_items_keep_original_coordinates(self):
+        from generation.build_norm_verify import full_article_conclusion
+        items = "（一）公开。\n1. 核对。\n（二）报送。"
+        units = parsed_article_units("第一条 甲：\n"+items+"\n乙：\n"+items)
+        terms = {"1": "甲", "2": "乙"}
+        terms.update((p, units[p][3:]) for p in ("1.1", "1.2", "2.1", "2.2"))
+        mappings = article_mappings(units, terms)
+        verified = [r for r in mappings if "." in r["key"][4]]
+        for joined in (False, True):
+            with self.subTest(joined=joined):
+                records = [dict(path=p, quote=units[p].replace("\n", "") if joined else units[p],
+                                verified=True) for p in ("1.1", "1.2", "2.1", "2.2")]
+                result = full_article_conclusion(units, mappings, records, verified)
+                self.assertEqual((result["material"], result["mapped"], result["extracted"]), (14, 14, 12))
+                self.assertEqual(result["status"], "partial")
+                self.assertEqual(result["unmappedSourceSpans"], [])
+                self.assertEqual(result["ambiguousSourceSpans"], [])
+
+    def test_structural_offsets_follow_numeric_paragraph_order(self):
+        from generation.build_norm_verify import full_article_conclusion
+        units = parsed_article_units("第一条 "+"\n".join(f"款{i}。" for i in range(1, 13)))
+        mappings = article_mappings(units, {str(i): units[str(i)] for i in range(1, 13)})
+        records = [dict(path=str(i), quote=units[str(i)], verified=True) for i in range(1, 13)]
+        result = full_article_conclusion(units, mappings, records, mappings)
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual((result["material"], result["mapped"], result["extracted"]), (27, 27, 27))
+        reordered = dict(reversed(list(units.items())))
+        self.assertEqual(full_article_conclusion(reordered, mappings, records, mappings), result)
+
+    def test_incomplete_paragraph_structure_never_credits_coverage(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = parsed_article_units("第一条 甲甲。\n甲甲。\n应当公开结果。")
+        mappings = article_mappings(units, {p: units[p] for p in ("1", "2", "3")})
+        records = [dict(path=p, quote=units[p], verified=True) for p in ("1", "2", "3")]
+        variants = [
+            {p: text for p, text in units.items() if p != "2"},
+            dict(units, **{"1": "甲"}),
+            dict(units, **{"4": "并不存在。"}),
+        ]
+        for broken in variants:
+            with self.subTest(units=broken):
+                result = full_article_conclusion(broken, mappings, records, mappings)
+                self.assertEqual((result["mapped"], result["extracted"]), (0, 0))
+                self.assertEqual(result["status"], "partial")
+                self.assertTrue(result["unresolvedMappingLocation"])
+                self.assertEqual(result["ambiguousSourceSpans"], [])
+                row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+                self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+                error, = complete_article_errors([dict(row, status="complete")], [row], {"Fixture.A"})
+                self.assertEqual(error["reason"], "confirmed coverage regressed")
+
+    def test_untrusted_child_addresses_never_strip_or_credit_text(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = parsed_article_units("第一条 甲：\n（一）公开。")
+        quote = units["1.1"]
+        missing_parent = {p: text for p, text in units.items() if p != "1"}
+        missing_child = {p: text for p, text in units.items() if p != "1.1"}
+        duplicate = parsed_article_units("第一条 甲：\n（一）公开。\n（一）报送。")
+        duplicate_text = parsed_article_units("第一条 甲：\n（一）公开。\n（一）公开。")
+        first_line = parsed_article_units("第一条 （一）公开。")
+        self.assertNotIn("1.1", first_line)
+        first_line["1.1"] = first_line["1"]
+        cases = [
+            (missing_parent, "1.1", quote, 4),
+            (missing_child, "1.1", quote, 4),
+            (dict(units, **{"1.1": quote[:4]}), "1.1", quote[:4], 4),
+            (dict(missing_child, **{"1.2": quote}), "1.2", quote, 4),
+            (duplicate, "1.1", duplicate["1.1"], 7),
+            (duplicate_text, "1.1", duplicate_text["1.1"], 7),
+            (first_line, "1.1", first_line["1.1"], 3),
+        ]
+        for broken, path, child, material in cases:
+            with self.subTest(units=broken, path=path):
+                mappings = article_mappings({path: child}, {path: child})
+                records = [dict(path="1", quote=child, verified=True)]
+                result = full_article_conclusion(broken, mappings, records, mappings)
+                self.assertEqual((result["material"], result["mapped"], result["extracted"]), (material, 0, 0))
+                self.assertEqual(result["status"], "partial")
+                self.assertTrue(result["unresolvedMappingLocation"])
+                row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+                self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+
+    def test_repeated_excerpt_does_not_hide_gap_in_another_paragraph(self):
+        from generation.build_norm_verify import (
+            complete_article_errors, full_article_conclusion, text_mapping_inventory,
+        )
+        units = {"1": "机关决定，机关执行。", "2": "应当公开结果。"}
+        units["0"] = units["1"] + "\n" + units["2"]
+        records = [dict(path=i, quote=units[i], verified=False) for i in ("1", "2")]
+
+        def binding(path, quotation, term):
+            return dict(law="fixture", edition="v1", article=1, suffix=0,
+                        paragraph=path, quotation=quotation, module="Fixture.A",
+                        declaration=term, directModel=True, registration="registered",
+                        mappedText=[dict(terms=[term])])
+
+        bindings = [binding("1", units["1"], units["1"]), binding("2", units["2"], "应当")]
+        for repeated in (False, True):
+            with self.subTest(repeated=repeated):
+                extra = [binding("1", "机关", "机关")] if repeated else []
+                mappings = text_mapping_inventory(bindings + extra)
+                verdict = full_article_conclusion(units, mappings, records, [])
+                row = dict(verdict, law="fixture", edition="v1", article=1, suffix=0,
+                           owners=["Fixture.A"])
+                errors = complete_article_errors([], [row], {"Fixture.A"})
+                self.assertEqual(len(errors), 1)
+                self.assertEqual(errors[0]["reason"], "definite source mapping gap")
+                gap = dict(start=13, end=17, text="公开结果")
+                self.assertEqual(errors[0]["sourceGaps"], [gap])
+                self.assertEqual(verdict["unmappedSourceSpans"], [gap])
+                self.assertEqual((verdict["mapped"], verdict["extracted"]), (10, 0))
+                self.assertFalse(verdict["unresolvedMappingLocation"])
+                self.assertEqual(verdict["ambiguousSourceSpans"],
+                    [dict(start=0, end=2, text="机关"), dict(start=5, end=7, text="机关")]
+                    if repeated else [])
+
+    def test_repeated_mapping_candidates_are_local_and_never_credited(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        cases = [
+            ("甲甲甲。", "甲甲", [[0, 2]], [],
+             [dict(start=0, end=3, text="甲甲甲")], []),
+            ("甲乙甲乙丙。", "甲乙", [[0, 1]], [],
+             [dict(start=0, end=1, text="甲"), dict(start=2, end=3, text="甲")],
+             [dict(start=1, end=2, text="乙"), dict(start=3, end=5, text="乙丙")]),
+            # Both the quotation and the ambiguous term overlap themselves.
+            ("甲甲甲甲。", "甲甲甲", [], [dict(term="甲甲", starts=[0, 1])],
+             [dict(start=0, end=4, text="甲甲甲甲")], []),
+        ]
+        for quote, excerpt, spans, ambiguous, possible, gaps in cases:
+            for verified in (False, True):
+                with self.subTest(quote=quote, verified=verified):
+                    mapping = dict(key=["fixture", "v1", 1, 0, "1", excerpt],
+                                   spans=spans, ambiguous=ambiguous)
+                    result = full_article_conclusion({"0": quote, "1": quote}, [mapping],
+                        [dict(path="1", quote=quote, verified=verified)], [mapping])
+                    self.assertEqual(result["status"], "partial")
+                    self.assertEqual((result["mapped"], result["extracted"]), (0, 0))
+                    self.assertEqual(result["unmappedSourceSpans"],
+                                     [dict(start=0, end=len(quote)-1, text=quote[:-1])])
+                    self.assertEqual(result["ambiguousSourceSpans"], possible)
+                    self.assertFalse(result["unresolvedMappingLocation"])
+                    self.assertEqual(result["definiteOmissions"], [])
+                    row = dict(result, law="fixture", edition="v1", article=1, suffix=0,
+                               owners=["Fixture.A"])
+                    errors = complete_article_errors([], [row], {"Fixture.A"})
+                    if gaps:
+                        self.assertEqual(len(errors), 1)
+                        self.assertEqual(errors[0]["reason"], "definite source mapping gap")
+                        self.assertEqual(errors[0]["sourceGaps"], gaps)
+                    else:
+                        self.assertEqual(errors, [])
+
+    def test_repeated_units_do_not_hide_another_unit_gap(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = parsed_article_units("第一条 甲甲。\n甲甲。\n应当公开结果。")
+        for second_mapped in (False, True):
+            with self.subTest(second_mapped=second_mapped):
+                terms = {"1": "甲甲", "3": "应当"}
+                if second_mapped:
+                    terms["2"] = "甲甲"
+                mappings = article_mappings(units, terms)
+                records = [dict(path=p, quote=units[p], verified=False) for p in ("1", "2", "3")]
+                result = full_article_conclusion(units, mappings, records, [])
+                self.assertEqual((result["mapped"], result["extracted"]), (6 if second_mapped else 4, 0))
+                self.assertEqual(result["ambiguousSourceSpans"], [])
+                self.assertFalse(result["unresolvedMappingLocation"])
+                row = dict(result, law="fixture", edition="v1", article=1, suffix=0,
+                           owners=["Fixture.A"])
+                error, = complete_article_errors([], [row], {"Fixture.A"})
+                if second_mapped:
+                    self.assertEqual(error["sourceGaps"], [dict(start=10, end=14, text="公开结果")])
+                else:
+                    self.assertEqual(error["reason"], "definite omission")
+                    self.assertEqual([o["path"] for o in error["omissions"]], ["2"])
+
+    def test_unlocatable_mapping_stays_conservative_with_bounded_candidates(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = parsed_article_units("第一条 甲甲甲。\n乙。")
+        bounded = dict(key=["fixture", "v1", 1, 0, "1", "甲甲"], spans=[[0, 2]])
+        records = [dict(path=path, quote=units[path], verified=False) for path in ("1", "2")]
+        for path, quote in (("missing", "乙。"), ("1", "丙。")):
+            for ambiguous_only in (False, True):
+                with self.subTest(path=path, ambiguous_only=ambiguous_only):
+                    unknown = dict(key=["fixture", "v1", 1, 0, path, quote],
+                        spans=[] if ambiguous_only else [[0, len(quote)]],
+                        ambiguous=[dict(term=quote, starts=[0])] if ambiguous_only else [])
+                    result = full_article_conclusion(units, [bounded, unknown], records, [])
+                    self.assertTrue(result["unresolvedMappingLocation"])
+                    self.assertEqual(result["ambiguousSourceSpans"],
+                                     [dict(start=0, end=3, text="甲甲甲")])
+                    self.assertEqual((result["mapped"], result["extracted"]), (0, 0))
+                    self.assertEqual(result["definiteOmissions"], [])
+                    row = dict(result, law="fixture", edition="v1", article=1, suffix=0,
+                               owners=["Fixture.A"])
+                    self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+                    error, = complete_article_errors([dict(row, status="complete")], [row], {"Fixture.A"})
+                    self.assertEqual(error["reason"], "confirmed coverage regressed")
+
+    def test_repeated_excerpt_does_not_hide_wholly_unmapped_record(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = {"0": "甲甲甲。\n乙。", "1": "甲甲甲。", "2": "乙。"}
+        mappings = [dict(key=["fixture", "v1", 1, 0, "1", "甲甲"], spans=[[0, 2]])]
+        records = [dict(path=path, quote=units[path], verified=False) for path in ("1", "2")]
+        result = full_article_conclusion(units, mappings, records, [])
+        omission = dict(path="2", quote="乙。", reason="whole actual record lacks mapped material")
+        self.assertEqual(result["definiteOmissions"], [omission])
+        row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+        error, = complete_article_errors([], [row], {"Fixture.A"})
+        self.assertEqual(error["reason"], "definite omission")
+        self.assertEqual(error["omissions"], [omission])
+
     def test_mapped_text_coverage_uses_unique_offsets_and_union(self):
         from generation.build_norm_verify import mapped_text_coverage, missing_text_mapping_spans
         quote = "甲及乙；乙。"
@@ -601,3 +939,78 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
                         self.assertNotIn("ERROR", output.getvalue())
                     discover.assert_called_once_with({}, extra_modules=[owner])
                     coverage.assert_called_once()
+
+    def test_render_argument_uses_posix_separators_and_rejects_literal_backslashes(self):
+        import os
+        import tempfile
+        from generation import build_norm_verify as verifier
+
+        output = ROOT / "CnLaw/Generated/Constitution/NormVerify.lean"
+        rendered = render_argument({"text": "corpus/civil_code_general.md"}, output)
+        self.assertEqual(rendered, '(include_str "../../../corpus/civil_code_general.md")')
+        self.assertNotIn("\\\\", rendered)
+
+        # Verify Windows backslash separators normalize via PureWindowsPath on any host.
+        self.assertEqual(
+            normalize_include_relpath(r"..\..\..\corpus\civil_code_general.md", path_cls=pathlib.PureWindowsPath),
+            "../../../corpus/civil_code_general.md",
+        )
+        with patch.object(verifier.os.path, "relpath", return_value=r"..\..\..\corpus\civil_code_general.md"), \
+                patch.object(verifier, "Path", pathlib.PureWindowsPath):
+            simulated = render_argument({"text": "corpus/civil_code_general.md"}, output)
+        self.assertEqual(simulated, '(include_str "../../../corpus/civil_code_general.md")')
+        self.assertNotIn("\\\\", simulated)
+
+        # A literal backslash inside a POSIX filename component must never be rewritten
+        # into a directory separator pointing at a different file.
+        with self.assertRaisesRegex(ValueError, "literal backslash"):
+            normalize_include_relpath(r"../../../corpus/foo\bar.md", path_cls=pathlib.PurePosixPath)
+        with patch.object(verifier.os.path, "relpath", return_value=r"../../../corpus/foo\bar.md"), \
+                patch.object(verifier, "Path", pathlib.PurePosixPath):
+            with self.assertRaisesRegex(ValueError, "literal backslash"):
+                render_argument({"text": "corpus/civil_code_general.md"}, output)
+
+        if os.name == "posix":
+            with tempfile.TemporaryDirectory() as tmp:
+                root = pathlib.Path(tmp).resolve()
+                (root / "corpus/foo").mkdir(parents=True)
+                (root / "corpus/foo/bar.md").write_text("nested\n", encoding="utf-8")
+                (root / "corpus" / r"foo\bar.md").write_text("literal\n", encoding="utf-8")
+                out = root / "CnLaw/Generated/Constitution/NormVerify.lean"
+                with patch.object(verifier, "ROOT", root):
+                    self.assertEqual(
+                        render_argument({"text": "corpus/foo/bar.md"}, out),
+                        '(include_str "../../../corpus/foo/bar.md")',
+                    )
+                    with self.assertRaisesRegex(ValueError, "literal backslash"):
+                        render_argument({"text": r"corpus/foo\bar.md"}, out)
+                    (root / "corpus" / r"foo\bar").mkdir()
+                    with self.assertRaisesRegex(ValueError, "literal backslash"):
+                        render_argument({"text": r"corpus/foo\bar/../foo/bar.md"}, out)
+
+    def test_render_argument_keeps_validated_target_across_symlink_and_parent(self):
+        import os
+        import tempfile
+        from generation import build_norm_verify as verifier
+
+        if os.name != "posix":
+            self.skipTest("POSIX directory symlink semantics")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp).resolve()
+            corpus = root / "corpus"
+            (corpus / "sub/nest").mkdir(parents=True)
+            (corpus / "alias").symlink_to("sub/nest", target_is_directory=True)
+            (corpus / "sub/x.md").write_text("validated\n", encoding="utf-8")
+            (corpus / "x.md").write_text("decoy\n", encoding="utf-8")
+            (root / "outside.md").write_text("outside\n", encoding="utf-8")
+            out = root / "CnLaw/Generated/Constitution/NormVerify.lean"
+            with patch.object(verifier, "ROOT", root):
+                for source in ("corpus/alias/../x.md", "corpus/sub/nest/../x.md"):
+                    with self.subTest(source=source):
+                        self.assertEqual(
+                            render_argument({"text": source}, out),
+                            '(include_str "../../../corpus/sub/x.md")',
+                        )
+                for source in ("corpus/alias/../../../outside.md", "corpus/missing/../x.md"):
+                    with self.subTest(source=source), self.assertRaisesRegex(ValueError, "invalid corpus"):
+                        render_argument({"text": source}, out)

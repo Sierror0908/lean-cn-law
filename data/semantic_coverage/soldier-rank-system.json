@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.decision_applies_iff"
+  },
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.sergeant_extremes"
+  },
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.conscript_order_strict"
+  },
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.cross_category_comparison_disagreement"
+  },
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.duty_subordination_overrides_higher_rank"
+  },
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.equal_rank_unspecified"
+  },
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.grant_promotion_bases_iff"
+  },
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.service_branch_prefix_iff"
+  },
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.service_branch_prefix_none_iff"
+  },
+  {
+    "law_id": "cn_04_077",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.SoldierRank.System",
+    "theorem": "CnLaw.Semantics.Administrative.SoldierRank.insignia_wearing_compliant_iff"
+  }
+]

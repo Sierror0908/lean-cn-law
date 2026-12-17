@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 727,
+    "total_deduplicated": 732,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 711,
-    "candidate_with_lean_proof": 501,
+    "candidate_to_review_total": 716,
+    "candidate_with_lean_proof": 506,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 517,
-    "review_progress_pct": 2.2,
+    "total_with_lean_proof": 522,
+    "review_progress_pct": 2.19,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 38,
+      "deep_semantics_exposed": 43,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 801,
+    "raw_total_before_dedup": 806,
     "deduplicated_merged_count": 74,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 32,
+      "deep_semantics_exposed": 37,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 38,
-    "deep_semantics_exposed_new_unique": 11
+    "deep_semantics_exposed_scanned": 43,
+    "deep_semantics_exposed_new_unique": 16
   },
   "by_department": [
     {
@@ -83,10 +83,10 @@
       "slug": "civil-commercial",
       "issue_number": 443,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
-      "total": 178,
+      "total": 183,
       "confirmed": 11,
-      "candidate_to_review": 167,
-      "candidate_with_lean_proof": 98,
+      "candidate_to_review": 172,
+      "candidate_with_lean_proof": 103,
       "candidate_doctrinal_only": 69
     },
     {
@@ -4197,6 +4197,183 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Generated/JudicialInterpAudit.lean"
     },
     {
+      "id": "deep_semantics_exposed:eeb35f90e5d2",
+      "primary_id": "eeb35f90e5d2",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
+      "articles": [
+        1
+      ],
+      "citation_zh": "《最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释》第1条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第1条待复核的解释分歧：已发生实际妨碍、行为现已停止但有具体再发危险时， 严格持续行为口径与预防性救济口径对停止侵害请求的支持结论不同",
+      "summary_zh": "第1条待复核的解释分歧：已发生实际妨碍、行为现已停止但有具体再发危险时， 严格持续行为口径与预防性救济口径对停止侵害请求的支持结论不同。 两候选均为 unverified，不据此认定现行裁判冲突或立法瑕疵。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/Contracts/PropertyObstruction.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/Contracts/PropertyObstruction.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.PropertyObstruction.art1_stop_interpretation_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "eeb35f90e5d2"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E7%89%A9%E4%B8%9A%E6%9C%8D%E5%8A%A1%E7%BA%A0%E7%BA%B7%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%E3%80%8B%E7%AC%AC1%E6%9D%A1%20%28eeb35f90e5d2%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Contracts/PropertyObstruction.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:13633492a6cb",
+      "primary_id": "13633492a6cb",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
+      "articles": [
+        3
+      ],
+      "citation_zh": "《最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释》第3条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第3条待复核的解释分歧：有效终止后已服务且收费阻却已确认时， 文义路径不产生正额返还，体系解释候选返还该段预收额",
+      "summary_zh": "第3条待复核的解释分歧：有效终止后已服务且收费阻却已确认时， 文义路径不产生正额返还，体系解释候选返还该段预收额。 收费请求阻却不等于明文返还请求权，候选仍为 unverified。 第3条待复核的解释分歧：合同终止前未服务的预收费用， 广义文义候选给出返还，限于终止后清算的候选保留待核。 两候选均为 unverified，不将待核输出理解为否定其他返还依据。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/Contracts/PropertyPrepayment.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/Contracts/PropertyPrepayment.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.PropertyPrepayment.earlier_refund_witness",
+        "CnLaw.Semantics.PropertyPrepayment.post_refund_witness"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "13633492a6cb"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E7%89%A9%E4%B8%9A%E6%9C%8D%E5%8A%A1%E7%BA%A0%E7%BA%B7%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%E3%80%8B%E7%AC%AC3%E6%9D%A1%20%2813633492a6cb%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Contracts/PropertyPrepayment.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:bd34e9bf26c0",
+      "primary_id": "bd34e9bf26c0",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
+      "articles": [
+        4
+      ],
+      "citation_zh": "《最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释》第4条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "deadlock_or_contradiction",
+      "topic_label_zh": "逻辑矛盾、程序死锁或顺位循环",
+      "topic_label_en": "Logical Contradiction, Deadlock, or Cycle",
+      "priority": "high",
+      "title_zh": "第4条待复核的解释分歧：适用版本及其他事实相同，物业使用人仅违反合同、 未违反其他列明依据时，择一与累积口径对参照资格的结论不同",
+      "summary_zh": "第4条待复核的解释分歧：适用版本及其他事实相同，物业使用人仅违反合同、 未违反其他列明依据时，择一与累积口径对参照资格的结论不同。 两候选均为 unverified；资格成立不等于法院已选择参照，更不等于实体责任成立。 A concrete disagreement in a common temporal scope, not an authoritative legal contradiction.",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/Contracts/PropertyUserReference.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/Contracts/PropertyUserReference.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.PropertyUserReference.art4_interpretation_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "bd34e9bf26c0"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E7%89%A9%E4%B8%9A%E6%9C%8D%E5%8A%A1%E7%BA%A0%E7%BA%B7%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%E3%80%8B%E7%AC%AC4%E6%9D%A1%20%28bd34e9bf26c0%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Contracts/PropertyUserReference.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:be3f68113452",
+      "primary_id": "be3f68113452",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
+      "articles": [
+        5
+      ],
+      "citation_zh": "《最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释》第5条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第5条第二款待复核的解释分歧：施行前已经终审、恰于2009-10-01申请再审时， 含施行当日与严格晚于当日的口径对排除是否触发结论不同",
+      "summary_zh": "第5条第二款待复核的解释分歧：施行前已经终审、恰于2009-10-01申请再审时， 含施行当日与严格晚于当日的口径对排除是否触发结论不同。 两候选均为 unverified，仅登记语言边界，不认定现实裁判存在分歧； 不将修正文本2021-01-01生效日重置为本条排除界限。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/Contracts/PropertyTemporal.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/Contracts/PropertyTemporal.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.PropertyTemporal.art5_commencement_interpretation_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "be3f68113452"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E7%89%A9%E4%B8%9A%E6%9C%8D%E5%8A%A1%E7%BA%A0%E7%BA%B7%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%E3%80%8B%E7%AC%AC5%E6%9D%A1%20%28be3f68113452%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Contracts/PropertyTemporal.lean"
+    },
+    {
       "id": "ji_static_audit:bd30e4943c3f",
       "primary_id": "bd30e4943c3f",
       "review_bucket": "candidate_to_review",
@@ -4723,6 +4900,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B0%91%E6%B3%95%E5%85%B8%E3%80%8B%E7%AC%AC220%E6%9D%A1%20%287530a1da3564%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/CivilCommercial.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:3d1bcdd02569",
+      "primary_id": "3d1bcdd02569",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "民法典",
+      "articles": [
+        278
+      ],
+      "citation_zh": "《民法典》第278条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《民法典》第278条与物业服务纠纷司法解释第2条：履行既有合法定价条款是否仍需重新共同决定？ 仅讨论提高收费标准、无独立违约或违法事由、其余调价条件满足且未作新共同决定的情形",
+      "summary_zh": "《民法典》第278条与物业服务纠纷司法解释第2条：履行既有合法定价条款是否仍需重新共同决定？ 仅讨论提高收费标准、无独立违约或违法事由、其余调价条件满足且未作新共同决定的情形。 若确认属于履行既有合法条款，严格口径与既有条款口径对是否构成擅自提价结论相反。 此为待复核的解释分歧，不是已确认的法律缺陷。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/Contracts/PropertyOvercharge.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/Contracts/PropertyOvercharge.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.PropertyOvercharge.readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "3d1bcdd02569"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B0%91%E6%B3%95%E5%85%B8%E3%80%8B%E7%AC%AC278%E6%9D%A1%20%283d1bcdd02569%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Contracts/PropertyOvercharge.lean"
     },
     {
       "id": "deep_semantics_exposed:05721755964e",

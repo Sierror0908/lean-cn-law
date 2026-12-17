@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_06_013",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.age_conflict"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.age_edges"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.independent_grounds"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.open_measure"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.wrong_actor"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.no_cross_application"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.school_alone"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.refusal_depends_on_measure"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.necessity_separate"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.consent_required"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.missing_police"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.original_differs"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.wrong_return_body"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.recommendation_insufficient"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.special_transfer"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.correctional_dispute"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.decision_required"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.JuvenileEducation.Placement",
+    "theorem": "CnLaw.Semantics.JuvenileEducation.chapter_limit"
+  }
+]

@@ -9,6 +9,7 @@
    - 全部公开定理的公理依赖严格限于 `{propext, Classical.choice, Quot.sound}`（由 `CnLaw/AxiomAudit.lean` 与 CI `verify-core` 核验）。
 2. **精确算术与非空真完备性**：
    - 金额统一用整数“分”（`Nat` / `Int`），比例与份额用正分母有理数，杜绝浮点；
+   - 法定自然月/年期间优先使用 `CnLaw.Kernel.TimePeriod`（不静默硬编码 `90`/`180`/`365`/`730`/`1095`/`1825` 天，凡带 `-- time-period-approx-ok:` 标注须核查理由是否成立）；
    - 返回 `Option` 的规则函数须 fail-closed 拦截非法输入，且 `none` 分支与零值、门槛及 ±1 临界点须具非空真的全称量化定理（避免仅靠单点算例充数）。
 3. **语义架构门禁与人工判断项**：
    - 变更进入本地 `HEAD` 后须通过 `python scripts/check_semantics_conformance.py --base "<base-sha>"`（注意：该门禁仅检查 `base..HEAD` 已提交改动，不检查未提交工作区，且不接受 `--no-base`）；

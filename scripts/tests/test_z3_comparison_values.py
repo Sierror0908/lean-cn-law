@@ -127,6 +127,36 @@ class ComparisonValuesTest(unittest.TestCase):
             ("超过百分之1．5", ">", "pct", Fraction(3, 200)),
             ("低于1,000分之1", "<", "pct", Fraction(1, 1000))])
 
+    def test_short_scale_denominators_match_exact_ratios(self):
+        for scale, digit, decimal, expected in (
+            ("千", "五", "0.5%", Fraction(1, 200)),
+            ("万", "五", "0.05%", Fraction(1, 2000)),
+            ("千", "零", "0%", Fraction(0)),
+        ):
+            short = f"{scale}分之{digit}"
+            for other in ("一" + short, decimal):
+                self.check(f"高于{short}，低于{other}", [
+                    ("高于" + short, ">", "pct", expected),
+                    ("低于" + other, "<", "pct", expected)])
+            self.check(f"不超过{short}；{short}以上", [
+                ("不超过" + short, "<=", "pct", expected),
+                (short + "以上", ">=", "pct", expected)])
+            for name in self.scanners:
+                self.assertEqual(self.matches(name, short + "以下")[0][-1],
+                                 (None, scale, digit, None, None))
+        self.check("千分之五以上千分之十以下", [
+            ("千分之五以上", ">=", "pct", Fraction(1, 200)),
+            ("千分之十以下", "<=", "pct", Fraction(1, 100))])
+
+    def test_short_scale_is_only_a_denominator(self):
+        for scale in ("千", "万"):
+            self.assertIsNone(numeric.parse_cn_number(scale))
+            for bad in (f"超过{scale}元", f"三分之{scale}以上", f"{scale}分之{scale}以下",
+                        f"低于{scale}分之1.5", f"超过{scale}分之五元",
+                        f"超过{scale}分之五%", f"超过{scale}分之五‰", f"超过{scale}分之五‱",
+                        f"{scale}分之1,50以上", f"超过{scale}分之五分之一"):
+                self.check(bad + "；500元以下", [("500元以下", "<=", "yuan", 500)])
+
     def test_review_regressions_and_neighbor_guards(self):
         for bad in ("1，，500元以上", "1， 500元以上", "1_500元以上",
                     "百分之1,500元以上", "百分之1, 500元以上", "百分之1,,500元以上",
@@ -229,6 +259,35 @@ class AdminExplicitEqualitySweepTest(unittest.TestCase):
                 filtered = result["summary"]["explicit_equal_guards_filtered"]
                 self.assertEqual((len(gaps), len(filtered)), expected)
 
+    def test_short_denominator_boundary_sweep(self):
+        from scripts.tests.test_admin_regs_z3_sweep import (
+            Paragraph, XZFY_ANCHOR, XZSS_ANCHOR, _make_reg, az3,
+        )
+
+        title = "合成比例边界条例"
+        for text, expected in (
+            ("高于千分之五适用甲，低于0.5%适用乙。", Fraction(1, 200)),
+            ("高于0.05%适用甲，低于万分之五适用乙。", Fraction(1, 2000)),
+            ("高于千分之五适用甲，低于万分之五适用乙。", None),
+            ("高于0.5%适用甲，千分之五以上适用丙，低于0.5%适用乙。", None),
+        ):
+            with self.subTest(text=text):
+                reg = _make_reg(title, {
+                    1: (f"行政法规/{title}/第001条.md", [Paragraph(1, text, line_no=3)]),
+                })
+                result = az3.run_sweep_on_records(
+                    [reg], xzfy_art20=XZFY_ANCHOR, xzss_art46=XZSS_ANCHOR,
+                )
+                gaps = [f for f in result["findings"] if f["kind"] == "boundary-gap"]
+                if expected is None:
+                    self.assertEqual(gaps, [])
+                else:
+                    self.assertEqual(len(gaps), 1)
+                    witness = json.loads(gaps[0]["z3_witness"])
+                    self.assertEqual(witness["unit"], "pct")
+                    self.assertEqual(Fraction(witness["uncovered_value"]), expected)
+                    self.assertTrue(witness["patch_gap_free_verified"])
+
     def check_guard(self, bound, middle, link, *, covered, unit, value):
         from scripts.tests.test_admin_regs_z3_sweep import (
             Paragraph, XZFY_ANCHOR, XZSS_ANCHOR, _make_reg, az3,
@@ -263,6 +322,8 @@ class AdminExplicitEqualitySweepTest(unittest.TestCase):
 
     def test_equal_values_cover_boundary(self):
         for bound, middle, link, unit, value in (
+            ("千分之五", "0.5%", "或者", "pct", Fraction(1, 200)),
+            ("0.05%", "万分之五", "和", "pct", Fraction(1, 2000)),
             ("1,500,000元", "1,500,000元", "或者", "yuan", 1500000),
             ("1,500,000元", "150万元", "或者", "yuan", 1500000),
             ("1．5万元", "15000元", "和", "yuan", 15000),
@@ -287,6 +348,10 @@ class AdminExplicitEqualitySweepTest(unittest.TestCase):
         ):
             with self.subTest(bound=bound, middle=middle, link=link):
                 self.check_guard(bound, middle, link, covered=False, unit="yuan", value=value)
+
+    def test_distinct_scales_preserve_gap(self):
+        self.check_guard("千分之五", "万分之五", "或者", covered=False,
+                         unit="pct", value=Fraction(1, 200))
 
 
 if __name__ == "__main__":

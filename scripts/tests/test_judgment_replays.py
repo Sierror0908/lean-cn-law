@@ -33,6 +33,14 @@ class JudgmentReplayTests(unittest.TestCase):
         self.assertEqual([p.name for p in verify.judgment_replays()],
                          ["first.lean", "second's case.lean", "third.lean"])
 
+    def test_property_replay_is_run_but_synthetic_proof_sources_are_not(self):
+        replay = self.root / "Tests/Judgments/PropertyOvercharge.lean"
+        fixture = self.root / "tests/fixtures/review-proof/CnLaw/Fixture.lean"
+        for path in (replay, fixture):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        self.assertEqual(verify.judgment_replays(), [replay])
+
     def test_replays_are_scanned_for_forbidden_proofs(self):
         (self.root / "CnLaw.lean").touch()
         (self.root / "Main.lean").touch()

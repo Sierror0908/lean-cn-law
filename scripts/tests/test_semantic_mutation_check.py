@@ -164,6 +164,32 @@ class ScopeIsolationAndMaskingTests(unittest.TestCase):
         self.assertNotIn("<", masked)
         self.assertIn("x'", masked)
 
+    def test_raw_string_decoys_do_not_replace_real_mutation_targets(self) -> None:
+        src = (
+            'def eligible (n : Nat) : Bool :=\n'
+            '  let _note := r##"示例 "#\n'
+            'import CnLaw.Decoy\n'
+            'def phantom (m : Nat) := m < 99\n'
+            '"##\n'
+            '  decide (n < 3)\n'
+            'theorem boundary : eligible 3 = false := by decide\n'
+        )
+        decls, mutants = smc.generate_mutants_for_source(src, 'CnLaw/Raw.lean')
+        self.assertEqual([d.name for d in decls], ['eligible', 'boundary'])
+        self.assertFalse(smc._directly_imports(src, 'CnLaw.Decoy'))
+        self.assertEqual({(m.decl_name, m.line) for m in mutants}, {('eligible', 6)})
+        self.assertEqual({m.original for m in mutants}, {'<', '3'})
+        for m in mutants:
+            self.assertEqual(src[m.start_offset:m.end_offset], m.original)
+
+    def test_raw_string_delimiters_and_identifier_boundary(self) -> None:
+        for literal in ('r"end\\"', 'r#"" /- -- < 5"#', 'r###"a"##\nb"###'):
+            with self.subTest(literal=literal):
+                expected = ''.join('\n' if c == '\n' else ' ' for c in literal)
+                self.assertEqual(smc.mask_lean_source(literal + ' n < 3'), expected + ' n < 3')
+        self.assertEqual(smc.mask_lean_source('bar"a\\"b"'), 'bar' + ' ' * 6)
+        self.assertEqual(smc.mask_lean_source('r#"unfinished < 3'), ' ' * 17)
+
     def test_never_mutates_theorems_lemmas_examples_comments_strings_or_io_helpers(self) -> None:
         decls, mutants = smc.generate_mutants_for_source(SAMPLE_LEAN, "CnLaw/Demo.lean")
         decl_by_name = {d.name: d for d in decls}

@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_05_052",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.personal_registration_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.nonindividual"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.search_breach"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.tie_breach"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.refund_independent"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.deposit_breach"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.retention_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.anniversary"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.missing_period"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.referred"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.unsold"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.safeguards"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.security_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.error_compensation"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.correction_survives"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.confirmation_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.unauthorized_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.enlargement_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.notice_and_fault"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions",
+    "theorem": "CnLaw.Semantics.Economic.ECommerceDuties.Transactions.discovery_without_notice"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.ECommercePlatform",
+    "theorem": "CnLaw.Semantics.ECommercePlatform.joint_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.ECommercePlatform",
+    "theorem": "CnLaw.Semantics.ECommercePlatform.corresponding_iff"
+  }
+]

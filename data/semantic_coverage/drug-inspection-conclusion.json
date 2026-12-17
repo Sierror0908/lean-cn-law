@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_04_007",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.substandardDrug_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.fakeDrug_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.violations98_production_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.violations98_unapproved_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.samplingDuty_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.samplingDuty_lawful_sampling_counterexamples"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "121",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.duty121_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "121",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.duty_without_conclusion"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "121",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.narrowDuty121_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "121",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.art121Candidates_disagree_and_pending"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "121",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion",
+    "theorem": "CnLaw.Semantics.DrugAdministrationInspection.art121Candidates_required_not_performed"
+  }
+]

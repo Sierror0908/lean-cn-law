@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_06_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.missing_record_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.waiver_requires_record"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.anonymous_recorded"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.ordinary_lapse_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.waiver_unresolved"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.special_lapse_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.audit_does_not_cure_overseas"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.audit_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.internal_only"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.council_and_public"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.platform_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.publishing_result_insufficient"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.concurrent_supervision_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.other_income"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.correction_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.ordinary_record_no_substitute"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.discipline_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.RedCross.DonationOversight",
+    "theorem": "CnLaw.Semantics.Social.RedCross.DonationOversight.serious_audit_failure"
+  }
+]

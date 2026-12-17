@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_06_028",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.school_duties_iff"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.school_distinctions"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.basic_duty_iff"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.urging_iff"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.obstruction_alone"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.entrusted_iff"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.entrusted_independent"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.case_ground_iff"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.outside_case"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.educational_harm"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.misconduct_levels"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.public_discipline_iff"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.funds_alone"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.guidance_discipline_iff"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.correction_before_severity"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.service_correction_iff"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.escalation_iff"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.FamilyEducation.Interventions",
+    "theorem": "CnLaw.Semantics.Social.FamilyEducation.Interventions.service_alternatives"
+  }
+]

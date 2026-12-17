@@ -21,11 +21,13 @@ import review_impact
 PERSONAL_FIELDS = frozenset({"choice", "reason", "preparation", "finished", "assessment", "reviewer"})
 
 
-def build_bundle(before, after, report, packets):
+def build_bundle(before, after, report, packets, *, binding_pair=None):
     """Return (manifest, public packets) using decoded snapshots and primary IDs.
 
     ``report`` is the existing compare result, or None to compute it here. It is
     computed once and a supplied report must match, even when HEADs are equal.
+    Optional ``binding_pair`` contains both decoded #1924 evidence tuples;
+    #1918 adds reasons without changing the existing material/packet protocol.
     ``packets`` must come from review_exchange.packets over public current data.
     Accepted packets keep their complete format; personal note records never
     substitute for packets. Packets carrying note fields are isolated whole.
@@ -40,6 +42,13 @@ def build_bundle(before, after, report, packets):
     if report is not None and report != compared:
         raise ValueError("report does not match the supplied snapshots")
     report = compared
+    if binding_pair is not None:
+        # Optional integration: the original comparison is still checked above.
+        # The binding comparator, not caller-supplied affected IDs, supplies the
+        # additional reasons. No question keys or review states are changed.
+        import review_binding_followup
+        report = review_binding_followup.combine(
+            compared, review_binding_followup.compare_bindings((before, after), binding_pair))
     affected = report["affected"]
     current_packets = {}
     for packet in packets:
@@ -114,12 +123,19 @@ def build_bundle(before, after, report, packets):
         queue=queue, excluded=excluded, evidence=evidence, declaration_evidence=declarations,
         coverage={key: deepcopy(report[key]) for key in
                   ("compared_declarations", "uncompiled_sides", "unlinked", "unresolved")})
+    if binding_pair is not None:
+        manifest["binding_comparison"] = deepcopy(report["binding_comparison"])
+        manifest["coverage"]["bindings"] = review_binding_followup.coverage(report)
+        for rid, change in affected.items():
+            evidence[rid]["bindings"] = deepcopy(change["bindings"])
+        for row in queue:
+            row["bindings"] = deepcopy(affected[row["id"]]["bindings"])
     return manifest, questions
 
 
-def build_queue(before, after, report, packets):
+def build_queue(before, after, report, packets, *, binding_pair=None):
     """Return the public queue list; stale packets are isolated per primary ID."""
-    manifest, _ = build_bundle(before, after, report, packets)
+    manifest, _ = build_bundle(before, after, report, packets, binding_pair=binding_pair)
     return manifest["queue"]
 
 

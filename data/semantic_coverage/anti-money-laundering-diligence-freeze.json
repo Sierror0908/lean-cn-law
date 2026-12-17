@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_039",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.trigger_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.service_boundary"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.missing_threshold"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.suspicion_blocks"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.independent_checks"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.attribution"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.separate_clocks"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.extension_at_minimum"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.approval_needed"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.headcount"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.one_document"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.inventory_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.inventory_edges"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.referral_not_receipt"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.separate_powers"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.outside_scope"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.deadline"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.release_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.early_notice"
+  }
+]

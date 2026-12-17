@@ -135,6 +135,7 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 ## 五、贡献者墙自动化治理与规模化基建
 
 1. **平等署名**
+   - 本项目为法学与形式化方法深度交叉的开源社区，许多法学研究者与实务复核者不提交代码，而是仅通过 Issue、GitHub Discussions 或评论贡献关键法学洞见与反例，因此采用**最宽松的跨学科平等署名标准**，尊重每一次公开参与，**不得按纯软件工程惯例剔除 Issue、Discussion 或评论参与者**（长期决策见 [`docs/decisions.md`](decisions.md)）。
    - [同步脚本](../scripts/sync_contributors.py)采集主干和全部 PR 提交中能识别的作者、共同作者与提交者，包括未合入 PR。Issue、PR、正式评审、提交评论、会话评论、逐行评论、Discussion 发帖、评论和回复都计入。公开 Project #1 的卡片创建者和草稿作者也计入。仅被指派不代表本人参与。
    - 每小时第 7 和第 37 分钟批量采集全部公开贡献，推送、评论和评审等活动留到下一批统一处理。同步使用已登录 GitHub 凭据，看板仅匿名读取公开数据。看板不可用时保留历史署名，下一轮重试。离线 `--check` 核对双语 README 与[贡献者数据](../site/assets/contributors.json)是否一致。
    - 站点页脚读取同一名单，过滤机器人和明确排除的账号，按用户名排序，每位展示一次。回归测试用 `python -m unittest discover -s scripts/tests -p test_sync_contributors.py`。

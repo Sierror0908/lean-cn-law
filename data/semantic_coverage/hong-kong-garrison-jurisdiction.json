@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_02_030",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art7_personnel_exempt_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art20_hksar_criminal_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art21_custody_handover_independent_of_hksar_forum"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art22_hksar_execution_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art23_on_duty_spc_with_hksar_law_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art24_hksar_court_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art25_certificate_valid_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art26_act_of_state_bars_hksar_court_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art27_comply_without_compulsory_execution"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art27_compulsory_execution_barred_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.HongKongGarrison.Jurisdiction.art27_compulsory_execution_not_barred_iff"
+  }
+]

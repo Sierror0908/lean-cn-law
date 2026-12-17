@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_05_024",
+    "article": "128",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.injury_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "129",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.fault_difference"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "130",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.transfer_and_substitution"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "131",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.packing_defence"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "132",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.delay_liability"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "133",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.passenger_contribution"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "134",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.tier_edges"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "134",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.excess_only"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "135",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.loss_clocks"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "135",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.cap_edges"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "137",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.declaration_edges"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "137",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.missing_interest"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "137",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.other_package"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "138",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.clause_only"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "140",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.cargo_not_listed"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "140",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.staff_recklessness"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "143",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.absent_expiry"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "143",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.two_year_end"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "143",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.filing_boundary"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "143",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CarrierLiability.adjustment_pending"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.appointing_and_guidance_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.committee_power_count_by_level"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.mental_illness_not_exercised_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.detained_suspension_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.return_to_constituency_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.non_custodial_gap_witness"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.employee_participation_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.valid_constituency_seats_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.proxy_cap_divergence"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.relocated_vote_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.nomination_1983_bounds"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.nomination_threshold_divergence"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.candidate_list_unaltered_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.detained_permission_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.detained_outside_scope_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.candidate_list_same_order_iff"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.candidate_order_divergence"
+  },
+  {
+    "law_id": "cn_02_008",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions",
+    "theorem": "CnLaw.Semantics.Constitutional.DirectElection.ordered_by_votes_desc_iff"
+  }
+]

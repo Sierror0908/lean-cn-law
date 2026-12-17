@@ -286,7 +286,9 @@ def collect_native_theorems(
 
 def judgment_replays() -> list[pathlib.Path]:
     directory = ROOT / "scripts" / "judgments"
-    return sorted((p for p in directory.glob("*.lean") if p.is_file()), key=lambda p: p.name)
+    # The property judgment replay lives outside the legacy scripts directory.
+    candidates = [*directory.glob("*.lean"), ROOT / "Tests/Judgments/PropertyOvercharge.lean"]
+    return sorted((p for p in candidates if p.is_file()), key=lambda p: p.name)
 
 
 def run_judgment_replays(replays: list[pathlib.Path]) -> None:

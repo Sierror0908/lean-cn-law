@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_02_046",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.criminalSanction_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.adminSanction_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.correctionRedetermination_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.generalRemedy_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.restorationDuty_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.propertyReturn_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.remunerationCompensation_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.correction_revocation_without_57_58_compensation"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.remedy_boundaries"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration",
+    "theorem": "CnLaw.Semantics.PublicOfficeRestoration.backPay_candidates_unverified_and_disagree"
+  }
+]

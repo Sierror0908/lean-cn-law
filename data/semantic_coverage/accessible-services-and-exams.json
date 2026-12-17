@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_06_029",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.baseline_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.traditional_lapse_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.digital_only"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.counter_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.window_instead"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.equipment_still_needed"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.legal_duty_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.older_participant"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.encouragement_alone"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.accommodation_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.school_only"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.listed_exam"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.public_first_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.order_outstanding"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.public_discipline_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.public_overdue"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.exam_first_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.exam_discipline_iff"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.overdue_not_refusal"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam",
+    "theorem": "CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.refusal_independent_of_time"
+  }
+]

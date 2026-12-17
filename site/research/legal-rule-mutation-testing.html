@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>法条中的关系写反了，为什么 Lean 证明仍可能通过？ — LEAN-CHINA-LAW</title>
+  <meta name="author" content="中国法律形式化开源社区（Lean CN Law）">
+  <meta name="description" content="Lean 只检查给定定义下的命题。首轮法律规则变异测试仅限两个模块副本中人为注入的三个样本。作者报告原证明检出 0/3，补充断言检出 3/3。由此无法推算全仓错误率。">
+  <link rel="canonical" href="https://lean-cn-law.com/research/legal-rule-mutation-testing.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://lean-cn-law.com/research/legal-rule-mutation-testing.html">
+  <link rel="alternate" hreflang="en" href="https://lean-cn-law.com/en/research/legal-rule-mutation-testing.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261213reader">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">门户</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="../public/index.html">公众报告</a>
+        <a href="../research/index.html" aria-current="page">研究报告</a>
+        <a href="../theorem-map/index.html">定理地图</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/dashboard.html">进度仪表盘</a>
+        <a href="../defects/index.html">复核中心</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a class="lang-switch" href="../en/research/legal-rule-mutation-testing.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+          <li><a href="#sec-1">证明可能漏掉什么？</a></li>
+          <li><a href="#sec-2">首轮究竟改了哪三处？</a></li>
+          <li><a href="#sec-3">如何复现？</a></li>
+          <li><a href="#sec-4">怎样报告不同的结果？</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>法条中的关系写反了，为什么 Lean 证明仍可能通过？</h1>
+        <p class="article-lead">Lean 只检查给定定义下的命题。首轮法律规则变异测试仅限两个模块副本中人为注入的三个样本。作者报告原证明检出 0/3，补充断言检出 3/3。由此无法推算全仓错误率。</p>
+        <div class="article-meta-line"><span><a href="../research/phase-3.html#legal-rule-mutation-testing">第三期研究报告中的摘要</a></span><span><a href="https://github.com/lean-cn-law/lean-cn-law/issues/2252">在 GitHub 参与讨论</a></span></div>
+      </header>
+      <section><h2 id="sec-1">证明可能漏掉什么？</h2>
+<p>以自治机关的职权为例。证明可以核对行使职权需要哪些依据，却没有核对条件满足后对应哪个动作。即使把行使自治权和贯彻执行法律、政策的动作标签互换，原命题仍可能成立。</p>
+<p>变异测试在隔离副本里故意改错一处，再看已有检查能否拒绝它。原样和语义等价的改写也要跑，才能看出新增检查是否误拒正确表达。</p>
+<h2 id="sec-2">首轮究竟改了哪三处？</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/2252#issuecomment-7736075726" target="_blank" rel="noopener">首轮实验记录</a>以<a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_175349a7be7e4765a8bbe77b6d161232.html" target="_blank" rel="noopener">《宪法》2018 年修正文本</a>第 1 条第 1 款和第 115 条为对照。表中的行号指向临时加入断言后的副本。每行只计一次人为注入。</p>
+<div class="table-scroll"><table><thead><tr><th>样本</th><th>保留原文，只改模型</th><th>原证明</th><th>补充断言首次拒绝处</th></tr></thead><tbody><tr><td>A · WrongSubject</td><td>把领导关系修饰的国家换成另一个组织</td><td>通过</td><td>第 232 行，修饰对象不符</td></tr><tr><td>A · WrongCoordinate</td><td>把并列右项的基础属性换成另一项性质</td><td>通过</td><td>第 234 行，并列右项不符</td></tr><tr><td>B · WrongAction</td><td>互换行使自治权和当地执行的动作</td><td>通过</td><td>第 138 行，分支动作不符</td></tr></tbody></table></div>
+<p>例如，下面的临时断言明确要求前两支对应行使职权，第三支对应贯彻执行。交换后两支动作就会失败。三个失败都是对注入错误的检出，不能据此认定原模型有三处错误。</p>
+<pre><code>example : functionActions.expected .ordinaryLocalPowers = [.exerciseAuthority] ∧
+    functionActions.expected .statutoryAutonomy = [.exerciseAuthority] ∧
+    functionActions.expected .localImplementation = [.implement] := by decide</code></pre>
+<h2 id="sec-3">如何复现？</h2>
+<ol><li>在可信仓库中取得两个固定提交。对照 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/591eae8afd59029d085d9ee37f1c4b4937f2f6ff/CnLaw/Semantics/Constitution/GeneralPrinciples/StateOrgans.lean#L195-L225" target="_blank" rel="noopener">A · StateOrgans.lean</a> 和 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/a83ddadbe5418735a3fd7fd201bff6bd0ce4d3e6/CnLaw/Semantics/Constitution/StateInstitutions/LocalOrgans/AutonomousPowers.lean#L45-L54" target="_blank" rel="noopener">B · AutonomousPowers.lean</a>，不要把后续版本的结果计入这三个样本。</li><li>从<a href="https://github.com/lean-cn-law/lean-cn-law/issues/2252#issuecomment-7736077034" target="_blank" rel="noopener">脚本与诊断日志</a>的 A/B 部分核对并保存 <code>prep.py</code> 和 <code>run.py</code> 到同一空目录。从仓库根目录用脚本的绝对路径运行下列命令，把 <code>&lt;scripts&gt;</code> 换成脚本所在目录，<code>&lt;Lean-bin&gt;</code> 换成 Lean 4.36.0 的可执行文件目录。原脚本使用 Python 3.12 和 Windows。在 macOS 或 Linux 上移除脚本中 <code>lake.exe</code> 和 <code>lean.exe</code> 的扩展名。</li><li>逐个读日志。原样、等价改写及未加断言的错误改写都应通过。只有三个 <code>Wrong…Guard</code> 文件应在上表的断言处失败。构建失败或导入错误不能算作检出。</li></ol>
+<pre><code>git fetch origin 591eae8afd59029d085d9ee37f1c4b4937f2f6ff a83ddadbe5418735a3fd7fd201bff6bd0ce4d3e6
+python -B -X utf8 &quot;&lt;scripts&gt;/prep.py&quot;
+python -B -X utf8 &quot;&lt;scripts&gt;/run.py&quot; &quot;&lt;Lean-bin&gt;&quot; A B</code></pre>
+<h2 id="sec-4">怎样报告不同的结果？</h2>
+<p>请在<a href="https://github.com/lean-cn-law/lean-cn-law/issues/2252" target="_blank" rel="noopener">法律规则变异测试讨论</a>附上提交号、Lean 版本、改动、首条拒绝错误的断言和可复查输出。保留正确样本的结果。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/2000" target="_blank" rel="noopener">LeanLawBench</a>仍在讨论评测设计，这三例是公开的开发样本。</p>
+<ul><li><strong>法源核对（2026-12-16）</strong>　限于 2018 年 3 月 11 日修正的上述两条。版本变更后按<a href="https://github.com/lean-cn-law/lean-cn-law/issues/2147" target="_blank" rel="noopener">依赖追踪讨论</a>分开复查引文、预期关系与相关证明。</li><li><strong>证明核验</strong>　2026-12-15 作者报告首轮结果。2026-12-16 用 Lean 4.36.0 在 macOS 隔离副本中重放，三处拒绝位置与日志一致。</li><li><strong>人工复核（2026-12-16）</strong>　断言与法条的对应关系及复现说明仍待法学和 Lean 贡献者独立核对。</li></ul></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
+        <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+        </div>
+        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a><a href="../public/index.html">公众报告</a><a href="../research/index.html">研究报告</a><a href="../docs/dashboard.html">进度仪表盘</a><a href="../defects/index.html">复核中心</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a><a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a><a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261210a"></script>
+</body>
+</html>

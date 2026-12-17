@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_029",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.school_requirements"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.training_requirements"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.approval_routes"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.filing_cannot_replace_approval"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.program_needs_own_approval"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.exceptional_conditions"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.agreement_shortfall"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.dedicated_routes"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.any_barrier"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.outside_employer"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.unrelated_test"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.intermediary_test"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.range_withheld"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.fine_formula"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.fine_edges"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.payroll_both"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.open_purposes"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.share_unknown"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.share_test"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise",
+    "theorem": "CnLaw.Semantics.VocationalEducation.SchoolEnterprise.share_edges"
+  }
+]

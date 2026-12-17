@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_05_035",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.shareholder_threshold"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.filing_cannot_replace_approval"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.decision_limits"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.written_refusal"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.overdue_or_urgent"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.conflicting_correction"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.danger_alone"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.release_after_acceptance"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.prospective_crisis"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.open_revocation"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.personal_limits"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.service_without_restraints"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.account_scope"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.provincial_query"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.city_boundary"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.cooperation_requires_both"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.team_requirements"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.unknown_team"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.notice_disagreement"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.BankingSupervision.Intervention",
+    "theorem": "CnLaw.Semantics.BankingSupervision.Intervention.outside_investigation"
+  }
+]

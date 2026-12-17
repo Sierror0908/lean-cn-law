@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_04_076",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.distinct_clocks"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.supervised_year"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.apprenticeship"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.recommendations"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.qualification_before_practice"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.grant_clock"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.first_application_diverges"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.main_institution"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.punishment_alone"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.each_exception"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.unresolved_extension"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.separate_formalities"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.shared_anniversary"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.authorized_assessment"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.five_years"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.specialty_and_filing"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.Physicians.Practice",
+    "theorem": "CnLaw.Semantics.Physicians.Practice.assistant_unresolved"
+  }
+]

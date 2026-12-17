@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from theorem_map_articles import (  # noqa: E402
     ManifestError,
     load_coverage_records,
+    load_coverage_snapshot,
     load_skeleton,
     load_validated_manifest,
 )
@@ -38,6 +39,12 @@ AXIOM_AUDIT_REL = "CnLaw/AxiomAudit.lean"
 MAPPING_DIR = "docs/mapping"
 
 CNLAW = re.compile(r"CnLaw(?:\.[A-Za-z0-9_]+)+")
+MODULE_LABEL = r"(?:命名空间|定理前缀|定理位于|模块|\bModule\b|\bNamespace\b)"
+MODULE_HEADING = re.compile(MODULE_LABEL + r"[\s*：:]*$", re.I)
+SCOPE_LEAD = re.compile(MODULE_LABEL + r"[\s*]*(?:均?为)?\s*[:：]?\s*[`*]*$", re.I)
+ROW_SCOPE_LEAD = re.compile(r"(?:[|·]|补登记|\)\s*的)\s*[:：]?\s*[`*]*$")
+SCOPE_LIST_SEP = re.compile(r"[\s`*、,，;；/与和]+")
+TABLE_SCOPE = re.compile(r"(" + CNLAW.pattern + r")\.\*")
 BT = re.compile(r"`([A-Za-z_][A-Za-z0-9_'.]*)`")
 LEANLINK = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)\.lean")
 SEP = re.compile(r"^[\s、,，;；/|·与和]*$")
@@ -258,6 +265,23 @@ def parse_mapping_docs(
             if ns_of(name_of[index]).startswith(NS_PREFIXES)
         ]
 
+    def declared_scopes(line: str, *, row: bool = False, pending: bool = False) -> tuple[str, ...]:
+        # Only declarations and their comma-separated continuations set scope.
+        # A prose reference or a fully qualified theorem does not redirect other names.
+        scopes: list[str] = []
+        previous_end = None
+        for match in CNLAW.finditer(line):
+            prefix = line[:match.start()]
+            if match[0] not in by_name and (
+                SCOPE_LEAD.search(prefix)
+                or (pending and not prefix.strip(" -*\t`"))
+                or (row and ROW_SCOPE_LEAD.search(prefix))
+                or (previous_end is not None and SCOPE_LIST_SEP.fullmatch(prefix[previous_end:]))
+            ):
+                scopes.append(match[0])
+                previous_end = match.end()
+        return tuple(dict.fromkeys(scopes))
+
     entries: dict[int, dict[str, str]] = {}
     docs_scanned = 0
     mapping_root = Path(root) / MAPPING_DIR
@@ -269,40 +293,42 @@ def parse_mapping_docs(
         docs_scanned += 1
         text = path.read_text(encoding="utf-8")
         lines = text.splitlines()
-        namespaces: list[str] = []
-        modules: list[str] = []
+        declared: list[str] = []
+        pending = False
         for line in lines:
-            if any(key in line for key in ("命名空间", "定理前缀", "定理位于", "模块")):
-                tokens = CNLAW.findall(line)
-                if any(key in line for key in ("命名空间", "定理前缀", "定理位于")):
-                    namespaces.extend(tokens)
-            if line.startswith("模块") or line.startswith("Module"):
-                modules.extend(CNLAW.findall(line))
-        namespaces = list(dict.fromkeys(namespaces))
-        modules = list(dict.fromkeys(modules))
-        stems = list(dict.fromkeys(LEANLINK.findall(text)))
-        scopes: set[int] = set()
-        for namespace in namespaces + modules:
-            scopes.update(
-                index for index, name in enumerate(name_of) if name.startswith(namespace + ".")
-            )
-        for stem in stems:
-            scopes.update(stem_scope(stem))
+            if not line.strip():
+                continue
+            # Table rows have their own scope. A module or namespace heading
+            # can be followed by a blank line and the name on its own line.
+            if not line.startswith("|"):
+                declared.extend(declared_scopes(line, pending=pending))
+            pending = not line.startswith("|") and bool(MODULE_HEADING.search(line))
+        doc_scope = tuple(dict.fromkeys(declared))
+        linked: set[int] = set()
+        if not doc_scope:
+            for stem in set(LEANLINK.findall(text)):
+                linked.update(stem_scope(stem))
 
-        def resolve(token: str) -> str | None:
+        def resolve(token: str, row_scope: tuple[str, ...]) -> str | None:
             if token in ("none", "true", "false", "some"):
                 return None
-            if token.startswith("CnLaw.") and token in by_name:
-                return token
-            for namespace in namespaces + modules:
-                if namespace + "." + token in by_name:
-                    return namespace + "." + token
-            tries = [x for x in scopes if name_of[x].split(".")[-1] == token]
-            if len(tries) == 1:
-                return name_of[tries[0]]
-            if len(short_to[token]) == 1:
-                return name_of[short_to[token][0]]
-            return None
+            if token.startswith("CnLaw."):
+                return token if token in by_name else None
+            # Resolve in the most specific declared scope only. Missing and
+            # ambiguous names must not borrow a description from another law.
+            scope = row_scope or doc_scope
+            if scope:
+                exact = [prefix + "." + token for prefix in scope if prefix + "." + token in by_name]
+                if exact:
+                    return exact[0] if len(exact) == 1 else None
+                prefixes = tuple(prefix + "." for prefix in scope)
+                matches = [name_of[i] for i in short_to.get(token, ()) if name_of[i].startswith(prefixes)]
+            else:
+                candidates = short_to.get(token, ())
+                matches = [name_of[i] for i in candidates if i in linked]
+                if not matches and len(candidates) == 1:
+                    return name_of[candidates[0]]
+            return matches[0] if len(matches) == 1 else None
 
         line_index = 0
         while line_index < len(lines):
@@ -312,10 +338,16 @@ def parse_mapping_docs(
                 and line_index + 1 < len(lines)
                 and TABLE_SEP.match(lines[line_index + 1])
             ):
+                table_scope = tuple(dict.fromkeys(TABLE_SCOPE.findall(line)))
                 row_index = line_index + 2
+                trailing_row_ns: tuple[str, ...] = ()
                 while row_index < len(lines) and lines[row_index].startswith("|"):
                     row = lines[row_index]
                     row_index += 1
+                    explicit_row_ns = declared_scopes(row, row=True)
+                    if explicit_row_ns:
+                        trailing_row_ns = explicit_row_ns if "下同" in row else ()
+                    row_ns = explicit_row_ns or trailing_row_ns or table_scope
                     cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
                     pure: list[tuple[int, list[str]]] = []
                     colon: list[tuple[int, str, str]] = []
@@ -336,7 +368,7 @@ def parse_mapping_docs(
                         for cell_index, tokens in pure:
                             used.add(cell_index)
                             for token in tokens:
-                                resolved = resolve(token)
+                                resolved = resolve(token, row_ns)
                                 if resolved:
                                     candidates.append((cell_index, token, resolved))
                         for cell_index, cell in enumerate(cells):
@@ -345,7 +377,7 @@ def parse_mapping_docs(
                     elif colon:
                         for cell_index, token, rest in colon:
                             used.add(cell_index)
-                            resolved = resolve(token)
+                            resolved = resolve(token, row_ns)
                             if resolved:
                                 candidates.append((cell_index, token, resolved))
                                 desc_by_cell[cell_index] = rest
@@ -527,10 +559,32 @@ def build_theorem_map(root: Path = ROOT) -> tuple[list[tuple[Path, str]], dict[s
     root = Path(root)
     try:
         manifest = load_validated_manifest(root)
-        records = load_coverage_records(root)
+        records = load_coverage_snapshot(root)
+        live_records = load_coverage_records(root)
     except ManifestError as exc:
         raise TheoremMapError(str(exc)) from exc
     _validate_coverage(records)
+    _validate_coverage(live_records)
+    live_by_triple = {
+        (record["law_id"], record["article"], record["theorem"]): record["module"]
+        for record in live_records
+    }
+    missing_live = sorted(
+        (record["law_id"], record["article"], record["theorem"])
+        for record in records
+        if (record["law_id"], record["article"], record["theorem"]) not in live_by_triple
+    )
+    if missing_live:
+        raise TheoremMapError(f"snapshot coverage records absent from live coverage: {missing_live[:3]}")
+    mismatched_modules = sorted(
+        record["theorem"]
+        for record in records
+        if live_by_triple[(record["law_id"], record["article"], record["theorem"])] != record["module"]
+    )
+    if mismatched_modules:
+        raise TheoremMapError(
+            f"snapshot coverage module disagrees with live coverage: {mismatched_modules[:3]}"
+        )
     skeleton, statutes, dept_order = _validate_skeleton(root)
     dept_by_label = {d["department_zh"]: d for d in skeleton["departments"]}
     atlas = load_atlas(root)
@@ -542,29 +596,21 @@ def build_theorem_map(root: Path = ROOT) -> tuple[list[tuple[Path, str]], dict[s
 
     audit_names = load_axiom_audit_names(root)
     audited_names = {node[4] for node in nodes if node[3] == 0}
-    if audit_names != audited_names:
+    # AxiomAudit grows on every merged PR via sync-status; every audited node
+    # placed in the atlas snapshot must still be present in AxiomAudit.lean.
+    if not audited_names <= audit_names:
         missing_audit = sorted(audited_names - audit_names)[:3]
-        extra_audit = sorted(audit_names - audited_names)[:3]
         raise TheoremMapError(
-            "atlas audited nodes do not equal AxiomAudit #print axioms names "
-            f"(missing in audit={missing_audit}, extra in audit={extra_audit})"
+            "atlas audited nodes missing from AxiomAudit #print axioms names "
+            f"(missing in audit={missing_audit})"
         )
 
     coverage_keys = {(record["law_id"], record["article"]) for record in records}
     manifest_keys = {(entry["law_id"], entry["article"]) for entry in manifest["articles"]}
-    if not manifest_keys <= coverage_keys:
-        extra = sorted(manifest_keys - coverage_keys)[:3]
-        raise TheoremMapError(f"manifest articles absent from coverage: {extra}")
-    # Render only what the manifest snapshot embeds and the atlas layout can place;
-    # coverage keeps growing between manifest/atlas rebuilds.
-    records = [
-        record for record in records
-        if (record["law_id"], record["article"]) in manifest_keys
-        and record["theorem"] in by_name
-    ]
-    if manifest["totals"]["theorems"] > len(records):
-        raise TheoremMapError("manifest totals.theorems exceeds renderable coverage records")
-    coverage_keys = manifest_keys
+    if manifest_keys != coverage_keys:
+        raise TheoremMapError("manifest article keys do not equal snapshot coverage article keys")
+    if manifest["totals"]["theorems"] != len(records):
+        raise TheoremMapError("manifest totals.theorems disagrees with snapshot coverage records")
     missing_laws = sorted({record["law_id"] for record in records} - set(statutes))
     if missing_laws:
         raise TheoremMapError(f"coverage law ids absent from skeleton: {missing_laws[:3]}")

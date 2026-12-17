@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_07_025",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.art23_permitted_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.art41p2_duty_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.art52_prohibited_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.art54_triggered_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.art54_entity_fine_bounds"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.art55_fine_triggered_iff"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.art56p1_entity_fine_bounds"
+  },
+  {
+    "law_id": "cn_07_025",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl.art61p9_iff"
+  }
+]

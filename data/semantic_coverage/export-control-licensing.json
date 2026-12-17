@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_059",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.list_steps"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.temporary_notice"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.listed_blocks_temporary"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.period_limit"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.extension_limit"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.unknown_term"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.targeted_power"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.direct_routes"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.outside_iff"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.trade_separation"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.removal_iff"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.no_automatic_removal"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.customs_grounds"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.refusal_window"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.personnel_window"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.missing_clock"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.unresolved_roles"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.comparison_domain"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.ExportControl.Licensing",
+    "theorem": "CnLaw.Semantics.ExportControl.Licensing.life_scope_diverges"
+  }
+]

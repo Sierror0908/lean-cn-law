@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_02_036",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.basicUsageRequired_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.concurrentRequired_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.dialectPermitted_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.variantPermitted_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.art29Disposition_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.art30Sanction_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.art30Sanction_defers"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.art30Sanction_negated_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.art31Warning_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.art31PublicSecurity_iff"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.art29_30_concurrence_disagreement"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.both_readings_current"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.no_unique_art30_conclusion"
+  },
+  {
+    "law_id": "cn_02_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability",
+    "theorem": "CnLaw.Semantics.CommonLanguage.art29_30_independent_refusals"
+  }
+]

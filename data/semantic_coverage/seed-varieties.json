@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_05_031",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.national_only"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.incomplete_filing"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.annual_boundary"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.domestic_extension"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.foreign_limits"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.deemed_boundary"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.grant_conditions"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.spread_blocks"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.free_use_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.residual_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.written_mandate"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.production_exemption_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.subtotal_missing"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.annotation_loss"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.fee_divergence"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.statutory_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.statutory_boundary"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.no_band"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.exclusive_routes"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Varieties",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Varieties.band_edges"
+  }
+]

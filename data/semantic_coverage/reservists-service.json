@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_078",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.deprivation_iff"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.separate_grounds"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.dual_approval"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.location_switch"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.approved_absence"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.absence_disagreement"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.receipt_controls"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.listed_measures"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.open_scope"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.single_grade_short"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.four_year_routes"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.term_edges"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.unverified_service"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.age_edges"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.unidentified"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.officer_difference"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.early_ceiling"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.release_matters"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.Reservists.Service",
+    "theorem": "CnLaw.Semantics.Reservists.Service.unknown_years"
+  }
+]

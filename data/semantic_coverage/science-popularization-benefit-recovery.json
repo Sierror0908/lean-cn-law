@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_06_017",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.Science.BenefitRecovery",
+    "theorem": "CnLaw.Semantics.ScienceBenefitRecovery.preferenceSupport_iff"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.Science.BenefitRecovery",
+    "theorem": "CnLaw.Semantics.ScienceBenefitRecovery.violation55_iff"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.Science.BenefitRecovery",
+    "theorem": "CnLaw.Semantics.ScienceBenefitRecovery.response55_spec"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.Science.BenefitRecovery",
+    "theorem": "CnLaw.Semantics.ScienceBenefitRecovery.response55_ban_iff"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.Science.BenefitRecovery",
+    "theorem": "CnLaw.Semantics.ScienceBenefitRecovery.literal_order_without_cash_goods"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.Science.BenefitRecovery",
+    "theorem": "CnLaw.Semantics.ScienceBenefitRecovery.severity_only_affects_ban"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.Science.BenefitRecovery",
+    "theorem": "CnLaw.Semantics.ScienceBenefitRecovery.recoveryCandidates_disagree_and_pending"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.Science.BenefitRecovery",
+    "theorem": "CnLaw.Semantics.ScienceBenefitRecovery.award57_spec"
+  }
+]

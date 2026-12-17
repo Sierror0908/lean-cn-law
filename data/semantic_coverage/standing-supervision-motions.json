@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_02_039",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.question_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.special_right"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.repeat_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.request_only"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.reply_forms"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.inquiry_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.referral_paths"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.fifth_edges"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.admission_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.interest_bars"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.report_path"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.removal_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.later_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.defence_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.ballot_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.StandingSupervision.Motions",
+    "theorem": "CnLaw.Semantics.StandingSupervision.different_bases"
+  }
+]

@@ -38,7 +38,8 @@ class PracticePortalTests(unittest.TestCase):
         records = {"key": {"id": "other:key"}, "valid": {"id": "audit:valid"}}
         with (tempfile.TemporaryDirectory() as tmp,
               patch("build_defect_ledger.build_ledger", return_value=ledger),
-              patch.object(build_review, "collect", return_value={"pilot": []}),
+              patch.object(build_review, "collect", return_value={
+                  "pilot": [], "groups": [[] for _ in build_review.GROUP_NAMES]}),
               patch.object(portal, "read_verdicts", return_value=records)):
             build_review.build(destination=Path(tmp))
             for lang in ("", "en"):

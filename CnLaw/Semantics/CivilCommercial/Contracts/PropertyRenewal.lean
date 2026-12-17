@@ -718,6 +718,19 @@ example :
       { zeroDayEndpoint with noticePhase := .after } = .no := by
   decide
 
+/-- 合成回归：通知在届满前，另约期间和外部给定的提前日数均为零。
+只核对模型分支，不从时相推算日数，也不认定约定有效。 -/
+theorem art947_before_zero_lead :
+    refusalNoticeAlternative { zeroDayEndpoint with noticePhase := .before } = .yes := by
+  decide
+
+-- 显式构造应与上面的记录更新等价，且严格读法在该输入也肯定。
+example :
+    let c : RefusalCase := ⟨.yes, .before, .yes, .yes, .before, some 0, .agreed 0⟩
+    c = { zeroDayEndpoint with noticePhase := .before } ∧
+      refusalDuty c = .yes ∧ refusalNoticeCore c = .yes ∧ refusalNotice c = .yes := by
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
 /-- 一致的零日约定下两种读法的边界对照：届满前提前一日、恰逢届满、届满后倒置一日。 -/
 example :
     refusalNotice { zeroDayEndpoint with noticePhase := .before, noticeLeadDays := some 1 } = .yes ∧

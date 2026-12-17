@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_06_007",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.consent_and_priority"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.unclassified_care"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.dual_report"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.minor_notice"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.employer_measures"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.lodging_checks"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.application_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.listed_ground"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.other_ground"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.months_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.adjacent_months"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.unknown_month"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.bar_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.exceptions"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.inquiry_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.Social.WomenRightsProtection.Safeguards.disclosure_without_inquiry"
+  }
+]

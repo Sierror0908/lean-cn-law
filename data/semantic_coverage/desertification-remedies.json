@@ -1,0 +1,242 @@
+[
+  {
+    "law_id": "cn_07_012",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art15_breach_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art16_allowed_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art16_violation_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art17_prohibited_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art20_reclamation_violation_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art20_return_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art21_breach_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art22_vegetation_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art22_resettlement_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art22_construction_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art37_diversion_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art37_audit_duty_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art38_stop_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art38_confiscation_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art38_criminal_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art39_basis_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art39_order_treatment_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art39_recovery_authorization_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art40_basis_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art40_fine_range_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art40_fine_endpoints"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art40_zero_area_boundary"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art42_violation_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art42_stop_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art42_compensation_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_ground1_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_ground2_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_ground3_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_ground4_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_ground5_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_any_ground_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_admin_sanction_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_express_scope"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_private_construction_literal_gap"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art43_candidates_unverified_and_disagree"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art44_admin_sanction_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art44_criminal_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art44_express_scope"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art44_private_noncrime_literal_gap"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.Desertification.Remedies",
+    "theorem": "CnLaw.Semantics.Desertification.art44_candidates_unverified_and_disagree"
+  }
+]

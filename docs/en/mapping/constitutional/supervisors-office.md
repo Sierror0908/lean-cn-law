@@ -1,0 +1,21 @@
+## Supervisory officers’ qualifications, incompatible posts and removal
+
+[Supervisors Law of the PRC](https://jjw.bjmtg.gov.cn/jjw/c101692/202603/496ccfc1032c40b58db32f2b5e358717.shtml) · cn_02_049 · adopted 2021-08-20 · effective 2022-01-01. The [official list as of 2026-08-28](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records the 2021 text. On 2026-12-17 the passages used here matched the fixed mirror.
+
+Module `CnLaw.Semantics.Constitutional.Supervisors.Office` · namespace `CnLaw.Semantics.Supervisors.Office`
+
+| Provision (items for 21 and 24) | Facts and limits | Proofs |
+| --- | --- | --- |
+| 12(1–2) | All seven conditions in paragraph 1 must hold. A bachelor’s level education meets the threshold. Pre-existing personnel below it must undergo both training and assessment. Completing both leaves the educational fact unchanged. Appointment remains a separate question. | `requirements`, `training_pending`, `training_does_not_supply_degree` |
+| 13 | Any of six grounds bars appointment. The specified minor-offence non-prosecution or exemption suffices without a criminal penalty. If a spouse has not moved abroad, all children moving abroad alone is insufficient. The children test applies only in the absence of a spouse. | `family_switch`, `minor_crime_bar` |
+| 24(1–4) | Spouses, lineal blood relatives, collateral blood relatives within three generations and close relatives by marriage must hold posts concurrently for the bar to apply. Only collateral kin use the count. Generations 2 and 3 qualify, 4 does not. One director, deputy director or member suffices on the same commission. Both must hold listed posts on vertically adjacent commissions. A shared department or the same stationed, dispatched or other supervisory body independently meets the post condition. | `generation_limit`, `missing_generation`, `mixed_posts`, `unknown_post`, `agency_collateral` |
+| 21(4–5) | Resignation or a legal requirement to dismiss suffices for removal. Transfer or expulsion must result from misconduct or illegality under item 5. A transfer alone is insufficient. | `disciplinary_removal` |
+| 34 | Check a personal written request and competent approval, then procedural removal after approval. Denial of approval together with reported removal after approval leaves both checks unresolved. | `resignation_order`, `contradictory_sequence` |
+| 53 | Suspicion, formal initiation of at least one listed proceeding and unsuitability to continue are jointly required. Check authority and procedure separately for implementation. Suspension can be required while neither item 4 nor item 5 of Article 21 applies. | `suspension_trigger`, `suspension_process`, `suspension_without_removal` |
+| 54(2) | Suspected serious duty-related illegality, suspected duty-related crime or a major case-handling error opens the inquiry. An error alone suffices to reach this stage. Leadership and direct responsibility each need separate evidence. | `handling_error`, `responsibility_required` |
+
+Unverified facts remain unresolved where decisive. With no children, supply an unresolved finding for “all children moved abroad”. Reporting a relocated spouse while denying any spouse is inconsistent. Generation counts come from external review, counting oneself as 1. Values below 2 or a reported count with denied collateral kinship require review. A missing count alone cannot establish the relationship. Close affinity and responsibility also require external findings. The officer-specific procedures return unresolved for an unconfirmed or excluded subject (`unverified_officer`).
+
+Article 12 sets no minimum service years. Article 27 concerns grading. Articles 53 and 54 do not enumerate investigation outcomes. No rules are imported from the Judges Law or Procurators Law. The model determines neither sanctions nor a legislative defect.
+
+Article 49 remains in `CnLaw.Semantics.Constitutional.PublicOffice.Restrictions`. The existing model takes the three-year window as input. The guardian or close-relative exceptions in paragraphs 2 and 3 concern representation and defence, leaving the occupation test in paragraph 1 separate. No new deadline calculation or registration.

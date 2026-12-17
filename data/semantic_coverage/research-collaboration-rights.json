@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_04_028",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.service_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.unverified_resources"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.support_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.change_blocks_support"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.obstruction_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.lead_without_authorship"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.transfer_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.agreement_no_immunity"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.silence_does_not_waive_duty"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.contract_priority"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.allocation_split"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.consent_missing_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.implementation_without_consent"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.uncertain_contract"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.secrecy_agreement_pending"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.prohibition_iff"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.implementation_not_release"
+  },
+  {
+    "law_id": "cn_04_028",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.ResearchCollaboration.ResultRights",
+    "theorem": "CnLaw.Semantics.ResearchCollaboration.ResultRights.pending_holder_requirement"
+  }
+]
