@@ -500,6 +500,45 @@ def _worktree_dirtiness(
             issues.append(f"{rel} (untracked file in working tree)")
         else:
             issues.append(f"{rel} (working tree status {status.strip()!r})")
+
+    # `git status` honours index flags (`--assume-unchanged` / `--skip-worktree`),
+    # so hidden working-tree edits on tracked dependencies must be detected separately.
+    flagged = subprocess.check_output(["git", "ls-files", "-v", "-z"], cwd=root)
+    for entry in flagged.split(b"\x00"):
+        if not entry or len(entry) < 3:
+            continue
+        tag = chr(entry[0])
+        if tag.islower() or tag == "S":
+            rel = entry[2:].decode("utf-8", errors="replace")
+            issues.append(f"{rel} (git index flag {tag!r})")
+
+    # Ignored untracked `.lean` files under library roots (or top-level) can still
+    # participate in a Lake build and shadow or pollute a reused working tree.
+    ignored_lean = subprocess.check_output(
+        [
+            "git",
+            "ls-files",
+            "--others",
+            "--ignored",
+            "--exclude-standard",
+            "-z",
+            "--",
+            "CnLaw",
+            "CnLawNational",
+            "CnLawNormVerify",
+            ":(top)*.lean",
+        ],
+        cwd=root,
+    )
+    for entry in ignored_lean.split(b"\x00"):
+        if not entry:
+            continue
+        rel = entry.decode("utf-8", errors="replace")
+        if not rel.endswith(".lean") or rel.startswith(".lake/"):
+            continue
+        if (root / rel).resolve() in ignored:
+            continue
+        issues.append(f"{rel} (ignored untracked Lean file in working tree)")
     return issues
 
 
@@ -527,8 +566,10 @@ def isolated_commit_workspace(
     """Yield an execution root guaranteed to match `snapshot.commit_sha` hermetically.
 
     Reuses `root` only when `HEAD == snapshot.commit_sha` and the working tree has zero
-    modifications or extraneous untracked files; otherwise materializes a fresh checkout
-    of `snapshot.commit_sha` via `git archive` with isolated build cache and import paths.
+    modifications, index-flagged entries (`--assume-unchanged` / `--skip-worktree`),
+    ignored `.lean` sources under library roots, or extraneous untracked files;
+    otherwise materializes a fresh checkout of `snapshot.commit_sha` via `git archive`
+    with isolated build cache and import paths.
     """
     issues = _worktree_dirtiness(snapshot.commit_sha, root=root, ignore_paths=ignore_paths)
     if not issues:
@@ -1288,7 +1329,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--audit-independent",
         action="store_true",
-        help="Build independent-layer modules (including Pairing) and kernel-audit all public theorems",
+        help="Build independent-layer modules (including Pairing) and kernel-audit all public theorems via #print axioms whitelist",
     )
     parser.add_argument(
         "--layer",
@@ -1310,7 +1351,16 @@ def main(argv: list[str] | None = None) -> int:
     baseline.add_argument("--base", help="Base Git ref for trigger path detection")
     baseline.add_argument("--no-base", action="store_true", help="Mark explicit E2E triggers as unevaluated")
     parser.add_argument("--write-evidence", type=Path, help="Write structured JSON evidence record to this path")
-    parser.add_argument("--verify-evidence", type=Path, help="Verify a JSON evidence record against --ref")
+    parser.add_argument(
+        "--verify-evidence",
+        type=Path,
+        help=(
+            "Verify a JSON evidence record against --ref: checks commit/tree/blob/path/layer/counts/statuses "
+            "and rebuilds targets to recompute the expected theorem inventory; does NOT re-run #print axioms "
+            "unless --audit-independent is also passed, nor explicit E2E tests unless "
+            "--run-triggered/--run-all-explicit is also passed"
+        ),
+    )
     args = parser.parse_args(argv)
     if args.write_evidence and not args.audit_independent:
         parser.error("--write-evidence requires --audit-independent")

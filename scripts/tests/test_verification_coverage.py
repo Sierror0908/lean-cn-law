@@ -253,6 +253,100 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Missing built targets:.*CnLawNormVerify\.Pairing"):
             verify_coverage.verify_evidence_record(mutated, plan, expected_theorems)
 
+    def test_evidence_rejects_removed_zero_theorem_build_target_and_lake_targets_include_it(self) -> None:
+        from unittest.mock import patch
+
+        plan, expected_theorems, evidence = self._baseline_plan_and_evidence()
+        # Confirm CnLawNormVerify.NationalTool contributes zero public theorems in baseline.
+        self.assertNotIn("CnLawNormVerify.NationalTool", expected_theorems.values())
+        mutated = copy.deepcopy(evidence)
+        del mutated["built_targets"]["CnLawNormVerify.NationalTool"]
+        with self.assertRaisesRegex(
+            RuntimeError, r"Missing built targets: \['CnLawNormVerify\.NationalTool'\]"
+        ):
+            verify_coverage.verify_evidence_record(mutated, plan, expected_theorems)
+
+        # Also assert Lake receives the zero-theorem module in both all and national builds.
+        recorded_cmds: list[list[str]] = []
+
+        def fake_run_lake(args: list[str], cwd: Path) -> str:
+            recorded_cmds.append(list(args))
+            return ""
+
+        with patch.object(verify_coverage, "_run_lake", side_effect=fake_run_lake):
+            verify_coverage.build_independent_targets(plan, self.root, layer="all", exec_root=self.root)
+            verify_coverage.build_independent_targets(plan, self.root, layer="national", exec_root=self.root)
+        self.assertIn("CnLawNormVerify.NationalTool", recorded_cmds[0])
+        self.assertEqual(recorded_cmds[1], ["build", "CnLawNormVerify.NationalTool"])
+
+    def test_evidence_from_commit_a_rejected_when_replayed_on_dep_only_commit_b(self) -> None:
+        _, expected_theorems, evidence_a = self._baseline_plan_and_evidence()
+        # Commit B modifies ONLY a dependency (`CnLaw/Kernel/Sample.lean`); audited independent
+        # module blobs and expected theorem map stay identical.
+        dep = self.root / "CnLaw/Kernel/Sample.lean"
+        dep.write_text("theorem sample : True := True.intro\n-- dep changed\n", encoding="utf-8", newline="\n")
+        _git(self.root, "add", "CnLaw/Kernel/Sample.lean")
+        _git(self.root, "commit", "-qm", "commit B: dependency-only change")
+        plan_b = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
+        self.assertEqual(
+            plan_b.independent_blobs["CnLawNormVerify.Pairing"],
+            evidence_a["built_targets"]["CnLawNormVerify.Pairing"]["blob_sha"],
+        )
+        with self.assertRaisesRegex(
+            RuntimeError, r"Stale evidence commit_sha[\s\S]*Stale evidence tree_oid"
+        ):
+            verify_coverage.verify_evidence_record(evidence_a, plan_b, expected_theorems)
+
+    def test_worktree_dirtiness_and_isolation_detect_index_flags_and_ignored_lean(self) -> None:
+        # 1) --assume-unchanged and --skip-worktree hide dirty tracked files from `git status`.
+        for flag in ("--assume-unchanged", "--skip-worktree"):
+            with self.subTest(flag=flag):
+                tmp = tempfile.TemporaryDirectory()
+                self.addCleanup(tmp.cleanup)
+                repo = Path(tmp.name)
+                _init_mini_repo(repo)
+                snap = verify_coverage.git_tree_snapshot("HEAD", repo)
+                sample = repo / "CnLaw/Kernel/Sample.lean"
+                sample.write_text("theorem sample : False := sorry\n", encoding="utf-8", newline="\n")
+                _git(repo, "update-index", flag, "CnLaw/Kernel/Sample.lean")
+                # Confirm `git status` alone is blind to the index-flagged edit.
+                self.assertEqual(_git(repo, "status", "--porcelain=v1", "--untracked-files=all"), "")
+                dirtiness = verify_coverage._worktree_dirtiness(snap.commit_sha, repo)
+                self.assertTrue(
+                    any("CnLaw/Kernel/Sample.lean" in item and "git index flag" in item for item in dirtiness),
+                    f"Expected index-flag dirtiness for {flag}, got {dirtiness!r}",
+                )
+                with self.assertRaisesRegex(RuntimeError, r"Working tree diverges[\s\S]*git index flag"):
+                    verify_coverage.assert_worktree_matches_commit_cleanly(snap.commit_sha, repo)
+                with verify_coverage.isolated_commit_workspace(snap, repo) as work:
+                    self.assertNotEqual(work.resolve(), repo.resolve())
+                    self.assertEqual(
+                        (work / "CnLaw/Kernel/Sample.lean").read_text(encoding="utf-8"),
+                        "theorem sample : True := True.intro\n",
+                    )
+
+        # 2) Ignored untracked `.lean` under library roots must also trigger archive isolation.
+        tmp_ign = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp_ign.cleanup)
+        repo_ign = Path(tmp_ign.name)
+        _init_mini_repo(repo_ign)
+        (repo_ign / ".gitignore").write_text("CnLaw/IgnoredLocal.lean\n", encoding="utf-8", newline="\n")
+        _git(repo_ign, "add", ".gitignore")
+        _git(repo_ign, "commit", "-qm", "add gitignore")
+        snap_ign = verify_coverage.git_tree_snapshot("HEAD", repo_ign)
+        (repo_ign / "CnLaw/IgnoredLocal.lean").write_text(
+            "theorem ignored_bad : False := sorry\n", encoding="utf-8", newline="\n"
+        )
+        self.assertEqual(_git(repo_ign, "status", "--porcelain=v1", "--untracked-files=all"), "")
+        dirtiness_ign = verify_coverage._worktree_dirtiness(snap_ign.commit_sha, repo_ign)
+        self.assertTrue(
+            any("CnLaw/IgnoredLocal.lean" in item and "ignored untracked Lean" in item for item in dirtiness_ign),
+            f"Expected ignored-lean dirtiness, got {dirtiness_ign!r}",
+        )
+        with verify_coverage.isolated_commit_workspace(snap_ign, repo_ign) as work:
+            self.assertNotEqual(work.resolve(), repo_ign.resolve())
+            self.assertFalse((work / "CnLaw/IgnoredLocal.lean").exists())
+
     def test_evidence_rejects_omitted_audited_theorem(self) -> None:
         plan, expected_theorems, evidence = self._baseline_plan_and_evidence()
         mutated = copy.deepcopy(evidence)
@@ -1545,6 +1639,7 @@ end TransitiveProbe
             )
             _git(repo, "add", "CnLaw/Support.lean")
             _git(repo, "commit", "-qm", "commit B: fixed support dep")
+            commit_b = _git(repo, "rev-parse", "HEAD").strip()
 
             ev_b = tmp_path / "ev_b.json"
             ev_a = tmp_path / "ev_a.json"
@@ -1585,6 +1680,23 @@ end TransitiveProbe
                         "--ref", "HEAD", "--layer", "core", "--audit-independent", "--write-evidence", str(ev_dirty),
                     ])
                 self.assertFalse(ev_dirty.exists())
+
+                # 4) Commit C changes ONLY CnLaw/Support.lean (valid, Pairing.lean blob & theorems unchanged):
+                # replaying commit B's valid evidence against commit C MUST fail as stale.
+                _git(repo, "checkout", "-q", "-f", commit_b)
+                (repo / "CnLaw/Support.lean").write_text(
+                    "def support : Bool := true\n-- comment-only dep change in commit C\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+                _git(repo, "add", "CnLaw/Support.lean")
+                _git(repo, "commit", "-qm", "commit C: valid dep-only change")
+                with self.assertRaisesRegex(
+                    RuntimeError, r"Stale evidence commit_sha[\s\S]*Stale evidence tree_oid"
+                ):
+                    verify_coverage.main([
+                        "--ref", "HEAD", "--layer", "core", "--verify-evidence", str(ev_b),
+                    ])
 
 
 if __name__ == "__main__":
