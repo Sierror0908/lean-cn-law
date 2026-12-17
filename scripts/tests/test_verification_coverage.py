@@ -419,6 +419,7 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         self.assertEqual(plan.explicit_e2e_tests[entry]["blob_sha"], plan.snapshot.blobs[entry])
         for path in (
             entry, "scripts/review_followup.py", "scripts/review_followup_worker.py",
+            "scripts/review_inbox.py",
             "scripts/tests/test_review_followup.py", "scripts/review_bindings.py",
             "scripts/review_declarations.py", "CnLawNormVerify/ReviewDeclarations.lean",
             "scripts/sync_registry.py", "lean-toolchain", "lakefile.toml", "lake-manifest.json",

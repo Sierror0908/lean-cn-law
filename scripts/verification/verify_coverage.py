@@ -160,6 +160,7 @@ EXPLICIT_E2E_TESTS: dict[str, dict[str, object]] = {
             "scripts/review_followup.py",
             "scripts/review_followup_worker.py",
             "scripts/review_impact.py",
+            "scripts/review_inbox.py",
             "scripts/review_ledger.py",
             "scripts/review_queue.py",
             "scripts/semantic_coverage.py",
