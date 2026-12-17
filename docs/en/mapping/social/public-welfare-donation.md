@@ -1,0 +1,23 @@
+## Who may accept a public welfare donation and how is its use supervised?
+
+The [PRC Law on Donations for Public Welfare Undertakings](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3510220.html) (`cn_06_014`) was adopted on 1999-06-28 and took effect on 1999-09-01. See the [NPC list of laws in force, page 23](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=23). On 2026-12-17 the quoted passages on Hengqin’s government website were checked via the web tool and matched the pinned mirror.
+
+Module `CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse`, namespace `CnLaw.Semantics.PublicWelfareDonation`. Each assessment concerns one donation. Facts may be established, negated or unresolved. Failure of one condition does not establish immunity.
+
+| Provision | Facts, outcomes and limits | Theorems |
+| --- | --- | --- |
+| 4 | Check willingness and gratuitousness together, either form of forced allocation, and profit under cover of donation separately. Giving without payment alone is insufficient. | `clean_iff` |
+| 10.1 | Either a public welfare social organization or a nonprofit public welfare institution qualifies. Verify full status under paragraphs 2 and 3 externally, independently of the name. | `ordinary_iff` |
+| 11.1 | Governments and their departments at or above county level may accept during a natural disaster or at an overseas donor’s request designating that body. Overseas status alone is insufficient. Below county level or with unknown or inconsistent identity or rank, only the event is assessed and authority remains unresolved. | `event_iff`, `county_boundary`, `uncertain_body` |
+| 11.2 | For onward transfer check Article 10 status. For distribution or running a public welfare undertaking check the donor’s wishes. Neither route may benefit the receiving authority itself. | `no_self_benefit` |
+| 12.2 | The donor must transfer to the recipient on the agreed terms. For a deadline allowing early performance, subtract the deadline from the transfer time in agreed units. −1 and 0 are timely, +1 is late. No delivery and no offset means incomplete performance under an applicable agreement. Delivery without an offset or an offset without delivery leaves performance unresolved. | `performance_iff`, `deadline`, `missing_or_inconsistent` |
+| 14 | A project donor may be credited. Sole donation or primary funding allows a name proposal. Check government approval at or above county level separately. Primary funding is externally assessed. | `approved_iff`, `inscription_only` |
+| 15.1 | The recipient must complete entry formalities for overseas donations. Controlled goods also require a licence application. The customs document check requires a valid licence and does not predict release. | `permit_iff`, `entry_without_license_duty` |
+| 21 | A donor’s inquiry about use or management triggers a truthful reply duty. Missing evidence about the reply leaves failure unresolved. | `reply_failure_iff` |
+| 28 | An unauthorized change of nature or use without permission triggers correction and warning by the relevant department at or above county level. After refusal, the government at or above that level must consult the donor before assigning management to an Article 10 recipient with the same or a similar purpose. Conflicting findings of permission and unauthorized change leave both stages unresolved. | `correction_iff`, `transfer_iff`, `consultation_matters` |
+
+For receipts and changes of agreed use under Articles 16 and 18 see `CnLaw.Semantics.Social.CareAndAccess.Donations`. Under Article 28, prior permission and consultation after refusal are separate facts. The appropriate comparator for the candidate’s purpose needs case review. The model takes the comparison result as input.
+
+For delivery claims, hardship, complaints and changes of use under [Charity Law Articles 41, 42 and 56](https://mzt.fj.gov.cn/mgj/flfg/202409/t20240906_6513071.htm) see the [charitable donation agreement analysis](charity-donation-agreement.md). Article 21 inquiry rights alone do not establish a complaint route. [Civil Code Articles 658, 660 and 666](https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm) separately address notarized gifts, legally irrevocable gifts for public welfare or moral obligations, and severe financial deterioration seriously affecting business or family life. Article 12 performance does not decide revocation at will, a delivery claim or relief from further performance.
+
+Only the issues in the table are modeled. Independent machine comparison against the text and legal review remain pending. No legislative defect is asserted.

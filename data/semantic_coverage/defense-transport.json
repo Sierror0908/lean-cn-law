@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_061",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.facility_disposal_authorized_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.transport_fee_compliant_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.control_zone_occupation_authorized_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.reserve_mobilization_tier_matched_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.reserve_disposal_approved_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.art55_fine_band_positive_gain_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.art55_zero_illegal_gain_no_fine"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.defense_transport_regime_law_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.defense_transport_regime_cmc_carveout"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.defense_transport_regime_outside_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.defense_transport_regime_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_061",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseTransport.info_facility_law_applies_iff"
+  }
+]

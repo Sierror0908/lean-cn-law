@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_05_029",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.division_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.one_recipient"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.designation_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.supplier_alone"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.qualification_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.joint_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.lower_limit"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.no_upgrade"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.two_firms_boundary"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.pass_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.award_and_pass_differ"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.subcontract_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.approval_limits"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.independent_bars"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.shared_scope"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.Construction.JointContracting",
+    "theorem": "CnLaw.Semantics.Economic.Construction.JointContracting.separate_scopes"
+  }
+]

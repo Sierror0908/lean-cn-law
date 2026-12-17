@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_05_047",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.assignment_shortfall"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.signatures_cannot_replace_assignment"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.report_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.seal_alone_insufficient"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.statutory_team_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.ordinary_team_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.statutory_implies_ordinary"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.one_specialist"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.one_appraiser_signature"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.methods_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.sole_is_not_waiver"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.no_review"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.sole_and_review"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.archive_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.archive_uncertain_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.archive_endpoints"
+  }
+]

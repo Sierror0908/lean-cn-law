@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_02_054",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art7_competence_established_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art57_prompt_established_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art58_gov_report_established_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art57_art59p2_feedback_gap"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art60_no_circulate_criticism_tier"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art61_triggers_both_measures_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art62_requires_adverse_impact"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art63_candidate_membership_iff"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.art64_armed_forces_dual_basis"
+  },
+  {
+    "law_id": "cn_02_054",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.LegalPublicity.edition_in_force_on_or_after_effective_day"
+  }
+]

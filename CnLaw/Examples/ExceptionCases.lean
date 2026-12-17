@@ -86,4 +86,75 @@ theorem corrected_pair_consistent (f : DisasterFacts) : orderCheck pairedEarlier
   simp [orderCheck, conflict_iff, earlierRules, Rule.active, pairedEarlier] at h
   exact art1121_literal_never_mutual_predecease f.first f.second ⟨h.1.2, h.2.2⟩
 
+/--
+**制度反例（《民法典》第1121条第2款 + 第1127条 + 第1152条：“离异父子同亡导致前夫遗产流向前妻”）**：
+假定父母已离异、均未再婚、无有效遗嘱或遗赠扶养协议（第1123条）、无丧失或放弃继承权情形（第1124—1125条），
+父亲与未婚无子女的儿子在同一事件中死亡且难以确定死亡先后顺序：
+- 情形 A（父亲无其他继承人，儿子有生母即前妻）：推定父亲先死，儿子继承 100% 后依第1152条由前妻转继承；
+- 情形 B（父亲仅有第二顺位亲兄弟姐妹）：虽触发“都有其他继承人、辈份不同长辈先死”，
+  但因儿子作为第一顺位优先继承并直接排除第二顺位，父亲 100% 遗产依然经儿子转继承归前妻；
+- 情形 C（父亲仍有一位第一顺位父母即祖父/祖母）：前妻仍通过儿子转继承分走父亲遗产的 1/2。
+-/
+theorem art1121_divorced_father_son_estate_to_ex_wife :
+    let fatherNoHeir : DisasterPerson :=
+      { id := "父亲(无其他继承人)", hasOtherHeirs := false, generation := 1 }
+    let fatherWithSiblings : DisasterPerson :=
+      { id := "父亲(仅有亲兄弟姐妹)", hasOtherHeirs := true, generation := 1 }
+    let fatherWithParent : DisasterPerson :=
+      { id := "父亲(仍有祖父)", hasOtherHeirs := true, generation := 1 }
+    let son : DisasterPerson :=
+      { id := "儿子(生母为前妻)", hasOtherHeirs := true, generation := 2 }
+    let fatherCaseNoHeir : FamilyCase :=
+      { spouseId := none
+        children := [.mk "儿子" true []]
+        livingParentIds := []
+        widowedInLawIds := []
+        hasFetus := false
+        siblings := []
+        grandparentIds := [] }
+    let fatherCaseWithSiblings : FamilyCase :=
+      { spouseId := none
+        children := [.mk "儿子" true []]
+        livingParentIds := []
+        widowedInLawIds := []
+        hasFetus := false
+        siblings := [{ personId := "父亲亲弟", aliveAndEligible := true, nephewNieceIds := [] }]
+        grandparentIds := [] }
+    let fatherCaseWithParent : FamilyCase :=
+      { spouseId := none
+        children := [.mk "儿子" true []]
+        livingParentIds := ["祖父"]
+        widowedInLawIds := []
+        hasFetus := false
+        siblings := []
+        grandparentIds := [] }
+    let sonCase : FamilyCase :=
+      { spouseId := none
+        children := []
+        livingParentIds := ["前妻(儿子生母)"]
+        widowedInLawIds := []
+        hasFetus := false
+        siblings := []
+        grandparentIds := [] }
+    let outNoHeir := statutoryDistribute fatherCaseNoHeir
+    let outSib := statutoryDistribute fatherCaseWithSiblings
+    let outPar := statutoryDistribute fatherCaseWithParent
+    let outSon := statutoryDistribute sonCase
+    resolveDeathOrderLiteral fatherNoHeir son = some .firstDiesEarlier ∧
+    resolveDeathOrderLiteral fatherWithSiblings son = some .firstDiesEarlier ∧
+    resolveDeathOrderLiteral fatherWithParent son = some .firstDiesEarlier ∧
+    outNoHeir.secondOrderShares = [] ∧
+    outSib.secondOrderShares = [] ∧
+    outPar.secondOrderShares = [] ∧
+    outSon.secondOrderShares = [] ∧
+    (outNoHeir.firstOrderShares.map (fun (k, s) => (k, Frac.eqv s Frac.one))) = [("儿子", true)] ∧
+    (outSib.firstOrderShares.map (fun (k, s) => (k, Frac.eqv s Frac.one))) = [("儿子", true)] ∧
+    (outPar.firstOrderShares.map (fun (k, s) => (k, Frac.eqv s ⟨1, 2, by omega⟩))) = [("祖父", true), ("儿子", true)] ∧
+    (outSon.firstOrderShares.map (fun (k, s) => (k, Frac.eqv s Frac.one))) = [("前妻(儿子生母)", true)] := by
+  refine ⟨by decide, by decide, by decide, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [statutoryDistribute, directBranchPersons, countEffective, fetusSlot,
+      distributeLinealList, distributeLinealListWeights,
+      distributeLinealWeights, LinealDescendant.hasEffectiveLeaf,
+      fetusReserveShare, Frac.eqv, Frac.one, Frac.divNat, Frac.mul]
+
 end CnLaw.Semantics.ExceptionCases

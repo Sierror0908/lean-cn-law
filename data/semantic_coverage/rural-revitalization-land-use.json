@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_05_060",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.construction_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.other_farm_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.targets_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.area_edges"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.housing_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.control_without_illegality_evidence"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.merger_difference"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.merger_scope"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.merger_notice"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.settlement_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.settlement_scope"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.residual_rights"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.increase_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.invalid_share"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.share_edges"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.parcel_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.LandUse",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.LandUse.registration_needed"
+  }
+]

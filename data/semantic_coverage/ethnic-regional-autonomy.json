@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_02_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.initial_steps"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.need_no_waiver"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.consultation_missing"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.inconsistent_procedure"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.recess_requirements"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.recess_matters"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.standing_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.chief_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.wrong_office"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.deputy_only"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.both_staffs"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.department_unassessed"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.government_not_congress"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.regional_requires_national"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.lower_approval"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.two_filings"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.municipal_separation"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs",
+    "theorem": "CnLaw.Semantics.EthnicRegionalAutonomy.Organs.filing_lists_differ"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_012",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.profit_bar_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.profit_scope"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.malformed_profit_tally"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.permission_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.uncertain_clause"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.competition_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.trade_terms_independent"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.pledge_terms_independent"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.mixed_terms"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.timely_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.transfer_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.transfer_days"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.missing_vs_no_notice"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.incomplete_register"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms.notice_cannot_cure"
+  }
+]

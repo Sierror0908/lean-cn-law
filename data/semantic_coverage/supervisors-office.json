@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_02_049",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.requirements"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.training_pending"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.training_does_not_supply_degree"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.family_switch"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.minor_crime_bar"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.generation_limit"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.missing_generation"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.mixed_posts"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.unknown_post"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.agency_collateral"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.disciplinary_removal"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.resignation_order"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.contradictory_sequence"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.suspension_trigger"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.suspension_process"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.suspension_without_removal"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.handling_error"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.Supervisors.Office",
+    "theorem": "CnLaw.Semantics.Supervisors.Office.responsibility_required"
+  }
+]

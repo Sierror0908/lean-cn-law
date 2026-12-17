@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_06_012",
+    "article": "2",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.elder_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.nursing_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.equal_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.age_edges"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "2",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.age_unknown"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.before_eighty"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.nonrelative_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.kinship_matters"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.routes"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.prior_unknown"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.filing_separate"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.registration_before_filing"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.agreement_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.inconsistent_document"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.placement_iff"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.either_event"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.outside_actor"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.breach_suffices"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.single_injury"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices",
+    "theorem": "CnLaw.Semantics.Social.ElderCare.GuardianshipAndServices.other_interest"
+  }
+]

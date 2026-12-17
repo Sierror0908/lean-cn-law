@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_02_015",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.state_exception"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.assembly_only"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.filing_cutoff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.shift_requires_power"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.notice_cutoff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.unknown_anchor"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.shifted_notice_split"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.service_cutoff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.urgent_split"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.route_notice"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.review_windows"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.application_split"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.after_event"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.cancellation_steps"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.approval_exception"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.radius_validity"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.inner_split"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.outer_edge"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.time_window"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Assembly.Permits",
+    "theorem": "CnLaw.Semantics.Assembly.Permits.time_exception"
+  }
+]

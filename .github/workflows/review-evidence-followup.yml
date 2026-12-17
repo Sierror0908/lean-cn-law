@@ -1,0 +1,267 @@
+name: Review evidence follow-up (advisory)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      before:
+        description: Trusted reviewed before commit (full 40-character SHA)
+        required: true
+        type: string
+      after:
+        description: Trusted reviewed after commit (full 40-character SHA)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+# Different push intervals never share a group. GitHub may replace a pending
+# duplicate, but that duplicate covers exactly the same before/after interval.
+concurrency:
+  group: review-followup-${{ github.event.before || inputs.before }}-${{ github.event.after || inputs.after }}
+  cancel-in-progress: false
+
+jobs:
+  follow-up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    continue-on-error: true
+    steps:
+      - name: Prepare an incomplete fallback before checkout
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "review-followup-fallback"
+          root.mkdir()
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+          source = event if os.environ["GITHUB_EVENT_NAME"] == "push" else event.get("inputs", {})
+          endpoints = {side: value if isinstance(value, str) and re.fullmatch(r"[0-9a-f]{40}", value) else None
+                       for side in ("before", "after") for value in [source.get(side)]}
+          (root / "report.json").write_text(json.dumps({
+              **endpoints,
+              "status": "incomplete", "reason": "workflow_setup_or_execution_failed",
+              "purpose": "human_follow_up", "comparison_completed": False
+          }, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+          (root / "cost.json").write_text('{"measurement":"not_available"}\n', encoding="utf-8", newline="\n")
+          (root / "summary.md").write_text(
+              "# 复查建议：未完成 / Incomplete\n\n"
+              "工作流未取得完整比较结果。请查看步骤状态后按原始 before/after 重放；"
+              "此状态不表示未发现变化。\n", encoding="utf-8", newline="\n")
+          PY
+
+      - name: Checkout the workflow revision
+        id: checkout
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Fetch exact endpoints when absent
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+          source = event if os.environ["GITHUB_EVENT_NAME"] == "push" else event.get("inputs", {})
+          for name in ("before", "after"):
+              sha = source.get(name, "")
+              if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha) or sha == "0" * 40:
+                  continue  # The planner records invalid/missing endpoints as incomplete.
+              if subprocess.run(["git", "cat-file", "-e", sha + "^{commit}"],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+                  subprocess.run(["git", "fetch", "--no-tags", "origin", sha],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+          PY
+
+      # Planning reads both endpoint protocols/toolchain pins from Git blobs;
+      # no endpoint Python, registry, Lake or Lean code runs before it passes.
+      - name: Preflight both endpoints and plan the full push interval
+        id: plan
+        continue-on-error: true
+        run: |
+          python3 scripts/review_followup.py plan --repo . \
+            --event-name "$GITHUB_EVENT_NAME" --event-file "$GITHUB_EVENT_PATH" \
+            --output "$RUNNER_TEMP/review-followup-plan.json"
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          plan = json.loads((Path(os.environ["RUNNER_TEMP"]) / "review-followup-plan.json").read_text(encoding="utf-8"))
+          key = plan.get("artifact_key", "")
+          if not re.fullmatch(r"[0-9a-f]{32}", key):
+              raise ValueError("Invalid artifact key")
+          runner_pin = Path("lean-toolchain").read_text(encoding="utf-8").strip()
+          cache_compatible = plan.get("status") == "ready" and all(
+              plan["preflight"][side]["toolchain"] == runner_pin for side in ("before", "after"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("artifact_key=" + key + "\n")
+              out.write("needs_lean=" + str(plan.get("needs_lean") is True).lower() + "\n")
+              out.write("toolchain_cache_compatible=" + str(cache_compatible).lower() + "\n")
+          PY
+
+      - name: Reuse an existing complete public artifact
+        id: duplicate
+        if: steps.plan.outputs.artifact_key != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_KEY: ${{ steps.plan.outputs.artifact_key }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          repo = os.environ["GITHUB_REPOSITORY"]
+          name = "review-followup-" + os.environ["ARTIFACT_KEY"]
+          duplicate, url = "false", ""
+          try:
+              response = subprocess.run(["gh", "api", "--paginate", "--slurp", "--method", "GET",
+                  f"repos/{repo}/actions/artifacts?name={name}&per_page=100"],
+                  check=True, capture_output=True, text=True, timeout=120)
+              for page in json.loads(response.stdout):
+                  for artifact in page["artifacts"]:
+                      if artifact["name"] != name or artifact["expired"] or not artifact["size_in_bytes"]:
+                          continue
+                      run_id = int(artifact["workflow_run"]["id"])
+                      run_response = subprocess.run(["gh", "api", "--method", "GET",
+                          f"repos/{repo}/actions/runs/{run_id}"],
+                          check=True, capture_output=True, text=True, timeout=60)
+                      run = json.loads(run_response.stdout)
+                      source = run.get("head_repository")
+                      if (run.get("path") != ".github/workflows/review-evidence-followup.yml"
+                              or run.get("event") not in ("push", "workflow_dispatch")
+                              or run.get("head_branch") != "main"
+                              or not isinstance(source, dict) or source.get("full_name") != repo):
+                          continue
+                      if run_id != int(os.environ["GITHUB_RUN_ID"]) and run.get("conclusion") != "success":
+                          continue
+                      duplicate = "true"
+                      url = f"https://github.com/{repo}/actions/runs/{run_id}/artifacts/{int(artifact['id'])}"
+                      break
+                  if duplicate == "true":
+                      break
+          except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+              # Do not publish a second complete artifact when deduplication was unverifiable.
+              duplicate = "unknown"
+              fallback = Path(os.environ["RUNNER_TEMP"]) / "review-followup-fallback"
+              failed = json.loads((fallback / "report.json").read_text(encoding="utf-8"))
+              failed["reason"] = "artifact_lookup_failed"
+              (fallback / "report.json").write_text(json.dumps(failed, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+              (fallback / "summary.md").write_text(
+                  "# 复查建议：未完成 / Incomplete\n\n无法核实既有产物；本次未重复发布完整题包。"
+                  "请按原区间重放，不能据此认定没有变化。\n", encoding="utf-8", newline="\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("duplicate=" + duplicate + "\n")
+          if duplicate == "true":
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write("## 复用已完成的同区间材料\n\n[下载既有公开产物](" + url + ")。"
+                                "本次没有再次构建、发布或改写复核状态。\n")
+          PY
+
+      # Only consume the exact cache already produced by ci.yml. No cache save,
+      # prefix fallback, .lake, .olean or endpoint build products are shared.
+      - name: Restore the compatible pinned Lean toolchain
+        id: toolchain-cache
+        if: steps.plan.outputs.needs_lean == 'true' && steps.duplicate.outputs.duplicate == 'false' && steps.plan.outputs.toolchain_cache_compatible == 'true'
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.elan
+          key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
+
+      - name: Install the matching pinned Lean toolchain
+        id: toolchain
+        if: steps.plan.outputs.needs_lean == 'true' && steps.duplicate.outputs.duplicate == 'false'
+        continue-on-error: true
+        env:
+          TOOLCHAIN_CACHE_HIT: ${{ steps.toolchain-cache.outputs.cache-hit || 'false' }}
+          TOOLCHAIN_CACHE_OUTCOME: ${{ steps.toolchain-cache.outcome }}
+        run: |
+          toolchain=$(python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          plan = json.loads((Path(os.environ["RUNNER_TEMP"]) / "review-followup-plan.json").read_text(encoding="utf-8"))
+          pins = [subprocess.check_output(["git", "show", plan[side] + ":lean-toolchain"], text=True).strip()
+                  for side in ("before", "after")]
+          if pins[0] == pins[1] and re.fullmatch(r"leanprover/lean4:v[0-9]+\.[0-9]+\.[0-9]+", pins[0]):
+              print(pins[0])
+          PY
+          )
+          if [ -z "$toolchain" ]; then
+            exit 0
+          fi
+          setup_started=$SECONDS
+          set +e
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+            setup_status=$?
+          else
+            setup_status=0
+          fi
+          if [ "$setup_status" -eq 0 ]; then
+            "$HOME/.elan/bin/elan" toolchain install "$toolchain"
+            setup_status=$?
+          fi
+          printf '{"elapsed_seconds":%s,"exit_code":%s,"cache_hit":%s,"cache_restore":"%s","measurement":"install_after_cache_restore"}\n' \
+            "$((SECONDS - setup_started))" "$setup_status" "$TOOLCHAIN_CACHE_HIT" "$TOOLCHAIN_CACHE_OUTCOME" > "$RUNNER_TEMP/review-followup-setup-cost.json"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          exit "$setup_status"
+
+      - name: Compare isolated endpoints and prepare public materials
+        id: compare
+        if: always() && steps.checkout.outcome == 'success' && steps.duplicate.outputs.duplicate != 'true' && steps.duplicate.outputs.duplicate != 'unknown'
+        continue-on-error: true
+        run: |
+          python3 scripts/review_followup.py run --repo . \
+            --plan "$RUNNER_TEMP/review-followup-plan.json" \
+            --output "$RUNNER_TEMP/review-followup-public" --timeout 1200
+
+      - name: Select complete or incomplete output and summarize
+        id: publish
+        if: always() && steps.duplicate.outputs.duplicate != 'true'
+        env:
+          ARTIFACT_KEY: ${{ steps.plan.outputs.artifact_key }}
+          COMPARE_OUTCOME: ${{ steps.compare.outcome }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          from pathlib import Path
+          temp = Path(os.environ["RUNNER_TEMP"])
+          output = temp / "review-followup-public"
+          key = os.environ.get("ARTIFACT_KEY", "")
+          complete = False
+          try:
+              if os.environ.get("COMPARE_OUTCOME") not in {"success", "failure"}:
+                  raise ValueError("Comparison did not run")
+              sys.path.insert(0, str(Path("scripts").resolve()))
+              from review_followup import prepare_publication
+              complete = prepare_publication(output, temp / "review-followup-setup-cost.json",
+                                             key, os.environ.get("COMPARE_OUTCOME"))
+          except (ImportError, OSError, ValueError, RuntimeError, TypeError, KeyError):
+              # Checkout, an interrupted writer, or offline verification may have failed.
+              # Never upload a partial success report under a reusable name.
+              output = temp / "review-followup-fallback"
+          name = ("review-followup-" + key if complete else
+                  "review-followup-incomplete-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("name=" + name + "\npath=" + str(output) + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write((output / "summary.md").read_text(encoding="utf-8"))
+          PY
+
+      - name: Upload public replay evidence
+        if: always() && steps.publish.outputs.path != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.publish.outputs.name }}
+          path: ${{ steps.publish.outputs.path }}
+          if-no-files-found: error
+          retention-days: 30
+          overwrite: false

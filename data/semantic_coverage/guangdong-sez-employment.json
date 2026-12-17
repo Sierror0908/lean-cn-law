@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.foreign_post_iff"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.channel_iff"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.hiring_iff"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.referral_resolves"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.missing_contract"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.dismissal_iff"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.procedure_pending"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.resignation_iff"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.distinct_exit_tests"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.all_matters_iff"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.joint_review_iff"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.identity_pending"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.subsidies_pivotal"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.protection_iff"
+  },
+  {
+    "law_id": "cn_05_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Economic.GuangdongSEZ.Employment",
+    "theorem": "CnLaw.Semantics.GuangdongSEZ.Employment.post_does_not_settle_protection"
+  }
+]

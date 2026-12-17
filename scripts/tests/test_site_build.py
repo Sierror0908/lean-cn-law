@@ -1,17 +1,21 @@
 """Offline regressions for documentation builds and the deployed Pages tree."""
 
 from contextlib import redirect_stderr, redirect_stdout
+from datetime import date, timedelta
 from fnmatch import fnmatchcase
+import html
 import io
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -24,6 +28,9 @@ from generation import site_output
 
 
 class BuildTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.object(build_site, "RESEARCH_TOPICS", {}))
+
     def test_docs_only_and_check_never_refresh_deployment_bundles(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -138,6 +145,7 @@ class BuildTests(unittest.TestCase):
     def test_standalone_review_build_writes_version_last_and_only_for_live_pages(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
+            patch("build_cross_review.render_outputs", return_value=()),
             patch("build_defect_ledger.build_ledger", return_value={"items": []}),
             patch.object(practice_portal, "read_verdicts", return_value={}),
             patch.object(build_review, "collect", side_effect=lambda _, **kwargs: {}),
@@ -163,6 +171,7 @@ class BuildTests(unittest.TestCase):
         for source in (
             "scripts/build_site.py", "scripts/generation/site_output.py", "scripts/build_review.py",
             "scripts/generation/__init__.py", "scripts/practice_portal.py", practice_portal.REPORT,
+            "scripts/build_cross_review.py", "scripts/cross_review.py", "scripts/review_exchange.py",
             "scripts/numeric_rule_trace.py", "scripts/build_national_skeleton.py",
             "scripts/dated_references.py", "scripts/norm_batch.py", "scripts/norm_sources.py",
             "scripts/build_skeleton.py", "scripts/citation_index.py", "scripts/civil_structure.py",
@@ -175,6 +184,8 @@ class BuildTests(unittest.TestCase):
             "data/semantic_coverage/example.json", "corpus/manifest.json", "CnLaw/Kernel/Basic.lean",
             "CnLaw.lean", "Main.lean", "CnLawNational/S/Index.lean", "docs/review/links/example.jsonl",
             "site/assets/review.js", "results/unified_defects_ledger.json",
+            "docs/research/legacy-acceptance-60-days.md", "docs/en/research/legal-rule-mutation-testing.md",
+            "site/sitemap.xml", "site/robots.txt",
             "scripts/theorem_map_articles.py", "scripts/theorem_map_build.py",
             "data/theorem_map_article_texts.json",
             "data/theorem_map_coverage_snapshot.json",
@@ -194,6 +205,84 @@ class BuildTests(unittest.TestCase):
         order = ["configure-pages", "scripts/build_site.py --check-links", "upload-pages-artifact",
                  "sleep 3", "deploy-pages"]
         self.assertEqual(sorted(order, key=workflow.index), order)
+
+
+class ResearchTopicTests(unittest.TestCase):
+    def test_static_articles_match_report_and_link_both_ways(self):
+        site = ROOT / "site"
+        sitemap = ET.fromstring(build_site.render_sitemap())
+        urls = [node.text for node in sitemap.findall("{*}url/{*}loc")]
+        self.assertIn("Sitemap: https://lean-cn-law.com/sitemap.xml", (site / "robots.txt").read_text())
+        titles = set()
+        for lang, prefix in (("zh", ""), ("en", "en/")):
+            report = build_site.render_phase3_research(lang)
+            index = (site / prefix / "research/index.html").read_text(encoding="utf-8")
+            for topic in build_site.research_topics(lang):
+                with self.subTest(lang=lang, path=topic.path):
+                    page = build_site.render_topic_page(topic, lang)
+                    title = html.escape(topic.title)
+                    abstract = html.escape(topic.summary)
+                    url = f"https://lean-cn-law.com/{prefix}{topic.path}"
+                    self.assertEqual(urls.count(url), 1)
+                    self.assertEqual(re.findall(r'<link rel="canonical" href="([^"]+)"', page), [url])
+                    self.assertIn(f"<title>{title} — LEAN-CHINA-LAW</title>", page)
+                    self.assertNotIn(title, titles)
+                    titles.add(title)
+                    for code, base in (("zh-CN", ""), ("en", "en/")):
+                        self.assertIn(f'hreflang="{code}" href="https://lean-cn-law.com/{base}{topic.path}"', page)
+                    switch = ("../en/" if lang == "zh" else "../../") + topic.path
+                    self.assertIn(f'class="lang-switch" href="{switch}"', page)
+                    index_href = posixpath.relpath(topic.path, "research")
+                    self.assertIn(f'href="{index_href}"', index)
+                    self.assertIn(f'id="{topic.anchor}"><a href="../{topic.path}">{title}</a>', report)
+                    self.assertIn(f'href="../research/phase-3.html#{topic.anchor}"', page)
+                    self.assertIn(f'<p>{abstract} <a href="{topic.issue_url}"', report)
+                    self.assertIn(f'name="description" content="{abstract}"', page)
+                    article = page.split('<article class="article-body">')[1].split("</article>")[0]
+                    for fragment in (f"<h1>{title}</h1>", f'class="article-lead">{abstract}</p>',
+                                     "<table>", "<pre><code>", topic.issue_url, "/issues/2147", "2026-12-16"):
+                        self.assertIn(fragment, article)
+                    self.assertNotIn("<script", article)
+        self.assertEqual(len(titles), 4)
+
+    def test_legacy_deadlines_and_unsettled_status(self):
+        death = date(2026, 1, 10)
+        notice = death + timedelta(days=75)
+        declaration = notice + timedelta(days=1)
+        for lang, qualifiers in (("zh", ("假设", "待复核", "征求意见稿")),
+                                 ("en", ("hypothetical", "legal review", "draft"))):
+            case = next(t for t in build_site.research_topics(lang) if t.issue == 172)
+            for qualifier in qualifiers:
+                self.assertIn(qualifier, case.summary)
+            self.assertIn("516691.html", case.body)
+            self.assertIn("7818576.shtml", case.body)
+            self.assertIn("1124", case.body)
+            self.assertIn("LegacyAcceptance.lean#L31-L38", case.body)
+            rows = [line for line in case.body.splitlines() if line.startswith("| ")][2:]
+            self.assertEqual(len(rows), 2)
+            for row, trigger in zip(rows, (death, notice)):
+                last = trigger + timedelta(days=60)
+                day = (declaration - trigger).days
+                cells = build_site.split_table_row(row)
+                if lang == "zh":
+                    self.assertEqual(cells[2], f"{last.month} 月 {last.day} 日")
+                    outcome = "逾期" if declaration > last else "期内"
+                    self.assertEqual(cells[3], f"第 {day} 日，{outcome}")
+                else:
+                    month = {3: "March", 5: "May"}[last.month]
+                    self.assertEqual(cells[2], f"{last.day} {month}")
+                    outcome = "late" if declaration > last else "timely"
+                    self.assertEqual(cells[3], f"Day {day}, {outcome}")
+
+    def test_mutation_counts_are_limited_to_the_pinned_sample(self):
+        for lang, limit in (("zh", "仅限"), ("en", "only three")):
+            study = next(t for t in build_site.research_topics(lang) if t.issue == 2252)
+            for term in (limit, "0/3", "3/3"):
+                self.assertIn(term, study.summary)
+            for evidence in ("591eae8afd59029d085d9ee37f1c4b4937f2f6ff", "a83ddadbe5418735a3fd7fd201bff6bd0ce4d3e6",
+                             "#issuecomment-7736075726", "#issuecomment-7736077034", "/issues/2000",
+                             "WrongSubject", "WrongCoordinate", "WrongAction", "functionActions.expected"):
+                self.assertIn(evidence, study.body)
 
 
 class CopyLinePromptTests(unittest.TestCase):

@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_03_014",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.personal_trigger"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.formation_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.name_failure_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.registration_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.refusal_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.pending_bar"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.time_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.deadline_edges"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.bar_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.family_trigger"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.wrong_actor"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.no_inferred_exemption"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.family_shortfall"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Formation.shortfall_edges"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Liquidation",
+    "theorem": "CnLaw.Semantics.SoleProprietorshipLiquidation.priority_totals"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Liquidation",
+    "theorem": "CnLaw.Semantics.SoleProprietorshipLiquidation.conservation"
+  }
+]

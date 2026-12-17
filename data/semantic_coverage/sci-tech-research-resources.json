@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_019",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.part_time_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.consent_insufficient"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.dishonesty_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.failure_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.conflicting_proof"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.separate_inquiries"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.incomparable_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.growth_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.growth_cent"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "94",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.review_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.sharing_paths"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.publication_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.funding_split"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.single_source_pending"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.performance_controls"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ResearchResources",
+    "theorem": "CnLaw.Semantics.SciTechProgress.ResearchResources.uncertain_subject"
+  }
+]

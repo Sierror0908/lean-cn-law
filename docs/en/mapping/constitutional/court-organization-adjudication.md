@@ -1,0 +1,27 @@
+## Court composition, case referral and implementation of decisions
+
+Why can 4 members present suffice at one meeting but fall short at another? Identify the session and its membership first. Even with a quorum, whether an applicable decision exists is a separate question.
+
+[Organic Law of the People’s Courts of the PRC](https://xzfy.moj.gov.cn/c/2021-01-06/487594.shtml), revised on 2018-10-26 and effective from 2019-01-01. See the [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf). The quoted excerpts match both the Ministry of Justice text and the repository mirror. Article 37 excerpts exclude printed item labels.
+
+Module `CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication` (`cn_02_003`).
+
+| Article | Test and limits | Proofs |
+| --- | --- | --- |
+| 15(2) | For specialized courts, the NPC Standing Committee sets rules on establishment, organization, powers and judicial appointments and removals. Substituting the NPC fails this test. An unknown issuer stays unresolved. Rulemaking does not itself appoint a judge. | `regulation_authority` |
+| 19(2) | A verified Supreme People’s Court circuit tribunal judgment or ruling is attributed to the Supreme People’s Court without changing its type. Unknown origin or type gives no attribution. | `circuit_result` |
+| 29(1–2) | A sole bench requires 1 judge and 0 assessors. The existing Article 30 check requires at least 1 judge and an odd total of at least 3. A valid headcount still leaves statutory case eligibility to be checked. | `sole_iff`, `panel_needs_scope` |
+| 30(2) | Given 1 participating judge designated to preside, an ordinary judge fails the test if a court or division president participates. Priority between several participating heads remains unresolved. | `competing_chairs` |
+| 36(2–3) | Intermediate courts meet the level threshold. Specialized sessions also require judicial need and a basis in members’ expertise and duties. The examples are open-ended. Permission does not compel a session. | `specialist_iff` |
+| 37(1.2–1.3) | Any of major, difficult or complex qualifies under the selected reading, but the issue must concern application of law. Reopening the same court’s effective judgment, ruling or mediation statement is a separate question without that test. | `legal_issue_iff`, `reopening_iff`, `separate_agendas` |
+| 38(1) | Use each session’s own membership, divide by 2, round down and add 1. Half or less fails. With 4 present, a specialized session of 7 meets quorum and a plenary of 9 falls short. Missing counts, a base of 0 or excess attendance remain unresolved. | `attendance_unknown`, `quorum_iff`, `half_boundary`, `different_bases` |
+| 39(1) | When the panel considers referral necessary, the presiding judge applies before the court president approves. Reverse order fails. Tied or missing sequence positions or an unestablished trigger leave the route unresolved. | `referral_order` |
+| 39(2–3) | An applicable decision awaits implementation if the panel has not executed it. Absent a statutory exception, omitting either the decision or reasons from the judicial document fails disclosure. Missing reasons with an unknown exception leave disclosure unresolved. | `execution_pending`, `disclosure_gap`, `separate_duties` |
+| 43(1–2) | Local court presidents generally require election by the corresponding people’s congress. For intermediate courts established by region in a province or autonomous region or within a centrally administered municipality, check nomination by the council of chairpersons and a decision based on it by the corresponding provincial-level standing committee. | `distinct_routes` |
+
+### Limits
+
+- Under Article 29 the verified roster consists solely of judges and people’s assessors. Article 30 reuses the existing headcount rule and adds only the presiding judge’s status. The [Supreme People’s Court guidance on collegiate panels](https://www.court.gov.cn/fabu/xiangqing/378721.html) also calls for a participating head to preside. The model leaves priority between heads open and makes no claim of a statutory defect.
+- Article 37 tests two functions. Mandatory and discretionary submissions require separate review, including points 8 and 9 of the [Supreme People’s Court guidance on adjudication committees](https://www.court.gov.cn/fabu/xiangqing/186511.html). Article 39 uses sequence positions only for acts by the specified officials. Leave the sequence absent if the two acts are unverified.
+- Article 38 measures attendance alone, excluding observers. It does not validate composition or tally votes. Points 6, 16, 21 and 22 of that guidance address specialized membership, attendance, decisions and implementation. Minority views must be recorded. A specialized session unable to resolve a matter may refer it to the plenary, as it may when the president considers referral necessary. The president may also request reconsideration when necessary. An applicable decision is an external fact. Reconsideration is outside the model. The route for a dissenting local chief procurator under Article 32(3) of the Organic Law of the People’s Procuratorates is for comparison only.
+- The court category in Article 43 is externally verified. Each route is tested separately. Insufficient procedural evidence does not establish invalid tenure. The proofs address the questions listed here without certifying entire articles.

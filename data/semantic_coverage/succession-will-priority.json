@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.applies_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.strictly_last_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.no_rival"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.pair_order"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.strict_priority_asymmetric"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.same_date_evidence"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.later_date_check"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.earlier_date"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.irrelevant_item"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.permutation"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1142",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.WillPriority",
+    "theorem": "CnLaw.Semantics.WillPriority.third_will"
+  }
+]

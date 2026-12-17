@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_022",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.placement_iff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.journal_not_sufficient"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.rx_warning"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.device_warnings"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.health_iff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.tobacco_iff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.false_ad_iff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.material_only_second"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.checks_complete"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.business_split"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.role_required"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.age_cutoff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.penalty_cutoff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.endorsement_edges"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.endorsement_unknown"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.stop_iff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.prior_review"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.checks_do_not_replace_review"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Advertising.PublicationReview",
+    "theorem": "CnLaw.Semantics.Economic.Advertising.PublicationReview.name_only_difference"
+  }
+]

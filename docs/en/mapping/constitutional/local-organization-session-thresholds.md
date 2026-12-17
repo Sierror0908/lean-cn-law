@@ -1,0 +1,21 @@
+## How many signatures, attendees and votes do local people’s congresses need?
+
+The [Organic Law of the Local People’s Congresses and Local People’s Governments of the People’s Republic of China](https://wb.flk.npc.gov.cn/flfg/PDF/44f2b4433377411b91c4ea4e29ef34df.pdf) (`cn_02_001`) was amended for the sixth time on 2022-03-11, [effective 2022-03-12](https://www.court.gov.cn/zixun/xiangqing/350581.html). The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) records this edition. The cited passages agree with the Gazette and the fixed mirror.
+
+Module `CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds`, namespace `CnLaw.Semantics.LocalOrganization.SessionThresholds`.
+
+| Article | Conditions and scope | Proofs |
+| --- | --- | --- |
+| 14(3–4) | A finding of necessity by the competent standing committee or township presidium, or a proposal by at least 1/5 of deputies, permits an extraordinary session. Holding it requires at least 2/3 attendance. | `proposal_threshold`, `necessity_suffices`, `independent_ground`, `plenary_outcome` |
+| 22(2–3) | For motions within the congress’s powers, at least 5 township deputies or 10 deputies at county level or above must sign jointly. Once listed, deliberation ends on the proposer’s withdrawal request before submission to a vote with presidium consent. | `filings`, `termination_iff` |
+| 24(1) | Interpellations at every level require at least 10 signatures and a written statement identifying the addressee, question and content. At township level 5 signatures meet only the motion threshold above. | `filings`, `incomplete_filings` |
+| 25 | Elections and resolutions require support from more than half of all deputies. With 40 of 60 present, 30 votes fail and 31 clear the threshold. Election ranking and seats require separate review. | `plenary_outcome`, `present_majority_insufficient` |
+| 26(2–3) | Minimum written signatures are 30 for provinces, autonomous regions and municipalities directly under the central government, 20 for cities divided into districts and autonomous prefectures, 10 at county level and 10 at township level. The seat cap applies separately to the presidium and each deputy’s joint nominations. | `nomination_threshold`, `nomination_limit`, `unresolved_inputs` |
+| 31(1–3,5) | During a session, a joint removal motion needs reasons in writing and at least 1/10 of deputies at county level or above, or 1/5 at township level. The investigation route at county level or above requires a presidium proposal and plenary approval. | `removal_threshold`, `investigation_route`, `removal_missing`, `removal_unknown_level` |
+| 51(3–4) | Both attendance and votes in favour of a standing committee resolution must exceed 1/2 of all members. Non-member observers do not count. | `standing_outcome`, `missing_counts` |
+
+“At least” includes equality. A strict majority excludes an exact half. Deputy ratios use the full local membership and integer cross multiplication, rounding fractional minimum counts up. Signatories are distinct deputies. Article 14 permits convening without compelling it. A confirmed finding of necessity suffices even if the proposal count is unknown.
+
+The relevant local session, deputy status, eligible office or proper addressee must be verified externally. No conclusion extends beyond that scope. Missing levels or counts are absent inputs. Zero totals, counts exceeding the total or votes exceeding attendance leave the corresponding calculation unresolved. Facts such as written form may be unknown. A failed necessary condition can defeat a conjunction. A record denying a presidium proposal while affirming approval of that proposal remains unresolved.
+
+Under Article 22 the presidium retains the agenda decision. Article 31(5) also allows submission to a plenary vote after deliberation. On the investigation route the next session considers the report and decides. The model checks initiation only and gives no removal result. Article 27 rules on candidate surpluses for heads, deputies and committee members and Article 29 separate elections are outside scope. The Article 25 example demonstrates denominator error without claiming a statutory defect.

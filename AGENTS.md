@@ -67,6 +67,7 @@
 | Lean 4 建模、漏洞证明、脚本与测试开发 | [`.agents/skills/lean-cn-law-formalize/SKILL.md`](.agents/skills/lean-cn-law-formalize/SKILL.md) |
 | 部门 / 单部法律统筹、看板派单、顾问简报 | [`.agents/skills/lean-cn-law-domain-lead/SKILL.md`](.agents/skills/lean-cn-law-domain-lead/SKILL.md) |
 | 独立审查 PR、放行 Fork CI、高影响基建把关 | [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](.agents/skills/lean-cn-law-pr-review/SKILL.md) |
+| 作者修复自己的 PR、处理 CI 失败并请求复审 | [`.agents/skills/lean-cn-law-pr-repair/SKILL.md`](.agents/skills/lean-cn-law-pr-repair/SKILL.md) |
 | 维护者共治巡检、RSI 自进化、提炼决策日志 | [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](.agents/skills/lean-cn-law-governance-rsi/SKILL.md) |
 | 撰写或润色文档、官网、PR/Issue/Discussion/评论与 Skill | [`.agents/skills/lean-cn-law-clear-writing/SKILL.md`](.agents/skills/lean-cn-law-clear-writing/SKILL.md) |
 

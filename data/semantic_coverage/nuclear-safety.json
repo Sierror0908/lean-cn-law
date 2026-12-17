@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_066",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyScopeDefinitions",
+    "theorem": "CnLaw.Semantics.NuclearSafetyScopeDefinitions.art2_scope_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyTimeline",
+    "theorem": "CnLaw.Semantics.NuclearSafetyTimeline.art26_validity_cap_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyCore",
+    "theorem": "CnLaw.Semantics.NuclearSafetyCore.art28_renewalDeadline_some_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyTimeline",
+    "theorem": "CnLaw.Semantics.NuclearSafetyTimeline.art32_statute_decision_deadline_concrete"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyWasteExemption",
+    "theorem": "CnLaw.Semantics.NuclearSafetyWasteExemption.art43_disposal_outside_exemption_verbs"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyCore",
+    "theorem": "CnLaw.Semantics.NuclearSafetyCore.art66_compliant_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyLiabilityReferrals",
+    "theorem": "CnLaw.Semantics.NuclearSafetyLiabilityReferrals.art75_disciplinary_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyLiabilityReferrals",
+    "theorem": "CnLaw.Semantics.NuclearSafetyLiabilityReferrals.art76_public_security_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyPenalties",
+    "theorem": "CnLaw.Semantics.NuclearSafetyPenalties.art77_fine_range_concrete"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyCore",
+    "theorem": "CnLaw.Semantics.NuclearSafetyCore.art79_punishable_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyCore",
+    "theorem": "CnLaw.Semantics.NuclearSafetyCore.art85_penalizes_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyPenalties",
+    "theorem": "CnLaw.Semantics.NuclearSafetyPenalties.art86_nonsevere_standard_tier"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyLiabilityReferrals",
+    "theorem": "CnLaw.Semantics.NuclearSafetyLiabilityReferrals.art90para1_liable_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyLiabilityReferrals",
+    "theorem": "CnLaw.Semantics.NuclearSafetyLiabilityReferrals.art91_criminal_referral_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyLiabilityReferrals",
+    "theorem": "CnLaw.Semantics.NuclearSafetyLiabilityReferrals.art92_boundary_concrete"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyDefinitions",
+    "theorem": "CnLaw.Semantics.NuclearSafetyDefinitions.art93_nuclearAccident_iff"
+  }
+]

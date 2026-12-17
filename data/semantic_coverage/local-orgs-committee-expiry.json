@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_02_001",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.termYears_spec"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.mayEstablishCommittee_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.leadershipCompliant_spec"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.selectionValid_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.interimChangeValid_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.committeeDutiesEnded_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.termExpiry_not_termination"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.deputyTermActive_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.nextSession_ends_deputy_term"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.committeeExamples"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.expiry_tension_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.committee_candidates_disagree_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination",
+    "theorem": "CnLaw.Semantics.LocalOrganization.CommitteeTermination.committeeGapExamples"
+  }
+]

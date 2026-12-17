@@ -156,7 +156,7 @@ def comparison_value_pattern(units: str) -> str:
     # A Chinese clause comma followed by an explicit new unit/suffix bound
     # separates that bound, rather than extending a preceding percentage.
     neighbor = rf"，[{_C1_SEP}]*(?:{number})(?:{units})(?:以上|以下|以内)"
-    end = (rf"(?![{_C1_CHARS}点點]|%|元|分之|[{_C1_SEP}]+\d|"
+    end = (rf"(?![{_C1_CHARS}点點]|[%‰‱]|元|分之|[{_C1_SEP}]+\d|"
            rf"[{_C1_SEP}]+[点點][{_C1_SEP}点點]*[{_C1_CHARS}]|"
            rf"(?<=\d)(?!{neighbor})，[{_C1_SEP}，]*\d)")
     return (
@@ -203,6 +203,10 @@ def parse_comparison_number(
         text = text.replace(",", "")
     elif not re.fullmatch(legacy, text):
         return None
+    # Only the denominator (capture 2) licenses an implicit 一 in 千分之 / 万分之.
+    # Leave standalone amounts and numerators subject to parse_cn_number.
+    if group == 2 and text in ("千", "万"):
+        return Fraction(CN_UNIT[text])
     try:
         return parse_cn_number(text.replace("．", "."))
     except (ValueError, OverflowError):

@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_013",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.recheck_iff"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.recheck_boundary"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.recheck_outside"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.disclosed_quality"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.intake_iff"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.warranty_iff"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.later_explanation"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.recourse_order"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.producer_iff"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.conflicting_proofs"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.science_proof"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.choice_and_recovery"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.unpaid_or_unallocated"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.conflicting_allocation"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.years_boundary"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.competing_periods"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.extinction_iff"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.ten_year_boundary"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.ProductQuality.Remedies",
+    "theorem": "CnLaw.Semantics.Economic.ProductQuality.Remedies.unknown_delivery"
+  }
+]

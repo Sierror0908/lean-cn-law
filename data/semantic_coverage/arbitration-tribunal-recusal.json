@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_09_004",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.size_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.count_edges"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.sole_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.third_special_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.third_usual_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.agreement_switch"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "44",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.fallback_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "44",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.vacancy_only"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.disclosure_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.incomplete_forwarding"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.recusal_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.private_meeting_suffices"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.disclosure_and_recusal"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.challenge_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.later_knowledge"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.self_decision_excluded"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.replacement_iff"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal",
+    "theorem": "CnLaw.Semantics.Arbitration.TribunalAndRecusal.no_automatic_restart"
+  }
+]

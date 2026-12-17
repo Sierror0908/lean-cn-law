@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_05_027",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art29_prohibition_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art29_product_storage_breach"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art29_exception_only_temp_store_or_transport"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art51_commercial_credentials_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art51_non_edible_requires_certificate"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art97_failed_quarantine_stays_heavy"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art97_product_storage_route"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art97_modes_agree_on_art100_acts"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art97_referral_divergence_on_product_acts"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art97_referral_candidates_disagree"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art97_fine_within_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art97_threshold_one_fen_jump"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art97_fine_monotone_bounds"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art97_ban_duration_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.AnimalFacility.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.AnimalFacility.edges1"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.AnimalFacility.edges2"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.AnimalFacility.common_positive_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "100",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art100_owner_fine_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "100",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art100_owner_zero_value_no_positive_fine"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "100",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art100_carrier_within_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "100",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art100_carrier_tier_junction_iff"
+  },
+  {
+    "law_id": "cn_05_027",
+    "article": "100",
+    "module": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability",
+    "theorem": "CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability.art100_non_edible_fine_iff"
+  }
+]

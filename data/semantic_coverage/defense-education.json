@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_038",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.defenseEducationDay_spec"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.isDefenseEducationDay_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.baseFreeAdmission_priority_groups"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.baseFreeAdmission_public_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.baseFreeAdmission_unknown_base"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.baseFreeAdmission_before_effective"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.baseFreeAdmission_invalid_date"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.canNameDefenseBase_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.mustRevokeDefenseBase_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.art36_sanction_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.art36_art37_non_sanctionable_asymmetry"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.art37_return_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.art37_personnel_branch_partition"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.art38_measures_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.art39_measures_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.DefenseEducation.BasesAndLiability.art41_criminal_iff"
+  }
+]

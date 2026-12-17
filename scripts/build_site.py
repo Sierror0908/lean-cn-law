@@ -33,6 +33,7 @@ import html
 import json
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,6 +45,16 @@ from topic_base import TopicBaseError, read_base_file  # noqa: E402
 SITE_DIR = ROOT / "site"
 EN_SITE_DIR = SITE_DIR / "en"
 GITHUB_BLOB = "https://github.com/lean-cn-law/lean-cn-law/blob/main"
+SITE_URL = "https://lean-cn-law.com/"
+COMMUNITY_AUTHOR_ZH = "中国法律形式化开源社区（Lean CN Law）"
+COMMUNITY_AUTHOR_EN = "Lean CN Law Community"
+
+# Each bilingual article supplies the heading and qualified abstract for both
+# the Phase-3 report and its own page. Paths are public citation identifiers.
+RESEARCH_TOPICS = {
+    "cases/legacy-acceptance-60-days.html": 172,
+    "research/legal-rule-mutation-testing.html": 2252,
+}
 
 ZH_DOC_SPECS = [
     {
@@ -665,11 +676,18 @@ def render_shell(
     toc: list[tuple[str, str]],
     body_html: str,
     author_meta: str | None = None,
+    bilingual_path: str | None = None,
 ) -> str:
     is_en = lang == "en"
     asset_root = "../../" if is_en else "../"
     html_lang = "en" if is_en else "zh-CN"
-    author_meta = author_meta or ("Yin-Kai Yu (余荫铠)" if is_en else "余荫铠 (Yin-Kai Yu)")
+    author_meta = author_meta or (COMMUNITY_AUTHOR_EN if is_en else COMMUNITY_AUTHOR_ZH)
+    alternates = ""
+    if bilingual_path:
+        alternates = "".join(
+            f'\n  <link rel="alternate" hreflang="{code}" href="{SITE_URL}{prefix}{bilingual_path}">'
+            for code, prefix in (("zh-CN", ""), ("en", "en/"))
+        )
 
     toc_items = "\n".join(
         f'          <li><a href="#{sec_id}">{html.escape(label)}</a></li>'
@@ -744,7 +762,7 @@ def render_shell(
   <title>{html.escape(title)} — LEAN-CHINA-LAW</title>
   <meta name="author" content="{html.escape(author_meta, quote=True)}">
   <meta name="description" content="{html.escape(description, quote=True)}">
-  <link rel="canonical" href="https://lean-cn-law.com/{canonical_rel}">
+  <link rel="canonical" href="{SITE_URL}{canonical_rel}">{alternates}
   <link rel="icon" href="{asset_root}assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -945,6 +963,7 @@ def render_phase1_research_zh() -> str:
         ],
         toc=toc,
         body_html=body_html,
+        author_meta="余荫铠 (Yin-Kai Yu)",
     )
 
 
@@ -1044,6 +1063,7 @@ def render_phase1_research_en() -> str:
         ],
         toc=toc,
         body_html=body_html,
+        author_meta="Yin-Kai Yu (余荫铠)",
     )
 
 
@@ -1131,6 +1151,71 @@ def compute_repo_metrics() -> dict[str, int]:
     }
 
 
+@dataclass(frozen=True)
+class ResearchTopic:
+    path: str
+    issue: int
+    src: Path
+    title: str
+    summary: str
+    body: str
+
+    @property
+    def anchor(self) -> str:
+        return Path(self.path).stem
+
+    @property
+    def issue_url(self) -> str:
+        return f"https://github.com/lean-cn-law/lean-cn-law/issues/{self.issue}"
+
+
+def research_topics(lang: str) -> list[ResearchTopic]:
+    directory = ROOT / "docs" / ("en" if lang == "en" else "") / "research"
+    topics = []
+    for path, issue in RESEARCH_TOPICS.items():
+        src = directory / Path(path).with_suffix(".md").name
+        # The first paragraph also appears verbatim in the search description.
+        parts = src.read_text(encoding="utf-8").split("\n\n", 2)
+        if len(parts) != 3 or not re.fullmatch(r"# \S.*", parts[0]) or not all(p.strip() for p in parts):
+            raise ValueError(f"{src}: expected a title, plain-text abstract and article")
+        heading, summary, body = parts
+        topics.append(ResearchTopic(path, issue, src, heading[2:], summary, body))
+    return topics
+
+
+def render_topic_page(topic: ResearchTopic, lang: str) -> str:
+    zh = lang == "zh"
+    _, content, toc = markdown_to_html(topic.body, topic.src, lang=lang)
+    back = "第三期研究报告中的摘要" if zh else "Abstract in the Phase-3 report"
+    discuss = "在 GitHub 参与讨论" if zh else "Join the discussion on GitHub"
+    return render_shell(
+        lang=lang, title=topic.title, description=topic.summary,
+        canonical_rel=("" if zh else "en/") + topic.path,
+        bilingual_path=topic.path, nav_active="research",
+        lang_switch_href=("../en/" if zh else "../../") + topic.path,
+        h1=topic.title, lead_html=f'<p class="article-lead">{html.escape(topic.summary)}</p>',
+        meta_items=[
+            f'<a href="../research/phase-3.html#{topic.anchor}">{back}</a>',
+            f'<a href="{topic.issue_url}">{discuss}</a>',
+        ],
+        toc=toc, body_html=f"<section>{content}</section>",
+    )
+
+
+def render_sitemap() -> str:
+    # Publish canonical destinations only. Never enumerate local files or redirects.
+    paths = {spec["out"].relative_to(SITE_DIR).as_posix() for spec in ZH_DOC_SPECS + EN_DOC_SPECS}
+    for prefix in ("", "en/"):
+        paths.update(prefix + ("" if key == "home" else path) for key, path, *_ in NAVIGATION)
+        paths.update(prefix + path for path in (
+            *RESEARCH_TOPICS, "research/phase-3.html", "review.html", "pilot.html",
+        ))
+    urls = "".join(f"  <url><loc>{SITE_URL}{html.escape(path)}</loc></url>\n" for path in sorted(paths))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f'{urls}</urlset>\n')
+
+
 def render_phase3_research(lang: str) -> str:
     import sync_registry
 
@@ -1143,6 +1228,17 @@ def render_phase3_research(lang: str) -> str:
     ]
     body = []
     toc = []
+    label = "算例与验证实验" if zh else "Worked examples and experiments"
+    toc.append(("topics", label))
+    body.append(f'<section id="topics"><h2>{label}</h2>')
+    discussion = "参与讨论" if zh else "Join the discussion"
+    for topic in research_topics(lang):
+        body.append(
+            f'<h3 id="{topic.anchor}"><a href="../{topic.path}">{html.escape(topic.title)}</a></h3>'
+            f'<p>{html.escape(topic.summary)} '
+            f'<a href="{topic.issue_url}">{discussion}</a></p>'
+        )
+    body.append("</section>")
     for anchor, filename, label in sections:
         src = doc_dir / filename
         if filename == "legal-mapping.md":
@@ -1933,7 +2029,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} — LEAN-CHINA-LAW</title>
-  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
+  <meta name="author" content="{html.escape(COMMUNITY_AUTHOR_ZH if zh else COMMUNITY_AUTHOR_EN, quote=True)}">
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="https://lean-cn-law.com/{canonical_rel}">
   <link rel="icon" href="{asset_root}assets/favicon.svg" type="image/svg+xml">
@@ -2137,15 +2233,15 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
             f"其中 {theorems:,} 条深度建模定理分布在 {modules} 个 Lean 模块；数据截至 {as_of}。映射句不等于法律意见。"
         )
         noscript = "证明网络与按法条看需要启用 JavaScript；上方覆盖数字为静态生成。"
-        tab_network = f"证明网络 · 默认深度建模 {theorems:,} 条"
+        tab_network = f"证明网络 · 默认定理全图 {nodes:,} 个声明"
         tab_browse = "按法条看"
         tabs_aria = "视图"
         scope_aria = "口径"
         scope_all, scope_audited, scope_deep = "定理全图", "公理审计", "深度建模"
         search_ph, search_aria = "搜索声明名或模块路径…", "搜索声明"
         caption_network = (
-            f"口径：默认「深度建模」点亮 {theorems:,} 条定理；「公理审计」为 {audited:,} 条定理；"
-            f"「定理全图」为 {nodes:,} 个声明（含 {defs:,} 个定义/类型与 {extra} 条额外定理），共 {edges:,} 条依赖边。",
+            f"口径：默认「定理全图」点亮 {nodes:,} 个声明（含 {defs:,} 个定义/类型与 {extra} 条额外定理），共 {edges:,} 条依赖边；"
+            f"「公理审计」为 {audited:,} 条定理；「深度建模」点亮 {theorems:,} 条定理。",
             "颜色：已审计定理（蓝）、定义与类型（青）、未审计定理（金）；连线表示 Lean 常量依赖，不是法条前提。",
             "操作：悬停查看白话卡片，单击固定并聚焦上下游，双击放大，拖动画布，滚轮缩放；搜索匹配 Lean 声明名或模块路径，按 / 聚焦。",
             f"白话释义只取自仓库映射文档的人工映射句；未覆盖的 {without_desc} 条深度建模定理显示「待补」占位，不自动生成释义。",
@@ -2208,15 +2304,15 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
             f"the {theorems:,} deep-modeling theorems span {modules} Lean modules. Data as of {as_of}. Mapping sentences are not legal advice."
         )
         noscript = "The proof network and by-statute browser require JavaScript; the coverage figures above are statically generated."
-        tab_network = f"Proof network · {theorems:,} deep-modeling theorems by default"
+        tab_network = f"Proof network · {nodes:,} declarations by default"
         tab_browse = "By statute"
         tabs_aria = "Views"
         scope_aria = "Scope"
         scope_all, scope_audited, scope_deep = "All declarations", "Axiom-audited", "Deep modeling"
         search_ph, search_aria = "Search declaration or module path…", "Search declarations"
         caption_network = (
-            f"Scope: the default Deep modeling view highlights {theorems:,} theorems; Axiom-audited shows {audited:,} theorems; "
-            f"All declarations shows all {nodes:,} declarations ({defs:,} definitions/types and {extra} extra theorems) with {edges:,} dependency edges.",
+            f"Scope: the default All declarations view shows all {nodes:,} declarations ({defs:,} definitions/types and {extra} extra theorems) with {edges:,} dependency edges; "
+            f"Axiom-audited shows {audited:,} theorems; Deep modeling highlights {theorems:,} theorems.",
             "Colors: audited theorem (blue), definition/type (teal), remaining theorem (gold); edges are Lean constant dependencies, not statutory premises.",
             "Controls: hover for a plain-language card, click to pin and focus upstream/downstream, double-click to zoom, drag to pan, scroll to zoom; search matches Lean declaration names or module paths, press / to focus.",
             f"Plain-language descriptions come only from human mapping sentences; the {without_desc} modeled theorems without one show a pending placeholder and are never auto-generated.",
@@ -2260,7 +2356,7 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} — LEAN-CHINA-LAW</title>
-  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
+  <meta name="author" content="{html.escape(COMMUNITY_AUTHOR_ZH if zh else COMMUNITY_AUTHOR_EN, quote=True)}">
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="https://lean-cn-law.com/{canonical_rel}">
   <link rel="icon" href="{asset_root}assets/favicon.svg" type="image/svg+xml">
@@ -2268,7 +2364,7 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213reader">
-  <link rel="stylesheet" href="{asset_root}assets/theorem-map/theorem-map.css?v=20261216">
+  <link rel="stylesheet" href="{asset_root}assets/theorem-map/theorem-map.css?v=20261217">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -2308,9 +2404,9 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
     <div data-lawtab-panel="network">
       <div class="rm-tools">
         <div class="rm-views" role="group" aria-label="{scope_aria}">
-          <button type="button" data-scope="all" aria-pressed="false">{scope_all}</button>
+          <button type="button" data-scope="all" aria-pressed="true">{scope_all}</button>
           <button type="button" data-scope="audited" aria-pressed="false">{scope_audited}</button>
-          <button type="button" data-scope="deep" aria-pressed="true">{scope_deep}</button>
+          <button type="button" data-scope="deep" aria-pressed="false">{scope_deep}</button>
         </div>
         <label class="rm-find">{search_svg}<input type="search" data-q placeholder="{search_ph}" aria-label="{search_aria}"><kbd>/</kbd></label>
       </div>
@@ -2351,8 +2447,8 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
   <script src="{asset_root}assets/theorem-map/atlas-data.js"></script>
   <script src="{asset_root}assets/theorem-map/progress-data.js"></script>
   <script src="{asset_root}assets/theorem-map/explain-data.js"></script>
-  <script src="{asset_root}assets/theorem-map/engine-core.js"></script>
-  <script src="{asset_root}assets/theorem-map/engine-app.js"></script>
+  <script src="{asset_root}assets/theorem-map/engine-core.js?v=20261217"></script>
+  <script src="{asset_root}assets/theorem-map/engine-app.js?v=20261217"></script>
   <script src="{asset_root}assets/theorem-map/theorem-map.js"></script>
 </body>
 </html>
@@ -2481,6 +2577,10 @@ def main(argv: list[str] | None = None) -> int:
     outputs: list[tuple[Path, str]] = []
     for spec in ZH_DOC_SPECS + EN_DOC_SPECS:
         outputs.append((spec["out"], render_doc_page(spec)))
+    for lang, directory in (("zh", SITE_DIR), ("en", EN_SITE_DIR)):
+        for topic in research_topics(lang):
+            outputs.append((directory / topic.path, render_topic_page(topic, lang)))
+    outputs.append((SITE_DIR / "sitemap.xml", render_sitemap()))
     for out_path, target, label in REDIRECT_SPECS:
         outputs.append((out_path, render_redirect(target, label)))
 

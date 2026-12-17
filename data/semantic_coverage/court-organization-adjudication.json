@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_02_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.regulation_authority"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.circuit_result"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.sole_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.panel_needs_scope"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.competing_chairs"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.specialist_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.legal_issue_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.reopening_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.separate_agendas"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.attendance_unknown"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.quorum_iff"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.half_boundary"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.different_bases"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.referral_order"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.execution_pending"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.disclosure_gap"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.separate_duties"
+  },
+  {
+    "law_id": "cn_02_003",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication",
+    "theorem": "CnLaw.Semantics.CourtOrganization.Adjudication.distinct_routes"
+  }
+]

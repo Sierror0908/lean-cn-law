@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_02_001",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.proposal_threshold"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.termination_iff"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.filings"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.plenary_outcome"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.present_majority_insufficient"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.nomination_threshold"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.nomination_limit"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.removal_threshold"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.investigation_route"
+  },
+  {
+    "law_id": "cn_02_001",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.LocalOrganization.SessionThresholds",
+    "theorem": "CnLaw.Semantics.LocalOrganization.SessionThresholds.standing_outcome"
+  }
+]

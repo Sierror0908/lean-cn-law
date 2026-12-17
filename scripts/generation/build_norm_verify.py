@@ -8,7 +8,7 @@ from copy import deepcopy
 from collections import Counter
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePath
 import re
 import subprocess
 import sys
@@ -29,6 +29,13 @@ def lean_name(value: str) -> str:
     if not LEAN_NAME.fullmatch(value):
         raise ValueError(f"Invalid Lean declaration or module: {value!r}")
     return value
+
+
+def normalize_include_relpath(rel: str, *, path_cls: type[PurePath] | None = None) -> str:
+    normalized = (Path if path_cls is None else path_cls)(rel).as_posix()
+    if "\\" in normalized:
+        raise ValueError(f"Corpus source path contains literal backslash: {rel!r}")
+    return normalized
 
 
 def render_argument(argument: dict[str, str], output: Path) -> str:
@@ -73,10 +80,14 @@ def render_argument(argument: dict[str, str], output: Path) -> str:
         return (f"(CnLaw.LegalModel.supportingSource {lean_name(row['model'])} "
                 f"⟨.registered {lit('law')}, {lit('edition')}, {identity}, {lit('path')}⟩)")
     if set(argument) == {"text"}:
-        path = ROOT / argument["text"]
-        if not path.resolve().is_relative_to(ROOT / "corpus") or not path.is_file():
+        # Check the spelling before '..' can hide a literal backslash.
+        path = ROOT / normalize_include_relpath(argument["text"])
+        source = path.resolve()
+        if not source.is_relative_to(ROOT / "corpus") or not path.is_file():
             raise ValueError(f"Missing or invalid corpus source: {argument['text']}")
-        return f"(include_str {json.dumps(Path(os.path.relpath(path, output.parent)).as_posix())})"
+        # relpath alone collapses '..' lexically even after a directory symlink.
+        rel = normalize_include_relpath(os.path.relpath(source, output.parent.resolve()))
+        return f"(include_str {json.dumps(rel)})"
     raise ValueError(f"Unsupported argument registration: {argument}")
 
 
@@ -657,6 +668,9 @@ def text_mapping_inventory(bindings: list[dict], include_terms: bool = False) ->
                         ambiguous=ambiguous)
         row = {"key":list(key),"owners":sorted(owners),
                "models":sorted(models),**coverage,**clause_mapping_coverage(quotation,coverage)}
+        # Clause diagnostics may inherit a nested excerpt. For article coverage
+        # that excerpt has its own row and must locate itself in the pinned unit.
+        row["directCoverage"] = {k: raw[key][k] for k in ("spans", "ambiguous")}
         if include_terms:
             # Preserve only this bound quotation's actual registered mapping terms;
             # child excerpts are independently examined with their own anchors.
@@ -952,7 +966,7 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
             used.add(name)
             body = re.sub(
                 r'include_str "([^"]+)"',
-                lambda m: render_argument({"text": str((WITNESSES.parent / m[1]).resolve().relative_to(ROOT))}, output),
+                lambda m: render_argument({"text": (WITNESSES.parent / m[1]).relative_to(ROOT).as_posix()}, output),
                 sections[name],
             )
             body = render_witness_sources(body, source_projections.get(name, {}), output)
@@ -1181,6 +1195,23 @@ def render_article_coverage(bindings: list[dict], discovered: dict[str, list[dic
     return "\n".join(lines + report) + "\n", modules, count
 
 
+def _subitem_prefixes(item: str):
+    """Return unambiguous printed subitem addresses within a pinned item."""
+    from parsers import SUBITEM_RE
+    labels = []
+    cursor = 0
+    for line in item.split("\n"):
+        if cursor and (label := SUBITEM_RE.match(line)):
+            # Match parsers.child_paths, including mixed forms of the same number.
+            number = int(re.search(r"\d+", label[0])[0])
+            labels.append((number, cursor, cursor + label.end()))
+        cursor += len(line) + 1
+    counts = Counter(number for number, _, _ in labels)
+    for number, start, end in labels:
+        if number > 0 and counts[number] == 1:
+            yield start, end
+
+
 def full_article_conclusion(units: dict[str,str], mappings: list[dict], records: list[dict],
                             verified_mappings: list[dict], verified_introductions: list[dict] | None = None) -> dict:
     """Conservative exact lower bound. Punctuation alone needs no model;
@@ -1191,48 +1222,91 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
                 "readableRecords":bool(records and all(r["quote"] for r in records))}
     whole = units["0"]
     material = {i for i,c in enumerate(whole) if not c.isspace() and c not in "，。；：、！？（）,.!?;:"}
-    # The printed ordinal is an address, not a legal word. Only remove a
-    # prefix recognized by the pinned parser as that exact numbered child,
-    # with a unique location in the article; never strip numbers in sentences.
+    # Recover addresses from the pinned paragraph/item structure, not from
+    # occurrences of a unit's text elsewhere in the article. Require the exact
+    # full paragraph sequence before assigning any paragraph or child offset.
     from parsers import ITEM_RE, parse_cn_numeral
-    for path, unit in units.items():
-        if "." not in path:
-            continue
-        label = ITEM_RE.match(unit)
-        if (label and str(parse_cn_numeral(label.group(1) or label.group(2))) == path.rsplit(".",1)[-1]
-                and unit in whole and whole.find(unit) == whole.rfind(unit)):
-            start = whole.index(unit)
-            material.difference_update(range(start,start+label.end()))
+    unit_offsets = {"0": 0}
+    paragraphs = [path for path in units if path != "0" and "." not in path]
+    ordered = [str(i) for i in range(1,len(paragraphs)+1)]
+    if set(paragraphs) == set(ordered) and "\n".join(units[p] for p in ordered) == whole:
+        offset = 0
+        for path in ordered:
+            unit = units[path]
+            unit_offsets[path] = offset
+            items = []
+            cursor = 0
+            for line in unit.split("\n"):
+                # The first block is p.text; only subsequent printed item
+                # headers introduce p.items, including their continuation lines.
+                label = ITEM_RE.match(line) if cursor else None
+                if label:
+                    number = parse_cn_numeral(label.group(1) or label.group(2))
+                    items.append((number,cursor,label.end()))
+                cursor += len(line)+1
+            counts = Counter(number for number,_,_ in items)
+            for index,(number,start,prefix) in enumerate(items):
+                end = items[index+1][1]-1 if index+1 < len(items) else len(unit)
+                child = f"{path}.{number}"
+                if number and counts[number] == 1 and units.get(child) == unit[start:end]:
+                    unit_offsets[child] = offset+start
+                    # Only this trusted item and its printed subitem addresses
+                    # are eligible. Numerals in the body remain material.
+                    material.difference_update(range(offset+start,offset+start+prefix))
+                    for a, b in _subitem_prefixes(units[child]):
+                        material.difference_update(range(offset+start+a, offset+start+b))
+            offset += len(unit)+1
 
     def positions(path, quote, spans, verified_layout=False):
         unit = units.get(path)
-        if (verified_layout and quote and unit and "\n" in unit and
-                unit.replace("\n", "") == quote and unit in whole and
-                whole.find(unit) == whole.rfind(unit)):
+        start = unit_offsets.get(path)
+        if start is None or not quote or not unit:
+            return set()
+        if verified_layout and "\n" in unit and unit.replace("\n", "") == quote:
             # A successful typed projection already verified its explicitly
             # declared printed-line joining. Preserve original source offsets;
             # no words, spaces or punctuation are normalized here.
             original = [i for i, char in enumerate(unit) if char != "\n"]
-            start = whole.index(unit)
             return {start + original[i] for a,b in spans for i in range(a,b)
                     if 0 <= i < len(original)}
-        if (not quote or not unit or quote not in unit or unit.find(quote) != unit.rfind(quote)
-                or unit not in whole or whole.find(unit) != whole.rfind(unit)):
+        if quote not in unit or unit.find(quote) != unit.rfind(quote):
             return set()
-        start = whole.index(unit) + unit.index(quote)
+        start += unit.index(quote)
         return {start+i for a,b in spans for i in range(a,b) if 0 <= i < len(quote)}
+
+    def candidate_positions(path, quote, spans):
+        # Bound uncertainty without crediting any candidate as mapped/extracted.
+        # Repeated/overlapping excerpts stay within their trusted structural unit.
+        unit = units.get(path)
+        offset = unit_offsets.get(path)
+        if offset is None or not quote or not unit:
+            return set()
+        def starts(text, part):
+            start = text.find(part)
+            while start >= 0:
+                yield start
+                start = text.find(part, start+1)
+        return {offset+start+i for start in starts(unit,quote)
+                for a,b in spans for i in range(a,b) if 0 <= i < len(quote)}
+
+    def direct_mappings(rows):
+        for row in rows:
+            yield row["key"][4], row["key"][-1], row.get("directCoverage", row)
+
     mapped = set()
     possible = set()
     unresolved_location = False
-    for row in mappings:
-        path, quote = row["key"][4],row["key"][-1]
+    for path, quote, row in direct_mappings(mappings):
         actual = positions(path,quote,row["spans"])
         mapped |= actual
         if row["spans"] and not actual:
-            unresolved_location = True
+            candidate = candidate_positions(path,quote,row["spans"])
+            possible |= candidate
+            if not candidate:
+                unresolved_location = True
         for item in row.get("ambiguous",[]):
             for start in item["starts"]:
-                candidate = positions(path,quote,[[start,start+len(item["term"])]])
+                candidate = candidate_positions(path,quote,[[start,start+len(item["term"])]])
                 possible |= candidate
                 if not candidate:
                     unresolved_location = True
@@ -1253,16 +1327,15 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
             definite.append({"path":record["path"],"quote":record["quote"],
                              "reason":"whole actual record lacks mapped material"})
     checked_mapping_positions = set()
-    for row in verified_mappings:
-        checked_mapping_positions |= positions(row["key"][4],row["key"][-1],row["spans"])
+    for path, quote, row in direct_mappings(verified_mappings):
+        checked_mapping_positions |= positions(path,quote,row["spans"])
     extracted &= checked_mapping_positions
     # A verified introduction establishes only the common actor/relation of the
     # listed children, not the children's detailed semantics. Credit it only
     # when its exact source is the entire prefix before the first pinned item
     # and each actual child record independently passed its own projection.
     if records and all(r["verified"] for r in records):
-        for row in verified_introductions or []:
-            path, quote = row["key"][4],row["key"][-1]
+        for path, quote, row in direct_mappings(verified_introductions or []):
             parent = units.get(path)
             children = [text for child,text in units.items() if child.startswith(path+".")]
             if (not parent or not children or not quote.endswith("：") or
@@ -1524,6 +1597,8 @@ def complete_article_errors(previous: list[dict], current: list[dict], affected:
         # extraction defect may explain absent structured evidence, but never
         # silently excuses unmapped source words. Ambiguous placement remains
         # a separate review finding, with no claim of complete coverage.
+        # Bounded candidates exclude only their own coordinates; the unresolved
+        # flag is reserved for placement that cannot even be bounded this way.
         if (row["status"] == "partial" and row.get("readableRecords")
                 and not row.get("unresolvedMappingLocation")):
             gaps = row.get("unmappedSourceSpans", [])
@@ -1531,14 +1606,7 @@ def complete_article_errors(previous: list[dict], current: list[dict], affected:
                          for i in range(span["start"], span["end"])}
             certain = []
             for span in gaps:
-                runs = []
-                for i in range(span["start"], span["end"]):
-                    if i in ambiguous:
-                        continue
-                    if runs and runs[-1][1] == i:
-                        runs[-1][1] += 1
-                    else:
-                        runs.append([i, i + 1])
+                runs = _text_runs(set(range(span["start"], span["end"])) - ambiguous)
                 certain.extend({"start": a, "end": b,
                                 "text": span["text"][a-span["start"]:b-span["start"]]}
                                for a, b in runs)

@@ -1,0 +1,8 @@
+[
+  {
+    "law_id": "cn_03_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentReward",
+    "theorem": "CnLaw.Semantics.PatentReward.reward_without_remuneration_iff"
+  }
+]

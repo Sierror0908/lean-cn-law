@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.working_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.listing_alone"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.monitoring_needs_listing"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.standard_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.unit_highest_only"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.bar_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.filing_does_not_cure_failure"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.working_bar_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.other_route_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.neither_verification_route"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.unknown_scope_preserved"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.procedure_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.chart_alone"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.task_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.authorization_does_not_qualify_person"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.dispute_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.highest_not_enough"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.assessment_iff"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.wrong_authority"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence",
+    "theorem": "CnLaw.Semantics.Economic.Metrology.VerificationEvidence.assessment_not_a_dispute_basis"
+  }
+]

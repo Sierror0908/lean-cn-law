@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_02_025",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.decision_limits"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.refusal_requirements"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.separate_months"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.suit_deadline"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.notice_edges"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.challenge_iff"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.court_fork"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.late_refusal"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.advice_exception"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.silence_window"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.review_receipt"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.judges_iff"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.vote_iff"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.majority_edges"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies",
+    "theorem": "CnLaw.Semantics.StateCompensationProcedure.inconsistent_vote"
+  }
+]

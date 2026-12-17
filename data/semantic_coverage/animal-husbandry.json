@@ -1,0 +1,176 @@
+[
+  {
+    "law_id": "cn_05_037",
+    "article": "21",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.livestock_art21_art24_new_genetic_resource_gap"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.licenseRequired_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.nonHousehold_never_exempt"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.unresolved_exemption_stays_undetermined"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.issuingAuthority_provincial_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.decisionDeadline_geneticMaterial_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.decisionDeadline_otherBreedingStock_unspecified"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.farmerExempt_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.farmer_exemption_defeats_requirement"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "31",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.livestock_art24_art31_approved_import_licensed_yet_banned"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art82_farmer_exempt_blocks_unlicensed"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art82_unlicensed_fineDue_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art82_seize_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art82_revoke_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art82FineWithin_high_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art82FineWithin_low_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art82Fine_threshold_unique_overlap"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art82Fine_threshold_jump"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85_triggers_items1_to_4_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85_excludes_items5_and_6"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85_revoke_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85FineWithin_high_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85FineWithin_low_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85Fine_threshold_unique_overlap"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense",
+    "theorem": "CnLaw.Semantics.AnimalHusbandry.BreedingLicense.art85Fine_threshold_jump"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.SlaughterQuality.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.SlaughterQuality.edges1"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.SlaughterQuality.edges2"
+  },
+  {
+    "law_id": "cn_05_037",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.SlaughterQuality.common_positive_iff"
+  }
+]

@@ -324,6 +324,24 @@ def mask_lean_source(source: str) -> str:
             i += 2
             continue
 
+        # Lean raw strings close at a quote followed by the opening hash count.
+        # Backslashes are literal, even immediately before the closing quote.
+        if ch == "r" and nxt in ('"', '#') and (
+            i == 0 or not (source[i - 1].isalnum() or source[i - 1] in "_'!?")
+        ):
+            quote = i + 1
+            while quote < n and source[quote] == '#':
+                quote += 1
+            if quote < n and source[quote] == '"':
+                delimiter = '"' + source[i + 1:quote]
+                close = source.find(delimiter, quote + 1)
+                end = n if close < 0 else close + len(delimiter)
+                while i < end:
+                    if chars[i] != "\n":
+                        chars[i] = " "
+                    i += 1
+                continue
+
         if ch == '"':
             chars[i] = " "
             in_string = True

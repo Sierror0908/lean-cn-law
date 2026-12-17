@@ -438,13 +438,15 @@ def render(root, data, lang, pilot, portable=False, *, verdicts=None):
 """
 
 
-def render_outputs(root=ROOT, destination=None):
-    """Yield the four pages and, for the live site, their shared revision last."""
+def render_outputs(root=ROOT, destination=None, *, cross_source=None):
+    """Yield all review pages and, for the live site, their shared revision last."""
+    import build_cross_review
     from build_defect_ledger import build_ledger
     from practice_portal import matched_verdicts, read_verdicts
 
     ledger = build_ledger(root, include_source_proofs=True)
     data = collect(root, ledger=ledger)
+    yield from build_cross_review.render_outputs(root, data, destination, cross_source)
     # Keep evidence outside the review fingerprint and the blind pilot.
     verdicts = matched_verdicts(ledger, read_verdicts(root))
     data["revision"] = digest(canonical(data))
@@ -457,13 +459,13 @@ def render_outputs(root=ROOT, destination=None):
         yield root / "site/review-version.json", canonical(data["revision"]) + "\n"
 
 
-def build(root=ROOT, destination=None, check=False):
+def build(root=ROOT, destination=None, check=False, *, cross_source=None):
     from generation.site_output import write_if_changed
     from sync_registry import reuse_theorem_scans
 
     # The community website and portable exports run this entry point directly.
     with reuse_theorem_scans():
-        for path, content in render_outputs(root, destination):
+        for path, content in render_outputs(root, destination, cross_source=cross_source):
             if not check:
                 write_if_changed(path, content)
 
@@ -471,4 +473,10 @@ def build(root=ROOT, destination=None, check=False):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--portable", type=Path, help="Write self-contained pages outside the site")
-    build(destination=cli.parse_args().portable)
+    cli.add_argument("--cross-source", help="Portable cross-review replay source as OWNER/REPO@COMMIT")
+    cli.add_argument("--check", action="store_true", help="Validate without writing pages")
+    args = cli.parse_args()
+    try:
+        build(destination=args.portable, check=args.check, cross_source=args.cross_source)
+    except ValueError as exc:
+        cli.error(str(exc))

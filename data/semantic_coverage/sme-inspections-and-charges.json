@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_05_033",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.inspection_basis"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.disguised_training"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.refusal_iff"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.catalogue_to_refusal"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.fine_alone"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.listed_still_restricted"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.catalogue_scope"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.below_multiple"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.multiple_routes"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.unknown_count"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.infeasible"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.outside_duty"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.direct_responsibility"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.investigation_without_discipline"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.residual_ground"
+  },
+  {
+    "law_id": "cn_05_033",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges",
+    "theorem": "CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges.coercion_beyond_government"
+  }
+]

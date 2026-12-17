@@ -5,6 +5,15 @@
 
 ---
 
+## 2026-12-17 · 跨学科社区最宽松平等署名原则（恢复 Issue / Discussion / 评论全渠道纳入贡献者墙）
+
+- **主导/共识**：`@YinkaiYu` 明确长期治理原则（回退 [PR #2358](https://github.com/lean-cn-law/lean-cn-law/pull/2358) 对贡献者墙采集范围的收窄并向 `@maix00` 同步说明）
+- **决定**：
+  1. **采用跨学科最宽松平等署名标准**：本社区属于法学与形式化验证深度交叉的公益开源共同体，许多仅参与法学复核、条文勘误与法理辨析的学者、律师和实务工作者并不写代码或提 PR，而是仅通过 **Issue、GitHub Discussions 或公开评论**贡献极高价值的专业判断（如此前由 Discussion 提出的“法律术语相对性”洞察）。因此，本社区不沿用常规软件工程仓库“仅认代码与 PR”的署名门槛，坚持以**最宽松的平等署名标准**尊重每一次真实人类公开参与：提交、共同作者、PR（含未合入）、PR 评审与逐行/会话评论、提交评论、**Issue 发起与评论、GitHub Discussions 发帖/评论/嵌套回复**以及公开 Project #1 卡片创建者与草稿作者，一律同等纳入贡献者墙（按用户名字母序展示，仅过滤机器人与明确排除的自动化账号）。
+  2. **恢复全渠道采集与历史署名保护**：恢复 `scripts/sync_contributors.py` 对 Issue、评论与 Discussions 的完整采集逻辑及看板临时不可用时的历史署名保留机制，同步恢复 `.github/workflows/contributors.yml`、双语 `CONTRIBUTING*.md`、`docs/{,en/}maintainer-playbook.md`、站点渲染文档及单元测试，并重新同步完整贡献者名单；今后不得单方面按纯软件工程口径收窄自动署名范围。
+- **理由 / 适用范围**：确保非代码型法学与跨学科贡献者获得与代码开发者完全平等的公开致谢，避免因套用常规开源工程习惯误删关键法学参与者。适用于 `scripts/sync_contributors.py`、`.github/workflows/contributors.yml`、`CONTRIBUTING*.md`、`docs/{,en/}maintainer-playbook.md`、`site/assets/contributors.json` 及双语 `README*.md`。
+- **出处**：回退并取代 [PR #2358](https://github.com/lean-cn-law/lean-cn-law/pull/2358)，详见恢复与原则固化 [PR #2377](https://github.com/lean-cn-law/lean-cn-law/pull/2377)
+
 ## 2026-12-16 · 全仓人类可读性、反 AI 自造黑话体检复盘与永久 CI 防退化护栏
 
 - **主导/共识**：仓库深度可读性专项体检与治理共识（余荫铠 `@YinkaiYu` 发起专项要求，经四批 PR 分层落实并由独立审查者逐批收敛）

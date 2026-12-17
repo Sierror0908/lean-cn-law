@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_02_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.branch_iff"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.unverified_founder"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.reply_iff"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.recommendation_pending"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.protest_cooperation"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.correction_limits"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.independent_powers"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.outside_hierarchy"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.simultaneous_report"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.disputed_application"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.staffing_split"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.team_iff"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.missing_counts"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.inconsistent_roster"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.team_boundaries"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.opinion_without_vote"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.chief_distinction"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.decision_scope"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.report_without_deciding"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Procuratorate.Organization",
+    "theorem": "CnLaw.Semantics.Procuratorate.Organization.conflicting_records"
+  }
+]

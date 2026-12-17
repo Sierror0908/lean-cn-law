@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_02_026",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.ordinary_routes"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.Judge.entry_iff"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.Judge.clear_history"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.judge_pending_exception"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.pending_end"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.Prosecutor.entry_iff"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.Prosecutor.clear_history"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.pending_record"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.Prosecutor.continuing_iff"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.prosecutor_family"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture",
+    "theorem": "CnLaw.Semantics.JudicialOffice.conflicting_capacity"
+  }
+]

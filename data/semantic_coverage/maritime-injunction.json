@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_09_005",
+    "article": "51",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.direction_iff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "52",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.wrong_place"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "53",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.agreements_neutral"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "54",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.application_iff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "55",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.security_iff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "55",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.discretionary_security"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "56",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.conditions_iff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "56",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.breach_and_worsening"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.rejection_iff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.security_overrides"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.minute_boundary"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "58",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.first_only"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "58",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.separate_clocks"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "58",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.no_stay"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "58",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.objection_not_enough"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "60",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.compensation_iff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "60",
+    "module": "CnLaw.Semantics.Procedural.Maritime.Injunction",
+    "theorem": "CnLaw.Semantics.Maritime.Injunction.revocation_distinct"
+  }
+]

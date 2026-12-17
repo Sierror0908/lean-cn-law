@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_02_047",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.territorial_applicable_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.hk_resident_or_entity_extraterritorial_without_target"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.non_resident_extraterritorial_requires_target"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.non_hk_entity_extraterritorial_gap"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.pre_effective_day_excluded"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.effective_day_requires_2300_fact"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.default_hksar_jurisdiction_when_art55_negated"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.prosecution_requires_sj_consent_but_arrest_detention_bail_unaffected"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.judgment_public_even_when_trial_closed"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.hearing_public_suitability_boundary"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.bail_denied_unless_sufficient_grounds"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.endangering_conduct_bars_designation_and_terminates"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.non_jury_certificate_fixes_three_judge_panel"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.ce_certificate_required_and_binding_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.art55_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.art56_stage_authority_bijective"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.procedural_law_splits_by_jurisdiction"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.nsl_prevails_on_local_inconsistency"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "66",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.JurisdictionAndProcedure.effective_day_is_20200630"
+  }
+]

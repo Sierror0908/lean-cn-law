@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_04_045",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.resignation_windows"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.unverified_receipt_or_clock"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.unfinished_or_pending"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.order_to_resign"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.absence_limits"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.partial_counts"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.adjacent_assessments"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.overlap"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.medical_switch"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.inconsistent_or_outside"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.notice_complete"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.retirement_thresholds"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.contradictory_approval"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.missing_years"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.review_limit"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.appeal_limits"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.extension_requires_both"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.CivilServant.Exit",
+    "theorem": "CnLaw.Semantics.CivilServant.Exit.unknown_extension"
+  }
+]

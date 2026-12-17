@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_02_031",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.committee_basis"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.announcement_iff"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.order_scope"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.ownership_path"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.joint_approval"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.change_bar"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.unilateral_difference"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.delegated_difference"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.secondary_conditions"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.outstanding_filing"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.facility_prohibition"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.protection_without_damage"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.rights_independent"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.outsider_pending"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.cumulative_duties"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.execution_limit"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Duties",
+    "theorem": "CnLaw.Semantics.NationalDefense.Duties.protection_iff"
+  }
+]

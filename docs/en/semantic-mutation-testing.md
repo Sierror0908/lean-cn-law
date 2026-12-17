@@ -50,6 +50,36 @@ Semantic mutation testing therefore pairs with the repository's complementary sa
 | **Cross-representation & blind checks** | Did both definition and theorems jointly omit a statutory prerequisite or diverge across provisions? | [`NormVerify`](../norm-verify-pilot.md), [element blind evaluation](element-evaluation.md), [`RulePair`](rule-pairs.md) |
 | **Independent doctrinal legal review** | Do formal premises match authoritative official text, interpretive splits, and legislative discretion boundaries? | [3-track audit & legal review](../../CONTRIBUTING_EN.md) |
 
+### Generating counterexamples and stronger regression theorems
+
+The [counterexample agent](../../scripts/semantic_counterexample_agent.py) uses the original model as a regression baseline. It combines deterministic search with Lean feedback. Run it only in a trusted checkout. It needs no model service and leaves source files, proofs and benchmarks untouched.
+
+```sh
+lake build CnLaw.Semantics.Social.LaborContract.Basic CnLaw.Semantics.Constitutional.Legislation.RecordReview \
+  CnLaw.Semantics.Economic.Taxation.IncomeTax CnLaw.Findings.NationalAudit.Ecological
+python scripts/semantic_counterexample_agent.py --case social-03 --case constitutional-03
+python scripts/semantic_counterexample_agent.py --jobs 4 > feedback.json
+python scripts/semantic_counterexample_agent.py --jobs 4 --emit-lean > Suggestions.lean
+lake env lean Suggestions.lean
+python scripts/semantic_counterexample_agent.py --extra --list
+python scripts/semantic_counterexample_agent.py --extra --jobs 4 > extra.json
+```
+
+For `social-03`, the agent varies the fixed term and finds a change from 1 to 0 at three months. Asking Lean to prove a constant result of 1 for every term yields possible counterexample regions. The agent uses them to propose the following claim. It proves the claim in the original module and uses the three-month witness to prove its negation in the mutant.
+
+```lean
+∀ x : Nat, 3 ≤ x → x ≤ 11 → maxProbationMonths (.fixedTerm x) = 1
+```
+
+- **Search**. Reconstruct edits from trusted sources and check module hashes and fingerprints. [Input definitions](../../scripts/semantic_agent_domains.py) cover finite types, 0 through 40 and neighbours of integer literals in the definition. One argument or field varies while others stay fixed. Record coverage is limited to the listed combinations. The agent reads no curated witnesses or expected outputs.
+- **Verification**. Use `#eval` only to suggest differences. Lean proves the original value and a distinct mutant value, then checks finite case tables, intervals, integer linear relations or percentages. Only numeric hints about one variable enter synthesis. Every accepted proof passes an axiom audit. Each Lean call has a 90-second timeout. Mutant checks are module-local and exclude downstream recompilation.
+- **Review**. Inspect `input`, `expected`, `observed` and `counterexample` in the JSON. Compare rejected claims in `attempts` with `theorem` and `refutation`. Only `strengthened` rows qualify for export. The `--emit-lean` option reruns the search, deduplicates by module and proof body, and verifies the whole file against the original imports. Independently check the statutory basis, fixed inputs and domain before adoption. Results for research proposals apply only to those proposals.
+- **Limits**. Both validators reject a `rejected_input` witness. A `witness_only` row has a certified difference but no verified generalization. A `no_witness` row exhausts the search. An `existing_rejection` indicates an existing proof caught the edit. Exit 0 means normal completion, 1 indicates an `inconclusive` result, and 2 indicates an argument, preflight or export failure.
+
+For guarded slices the search compares both validation vectors and stops on disagreement. Valid differences take priority. The selected input must be certified as valid or invalid in both versions. Generalizations and their refutations retain the validity premise.
+
+At `e5283db6`, 30 of 32 historical survivors yielded both proofs, giving 26 distinct theorems. The `economic-14` input failed validation. The agent found no witness for `social-24` and made no equivalence claim. The separate `--extra` run covers edits to the same declarations excluded from the historical benchmark. Both cohorts share the input design and cannot estimate detection on unseen models.
+
 ## 4. Quick Start & Extending Operators
 
 To compare how local models and bisection use proved counterexamples to revise thresholds, replay the three runs in [Semantic agent runtime and held-out evaluation](semantic-agent-runtime.md).

@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.resolution_approves_measures"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.directlyCovered_iff"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.collectiveBenefitAllowed_iff"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.eligibleForLeave_iff"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.eligibleArt4Item1_iff"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.standardPension_ge_floor"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.workInjuryPension_ge_floor"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.postPRC_rate_monotone"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.dual_qualification_gap_iff"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.art5_preserve_floor_bounds"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.incapacitated_partition"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.applyBonusPreserveFloor_none_iff"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.applyBonusHardWageCap_none_iff"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.resignation_floor_ge_2000"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.resigned_resettlement_exceeds_retired_iff"
+  },
+  {
+    "law_id": "cn_04_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Administrative.ResettleCadres.Benefits",
+    "theorem": "CnLaw.Semantics.Administrative.ResettleCadres.art16_liberation_war_rate_gap"
+  }
+]

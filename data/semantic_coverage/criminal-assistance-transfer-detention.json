@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_09_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.preDetentionStatus_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.preDetention_time_invariant"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.preDetentionExamples"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.applicationStatus_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.application_time_invariant"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.conversionPermitted_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.statutoryMin_irrelevant"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.conversionExamples"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.offset_one_day_one_day"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.offsetExamples"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.rulingIsFinal_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.detention_candidates_disagree_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDetention",
+    "theorem": "CnLaw.Semantics.InternationalCriminalAssistance.TransferDetention.transferGapExamples"
+  }
+]

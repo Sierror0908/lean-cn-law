@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_08_002",
+    "article": "25",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.inspection_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "25",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.refusal_measures"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "25",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.release_scope"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "26",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.access_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "26",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.excess_defeats_approval"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.routes"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.clock_partition"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.no_clock"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.scope_difference"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.immediate_notice"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "30",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.unrelated_object"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "30",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.distinct_grounds"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.staff_threshold"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.common_steps"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.incomplete_roster"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.recording_required"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.unlisted_evidence"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "33",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.provincial_route"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "33",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.limited_decision"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "35",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.withdrawal_steps"
+  }
+]

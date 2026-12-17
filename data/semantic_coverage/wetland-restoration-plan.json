@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_07_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.important_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.general_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.national_priority_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.priority_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.rescue_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.rescue_without_priority"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.missing_plan_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.listing_does_not_settle_grade"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.strictly_before"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.adjacent_events"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.missing_order"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.review_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.omitted_sector"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.late_consultation"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.implementation_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.acceptance_iff"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.oversight_and_need"
+  },
+  {
+    "law_id": "cn_07_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.WetlandRestoration.Plan",
+    "theorem": "CnLaw.Semantics.WetlandRestoration.Plan.evaluation_iff"
+  }
+]

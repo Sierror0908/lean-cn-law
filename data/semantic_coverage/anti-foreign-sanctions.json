@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_02_048",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.discriminatory_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.listingEligible_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.listing_unknown_participation"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.extendedEligible_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.extended_excludes_already_listed"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.extended_item4_organization_status"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.countermeasureSubject_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.visaMeasureWithin_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.propertyMeasureWithin_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.transactionMeasureWithin_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.otherNecessaryMeasureWithin_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.disposition_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.art11Exposure_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.art12Prohibited_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.art12PrivateClaim_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures",
+    "theorem": "CnLaw.Semantics.AntiForeignSanctions.claim_negated_of_not_infringed"
+  }
+]

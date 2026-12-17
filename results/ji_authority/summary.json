@@ -1,0 +1,70 @@
+{
+  "as_of": "2026-12-12",
+  "pinned_mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "records_sha256": "1183fa8e99454ea922dcdb06ebf87ff1b50263fb3041c7fe9cf45c6520672c38",
+  "mirror_directories_total": 727,
+  "historical_trees_excluded": 180,
+  "court_counts_total": {
+    "最高人民检察院": 46,
+    "最高人民法院": 681
+  },
+  "reconciled_status_counts": {
+    "live_active": 576,
+    "repealed": 137,
+    "amended_or_superseded": 7,
+    "undetermined": 7
+  },
+  "live_carrier_counts": {
+    "解释": 192,
+    "规定": 182,
+    "规则": 7,
+    "批复": 128,
+    "决定": 3,
+    "通知": 19,
+    "意见": 2,
+    "解答": 0,
+    "函": 7,
+    "其他": 36
+  },
+  "live_doc_series_counts": {
+    "fa_shi": 6,
+    "gao_jian_fa_shi_zi": 33,
+    "fa_fa": 8,
+    "fa_fu": 10,
+    "historical_or_other_judicial": 20,
+    "other_department_joint": 0,
+    "missing": 499
+  },
+  "live_committee_counts": {
+    "with_committee_passage": 20,
+    "without_committee_passage": 556
+  },
+  "live_date_coverage": {
+    "with_passed_date": 20,
+    "joint_with_dual_committee_dates": 4,
+    "with_promulgated_date": 68,
+    "with_effective_date": 208,
+    "effective_by_source": {
+      "committee_clause": 2,
+      "announcement_clause": 15,
+      "last_article": 187,
+      "closing_fulltext": 4
+    },
+    "comparable_passed_and_effective": 17,
+    "comparable_promulgated_and_effective": 18,
+    "comparable_docno_and_issuer": 72
+  },
+  "live_parent_citation_counts": {
+    "explicit_parent_and_body_cited": 209,
+    "explicit_parent_other_body_cited": 10,
+    "explicit_parent_enacting_only": 68,
+    "body_cited_no_explicit_parent": 196,
+    "no_national_law_citation": 93
+  },
+  "live_formal_anomalies_count": 0,
+  "live_formal_anomalies": [],
+  "all_mirror_kernel_finding": "pendingVerification",
+  "crosswalk_curated_total": 36,
+  "crosswalk_mirror_matched_total": 36,
+  "crosswalk_docno_stripped_in_mirror": 35
+}

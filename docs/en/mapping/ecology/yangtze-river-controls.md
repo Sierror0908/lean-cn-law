@@ -1,0 +1,22 @@
+## Yangtze shoreline controls, river operations and ecological dispatch
+
+[Yangtze River Protection Law](https://www.mee.gov.cn/ywgz/fgbz/fl/202012/t20201227_814985.shtml) · cn_07_019 · adopted 2020-12-26 · effective 2021-03-01 · [laws in force as of 2026-08-28](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)
+
+Module `CnLaw.Semantics.Ecology.YangtzeRiver.Controls` · Namespace `CnLaw.Semantics.YangtzeRiver.Controls`
+
+| Provision | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 26.2 | Use exact rational metres to the nearest main-stem or tributary shoreline. For construction or expansion of a chemical park or project, 999 and 1000 metres are inside the inclusive limit, 1001 outside. With no measurement, only exclusion of every combination rules out the ban. | `chemical_iff`, `distance_edges`, `missing_distance` |
+| 27.2 | For a vessel in a designated habitat exclusion zone, check statutory necessity and consent obtained by the State Council transport authority from its agriculture and rural affairs counterpart. Even with both, mitigation remains mandatory. | `navigation_basis`, `mitigation_survives` |
+| 28.1, 28.2 | Lawful permission from the basin agency or a local water authority at or above county level meets the permit test. Either a closed area or a closed season still bars extraction. | `sand_checks` |
+| 30.1, 30.2 | An interprovincial plan requires consultation with provincial governments, solicitation of relevant State Council departments’ views and prior approval by the State Council or its authorised department before implementation. Annual scheduling requires an already approved plan actually used as its basis. | `allocation_iff`, `plan_basis` |
+| 31.2, 31.3 | The basin agency must also include ecological water in the annual schedule. Even where a covered project has operating rules and a routine mechanism for ecological dispatch, inadequate releases trigger corrective measures and supervision by the water authority. | `annual_conditions`, `correction_independent` |
+| 51.2 | Waterborne transport in the basin of highly toxic chemicals suffices. Other hazardous chemicals must fall under the national inland shipping ban. Consent to navigate does not lift the cargo restriction. | `cargo_iff` |
+| 53.1 | Productive fishing in an aquatic life reserve is prohibited. The other route requires key waters, a nationally specified period and natural fishery resources together. Beyond the main stem, important tributaries, large connected lakes and designated estuary zones, key-water status requires separate evidence. | `water_scope`, `fishing_iff`, `reserve_controls`, `period_controls` |
+| 86.1 | Given prohibited fishing, the ordinary band is 10,000 to 50,000 yuan. Electric fishing, poisoning, blasting, comparable methods or other serious circumstances raise it to 50,000 to 500,000 yuan. Both ends are inclusive. With severity unknown, 50,000 yuan fits both bands. A sum in only one is unresolved, one outside both fails. Tests cover endpoints and adjacent fen. | `fine_bands`, `common_endpoint`, `unknown_severity`, `higher_only`, `fine_edges` |
+
+Each test concerns one activity at the same place and time. Unverified or conflicting evidence leaves that fact unresolved. A negative result excludes only the condition tested. The model issues no permits or sanctions. It assumes the relevant actor and project category have been identified. For 31.3, check the statutory reach and project type externally. No universal release threshold or ranking among uses is inferred.
+
+[Sand mining rules](https://cjjjd.ndrc.gov.cn/gongzuodongtai/quanweifabu/guanfangfabu/202412/t20241205_1394872.htm) arts. 6, 7, 16 and 25 support separate spatial and temporal checks. The specific enforcement powers for provincial boundary reaches are not extended basin-wide. The [fishing notice](https://fgs.moa.gov.cn/flfg/202002/t20200217_6337172.htm) allows earlier starts in certain waters. Verify the period for the location independently. Article 53.1 does not impose the second route’s time limit on reserves, including where the two areas overlap.
+
+The ministry text uses “；” after “保证河湖生态流量” in 31.3, where the pinned mirror uses “;”. Quotations follow the ministry. No other difference was found in the excerpts. Existing work on 26.3, 84 and 88 is unchanged. Independent comparison with extracted rules and legal review remain pending.

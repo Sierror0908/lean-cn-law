@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_034",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.design_scope"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.design_routes"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.construction_bars"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.filing_sequence"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.use_triggers"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.filing_duty_and_stop"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.permit_routes"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.inspection_limit"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.inspection_edges"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.duty_without_permission"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.acceptance_without_opening"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.patrol_cumulative"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.residual_enterprise"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.heritage_conditions"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.distinct_team_routes"
+  },
+  {
+    "law_id": "cn_04_034",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.FireProtection.Regime",
+    "theorem": "CnLaw.Semantics.FireProtection.Regime.separate_powers"
+  }
+]

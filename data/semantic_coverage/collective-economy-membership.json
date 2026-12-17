@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_03_024",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.resident_basis_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.former_registration_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.general_addition_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.birth_and_marriage_differ"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.extension_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.exact_three_quarters"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.two_thirds_and_unlisted_right"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.defective_ballots"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.permission_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.permission_before_exit"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.loss_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.appointment_limits"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.retention_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.loss_alone_insufficient"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.marriage_shield_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.acquired_elsewhere"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.marriage_needs_evidence"
+  }
+]

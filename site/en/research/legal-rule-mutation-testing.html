@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can a Lean proof pass when a legal rule is encoded incorrectly? — LEAN-CHINA-LAW</title>
+  <meta name="author" content="Lean CN Law Community">
+  <meta name="description" content="Yes. Lean checks the stated proposition. The first legal rule mutation test covered only three injected errors in copies of two modules. The authors reported 0/3 detected by existing proofs and 3/3 by added assertions. This sample cannot establish a repository-wide error rate.">
+  <link rel="canonical" href="https://lean-cn-law.com/en/research/legal-rule-mutation-testing.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://lean-cn-law.com/research/legal-rule-mutation-testing.html">
+  <link rel="alternate" hreflang="en" href="https://lean-cn-law.com/en/research/legal-rule-mutation-testing.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261213reader">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Back to LEAN-CHINA-LAW Portal">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">Portal</a>
+        <a href="../docs/about-lean.html">About Lean</a>
+        <a href="../public/index.html">Public Reports</a>
+        <a href="../research/index.html" aria-current="page">Research Reports</a>
+        <a href="../theorem-map/index.html">Theorem Map</a>
+        <a href="../docs/roadmap.html">Roadmap</a>
+        <a href="../docs/dashboard.html">Dashboard</a>
+        <a href="../defects/index.html">Defects</a>
+        <a href="../docs/contributing.html">Contribute</a>
+        <a class="lang-switch" href="../../research/legal-rule-mutation-testing.html" aria-label="切换中文">中文</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">Pneuma</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="Contents">
+      <a class="toc-back" href="../index.html">← Back to Portal</a>
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+          <li><a href="#sec-1">What can a proof miss?</a></li>
+          <li><a href="#sec-2">What changed in the first experiment?</a></li>
+          <li><a href="#sec-3">How can I reproduce it?</a></li>
+          <li><a href="#sec-4">How can I report a difference?</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>Can a Lean proof pass when a legal rule is encoded incorrectly?</h1>
+        <p class="article-lead">Yes. Lean checks the stated proposition. The first legal rule mutation test covered only three injected errors in copies of two modules. The authors reported 0/3 detected by existing proofs and 3/3 by added assertions. This sample cannot establish a repository-wide error rate.</p>
+        <div class="article-meta-line"><span><a href="../research/phase-3.html#legal-rule-mutation-testing">Abstract in the Phase-3 report</a></span><span><a href="https://github.com/lean-cn-law/lean-cn-law/issues/2252">Join the discussion on GitHub</a></span></div>
+      </header>
+      <section><h2 id="sec-1">What can a proof miss?</h2>
+<p>A theorem may check which legal grounds an autonomous body needs to exercise a power without checking the action assigned to that power. Swapping the labels for exercising autonomy and implementing laws and policies locally can leave that theorem true.</p>
+<p>Mutation testing introduces a deliberate mistake in an isolated copy and asks whether existing checks reject it. Running the original and an equivalent rewrite also tests whether a new check rejects valid expressions.</p>
+<h2 id="sec-2">What changed in the first experiment?</h2>
+<p>The <a href="https://github.com/lean-cn-law/lean-cn-law/issues/2252#issuecomment-7736075726" target="_blank" rel="noopener">first report</a> compares the models with Articles 1(1) and 115 of the <a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_175349a7be7e4765a8bbe77b6d161232.html" target="_blank" rel="noopener">2018 revision of China’s Constitution</a>. Line numbers refer to the copies with temporary assertions added. Each row counts one injected change.</p>
+<div class="table-scroll"><table><thead><tr><th>Sample</th><th>Model change with source text preserved</th><th>Existing proofs</th><th>First rejection by added assertion</th></tr></thead><tbody><tr><td>A · WrongSubject</td><td>Attach the leadership property to another organization instead of the state</td><td>Pass</td><td>Line 232, wrong subject</td></tr><tr><td>A · WrongCoordinate</td><td>Replace the foundation property on the right of a coordination with a different property</td><td>Pass</td><td>Line 234, wrong right-hand property</td></tr><tr><td>B · WrongAction</td><td>Swap the actions for statutory autonomy and local implementation</td><td>Pass</td><td>Line 138, wrong action for the branch</td></tr></tbody></table></div>
+<p>For example, the temporary assertion below expects the first two branches to exercise authority and the third to implement. Swapping the last two actions violates that expectation. The three rejections detect injected changes. They do not establish three defects in the original models.</p>
+<pre><code>example : functionActions.expected .ordinaryLocalPowers = [.exerciseAuthority] ∧
+    functionActions.expected .statutoryAutonomy = [.exerciseAuthority] ∧
+    functionActions.expected .localImplementation = [.implement] := by decide</code></pre>
+<h2 id="sec-3">How can I reproduce it?</h2>
+<ol><li>Fetch both commits in a trusted checkout. Inspect <a href="https://github.com/lean-cn-law/lean-cn-law/blob/591eae8afd59029d085d9ee37f1c4b4937f2f6ff/CnLaw/Semantics/Constitution/GeneralPrinciples/StateOrgans.lean#L195-L225" target="_blank" rel="noopener">A · StateOrgans.lean</a> and <a href="https://github.com/lean-cn-law/lean-cn-law/blob/a83ddadbe5418735a3fd7fd201bff6bd0ce4d3e6/CnLaw/Semantics/Constitution/StateInstitutions/LocalOrgans/AutonomousPowers.lean#L45-L54" target="_blank" rel="noopener">B · AutonomousPowers.lean</a>. Keep later runs on other versions separate.</li><li>Review and save <code>prep.py</code> and <code>run.py</code> from the A/B section of the <a href="https://github.com/lean-cn-law/lean-cn-law/issues/2252#issuecomment-7736077034" target="_blank" rel="noopener">scripts and diagnostic logs</a> in one empty directory. Run the commands below from the repository root, replacing <code>&lt;scripts&gt;</code> and <code>&lt;Lean-bin&gt;</code> with absolute paths to the script directory and the Lean 4.36.0 binaries. The original used Python 3.12 on Windows. On macOS or Linux, remove the extensions from <code>lake.exe</code> and <code>lean.exe</code> in the runner.</li><li>Read each log. The original, equivalent rewrites and unguarded mutations should all pass. Only the three <code>Wrong…Guard</code> files should fail at the listed assertions. Build and import errors do not count as detections.</li></ol>
+<pre><code>git fetch origin 591eae8afd59029d085d9ee37f1c4b4937f2f6ff a83ddadbe5418735a3fd7fd201bff6bd0ce4d3e6
+python -B -X utf8 &quot;&lt;scripts&gt;/prep.py&quot;
+python -B -X utf8 &quot;&lt;scripts&gt;/run.py&quot; &quot;&lt;Lean-bin&gt;&quot; A B</code></pre>
+<h2 id="sec-4">How can I report a difference?</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/2252" target="_blank" rel="noopener">Share a replication</a> with the commits, Lean version, edits, first assertion that rejected each mutation and output others can inspect. Include the controls. The <a href="https://github.com/lean-cn-law/lean-cn-law/issues/2000" target="_blank" rel="noopener">LeanLawBench discussion</a> concerns benchmark design. These three public examples are development samples.</p>
+<ul><li><strong>Source check (2026-12-16)</strong> covers only the two provisions as amended on 11 March 2018. For a new edition, <a href="https://github.com/lean-cn-law/lean-cn-law/issues/2147" target="_blank" rel="noopener">trace dependencies</a> and recheck the text, expected relationships and affected proofs separately.</li><li><strong>Proof check.</strong> The authors reported the first run on 2026-12-15. A replay on 2026-12-16 in isolated copies on macOS with Lean 4.36.0 reproduced all three rejection locations.</li><li><strong>Human review (2026-12-16)</strong> of the legal interpretation and replication instructions remains open for independent legal and Lean contributors.</li></ul></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>
+        <div class="footer-contributors" data-contributors-root="../../" aria-label="Contributors">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
+        </div>
+        <p>Published for legislative research and public discussion; not formal legal advice.</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">As water flows, so justice holds its balance.</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Portal</a><a href="../public/index.html">Public Reports</a><a href="../research/index.html">Research Reports</a><a href="../docs/dashboard.html">Dashboard</a><a href="../defects/index.html">Defect Review</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a><a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a><a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js?v=20261210a"></script>
+</body>
+</html>

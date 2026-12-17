@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_07_013",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.file_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.review_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.area_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.missing_area"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.endpoints"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.central_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.residual_iff"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.major_switch"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.sufficient_area"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.council_steps"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.local_steps"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.notice_missing"
+  },
+  {
+    "law_id": "cn_07_013",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.MarineProject.Approval",
+    "theorem": "CnLaw.Semantics.MarineProject.Approval.charge_outside_exception"
+  }
+]

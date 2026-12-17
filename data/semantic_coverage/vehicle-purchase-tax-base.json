@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_05_054",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxBase",
+    "theorem": "CnLaw.Semantics.VehiclePurchaseTaxBase.acquisitionModes_cover"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxBase",
+    "theorem": "CnLaw.Semantics.VehiclePurchaseTaxBase.taxBase6_cases"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxBase",
+    "theorem": "CnLaw.Semantics.VehiclePurchaseTaxBase.missing_base_cases"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxBase",
+    "theorem": "CnLaw.Semantics.VehiclePurchaseTaxBase.missing_base_no_trigger"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxBase",
+    "theorem": "CnLaw.Semantics.VehiclePurchaseTaxBase.missingBaseCandidates_disagree_and_pending"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxBase",
+    "theorem": "CnLaw.Semantics.VehiclePurchaseTaxBase.art7_iff"
+  }
+]
