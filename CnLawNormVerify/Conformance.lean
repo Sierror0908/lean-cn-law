@@ -717,13 +717,15 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
     (structures : List NormSemanticsPilot.SourceStructure := [])
     (completeSources : List NormSemanticsPilot.CompleteSourceEvidence := [])
     (newGateAdvisory : Bool := false)
-    (registeredCatalog : List (String × String) := []) : MetaM Unit := do
+    (registeredCatalog : List (String × String) := [])
+    (antiBypassAdvisory : Bool := false) : MetaM Unit := do
   let env ← getEnv
   let mut errors : Array String := #[]
   let mut roots : Array Name := #[]
   let mut incomplete : Std.HashMap String (Array String) := {}
   let mut validityIncomplete : Std.HashMap String (Array String) := {}
   let mut newOrganizationIssues : Std.HashMap String (Array String) := {}
+  let mut antiBypassIssues : Std.HashMap String (Array String) := {}
   let mut strictErrors : Array String := #[]
   let mut families : Array FamilyOwner := #[]
   for i in [:env.header.moduleNames.size] do
@@ -844,7 +846,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
           if let some msg := registeredPendingDiagnostic? registeredInstruments registeredTitles prov then
             unless seenPending.contains msg do
               seenPending := seenPending.insert msg
-              incomplete := incomplete.insert m ((incomplete.getD m #[]).push
+              antiBypassIssues := antiBypassIssues.insert m ((antiBypassIssues.getD m #[]).push
                 s!"{decl}: {msg}")
       if modules.contains m && (p.edition.trimAscii.isEmpty || !knownEdition p || !familyEditionKnown families p || !support.all (fun s => !s.provision.edition.trimAscii.isEmpty && knownEdition s.provision && familyEditionKnown families s.provision)) then
         validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push
@@ -1224,6 +1226,11 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
     else
       strictErrors := strictErrors ++ orgIssues
       errors := errors ++ orgIssues
+    let antiBypass := antiBypassIssues.getD m #[]
+    if antiBypassAdvisory then
+      for issue in antiBypass do IO.println s!"REVIEW transition #2348: {issue}"
+    else
+      errors := errors ++ antiBypass
     -- Follow the actual per-module import DAG, not the union across unrelated
     -- modules in a full inventory.
     let mut imports := env.header.moduleNames.filter (fun n => n.toString == m)
@@ -1261,11 +1268,15 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       -- declarations have a different name from that range. Strip guillemets on
       -- both sides so French-quoted declarations (including names with spaces)
       -- cannot bypass the audit loop.
+      let legacyAuthored := n.toString == selected || n.toString.endsWith ("." ++ selected)
       let cleanName := ((privateToUserName n).toString.replace "«" "").replace "»" ""
       let absolute := selected.startsWith "_root_."
       let cleanSelected := ((selected.dropPrefix "_root_.").toString.replace "«" "").replace "»" ""
       let authored := cleanName == cleanSelected || (!absolute && cleanName.endsWith ("." ++ cleanSelected))
       unless authored do continue
+      if antiBypassAdvisory && !legacyAuthored then
+        IO.println s!"REVIEW transition #2348: {n}: guillemet- or _root_-qualified declaration enters strict conformance audit after transition window"
+        continue
       let refs := c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])
       -- Detect the actual typed constructor, not arbitrary numeric tuples.
       -- The legacy pair remains compilable for frozen models.
@@ -1310,12 +1321,19 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       if let .thmInfo _ := c then
         if mayMentionRuleComparison env directRuleCompDefs c.type then
           for issue in ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots #[] true {} c.type do
-            errors := errors.push s!"{n}: {issue}"
+            if antiBypassAdvisory then
+              IO.println s!"REVIEW transition #2348: {n}: {issue}"
+            else
+              errors := errors.push s!"{n}: {issue}"
         if let some reason := auxiliaryTag.getParam? env n then
           let expandedConsts ← collectExpandedConstants env c.type
           if expandedConsts.toList.any (fun d =>
               covered.contains d && modelTag.hasTag env d && isDefnInfo env d) then
-            errors := errors.push s!"{n}: theorem referencing a bound legal_model definition cannot be classified as legal_auxiliary (remove @[legal_auxiliary])"
+            let message := s!"{n}: theorem referencing a bound legal_model definition cannot be classified as legal_auxiliary (remove @[legal_auxiliary])"
+            if antiBypassAdvisory then
+              IO.println s!"REVIEW transition #2348: {message}"
+            else
+              errors := errors.push message
           else
             IO.println s!"REVIEW auxiliary theorem {n}: {reason}"
         else if !(c.type.getUsedConstants.any (fun d =>
@@ -1329,7 +1347,10 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         let returnsProp ← Meta.forallTelescope info.type fun _ ret => return (← Meta.whnf ret).isProp
         if returnsProp && mayMentionRuleComparison env directRuleCompDefs info.value then
           for issue in ← decoupledRuleComparisonSides env covered directRuleCompDefs moduleHasRoots #[] true {} info.value do
-            errors := errors.push s!"{n}: {issue}"
+            if antiBypassAdvisory then
+              IO.println s!"REVIEW transition #2348: {n}: {issue}"
+            else
+              errors := errors.push s!"{n}: {issue}"
       let model := modelTag.hasTag env n
       let source := sourceTag.hasTag env n
       let auxiliary := (auxiliaryTag.getParam? env n).isSome || editionSelectionTag.hasTag env n
@@ -1446,7 +1467,10 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       if directType.isConstOf ``SourceText then
         let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
         if let some msg := registeredPendingDiagnostic? registeredInstruments registeredTitles s.provision then
-          errors := errors.push s!"{n}: {msg}"
+          if antiBypassAdvisory then
+            IO.println s!"REVIEW transition #2348: {n}: {msg}"
+          else
+            errors := errors.push s!"{n}: {msg}"
         if let some message := itemPathMismatch s structures then
           let issue := s!"{n}: {message}"
           strictErrors := strictErrors.push issue
@@ -1467,7 +1491,10 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
           if let some msg := registeredPendingDiagnostic? registeredInstruments registeredTitles prov then
             unless seenPending.contains msg do
               seenPending := seenPending.insert msg
-              errors := errors.push s!"{n}: {msg}"
+              if antiBypassAdvisory then
+                IO.println s!"REVIEW transition #2348: {n}: {msg}"
+              else
+                errors := errors.push s!"{n}: {msg}"
         let meaning ← Meta.whnf directType.getAppArgs[0]!
         let related := p.law :: support.map (·.provision.law)
         for identity in editionFamilyProblems env families n related do
@@ -1532,20 +1559,27 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
               !(families.any (·.identityType == t)) then
             IO.println s!"REVIEW {n}: local finite selection result {t}; if it represents legal editions, associate a central family (not inferred)"
       let reading := result.isAppOf ``Interpretation.Reading
-      if (versionMetadata && (model || source || auxiliary || projection)) ||
-          (!model && (actionTypeTag.hasTag env n || nonActionTypeTag.hasTag env n || validityEventTag.hasTag env n)) ||
-          (model && (source || auxiliary || projection)) || (source && (auxiliary || projection)) ||
-          (auxiliary && (projection || reading || result.isAppOf ``LegalModel ||
-            result.isAppOf ``LegalModel.Versioned ||
-            result.isAppOf ``LegalModel.EnumerationMapping ||
-            result.isAppOf ``LegalModel.EnumerationProjection ||
-            result.isConstOf ``LegalModel.HistoricalQuotationProjection ||
-            result.isAppOf ``CnLaw.Edition.Family ||
-            result.isAppOf ``CnLaw.Organization.IdentityNames ||
-            result.isAppOf ``CnLaw.Organization.OrganizationReferences ||
-            result.isAppOf ``CnLaw.Organization.IdentityDistinction ||
-            result.isConstOf ``SourceText)) then
+      let preExistingIncompatible :=
+        (versionMetadata && (model || source || auxiliary || projection)) ||
+        (!model && (actionTypeTag.hasTag env n || nonActionTypeTag.hasTag env n || validityEventTag.hasTag env n)) ||
+        (model && (source || auxiliary || projection)) || (source && (auxiliary || projection)) ||
+        (auxiliary && (projection || reading || result.isAppOf ``LegalModel ||
+          result.isAppOf ``LegalModel.EnumerationProjection || result.isConstOf ``SourceText))
+      let newAuxIncompatible := auxiliary && (
+        result.isAppOf ``LegalModel.Versioned ||
+        result.isAppOf ``LegalModel.EnumerationMapping ||
+        result.isConstOf ``LegalModel.HistoricalQuotationProjection ||
+        result.isAppOf ``CnLaw.Edition.Family ||
+        result.isAppOf ``CnLaw.Organization.IdentityNames ||
+        result.isAppOf ``CnLaw.Organization.OrganizationReferences ||
+        result.isAppOf ``CnLaw.Organization.IdentityDistinction)
+      if preExistingIncompatible then
         errors := errors.push s!"{n}: incompatible classification"
+      else if newAuxIncompatible then
+        if antiBypassAdvisory then
+          IO.println s!"REVIEW transition #2348: {n}: incompatible classification"
+        else
+          errors := errors.push s!"{n}: incompatible classification"
       else if model then
         let ctors ← enumerationConstructors n
         unless ctors.isEmpty do

@@ -12,6 +12,16 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 TRANSITION_MANIFEST = Path(__file__).resolve().with_name("semantics_conformance_transition.json")
 NORMVERIFY_TRANSITION_MANIFEST = Path(__file__).resolve().with_name("normverify_transition.json")
+ANTI_BYPASS_TRANSITION_MANIFEST = Path(__file__).resolve().with_name("anti_bypass_transition.json")
+ANTI_BYPASS_GUARDED_INFRA = (
+    "CnLaw/Kernel/",
+    "CnLawNormVerify/",
+    "scripts/verification/",
+    "scripts/check_semantics_conformance.py",
+    "scripts/verify",
+    ".github/workflows/",
+    ".agents/skills/",
+)
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
@@ -235,6 +245,36 @@ def new_gate_transition_for_base(base: str, pr_number: int | None) -> tuple[bool
     return new_gate_transition(pr_number, paths)
 
 
+def anti_bypass_transition(
+    pr_number: int | None,
+    paths: set[str],
+    *,
+    today: date | None = None,
+    manifest_path: Path = ANTI_BYPASS_TRANSITION_MANIFEST,
+) -> tuple[bool, str | None]:
+    """Only frozen topical PR scopes receive #2348 anti-bypass transition relief."""
+    active, expires = is_grandfathered_pr(pr_number, today=today, manifest_path=manifest_path)
+    if not active:
+        return False, None
+    config = json.loads(manifest_path.read_text(encoding="utf-8"))
+    allowed = config.get("semantics_paths", {}).get(str(pr_number), [])
+    semantics = {p for p in paths if p.startswith("CnLaw/Semantics/") and p.endswith(".lean")}
+    if (not isinstance(allowed, list) or not all(isinstance(p, str) for p in allowed)
+            or not semantics or not semantics <= set(allowed)
+            or any(p.startswith(ANTI_BYPASS_GUARDED_INFRA) for p in paths)):
+        return False, None
+    return True, expires
+
+
+def anti_bypass_transition_for_base(base: str, pr_number: int | None) -> tuple[bool, str | None]:
+    if not is_grandfathered_pr(pr_number, manifest_path=ANTI_BYPASS_TRANSITION_MANIFEST)[0]:
+        return False, None
+    paths = set(subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", "-z", base, "HEAD"], cwd=ROOT
+    ).decode().split("\0"))
+    return anti_bypass_transition(pr_number, paths)
+
+
 def changed_modules(base):
     output = subprocess.check_output(
         ["git", "diff", "--name-only", "-z", "--diff-filter=ACMR", base, "HEAD", "--", "CnLaw/Semantics"],
@@ -379,6 +419,7 @@ def main(argv: list[str] | None = None):
                 fh.write(f"advisory={str(active).lower()}\n")
         return 0
     new_gate_advisory = False
+    anti_bypass_advisory = False
     advisory_transition = False
     expires_on = None
     pr_number = None
@@ -397,10 +438,14 @@ def main(argv: list[str] | None = None):
         advisory_transition, expires_on = is_grandfathered_pr(
             pr_number, manifest_path=args.transition_manifest
         )
-        # CLI-only PR overrides cannot activate the newer transition.
-        new_gate_advisory, new_expires = new_gate_transition_for_base(args.base, detect_pr_number())
+        # CLI-only PR overrides cannot activate the newer transitions.
+        detected_pr = detect_pr_number()
+        new_gate_advisory, new_expires = new_gate_transition_for_base(args.base, detected_pr)
         if new_gate_advisory:
             print(f"::warning::#2074 new architecture gates advisory until {new_expires}; other diagnostics remain strict.")
+        anti_bypass_advisory, anti_bypass_expires = anti_bypass_transition_for_base(args.base, detected_pr)
+        if anti_bypass_advisory:
+            print(f"::warning::#2348 anti-bypass architecture gates advisory until {anti_bypass_expires}; existing diagnostics remain strict.")
     if not modules:
         print("No added or modified Semantics modules.")
         return 0
@@ -424,7 +469,8 @@ def main(argv: list[str] | None = None):
                           + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
                           + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else ' "." false false')
                           + ' ' + structures + ' ' + complete_sources + (" true" if new_gate_advisory else "")
-                          + f" (registeredCatalog := {registered_catalog})\n",
+                          + f" (registeredCatalog := {registered_catalog})"
+                          + (" (antiBypassAdvisory := true)" if anti_bypass_advisory else "") + "\n",
                           encoding="utf-8")
         if advisory_transition:
             proc = subprocess.run(

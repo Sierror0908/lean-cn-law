@@ -361,6 +361,96 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
         self.assertIn('("company_law", "中华人民共和国公司法")', rendered)
         self.assertIn('("cn_03_007", "中华人民共和国公司法")', rendered)
 
+    def test_committed_anti_bypass_manifest_is_valid_and_covers_audited_in_flight_prs(self) -> None:
+        config = conformance.load_transition_config(conformance.ANTI_BYPASS_TRANSITION_MANIFEST)
+        self.assertIsNotNone(config)
+        assert config is not None
+        for excluded in (1856, 2074, 2348):
+            self.assertIn(excluded, config["excluded_negative_controls"])
+            self.assertNotIn(excluded, config["grandfathered_prs"])
+        self.assertEqual(config["expires_on"], "2026-12-28")
+        raw = json.loads(conformance.ANTI_BYPASS_TRANSITION_MANIFEST.read_text(encoding="utf-8"))
+        paths_map = raw["semantics_paths"]
+        self.assertEqual(set(int(k) for k in paths_map), set(config["grandfathered_prs"]))
+        for pr_num in (2171, 2172, 2198, 2212, 2213, 2354):
+            self.assertIn(pr_num, config["grandfathered_prs"])
+            self.assertTrue(paths_map[str(pr_num)])
+        for pr_str, paths in paths_map.items():
+            self.assertTrue(paths, f"PR #{pr_str} must have non-empty semantics_paths")
+            for p in paths:
+                self.assertTrue(p.startswith("CnLaw/Semantics/") and p.endswith(".lean"), p)
+
+    def test_anti_bypass_transition_bounds_scope_infra_and_auto_expiry(self) -> None:
+        file = "CnLaw/Semantics/Demo.lean"
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = self._write_manifest(Path(tmp), {
+                "expires_on": "2026-12-28",
+                "excluded_negative_controls": [1856, 2074, 2348],
+                "grandfathered_prs": [2198],
+                "semantics_paths": {"2198": [file]},
+            })
+            def decision(number, paths, today=date(2026, 12, 17)):
+                return conformance.anti_bypass_transition(number, set(paths), today=today, manifest_path=manifest)
+
+            # Frozen topical scope passes, including non-gate topical tests under scripts/tests/.
+            self.assertEqual(decision(2198, [file, "scripts/tests/test_topic_demo.py"]), (True, "2026-12-28"))
+            self.assertEqual(decision(2198, [file], date(2026, 12, 28)), (True, "2026-12-28"))
+            # Auto-expires the day after expires_on.
+            self.assertEqual(decision(2198, [file], date(2026, 12, 29)), (False, None))
+            # Unlisted PRs, excluded controls, scope expansion, and guarded-infra self-edits fail closed.
+            for number, paths in (
+                (2199, [file]),
+                (None, [file]),
+                (1856, [file]),
+                (2074, [file]),
+                (2348, [file]),
+                (2198, ["README.md"]),
+                (2198, [file, "CnLaw/Semantics/Extra.lean"]),
+                (2198, [file, "scripts/verification/anti_bypass_transition.json"]),
+                (2198, [file, "scripts/verification/check_semantics_conformance.py"]),
+                (2198, [file, "scripts/check_semantics_conformance.py"]),
+                (2198, [file, "scripts/verify_all.py"]),
+                (2198, [file, "CnLawNormVerify/Conformance.lean"]),
+                (2198, [file, "CnLaw/Kernel/LegalModel.lean"]),
+                (2198, [file, ".github/workflows/ci.yml"]),
+                (2198, [file, ".agents/skills/lean-cn-law-formalize/SKILL.md"]),
+            ):
+                with self.subTest(number=number, paths=paths):
+                    self.assertEqual(decision(number, paths), (False, None))
+
+    def test_anti_bypass_excluded_pr_does_not_probe_git_diff(self) -> None:
+        with patch.object(conformance.subprocess, "check_output", side_effect=AssertionError("unexpected diff")):
+            self.assertEqual(conformance.anti_bypass_transition_for_base("HEAD~1", 2348), (False, None))
+            self.assertEqual(conformance.anti_bypass_transition_for_base("HEAD~1", 1856), (False, None))
+            self.assertEqual(conformance.anti_bypass_transition_for_base("HEAD~1", 999999), (False, None))
+
+    def test_main_passes_anti_bypass_advisory_only_when_active(self) -> None:
+        captured_drivers: list[str] = []
+
+        def fake_run(cmd, **kwargs):
+            if cmd[:2] == ["git", "show"]:
+                return subprocess.CompletedProcess(cmd, 128, stdout=b"")
+            if cmd[:3] == ["lake", "env", "lean"]:
+                captured_drivers.append(Path(cmd[3]).read_text(encoding="utf-8"))
+            return subprocess.CompletedProcess(cmd, 0)
+
+        with (
+            patch.object(conformance, "scripts_lean_violations", return_value=[]),
+            patch.object(conformance, "changed_modules", return_value=["CnLaw.Semantics.Demo"]),
+            patch.object(conformance, "is_grandfathered_pr", return_value=(False, None)),
+            patch.object(conformance, "new_gate_transition_for_base", return_value=(False, None)),
+            patch.object(conformance, "detect_pr_number", return_value=2198),
+            patch.object(conformance.subprocess, "run", side_effect=fake_run),
+        ):
+            with patch.object(conformance, "anti_bypass_transition_for_base", return_value=(True, "2026-12-28")):
+                self.assertEqual(conformance.main(["--base", "HEAD~1"]), 0)
+            with patch.object(conformance, "anti_bypass_transition_for_base", return_value=(False, None)):
+                self.assertEqual(conformance.main(["--base", "HEAD~1"]), 0)
+
+        self.assertEqual(len(captured_drivers), 2)
+        self.assertIn("(antiBypassAdvisory := true)", captured_drivers[0])
+        self.assertNotIn("(antiBypassAdvisory := true)", captured_drivers[1])
+
 
 if __name__ == "__main__":
     unittest.main()

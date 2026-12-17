@@ -23,7 +23,7 @@ class ConformanceTest(unittest.TestCase):
             ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"],
             cwd=ROOT, text=True).strip()
 
-    def audit(self, body, discover=False, strict_validity=False, extra_modules=(), structures=None, complete_sources=None, new_gate_advisory=False, registered_catalog=None):
+    def audit(self, body, discover=False, strict_validity=False, extra_modules=(), structures=None, complete_sources=None, new_gate_advisory=False, registered_catalog=None, anti_bypass_advisory=False):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / (MODULE.replace(".", "/") + ".lean")
@@ -65,7 +65,8 @@ class ConformanceTest(unittest.TestCase):
                               + (" " + structures if structures is not None else "")
                               + (" " + complete_sources if complete_sources is not None else "")
                               + (" [] [] true" if new_gate_advisory else "")
-                              + (f" (registeredCatalog := {registered_catalog})" if registered_catalog is not None else "") + "\n", encoding="utf-8")
+                              + (f" (registeredCatalog := {registered_catalog})" if registered_catalog is not None else "")
+                              + (" (antiBypassAdvisory := true)" if anti_bypass_advisory else "") + "\n", encoding="utf-8")
             env = os.environ.copy()
             env["LEAN_PATH"] = tmp + os.pathsep + self.lean_path
             return subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
@@ -2034,6 +2035,67 @@ theorem _root_.«hidden theorem» : items.length = 2 := rfl
                 r = self.audit(base + snippet + "\nend AuxAntiEscapeFixture\n")
                 self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
                 self.assertIn(expected, r.stdout)
+
+    def test_anti_bypass_transition_downgrades_only_new_checks_and_keeps_existing_strict(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from verification.check_semantics_conformance import registered_law_catalog_inputs
+        catalog = registered_law_catalog_inputs(ROOT)
+
+        base = """
+namespace AntiBypassTransitionFixture
+@[legal_model, legal_non_action] inductive Item where | a | b deriving DecidableEq
+@[legal_model] def items : List Item := [.a, .b]
+@[legal_model] def itemsModel : LegalModel (List Item) :=
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture", "v1", 1, "1"⟩, "a and b"⟩,
+     methods := [.literal], conclusion := "items", scopeNote := "fixture" }, items⟩
+@[legal_model] def itemsMap : LegalModel.EnumerationMapping itemsModel :=
+  ⟨[("a", [.a]), ("b", [.b])], by decide, by decide, by decide, by decide⟩
+"""
+        cases = [
+            ("check_a_registered_pending", """
+@[legal_model] def regPending : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.pending "network_data_security_regulation" "网络数据安全管理条例", "2025-01-01", 1, "1"⟩, "text"⟩,
+     methods := [.literal], conclusion := "pending", scopeNote := "fixture" }, 1⟩
+""", "REVIEW transition #2348:"),
+            ("check_b_decoupled_disagree", """
+theorem decoupled :
+    items.length = 2 ∧
+    CnLaw.Interpretation.DisagreeOn (fun _ : Bool => True) (fun b => b = true) (fun b => b = false) :=
+  ⟨rfl, ⟨true, trivial, Or.inl ⟨rfl, by decide⟩⟩⟩
+""", "REVIEW transition #2348:"),
+            ("check_c1_aux_bound_theorem", """
+@[legal_auxiliary "legacy aux theorem"]
+theorem auxBound : items.length = 2 := rfl
+""", "REVIEW transition #2348:"),
+            ("check_c2_aux_enum_mapping", """
+@[legal_auxiliary "legacy aux mapping"]
+def auxMap : LegalModel.EnumerationMapping itemsModel :=
+  ⟨[("a", [.a]), ("b", [.b])], by decide, by decide, by decide, by decide⟩
+""", "REVIEW transition #2348:"),
+            ("check_d_guillemet_decl", """
+def «legacy_hidden» (x : Nat) : Nat := x + 1
+""", "REVIEW transition #2348:"),
+            ("check_d_root_guillemet_decl", """
+def _root_.«legacy_root_hidden» (x : Nat) : Nat := x + 1
+""", "REVIEW transition #2348:"),
+        ]
+        for label, snippet, expected in cases:
+            with self.subTest(case=label):
+                code = base + snippet + "\nend AntiBypassTransitionFixture\n"
+                strict = self.audit(code, registered_catalog=catalog)
+                self.assertNotEqual(strict.returncode, 0, strict.stdout + strict.stderr)
+                advisory = self.audit(code, registered_catalog=catalog, anti_bypass_advisory=True)
+                self.assertEqual(advisory.returncode, 0, advisory.stdout + advisory.stderr)
+                self.assertIn(expected, advisory.stdout)
+
+        # Existing architecture gates (such as ordinary unclassified declarations) stay strict.
+        existing_violation = self.audit(
+            base + "\ndef ordinaryUnclassified (x : Nat) : Nat := x + 1\nend AntiBypassTransitionFixture\n",
+            registered_catalog=catalog,
+            anti_bypass_advisory=True,
+        )
+        self.assertNotEqual(existing_violation.returncode, 0, existing_violation.stdout + existing_violation.stderr)
+        self.assertIn("ordinaryUnclassified: unclassified authored declaration", existing_violation.stdout)
 
 
 if __name__ == "__main__":
