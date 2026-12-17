@@ -1,0 +1,218 @@
+[
+  {
+    "law_id": "cn_04_058",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.implementationAuthority_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.inquiryGrounds_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.questioningRoute_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.mayDetainReview_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionProcedure_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.releaseCompliance_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_limit30"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_limit60"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_countedKnown"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_countedUnknown"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_withinThirty"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_withinSixty"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_thirtyBoundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_sixtyBoundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_unknownIdentity"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_hardCap60"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_withinThirtyAlways"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.detentionClock_unknownApproval_band"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.restrictionGrounds_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.restrictionDecision_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.restrictionAreaCompliance_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.restrictionWithinSixty"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.restrictionSixtyBoundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.restrictionUnknownIdentity"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.repatriationGrounds_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.foreignerRepatriation_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.otherOverseasRepatriation_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.entryBan_duration_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.entryBan_endpoints"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.entryBan_activeBoundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.custodyPlaceDuty_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.custodyTerms_noStatedLimit"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.foreignerReconsideration_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.foreignerReconsideration_final"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.otherOverseasReconsideration_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.EntryExit.DetentionAndRepatriation",
+    "theorem": "CnLaw.Semantics.EntryExit.otherOverseasReconsideration_final"
+  }
+]

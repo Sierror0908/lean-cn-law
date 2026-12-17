@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_02_050",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.boundaryRiverEntryCompliant_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.boundaryRiverEntryViolation_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.boundaryRiverEntry_boundary"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.uavOperationViolation_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.uav_approved_or_outside_not_violation"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.unauthorizedConstruction_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.construction_approved_not_violation"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.harmfulBorderActivity_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.suspiciousItemViolation_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.suspiciousItem_boundary"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.suspiciousItem_location_boundary"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.suspiciousItem_synthesis"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art57_2_trigger_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art57_2_tier_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art57_2_tier_exclusive"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art57_2_amount_boundaries"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art57_2_serious_undetermined"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art58_2_stopRestore_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art58_2_tier_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art58_2_tiers_exclusive"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art58_2_amount_boundaries"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.art58_3_trigger_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.toolConfiscationMayApply_iff"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.toolConfiscation_boundary"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.riverEntry_synthesis"
+  },
+  {
+    "law_id": "cn_02_050",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.LandBorders.BorderViolations",
+    "theorem": "CnLaw.Semantics.LandBorders.BorderViolations.construction_synthesis"
+  }
+]

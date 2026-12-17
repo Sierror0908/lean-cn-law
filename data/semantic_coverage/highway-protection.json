@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_05_026",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.excavation_consent"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.wrong_builder"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.facilities_safety"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.distance_inside"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.distance_bounds"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.unknown_distance"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.blasting_zone"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.joint_approval"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.no_protection"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.vehicle_grounds"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.precautions_remain"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.strict_excess"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.unknown_limit"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.load_trigger"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.approval_alone"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.dimensions_only"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.travel_conditions"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.construction_ban"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.maintenance_cable"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.HighwayProtection.Permits",
+    "theorem": "CnLaw.Semantics.HighwayProtection.reserved_power"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_02_046",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.release_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.immediate_separation"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.release_without_restoration"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.ground_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.minor_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.separate_route"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.intentional_or_deprived"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.negligence_split"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.exception_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.adverse_switch"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.duplicate_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.office_loss_not_discipline"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.grassroots_limits"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.serious_separate"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.referral_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.expulsion_outside_lists"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.retirement_adjustment"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.service_required"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.SanctionChoices",
+    "theorem": "CnLaw.Semantics.PublicOffice.SanctionChoices.unknown_grade"
+  }
+]

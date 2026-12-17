@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_02_012",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.ordinary_interval"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.attendance_invalid"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.video_decisive"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.attendance_insufficient"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.attendance_cutoff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.notice_cutoff"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.extra_short_notice"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.referral_sequence"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.proposal_routes"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.rejection_duty"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.interpellation_conditions"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.distinct_roles"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.speech_cutoffs"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.extension_conditions"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.unlisted_speech"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.amendment_pending"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.ballot_options"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.NpcscRules.Proceedings",
+    "theorem": "CnLaw.Semantics.NpcscRules.method_routes"
+  }
+]

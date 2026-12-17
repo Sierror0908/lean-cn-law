@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_04_063",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Advertising",
+    "theorem": "CnLaw.Semantics.TCM.Advertising.compliant_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Advertising",
+    "theorem": "CnLaw.Semantics.TCM.Advertising.approval_limits"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Advertising",
+    "theorem": "CnLaw.Semantics.TCM.Advertising.revoke_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Advertising",
+    "theorem": "CnLaw.Semantics.TCM.Advertising.refuse_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Advertising",
+    "theorem": "CnLaw.Semantics.TCM.Advertising.missing_period"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Advertising",
+    "theorem": "CnLaw.Semantics.TCM.Advertising.refer_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.ClinicScope.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_063",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.ClinicScope.edges1"
+  }
+]

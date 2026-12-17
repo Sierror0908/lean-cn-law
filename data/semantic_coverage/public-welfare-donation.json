@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_06_014",
+    "article": "4",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.clean_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.ordinary_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.event_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.county_boundary"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.uncertain_body"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.no_self_benefit"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.performance_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.deadline"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.missing_or_inconsistent"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.approved_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.inscription_only"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.permit_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.entry_without_license_duty"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.reply_failure_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.correction_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.transfer_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.AcceptanceAndUse",
+    "theorem": "CnLaw.Semantics.PublicWelfareDonation.consultation_matters"
+  }
+]

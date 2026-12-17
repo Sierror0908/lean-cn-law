@@ -1,0 +1,26 @@
+## Yellow River withdrawals, ecological targets and riverbank controls
+
+The [Yellow River Protection Law of the People’s Republic of China](https://www.mee.gov.cn/ywgz/fgbz/fl/202210/t20221030_998324.shtml) (`cn_07_022`) was adopted on 2022-10-30 and took effect on 2023-04-01 under Article 122. The [National People’s Congress list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=26) identifies the edition. On 2026-12-17 the selected paragraphs on the Ministry of Ecology and Environment website matched the repository mirror.
+
+Module `CnLaw.Semantics.Ecology.YellowRiver.WaterControl`, namespace `CnLaw.Semantics.YellowRiver.WaterControl`. Each assessment concerns one matter. Missing or conflicting evidence leaves a fact unresolved. Other established facts may still settle a particular condition. Failure to trigger one prohibition never establishes entitlement to approval.
+
+| Provision | Conditions and result | Proof |
+| --- | --- | --- |
+| 13(3) | Severe drought, warning flow at a qualifying section, reservoir malfunction, a major water pollution accident or another qualifying event must put supply at risk of crisis or threaten to interrupt river flow. The basin authority must organize emergency dispatch without waiting for actual harm. | `emergency_iff` |
+| 46(2) | The basin authority consults provincial governments when drawing up or revising either plan. The Yellow River allocation plan goes to the State Council after review by both the development and reform and water authorities. An interprovincial tributary plan goes to a department authorized by the State Council. Unknown plan type leaves the route unresolved. | `plan_routes` |
+| 49(1) | At county level or above, surface water use exactly at the cap still requires compliance with both ecological flow and level targets. Either failed target defeats compliance even without total use data. | `surface_iff`, `surface_edges`, `surface_missing` |
+| 50(2) | The basin authority handles all main stem withdrawals and those at or above the limit on designated reaches of major interprovincial tributaries. It must consider the provincial water authority’s views where the intake lies. Other applications go to local water authorities at county level or above. Conflicting main stem and tributary classifications leave all three outputs unresolved. | `main_and_conflict`, `tributary_iff`, `tributary_edges`, `missing_limit` |
+| 51(1), (3) | Check the assessed zone separately. Overloaded areas bar new permits outside essential livelihood uses. Areas near overload strictly restrict new permits. Identical totals cannot establish the zone. | `overload_bar`, `critical_split`, `cap_not_zone`, `critical_livelihood` |
+| 54(1) | Both readings require refusal for a project on both the negative access list and the phase-out catalogue for water-intensive industries. The livelihood exception to the overload rule does not settle this separate test. | `list_split`, `livelihood_not_clearance` |
+| 26(2) | New or expanded chemical parks and projects are prohibited in controlled areas along the main stem and tributaries. Tailings facilities are covered along the main stem and major tributaries only. Only reconstruction can qualify for the improvement exception. Check published boundaries under paragraph 3. The article sets no uniform distance. | `bank_scope`, `rebuild_exception` |
+
+Each comparison uses exact integers in a common unit. Article 49 permits equality at the cap. Article 50 includes equality in the upper band. Proofs cover equality and differences of 1 unit. Under Article 26 the statutory improvement purpose is assessed externally as a whole. A single improvement is not presumed sufficient. Conflicting classification as both new construction or expansion and reconstruction leaves both bans unresolved.
+
+### Two questions for legal review
+
+- Article 51(3) separates the zones with a semicolon. If the exception qualifies only the first clause, new livelihood withdrawals near overload remain strictly restricted. If it governs both clauses, this restriction falls away. With the zone unknown, the first reading leaves strict restriction unresolved and the second rules it out for these uses.
+- Under Article 54(1), independent lists make either listing sufficient. A cumulative reading requires both. If the other list is confirmed negative, the latter test fails. If unchecked, it remains unresolved. Neither pair of candidates has a preferred reading in the model. These differences establish no legislative defect.
+
+### Scope
+
+[The water ministry office notice on integrated permit review](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202408/t20240815_3775383.html), section III(2), addresses suspension of approvals for additional construction project withdrawals where use reaches or exceeds the cap. It does not define the zones in Article 51. The [Yellow River Water Dispatch Regulation](https://www.mee.gov.cn/ywgz/fgbz/xzfg/202610/t20261009_1175904.shtml) separately addresses annual plans and off-plan use of another province’s allocation in Articles 12 and 20, and emergency drought plans and reservoir dead storage in Articles 24 and 27. These procedures fall outside the model. Existing work covers Articles 55, 111 and 116.

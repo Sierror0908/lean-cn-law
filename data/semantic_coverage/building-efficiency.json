@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_07_011",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.construction_steps"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.recheck"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.completion_divergence"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.separate_responsibility"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.compliance_iff"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.disclosure_failure"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.other_information_pending"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.temperature_iff"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.cooling_suffices"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.role_ranges"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.independent_consequences"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.omission_iff"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.promotion_iff"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.missing_manual"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.no_order"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.pending_deadline"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.common_amount_iff"
+  },
+  {
+    "law_id": "cn_07_011",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales",
+    "theorem": "CnLaw.Semantics.BuildingEfficiency.cap_edges"
+  }
+]

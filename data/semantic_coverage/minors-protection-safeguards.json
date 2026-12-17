@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_06_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.barred_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.independent_triggers"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.eligible_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.hearing_omitted"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.younger"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.older_minor"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.outside_age"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.thresholds"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.consent_no_override"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.hiring_bar"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.other_discovery"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.wrong_unit"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.temporary_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.return_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "94",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.long_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "94",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.search_stages"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "94",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.revocation_alone"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.MinorsProtection.Safeguards",
+    "theorem": "CnLaw.Semantics.MinorsProtection.Safeguards.unresolved_case"
+  }
+]

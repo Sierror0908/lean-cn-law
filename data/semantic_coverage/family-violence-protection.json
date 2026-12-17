@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_06_023",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.report_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.missing_unit"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.placement_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.unknown_destination"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.suspicion_without_danger"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.notice_alone"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.named_removal"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.additional_removal"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.open_petition"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.application_not_removal"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.proxy_iff"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.unknown_proxy"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.distinct_roles"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.within_cap"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.calendar_edges"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.first_extension"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.expiry_edges"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.repeat_unresolved"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.FamilyViolence.Protection",
+    "theorem": "CnLaw.Semantics.Social.FamilyViolence.Protection.unknown_expiry"
+  }
+]

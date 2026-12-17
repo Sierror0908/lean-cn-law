@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_02_044",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.splits"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.seven_seats"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.mixed_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.pending_override"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.crime_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.ten_year_edge"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.missing_term"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.seven_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.no_major_impact"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.residual_open"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.plan_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.no_mandate"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.incompatible_paths"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.draw_scope"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.draw_outside"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.vote_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.malformed_vote"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.record_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.PeopleAssessors.Panel",
+    "theorem": "CnLaw.Semantics.PeopleAssessors.Panel.separate_steps"
+  }
+]

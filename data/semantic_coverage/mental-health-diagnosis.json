@@ -1,0 +1,350 @@
+[
+  {
+    "law_id": "cn_04_059",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.conditionsMet_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.conditions_specialized_boundary"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.compulsoryExamBan_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.voluntaryReferral_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.emergencyReferral_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.refusalViolation_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.unqualifiedDiagnosis_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.para2Compliant_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.capabilityConflict_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.conflict_duties_coexist"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.transfer_onSite_disagreement"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.onSite_consultation_disagreement"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.admissionCandidates_not_current"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.conflict_unresolved_in_current_rules"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.groundsPara2_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.permissibleAdmission_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.item1Hospitalization_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.item1Prohibition_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.homeCareBreach_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.rediagnosisTrigger_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.rediagnosis_right_before_request"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.rediagnosisRequestOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.rediagnosis_day_boundary"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.rediagnosisPanelOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.rediagnosisPanel_boundary"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.appraisalPanelOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.appraisalPanel_boundary"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.appraisalPanel_joint_and_belong_required"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.appraiserContactOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.recusalViolation_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.appraisalConductOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.appraisalRecordOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.unlawfulHospitalization_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.guardianConsentBreach_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.policeAssistancePrecondition_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.pendingCareOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.guardianFormalitiesDuty_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.departmentFormalitiesDuty_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.substituteFormalitiesOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.rightsNoticeOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.safetyOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.treatmentDisclosureOk_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.protectiveTrigger_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.protectivePermitted_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.unlawfulMeasure_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.unlawfulPunishment_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.protective_boundaries"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.punishment_not_excused_by_permission"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.breach74_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.suspension74Range_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.suspension74_boundary"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.liability75_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.punishment_enters_liability75"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.liability75Basis_iff"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.suspension75_boundary"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.protection_to_liability75_bridge"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.liability75_boundaries"
+  },
+  {
+    "law_id": "cn_04_059",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.MentalHealth.DiagnosisAndAdmission",
+    "theorem": "CnLaw.Semantics.MentalHealth.Diagnosis.liability75_punishment_cases"
+  }
+]

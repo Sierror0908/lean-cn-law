@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_03_004",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PressSubmissions",
+    "theorem": "CnLaw.Semantics.PressSubmissions.ordinary_windows"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PressSubmissions",
+    "theorem": "CnLaw.Semantics.PressSubmissions.last_day_clock_required"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PressSubmissions",
+    "theorem": "CnLaw.Semantics.PressSubmissions.other_submission_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PressSubmissions",
+    "theorem": "CnLaw.Semantics.PressSubmissions.exception_blocks"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PressSubmissions",
+    "theorem": "CnLaw.Semantics.PressSubmissions.uncertain_receipt"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PressSubmissions",
+    "theorem": "CnLaw.Semantics.PressSubmissions.reuse_and_pay_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PressSubmissions",
+    "theorem": "CnLaw.Semantics.PressSubmissions.press_edit_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PressSubmissions",
+    "theorem": "CnLaw.Semantics.PressSubmissions.book_or_content"
+  }
+]

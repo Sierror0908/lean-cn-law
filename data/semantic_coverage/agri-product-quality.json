@@ -1,0 +1,164 @@
+[
+  {
+    "law_id": "cn_05_038",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art36_sale_prohibited_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art36_sale_cleared_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art36_item4_comparison_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art36_item4_seller_readings_disagree"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art36_item4_literal_rejects_art72_min"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art70_applies_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art70_general_fine_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.ruralHousehold_fine_value_invariant"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.ruralHousehold_fine_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.threshold_one_fen_cliff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.ruralHousehold_max_lt_general_min"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.tier_strict_ordering"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art70_license_revocation_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art70_detention_days_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art70p2_liable_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art70p2_knowledge_boundary"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art70p2_fine_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art70p2_joint_liability_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art71_applies_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art71_general_fine_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art72_applies_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art72_general_fine_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art77_market_track_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art77_agri_track_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.AgriProductQuality.Penalties",
+    "theorem": "CnLaw.Semantics.AgriProductQuality.Penalties.art77_pending_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.ProduceInspection.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_038",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.ProduceInspection.edges1"
+  }
+]

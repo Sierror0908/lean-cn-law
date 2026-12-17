@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.remaining_limit"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.detention_boundary"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.service_limit"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.transfer_limit"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.late_capture"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.missing_clocks"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.parole_paper"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.separate_grounds"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.written_opinion"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.correction_or_compliance"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.competing_signals"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.custody_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.female_inspection"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.medical_separation"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.substitution"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.dispatch_limit"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.notice_unknown"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.appeal_recipients"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.internal_limit"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Prison.Intake",
+    "theorem": "CnLaw.Semantics.Administrative.Prison.Intake.referral"
+  }
+]

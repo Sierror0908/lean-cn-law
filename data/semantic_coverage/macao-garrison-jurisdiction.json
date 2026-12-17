@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_02_034",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction.art20_offDuty_macao_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction.art21_custody_independent_of_forum"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction.art21_handover_iff_and_member_excludes_macaoCourt"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction.art22_execution_location_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction.art23_tort_forum_split_and_macao_law"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction.art24_route_hierarchy_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction.art25_certificate_valid_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction.art26_defense_act_exempt_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.Jurisdiction.art27_duty_without_compulsory_execution"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.injury_iff"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.separation_iff"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.injury_excludes_separation"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.unresolved_routes"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.floor_iff"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.above_floor"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.transition_cases"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.prior_below_floor"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.retirement_routes"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.separation_move_iff"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.pay_iff"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.feasible_pay"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.floor_exceeds_cap"
+  },
+  {
+    "law_id": "cn_06_001",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.WorkerRetirement.Separation",
+    "theorem": "CnLaw.Semantics.WorkerRetirement.Separation.positive_pay_iff"
+  }
+]

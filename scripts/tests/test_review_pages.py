@@ -1,5 +1,6 @@
 """Integration checks for the national legal-review pages."""
 from collections import Counter
+from copy import deepcopy
 import json
 from pathlib import Path
 import shutil
@@ -10,6 +11,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_review as review
+import review_proof_version
 
 
 class ReviewTests(unittest.TestCase):
@@ -154,13 +156,21 @@ class ReviewTests(unittest.TestCase):
         rows = [next(r for r in g if review.is_open(r)) for g in self.data["groups"] if any(map(review.is_open, g))]
         if len(rows) < 2:
             self.skipTest("Needs two open question groups")
+        # Synthetic version metadata for this UI-only test, not compiled evidence.
+        rows = deepcopy(rows)
+        for row in rows:
+            if review_proof_version.required(row):
+                row["proofVersion"] = dict(schema="review-proof/2", state="known", digest="a" * 64,
+                                           observedDigest="a" * 64, graphDigest="b" * 64, gaps=[],
+                                           coverage=dict(graph="verified", files="verified", sources="verified"))
         data = dict(self.data, groups=[[r] for r in rows], pilot=[rows[0]["id"]], practice=True)
         probe = r"""
         (async () => {
           const el = id => document.getElementById(id);
           const data = JSON.parse(el("review-data").textContent);
           const rows = data.groups.flat();
-          const records = rows.map(({id,key}) => ({id,key,reason:"",choice:"",finished:false,preparation:"AI <b>note</b>"}));
+          const records = rows.map(({id,key,edition,proofVersion}) => ({id,key,reason:"",choice:"",finished:false,
+            preparation:"AI <b>note</b>",...(proofVersion?{edition,basis:{id,key,edition,state:"known",proof:proofVersion.digest}}:{})}));
           delete records[1].preparation;
           records[1].reason = "legacy";
           const text = async () => JSON.stringify({version:"review-2/"+data.edition,records});
@@ -190,9 +200,17 @@ class ReviewTests(unittest.TestCase):
 
     def test_browser_changed_evidence_is_read_only(self):
         row = dict(id="896a74238945", key="1" * 24, aliases=["alias"], title="First",
-                   dep="Test", headline="Question", edition="v1", proof="test.lean")
+                   dep="Test", headline="Question", edition="v1", proof="test.lean",
+                   theorems=["Example.main"], other=[],
+                   evidence=dict(files=["test.lean"], theorems=["Example.main"],
+                                 sources=[["fixture", "896a74238945"]]),
+                   proofVersion=dict(schema="review-proof/2", state="known", digest="a" * 64,
+                                     observedDigest="a" * 64, graphDigest="b" * 64, gaps=[],
+                                     coverage=dict(graph="verified", files="verified", sources="verified")))
         other = dict(row, id="second", key="2" * 24, aliases=[], title="Second")
-        closed = dict(other, id="closed", key="3" * 24, status="confirmed")
+        closed = dict(other, id="closed", key="3" * 24, title="Closed", status="confirmed")
+        for card in (other, closed):
+            card["evidence"] = dict(row["evidence"], sources=[["fixture", card["id"]]])
         data = dict(groups=[[row, closed], [], [other], []], pilot=[row["id"]], practice=True,
                     edition="v1", repo=review.REPO, date="test")
         setup = """
@@ -207,7 +225,8 @@ class ReviewTests(unittest.TestCase):
           const old={id:row.id,key:oldKey,choice:"yes",finished:true,reason:"OLD <em>comment</em>",
                      preparation:"OLD <img src=x>",sources:["https://github.com/old"]};
           const ai={id:row.id,key:oldKey,choice:"",finished:false,reason:"",preparation:old.preparation};
-          const current={id:other.id,key:other.key,choice:"no",finished:true,reason:"Second note"};
+          const current={id:other.id,key:other.key,choice:"no",finished:true,reason:"Second note",edition:other.edition,
+            basis:{id:other.id,key:other.key,edition:other.edition,state:"known",proof:other.proofVersion.digest}};
           const load=async(records,version="review-2/v1")=>{
             const text=async()=>JSON.stringify({version,records});
             Object.defineProperty(el("file"),"files",{configurable:true,value:[{size:500,text}]});
@@ -238,8 +257,13 @@ class ReviewTests(unittest.TestCase):
                 "earlier answer stays private and pending after resuming");
           await load([old,current,...["alias",closed.id,"missing"].map(id=>({...old,id}))]);
           const earlier=el("earlier");
-          check(el("history").options.length===3 && count()===1 && blank(),"mixed batch");
-          check([old.reason,old.preparation,old.key,document.documentElement.lang==="en"?"Evidence key changed":"材料标识已变化"]
+          const historyIds=()=>[...el("history").options].map(x=>x.value);
+          check(JSON.stringify(historyIds())===JSON.stringify(["",row.id,other.id,closed.id]) &&
+                count()===1 && blank(),"mixed batch identity/order");
+          check(JSON.stringify([...el("fileHistory").querySelectorAll("[data-original-id]")].map(x=>x.dataset.originalId))===
+                JSON.stringify(["alias","missing"]) && !el("fileHistory").querySelector("input,textarea,button"),
+                "retired ids stay outside current history and answers");
+          check([old.reason,old.preparation,old.key,document.documentElement.lang==="en"?"Proof evidence changed or unknown":"证明依据已变化或版本未知"]
                 .every(value=>earlier.textContent.includes(value)) &&
                 !earlier.querySelector("img,em,a,input,textarea"),"literal read-only text");
           await el("prepare").onclick();
@@ -247,16 +271,33 @@ class ReviewTests(unittest.TestCase):
           el("save").click();
           check(output.records.length===1 && output.records[0].id===other.id,"only current record exported");
           el("next").click();
-          check(!el("earlier") && el("why").value===current.reason && el("next").disabled,"current note");
+          check(!el("earlier") && el("why").value===current.reason && !el("next").disabled &&
+                el("case").querySelector(":scope > h3").textContent===other.title && !el("answerForm").hidden,
+                "current note identity and middle position");
+          el("next").click();
+          check(el("answerForm").hidden && el("next").disabled && !el("prev").disabled && count()===1 &&
+                el("case").querySelector(":scope > h3").textContent===closed.title &&
+                el("position").textContent.endsWith("3 / 3"),"closed item identity and last position");
+          el("earlier").querySelector("summary").click();
+          check(el("earlier").querySelector("details").open && el("earlier").textContent.includes(old.reason) &&
+                !el("earlier").querySelector("input,textarea,button,img,em") &&
+                JSON.parse(el("review-data").textContent).groups.flat().find(x=>x.id===closed.id).status==="confirmed",
+                "closed history read-only, visible after expansion, formal status unchanged");
+          el("save").click();
+          check(output.records.length===1 && output.records[0].id===other.id,"closed history excluded from export");
           el("prev").click();
+          check(!el("answerForm").hidden && !el("earlier") && el("why").value===current.reason && count()===1,
+                "return from closed to current without state leakage");
+          el("prev").click();
+          check(blank() && historyIntact() && count()===1,"return from current to old history");
           for(const bad of [[old,old],[old,{...old,key:row.key}],[{...old,key:null}],[{...old,key:"x"}],
                             [{...old,choice:"invalid"}],[{...ai,preparation:"x".repeat(10001)}],
                             [{...old,reason:""}],[{...old,reason:1}],[{...old,finished:0}]]){
             await load([current,...bad]);
             check(el("earlier") && count()===1 && blank(),"atomic rejection");
           }
-          await load([{...old,reason:"FOREIGN"},current],"review-2/v0");
-          check(historyIntact() && !el("earlier").textContent.includes("FOREIGN") && blank(),"wrong edition");
+          await load([{...old,reason:"FOREIGN"},current],"unsupported/v0");
+          check(historyIntact() && !el("earlier").textContent.includes("FOREIGN") && blank(),"unsupported format");
           el("why").value="Fresh assessment"; el("why").oninput();
           let asked=false;
           window.confirm=()=>{asked=true;return false;};
@@ -268,7 +309,9 @@ class ReviewTests(unittest.TestCase):
                 el("why").value==="Fresh assessment","keep dirty notes on cancelled replacement");
           el("decision").querySelector('[value="no"]').click();
           el("finish").click();
-          check(count()===2 && localStorage.getItem("cnlaw.review.done")===JSON.stringify([row.key]),"new completion");
+          const completions=JSON.parse(localStorage.getItem("cnlaw.review.proof-done/1"));
+          check(count()===2 && completions.length===2 && completions.some(x=>x.id===row.id && x.key===row.key &&
+            x.edition===row.edition && x.proof===row.proofVersion.digest),"new completion");
           for(const id of ["copy","handoff"]){
             await el(id).onclick();
             check(el("manualCopy").value.endsWith("Fresh assessment") && !el("manualCopy").value.includes("OLD"),id);
@@ -287,15 +330,49 @@ class ReviewTests(unittest.TestCase):
           await load([old]);
           check(historyIntact() && count()===2 && el("why").value==="Fresh assessment","history after current");
           await load([current]);
-          check(!el("earlier") && count()===1 && el("history").options.length===3,"other batch");
+          check(!el("earlier") && count()===2 &&
+                JSON.stringify(historyIds())===JSON.stringify(["",other.id,row.id,closed.id]),"single-question import retains other opinions/order");
           el("history").value=row.id; el("history").onchange();
-          check(historyIntact() && blank() && count()===1,"earlier question outside this batch");
+          check(historyIntact() && el("why").value==="Fresh assessment" && count()===2,"current opinion outside this batch retained");
+          const prior={...current,basis:{...current.basis,proof:"b".repeat(64)}};
+          await load([prior]);
+          await load([{...prior,basis:Object.fromEntries(Object.entries(prior.basis).reverse())}]);
+          const historySize=()=>el("earlier").querySelectorAll("details").length;
+          check(historySize()===1,"receipt member order must not duplicate history");
+          await load([{...prior,basis:{...prior.basis,proof:"c".repeat(64)}}]);
+          await load([{...prior,reason:"Distinct opinion"}]);
+          check(historySize()===3 && count()===2 && el("why").value===current.reason,
+                "keep distinct proof versions and comments without changing current answers");
+          document.body.textContent="passed";
+        })().catch(error=>document.body.textContent=error.message);
+        """
+        missing_part_probe = r"""
+        (async () => {
+          const el = id => document.getElementById(id);
+          const [row,,other] = JSON.parse(el("review-data").textContent).groups.flat();
+          const records = [row, other].map(r => ({
+            id:r.id, key:r.key, edition:r.edition, choice:"yes", reason:r.title, finished:true,
+            basis:{id:r.id,key:r.key,edition:r.edition,state:"known",proof:r.proofVersion.digest}
+          }));
+          const text = async () => JSON.stringify({version:"review-2/v1",records});
+          Object.defineProperty(el("file"),"files",{value:[{size:500,text}]});
+          await el("file").onchange();
+          if(el("done").querySelectorAll(".filled").length!==1 || el("why").value!==row.title)
+            throw Error("the valid opinion must remain current");
+          el("next").click();
+          if(el("why").value || !el("earlier")?.textContent.includes(other.title))
+            throw Error("the unattributed opinion must be history only");
           document.body.textContent="passed";
         })().catch(error=>document.body.textContent=error.message);
         """
         for lang in ("zh", "en"):
             with self.subTest(lang=lang):
                 self.run_pilot(data, probe, lang, setup)
+            with self.subTest(lang=lang, missing_part=True):
+                # Same key and receipt. Only the second card loses root attribution.
+                incomplete = deepcopy(data)
+                incomplete["groups"][2][0]["theorems"] = []
+                self.run_pilot(incomplete, missing_part_probe, lang, setup)
 
     def run_pilot(self, data, probe, lang="zh", setup=""):
         browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")

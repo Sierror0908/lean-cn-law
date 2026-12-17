@@ -50,6 +50,36 @@
 | **批量 Norm 对照与盲测** | 发现模型与证明命题共同遗漏的法定要件或跨条文口径偏差 | [`NormVerify`](norm-verify-pilot.md)、[五类要件盲评](element-evaluation.md)、[`RulePair`](rule-pairs.md) |
 | **独立法学复核** | 校验官方法条原文理解、解释口径分歧与立法留白定性 | [独立三维审查与法学复核](../CONTRIBUTING.md) |
 
+### 从存活变异自动生成反例和补强定理
+
+[反例 Agent](../scripts/semantic_counterexample_agent.py) 以原模型为回归基线，用确定性搜索和 Lean 反馈生成候选定理。在可信检出中运行，无需模型服务。输出供审查，不修改源码、定理或基准。
+
+```sh
+lake build CnLaw.Semantics.Social.LaborContract.Basic CnLaw.Semantics.Constitutional.Legislation.RecordReview \
+  CnLaw.Semantics.Economic.Taxation.IncomeTax CnLaw.Findings.NationalAudit.Ecological
+python scripts/semantic_counterexample_agent.py --case social-03 --case constitutional-03
+python scripts/semantic_counterexample_agent.py --jobs 4 > feedback.json
+python scripts/semantic_counterexample_agent.py --jobs 4 --emit-lean > Suggestions.lean
+lake env lean Suggestions.lean
+python scripts/semantic_counterexample_agent.py --extra --list
+python scripts/semantic_counterexample_agent.py --extra --jobs 4 > extra.json
+```
+
+以 `social-03` 为例，程序枚举固定期限月数，在 3 个月处发现上限由 1 变为 0。尝试证明所有月数都返回 1 时，Lean 给出可能违反命题的区间。程序据此提出下列命题，在原模块证成后，再用 3 个月这个输入在变体上证成同一命题的否定。
+
+```lean
+∀ x : Nat, 3 ≤ x → x ≤ 11 → maxProbationMonths (.fixedTerm x) = 1
+```
+
+- **搜索**。从可信源码重建变异并核对模块哈希与指纹。[输入定义](../scripts/semantic_agent_domains.py)枚举有限类型、0 至 40 和定义中整数常量的邻域。每次让一个参数或字段变化，其余固定。支持的结构体只覆盖指定组合。程序不读取人工反例或预期输出。
+- **验证**。`#eval` 只提名差异。Lean 分别证明原值、变体值与原值不同，再尝试有限类型分支表、区间、整数线性关系或百分比。只解析单变量数值提示，所有候选均重新证明并审计公理。每次 Lean 调用限时 90 秒。只验证当前模块，未对变体重编下游。
+- **复核**。先看 JSON 的 `input`、`expected`、`observed` 和 `counterexample`，再对照 `attempts` 中被拒绝的命题、`theorem` 和 `refutation`。仅 `strengthened` 可导出。`--emit-lean` 重新运行、按模块和证明正文去重，并在原模块导入环境中验证整份输出。采纳前须独立对照法源，包括固定条件和适用域。研究性修法模型的回归结果只涉及该方案。
+- **边界**。`rejected_input` 仅说明该反例被两版校验器拒绝。`witness_only` 仅有反例，`no_witness` 只说明搜索未找到差异，`existing_rejection` 表示原有证明已拦截。退出码 0 表示搜索正常结束，1 表示存在 `inconclusive`，2 表示参数、预检或导出失败。
+
+对带输入校验器的切片，先在两版上比较整组校验结果，有分歧就停止。合法差异点优先。对选中见证在两版分别证明其有效性或无效性，并在泛化定理及其反驳中保留有效域前提。
+
+基线 `e5283db6` 的 32 个历史存活变异中，30 个生成双向证明，去重后 26 条定理。`economic-14` 的差异输入被拒绝，`social-24` 未找到反例，未据此推断等价。`--extra` 单独检查相同声明中未进入历史基准的编辑。两组共享输入设计，不能据此估算未知模型的检出率。
+
 ## 四、快速上手与扩展新算子
 
 要比较本地模型和二分法如何利用已证反例修正阈值，可按[语义 Agent 运行时与留出评测](semantic-agent-runtime.md)离线复验三组轨迹。

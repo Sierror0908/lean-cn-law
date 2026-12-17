@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_05_068",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.entry_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.listed_open"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.drafting_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.trade_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.policy_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.draft_only"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.inconsistent_review"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.exception_controls"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.recall_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.independent_burdens"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.outside_unit"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.safeguards_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.ownership_matters"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.any_excess"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.referral_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.negotiation_stage"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.special_rule"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.remote_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.compensation_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.MarketSafeguards.regular_change"
+  }
+]

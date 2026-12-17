@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "3e7611d4c9a627431344d0c7d972b14f37b8453d",
-  "inputFingerprint": "acb069cfcd98f68d2f275a32b98a13ac7567c3fb9ca66b0198f80cc55baf7bb3",
+  "revision": "ea6e365ca8736dca078cef97262f98b16c4b8023",
+  "inputFingerprint": "328b127a40984ae83264059c8e071c97aae63b9be30ac2d033cf9eb189729ae9",
   "selection": "discovered",
   "articles": [
     {
@@ -2644,6 +2644,134 @@
       "readableRecords": true
     },
     {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 939,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 940,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 941,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 942,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 943,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 947,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 948,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_001",
+      "edition": "2020-05-28",
+      "article": 950,
+      "suffix": 0,
+      "snapshotSha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
       "law": "cn_09_009",
       "edition": "2010-08-28",
       "article": 7,
@@ -2663,6 +2791,6 @@
   "summary": {
     "covered": 82,
     "total": 23249,
-    "observedConclusions": 96
+    "observedConclusions": 104
   }
 }

@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_06_022",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.registration_window"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.registration_late"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.delegation_split"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.no_delegation"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.uncertain_management"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.early_disagreement"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.application_boundary"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.stop_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.conflicting_result"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.fault_barrier_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.inspection_not_enough"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.change_barrier_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.timely_but_blocked"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.scrap_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.scrap_excludes_extension"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.extension_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.unresolved_scrap"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.investigation_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.UseSafety",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.UseSafety.unknown_organizer"
+  }
+]

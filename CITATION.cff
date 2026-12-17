@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+title: "LEAN-CHINA-LAW: Formal Verification and Legislative Analysis of PRC Law"
+message: "If you use this repository, its Lean 4 formalizations, datasets, or research reports in your work, please cite it using the metadata from this file."
+authors:
+  - name: "Lean CN Law Community"
+    website: "https://lean-cn-law.com/"
+date-released: "2026-12-09"
+repository-code: "https://github.com/lean-cn-law/lean-cn-law"
+url: "https://lean-cn-law.com/"
+license: Apache-2.0
+abstract: >-
+  Open-source Lean 4 formalization and machine-checked legislative verification
+  of the statutory law system of the People's Republic of China, covering
+  national laws, administrative regulations, and judicial interpretations.
+keywords:
+  - lean4
+  - formal-verification
+  - computational-law
+  - chinese-law
+  - statutory-law
+  - legislative-analysis

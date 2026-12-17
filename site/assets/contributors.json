@@ -5,6 +5,7 @@
     "codex",
     "copilot",
     "dependabot",
+    "fdu-math-admin",
     "github-actions",
     "renovate",
     "web-flow"
@@ -47,6 +48,18 @@
       "id": 72398914
     },
     {
+      "login": "baiyu-bit",
+      "avatar_url": "https://avatars.githubusercontent.com/u/369393859?v=4",
+      "html_url": "https://github.com/baiyu-bit",
+      "id": 369393859
+    },
+    {
+      "login": "byronwangby-rgb",
+      "avatar_url": "https://avatars.githubusercontent.com/u/289594356?v=4",
+      "html_url": "https://github.com/byronwangby-rgb",
+      "id": 289594356
+    },
+    {
       "login": "Charlie-Wang-03",
       "avatar_url": "https://avatars.githubusercontent.com/u/133667618?v=4",
       "html_url": "https://github.com/Charlie-Wang-03",
@@ -69,6 +82,18 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/100913391?v=4",
       "html_url": "https://github.com/crazywoola",
       "id": 100913391
+    },
+    {
+      "login": "cuplerGan",
+      "avatar_url": "https://avatars.githubusercontent.com/u/270274574?v=4",
+      "html_url": "https://github.com/cuplerGan",
+      "id": 270274574
+    },
+    {
+      "login": "Furinaaa-Cancan",
+      "avatar_url": "https://avatars.githubusercontent.com/u/178565715?u=a7babda47b0d2841a5d1d2285c9cd7897790834d&v=4",
+      "html_url": "https://github.com/Furinaaa-Cancan",
+      "id": 178565715
     },
     {
       "login": "GarrisonDivision",
@@ -99,6 +124,12 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/27678339?v=4",
       "html_url": "https://github.com/laazy",
       "id": 27678339
+    },
+    {
+      "login": "LaDeFire",
+      "avatar_url": "https://avatars.githubusercontent.com/u/302746471?v=4",
+      "html_url": "https://github.com/LaDeFire",
+      "id": 302746471
     },
     {
       "login": "LaugHan",
@@ -161,6 +192,12 @@
       "id": 1884104
     },
     {
+      "login": "randomcat4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/273058269?v=4",
+      "html_url": "https://github.com/randomcat4",
+      "id": 273058269
+    },
+    {
       "login": "RichardHuang0001",
       "avatar_url": "https://avatars.githubusercontent.com/u/92980576?v=4",
       "html_url": "https://github.com/RichardHuang0001",
@@ -179,16 +216,40 @@
       "id": 369047295
     },
     {
+      "login": "SCP-2048",
+      "avatar_url": "https://avatars.githubusercontent.com/u/64072482?v=4",
+      "html_url": "https://github.com/SCP-2048",
+      "id": 64072482
+    },
+    {
       "login": "scruple2026",
       "avatar_url": "https://avatars.githubusercontent.com/u/281195729?v=4",
       "html_url": "https://github.com/scruple2026",
       "id": 281195729
     },
     {
+      "login": "shay42z",
+      "avatar_url": "https://avatars.githubusercontent.com/u/340015957?v=4",
+      "html_url": "https://github.com/shay42z",
+      "id": 340015957
+    },
+    {
+      "login": "Shinyeiceblue",
+      "avatar_url": "https://avatars.githubusercontent.com/u/90507671?u=4b30a832167bec3d869cc998933cad8d91843d0d&v=4",
+      "html_url": "https://github.com/Shinyeiceblue",
+      "id": 90507671
+    },
+    {
       "login": "Sierror0908",
       "avatar_url": "https://avatars.githubusercontent.com/u/168181687?v=4",
       "html_url": "https://github.com/Sierror0908",
       "id": 168181687
+    },
+    {
+      "login": "Sorenyou",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102862945?u=7ff438c2cf75a66038ae4fdbb0d0343a553e5a7a&v=4",
+      "html_url": "https://github.com/Sorenyou",
+      "id": 102862945
     },
     {
       "login": "sunyufeilaw",
@@ -233,6 +294,18 @@
       "id": 57309907
     },
     {
+      "login": "viceversah90-commits",
+      "avatar_url": "https://avatars.githubusercontent.com/u/293065612?v=4",
+      "html_url": "https://github.com/viceversah90-commits",
+      "id": 293065612
+    },
+    {
+      "login": "visail",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16912179?v=4",
+      "html_url": "https://github.com/visail",
+      "id": 16912179
+    },
+    {
       "login": "w1ndz321",
       "avatar_url": "https://avatars.githubusercontent.com/u/106135010?v=4",
       "html_url": "https://github.com/w1ndz321",
@@ -255,6 +328,12 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/186011366?v=4",
       "html_url": "https://github.com/xueli142",
       "id": 186011366
+    },
+    {
+      "login": "Xukye",
+      "avatar_url": "https://avatars.githubusercontent.com/u/258487684?u=630446981025a9324e079a81cf844061a086b3ae&v=4",
+      "html_url": "https://github.com/Xukye",
+      "id": 258487684
     },
     {
       "login": "YinkaiYu",

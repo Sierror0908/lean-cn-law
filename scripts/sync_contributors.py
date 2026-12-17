@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Synchronize the equal contributor wall across contributors.json and bilingual READMEs.
 
-Collects ALL forms of open-source contribution equally:
+Collects ALL forms of open-source contribution equally (by interdisciplinary
+community policy in `docs/decisions.md`, never exclude Issues, comments, or
+Discussions—legal scholars and practitioners often contribute exclusively there):
   - Commit authors, committers, and `Co-authored-by:` trailers
   - Pull request authors, reviewers and GitHub-linked commit participants (including unmerged PRs)
   - Commit comment authors, public Project #1 card creators and draft authors
@@ -48,7 +50,7 @@ DEFAULT_EXCLUDE = (
 )
 START_MARKER = "<!-- contributors:start -->"
 END_MARKER = "<!-- contributors:end -->"
-CELLS_PER_ROW = 5
+AVATAR_SIZE = 52
 LINK_NEXT_RE = re.compile(r'<([^>]+)>;\s*rel="next"')
 COAUTHOR_RE = re.compile(r"(?im)^[ \t]*Co-authored-by:[ \t]*(?P<name>[^<\r\n]*?)[ \t]*<(?P<email>[^>\s]+)>[ \t]*$")
 NOREPLY_GITHUB_RE = re.compile(
@@ -301,32 +303,45 @@ def render_avatar_url(base_url: str, size: int) -> str:
     return f"{base_url}{sep}s={size}"
 
 
+def _readme_lang(path: Path) -> str:
+    return "en" if path.stem.endswith("_EN") else "zh"
+
+
 def render_readme_table(
     contributors: list[dict[str, Any]],
-    cells_per_row: int = CELLS_PER_ROW,
+    *,
+    lang: str = "zh",
+    avatar_size: int = AVATAR_SIZE,
 ) -> str:
     if not contributors:
         return "<!-- no contributors found -->"
-    lines = ["<table>"]
-    for idx in range(0, len(contributors), cells_per_row):
-        row = contributors[idx : idx + cells_per_row]
-        lines.append("  <tr>")
-        for c in row:
-            login = c["login"]
-            href = html.escape(c["html_url"], quote=True)
-            img = html.escape(render_avatar_url(c["avatar_url"], 96), quote=True)
-            alt = html.escape(login, quote=True)
-            label = html.escape(f"@{login}")
-            lines.append('    <td align="center" width="145">')
-            lines.append(f'      <a href="{href}">')
-            lines.append(
-                f'        <img src="{img}" width="64" height="64" alt="{alt}" /><br />'
-            )
-            lines.append(f"        <sub><b>{label}</b></sub>")
-            lines.append("      </a>")
-            lines.append("    </td>")
-        lines.append("  </tr>")
-    lines.append("</table>")
+    avatar_lines = ["<p>"]
+    directory_links: list[str] = []
+    for c in contributors:
+        login = c["login"]
+        href = html.escape(c["html_url"], quote=True)
+        img = html.escape(render_avatar_url(c["avatar_url"], 96), quote=True)
+        handle_attr = html.escape(f"@{login}", quote=True)
+        handle_text = html.escape(f"@{login}")
+        avatar_lines.append(
+            f'  <a href="{href}" title="{handle_attr}">'
+            f'<img src="{img}" width="{avatar_size}" height="{avatar_size}" alt="{handle_attr}" /></a>'
+        )
+        directory_links.append(f'<a href="{href}">{handle_text}</a>')
+    avatar_lines.append("</p>")
+    count = len(contributors)
+    summary = (
+        f"Browse all {count} contributors alphabetically"
+        if lang == "en"
+        else f"按字母查看全部 {count} 位贡献者名单"
+    )
+    lines = [
+        *avatar_lines,
+        "<details>",
+        f"  <summary>{summary}</summary>",
+        "  <p>" + " · ".join(directory_links) + "</p>",
+        "</details>",
+    ]
     return "\n".join(lines)
 
 
@@ -799,7 +814,6 @@ def main(argv: list[str] | None = None) -> int:
 
     payload = build_payload(repo, exclude, contributors)
     expected_json = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
-    rendered_table = render_readme_table(contributors)
 
     if args.check:
         mismatches: list[str] = []
@@ -812,7 +826,8 @@ def main(argv: list[str] | None = None) -> int:
             mismatches.append(str(DATA_PATH.relative_to(ROOT)))
         for readme in README_PATHS:
             actual_md = readme.read_text(encoding="utf-8").replace("\r\n", "\n")
-            expected_md = replace_marked_block(actual_md, rendered_table)
+            rendered_wall = render_readme_table(contributors, lang=_readme_lang(readme))
+            expected_md = replace_marked_block(actual_md, rendered_wall)
             if actual_md != expected_md:
                 mismatches.append(str(readme.relative_to(ROOT)))
         if mismatches:
@@ -831,7 +846,8 @@ def main(argv: list[str] | None = None) -> int:
         changed_files.append(str(DATA_PATH.relative_to(ROOT)))
     for readme in README_PATHS:
         actual_md = readme.read_text(encoding="utf-8").replace("\r\n", "\n")
-        updated_md = replace_marked_block(actual_md, rendered_table)
+        rendered_wall = render_readme_table(contributors, lang=_readme_lang(readme))
+        updated_md = replace_marked_block(actual_md, rendered_wall)
         if write_lf(readme, updated_md):
             changed_files.append(str(readme.relative_to(ROOT)))
 

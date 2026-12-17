@@ -835,6 +835,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AdministrativeOnSiteFine.small_fine
 #print axioms CnLaw.Semantics.AdministrativeOnSiteFine.sources_live
 #print axioms CnLaw.Semantics.AdministrativeOnSiteFine.warning_iff
+-- CnLaw.Semantics.Administrative.Archives.UseAndPublication
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.additional_necessity
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.archive_alone
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.archive_missing
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.consent_not_compliance
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.deposit_not_consent
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.deposit_routes
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.handling_iff
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.inquiry_without_result
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.no_consent_iff
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.no_receipt
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.ordinary_review
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.priority_only
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.restriction_iff
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.succession_review
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.supplementary_cannot_replace
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.use_iff
+#print axioms CnLaw.Semantics.Archives.UseAndPublication.use_without_publication
 -- CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines
 #print axioms CnLaw.Semantics.BasicHealthcare.cooperation_iff
 #print axioms CnLaw.Semantics.BasicHealthcare.cooperation_invariant
@@ -871,6 +889,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.CoastGuard.Expedited.eligible_iff
 #print axioms CnLaw.Semantics.Administrative.CoastGuard.Expedited.late_iff
 #print axioms CnLaw.Semantics.Administrative.CoastGuard.Expedited.timing_unknown_iff
+-- CnLaw.Semantics.Administrative.CompulsoryEducation.SchoolAccess
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.correction_without_sanction
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.education_no_defence
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.expulsion_correction
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.home_access
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.missing_capacity
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.no_double_location
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.nonlocal_links
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.omission_without_expulsion
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.refusal_correction
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.refusal_iff
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.sanction_iff
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.support_separate
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.textbook_missing_responsibility
+#print axioms CnLaw.Semantics.CompulsoryEducation.SchoolAccess.unknown_home
 -- CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze
 #print axioms CnLaw.Semantics.Counterterrorism.AssetFreeze.breach_iff
 #print axioms CnLaw.Semantics.Counterterrorism.AssetFreeze.duties_iff
@@ -1026,6 +1059,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.npcsc_local_reg_supervision_and_citizen_suggestion_bridge
 #print axioms CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.rules_without_upper_law_reject_heavy_penalties
 #print axioms CnLaw.Semantics.Administrative.FilingReview.LocalUltraViresContract.unapproved_city_regulation_flagged
+-- CnLaw.Semantics.Administrative.Film.ScreeningReview
+#print axioms CnLaw.Semantics.Film.ScreeningReview.destination_iff
+#print axioms CnLaw.Semantics.Film.ScreeningReview.grant_steps
+#print axioms CnLaw.Semantics.Film.ScreeningReview.last_counted_day
+#print axioms CnLaw.Semantics.Film.ScreeningReview.late_iff
+#print axioms CnLaw.Semantics.Film.ScreeningReview.no_reasons
+#print axioms CnLaw.Semantics.Film.ScreeningReview.not_enough
+#print axioms CnLaw.Semantics.Film.ScreeningReview.objection_without_permit
+#print axioms CnLaw.Semantics.Film.ScreeningReview.pivotal
+#print axioms CnLaw.Semantics.Film.ScreeningReview.qualify_one
+#print axioms CnLaw.Semantics.Film.ScreeningReview.reassessment_iff
+#print axioms CnLaw.Semantics.Film.ScreeningReview.refusal_steps
+#print axioms CnLaw.Semantics.Film.ScreeningReview.resubmit_iff
+#print axioms CnLaw.Semantics.Film.ScreeningReview.review_controls
+#print axioms CnLaw.Semantics.Film.ScreeningReview.review_iff
+#print axioms CnLaw.Semantics.Film.ScreeningReview.separate_routes
 -- CnLaw.Semantics.Administrative.FireProtection.Obstructions
 #print axioms CnLaw.Semantics.FireProtection.distinct_lists
 #print axioms CnLaw.Semantics.FireProtection.enforcement_iff
@@ -1266,6 +1315,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.FrontierHealthQuarantine.penalty_iff
 #print axioms CnLaw.Semantics.FrontierHealthQuarantine.pending_iff
 #print axioms CnLaw.Semantics.FrontierHealthQuarantine.reportDue_iff
+-- CnLaw.Semantics.Administrative.HigherEducation.Establishment
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.additional_documents
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.after_approval
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.authority_unknown
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.cannot_replace_charter
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.degree_review
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.department_not_government
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.first_day
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.funding_not_enough
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.junior_change
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.junior_requirements
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.local_charter_for_degree
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.missing_filing
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.revision_required
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.submitted_with_missing_address
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.uncertain_request
+#print axioms CnLaw.Semantics.HigherEducation.Establishment.unknown_approval_day
 -- CnLaw.Semantics.Administrative.Highway.HighwayFine
 #print axioms CnLaw.Semantics.HighwayFine.above_zero_ceiling_iff
 #print axioms CnLaw.Semantics.HighwayFine.boundary_witnesses
@@ -1282,6 +1348,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.InfectiousDisease.Construction.no_common_initial_fine
 #print axioms CnLaw.Semantics.InfectiousDisease.Construction.surveyor_iff
 #print axioms CnLaw.Semantics.InfectiousDisease.Construction.timely_correction
+-- CnLaw.Semantics.Administrative.IntangibleHeritage.NationalList
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.consultation_iff
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.file_iff
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.majority_iff
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.missing_transmission
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.no_pooling
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.public_controls
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.region_pair
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.report_iff
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.separate_initiators
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.submission_not_publication
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.suggestion_iff
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.suggestion_suffices
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.tie_fails
+#print axioms CnLaw.Semantics.IntangibleHeritage.NationalList.vote_controls
 -- CnLaw.Semantics.Administrative.Licensing.Intake
 #print axioms CnLaw.Semantics.LicenseIntake.acceptance_origin
 #print axioms CnLaw.Semantics.LicenseIntake.awaiting_iff
@@ -1345,6 +1426,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Meteorology.Media.silentPaper
 #print axioms CnLaw.Semantics.Meteorology.Media.transmissionBreach_iff
 #print axioms CnLaw.Semantics.Meteorology.Media.unresolvedFine
+-- CnLaw.Semantics.Administrative.Notarization.EffectsAndReview
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.correction_only
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.distinct_remedies
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.document_challenge
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.enforcement_iff
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.full_service
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.improper_performance
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.independent_checks
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.no_general_invalidity
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.parties_only
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.rebuttal_threshold
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.regulation_suffices
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.reliance_iff
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.review_iff
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.ruling_exception
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.separate_routes
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.undertaking_required
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.unresolved_content
+#print axioms CnLaw.Semantics.Notarization.EffectsAndReview.wrong_office
 -- CnLaw.Semantics.Administrative.Notarization.Issuance
 #print axioms CnLaw.Semantics.NotarizationIssuance.arbitrarily_long_ledger
 #print axioms CnLaw.Semantics.NotarizationIssuance.concurrent_iff
@@ -1411,6 +1511,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Prison.Leave.relaxation_iff
 #print axioms CnLaw.Semantics.Administrative.Prison.Leave.special_iff
 #print axioms CnLaw.Semantics.Administrative.Prison.Leave.visit_iff
+-- CnLaw.Semantics.Administrative.PrivateEducation.SchoolClosure
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.assistance_requires_placement
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.cancellation_alone
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.cause_controls_organizer
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.debt_termination
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.funds_conserved
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.grounds_iff
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.one_fen_for_other
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.other_debt_positive
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.pending_request
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.placement_without_assistance
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.refund_shortfall
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.revocation_suffices
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.seal_evidence
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.surplus_iff
+#print axioms CnLaw.Semantics.PrivateEducation.SchoolClosure.unverified_annulment
 -- CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting
 #print axioms CnLaw.Semantics.PublicHealthEmergency.Reporting.cdcOnly
 #print axioms CnLaw.Semantics.PublicHealthEmergency.Reporting.concurrentTriggers
@@ -1501,6 +1617,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.InstitutionDiscipline.pending_iff
 #print axioms CnLaw.Semantics.InstitutionDiscipline.term_lengths
 #print axioms CnLaw.Semantics.InstitutionDiscipline.warning_effect
+-- CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.direct_iff
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.disguised_space_charge
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.free_iff
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.harm_iff
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.intervention_not_enough
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.loan_record
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.other_basis
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.overdue_only
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.price_iff
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.prohibited_iff
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.sold_loan_record
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.stop_iff
+#print axioms CnLaw.Semantics.PublicLibrary.ReaderRights.unrelated_harm
 -- CnLaw.Semantics.Administrative.PublicServices.Culture
 #print axioms CnLaw.Semantics.PublicServices.Archives.competing_flags
 #print axioms CnLaw.Semantics.PublicServices.Archives.default_and_exception
@@ -1638,6 +1768,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Sports.Events.suspension_iff
 #print axioms CnLaw.Semantics.Sports.Events.timely_iff
 #print axioms CnLaw.Semantics.Sports.Events.violation_iff
+-- CnLaw.Semantics.Administrative.Teachers.QualificationReview
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.bar_iff
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.basis_independent
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.coverage_iff
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.entry_iff
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.exam_without_recognition
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.incomplete_record
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.independent_deprivation
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.loss_excludes_entry
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.loss_requires_prior
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.no_cross_count
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.result_despite_omitted_students
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.scores_alone
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.terms_after_signature
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.unequal_terms
+#print axioms CnLaw.Semantics.Teachers.QualificationReview.voices_iff
 -- CnLaw.Semantics.Administrative.UrbanRealEstate.Presale
 #print axioms CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.eligible_iff
 #print axioms CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.enforcement_iff
@@ -5329,13 +5475,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SaleFruits.unknown_agreement
 #print axioms CnLaw.Semantics.SaleFruits.zero_and_empty_boundaries
 -- CnLaw.Semantics.CivilCommercial.Contracts.SaleInspectionPeriod
+#print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_agreed_period_boundary
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_agreed_period_no_notice_deemed_conforming
+#print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_beyond_outer_cap_deemed_conforming
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_missing_delivery_day_undetermined
+#print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_missing_discovery_day_within_cap_undetermined
+#print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_missing_reasonable_period_within_cap_undetermined
+#print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_outer_limit_kind_matches_cap
+#print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_reasonable_period_boundary
+#print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_reasonable_period_missing_input_concrete
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_seller_bad_faith_always_unrestricted
+#print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_timely_without_agreed_period_requires_reasonable_period
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_two_year_and_warranty_switch_concrete
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art621_warranty_overrides_two_year_cap
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art622_art623_short_period_and_receipt_concrete
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art622_statutory_floor_never_shortened
+#print axioms CnLaw.Semantics.SaleInspectionPeriod.art622_statutory_floor_single_sided
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art622_too_short_agreed_period_only_binds_apparent
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art623_contrary_evidence_rebuts_presumption
 #print axioms CnLaw.Semantics.SaleInspectionPeriod.art623_presumption_requires_no_agreed_period_and_listed_specs
@@ -5847,6 +6002,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Cooperative.MemberVoting.special_implies_ordinary
 #print axioms CnLaw.Semantics.Cooperative.MemberVoting.trade_unsettled
 #print axioms CnLaw.Semantics.Cooperative.MemberVoting.unknown_charter
+-- CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.acceptance_blocks
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.account_entries
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.agreement_overrides
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.allocation_at_close
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.before_close
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.continuation_iff
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.debt_scope
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.delegates_can_approve
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.different_notice
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.either_at_close
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.hearing_necessary
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.independent_balances
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.missed_both
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.processing_iff
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.special_controls
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.unresolved_petition
+#print axioms CnLaw.Semantics.Cooperative.MembershipExit.vote_alone
 -- CnLaw.Semantics.CivilCommercial.Cooperative.Surplus
 #print axioms CnLaw.Semantics.CooperativeSurplus.allocate_none_iff
 #print axioms CnLaw.Semantics.CooperativeSurplus.allocation_exact
@@ -8345,6 +8518,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1139_1140_notarized_and_witness_exclusion_concrete
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1140_disqualified_witness_never_counts
+-- CnLaw.Semantics.CivilCommercial.Succession.WillPriority
+#print axioms CnLaw.Semantics.WillPriority.applies_iff
+#print axioms CnLaw.Semantics.WillPriority.earlier_date
+#print axioms CnLaw.Semantics.WillPriority.irrelevant_item
+#print axioms CnLaw.Semantics.WillPriority.later_date_check
+#print axioms CnLaw.Semantics.WillPriority.no_rival
+#print axioms CnLaw.Semantics.WillPriority.pair_order
+#print axioms CnLaw.Semantics.WillPriority.permutation
+#print axioms CnLaw.Semantics.WillPriority.same_date_evidence
+#print axioms CnLaw.Semantics.WillPriority.strict_priority_asymmetric
+#print axioms CnLaw.Semantics.WillPriority.strictly_last_iff
+#print axioms CnLaw.Semantics.WillPriority.third_will
 -- CnLaw.Semantics.CivilCommercial.Tort.AnimalLiabilityLadder
 #print axioms CnLaw.Semantics.AnimalLiabilityLadder.art1245_general_proven_intent_or_gross_exempt_or_mitigated
 #print axioms CnLaw.Semantics.AnimalLiabilityLadder.art1245_general_unproven_or_no_fault_strict
@@ -8742,6 +8927,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Trust.DispositionRemedies.timely_exercise
 #print axioms CnLaw.Semantics.Trust.DispositionRemedies.trustee_iff
 #print axioms CnLaw.Semantics.Trust.DispositionRemedies.uncertain_trigger
+-- CnLaw.Semantics.CivilCommercial.Trust.Termination
+#print axioms CnLaw.Semantics.Trust.Termination.claim_needs_recipient
+#print axioms CnLaw.Semantics.Trust.Termination.distinct_execution
+#print axioms CnLaw.Semantics.Trust.Termination.earlier_uncertain
+#print axioms CnLaw.Semantics.Trust.Termination.instrument_controls
+#print axioms CnLaw.Semantics.Trust.Termination.misconduct_defeats_release
+#print axioms CnLaw.Semantics.Trust.Termination.no_transfer
+#print axioms CnLaw.Semantics.Trust.Termination.no_underlying_right
+#print axioms CnLaw.Semantics.Trust.Termination.priority_exclusive
+#print axioms CnLaw.Semantics.Trust.Termination.recipient_needed
+#print axioms CnLaw.Semantics.Trust.Termination.release_iff
+#print axioms CnLaw.Semantics.Trust.Termination.respondent_iff
+#print axioms CnLaw.Semantics.Trust.Termination.settlor_last
+#print axioms CnLaw.Semantics.Trust.Termination.statutory_transfer
+#print axioms CnLaw.Semantics.Trust.Termination.unlisted
+#print axioms CnLaw.Semantics.Trust.Termination.unresolved_objections
+#print axioms CnLaw.Semantics.Trust.Termination.wrong_addressee
 -- CnLaw.Semantics.CivilCommercial.Trust.TrustEnforcement
 #print axioms CnLaw.Semantics.TrustEnforcement.administration_only
 #print axioms CnLaw.Semantics.TrustEnforcement.amount_invariant
@@ -8983,6 +9185,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Legislation.Supervision.peer_scopes_independent
 #print axioms CnLaw.Semantics.Legislation.Supervision.residual_thresholds
 #print axioms CnLaw.Semantics.Legislation.Supervision.rule_conflict_alone_insufficient
+-- CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.committeeDutiesEnded_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.committeeExamples
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.committeeGapExamples
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.committee_candidates_disagree_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.deputyTermActive_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.expiry_tension_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.interimChangeValid_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.leadershipCompliant_spec
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.mayEstablishCommittee_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.nextSession_ends_deputy_term
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.selectionValid_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.termExpiry_not_termination
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.termYears_spec
 -- CnLaw.Semantics.Constitutional.MartialLaw.Lifting
 #print axioms CnLaw.Semantics.Constitutional.MartialLaw.compensationDue_iff
 #print axioms CnLaw.Semantics.Constitutional.MartialLaw.either_event
@@ -9095,6 +9311,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PublicOffice.RepeatedSanction.cap_reachable_iff
 #print axioms CnLaw.Semantics.PublicOffice.RepeatedSanction.capped_sum
 #print axioms CnLaw.Semantics.PublicOffice.RepeatedSanction.exact_bounds
+-- CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.adminSanction_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.backPay_candidates_unverified_and_disagree
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.correctionRedetermination_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.correction_revocation_without_57_58_compensation
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.criminalSanction_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.generalRemedy_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.propertyReturn_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.remedy_boundaries
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.remunerationCompensation_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.restorationDuty_iff
 -- CnLaw.Semantics.Constitutional.StateCompensation.Discretion
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.accepted_pending_uses_new_rule
@@ -11180,6 +11407,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AdministrativeLitigationStay.noStay_iff
 #print axioms CnLaw.Semantics.AdministrativeLitigationStay.no_repeat_review
 #print axioms CnLaw.Semantics.AdministrativeLitigationStay.review_iff
+-- CnLaw.Semantics.Procedural.AdministrativeLitigation.SummaryTrack
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.access_iff
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.amount_iff
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.cent_boundary
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.completion_iff
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.complex_performance
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.consultation_iff
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.disclosure_and_investigation
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.exclusions_override
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.merits_iff
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.ruling_alone
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.silence_requires_expiry
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.time_and_seats
+#print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.transfer_iff
 -- CnLaw.Semantics.Procedural.Arbitration.ArbitrationAgreement
 #print axioms CnLaw.Semantics.ArbitrationAgreement.court_priority_iff
 #print axioms CnLaw.Semantics.ArbitrationAgreement.failed_iff
@@ -11593,6 +11834,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.OnlineJudicialAuction.single_iff
 #print axioms CnLaw.Semantics.OnlineJudicialAuction.sources_exist
 #print axioms CnLaw.Semantics.OnlineJudicialAuction.window
+-- CnLaw.Semantics.Procedural.CivilProcedure.OwnerlessProperty
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.claim_suffices
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.declaration_iff
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.distinct_addressees
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.eligibility_iff
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.end_of_notice
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.exit_iff
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.filing_iff
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.heir_awaits_review
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.issue_iff
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.local_court_and_contents
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.missing_end
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.new_judgment_iff
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.no_parallel_exit
+#print axioms CnLaw.Semantics.CivilProcedure.OwnerlessProperty.request_blocks
 -- CnLaw.Semantics.Procedural.CivilProcedure.PaymentOrderClaims
 #print axioms CnLaw.Semantics.PaymentOrderClaims.before_expiry
 #print axioms CnLaw.Semantics.PaymentOrderClaims.complement
@@ -11945,6 +12201,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.sum_above_but_items_within
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.wages_and_compensation_example
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.zero_award_within
+-- CnLaw.Semantics.Procedural.LaborArbitration.FormationRecusal
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.agent_kin_suffices
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.composition_iff
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.contact_both
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.decision_methods
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.dismissal_iff
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.grounds_iff
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.kinship_not_dismissal
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.no_restart
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.notice_iff
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.notice_methods
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.oral_record
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.relationship_needs_risk
+#print axioms CnLaw.Semantics.LaborArbitration.FormationRecusal.sole_not_compulsory
 -- CnLaw.Semantics.Procedural.LaborArbitration.Hearing
 #print axioms CnLaw.Semantics.LaborArbitrationHearing.both_iff
 #print axioms CnLaw.Semantics.LaborArbitrationHearing.boundary_cases
@@ -12078,6 +12348,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PeopleMediationAgreement.unverified_file
 #print axioms CnLaw.Semantics.PeopleMediationAgreement.written_by_iff
 #print axioms CnLaw.Semantics.PeopleMediationAgreement.written_missing_iff
+-- CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.access_before_failure
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.before_acceptance
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.ending_protected
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.guidance_alone
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.independent_duties
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.pending_advice_iff
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.pending_end_iff
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.private_request_distinct
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.referral_iff
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.refusal_prevails
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.rights_iff
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.silence_not_consent
+#print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.start_iff
 -- CnLaw.Semantics.Procedural.StatutoryPeriods.DayCount
 #print axioms CnLaw.Semantics.StatutoryPeriods.calendar_boundary
 #print axioms CnLaw.Semantics.StatutoryPeriods.window_edges
@@ -12293,6 +12577,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CareAndAccess.SafetyStaff.hundred_and_transport
 #print axioms CnLaw.Semantics.CareAndAccess.SafetyStaff.notification_subset
 #print axioms CnLaw.Semantics.CareAndAccess.SafetyStaff.part_time_only
+-- CnLaw.Semantics.Social.Charity.DonationAgreement
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.both_changes
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.delivery_iff
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.earlier_deterioration
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.escalation_iff
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.filing_and_consent
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.hardship_iff
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.independent_media
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.indirect_counts
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.neither_location
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.no_breach
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.order_iff
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.refusal_step
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.relationship_needed
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.report_without_explanation
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.signature_pending
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.specific_goods
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.uncertain_signature
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.unresolved_refusal
+#print axioms CnLaw.Semantics.Charity.DonationAgreement.written_alone
 -- CnLaw.Semantics.Social.Charity.FoundationSpending
 #print axioms CnLaw.Semantics.FoundationSpending.average_only_iff
 #print axioms CnLaw.Semantics.FoundationSpending.average_only_requires_drop
@@ -12324,6 +12628,35 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CharityFundraising.platform_absent
 #print axioms CnLaw.Semantics.CharityFundraising.targeted_iff
 #print axioms CnLaw.Semantics.CharityFundraising.website_optional
+-- CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.admission_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.attached_class
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.correction_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.discipline_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.family_only
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.order_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.other_education_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.preschool_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.relative_alone
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.request_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.restriction_without_refusal
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.special_iff
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.stage_difference
+#print axioms CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief.textbook_iff
+-- CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.asset_iff
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.delegation_iff
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.housing_violation_iff
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.independent_triggers
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.no_consent_to_arrangement
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.ownership_unresolved
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.relative_conceals_gift
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.rented_only
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.repair_iff
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.spouse_only
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.supervisor_iff
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.supporter_iff
+#print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.urge_iff
 -- CnLaw.Semantics.Social.Employment.DisabilityEmployment
 #print axioms CnLaw.Semantics.DisabilityEmployment.crossRegionBoundary
 #print axioms CnLaw.Semantics.DisabilityEmployment.doubleIff
@@ -14005,6 +14338,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PensionVerification.stop_iff
 #print axioms CnLaw.Semantics.PensionVerification.stop_pending_iff
 #print axioms CnLaw.Semantics.PensionVerification.suspicion_pending
+-- CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.applicant_against_rejection
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.late_iff
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.late_regardless_of_form
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.non_suspension_iff
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.occurrence_alone
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.omission_iff
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.oral_route
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.order_iff
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.reconsider_iff
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.respondent_against_rejection
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.review_and_execution
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.spent_right
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.timely_iff
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.urgency_matters
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.venue_iff
+#print axioms CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview.written_suffices
 -- CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.arrears_iff
 #print axioms CnLaw.Semantics.ReturnedOverseasChinese.continuation_iff
@@ -14583,6 +14933,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ShenzhenWitnessPay.observer_only
 #print axioms CnLaw.Semantics.ShenzhenWitnessPay.positive_iff
 #print axioms CnLaw.Semantics.ShenzhenWitnessPay.split_normal
+-- CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.adverse_iff
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.benefits_independent
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.discrimination_iff
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.extension_iff
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.labor_ground_iff
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.leave_and_childbirth
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.nursing_after_leave
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.pay_cut_needs_cause
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.pay_gap_iff
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.requested_end
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.special_iff
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.training
+#print axioms CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry.uncertain_exception
 -- CnLaw.Semantics.Social.WorkInjury.Assessment
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.acceptance_examples
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.decision_boundaries

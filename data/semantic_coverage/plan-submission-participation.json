@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_050",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.notice_iff"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.notice_edges"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.participation_iff"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.missing_reasons"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.submission_iff"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.county_seat"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.other_town"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.wrong_body"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.crossed_paths"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.village_iff"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.consent_insufficient"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.consent_pending"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.review_iff"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.consultation_cannot_replace_review"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.publish_iff"
+  },
+  {
+    "law_id": "cn_04_050",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.PlanSubmission.Participation",
+    "theorem": "CnLaw.Semantics.PlanSubmission.Participation.content_exception"
+  }
+]

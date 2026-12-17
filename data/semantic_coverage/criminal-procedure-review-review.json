@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_09_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedure.ReviewReview",
+    "theorem": "CnLaw.Semantics.CriminalProcedureReview.complaintRight_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedure.ReviewReview",
+    "theorem": "CnLaw.Semantics.CriminalProcedureReview.handlingObligation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedure.ReviewReview",
+    "theorem": "CnLaw.Semantics.CriminalProcedureReview.firstAppeal_routes_spec"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedure.ReviewReview",
+    "theorem": "CnLaw.Semantics.CriminalProcedureReview.overdue_reply_route_spec"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedure.ReviewReview",
+    "theorem": "CnLaw.Semantics.CriminalProcedureReview.police_review_decision_routes"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedure.ReviewReview",
+    "theorem": "CnLaw.Semantics.CriminalProcedureReview.procuratorateReview_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedure.ReviewReview",
+    "theorem": "CnLaw.Semantics.CriminalProcedureReview.review_candidates_unverified_and_disagree"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedure.ReviewReview",
+    "theorem": "CnLaw.Semantics.CriminalProcedureReview.listedMisconducts_exact"
+  }
+]

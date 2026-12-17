@@ -1,0 +1,140 @@
+[
+  {
+    "law_id": "cn_07_023",
+    "article": "56",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.qinghaiTibet_art56_min_fine_cliff_witness"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.full_province_in_scope"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.partial_province_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.outside_province_negated"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.partial_province_undetermined_when_unverified"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.small_hydro_prohibited_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.small_hydro_single_exception_exempts"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.small_hydro_conjunctive_prohibited_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.small_hydro_resident_only_divergence"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.small_hydro_readings_disagree"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art54_aggravated_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art54_lawful_exception_negates"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art55_fine_in_range_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art55_enforcement_established_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art55_demolished_without_restore_triggers"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art57_fine_in_range_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art57_zero_investment_no_positive_fine"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art57_sub20_fen_no_positive_fine"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art58_individual_ordinary_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art58_individual_serious_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art58_unit_fine_iff"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art58_individual_500yuan_boundary_overlap"
+  },
+  {
+    "law_id": "cn_07_023",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability",
+    "theorem": "CnLaw.Semantics.Ecology.QinghaiTibetPlateau.Liability.art58_unit_min_strictly_above_individual_max"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_05_062",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax",
+    "theorem": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.firstLine_free_iff"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax",
+    "theorem": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.secondLine_mainlandToPort_domestic"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax",
+    "theorem": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.directRelease_iff"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax",
+    "theorem": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.ecological_fund_no_autonomous_relief"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax",
+    "theorem": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.postClosure_outsideCatalog_exempt_iff"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax",
+    "theorem": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.importedMaterials_tariffExempt_iff"
+  },
+  {
+    "law_id": "cn_05_062",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax",
+    "theorem": "CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax.meetsValueAddedRatio_none_iff"
+  }
+]

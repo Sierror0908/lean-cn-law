@@ -1,0 +1,22 @@
+---
+
+## Arbitration Law, Arts. 42–49 · Constitution, disclosure and recusal
+
+[Statutory text](https://legalinfo.moj.gov.cn/pub/sfbzhfx/zt/2025nzt0120/xcgvxxddzcf/202509/t20250915_525094.html) · `cn_09_004` · Checked 2026-12-16
+
+Module `CnLaw.Semantics.Procedural.Arbitration.TribunalAndRecusal`, namespace `CnLaw.Semantics.Arbitration.TribunalAndRecusal`.
+
+Revised 2025-09-12, effective 2026-03-01. Fix the two parties to one ordinary domestic institutional arbitration and a specific ground of challenge. Exclude the special cases under Arts. 82, 93 and 94. Verify nomination procedures, deadlines and the agreement under the applicable arbitration rules. For context see [the Ministry of Justice platform’s discussion of disclosure](https://legalinfo.moj.gov.cn/pub/sfbzhfx/zt/2025nzt0120/xcgvxxddzcf/202509/t20250926_525580.html).
+
+Keep unresolved facts open. For three-member tribunals, verify that each party selected one member or entrusted the director to appoint one under the rules. The special agreement concerns members the parties themselves selected. Art. 47 assumes hearings held or scheduled and knowledge of the ground by filing. Verify chronology externally. Removal under Art. 50 and setting aside under Art. 71 are separate.
+
+| Article and proof | Findings and limits | Theorems |
+| --- | --- | --- |
+| [42](../../../../CnLaw/Semantics/Procedural/Arbitration/TribunalAndRecusal.lean#L33) | Allow one arbitrator or three with a chair. Correct size alone does not validate selection. | `size_iff`, `count_edges` |
+| [43](../../../../CnLaw/Semantics/Procedural/Arbitration/TribunalAndRecusal.lean#L73) | For a sole arbitrator or the ordinary third seat, both parties select jointly or jointly entrust the director to appoint under the rules. An agreement for co-arbitrators to choose controls. The third member must chair. With the third member as chair, an unknown agreement and differing routes leave selection open. If the third member does not chair, the check fails even if the agreement is unknown. | `CnLaw.Semantics.Arbitration.TribunalAndRecusal.sole_iff`, `third_special_iff`, `third_usual_iff`, `agreement_switch` |
+| [44](../../../../CnLaw/Semantics/Procedural/Arbitration/TribunalAndRecusal.lean#L107) | Failures by the rules’ deadlines separately trigger the director’s determination of composition or appointment. An unfinished step before its deadline remains open. | `CnLaw.Semantics.Arbitration.TribunalAndRecusal.fallback_iff`, `vacancy_only` |
+| [45](../../../../CnLaw/Semantics/Procedural/Arbitration/TribunalAndRecusal.lean#L132) | A risk of reasonable doubts about independence or impartiality calls for timely written disclosure to the institution. Separately verify its written notice to the parties of both disclosure and composition. | `CnLaw.Semantics.Arbitration.TribunalAndRecusal.disclosure_iff`, `incomplete_forwarding` |
+| [46](../../../../CnLaw/Semantics/Procedural/Arbitration/TribunalAndRecusal.lean#L178) | Being a party, representative or their close relative, a stake in the case, another relationship posing a risk to fairness, a private meeting or accepting hospitality or gifts each suffice for recusal and a right to challenge. Disclosure does not cure a ground. | `CnLaw.Semantics.Arbitration.TribunalAndRecusal.recusal_iff`, `private_meeting_suffices`, `disclosure_and_recusal` |
+| [47](../../../../CnLaw/Semantics/Procedural/Arbitration/TribunalAndRecusal.lean#L208) | Require reasons and filing before the first hearing. A later discovery after that hearing permits filing before the last hearing closes, excluding the endpoint. Leave uncertain classifications during the first hearing unresolved. | `challenge_iff`, `later_knowledge` |
+| [48](../../../../CnLaw/Semantics/Procedural/Arbitration/TribunalAndRecusal.lean#L229) | Assume a single verified decision maker. The director normally decides. The other members decide collectively on the director’s own recusal as arbitrator. | `self_decision_excluded` |
+| [49](../../../../CnLaw/Semantics/Procedural/Arbitration/TribunalAndRecusal.lean#L249) | Inability to serve due to recusal or another cause requires replacement. Paragraph 2 concerns completed replacement after recusal. The tribunal may grant a request to repeat earlier proceedings or decide on its own. Neither replacement nor a request automatically restarts proceedings. | `CnLaw.Semantics.Arbitration.TribunalAndRecusal.replacement_iff`, `no_automatic_restart` |

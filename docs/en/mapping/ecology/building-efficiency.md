@@ -1,0 +1,21 @@
+## Building efficiency, construction standards and disclosure in housing sales
+
+[Energy Conservation Law of the PRC](https://www.mee.gov.cn/ywgz/fgbz/fl/201811/t20181114_673623.shtml) (`cn_07_011`), second amendment [effective 2018-10-26](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=91360). See the [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=26). On 2026-12-16 the 7 cited paragraphs on the ministry website matched the pinned mirror. Supervision during construction under Art. 35(3) is outside scope.
+
+Module `CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales`, namespace `CnLaw.Semantics.BuildingEfficiency`. Amounts use integer fen and include both endpoints. Art. 43 in the last row refers to the [Regulation on Energy Conservation in Civil Buildings](https://www.mee.gov.cn/ywgz/fgbz/xzfg/202610/t20261009_1175945.shtml) (edition effective 2026-08-15).
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| 35(2) | For noncompliant projects the construction authority must withhold approval to start and order work in progress to stop with correction by a deadline. Completion bars sale and use while noncompliance persists. Confirmed compliance removes this trigger. An unresolved recheck leaves it open. | `construction_steps`, `recheck`, `completion_divergence` |
+| 35(1), 79(1)–(2) | Project failure alone does not establish individual breaches. The construction authority orders correction and imposes CNY 200000–500000 on the project owner or CNY 100000–500000 on a designer, contractor or supervisor in breach. For the latter 3 roles, severity triggers downgrade or revocation by the issuer. Loss caused independently triggers compensation. | `separate_responsibility`, `role_ranges`, `independent_consequences` |
+| 37 | Air conditioning for either heating or cooling in a public building triggers a temperature control duty. Unknown implementation does not establish a breach. Specific settings and rulemaking powers are outside scope. | `temperature_iff`, `cooling_suffices` |
+| 36 | A developer selling housing must disclose energy measures, insulation warranty period and other applicable information to the buyer, record it in the contract, quality warranty and user manual, and ensure truth and accuracy. Check other requirements separately. An incomplete manual alone does not establish nondisclosure. | `compliance_iff`, `disclosure_failure`, `other_information_pending`, `missing_manual` |
+| 80 | For nondisclosure the construction authority must first order correction by a deadline. Failure by that deadline triggers CNY 30000–50000. False promotion of that information calls for correction and CNY 50000–200000 without waiting for expiry. Inaccuracy alone does not establish false promotion. | `omission_iff`, `promotion_iff`, `no_order`, `pending_deadline` |
+| 80 / 43 | Compare only amounts for the same uncorrected disclosure omission in commercial housing sales. Sales of housing delivered for use must total at least CNY 1500000 for overlap. At 1 fen less, the 2% cap falls below CNY 30000. At equality and 1 fen above, CNY 30000 fits both. | `common_amount_iff`, `cap_edges` |
+
+### Questions for legal review
+
+- Under Art. 35(2), if commencement is a historical fact, even a completed noncompliant project triggers the combined stop and correction order. If the phrase denotes an unfinished project, it does not. Both readings bar sale and use. Regulation Art. 17 separately governs completion checks against mandatory civil building standards. Review how existing orders end. Neither a permanent bar nor automatic permission follows.
+- Regulation Art. 22 also lists energy consumption indicators and protection requirements for commercial housing. Review the difference between Art. 43 and Law Art. 80 under [Administrative Penalty Law Arts. 11 and 29](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html), including limits on regulatory penalties, identity of conduct and applicable authority. The comparison neither adds fines nor establishes a legislative defect.
+
+These author checks await independent comparison against the source provisions and legal review.

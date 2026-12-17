@@ -20,6 +20,7 @@ STAGES = {
     ),
     "checks": (
         ("build_site.py", "--check-topic", "--check-links"),
+        ("check_time_period_hygiene.py", "--check-topic"),
         ("search_boundaries.py", "--check"),
         ("sync_contributors.py", "--check"),
     ),

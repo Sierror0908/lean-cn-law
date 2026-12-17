@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_09_003",
+    "article": "178",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.conforms178_ruling_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "178",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.conforms178_other"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "180",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.withdrawalGateLiteral_judgment"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "180",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.withdrawalGateLiteral_ruling"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "180",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.withdrawalOutcomeLiteral_ruling_pending"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "180",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.withdrawalOutcomeExtension_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "180",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.ruling_appeal_withdrawal_contrast"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "180",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.withdrawal_after_deadline_negated"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "180",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.withdrawal_candidates_pending"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "180",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.withdrawal_scope_readings_disagree"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "198",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.applicant198_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "198",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.applicant201_broader_than_198"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "200",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.conforms200_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "201",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.applicant201_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "201",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.art201Duty_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "201",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.revocationDutyExtended_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "201",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.coexistenceRisk_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "201",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.degree_change_contrast"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "201",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.degree_change_unproven_not_revoked"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "201",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.capacity_candidates_pending"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "201",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.AppealAndCapacity",
+    "theorem": "CnLaw.Semantics.CivilProcedure.AppealAndCapacity.capacity_scope_readings_disagree"
+  }
+]

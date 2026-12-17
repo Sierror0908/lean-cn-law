@@ -92,8 +92,9 @@ class TopicBaseValidationTests(unittest.TestCase):
                 stack.enter_context(patch.multiple(
                     build_site, ROOT=self.root, SITE_DIR=self.root / "site",
                     EN_SITE_DIR=self.root / "site/en", ARCHIVE_DIGESTS={},
-                    ZH_DOC_SPECS=[], EN_DOC_SPECS=[], REDIRECT_SPECS=[],
+                    ZH_DOC_SPECS=[], EN_DOC_SPECS=[], REDIRECT_SPECS=[], RESEARCH_TOPICS={},
                 ))
+                self.write("site/sitemap.xml", build_site.render_sitemap())
                 stack.enter_context(patch.object(build_review, "render_outputs", return_value=[]))
                 stack.enter_context(patch.object(build_site, "_load_dashboard_data"))
                 stack.enter_context(patch.object(build_site, "render_phase3_research",

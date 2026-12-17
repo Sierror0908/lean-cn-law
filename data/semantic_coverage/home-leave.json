@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_06_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.HomeLeave.Entitlement",
+    "theorem": "CnLaw.Semantics.Social.HomeLeave.before_approval_iff"
+  },
+  {
+    "law_id": "cn_06_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.HomeLeave.Entitlement",
+    "theorem": "CnLaw.Semantics.Social.HomeLeave.provisions_in_force_iff"
+  },
+  {
+    "law_id": "cn_06_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.HomeLeave.Entitlement",
+    "theorem": "CnLaw.Semantics.Social.HomeLeave.spouse_eligibility_iff"
+  },
+  {
+    "law_id": "cn_06_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.HomeLeave.Entitlement",
+    "theorem": "CnLaw.Semantics.Social.HomeLeave.parents_eligibility_iff"
+  },
+  {
+    "law_id": "cn_06_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.HomeLeave.Entitlement",
+    "theorem": "CnLaw.Semantics.Social.HomeLeave.collective_delegated_iff"
+  },
+  {
+    "law_id": "cn_06_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.HomeLeave.Entitlement",
+    "theorem": "CnLaw.Semantics.Social.HomeLeave.unmarried_biennial_exceeds_two_annual"
+  },
+  {
+    "law_id": "cn_06_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.HomeLeave.Entitlement",
+    "theorem": "CnLaw.Semantics.Social.HomeLeave.art4_readings_disagree_iff"
+  },
+  {
+    "law_id": "cn_06_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.HomeLeave.Entitlement",
+    "theorem": "CnLaw.Semantics.Social.HomeLeave.married_parents_within_30pct_iff"
+  },
+  {
+    "law_id": "cn_06_002",
+    "article": "body",
+    "module": "CnLaw.Semantics.Social.HomeLeave.Entitlement",
+    "theorem": "CnLaw.Semantics.Social.HomeLeave.autonomous_region_requires_state_council_approval"
+  }
+]

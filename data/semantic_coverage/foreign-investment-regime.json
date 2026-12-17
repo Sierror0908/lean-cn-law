@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_05_055",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.treatment_and_choice"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.list_limits"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.taking_requirements"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.defective_procedure"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.change_conditions"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.loss_independent"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.filing_neutral"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.suit_without_review"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.repeat_bar"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.necessity_insufficient"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.review_and_finality"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.potential_alone"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.escalation_iff"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.correction_first"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.enforcement_evidence"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.prior_formation"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.formation_unknown"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.retention_window"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.missing_date"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ForeignInvestment.Regime",
+    "theorem": "CnLaw.Semantics.ForeignInvestment.Regime.transition_edges"
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_09_008",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.qualification_iff"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.uncertain_scope"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.oral_complete_iff"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.fingerprint_after_check"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.refusal_iff"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.acceptance_iff"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.refusal_becomes_termination"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.court_bar"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.pending_court_record"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.termination_iff"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.refusal_notice_iff"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.missing_start"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.adverse_boundaries"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.divergence_iff"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.rule_implies_statute"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.aligned_on_receipt"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService",
+    "theorem": "CnLaw.Semantics.RuralLandArbitration.AdmissionService.respondent_endpoints"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_04_030",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.inspection_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.specialControl_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.transport_authority_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.transport_unpermitted_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.transport_declaration_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.transport_carrier_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.transport_detention_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.safeTransport_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.mailBan_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.borderCarry_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.art34_literal_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.art34_literal_conflict"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.art34_export_vs_literal_ban"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.art34_no_literal_dual_satisfaction"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.art34_candidates_disagree"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.art34_candidates_unverified"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.sportsDelegation_required_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.sportsDelegation_unapproved_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.otherPersonnel_required_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.otherPersonnel_unapproved_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.inboundEntryDuties_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.inboundDestinationAndRelease_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.outboundProcedure_iff"
+  },
+  {
+    "law_id": "cn_04_030",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.FirearmsControl.EntryExit",
+    "theorem": "CnLaw.Semantics.FirearmsControl.foreignVehicle_iff"
+  }
+]

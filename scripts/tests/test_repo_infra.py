@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+import shlex
 import sys
 import unittest
 from pathlib import Path
@@ -61,7 +62,7 @@ class RepoInfraTests(unittest.TestCase):
                         "## Earlier material\n\n<!-- phase:v0.2 -->\n\nOld material\n"
                         f"\n<!-- phase:v0.3 -->\n\n## Stage III {name} ({lang})\n", encoding="utf-8",
                     )
-            with patch.object(build_site, "ROOT", sandbox):
+            with patch.multiple(build_site, ROOT=sandbox, RESEARCH_TOPICS={}):
                 for lang in ("zh", "en"):
                     rendered = build_site.render_phase3_research(lang)
                     self.assertNotIn("Earlier material", rendered)
@@ -147,6 +148,7 @@ class RepoInfraTests(unittest.TestCase):
             "lean-cn-law-formalize",
             "lean-cn-law-domain-lead",
             "lean-cn-law-pr-review",
+            "lean-cn-law-pr-repair",
             "lean-cn-law-governance-rsi",
             "lean-cn-law-clear-writing",
         )
@@ -164,6 +166,23 @@ class RepoInfraTests(unittest.TestCase):
             self.assertRegex(fm, rf"(?m)^name:\s*{re.escape(skill)}\s*$")
             self.assertRegex(fm, r"(?m)^description:\s*.+$")
             self.assertIn(f"{skill}/SKILL.md", readme)
+
+    def test_author_repair_route_and_pr_verification_commands(self) -> None:
+        rel = ".agents/skills/lean-cn-law-pr-repair/SKILL.md"
+        self.assertIn(f"]({rel})", (ROOT / "AGENTS.md").read_text(encoding="utf-8"))
+        skill = (ROOT / rel).read_text(encoding="utf-8")
+        self.assertTrue(skill.endswith("\n"))
+        self.assertIn("../lean-cn-law-pr-review/SKILL.md", skill)
+        commands = [shlex.split(line) for line in skill.splitlines() if line.startswith(("python ", "python3 "))]
+        checks = [cmd for cmd in commands if cmd[1:2] == ["scripts/verify_all.py"]]
+        self.assertTrue(any("--stage" not in cmd for cmd in checks), "Missing full pre-commit verification")
+        for cmd in checks:
+            self.assertIn("--base", cmd)
+            self.assertNotIn("--no-base", cmd)
+        norm = [cmd for cmd in commands if cmd[1:2] == ["scripts/build_norm_verify.py"]]
+        for flag in ("--check", "--required-base", "--require-complete-base"):
+            self.assertTrue(any(flag in cmd for cmd in norm), f"Missing NormVerify {flag}")
+        self.assertTrue(any(cmd[1:2] == ["scripts/norm_verify_advisory.py"] for cmd in commands))
 
     def test_codeowners_anti_flood_policy(self) -> None:
         co_path = ROOT / ".github" / "CODEOWNERS"

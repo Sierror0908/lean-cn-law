@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.establishmentEligibility_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.establishmentEligibility_non_coastal_negated"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.establishmentEligibility_negated_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.establishmentEligibility_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.courtLifecycleCompetence_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.internalOrganCompetence_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.governanceAuthority_accountability_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.governanceAuthority_supervision_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.governanceAuthority_separation"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.firstInstanceJurisdiction_granted_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.firstInstanceJurisdiction_excluded_categories"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.firstInstanceJurisdiction_administrative_gap"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.territorialDivisionCompetence_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.appellateJurisdiction_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.personnelProcedure_iff"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.president_cannot_nominate_president"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.chair_cannot_nominate_subordinate_offices"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.personnelProcedure_unknown_locality_undetermined"
+  },
+  {
+    "law_id": "cn_02_010",
+    "article": "body",
+    "module": "CnLaw.Semantics.Constitutional.MaritimeCourts.Organization",
+    "theorem": "CnLaw.Semantics.Constitutional.MaritimeCourts.personnelProcedure_unknown_locality"
+  }
+]

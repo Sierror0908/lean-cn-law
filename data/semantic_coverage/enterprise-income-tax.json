@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_040",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.resident_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.nonresident_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.unclassified_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.resident_worldwide"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.foreign_connection"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.inconsistent_office"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.no_office"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.domestic_routes"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.shared_cap"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.priority_and_fen"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.no_room"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.donation_years"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.outside_donation"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.loss_limits"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.extension_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.missing_qualification"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.advance_limits"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.missing_period"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment",
+    "theorem": "CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.settlement_limits"
+  }
+]

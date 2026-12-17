@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_04_072",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.Execution",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.Execution.document_limits"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.Execution",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.Execution.bearer_routes"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.Execution",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.Execution.simplification_keeps_duty"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "29",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.Execution",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.Execution.tracking_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.Execution",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.Execution.proposal_route"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.Execution",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.Execution.request_conditions"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CommunityCorrections.Execution",
+    "theorem": "CnLaw.Semantics.CommunityCorrections.Execution.custody_first_iff"
+  }
+]

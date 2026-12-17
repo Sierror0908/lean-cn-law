@@ -55,25 +55,143 @@
   const pilotIds = new Set(data.pilot);
   const parts = r => [r,...(r.other || [])];
   const proof = r => parts(r).some(x=>x.proof);
+  const needsProof = r => !!(r.evidence?.files?.length || r.evidence?.theorems?.length ||
+    [...parts(r),...(r.evidence?.extra || [])].some(x=>x.proof || x.supportFile || x.theorems?.length || x.support?.length));
+  // Default Pages tracks material reviews. Explicit or partial proof metadata
+  // opts the page into strict proof handling, including missing/malformed rows.
+  const proofReview = Object.prototype.hasOwnProperty.call(data,"proofReview") ||
+    records.some(r=>Object.prototype.hasOwnProperty.call(r,"proofVersion"));
+  const tracksProof = r => proofReview && needsProof(r);
+  const materialReview = t("本页未启用逐题证明版本核验。保存、回查和进度仅代表材料判断，不代表当期证明已核验。",
+    "Proof-version checking is not enabled on this page. Saved answers, revisits and progress concern the material only; they do not verify the current proof.");
+  const modeNotice = !proofReview && records.some(needsProof)?'<p class="rv-scope-note">'+materialReview+'</p>':"";
+  const hex = (value,n) => typeof value==="string" && value.length===n && new RegExp("^[0-9a-f]{"+n+"}$").test(value);
+  // Mirror coverage_parts for the public card, including evidence-only sources.
+  // This checks attribution, not the compiled proof or its digest.
+  function attributedProof(r){
+    const e=r.evidence;
+    if(!Array.isArray(e?.theorems) || !Array.isArray(e.files))return false;
+    const roots=new Set(), files=new Set();
+    for(const part of [...parts(r),...(e.extra || [])]){
+      const file=part.proof || part.supportFile;
+      const names=[...(part.theorems || []),...(part.support || [])];
+      if(!file && !names.length)continue;
+      if(!file || !names.length)return false;
+      files.add(file);
+      for(const name of names)roots.add(name);
+    }
+    return roots.size>0 && e.theorems.every(name=>roots.has(name)) && e.files.every(file=>files.has(file));
+  }
+  function basis(r){
+    const v=r.proofVersion;
+    const known=needsProof(r) && v && typeof v==="object" && !Array.isArray(v) &&
+      v.schema==="review-proof/2" && v.state==="known" &&
+      ["digest","observedDigest","graphDigest"].every(k=>hex(v[k],64)) && v.digest===v.observedDigest &&
+      Array.isArray(v.gaps) && !v.gaps.length &&
+      v.coverage && typeof v.coverage==="object" && !Array.isArray(v.coverage) &&
+      ["graph","files","sources"].every(k=>v.coverage[k]==="verified") && attributedProof(r);
+    return {id:r.id,key:r.key,edition:r.edition,state:needsProof(r)?known?"known":"unknown":"none",
+      proof:known?v.digest:null};
+  }
+  function validBasis(b){
+    return b && typeof b==="object" && !Array.isArray(b) &&
+      Object.keys(b).sort().join(",")==="edition,id,key,proof,state" &&
+      typeof b.id==="string" && !!b.id && hex(b.key,24) && typeof b.edition==="string" && !!b.edition &&
+      (b.state==="known"?hex(b.proof,64):["none","unknown"].includes(b.state) && b.proof===null);
+  }
+  const equalReceipt = (a,b) => validBasis(a) && validBasis(b) &&
+    ["id","key","edition","state","proof"].every(k=>a[k]===b[k]);
+  const sameBasis = (a,b) => equalReceipt(a,b) && a.state!=="unknown";
+  function parseNotes(text){
+    const value=JSON.parse(text); // Validate syntax before inspecting member names.
+    const stack=[];
+    let previous;
+    for(const [token] of text.matchAll(/"(?:\\.|[^"\\])*"|[{}\[\]:,]/g)){
+      if(token==="{" || token==="[")stack.push(token==="{"?new Set():null);
+      else if(token==="}" || token==="]")stack.pop();
+      else if(token===":"){
+        const key=JSON.parse(previous), keys=stack[stack.length-1];
+        if(keys.has(key))throw Error("Duplicate JSON member");
+        keys.add(key);
+      }
+      previous=token;
+    }
+    return value;
+  }
+  function reusable(x,r,edition){
+    if(closed(r) || x.id!==r.id || x.key!==r.key || edition!==r.edition)return false;
+    // Missing historical metadata cannot establish a current proof. Default
+    // material-only reuse carries no proof association.
+    return x.basis ? sameBasis(x.basis,basis(r)) : !tracksProof(r);
+  }
+  const completionKey = r => !tracksProof(r)?r.key:basis(r).state==="known"?
+    JSON.stringify([r.id,r.key,r.edition,basis(r).proof]):null;
   const opinion = r => r.links?.some(x=>["opinion","self","objection"].includes(x.kind));
   const byHash = () => ids.get(location.hash.slice(1));
   const heading = (title, action, url) => '<div class="rv-head"><h1>'+title+
     '</h1><a class="action-primary" href="'+url+'">'+action+' →</a></div>';
-  // Only opaque keys are kept between visits. Notes stay in memory until exported.
+  // Only completion receipts are automatic. Personal text uses explicit files;
+  // the old plaintext draft store is read/deleted only by a user action.
   const storageKey = "cnlaw.review.done";
+  const proofStorageKey = "cnlaw.review.proof-done/1";
+  const draftStorageKey = "cnlaw.review.unverified/2";
+  const validSource = p => p && typeof p==="object" && !Array.isArray(p) &&
+    Object.keys(p).sort().join(",")==="repository,revision" &&
+    p.repository==="lean-cn-law/lean-cn-law" && hex(p.revision,40);
+  const validProofFile = p => typeof p==="string" && !!p && !p.startsWith("/") &&
+    !p.includes("\\") && p.split("/").every(s=>s && s!=="." && s!=="..");
+  const proofURL = (source,path) => validSource(source) && validProofFile(path)?
+    "https://github.com/"+source.repository+"/blob/"+source.revision+"/"+path.split("/").map(encodeURIComponent).join("/"):null;
+  const validClaim = x => x && typeof x==="object" && !Array.isArray(x) &&
+    Object.keys(x).sort().join(",")==="files,repository,revision,status" && x.status==="unverified" &&
+    validSource({repository:x.repository,revision:x.revision}) && Array.isArray(x.files) && x.files.every(validProofFile);
+  function mergeClaims(...groups){
+    const claims=groups.flat().map(x=>({repository:x.repository,revision:x.revision,
+      files:[...new Set(x.files)].sort(),status:"unverified"}));
+    return [...new Set(claims.map(x=>JSON.stringify(x)))].sort().map(x=>JSON.parse(x));
+  }
+  function reportedSources(x){
+    return mergeClaims(x.sourceClaims || [],validSource(x.proofSource)?[{...x.proofSource,files:x.proofFiles || []}]:[]);
+  }
+  function sourceClaimsNote(claims){
+    return claims?.length?'<aside class="rv-source-claims"><p>'+t(
+      "外部记录所列版本（来源未核实）：未证明这些提交包含原记录的依据；同版沿用只关联当前页面核实来源。",
+      "Unverified source claims from external records: these revisions have not been checked against the recorded evidence. Same-version reuse uses the current page source.")+
+      '</p>'+claims.map(x=>'<p>'+esc(x.revision)+' · '+x.files.map(file=>
+        link(proofURL({repository:x.repository,revision:x.revision},file),file)).join("　")+'</p>').join("")+'</aside>':"";
+  }
+  function stored(key){
+    try {const value=JSON.parse(localStorage.getItem(key) || "[]");return Array.isArray(value)?value:[];}
+    catch {return [];}
+  }
   function completed(){
-    try {return new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));}
-    catch {return new Set();}
+    const legacy=new Set(stored(storageKey).filter(x=>typeof x==="string"));
+    const saved=new Set(stored(proofStorageKey).filter(x=>validBasis(x)&&x.state==="known")
+      .map(x=>JSON.stringify([x.id,x.key,x.edition,x.proof])));
+    return new Set(records.filter(r=>tracksProof(r)?saved.has(completionKey(r)):legacy.has(r.key))
+      .map(completionKey).filter(x=>x!==null));
   }
   let done = completed();
   function remember(row, value){
     for(const key of completed()) done.add(key);
-    if(value) done.add(row.key); else done.delete(row.key);
-    try {localStorage.setItem(storageKey,JSON.stringify(records.filter(r=>done.has(r.key)).map(r=>r.key)));}
+    const key=completionKey(row);
+    if(key===null)return;
+    if(value) done.add(key); else done.delete(key);
+    try {
+      // Edit only this receipt in the latest store. The page's recognized rows
+      // are not an inventory of history; retain opaque entries and other versions.
+      const store=tracksProof(row)?proofStorageKey:storageKey;
+      const raw=localStorage.getItem(store), saved=raw===null?[]:JSON.parse(raw);
+      if(!Array.isArray(saved))return; // Preserve an unreadable/future container.
+      const receipt=tracksProof(row)?basis(row):key;
+      const matches=x=>tracksProof(row)?sameBasis(x,receipt):x===key;
+      if(saved.some(matches)===value)return;
+      localStorage.setItem(store,JSON.stringify(value?[...saved,receipt]:saved.filter(x=>!matches(x))));
+    }
     catch { /* Storage can be disabled. */ }
   }
   const claimed = r => pending(r) && r.claimed && r.status!=="reopened";
-  const todo = r => pending(r) && !claimed(r) && !done.has(r.key);
+  const todo = r => pending(r) && !claimed(r) && !done.has(completionKey(r));
   const seenKey = "cnlaw.review.seen";
   let seen = new Set();
   try {
@@ -102,12 +220,14 @@
         link(side.url,t("查阅完整条文","Full provision"))+'</article>';
     }).join("")+'</div>';
   }
-  function source(r){
+  function source(r,owner=r){
     return (r.quote ? quote(r.quote) : "")+
       para(t("具体情形","Example"),r.example)+para(t("另一种理解","Another reading"),r.objection)+
       para(t("待核对的推理","Reasoning to check"),r.summary!==r.example ? r.summary : "")+
       '<div class="rv-links">'+link(r.url,r.number?t("查看研究报告","Report"):t("查阅原文","Source"))+
-      (r.proof ? link(data.repo+"blob/main/"+r.proof+(r.line?"#L"+r.line:""),t("查看证明","Proof")) : "")+
+      (r.proof ? link((proofURL(owner.proofSource,r.proof) || data.repo+"blob/main/"+r.proof)+(r.line?"#L"+r.line:""),
+        validSource(owner.proofSource)?t("固定版本证明","Pinned proof source"):
+          t("当前源码（浮动链接，非历史证据）","Current source (floating, not historical evidence)")) : "")+
       (r.related || []).filter(id=>ids.has(id)&&ids.get(id)!==ids.get(r.id)).map(id=>
         '<a href="review.html#'+esc(id)+'">'+t("相关问题","Related question")+'</a>').join("")+'</div>';
   }
@@ -115,14 +235,18 @@
     const work=(r.links || []).map(l=>link(data.repo+l.source,kinds[l.kind]+" #"+l.source.split("/")[1].split("#")[0])+
       (l.pr ? "　"+link(data.repo+"pull/"+l.pr,"PR #"+l.pr) : "")+
       (l.note ? '<p>'+esc(l.note)+'</p>' : "")+(l.reason ? '<p>'+esc(l.reviewer)+" · "+esc(l.reason)+'</p>' : "")).join("　");
-    return (r.sides ? sides(r) : source(r))+(r.other || []).map(x=>
-      '<details class="rv-more"><summary>'+esc(x.headline || x.title)+'</summary>'+source(x)+'</details>').join("")+
+    const version=needsProof(r)?'<p class="rv-proof-version">'+(!proofReview?materialReview:basis(r).state==="known"?
+      t("本题证明依据版本：","Proof evidence version: ")+esc(basis(r).proof.slice(0,16)):
+      t("证明依据版本未核实：本页尚无可验证的完整依据。请先备料，点击“导出我的记录”保存未核草稿，之后可“导入记录”只读回查；不计完成，也不会自动保存笔记。",
+        "Proof evidence version unverified: this page has no fully verifiable evidence. Prepare notes, then use Export notes to save an unverified draft file and Import notes for read-only history. It is not complete; personal notes are not saved automatically."))+'</p>':"";
+    return version+(r.sides ? sides(r) : source(r))+(r.other || []).map(x=>
+      '<details class="rv-more"><summary>'+esc(x.headline || x.title)+'</summary>'+source(x,r)+'</details>').join("")+
       (work ? '<div class="rv-links">'+work+'</div>' : "");
   }
 
   function index(){
     const searchable = new Map(records.map(r=>[r.id,JSON.stringify(r).toLowerCase()]));
-    const states = [[t("待复核","To review"),todo],[t("我已记录","Done on this device"),r=>pending(r)&&done.has(r.key)],
+    const states = [[t("待复核","To review"),todo],[t("我已记录","Done on this device"),r=>pending(r)&&done.has(completionKey(r))],
       [t("社区已复核","Reviewed by community"),closed],[t("有人认领","Claimed"),claimed],[t("全部","All"),()=>true]];
     const fields = [[t("全部材料","All evidence"),()=>true],[t("附有证明","With proofs"),proof],
       [t("有社区意见","With comments"),opinion],[t("未附证明","No linked proof"),r=>!proof(r)]];
@@ -135,6 +259,8 @@
     root.innerHTML=heading(t("按问题复核法条","Review Provisions by Question"),t("抽三题试试","Try 3 questions"),"pilot.html")+
       '<p class="rv-lead">'+t("点「进入核对」，写一句您发现的问题即可。您可以复制给协作者，也可以自行在 GitHub 留言。草稿留在当前页面，离开前可导出。",
         "Open an item and write even one sentence. Copy it for a collaborator or post on GitHub yourself. Export drafts before leaving this page.")+'</p>'+
+      modeNotice+
+      '<div class="rv-links"><a href="cross-review.html">'+t("交叉复核工作台","Cross-review workspace")+' →</a></div>'+
       '<nav class="rv-tabs" aria-label="'+t("问题分类","Question categories")+'">'+questions.map((q,i)=>'<button><strong>'+q+'</strong><small class="rv-tab-sub">'+tabSubs[i]+'</small><span></span></button>').join("")+'</nav>'+
       scopeNote+'<p class="rv-tab-hint" id="tabHint"></p>'+
       '<div class="rv-bar rv-search"><input id="q" type="search" aria-label="'+t("搜索","Search")+
@@ -167,7 +293,7 @@
       $("next").disabled=(page+1)*12>=found.length;
       $("page").parentNode.hidden=found.length<=12;
       $("list").innerHTML=found.slice(page*12,page*12+12).map(r=>{
-        const label=kinds[r.status] || (claimed(r)?kinds.claim:"") || (done.has(r.key)?t("我已记录","Done by me"):fresh(r)?t("新发现","New"):"");
+        const label=kinds[r.status] || (claimed(r)?kinds.claim:"") || (done.has(completionKey(r))?t("我已记录","Done by me"):fresh(r)?t("新发现","New"):"");
         return '<details class="rv-entry" id="r-'+esc(r.id)+'"><summary><span><strong>'+esc(r.title)+'</strong>'+
           '<span class="rv-desc">'+esc(title(r))+'</span></span><span class="rv-label">'+esc(label)+'</span></summary>'+
           '<div class="rv-content">'+(r.date?'<p>'+t("所列版本施行日　","Listed edition effective ")+esc(r.date)+'</p>':"")+detail(r)+
@@ -228,6 +354,7 @@
     // Older notes are for display only. All actions and exports read current drafts.
     let drafts=new Map();
     const previous=new Map();
+    const detached=new Map(); // Original ids from an explicit file; never current questions.
     const version="review-2/"+data.edition;
     // The preparation file can grow when the reviewer adds an answer and exports
     // citations. Each UTF-16 unit needs at most six bytes as a JSON escape.
@@ -235,12 +362,13 @@
     const maxImportBytes=5000000+records.length*(2*noteLimit*6+10000);
     let batch=[], i=0, dirty=false, imported=false;
     root.innerHTML=heading(t("三题一轮 · 法条复核试点","Three-Question Review Pilot"),t("返回问题列表","All questions"),"review.html")+
-      '<p class="rv-lead">'+t("只说一句也可以。写下您注意到的条件、例外或疑问，点「复制给协作者」即可自行转交，无需 GitHub。是否公开、如何署名由您决定。草稿仅留在当前页面，离开前请导出。",
-        "One sentence is enough. Note a condition, exception or question, then copy it for a collaborator. You choose whom to send it to, whether to publish and how to be credited. No GitHub account needed. Export drafts before leaving this page.")+'</p>'+
+      '<p class="rv-lead">'+t("只说一句也可以。是否转交、公开及署名由您决定，无需 GitHub。笔记不会自动保存或读回，请主动导出文件；导入的历史意见只供回查，不计完成。",
+        "One sentence is enough. You choose whom to send it to, whether to publish and how to be credited. No GitHub account needed. Notes are not saved or loaded automatically: export a file yourself. Imported historical opinions are read-only and do not count as complete.")+'</p>'+
+      modeNotice+
       '<div class="rv-bar rv-travel">'+filters(pool)+'<span id="position"></span><button id="resume" hidden>'+t("返回抽题","Back to sampling")+'</button>'+
       '<button id="prev">'+t("上一题","Previous")+'</button>'+
       '<button id="next">'+t("换一题","Skip")+'</button><div id="done" role="status"></div></div>'+
-      '<section id="task"><div id="case"></div><div class="rv-form">'+
+      '<section id="task"><div id="case"></div><div class="rv-form" id="answerForm">'+
       '<div id="materials" hidden><h3>'+t("AI 备料 · 待你核对","AI notes for you to verify")+'</h3><p id="preparation"></p></div>'+
       '<fieldset id="decision"></fieldset><textarea id="why" rows="3" maxlength="10000" aria-label="'+
       t("你的意见或疑问","Your comment or question")+'" placeholder="'+t("哪一句规定影响判断？可先写一句。记录完整判断时请注明依据和版本。","Which wording matters? One sentence is enough. For a full assessment, include the provision and edition.")+'"></textarea>'+
@@ -253,8 +381,36 @@
       '<div id="end" hidden></div><div class="rv-bar rv-files">'+
       '<button id="save">'+t("导出我的记录","Export notes")+'</button><button id="load">'+t("导入记录","Import notes")+
       '</button><input id="file" type="file" accept=".json" hidden><select id="history" aria-label="'+t("查看记录","My notes")+
-      '"></select><span id="message" role="status"></span></div>';
+      '"></select><span id="message" role="status"></span><span id="draftStorageStatus" role="status"></span></div>';
+    root.insertAdjacentHTML("beforeend",'<aside id="fileHistory" hidden></aside><details><summary>'+
+      t("旧版本机草稿","Drafts saved by an earlier page version")+'</summary><p>'+
+      t("旧版可能已在本机明文保存草稿。仅在您点击后读取；也可直接清除，不影响完成凭据。",
+        "An earlier version may have saved plaintext drafts on this device. Read them only when you choose, or clear them without changing completion receipts.")+'</p>'+
+      '<button id="readStoredDrafts">'+t("读取旧版草稿（只读）","Read old drafts (read-only)")+'</button> '+
+      '<button id="clearStoredDrafts">'+t("清除旧版本机草稿","Clear old drafts from this device")+'</button></details>');
     const valid=x=>!!(x?.choice && x.reason.trim());
+    function validRecord(x,r,edition){
+      return x && typeof x.id==="string" && !!x.id && x.id.length<=256 && typeof x.key==="string" && hex(x.key,24) &&
+        (x.choice==="" || (r?choices(r):[...choices({}),...pairChoices]).some(c=>c[0]===x.choice)) &&
+        typeof x.reason==="string" && x.reason.length<=noteLimit && typeof x.finished==="boolean" &&
+        (x.preparation===undefined || typeof x.preparation==="string" && x.preparation.length<=noteLimit) &&
+        (x.edition===undefined || x.edition===edition) &&
+        (x.basis===undefined || validBasis(x.basis) && x.basis.id===x.id && x.basis.key===x.key && x.basis.edition===edition) &&
+        (x.proofSource===undefined || validSource(x.proofSource)) &&
+        (x.proofFiles===undefined || Array.isArray(x.proofFiles) && x.proofFiles.every(validProofFile)) &&
+        (x.sourceClaims===undefined || Array.isArray(x.sourceClaims) && x.sourceClaims.every(validClaim)) &&
+        (!x.finished || valid(x));
+    }
+    function unverified(r){return tracksProof(r) && basis(r).state!=="known";}
+    function unverifiedNotice(){
+      $("draftStorageStatus").textContent=t("未核草稿仅在本页，请点击“导出我的记录”保存文件；不计完成。",
+        "This unverified draft is only on this page. Use Export notes to save a file; it does not count as complete.");
+    }
+    function association(row){
+      if(needsProof(row) && !proofReview)return {edition:row.edition};
+      return {edition:row.edition,basis:basis(row),...(validSource(row.proofSource)?
+        {proofSource:row.proofSource,proofFiles:row.evidence?.files || parts(row).map(x=>x.proof).filter(Boolean)}:{})};
+    }
     function progress(){
       const count=[...drafts.values()].filter(x=>x.finished).length;
       const lit=count===0 ? 0 : (count-1)%3+1;
@@ -269,37 +425,56 @@
       $("history").hidden=!entries.length;
       $("save").disabled=!drafts.size;
     }
-    function keepEarlier(x){
-      const notes=previous.get(x.id) || [];
-      if(notes.some(y=>y.key===x.key && y.choice===x.choice && y.reason===x.reason &&
-                   y.finished===x.finished && y.preparation===x.preparation))return;
+    function keepIn(collection,x){
+      const notes=collection.get(x.id) || [];
+      if(notes.some(y=>y.key===x.key && y.edition===x.edition && (y.basis===x.basis || equalReceipt(y.basis,x.basis)) &&
+                   y.choice===x.choice && y.reason===x.reason &&
+                   y.finished===x.finished && y.preparation===x.preparation &&
+                   JSON.stringify(reportedSources(y))===JSON.stringify(reportedSources(x))))return;
       notes.push(x);
-      previous.set(x.id,notes);
+      collection.set(x.id,notes);
+    }
+    function keepEarlier(x){keepIn(previous,x);}
+    function showDetached(){
+      $("fileHistory").hidden=!detached.size;
+      $("fileHistory").innerHTML='<h3>'+t("原编号历史 · 仅从您选择的记录回查","Original-id history · from the records you chose")+'</h3><p>'+
+        t("这些原主编号已转为别名或不在当前清单中，不映射为当前判断、不进入可领题、不计完成。请保留原文件。",
+          "These original primary ids are now aliases or absent. They do not map to current answers, enter the available queue, or count as complete. Keep the original file.")+'</p>'+
+        [...detached].map(([id,notes])=>'<article data-original-id="'+esc(id)+'"><h4>'+esc(id)+'</h4>'+
+          notes.map((x,k)=>earlierDetails(null,x,k+1)).join("")+'</article>').join("");
     }
     function earlierNote(r){
       const notes=previous.get(r.id);
       if(!notes)return "";
       return '<aside id="earlier" aria-labelledby="earlierTitle"><h3 id="earlierTitle">'+
-        t("材料标识已变化","Evidence key changed")+'</h3><p>'+
+        (closed(r)?t("题目已关闭 · 历史记录仅供回查","Closed question · read-only history"):
+          needsProof(r)?t("证明依据已变化或版本未知","Proof evidence changed or unknown"):
+          t("材料或版别不再匹配","Evidence or edition no longer matches"))+'</h3><p>'+
         t("请按本页材料重新核对。历史记录仅供参考，不计入进度，也不会随新记录导出。请保留原文件。",
           "Review the evidence on this page again. Earlier notes are read-only and excluded from progress and exports. Keep the original file.")+
         '</p>'+notes.map((x,k)=>earlierDetails(r,x,k+1)).join("")+'</aside>';
     }
     function earlierDetails(r,x,n){
-      const assessment=choices(r).find(([v])=>v===x.choice)?.[1];
+      const assessment=(r?choices(r):[...choices({}),...pairChoices]).find(([v])=>v===x.choice)?.[1];
       return '<details class="rv-more"><summary>'+n+' · '+
         (x.finished?t("查看原记录","View earlier answer"):t("查看原草稿","View earlier draft"))+'</summary><p>'+
         t("旧材料标识 ","Earlier evidence key ")+esc(x.key)+'</p>'+
+        '<p>'+t("原语料版本 ","Earlier corpus edition ")+esc(x.edition || "—")+' · '+
+        t("原证明依据版本 ","Earlier proof version ")+esc(x.basis?.state==="known"?x.basis.proof:
+          t("未知","Unknown"))+'</p>'+
         (assessment?'<p>'+t("原判断　","Earlier assessment · ")+esc(assessment)+'</p>':"")+
         (x.reason?'<p><b>'+t("原意见","Earlier comment")+'</b>\n'+esc(x.reason)+'</p>':"")+
         (x.preparation?'<p><b>'+t("原 AI 备料 · 未核实","Earlier AI notes · unverified")+'</b>\n'+esc(x.preparation)+'</p>':"")+
+        (reportedSources(x).length?sourceClaimsNote(reportedSources(x)):
+          '<p>'+t("原证明来源未核实；不以当前 main 链接替代历史证据。","Original proof source is unverified; current main links are not historical evidence.")+'</p>')+
         '</details>';
     }
     function controls(){
       const draft=drafts.get(batch[i].id);
       $("handoff").disabled=!draft?.reason.trim();
       $("finish").disabled=$("copy").disabled=!valid(draft);
-      $("finish").textContent=draft?.finished ? t("继续下一题 →","Continue →") : t("记下这一题","Save this answer");
+      $("finish").textContent=unverified(batch[i])?t("保存未核草稿","Save unverified draft"):
+        draft?.finished ? t("继续下一题 →","Continue →") : t("记下这一题","Save this answer");
     }
     function show(){
       const r=batch[i];
@@ -318,9 +493,10 @@
           t("这一批题目已全部核对完毕，可切换其他法律部门或返回问题列表继续。","You’ve completed this set—switch fields or return to all questions to keep going.");
         return;
       }
+      $("answerForm").hidden=closed(r);
       const draft=drafts.get(r.id);
       $("case").innerHTML='<h2 tabindex="-1">'+(r.sides?t("两条规定能同时遵守吗？","Can both rules be followed?"):questions[groupOf(r)])+'</h2><h3>'+esc(r.title)+'</h3>'+
-        '<p>'+esc(r.sides ? r.actor : r.headline)+(r.date?'　·　'+t("所列版本施行日 ","Listed edition effective ")+esc(r.date):"")+'</p>'+detail(r)+earlierNote(r);
+        '<p>'+esc(r.sides ? r.actor : r.headline)+(r.date?'　·　'+t("所列版本施行日 ","Listed edition effective ")+esc(r.date):"")+'</p>'+detail(r)+earlierNote(r)+sourceClaimsNote(draft?.sourceClaims);
       $("post").innerHTML=feedback(r);
       $("materials").hidden=!draft?.preparation;
       $("preparation").textContent=draft?.preparation || "";
@@ -337,15 +513,17 @@
         [batch[k],batch[j]]=[batch[j],batch[k]];
       }
       batch.sort(rank);
-      if(target && pending(target)) batch=[target,...batch.filter(x=>x!==target)];
+      if(target && (pending(target) || previous.has(target.id))) batch=[target,...batch.filter(x=>x!==target)];
       i=0;show();
     }
     function edit(){
       const row=batch[i], id=row.id, choice=$("decision").querySelector(":checked")?.value || "", reason=$("why").value;
       clearCopy();
-      if(drafts.get(id)?.finished || done.has(row.key)) remember(row,false);
-      if(choice || reason || drafts.get(id)?.preparation) drafts.set(id,{...drafts.get(id),id,key:row.key,choice,reason,finished:false});
+      if(drafts.get(id)?.finished || done.has(completionKey(row))) remember(row,false);
+      if(choice || reason || drafts.get(id)?.preparation) drafts.set(id,{...drafts.get(id),id,key:row.key,
+        ...association(row),choice,reason,finished:false});
       else drafts.delete(id);
+      if(unverified(row))unverifiedNotice();
       dirty=true; $("message").textContent=t("尚未导出","Not exported"); progress(); controls();
     }
     function advance(){
@@ -369,6 +547,10 @@
     };
     $("finish").onclick=()=>{
       const row=batch[i],draft=drafts.get(row.id);
+      if(closed(row))return;
+      if(unverified(row)){
+        draft.finished=false;unverifiedNotice();progress();controls();return;
+      }
       if(draft.finished){advance();return;}
       draft.finished=true;dirty=true;
       remember(row,true);progress();controls();
@@ -399,12 +581,14 @@
     }
     function context(r){
       const links=(r.sides || parts(r)).flatMap(x=>[
-        x.url, x.proof && data.repo+"blob/main/"+x.proof+(x.line?"#L"+x.line:"")
+        x.url, x.proof && (proofURL(r.proofSource,x.proof) || data.repo+"blob/main/"+x.proof)+(x.line?"#L"+x.line:"")
       ]).filter(Boolean);
       return [r.title,questions[groupOf(r)],title(r),t("编号 ","ID ")+r.id,
         "https://lean-cn-law.com/"+(en?"en/":"")+"review.html#"+r.id,
         r.date && t("所列版本施行日 ","Listed edition effective ")+r.date,
         t("语料版本 ","Corpus revision ")+r.edition,
+        needsProof(r) && (proofReview?t("证明依据版本 ","Proof evidence version ")+
+          (basis(r).proof || t("未知","Unknown")):materialReview),
         t("核对材料","Source material"),...new Set(links)].filter(Boolean);
     }
     $("prepare").onclick=()=>{
@@ -440,44 +624,83 @@
       const file=$("file").files[0];if(!file)return;
       try {
         if(file.size>maxImportBytes)throw Error();
-        const p=JSON.parse(await file.text());
-        if(p.version!==version || !Array.isArray(p.records))throw Error();
-        const next=[], current=new Map(), older=new Map();
-        let skipped=0;
+        const p=parseNotes(await file.text());
+        if(typeof p?.version!=="string" || !p.version.startsWith("review-2/") ||
+          !p.version.slice(9) || !Array.isArray(p.records))throw Error();
+        const edition=p.version.slice(9);
+        const next=[], current=new Map(), older=new Map(), research=new Map(), fileOnly=new Map(), seen=new Set();
         for(const x of p.records){
-          if(!x || typeof x.id!=="string")throw Error();
-          const r=ids.get(x.id);
-          if(!r || r.id!==x.id || closed(r)){skipped++;continue;}
-          if(current.has(x.id) || older.has(x.id) || typeof x.key!=="string" || !/^[0-9a-f]{24}$/.test(x.key) ||
-            (x.choice!=="" && !choices(r).some(c=>c[0]===x.choice)) ||
-            typeof x.reason!=="string" || x.reason.length>noteLimit || typeof x.finished!=="boolean" ||
-            (x.preparation!==undefined && (typeof x.preparation!=="string" || x.preparation.length>noteLimit)) ||
-            (x.finished && !valid(x))) throw Error();
-          const target=x.key===r.key ? current : older;
-          target.set(x.id,{id:x.id,key:x.key,choice:x.choice,reason:x.reason,finished:x.finished,preparation:x.preparation});
+          if(!x || typeof x.id!=="string" || seen.has(x.id))throw Error();
+          seen.add(x.id);
+          const found=ids.get(x.id), r=found?.id===x.id?found:null;
+          if(!validRecord(x,r,edition))throw Error();
+          const claims=reportedSources(x);
+          const record={id:x.id,key:x.key,edition,basis:x.basis,choice:x.choice,reason:x.reason,
+            finished:x.finished,preparation:x.preparation,sourceClaims:claims.length?claims:undefined};
+          if(!r){fileOnly.set(x.id,record);continue;}
+          const canReuse=reusable(x,r,edition);
+          const active=canReuse && needsProof(r)?{...record,...association(r)}:record;
+          // A legacy unfinished preparation may be used as unverified research,
+          // never as a human answer and never stamped with the current proof.
+          const preparationOnly=!closed(r) && x.key===r.key && edition===r.edition && !x.finished && !!x.preparation &&
+            ((!canReuse && (!x.basis || x.basis.state==="unknown")) || (!x.choice && !x.reason && canReuse));
+          if(preparationOnly){
+            research.set(x.id,{...active,basis:canReuse?x.basis:undefined,choice:"",reason:"",finished:false});
+            if(x.choice || x.reason)older.set(x.id,record);
+          } else (canReuse?current:older).set(x.id,active);
           next.push(r);
         }
         if(next.length){
           // Validate the entire file before changing either collection. Importing
           // only history must never replace a new answer or clear its dirty flag.
+          const existing=drafts, wasDirty=dirty;
           if(current.size){
             if(dirty && !confirm(t("用导入的记录替换尚未导出的内容？","Replace unexported notes?")))return;
-            drafts=current;
-            dirty=false;
+            // An import replaces only the named current questions. Other
+            // opinions and their unsaved state remain on this page.
+            drafts=new Map([...existing,...current]);
+            current.forEach(x=>{const r=ids.get(x.id);if(x.basis && needsProof(r))remember(r,x.finished);});
+            dirty=wasDirty && [...existing.keys()].some(id=>!current.has(id));
           }
+          // AI-only imports enrich preparation, never replace a human decision
+          // or call remember(false), even when their basis is known and current.
+          research.forEach((x,id)=>{
+            const old=existing.get(id);
+            const claims=mergeClaims(old?.sourceClaims || [],x.sourceClaims || []);
+            drafts.set(id,old?{...old,preparation:x.preparation,
+              sourceClaims:claims.length?claims:undefined}:x);
+            if(old && wasDirty)dirty=true;
+          });
           older.forEach(keepEarlier);
           $("dep").value="";
           imported=true; batch=next; i=0; show(); window.scrollTo(0,0);
         }
+        fileOnly.forEach(x=>keepIn(detached,x));showDetached();
         $("message").textContent=t("已导入 ","Imported ")+next.length+t(" 题","")+
           (older.size?t(" · 其中只读历史记录 "," · Read-only history ")+older.size:"")+
-          (skipped?t(" · 已跳过 "," · Skipped ")+skipped:"");
+          (fileOnly.size?t(" · 原编号只读历史 "," · Original-id read-only history ")+fileOnly.size:"")+
+          (dirty?t(" · 尚有未导出的意见"," · Unexported notes remain"):"");
       } catch {
         $("message").textContent=t("文件格式或版本不符，保留当前记录。","File or version mismatch. Current notes kept.");
       } finally {$("file").value="";}
     };
     window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
-    if(first && closed(first)){
+    $("readStoredDrafts").onclick=()=>{
+      const entries=stored(draftStorageKey);
+      if(entries.some(x=>!x || x.basis?.state!=="unknown" || x.finished!==false ||
+          typeof x.edition!=="string" || !validRecord(x,null,x.edition))){
+        $("draftStorageStatus").textContent=t("旧版草稿格式不符，未载入。","Old draft format mismatch; nothing loaded.");return;
+      }
+      entries.forEach(x=>{const r=ids.get(x.id);r?.id===x.id?keepEarlier(x):keepIn(detached,x);});
+      show();showDetached();
+      $("draftStorageStatus").textContent=t("已按您的操作读取旧草稿，仅供回查。","Old drafts loaded at your request, for read-only reference.");
+    };
+    $("clearStoredDrafts").onclick=()=>{
+      try {localStorage.removeItem(draftStorageKey);
+        $("draftStorageStatus").textContent=t("旧版本机草稿已清除；本页已载入的历史不变。","Old stored drafts cleared; history already loaded on this page is unchanged.");}
+      catch {$("draftStorageStatus").textContent=t("无法清除本机草稿。","Could not clear stored drafts.");}
+    };
+    if(first && closed(first) && !previous.has(first.id)){
       location.replace("review.html#"+first.id);
       return;
     }

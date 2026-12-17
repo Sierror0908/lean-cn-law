@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_015",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.approval_split"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.b_exception"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.lift_sequence"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.report_limits"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.report_edges"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.missing_time"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.report_unknown"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.case_missing"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.b_clock"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.warning_stages"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.concurrent_disclosure"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.separate_limits"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.intervention"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.quarantine_conditions"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.report_vs_decision"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.exclusive"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.reserved"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.retention"
+  },
+  {
+    "law_id": "cn_04_015",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Control",
+    "theorem": "CnLaw.Semantics.InfectiousDisease.Control.release_scope"
+  }
+]

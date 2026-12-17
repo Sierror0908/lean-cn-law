@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_037",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.climateProject_covered_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.demonstrationChain_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.formalDutyViolation_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.capabilityDutyViolation_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.capability_reading_disagree"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.subject_scope_separation"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.penalty38Literal_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.penalty38Linked_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.penalty_scope_readings_disagree"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.finePermissible_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.fine_boundary"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects",
+    "theorem": "CnLaw.Semantics.Meteorology.AssessmentSubjects.readingCandidates_pending"
+  }
+]

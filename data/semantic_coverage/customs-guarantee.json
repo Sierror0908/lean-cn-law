@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_010",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.Customs.Guarantee",
+    "theorem": "CnLaw.Semantics.Customs.Guarantee.barred_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.Customs.Guarantee",
+    "theorem": "CnLaw.Semantics.Customs.Guarantee.ordinaryDuty_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.Customs.Guarantee",
+    "theorem": "CnLaw.Semantics.Customs.Guarantee.bar_blocks"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.Customs.Guarantee",
+    "theorem": "CnLaw.Semantics.Customs.Guarantee.eligible_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.Customs.Guarantee",
+    "theorem": "CnLaw.Semantics.Customs.Guarantee.prohibition_controls"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.Customs.Guarantee",
+    "theorem": "CnLaw.Semantics.Customs.Guarantee.form_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.Customs.Guarantee",
+    "theorem": "CnLaw.Semantics.Customs.Guarantee.form_pending_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.Customs.Guarantee",
+    "theorem": "CnLaw.Semantics.Customs.Guarantee.outsideTerm_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.Customs.Guarantee",
+    "theorem": "CnLaw.Semantics.Customs.Guarantee.performance_preserves"
+  }
+]

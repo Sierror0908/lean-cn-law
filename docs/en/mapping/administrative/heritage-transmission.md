@@ -1,0 +1,20 @@
+## Safeguarding endangered projects and recognizing representative bearers
+
+[PRC Intangible Cultural Heritage Law](https://zwfw.mct.gov.cn/flagship/zcfg/zcfgDetail?uuid=4) (adopted 2011-02-25, effective 2011-06-01, `cn_04_056`). The [NPC catalogue of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=14) lists the 2011 enactment. All 6 articles below match the Ministry of Culture and Tourism text after removing layout whitespace. Article 45 uses full-width digits on the Ministry website and half-width digits in the mirror for the same effective date.
+
+Module `CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission`, namespace `CnLaw.Semantics.IntangibleHeritage.Transmission`. Each inquiry follows one project. Conflicting or insufficient evidence leaves the fact unresolved. Other established facts may independently settle the question.
+
+| Article | What changes the outcome | Proofs |
+| --- | --- | --- |
+| 16 | Any investigator breaches the rule by failing to secure consent, disrespecting customs or harming lawful interests. If consent is uncertain and neither other breach is established, the outcome remains open. | `violation_iff`, `consent_pending` |
+| 17 | For a discovered endangered project, the county cultural authority must both record it immediately and collect relevant objects. Other qualifying rescue measures can replace that combination. A need for transmission separately requires effective support. | `rescue_gap`, `alternative_preserves_support` |
+| 25(1–3) | The State Council cultural authority plans for national projects. Provincial cultural authorities plan for local projects approved and announced by their own governments. Endangered projects receive priority. Rescue under Article 17 may already be deficient before either listing. | `priority_iff`, `rescue_before_listing` |
+| 27 | Both levels must supervise and inspect the plans within their remit even without a finding of ineffective implementation. Such a finding requires timely correction and handling. | `response_gap`, `no_discovery` |
+| 29(1–3) | Each authority considers projects approved and announced by its own government. Mastery, both standing in the field and regional influence, and active transmission are required. Review by reference to project rules and publication of the recognized list remain separate requirements. | `provincial_iff`, `national_only`, `eligible_without_publication` |
+| 31(1–2) | Check succession training and transmission, custody of objects and materials, survey cooperation and public outreach separately. Unjustified failure permits cancellation and fresh recognition. Loss of ability alone supports fresh recognition. Both outputs remain open unless bearer status is established. | `cancellation_iff`, `reassessment_iff`, `outside_bearer`, `loss_with_excuse` |
+
+Article 31 pairs each failure with its own justification. Whether performance was due and whether partial performance counts as failure require external assessment. Any one duly classified unjustified failure supplies the first ground. The grounds can coexist. Neither establishes that an authority has acted.
+
+Existing modules cover overseas approvals and institutional cooperation under Article 15 (`PublicServices.Culture`) and Articles 19–24 (`IntangibleHeritage.NationalList`). Article 22 requires a strict majority of panel members followed by separate committee deliberation. Article 23 requires at least 20 days of project notice. Article 24 requires consideration of committee views and public notice results. Articles 23–24 specify no separate objection procedure.
+
+The [national rules for representative bearers](https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202012/t20201214_919516.html) (effective 2020-03-01), Articles 13–15, provide a 20-day candidate notice period for written, real-name objections to the Ministry of Culture and Tourism, followed by determination and publication. Article 22, item 3, also involves two failed assessments in total and provincial verification. These national rules provide context only. The model does not establish national procedural compliance or actual cancellation.

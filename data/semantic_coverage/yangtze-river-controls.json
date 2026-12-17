@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_07_019",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.chemical_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.distance_edges"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.missing_distance"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.navigation_basis"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.mitigation_survives"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.sand_checks"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.allocation_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.plan_basis"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.annual_conditions"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.correction_independent"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.cargo_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.water_scope"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.fishing_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.reserve_controls"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.period_controls"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.fine_bands"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.common_endpoint"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.unknown_severity"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.higher_only"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "86",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Controls",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Controls.fine_edges"
+  }
+]

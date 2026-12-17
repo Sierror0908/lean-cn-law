@@ -421,12 +421,25 @@
         })
         .then(function (data) {
           if (!data || !Array.isArray(data.contributors) || data.contributors.length === 0) return;
-          Array.prototype.forEach.call(contributorBoxes, function (box) {
+          var validContributors = data.contributors.filter(function (c) {
+            return c && typeof c.login === "string" && c.login.trim().length > 0;
+          });
+          if (validContributors.length === 0) return;
+
+          function computeInitials(login) {
+            var cleaned = login.replace(/^[^a-zA-Z0-9]+/, "");
+            var parts = cleaned.split(/[-_]/).filter(Boolean);
+            if (parts.length >= 2) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+            var caps = cleaned.match(/[A-Z]/g);
+            if (caps && caps.length >= 2) return (caps[0] + caps[1]).slice(0, 2);
+            return (cleaned.slice(0, 2) || login.slice(0, 2)).toUpperCase();
+          }
+
+          Array.prototype.forEach.call(contributorBoxes, function (box, boxIndex) {
+            var count = validContributors.length;
             var frag = document.createDocumentFragment();
-            data.contributors.forEach(function (c) {
-              if (!c || typeof c.login !== "string") return;
+            validContributors.forEach(function (c) {
               var login = c.login.trim();
-              if (!login) return;
               var href =
                 typeof c.html_url === "string" && c.html_url.indexOf("https://github.com/") === 0
                   ? c.html_url
@@ -436,19 +449,31 @@
               chip.href = href;
               chip.target = "_blank";
               chip.rel = "noopener";
+              chip.setAttribute("aria-label", "@" + login);
+              chip.title = "@" + login;
 
               if (typeof c.avatar_url === "string" && c.avatar_url.indexOf("https://") === 0) {
                 var img = document.createElement("img");
                 var sep = c.avatar_url.indexOf("?") >= 0 ? "&" : "?";
-                img.src = c.avatar_url + sep + "s=64";
-                img.alt = login;
-                img.width = 24;
-                img.height = 24;
+                img.src = c.avatar_url + sep + "s=96";
+                img.alt = "";
+                img.width = 32;
+                img.height = 32;
                 img.loading = "lazy";
+                img.decoding = "async";
+                img.addEventListener("error", function () {
+                  chip.classList.add("is-avatar-fallback");
+                  chip.setAttribute("data-initial", computeInitials(login));
+                  if (img.parentNode === chip) chip.removeChild(img);
+                });
                 chip.appendChild(img);
+              } else {
+                chip.classList.add("is-avatar-fallback");
+                chip.setAttribute("data-initial", computeInitials(login));
               }
 
               var span = document.createElement("span");
+              span.className = "contributor-handle";
               span.textContent = "@" + login;
               chip.appendChild(span);
               frag.appendChild(chip);
@@ -463,15 +488,87 @@
               allLink.className = "contributor-all";
               allLink.target = "_blank";
               allLink.rel = "noopener";
-              allLink.textContent = isEn ? "All contributors →" : "全部贡献者 →";
             }
             allLink.href = wallUrl;
-            frag.appendChild(allLink);
+            allLink.textContent = isEn ? "GitHub wall →" : "GitHub 名录 →";
 
             while (box.firstChild) {
               box.removeChild(box.firstChild);
             }
             box.appendChild(frag);
+            box.classList.add("is-avatars");
+            box.classList.remove("is-chips");
+            if (!box.id) {
+              box.id = "footer-contributors-wall-" + boxIndex;
+            }
+
+            // Promote to full-width footer band cleanly (works identically on frozen archive HTMLs)
+            var footerInner = box.closest(".footer-inner");
+            var parentCol = box.parentElement;
+            if (footerInner && parentCol && parentCol.parentElement === footerInner) {
+              var prevP = box.previousElementSibling;
+              var descText = isEn
+                ? "Co-built equally by the open-source community — commits, PRs, reviews, issues, and Discussions are credited alphabetically."
+                : "本项目由开源社区平等共建，提交、PR、评审、Issue 与讨论参与一律按字母序同等致谢。";
+              if (prevP && prevP.tagName === "P" && prevP.querySelector("strong")) {
+                prevP.parentNode.removeChild(prevP);
+              }
+
+              var band = document.createElement("section");
+              band.className = "footer-contributors-band";
+              band.setAttribute("aria-label", isEn ? "Contributors" : "共建贡献者");
+
+              var head = document.createElement("div");
+              head.className = "contributors-head";
+
+              var heading = document.createElement("div");
+              heading.className = "contributors-heading";
+              var titleSpan = document.createElement("span");
+              titleSpan.className = "contributors-title";
+              titleSpan.textContent = isEn ? "Contributors" : "共建贡献者";
+              var countPill = document.createElement("span");
+              countPill.className = "contributors-count";
+              countPill.textContent = isEn ? String(count) : count + " 位";
+              var desc = document.createElement("p");
+              desc.className = "contributors-desc";
+              desc.textContent = descText;
+              heading.appendChild(titleSpan);
+              heading.appendChild(countPill);
+              heading.appendChild(desc);
+
+              var actions = document.createElement("div");
+              actions.className = "contributors-actions";
+              var toggleBtn = document.createElement("button");
+              toggleBtn.type = "button";
+              toggleBtn.className = "contributors-toggle";
+              toggleBtn.setAttribute("aria-expanded", "false");
+              toggleBtn.setAttribute("aria-controls", box.id);
+              toggleBtn.textContent = isEn
+                ? "Show full list (" + count + ")"
+                : "展开全部名单（" + count + " 人）";
+              toggleBtn.addEventListener("click", function () {
+                var expanded = toggleBtn.getAttribute("aria-expanded") === "true";
+                var next = !expanded;
+                toggleBtn.setAttribute("aria-expanded", String(next));
+                box.classList.toggle("is-avatars", !next);
+                box.classList.toggle("is-chips", next);
+                toggleBtn.textContent = next
+                  ? (isEn ? "Compact avatars" : "收起为头像墙")
+                  : (isEn ? "Show full list (" + count + ")" : "展开全部名单（" + count + " 人）");
+              });
+
+              actions.appendChild(toggleBtn);
+              actions.appendChild(allLink);
+              head.appendChild(heading);
+              head.appendChild(actions);
+              band.appendChild(head);
+              band.appendChild(box);
+              footerInner.insertBefore(band, footerInner.firstChild);
+            } else {
+              box.classList.remove("is-avatars");
+              box.classList.add("is-chips");
+              box.appendChild(allLink);
+            }
           });
         })
         .catch(function () {

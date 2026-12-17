@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_04_055",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.decision_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.implementation_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.emergency_basis"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.report_missing"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.reserve_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.uncertain_grant"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.available_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.exemption_blocks"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.unresolved_exemption"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.procedure_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.outside_procedure"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.records_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.no_assumed_compliance"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.restoration_pending"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.compensation_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.restored_with_loss"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.special_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.allocation_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.unknown_area"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.ResourceMeasures",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ResourceMeasures.different_organizers"
+  }
+]

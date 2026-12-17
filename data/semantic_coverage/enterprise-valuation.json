@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_05_042",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.scope_difference"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.triggers_iff"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.unknown_kind"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.participation_limit"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.transfer_boundary"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.proper_appointment"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.omitted_report"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.independent_report"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.unknown_client"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.liquidation_and_report"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.collusion_iff"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.distinct_breaches"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.unknown_employer"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.practice_breach"
+  },
+  {
+    "law_id": "cn_05_042",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.report_responsibility"
+  }
+]

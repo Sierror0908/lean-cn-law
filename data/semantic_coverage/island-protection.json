@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_07_016",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.IslandBuilding.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.IslandBuilding.edges1"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "35",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.islandProtection_art35_art47_art50_sea_aquaculture_gap"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "45",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.islandProtection_art45_pure_coastline_redirect_empty"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art28_prohibited_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art29_specimen_permitted_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art29_other_purpose_denied"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art30_requiredOrgan_escalated_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art53_unauthorized_always_void"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art53_provincial_exceeding_void"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art53_plan_violation_always_void"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art53_competent_compliant_not_void"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art53_stateCouncil_ordinary_open"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art31_listed_purpose_exempt"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art31_commercial_use_requires_fee"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art31_open_clause_remains_undetermined"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art47p1_fine_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art47p2_fine_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.tier_boundary_endpoints"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art28_individual_tourism_outside_art47"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art48_fine_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands",
+    "theorem": "CnLaw.Semantics.IslandProtection.art48_confiscation_asymmetry_inversion_iff"
+  }
+]

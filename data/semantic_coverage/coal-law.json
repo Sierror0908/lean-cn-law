@@ -1,0 +1,128 @@
+[
+  {
+    "law_id": "cn_07_010",
+    "article": "62",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.coalLaw_art52_art62_omits_missing_mine_consent"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.CoalField.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.CoalField.edges1"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.recovery_eqv_compliant"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.recovery_unknown_prescribed_undetermined"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.recovery_orderCorrection_iff"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.recovery_orderStopProduction_iff"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.recovery_corrected_in_time_no_stop"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art24p1_art58_obligation_sanction_gap"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art24_art58_risk_divergence"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art24_art58_method_none"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art58_stopOperations_iff"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art58Fine_iff_and_endpoints"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art58Fine_zero_proceeds_collapse"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art50_art60_consent_or_outside_term_negated"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art60_demolition_iff"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art50_art60_nonStructure_scope_gap"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art51_violation_iff"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art61_administrative_iff"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art61_timely_correction_preserves_civil_liability"
+  },
+  {
+    "law_id": "cn_07_010",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection",
+    "theorem": "CnLaw.Semantics.CoalLaw.art61Fine_iff_and_edges"
+  }
+]

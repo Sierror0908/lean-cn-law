@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_04_080",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.planning_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.use_change_matters"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.synchronization_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.acceptance_without_delivery"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.facility_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.handover_still_needed"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.unmet_need_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.project_and_region"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.conditions_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.room_alternatives"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.room_cannot_replace_evaluation"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.neither_room"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.registration_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.registration_boundary"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.approval_alone_insufficient"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.transition_iff"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing",
+    "theorem": "CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.notice_and_placement_distinct"
+  }
+]

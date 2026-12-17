@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_02_037",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.post_peaceful_autonomy_iff"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.peaceful_measures_complete"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.art6_protects_taiwan_compatriot_iff"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.negotiation_topics_complete"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.nonpeaceful_authorized_iff"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.joint_vs_either_divergence"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.full_procedure_joint_iff"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.full_procedure_joint_eq_implementation"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.full_procedure_joint_requires_implementation"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.full_procedure_joint_requires_timely_report"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.art9_taiwan_civilian_protected"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.art9_foreigner_in_taiwan_protected"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.art9_noncivilian_in_taiwan_outside"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.art9_taiwan_compatriot_other_regions_protected"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.statute_in_force_iff"
+  }
+]

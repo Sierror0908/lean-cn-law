@@ -1,0 +1,23 @@
+---
+
+## Registration and investor liability in a sole proprietorship
+
+[Sole Proprietorship Law of the People's Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_519614134f3c4afa9d7cd373b5491fdb.html) · cn_03_014 · adopted 1999-08-30 · effective 2000-01-01 · checked 2026-12-17
+
+Item 14 under civil and commercial laws in the [National People's Congress list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=8) records adoption in 1999. The provisions checked on the market regulator's official website match the repository's pinned text.
+
+Module `CnLaw.Semantics.CivilCommercial.SoleProprietorship.Formation` · Namespace `CnLaw.Semantics.SoleProprietorship.Formation`
+
+| Provision | Conditions, result and boundary | Theorems |
+| --- | --- | --- |
+| Art. 8 items 1–5 and Art. 11 | A single natural person invests. The enterprise needs a lawful name, a contribution declared by the investor, fixed premises, necessary operating conditions and necessary staff. Its name must match both its liability structure and its business. Other naming requirements are checked separately. Fixed premises alone cannot establish operating conditions. | `formation_iff`, `name_failure_iff` |
+| Arts. 16 and 12 | A ban on profit-making activities under either a law or an administrative regulation bars the investor from applying in that capacity. The registrar must register and issue a licence if all five conditions hold, neither ban applies and all remaining requirements hold. A confirmed failure requires refusal with written reasons. If only a possible ban remains unresolved, both outcomes remain open. | `bar_iff`, `registration_iff`, `refusal_iff`, `pending_bar` |
+| Art. 12 | Count verified days from receipt of the formation documents. The limit includes its endpoint. Days 14 and 15 are within it, day 16 is late. An unknown count affects only timing. Delay does not imply approval. | `time_iff`, `deadline_edges` |
+| Arts. 2 and 18 | A verified investor bears unlimited liability with personal property for enterprise debts. Liability with jointly owned family property under Art. 18 requires an express designation of that property as the personal contribution when applying for establishment. A later statement alone cannot establish exemption. Both liability assessments stay open for an incorrect or unverified actor. | `personal_trigger`, `family_trigger`, `wrong_actor`, `no_inferred_exemption` |
+| Arts. 18, 29 and 31 | Ordinary liquidation pays wages and social insurance first, taxes next and other debts last. With the investor and declaration established, a shortfall of 1 fen engages the family-property basis for the balance. At full payment or with 1 fen extra there is no positive balance due and this assessment returns undetermined. | `family_shortfall`, `shortfall_edges`. Existing proofs newly registered here are `priority_totals` and `conservation`. |
+
+Use facts from one application within the Law's scope at substantive review. Record unresolved conflicting evidence as unknown. Check remaining requirements independently. A request to correct materials alone does not establish substantive failure. Receipt is day 0. Calendar conversion and extensions are external. [Arts. 19 and 20 of the Regulation on Registration of Market Entities](https://app.www.gov.cn/govdata/gov/202108/24/475109/article.html) separately address immediate registration, 3 working days when immediate registration is impossible, a further 3 working days with approval in complex cases, and corrections. Art. 12 alone cannot establish compliance in practice.
+
+Art. 2 supplies only the general liability rule. The two grounds do not add recovery amounts or establish personal debts of family members. Debts must remain payable. Ownership and enforcement require separate findings. Ordinary liquidation uses `CnLaw.Semantics.CivilCommercial.SoleProprietorship.Liquidation` (namespace `CnLaw.Semantics.SoleProprietorshipLiquidation`). The calculation excludes proceedings following bankruptcy rules.
+
+The existing management topic covers good-faith third parties under Art. 19 and selected prohibitions under Art. 20. Under Art. 27 an investor liquidating personally must give written notice within the 15 days before liquidation and publish an announcement if notice is impossible. The existing liquidation topic covers claims within 30 days of receipt or, absent receipt, 60 days from publication. The latter period does not prescribe how long publication lasts. The dissolution topic separately checks extinction under Art. 28 where the creditor makes no demand for payment to the debtor within 5 years after dissolution.

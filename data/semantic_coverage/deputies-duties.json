@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_02_023",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.leave_omission"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.withdrawal_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.national_routes"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.missing_signatures"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.answer_threshold"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.half_neighbors"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.answer_unknown"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.meeting_protection"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.permission_switch"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.other_permission"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.recess_channel"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.incomplete_procedure"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.immediate_report"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.recess_activity"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.pay_without_recess"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.subsidy_condition"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.second_meeting"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.two_confirmed"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.filing_is_not_approval"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.Duties",
+    "theorem": "CnLaw.Semantics.Deputies.Duties.single_meeting"
+  }
+]

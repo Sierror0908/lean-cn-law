@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_07_015",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.processing_requires_use"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.direct_or_whole"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.part_suffices"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.recovery_iff"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.recovery_alone"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.missing_safeguard"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.collect_iff"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.separate_grounds"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.collection_mandate"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.seller_only"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.handler_scope"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.intermediary"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.direct_return"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.construction_switch"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.commission_iff"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.supply_iff"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.capacity_unknown"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.disposal_only"
+  },
+  {
+    "law_id": "cn_07_015",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.WasteRecovery.Duties",
+    "theorem": "CnLaw.Semantics.Ecology.WasteRecovery.Duties.joint_route"
+  }
+]

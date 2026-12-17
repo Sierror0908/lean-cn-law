@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_04_056",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.violation_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.consent_pending"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.rescue_gap"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.alternative_preserves_support"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.priority_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.rescue_before_listing"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.response_gap"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.no_discovery"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.provincial_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.national_only"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.eligible_without_publication"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.cancellation_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.reassessment_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.outside_bearer"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission",
+    "theorem": "CnLaw.Semantics.IntangibleHeritage.Transmission.loss_with_excuse"
+  }
+]

@@ -1,0 +1,21 @@
+---
+
+## Preschool Education Law, Arts. 25, 26 and 29–31 · Kindergartens in residential developments, registration, changes and closure
+
+[Statutory text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html) (cn_04_080), adopted 2024-11-08, in force from 2025-06-01, checked 2026-12-16.
+
+Module and namespace `CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing`.
+
+| Article and proof | Facts, conclusions and boundaries | Theorems |
+| --- | --- | --- |
+| [25](../../../../CnLaw/Semantics/Administrative/Preschool/FacilitiesLicensing.lean#L42) | Local governments at or above county level plan by county, integrate inclusive kindergarten construction into public facilities planning, lawfully provide non-profit educational land, preserve the designated use absent authorization and set appropriate coverage. Allocation is one lawful method. Unclear authorization can leave the result unresolved. | `planning_iff`, `use_change_matters` |
+| [26](../../../../CnLaw/Semantics/Administrative/Preschool/FacilitiesLicensing.lean#L72) | For a project subject to this duty, compare five milestones with the first residential phase. Synchronized planning, design, construction and acceptance cannot cure delayed delivery for use. | `synchronization_iff`, `acceptance_without_delivery` |
+| [26](../../../../CnLaw/Semantics/Administrative/Preschool/FacilitiesLicensing.lean#L94) | The facility must comply with applicable plans and standards. The developer must transfer it to local government as a public service facility for inclusive preschool use. Synchronized delivery does not establish that transfer. | `facility_iff`, `handover_still_needed` |
+| [26](../../../../CnLaw/Semantics/Administrative/Preschool/FacilitiesLicensing.lean#L117) | Paragraph 2 separately detects an unaddressed shortage of inclusive places for eligible children. Compliance of one project alone does not establish that a county has addressed a regional shortage. Construction, expansion and adapting public facilities are examples. | `unmet_need_iff`, `project_and_region` |
+| [29](../../../../CnLaw/Semantics/Administrative/Preschool/FacilitiesLicensing.lean#L170) | All eight conditions apply. Under item 5, either qualifying room suffices. Neither room replaces premises, safety equipment, outdoor space or the separate health evaluation under item 7. Item 8 retains other statutory requirements. | `conditions_iff`, `room_alternatives`, `room_cannot_replace_evaluation`, `neither_room` |
+| [30](../../../../CnLaw/Semantics/Administrative/Preschool/FacilitiesLicensing.lean#L207) | Legal-person registration must follow both lawful county education approval and receipt of the operating licence. An index equal to the later event fails the strict order. The immediately following index passes. | `CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensing.registration_iff`, `registration_boundary`, `approval_alone_insufficient` |
+| [31](../../../../CnLaw/Semantics/Administrative/Preschool/FacilitiesLicensing.lean#L235) | Both changes and closure require advance reporting, public announcement, lawful formalities and appropriate placement for enrolled children. A missing announcement differs from unverified placement. | `transition_iff`, `notice_and_placement_distinct` |
+
+Applicability at each stage is given. Grouped facts require all components. Synchronization, inclusive status, local coverage, staffing, facilities, relevant timing requirements and placement of all enrolled children need external verification. Item 8 of Art. 29 is met if no further conditions apply, and stays open when that has yet to be checked.
+
+Article 30 checks only the sequence of three recorded events. Indices distinguish events on the same day. Uncertain order needs further evidence. Meeting conditions alone does not establish a licence or valid registration. The model sets no universal notice period under Art. 31. Military kindergartens and affiliated classes are outside scope. The [State Council General Office notice](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/201901/t20190122_367640.html) helps distinguish construction, transfer and operation. Its special campaign dates are excluded.

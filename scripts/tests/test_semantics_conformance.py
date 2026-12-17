@@ -20,7 +20,7 @@ class ConformanceTest(unittest.TestCase):
         # The search path belongs to the same pinned workspace throughout the
         # class; each fixture still has its own isolated prefix.
         cls.lean_path = subprocess.check_output(
-            ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"],
+            ["lake", "env", sys.executable, "-c", "import os; print(os.environ.get('LEAN_PATH', ''))"],
             cwd=ROOT, text=True).strip()
 
     def audit(self, body, discover=False, strict_validity=False, extra_modules=(), structures=None, complete_sources=None, new_gate_advisory=False):
@@ -55,7 +55,7 @@ class ConformanceTest(unittest.TestCase):
                 user_imports.append(line + "\n")
             source.write_text("import CnLaw.Kernel.LegalModel.Attributes\nimport CnLaw.Semantics.Shared.ActionVocabulary\nimport CnLaw.Generated.ValidityEvents\n" + "".join(user_imports) + "open CnLaw\n" + body, encoding="utf-8")
             subprocess.run(["lake", "env", "lean", "--root=" + tmp, "-o", str(source.with_suffix(".olean")), str(source)],
-                           cwd=ROOT, check=True, capture_output=True, text=True)
+                           cwd=ROOT, check=True, capture_output=True, text=True, encoding="utf-8")
             driver = root / "Audit.lean"
             driver.write_text("import " + MODULE + "\n" +
                               "import CnLawNormVerify.Discovery\n#eval discoverNormVerify\n" if discover else
@@ -68,7 +68,7 @@ class ConformanceTest(unittest.TestCase):
             env = os.environ.copy()
             env["LEAN_PATH"] = tmp + os.pathsep + self.lean_path
             return subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
-                                  capture_output=True, text=True)
+                                  capture_output=True, text=True, encoding="utf-8")
 
     def test_normverify_deferral_is_compiled_request_not_approval(self):
         source = """
@@ -616,7 +616,7 @@ def pairProjection : LegalModel.EnumerationProjection pairModel :=
             file = Path(tmp) / "Projection.lean"
             file.write_text(source, encoding="utf-8")
             result = subprocess.run(["lake", "env", "lean", str(file)], cwd=ROOT,
-                                    capture_output=True, text=True)
+                                    capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_theorem_statement_must_trace_to_model_or_auxiliary_reason(self):
@@ -757,7 +757,7 @@ def unclassified : LegalModel Nat :=
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(body, encoding="utf-8")
                 compiled = subprocess.run(["lean", "--root=" + tmp, "-o", str(path.with_suffix(".olean")), str(path)],
-                                          cwd=ROOT, env=env, capture_output=True, text=True)
+                                          cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
             results = []
             for index, (changed, advisory) in enumerate(cases):
@@ -767,7 +767,7 @@ def unclassified : LegalModel Nat :=
                     f"#eval auditSemantics {json.dumps(changed)} {json.dumps(root.as_posix())}" +
                     (" true true" if advisory else "") + "\n", encoding="utf-8")
                 results.append(subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
-                                              capture_output=True, text=True))
+                                              capture_output=True, text=True, encoding="utf-8"))
             return results
 
     def edition_family_fixture(self):
@@ -1321,7 +1321,7 @@ def structureEvidence : SourceStructure :=
             file = Path(tmp) / "ItemProjection.lean"
             file.write_text(body, encoding="utf-8")
             result = subprocess.run(["lake", "env", "lean", str(file)], cwd=ROOT,
-                                    capture_output=True, text=True)
+                                    capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_cross_file_raw_source_is_rejected_but_bound_model_or_local_citation_is_not(self):
