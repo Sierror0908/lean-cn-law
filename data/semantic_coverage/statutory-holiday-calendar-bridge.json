@@ -55,6 +55,12 @@
   },
   {
     "law_id": "cn_09_004",
+    "article": "72",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.AwardSetAsideExactPeriod",
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.arbitration_legacy_six_months_strictly_exceeds_180"
+  },
+  {
+    "law_id": "cn_09_004",
     "article": "73",
     "module": "CnLaw.Semantics.Procedural.Arbitration.AwardSetAsideExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art73_exact_two_month_boundary"
@@ -73,9 +79,33 @@
   },
   {
     "law_id": "cn_03_001",
+    "article": "312",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.LostPropertyAcquisitionExactPeriod",
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.lostPropertyRecovery_exact_two_year_boundary"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "318",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.LostPropertyAcquisitionExactPeriod",
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.publicNoticeEscheat_exact_one_year_boundary"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "423",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.SecurityLiquidationAndLimitsExactPeriod",
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.maxMortgageCrystallized_exact_two_year_boundary"
+  },
+  {
+    "law_id": "cn_03_001",
     "article": "462",
     "module": "CnLaw.Semantics.CivilCommercial.Property.UsufructHabitationPossessionExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art462_exact_immune_to_suspension_interruption"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "564",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.TerminationExactPeriod",
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.termination_expired_demand_independent_of_calendar"
   },
   {
     "law_id": "cn_03_001",
@@ -91,8 +121,20 @@
   },
   {
     "law_id": "cn_03_001",
+    "article": "1053",
+    "module": "CnLaw.Semantics.CivilCommercial.Family.ConcealedIllnessMarriageExactPeriod",
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.concealedIllness_exact_one_year_boundary"
+  },
+  {
+    "law_id": "cn_03_001",
     "article": "1082",
     "module": "CnLaw.Semantics.CivilCommercial.Family.DivorceLitigationExactPeriod",
     "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art1082_six_months_bar_strictly_exceeds_180"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1082",
+    "module": "CnLaw.Semantics.CivilCommercial.Family.DivorceLitigationExactPeriod",
+    "theorem": "CnLaw.Semantics.ExactPeriodRetrospectiveBridge.art1082_confirmed_term_bar_dominates_unknown_birth"
   }
 ]

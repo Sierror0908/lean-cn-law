@@ -178,4 +178,19 @@ def optionYmdValid : Option Ymd → Bool
   | none => true
   | some d => d.valid
 
+/-- Equivalence between `Ymd.le` and ordinal comparison `≤` on valid dates. -/
+@[legal_auxiliary "公历日期小于等于与序数小于等于等价引理"]
+theorem ymd_le_iff_toOrdinal_le {a b : Ymd} (ha : a.valid = true) (hb : b.valid = true) :
+    a.le b = true ↔ a.toOrdinal ≤ b.toOrdinal := by
+  unfold Ymd.le
+  simp only [Bool.or_eq_true, beq_iff_eq, ← toOrdinal_lt_iff ha hb]
+  constructor
+  · rintro (rfl | h)
+    · exact Nat.le_refl _
+    · exact Nat.le_of_lt h
+  · intro h
+    rcases Nat.lt_or_eq_of_le h with hlt | heq
+    · exact Or.inr hlt
+    · exact Or.inl (toOrdinal_inj ha hb heq)
+
 end CnLaw.Semantics.ExactPeriodRetrospectiveBridge

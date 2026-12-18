@@ -48,16 +48,23 @@ an expiry alone can show lateness but cannot establish that the window has opene
           else if d.lt e then .determined .extinguished
           else .determined .alive
       | some k =>
-        match cal.computePeriodEnd k (.years 1) .excludeStartDay policy with
-        | .unknown reason => .unknown reason
-        | .determined oneYearEnd =>
-          let effEnd :=
-            match demandEndDay with
-            | none => oneYearEnd
-            | some d => if d.le oneYearEnd then d else oneYearEnd
-          if e.lt k then .determined .undeterminedNoStart
-          else if e.le effEnd then .determined .alive
-          else .determined .extinguished
+        if e.lt k then .determined .undeterminedNoStart
+        else
+          match demandEndDay with
+          | some d =>
+            if d.lt e then .determined .extinguished
+            else
+              match cal.computePeriodEnd k (.years 1) .excludeStartDay policy with
+              | .unknown reason => .unknown reason
+              | .determined oneYearEnd =>
+                if e.le oneYearEnd then .determined .alive
+                else .determined .extinguished
+          | none =>
+            match cal.computePeriodEnd k (.years 1) .excludeStartDay policy with
+            | .unknown reason => .unknown reason
+            | .determined oneYearEnd =>
+              if e.le oneYearEnd then .determined .alive
+              else .determined .extinguished
 
 /-- The end of the demand window alone cannot establish a timely exercise. -/
 theorem termination_missing_starts_never_alive
@@ -65,6 +72,65 @@ theorem termination_missing_starts_never_alive
     evaluateTerminationRightPeriodExact cal none e d policy ≠ .determined .alive := by
   cases e <;> cases d <;> simp [evaluateTerminationRightPeriodExact, optionYmdValid] <;>
     split <;> simp_all <;> split <;> simp
+
+/-- Independent demand-expiry short-circuit (Civil Code Art. 564(2)): once dates are valid,
+chronologically consistent, and `exerciseDay` has already passed `demandEndDay` (with `k ≤ e`),
+the termination right is independently `.determined .extinguished` even if the calendar lacks
+holiday data for the 1-year deadline from `knownGroundDay`. -/
+theorem termination_expired_demand_independent_of_calendar
+    (cal : StatutoryHolidayCalendar) (policy : HolidayPolicy)
+    {k e d : Ymd} (demandDay : Option Ymd)
+    (hk : k.valid = true) (he : e.valid = true) (hd : d.valid = true)
+    (hdm : optionYmdValid demandDay = true)
+    (hord : match demandDay with | some start => d.lt start = false | none => True)
+    (hke : k.toOrdinal ≤ e.toOrdinal) (hde : d.toOrdinal < e.toOrdinal) :
+    evaluateTerminationRightPeriodExact cal (some k) (some e) (some d) policy demandDay =
+      .determined .extinguished := by
+  have hnotlt : e.lt k = false := by
+    cases h : e.lt k
+    · rfl
+    · have := (toOrdinal_lt_iff he hk).mpr h; omega
+  have hdlt : d.lt e = true := (toOrdinal_lt_iff hd he).mp hde
+  unfold evaluateTerminationRightPeriodExact
+  cases demandDay with
+  | none =>
+    simp only [optionYmdValid, hk, he, hd, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+      ↓reduceIte, hnotlt, hdlt]
+  | some dm =>
+    simp only [optionYmdValid] at hdm
+    simp only [optionYmdValid, hk, he, hd, hdm, hord, Bool.not_true, Bool.or_self,
+      Bool.false_eq_true, ↓reduceIte, hnotlt, hdlt]
+
+/-- When `exerciseDay` is still within `demandEndDay` (and `k ≤ e`), the 1-year calendar
+deadline from `knownGroundDay` is still required, so missing/conflicting holiday data
+preserves `.unknown reason`. -/
+theorem termination_within_demand_preserves_calendar_unknown
+    (cal : StatutoryHolidayCalendar) (policy : HolidayPolicy)
+    {k e d : Ymd} (demandDay : Option Ymd) {reason : TimeUnknownReason}
+    (hk : k.valid = true) (he : e.valid = true) (hd : d.valid = true)
+    (hdm : optionYmdValid demandDay = true)
+    (hord : match demandDay with | some start => d.lt start = false | none => True)
+    (hke : k.toOrdinal ≤ e.toOrdinal) (hed : e.toOrdinal ≤ d.toOrdinal)
+    (hunk : cal.computePeriodEnd k (.years 1) .excludeStartDay policy = .unknown reason) :
+    evaluateTerminationRightPeriodExact cal (some k) (some e) (some d) policy demandDay =
+      .unknown reason := by
+  have hnotlt : e.lt k = false := by
+    cases h : e.lt k
+    · rfl
+    · have := (toOrdinal_lt_iff he hk).mpr h; omega
+  have hnotdlt : d.lt e = false := by
+    cases h : d.lt e
+    · rfl
+    · have := (toOrdinal_lt_iff hd he).mpr h; omega
+  unfold evaluateTerminationRightPeriodExact
+  cases demandDay with
+  | none =>
+    simp only [optionYmdValid, hk, he, hd, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+      ↓reduceIte, hnotlt, hnotdlt, hunk]
+  | some dm =>
+    simp only [optionYmdValid] at hdm
+    simp only [optionYmdValid, hk, he, hd, hdm, hord, Bool.not_true, Bool.or_self,
+      Bool.false_eq_true, ↓reduceIte, hnotlt, hnotdlt, hunk]
 
 /-- With only a documented demand window, the exact adapter agrees with
 the original evaluator for every exercise date, including dates before the demand. -/

@@ -17,9 +17,11 @@ import CnLaw.Semantics.CivilCommercial.Family.DivorceLitigationExactPeriod
 # CnLaw.Examples.ExactPeriodRetrospectiveBridge
 
 Joint cross-department regression witness aggregating all 12 topic-level exact-calendar
-adapters (`#2260`). The shared `CnLaw.Semantics.Shared.GregorianPeriodBounds` module depends
-only on `CnLaw.Kernel.*`, and each statutory adapter lives next to its own department topic
-module so `Shared` carries zero reverse department dependencies.
+adapters (`#2260`). The new shared `CnLaw.Semantics.Shared.GregorianPeriodBounds` module
+introduced by this bridge depends only on `CnLaw.Kernel.*`, and each statutory adapter lives
+next to its own department topic module so this bridge adds zero reverse department
+dependencies under `Shared/` (pre-existing legacy bridges under `Shared/` are tracked
+separately in `#2252`).
 -/
 
 namespace CnLaw.Semantics.ExactPeriodRetrospectiveBridge
@@ -124,6 +126,30 @@ theorem retrospective_twelve_modules_divergence_witnesses :
       .unknown .invalidDate ∧
     isHusbandDivorceFilingBarredExact emptyCal true false false (some ⟨2024, 2, 30⟩) none none .noRollover =
       .unknown .invalidDate := by
+  decide
+
+/-- Concrete witnesses reproducing the `#2331` review scenarios on `OfficialReplay.replayCalendar2024To2025`:
+- Art. 564(2): an independently expired demand window stays `.determined .extinguished` even
+  when `knownGroundDay` (`2025-03-03`) has no 2026 holiday data; when still within the demand
+  window (`2025-05-20 ≤ 2025-05-30`), uncovered 2026 data preserves `.unknown .missingHolidayData`.
+- Art. 1082: an independently confirmed 6-month post-termination bar (`2024-01-04` → `2024-04-01`)
+  stays `.determined true` even when an earlier `childbirthDay` (`2020-01-04`) has no 2021 holiday
+  data; once past the 6-month window (`2024-08-01`), uncovered 2021 data preserves
+  `.unknown .missingHolidayData`. -/
+theorem independent_branch_shortcircuit_witnesses :
+    let cal := OfficialReplay.replayCalendar2024To2025
+    evaluateTerminationRightPeriodExact cal none (some ⟨2025, 6, 10⟩) (some ⟨2025, 5, 30⟩)
+        .rolloverToNextWorkday (some ⟨2025, 4, 1⟩) = .determined .extinguished ∧
+    evaluateTerminationRightPeriodExact cal (some ⟨2025, 3, 3⟩) (some ⟨2025, 6, 10⟩) (some ⟨2025, 5, 30⟩)
+        .rolloverToNextWorkday (some ⟨2025, 4, 1⟩) = .determined .extinguished ∧
+    evaluateTerminationRightPeriodExact cal (some ⟨2025, 3, 3⟩) (some ⟨2025, 5, 20⟩) (some ⟨2025, 5, 30⟩)
+        .rolloverToNextWorkday (some ⟨2025, 4, 1⟩) = .unknown .missingHolidayData ∧
+    isHusbandDivorceFilingBarredExact cal false false false none (some ⟨2024, 1, 4⟩) (some ⟨2024, 4, 1⟩)
+        .rolloverToNextWorkday = .determined true ∧
+    isHusbandDivorceFilingBarredExact cal false false false (some ⟨2020, 1, 4⟩) (some ⟨2024, 1, 4⟩) (some ⟨2024, 4, 1⟩)
+        .rolloverToNextWorkday = .determined true ∧
+    isHusbandDivorceFilingBarredExact cal false false false (some ⟨2020, 1, 4⟩) (some ⟨2024, 1, 4⟩) (some ⟨2024, 8, 1⟩)
+        .rolloverToNextWorkday = .unknown .missingHolidayData := by
   decide
 
 end CnLaw.Semantics.ExactPeriodRetrospectiveBridge

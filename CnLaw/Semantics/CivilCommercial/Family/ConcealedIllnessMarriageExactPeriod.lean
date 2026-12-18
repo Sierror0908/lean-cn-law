@@ -38,6 +38,79 @@ open CnLaw.Semantics.ConcealedIllnessMarriage
         | .determined endDay =>
           .determined (if r.le endDay then .validAnnulmentRequest else .periodExpired)
 
+/-- Invalid date input fails closed for Civil Code Art. 1053(2) exact annulment period. -/
+theorem concealedIllness_invalid_date_fails_closed
+    (cal : StatutoryHolidayCalendar) (hasDisease concealed : Bool)
+    (knowDay requestDay : Option Ymd) (policy : HolidayPolicy)
+    (hinv : optionYmdValid knowDay = false ∨ optionYmdValid requestDay = false) :
+    evaluateConcealedIllnessAnnulmentExact cal hasDisease concealed knowDay requestDay policy =
+      .unknown .invalidDate := by
+  unfold evaluateConcealedIllnessAnnulmentExact
+  rcases hinv with h | h <;> simp [h]
+
+/-- Missing `knowDay` or `requestDay` can never establish `.determined .validAnnulmentRequest`. -/
+theorem concealedIllness_missing_date_never_valid
+    (cal : StatutoryHolidayCalendar) (hasDisease concealed : Bool)
+    (knowDay requestDay : Option Ymd) (policy : HolidayPolicy)
+    (hmiss : knowDay = none ∨ requestDay = none) :
+    evaluateConcealedIllnessAnnulmentExact cal hasDisease concealed knowDay requestDay policy ≠
+      .determined .validAnnulmentRequest := by
+  unfold evaluateConcealedIllnessAnnulmentExact
+  rcases hmiss with rfl | rfl
+  · split
+    · simp
+    · split <;> simp
+  · split
+    · simp
+    · split
+      · simp
+      · cases knowDay <;> simp
+
+/-- Three-region exact 1-year boundary characterization for Civil Code Art. 1053(2)
+(start day excluded under Art. 201(1), inclusive through exact 1-year `endDay`, expired after). -/
+theorem concealedIllness_exact_one_year_boundary
+    {cal : StatutoryHolidayCalendar} {k r endDay : Ymd} {policy : HolidayPolicy}
+    (hk : k.valid = true) (hr : r.valid = true)
+    (h : cal.computePeriodEnd k (.years 1) .excludeStartDay policy = .determined endDay) :
+    (r.toOrdinal ≤ k.toOrdinal →
+      evaluateConcealedIllnessAnnulmentExact cal true true (some k) (some r) policy =
+        .determined .prematureOnKnowDay) ∧
+    (k.toOrdinal < r.toOrdinal ∧ r.toOrdinal ≤ endDay.toOrdinal →
+      evaluateConcealedIllnessAnnulmentExact cal true true (some k) (some r) policy =
+        .determined .validAnnulmentRequest) ∧
+    (endDay.toOrdinal < r.toOrdinal →
+      evaluateConcealedIllnessAnnulmentExact cal true true (some k) (some r) policy =
+        .determined .periodExpired) := by
+  have hendV : endDay.valid = true := computePeriodEnd_valid h
+  have hgt_start : k.toOrdinal < endDay.toOrdinal := computePeriodEnd_excludeStart_gt h
+  refine ⟨?_, ?_, ?_⟩
+  · intro hle
+    have hrk : r.le k = true := (ymd_le_iff_toOrdinal_le hr hk).mpr hle
+    unfold evaluateConcealedIllnessAnnulmentExact
+    simp only [optionYmdValid, hk, hr, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+      ↓reduceIte, hrk]
+  · rintro ⟨hgt, hle⟩
+    have hnotrk : r.le k = false := by
+      cases h' : r.le k
+      · rfl
+      · have := (ymd_le_iff_toOrdinal_le hr hk).mp h'; omega
+    have hrend : r.le endDay = true := (ymd_le_iff_toOrdinal_le hr hendV).mpr hle
+    unfold evaluateConcealedIllnessAnnulmentExact
+    simp only [optionYmdValid, hk, hr, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+      ↓reduceIte, hnotrk, h, hrend]
+  · intro hgt
+    have hnotrend : r.le endDay = false := by
+      cases h' : r.le endDay
+      · rfl
+      · have := (ymd_le_iff_toOrdinal_le hr hendV).mp h'; omega
+    have hnotrk : r.le k = false := by
+      cases h' : r.le k
+      · rfl
+      · have := (ymd_le_iff_toOrdinal_le hr hk).mp h'; omega
+    unfold evaluateConcealedIllnessAnnulmentExact
+    simp only [optionYmdValid, hk, hr, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+      ↓reduceIte, hnotrk, h, hnotrend]
+
 @[legal_source] def civilCodeArt1053p2Source : SourceText where
   provision := ⟨.registered "cn_03_001", "2021-01-01", 1053, "2"⟩
   quotation := "请求撤销婚姻的，应当自知道或者应当知道撤销事由之日起一年内提出。"

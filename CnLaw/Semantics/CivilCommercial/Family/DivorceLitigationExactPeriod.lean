@@ -73,9 +73,79 @@ open CnLaw.Semantics.DivorceLitigation
           | .unknown reason => .unknown reason
           | .determined endDay => .determined (t.le f && f.le endDay)
       match checkBirth, checkTerm with
+      | .determined true, _ => .determined true
+      | _, .determined true => .determined true
       | .unknown r, _ => .unknown r
       | _, .unknown r => .unknown r
-      | .determined b1, .determined b2 => .determined (b1 || b2)
+      | .determined false, .determined false => .determined false
+
+/-- Independent-branch priority for Civil Code Art. 1082 (pregnancy termination): when the
+6-month post-termination bar is independently established as `.determined true`, missing
+holiday data for an earlier `childbirthDay` cannot downgrade the result to `.unknown`. -/
+theorem art1082_confirmed_term_bar_dominates_unknown_birth
+    {cal : StatutoryHolidayCalendar} {t f endDay : Ymd} {birthDay : Option Ymd}
+    {policy : HolidayPolicy}
+    (hb : optionYmdValid birthDay = true) (ht : t.valid = true) (hf : f.valid = true)
+    (h : cal.computePeriodEnd t (.months 6) .excludeStartDay policy = .determined endDay)
+    (htf : t.toOrdinal ≤ f.toOrdinal) (hfe : f.toOrdinal ≤ endDay.toOrdinal) :
+    isHusbandDivorceFilingBarredExact cal false false false birthDay (some t) (some f) policy =
+      .determined true := by
+  have hendV : endDay.valid = true := computePeriodEnd_valid h
+  have hle1 : t.le f = true := (ymd_le_iff_toOrdinal_le ht hf).mpr htf
+  have hle2 : f.le endDay = true := (ymd_le_iff_toOrdinal_le hf hendV).mpr hfe
+  unfold isHusbandDivorceFilingBarredExact
+  rw [hb]
+  simp only [optionYmdValid, ht, hf, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+    ↓reduceIte, h, hle1, hle2, Bool.and_self]
+  cases birthDay with
+  | none => rfl
+  | some b =>
+    dsimp only
+    cases cal.computePeriodEnd b (.years 1) .excludeStartDay policy with
+    | unknown _ => rfl
+    | determined endB =>
+      dsimp only
+      cases (b.le f && f.le endB) <;> rfl
+
+/-- Independent-branch priority for Civil Code Art. 1082 (childbirth): when the 1-year
+post-childbirth bar is independently established as `.determined true`, missing holiday
+data for `pregnancyTerminationDay` cannot downgrade the result to `.unknown`. -/
+theorem art1082_confirmed_birth_bar_dominates_unknown_term
+    {cal : StatutoryHolidayCalendar} {b f endDay : Ymd} {termDay : Option Ymd}
+    {policy : HolidayPolicy}
+    (hb : b.valid = true) (ht : optionYmdValid termDay = true) (hf : f.valid = true)
+    (h : cal.computePeriodEnd b (.years 1) .excludeStartDay policy = .determined endDay)
+    (hbf : b.toOrdinal ≤ f.toOrdinal) (hfe : f.toOrdinal ≤ endDay.toOrdinal) :
+    isHusbandDivorceFilingBarredExact cal false false false (some b) termDay (some f) policy =
+      .determined true := by
+  have hendV : endDay.valid = true := computePeriodEnd_valid h
+  have hle1 : b.le f = true := (ymd_le_iff_toOrdinal_le hb hf).mpr hbf
+  have hle2 : f.le endDay = true := (ymd_le_iff_toOrdinal_le hf hendV).mpr hfe
+  unfold isHusbandDivorceFilingBarredExact
+  rw [ht]
+  simp only [optionYmdValid, hb, hf, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+    ↓reduceIte, h, hle1, hle2, Bool.and_self]
+
+/-- Fail-closed preservation for Civil Code Art. 1082: when the pregnancy-termination branch
+evaluates to `.determined false` and the childbirth branch is `.unknown reason`, the combined
+bar status remains `.unknown reason`. -/
+theorem art1082_false_term_and_unknown_birth_remains_unknown
+    {cal : StatutoryHolidayCalendar} {b t f termEnd : Ymd} {policy : HolidayPolicy}
+    {reason : TimeUnknownReason}
+    (hb : b.valid = true) (ht : t.valid = true) (hf : f.valid = true)
+    (hbunk : cal.computePeriodEnd b (.years 1) .excludeStartDay policy = .unknown reason)
+    (htdet : cal.computePeriodEnd t (.months 6) .excludeStartDay policy = .determined termEnd)
+    (hout : termEnd.toOrdinal < f.toOrdinal) :
+    isHusbandDivorceFilingBarredExact cal false false false (some b) (some t) (some f) policy =
+      .unknown reason := by
+  have hendV : termEnd.valid = true := computePeriodEnd_valid htdet
+  have hnotle : f.le termEnd = false := by
+    cases h : f.le termEnd
+    · rfl
+    · have := (ymd_le_iff_toOrdinal_le hf hendV).mp h; omega
+  unfold isHusbandDivorceFilingBarredExact
+  simp only [optionYmdValid, hb, ht, hf, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+    ↓reduceIte, hbunk, htdet, hnotle, Bool.and_false]
 
 /-- Universal divergence theorem for Civil Code Art. 1082: for EVERY valid pregnancy-termination
 date `t` and EVERY `StatutoryHolidayCalendar`, when the exact 6-month period resolves to `endDay`,

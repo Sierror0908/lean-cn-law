@@ -46,6 +46,83 @@ otherwise `.escheatedToState`. -/
     | .determined endDay =>
       .determined (if queryDay.le endDay then .ownerCanStillClaim else .escheatedToState)
 
+/-- Invalid date input fails closed for Civil Code Art. 312 exact recovery check. -/
+theorem lostPropertyRecovery_invalid_date_fails_closed
+    (cal : StatutoryHolidayCalendar) (knownDay claimDay : Option Ymd) (policy : HolidayPolicy)
+    (hinv : optionYmdValid knownDay = false ∨ optionYmdValid claimDay = false) :
+    lostPropertyRecoveryTimelyExact cal knownDay claimDay policy = .unknown .invalidDate := by
+  unfold lostPropertyRecoveryTimelyExact
+  rcases hinv with h | h <;> simp [h]
+
+/-- Missing `knownDay` or `claimDay` (with valid dates) yields `.determined none` under Art. 312. -/
+theorem lostPropertyRecovery_missing_date_returns_none
+    (cal : StatutoryHolidayCalendar) (knownDay claimDay : Option Ymd) (policy : HolidayPolicy)
+    (hk : optionYmdValid knownDay = true) (hc : optionYmdValid claimDay = true)
+    (hmiss : knownDay = none ∨ claimDay = none) :
+    lostPropertyRecoveryTimelyExact cal knownDay claimDay policy = .determined none := by
+  unfold lostPropertyRecoveryTimelyExact
+  rcases hmiss with rfl | rfl
+  · simp only [hk, hc, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
+  · cases knownDay <;> simp only [hk, hc, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
+
+/-- Two-sided exact 2-year boundary characterization for Civil Code Art. 312:
+timely iff `k ≤ c ≤ endDay`, expired once `endDay < c`. -/
+theorem lostPropertyRecovery_exact_two_year_boundary
+    {cal : StatutoryHolidayCalendar} {k c endDay : Ymd} {policy : HolidayPolicy}
+    (hk : k.valid = true) (hc : c.valid = true)
+    (h : cal.computePeriodEnd k (.years 2) .excludeStartDay policy = .determined endDay) :
+    (k.toOrdinal ≤ c.toOrdinal ∧ c.toOrdinal ≤ endDay.toOrdinal →
+      lostPropertyRecoveryTimelyExact cal (some k) (some c) policy = .determined (some true)) ∧
+    (endDay.toOrdinal < c.toOrdinal →
+      lostPropertyRecoveryTimelyExact cal (some k) (some c) policy = .determined (some false)) := by
+  have hendV : endDay.valid = true := computePeriodEnd_valid h
+  constructor
+  · rintro ⟨h1, h2⟩
+    have hle1 : k.le c = true := (ymd_le_iff_toOrdinal_le hk hc).mpr h1
+    have hle2 : c.le endDay = true := (ymd_le_iff_toOrdinal_le hc hendV).mpr h2
+    unfold lostPropertyRecoveryTimelyExact
+    simp only [optionYmdValid, hk, hc, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+      ↓reduceIte, h, hle1, hle2, Bool.and_self]
+  · intro hgt
+    have hnotle : c.le endDay = false := by
+      cases hle : c.le endDay
+      · rfl
+      · have := (ymd_le_iff_toOrdinal_le hc hendV).mp hle; omega
+    unfold lostPropertyRecoveryTimelyExact
+    simp only [optionYmdValid, hk, hc, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+      ↓reduceIte, h, hnotle, Bool.and_false]
+
+/-- Two-sided exact 1-year public-notice escheat boundary for Civil Code Art. 318:
+invalid dates fail closed, owner claim preserves ownership, and unclaimed property stays
+claimable through `endDay` and escheats on any later day. -/
+theorem publicNoticeEscheat_exact_one_year_boundary
+    {cal : StatutoryHolidayCalendar} {pubDay queryDay endDay : Ymd} {policy : HolidayPolicy}
+    (hp : pubDay.valid = true) (hq : queryDay.valid = true)
+    (h : cal.computePeriodEnd pubDay (.years 1) .excludeStartDay policy = .determined endDay) :
+    evaluatePublicNoticeEscheatExact cal pubDay queryDay true policy =
+      .determined .ownerCanStillClaim ∧
+    (queryDay.toOrdinal ≤ endDay.toOrdinal →
+      evaluatePublicNoticeEscheatExact cal pubDay queryDay false policy =
+        .determined .ownerCanStillClaim) ∧
+    (endDay.toOrdinal < queryDay.toOrdinal →
+      evaluatePublicNoticeEscheatExact cal pubDay queryDay false policy =
+        .determined .escheatedToState) := by
+  have hendV : endDay.valid = true := computePeriodEnd_valid h
+  refine ⟨?_, ?_, ?_⟩
+  · unfold evaluatePublicNoticeEscheatExact
+    simp only [hp, hq, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
+  · intro hle
+    have hqle : queryDay.le endDay = true := (ymd_le_iff_toOrdinal_le hq hendV).mpr hle
+    unfold evaluatePublicNoticeEscheatExact
+    simp only [hp, hq, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte, h, hqle]
+  · intro hgt
+    have hnotle : queryDay.le endDay = false := by
+      cases hle : queryDay.le endDay
+      · rfl
+      · have := (ymd_le_iff_toOrdinal_le hq hendV).mp hle; omega
+    unfold evaluatePublicNoticeEscheatExact
+    simp only [hp, hq, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte, h, hnotle]
+
 @[legal_source] def civilCodeArt312Source : SourceText where
   provision := ⟨.registered "cn_03_001", "2021-01-01", 312, "1"⟩
   quotation := "所有权人或者其他权利人有权追回遗失物。该遗失物通过转让被他人占有的，权利人有权向无处分权人请求损害赔偿，或者自知道或者应当知道受让人之日起二年内向受让人请求返还原物；但是，受让人通过拍卖或者向具有经营资格的经营者购得该遗失物的，权利人请求返还原物时应当支付受让人所付的费用。权利人向受让人支付所付费用后，有权向无处分权人追偿。"

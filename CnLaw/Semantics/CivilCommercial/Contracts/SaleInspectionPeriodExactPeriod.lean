@@ -30,7 +30,9 @@ reasonable-period check under Civil Code Art. 621(2)–(3) (aligned with `#2381`
 - Fails closed to `.unknown .invalidDate` if any supplied `Ymd` is invalid;
 - Returns `.determined .unrestrictedSellerBadFaith` when `sellerKnewOrShouldKnow = true`;
 - Exceeding `qualityGuaranteeEnd` (when present) or the exact 2-calendar-year outer limit
-  independently yields `.determined .deemedConforming`;
+  independently yields `.determined .deemedConforming` (note: callers applying Civil Code
+  Art. 622(2) statutory minimum periods should pass a `qualityGuaranteeEnd` already adjusted
+  for any statutory minimum floor);
 - Within the outer limit, returns `.determined .timelyNotice` only when both `discoveryDay`
   and `reasonableNoticeDays` are supplied and `discoveryDay ≤ noticeDay ≤ discoveryDay + reasonableNoticeDays`;
   otherwise returns `.determined .undetermined` (missing/premature reasonable-period input)
