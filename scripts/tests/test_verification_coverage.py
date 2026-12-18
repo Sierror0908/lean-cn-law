@@ -208,6 +208,25 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"scripts/tests/orphan_e2e\.py"):
             verify_coverage.assert_all_classified(plan3)
 
+        # Documented main-branch artifacts (NormVerify manifest, standalone test, research package) classify cleanly.
+        _git(self.root, "rm", "-q", "scripts/tests/orphan_e2e.py")
+        for rel, body in (
+            ("CnLawNormVerify/AxiomAudit.lean", "-- generated manifest\n"),
+            ("Tests/Semantics/CreditorRevocationDeadline.lean", "example : True := True.intro\n"),
+            ("docs/research/interpretation-impact/v1/Audit.lean", "example : True := True.intro\n"),
+        ):
+            p = self.root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(body, encoding="utf-8", newline="\n")
+            _git(self.root, "add", rel)
+        _git(self.root, "commit", "-qm", "add documented main artifacts")
+        plan4 = verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
+        verify_coverage.assert_all_classified(plan4)
+        self.assertNotIn("CnLawNormVerify.AxiomAudit", plan4.independent_norm_verify)
+        self.assertIn("CnLawNormVerify/AxiomAudit.lean", plan4.exemptions)
+        self.assertIn("Tests/Semantics/CreditorRevocationDeadline.lean", plan4.exemptions)
+        self.assertIn("docs/research/interpretation-impact/v1/Audit.lean", plan4.exemptions)
+
     def test_classification_reads_fixed_git_blob_not_dirty_worktree(self) -> None:
         advisory = self.root / "CnLaw/Generated/CivilCommercial/NormVerify.lean"
         advisory.write_text("-- marker removed only in dirty working tree\n", encoding="utf-8", newline="\n")

@@ -31,6 +31,16 @@ python scripts/review_exchange.py export --focus 84a30619789e --limit 1 -o pract
 - **分开判断三件事。** 案例匹配填直接、相近或未命中。实际结果说明是否尝试、是否获益及因果依据。规范回应写明哪个分支被哪一版规则覆盖，仍缺什么。只有事实吻合、可核实的最终结果及获益理由均有证据时，才列为疑似利用成功，交人复核。合法行权本身不证明规避动机。未检到不能推断不存在，一案不能代表全国。
 - **按信息价值排序。** 优先上交有可核获益、同类事实裁判冲突或明确反例的题。已有规则只覆盖部分条件时拆分场景。找不到直接案例也要留下检索边界，避免重复劳动。
 
+### 同一份材料能证明哪一步
+
+按[实务判定记录](../../reports/practice-review/verdicts-726/verdicts.jsonl?plain=1)的编号回查。先写材料直接证明的动作，再列仍缺的文书。
+
+| 编号 | 已有依据 | 不能由此推出 |
+|---|---|---|
+| 534 | [公安部工作规范第47条](https://www.beijing.gov.cn/zhengce/zhengcefagui/202211/t20221116_2860246.html)（2021 年 10 月 1 日起施行）允许遗失迁移证件的持证人向签发公安机关申请补领，再凭新证申请迁移登记。 | 可以免证迁入，或个案已经办结。 |
+| 669 | [塔市市监处罚〔2024〕85号](https://www.xjtcsh.gov.cn/zfxxgk/fdzdgknr/cfqz/zevbyjinnu/content_6044)末尾告知可以向市政府申请复议。 | 复议机关已经受理或作出决定。须另查受理材料或复议决定。 |
+| 708 | [塔城地区生态环境执法通报案例五](https://www.xjtc.gov.cn/zfxxgk/zdlygk/sthj/jczf__zfxxgk/xxgkzl/tcdqhsjg/tcdqhzgszzjg1/sthjj/gksx13/jczf1/content_5611)记载了排污口执法和处罚。 | 项目已经取得设口许可或环评批复。两项审批分别查证。 |
+
 ## 回帖模板
 
 ```text

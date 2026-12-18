@@ -59,6 +59,16 @@ DRAFT_REPLAY_PATHS: frozenset[str] = frozenset({
 })
 
 DOCUMENTED_EXEMPTIONS: dict[str, dict[str, str]] = {
+    "CnLawNormVerify/AxiomAudit.lean": {
+        "scope": "Generated independent-verification-layer axiom audit manifest (#2064)",
+        "reason": "Evidence manifest containing #print axioms commands; it is an audit artifact, not a library module.",
+        "alternative_check": "scripts/verification/verify_norm_verify_audit.py (verify_all.py --stage norm-verify)",
+    },
+    "Tests/Semantics/CreditorRevocationDeadline.lean": {
+        "scope": "Compile-time Lean regression check for Civil Code Art. 541 creditor revocation deadline (#2660)",
+        "reason": "Standalone test source outside lean_lib roots; compiled directly by CI regression unittest.",
+        "alternative_check": "scripts/tests/test_creditor_revocation_deadline.py + fixed-blob purity scan",
+    },
     "scripts/norm_verify_witnesses.lean": {
         "scope": "NormVerify witness template assembled into CnLaw/Generated/*/NormVerify.lean",
         "reason": "Sections are spliced into generated modules by build_norm_verify.py and are not standalone-compilable.",
@@ -280,19 +290,58 @@ def _blob_text(blob_sha: str, root: Path = ROOT) -> str:
     return raw.decode("utf-8", errors="replace")
 
 
-def _blob_starts_with_advisory_marker(blob_sha: str, root: Path = ROOT) -> bool:
-    text = _blob_text(blob_sha, root)
+def _read_blobs_batch(blob_shas: list[str], root: Path = ROOT) -> dict[str, str]:
+    """Read multiple Git blobs in a single `git cat-file --batch` invocation."""
+    unique = list(dict.fromkeys(blob_shas))
+    if not unique:
+        return {}
+    proc = subprocess.run(
+        ["git", "cat-file", "--batch"],
+        cwd=root,
+        input=("\n".join(unique) + "\n").encode("ascii"),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=True,
+    )
+    buf = proc.stdout
+    pos = 0
+    out: dict[str, str] = {}
+    for expected_sha in unique:
+        nl = buf.index(b"\n", pos)
+        header = buf[pos:nl].decode("ascii").split()
+        pos = nl + 1
+        if len(header) != 3 or header[1] != "blob":
+            raise RuntimeError(f"Unexpected git cat-file --batch header for {expected_sha}: {header!r}")
+        size = int(header[2])
+        payload = buf[pos : pos + size]
+        pos += size
+        if pos < len(buf) and buf[pos : pos + 1] == b"\n":
+            pos += 1
+        out[expected_sha] = payload.decode("utf-8", errors="replace")
+    return out
+
+
+def _text_starts_with_advisory_marker(text: str) -> bool:
     first_line = text.splitlines()[0].strip() if text else ""
     return first_line == ADVISORY_MARKER
 
 
-def _independent_layer_for_blob(blob_sha: str, root: Path = ROOT) -> str:
+def _independent_layer_for_text(text: str) -> str:
     """Partition independent modules that import the full CnLawNational root into the national layer."""
-    cleaned = strip_lean_comments_and_strings(_blob_text(blob_sha, root))
+    cleaned = strip_lean_comments_and_strings(text)
     imports = set(IMPORT_STMT_RE.findall(cleaned))
     if imports & {"CnLawNational", "CnLawNational.N.Index", "CnLawNational.S.Index"}:
         return "national"
     return "core"
+
+
+def _blob_starts_with_advisory_marker(blob_sha: str, root: Path = ROOT) -> bool:
+    return _text_starts_with_advisory_marker(_blob_text(blob_sha, root))
+
+
+def _independent_layer_for_blob(blob_sha: str, root: Path = ROOT) -> str:
+    """Partition independent modules that import the full CnLawNational root into the national layer."""
+    return _independent_layer_for_text(_blob_text(blob_sha, root))
 
 
 def _python_test_blob_has_unittest_cases(source: str, rel_path: str) -> bool:
@@ -331,25 +380,55 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
     misplaced_advisory: list[str] = []
     zero_case_tests: list[str] = []
 
+    needed_shas: list[str] = []
+    for rel_path, blob_sha in sorted(snapshot.blobs.items()):
+        if rel_path.endswith(".lean"):
+            if rel_path == "CnLawNormVerify/AxiomAudit.lean":
+                continue
+            if (
+                rel_path == "CnLawNormVerify.lean"
+                or rel_path.startswith("CnLawNormVerify/")
+                or rel_path in ("CnLaw.lean", "Main.lean")
+                or (rel_path.startswith("CnLaw/") and rel_path != "CnLaw/AxiomAudit.lean")
+            ):
+                needed_shas.append(blob_sha)
+        elif rel_path.startswith("scripts/tests/") and rel_path.endswith(".py"):
+            name = Path(rel_path).name
+            stem = Path(rel_path).stem
+            if (
+                "/" not in rel_path[len("scripts/tests/"):]
+                and name != "__init__.py"
+                and rel_path not in EXPLICIT_E2E_TESTS
+                and rel_path not in DOCUMENTED_EXEMPTIONS
+                and name.startswith("test_")
+                and stem.isidentifier()
+                and rel_path not in ZERO_CASE_TEST_EXEMPTIONS
+            ):
+                needed_shas.append(blob_sha)
+    blob_texts = _read_blobs_batch(needed_shas, root)
+
     for rel_path, blob_sha in sorted(snapshot.blobs.items()):
         if rel_path.endswith(".lean"):
             if rel_path == "CnLaw/AxiomAudit.lean":
                 core_axiom_audit[rel_path] = blob_sha
             elif rel_path == "CnLawNational/AxiomAudit.lean":
                 national_axiom_audit[rel_path] = blob_sha
+            elif rel_path == "CnLawNormVerify/AxiomAudit.lean":
+                exemptions[rel_path] = {**DOCUMENTED_EXEMPTIONS[rel_path], "blob_sha": blob_sha}
             elif rel_path == "CnLawNormVerify.lean" or rel_path.startswith("CnLawNormVerify/"):
                 mod = module_name_for_path(rel_path)
                 independent_norm_verify[mod] = rel_path
                 independent_blobs[mod] = blob_sha
-                independent_layers[mod] = _independent_layer_for_blob(blob_sha, root)
+                independent_layers[mod] = _independent_layer_for_text(blob_texts[blob_sha])
             elif rel_path in ("CnLaw.lean", "Main.lean") or rel_path.startswith("CnLaw/"):
-                has_marker = _blob_starts_with_advisory_marker(blob_sha, root)
+                text = blob_texts[blob_sha]
+                has_marker = _text_starts_with_advisory_marker(text)
                 if has_marker:
                     if rel_path.startswith("CnLaw/Generated/") and rel_path.endswith("NormVerify.lean"):
                         mod = module_name_for_path(rel_path)
                         independent_norm_verify[mod] = rel_path
                         independent_blobs[mod] = blob_sha
-                        independent_layers[mod] = _independent_layer_for_blob(blob_sha, root)
+                        independent_layers[mod] = _independent_layer_for_text(text)
                     else:
                         misplaced_advisory.append(rel_path)
                 else:
@@ -365,6 +444,13 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
                 draft_replays[rel_path] = blob_sha
             elif rel_path in DOCUMENTED_EXEMPTIONS:
                 exemptions[rel_path] = {**DOCUMENTED_EXEMPTIONS[rel_path], "blob_sha": blob_sha}
+            elif rel_path.startswith("docs/research/interpretation-impact/"):
+                exemptions[rel_path] = {
+                    "scope": "Committed interpretation-impact research replay package outside lean_lib roots",
+                    "reason": "Self-contained research artifacts with package-local replay.py/verify.py; not imported by CnLaw or CnLawNational.",
+                    "alternative_check": "Package-local replay.py/verify.py (tracked as research-artifact in norm_verify_scope.py)",
+                    "blob_sha": blob_sha,
+                }
             else:
                 unclassified_lean.append(rel_path)
         elif rel_path.startswith("scripts/tests/") and rel_path.endswith(".py"):
@@ -384,7 +470,7 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
                 default_unit_tests[rel_path] = blob_sha
                 if (
                     rel_path not in ZERO_CASE_TEST_EXEMPTIONS
-                    and not _python_test_blob_has_unittest_cases(_blob_text(blob_sha, root), rel_path)
+                    and not _python_test_blob_has_unittest_cases(blob_texts[blob_sha], rel_path)
                 ):
                     zero_case_tests.append(rel_path)
             else:
@@ -749,7 +835,11 @@ def check_independent_purity(plan: CoveragePlan, root: Path = ROOT) -> None:
         (rel_path, plan.independent_blobs[mod])
         for mod, rel_path in sorted(plan.independent_norm_verify.items(), key=lambda kv: kv[1])
     ]
-    for rel_path in ("results/norm_pilot/NormPilotCheck.lean", "tests/fixtures/review-proof/CnLaw/Fixture.lean"):
+    for rel_path in (
+        "results/norm_pilot/NormPilotCheck.lean",
+        "tests/fixtures/review-proof/CnLaw/Fixture.lean",
+        "Tests/Semantics/CreditorRevocationDeadline.lean",
+    ):
         if rel_path in plan.exemptions:
             entries.append((rel_path, plan.exemptions[rel_path]["blob_sha"]))
     sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")

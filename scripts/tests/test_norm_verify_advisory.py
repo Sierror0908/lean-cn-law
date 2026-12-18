@@ -39,6 +39,34 @@ def article_mappings(units, terms):
 
 
 class NormVerifyAdvisoryTest(unittest.TestCase):
+    def test_combined_gates_share_only_exact_imports_and_only_within_one_run(self):
+        from generation import build_norm_verify as verifier
+
+        calls = []
+        def gate(registrations, base, *, discover):
+            self.assertEqual(base, "base")
+            for imports in (("A",), ("A",), ("B",)):
+                calls.append(discover.keywords["scan"](imports))
+
+        args = ["build_norm_verify.py", "--required-base", "base", "--require-complete-base", "base"]
+        with patch.object(sys, "argv", args), \
+                patch.object(verifier, "scan_compiled_bindings", side_effect=lambda modules: modules[0]) as scan, \
+                patch.object(verifier, "verify_required_projections", side_effect=gate), \
+                patch.object(verifier, "verify_complete_articles") as complete:
+            def second_gate(registrations, base, *, discover):
+                calls.append(discover.keywords["scan"](("B",)))
+            complete.side_effect = second_gate
+            verifier.main()
+            verifier.main()
+            self.assertEqual(calls, ["A", "A", "B", "B"] * 2)
+            self.assertEqual(scan.call_count, 4)
+            complete.side_effect = SystemExit("incomplete articles")
+            with self.assertRaisesRegex(SystemExit, "incomplete articles"):
+                verifier.main()
+            with patch.object(sys, "argv", args[:-1] + ["different"]), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    verifier.main()
+
     def test_repeated_excerpt_cannot_gain_coverage_from_two_longer_quotes(self):
         from generation.build_norm_verify import complete_article_errors, full_article_conclusion
         unit = "甲机关；乙机关。"
@@ -647,6 +675,8 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
         self.assertEqual(count,1)
         self.assertIn("RecordCoverageRow.reviewTarget?", driver)
         self.assertIn("code-revision", driver)
+        self.assertIn("private def reportCase1 : IO Unit := do", driver)
+        self.assertIn("def main : IO Unit := do\n  reportCase1", driver)
         self.assertIn("Fixture.rule.reading.source", driver)
         self.assertIn("Fixture.second.reading.source", driver)
         self.assertNotIn("Fixture.other.reading.source", driver)
@@ -1014,3 +1044,57 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
                 for source in ("corpus/alias/../../../outside.md", "corpus/missing/../x.md"):
                     with self.subTest(source=source), self.assertRaisesRegex(ValueError, "invalid corpus"):
                         render_argument({"text": source}, out)
+
+    def test_text_mapping_inventory_is_invariant_under_binding_order(self):
+        from generation.build_norm_verify import text_mapping_inventory
+
+        bindings = [
+            {
+                "directModel": True,
+                "registration": "registered",
+                "law": "cn_01_001",
+                "edition": "2018-03-11",
+                "article": 128,
+                "suffix": 0,
+                "paragraph": "1",
+                "quotation": "中华人民共和国人民法院是国家的审判机关。",
+                "module": "CnLaw.Semantics.Constitutional.Court.Demo",
+                "declaration": "CnLaw.Semantics.Constitutional.Court.Demo.m1",
+                "mappedText": [{"terms": ["人民法院"]}],
+            },
+            {
+                "directModel": True,
+                "registration": "registered",
+                "law": "cn_01_001",
+                "edition": "2018-03-11",
+                "article": 2,
+                "suffix": 0,
+                "paragraph": "1",
+                "quotation": "中华人民共和国的一切权力属于人民。",
+                "module": "CnLaw.Semantics.Constitution.Art2",
+                "declaration": "CnLaw.Semantics.Constitution.Art2.m2",
+                "mappedText": [{"terms": ["人民"]}],
+            },
+            {
+                "directModel": True,
+                "registration": "registered",
+                "law": "cn_01_001",
+                "edition": "2018-03-11",
+                "article": 128,
+                "suffix": 0,
+                "paragraph": "1",
+                "quotation": "人民法院",
+                "module": "CnLaw.Semantics.Administrative.Agency.Demo",
+                "declaration": "CnLaw.Semantics.Administrative.Agency.Demo.m3",
+                "mappedText": [{"terms": ["人民法院"]}],
+            },
+        ]
+        forward = text_mapping_inventory(bindings, include_terms=True)
+        reversed_order = text_mapping_inventory(list(reversed(bindings)), include_terms=True)
+        rotated = text_mapping_inventory([bindings[2], bindings[0], bindings[1]], include_terms=True)
+        self.assertEqual(forward, reversed_order)
+        self.assertEqual(forward, rotated)
+        self.assertEqual(
+            [tuple(row["key"]) for row in forward],
+            sorted(tuple(row["key"]) for row in forward),
+        )

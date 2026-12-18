@@ -23,6 +23,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import build_norm_verify  # noqa: E402
 import semantic_mutation_check as smc  # noqa: E402
 
 
@@ -437,6 +438,14 @@ class MutationOperatorTests(unittest.TestCase):
 
 
 class DownstreamDiscoveryTests(unittest.TestCase):
+    def test_missing_import_avoids_lexing_but_candidates_are_checked(self):
+        with patch.object(smc, "mask_lean_source", wraps=smc.mask_lean_source) as mask:
+            self.assertFalse(smc._directly_imports("import Other", "Target"))
+            mask.assert_not_called()
+            self.assertFalse(smc._directly_imports("-- import Target", "Target"))
+            self.assertTrue(smc._directly_imports("import /- Other -/ Target", "Target"))
+            self.assertEqual(mask.call_count, 2)
+
     def test_real_bridge_uses_generated_witness_entry(self) -> None:
         self.assertEqual(
             smc.discover_direct_importers("CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean"),
@@ -446,7 +455,15 @@ class DownstreamDiscoveryTests(unittest.TestCase):
     def test_fragment_body_is_checked_through_generated_entry(self) -> None:
         fragment = (ROOT / "scripts/norm_verify_witnesses.lean").read_text(encoding="utf-8")
         generated = (ROOT / "CnLaw/Generated/CivilCommercial/NormVerify.lean").read_text(encoding="utf-8")
-        self.assertIn(generated[generated.index("section\n"):], fragment)
+        # Discovered checks follow the witness sections in the generated entry.
+        names = ("NormSemanticsPilot", "NormSemanticsPilot.CrossProvision",
+                 "NormSemanticsPilot.ExactTimePeriod")
+        sections = build_norm_verify.reviewed_sections()
+        body = "\n\n".join(sections[name] for name in names) + "\n"
+        self.assertIn(body, fragment)
+        start = generated.index("section\n")
+        self.assertEqual(generated[start:start + len(body)], body)
+        self.assertEqual(generated.splitlines().count("section"), len(names))
         self.assertIn("def NormSemanticsPilot.civilCode", generated)
         self.assertNotIn("def NormSemanticsPilot.civilCode", fragment)
 

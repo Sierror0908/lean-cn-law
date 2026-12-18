@@ -21,6 +21,16 @@ Follow [project conventions](../../../CONTRIBUTING_EN.md). Coordinate overlaps b
 3. Classify factual fit as direct, related or unmatched. Report outcome and rule coverage separately. Escalate a possible successful use only if facts, final outcome and causal benefit are supported. A lawful act alone cannot establish intent. A single decision cannot settle national practice. Search gaps remain unknown.
 4. Prioritize substantiated benefits, contrasting outcomes and counterexamples. Split partially covered branches. Post authorized notes on the original thread and link back on the card. Move to Legal Review for independent assessment. If stopping, document progress and release your own unfinished claim to Todo. Otherwise provide a draft if publication is unavailable. Follow the [review record process](../../review/README.md). AI research cannot count as a human vote or close a finding. Model changes require a separate PR with the original and control cases.
 
+### What each record establishes
+
+Use the row numbers in the [practice records](../../../reports/practice-review/verdicts-726/verdicts.jsonl?plain=1). Identify the documented act and the evidence still needed.
+
+| Row | Evidence | Limits |
+|---|---|---|
+| 534 | Under [Article 47 of the Ministry of Public Security rules](https://www.beijing.gov.cn/zhengce/zhengcefagui/202211/t20221116_2860246.html), effective 1 October 2021, a holder who loses a household registration transfer document may apply to the issuing police authority for a replacement and use it to apply for registration. | This establishes neither a waiver nor completion of registration. |
+| 669 | [Penalty decision No. 85 of 2024](https://www.xjtcsh.gov.cn/zfxxgk/fdzdgknr/cfqz/zevbyjinnu/content_6044) explains how to seek administrative reconsideration by the municipal government. | Acceptance and disposition each require separate evidence. |
+| 708 | [Case 5 in the Tacheng enforcement bulletin](https://www.xjtc.gov.cn/zfxxgk/zdlygk/sthj/jczf__zfxxgk/xxgkzl/tcdqhsjg/tcdqhzgszzjg1/sthjj/gksx13/jczf1/content_5611) reports enforcement and a penalty concerning a discharge outlet. | Check the outlet approval and the environmental impact assessment approval separately. |
+
 ## Evidence note
 
 Record the ID, original link, contributor, date and AI involvement. Include the hypothesis and control, databases, jurisdictions, dates, queries on both sides and missing materials. Give the decision ID, authority, date, stage, finality, link and pinpoint. Summarize the claim, facts, outcome, reasoning, benefit, factual fit and contrary evidence. Compare law at the relevant date with current law, including effective dates and unresolved branches. End with one question for a human reviewer. Omit identifying details, private facts and proprietary extracts.
