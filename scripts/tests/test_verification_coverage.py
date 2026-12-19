@@ -265,6 +265,92 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, r"Evidence exemptions differ"):
             verify_coverage.verify_evidence_record(bad_exempt, plan, expected_theorems)
 
+    def test_review_outputs_requires_its_runner_and_fixed_blob_purity(self) -> None:
+        source = "Tests/Semantics/ReviewOutputs.lean"
+        runner = "scripts/tests/test_review_outputs.py"
+        contract = self.root / source
+        contract.parent.mkdir(parents=True, exist_ok=True)
+        contract.write_text("example : True := True.intro\n", encoding="utf-8")
+        _git(self.root, "add", source)
+        _git(self.root, "commit", "-qm", "add contracts without a runner")
+
+        def plan():
+            return verify_coverage.classify_tree(verify_coverage.git_tree_snapshot("HEAD", self.root), self.root)
+
+        with self.assertRaisesRegex(RuntimeError, runner):
+            verify_coverage.assert_all_classified(plan())
+        (self.root / runner).write_text(
+            "import unittest\nclass Contracts(unittest.TestCase):\n"
+            "    def test_contracts(self): self.assertTrue(True)\n", encoding="utf-8",
+        )
+        _git(self.root, "add", runner)
+        _git(self.root, "commit", "-qm", "register contract regression")
+        good = plan()
+        verify_coverage.assert_all_classified(good)
+        self.assertIn(runner, good.exemptions[source]["alternative_check"])
+        verify_coverage.check_independent_purity(good, self.root)
+
+        other = "Tests/Semantics/Unregistered.lean"
+        (self.root / other).write_text("example : True := True.intro\n", encoding="utf-8")
+        _git(self.root, "add", other)
+        _git(self.root, "commit", "-qm", "unregistered sibling")
+        with self.assertRaisesRegex(RuntimeError, other):
+            verify_coverage.assert_all_classified(plan())
+        _git(self.root, "rm", "-q", other)
+        contract.write_text("example : True := by sorry\n", encoding="utf-8")
+        _git(self.root, "add", source)
+        _git(self.root, "commit", "-qm", "impure contract")
+        contract.write_text("example : True := True.intro\n", encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, source + ": contains sorry"):
+            verify_coverage.check_independent_purity(plan(), self.root)
+
+    def test_evidence_paths_do_not_hide_untracked_or_ignored_sources(self) -> None:
+        snapshot = verify_coverage.git_tree_snapshot("HEAD", self.root)
+        evidence = self.root / "audit.json"
+        evidence.write_text("{}", encoding="utf-8")
+        with verify_coverage.isolated_commit_workspace(snapshot, self.root, ignore_paths={evidence}) as work:
+            self.assertEqual(work, self.root)
+        exclude = self.root / ".git/info/exclude"
+        for rel in ("scripts/helper.py", "CnLaw/Helper.lean"):
+            with self.subTest(rel=rel):
+                source = self.root / rel
+                source.write_text("", encoding="utf-8")
+                exclude.write_text(f"/{rel}\n", encoding="utf-8")
+                try:
+                    with verify_coverage.isolated_commit_workspace(
+                        snapshot, self.root, ignore_paths={evidence}
+                    ) as work:
+                        self.assertFalse((work / rel).exists())
+                    exclude.write_text("", encoding="utf-8")
+                    with self.assertRaisesRegex(RuntimeError, rel):
+                        verify_coverage.assert_worktree_matches_commit_cleanly(
+                            snapshot.commit_sha, self.root, ignore_paths={source, evidence}
+                        )
+                finally:
+                    exclude.write_text("", encoding="utf-8")
+                    source.unlink()
+
+    def test_verify_reads_existing_evidence_before_writing_to_same_file(self) -> None:
+        from unittest.mock import patch
+
+        evidence = self.root / "audit.json"
+        inventory = {"modules": ["CnLawNormVerify.NationalTool"], "theorems": []}
+        args = ["--layer", "national", "--audit-independent", "--no-base", "--write-evidence", str(evidence)]
+        with (
+            patch.object(verify_coverage, "ROOT", self.root),
+            patch.object(verify_coverage, "_run_lake", return_value=json.dumps(inventory)),
+        ):
+            self.assertEqual(verify_coverage.main(args), 0)
+            both = [*args, "--verify-evidence", str(evidence)]
+            self.assertEqual(verify_coverage.main(both), 0)
+            record = json.loads(evidence.read_text(encoding="utf-8"))
+            record["commit_sha"] = "0" * 40
+            original = json.dumps(record)
+            evidence.write_text(original, encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "Stale evidence commit_sha"):
+                verify_coverage.main(both)
+        self.assertEqual(evidence.read_text(encoding="utf-8"), original)
+
     def test_evidence_rejects_removed_build_target(self) -> None:
         plan, expected_theorems, evidence = self._baseline_plan_and_evidence()
         mutated = copy.deepcopy(evidence)

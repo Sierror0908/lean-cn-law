@@ -48,4 +48,5 @@ CI 将 `scripts/tests` 的 unittest 发现结果按测试标识确定性分成�
 
 - `--audit-independent`（按 `--layer core|national|all` 分层）：在固定提交隔离目录中构建独立验证层全部模块（含 `Pairing` 与零定理工具模块），收集公开定理清单，并重新执行 `#print axioms` 白名单审计；配合 `--write-evidence` 写出结构化 JSON 证据。
 - 单独运行 `--verify-evidence <path>`：在固定提交隔离目录中重建独立层目标以核对预期定理清单，并校验已记录 JSON 的 `commit_sha`、`tree_oid`、模块 `blob_sha` / `path` / `layer`、计数、豁免与执行状态，**不会**重新执行 `#print axioms` 公理审计；如需同时重做公理审计，请联用 `--audit-independent`。
+- 同时读取和写入证据时，先核验原记录。即使两个路径指向同一文件，旧证据无效时也会停止并保留原文。工作区内未跟踪的普通 `.json` 证据文件可以留在原位。Git 忽略的 Lean 或 Python 源文件仍会触发隔离。
 - 显式 E2E 测试仅在同时传入 `--run-triggered`（配合 `--base`）或 `--run-all-explicit` 时执行，否则在证据中记为 `not_run`。

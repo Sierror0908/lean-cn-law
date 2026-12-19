@@ -58,6 +58,9 @@ DRAFT_REPLAY_PATHS: frozenset[str] = frozenset({
     "results/draft_schedule/Replay.lean",
 })
 
+REVIEW_OUTPUTS = "Tests/Semantics/ReviewOutputs.lean"
+REVIEW_OUTPUTS_TEST = "scripts/tests/test_review_outputs.py"
+
 DOCUMENTED_EXEMPTIONS: dict[str, dict[str, str]] = {
     "CnLawNormVerify/AxiomAudit.lean": {
         "scope": "Generated independent-verification-layer axiom audit manifest (#2064)",
@@ -68,6 +71,11 @@ DOCUMENTED_EXEMPTIONS: dict[str, dict[str, str]] = {
         "scope": "Compile-time Lean regression check for Civil Code Art. 541 creditor revocation deadline (#2660)",
         "reason": "Standalone test source outside lean_lib roots; compiled directly by CI regression unittest.",
         "alternative_check": "scripts/tests/test_creditor_revocation_deadline.py + fixed-blob purity scan",
+    },
+    REVIEW_OUTPUTS: {
+        "scope": "Compile-time regression contracts for public semantics outputs (#3093)",
+        "reason": "Standalone examples outside lean_lib roots; the regression builds imports and compiles this file.",
+        "alternative_check": f"{REVIEW_OUTPUTS_TEST} + fixed-blob purity scan",
     },
     "scripts/norm_verify_witnesses.lean": {
         "scope": "NormVerify witness template assembled into CnLaw/Generated/*/NormVerify.lean",
@@ -522,6 +530,8 @@ def assert_all_classified(
             "Static scan found 0 discoverable unittest TestCase methods "
             "(use --check-test-discovery to confirm):\n  " + "\n  ".join(plan.zero_case_tests)
         )
+    if REVIEW_OUTPUTS in plan.exemptions and REVIEW_OUTPUTS_TEST not in plan.default_unit_tests:
+        issues.append(f"{REVIEW_OUTPUTS} requires its regression runner {REVIEW_OUTPUTS_TEST}")
     missing_explicit = sorted(set(EXPLICIT_E2E_TESTS) - set(plan.explicit_e2e_tests))
     if missing_explicit:
         issues.append("Configured explicit E2E tests missing from tree:\n  " + "\n  ".join(missing_explicit))
@@ -582,7 +592,8 @@ def _worktree_dirtiness(
             if i < len(tokens):
                 i += 1
         if status == "??":
-            if (root / rel).resolve() in ignored:
+            path = root / rel
+            if path.suffix == ".json" and not path.is_symlink() and path.resolve() in ignored:
                 continue
             issues.append(f"{rel} (untracked file in working tree)")
         else:
@@ -599,33 +610,18 @@ def _worktree_dirtiness(
             rel = entry[2:].decode("utf-8", errors="replace")
             issues.append(f"{rel} (git index flag {tag!r})")
 
-    # Ignored untracked `.lean` files under library roots (or top-level) can still
-    # participate in a Lake build and shadow or pollute a reused working tree.
-    ignored_lean = subprocess.check_output(
-        [
-            "git",
-            "ls-files",
-            "--others",
-            "--ignored",
-            "--exclude-standard",
-            "-z",
-            "--",
-            "CnLaw",
-            "CnLawNational",
-            "CnLawNormVerify",
-            ":(top)*.lean",
-        ],
+    # Ignored sources can supply imports missing from the audited commit.
+    # Neither a Lean nor a Python input may double as an evidence exemption.
+    ignored_sources = subprocess.check_output(
+        ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "-z",
+         "--", "*.lean", "*.py"],
         cwd=root,
     )
-    for entry in ignored_lean.split(b"\x00"):
-        if not entry:
-            continue
-        rel = entry.decode("utf-8", errors="replace")
-        if not rel.endswith(".lean") or rel.startswith(".lake/"):
-            continue
-        if (root / rel).resolve() in ignored:
-            continue
-        issues.append(f"{rel} (ignored untracked Lean file in working tree)")
+    for entry in ignored_sources.split(b"\x00"):
+        if entry:
+            rel = os.fsdecode(entry)
+            kind = "Lean" if rel.endswith(".lean") else "Python"
+            issues.append(f"{rel} (ignored untracked {kind} file in working tree)")
     return issues
 
 
@@ -654,7 +650,7 @@ def isolated_commit_workspace(
 
     Reuses `root` only when `HEAD == snapshot.commit_sha` and the working tree has zero
     modifications, index-flagged entries (`--assume-unchanged` / `--skip-worktree`),
-    ignored `.lean` sources under library roots, or extraneous untracked files;
+    ignored Lean or Python sources, or extraneous untracked files;
     otherwise materializes a fresh checkout of `snapshot.commit_sha` via `git archive`
     with isolated build cache and import paths.
     """
@@ -838,6 +834,7 @@ def check_independent_purity(plan: CoveragePlan, root: Path = ROOT) -> None:
     for rel_path in (
         "results/norm_pilot/NormPilotCheck.lean",
         "tests/fixtures/review-proof/CnLaw/Fixture.lean",
+        REVIEW_OUTPUTS,
         "Tests/Semantics/CreditorRevocationDeadline.lean",
     ):
         if rel_path in plan.exemptions:
@@ -1546,6 +1543,14 @@ def main(argv: list[str] | None = None) -> int:
         rel_path for rel_path, decision in selection.items() if decision["should_run"]
     }
 
+    # Verify the input before replacing any output, even if both paths alias.
+    if args.verify_evidence:
+        loaded = json.loads(args.verify_evidence.read_text(encoding="utf-8"))
+        verify_evidence_record(
+            loaded, plan, expected_theorem_map, required_e2e=required_e2e, layer=args.layer
+        )
+        print(f"Verified coverage evidence record against {snapshot.commit_sha[:10]}: {args.verify_evidence}.")
+
     if args.write_evidence:
         evidence = build_evidence_record(
             plan,
@@ -1564,13 +1569,6 @@ def main(argv: list[str] | None = None) -> int:
             newline="\n",
         )
         print(f"Wrote verified coverage evidence record to {args.write_evidence}.")
-
-    if args.verify_evidence:
-        loaded = json.loads(args.verify_evidence.read_text(encoding="utf-8"))
-        verify_evidence_record(
-            loaded, plan, expected_theorem_map, required_e2e=required_e2e, layer=args.layer
-        )
-        print(f"Verified coverage evidence record against {snapshot.commit_sha[:10]}: {args.verify_evidence}.")
 
     return 0
 
