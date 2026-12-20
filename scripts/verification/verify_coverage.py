@@ -40,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from verify import (  # noqa: E402
+    PROPERTY_REPLAY_PATHS,
     lean_cmd,
     lean_file_path,
     strip_lean_comments_and_strings,
@@ -53,13 +54,28 @@ IMPORT_STMT_RE = re.compile(
     re.MULTILINE,
 )
 
-DRAFT_REPLAY_PATHS: frozenset[str] = frozenset({
-    "results/draft_labor/Replay.lean",
-    "results/draft_schedule/Replay.lean",
-})
+# Path spelling comes from the fixed Git tree. Recognise only the two
+# documented locations of moved files, never all files below tests/.
+DRAFT_REPLAY_LOCATIONS = (
+    ("results/draft_labor/Replay.lean", "tests/fixtures/draft-labor/Replay.lean"),
+    ("results/draft_schedule/Replay.lean", "tests/fixtures/draft-schedule/Replay.lean"),
+)
+DRAFT_REPLAY_PATHS = frozenset(path for pair in DRAFT_REPLAY_LOCATIONS for path in pair)
+PILOT_PATHS = ("results/norm_pilot/NormPilotCheck.lean", "tests/fixtures/norm-pilot/NormPilotCheck.lean")
+CREDITOR_PATHS = ("Tests/Semantics/CreditorRevocationDeadline.lean", "tests/semantics/CreditorRevocationDeadline.lean")
+REVIEW_OUTPUT_PATHS = ("Tests/Semantics/ReviewOutputs.lean", "tests/semantics/ReviewOutputs.lean")
+MIGRATED_PATHS = (*DRAFT_REPLAY_LOCATIONS, PILOT_PATHS, PROPERTY_REPLAY_PATHS, CREDITOR_PATHS, REVIEW_OUTPUT_PATHS)
 
-REVIEW_OUTPUTS = "Tests/Semantics/ReviewOutputs.lean"
-REVIEW_OUTPUTS_TEST = "scripts/tests/test_review_outputs.py"
+# One unittest can compile several independent files. Bind each file to
+# its actual runner without counting the shared suite as six test files.
+SEMANTIC_RUNNERS = {
+    **{path: "scripts/tests/test_creditor_revocation_deadline.py" for path in CREDITOR_PATHS},
+    **{path: "scripts/tests/test_review_outputs.py" for path in REVIEW_OUTPUT_PATHS},
+    **{
+        f"tests/semantics/{topic}Evidence.lean": "scripts/tests/test_evidence_boundaries.py"
+        for topic in ("Residents", "Fisheries", "Tourism", "FarmerBurden", "Relic", "Donation")
+    },
+}
 
 DOCUMENTED_EXEMPTIONS: dict[str, dict[str, str]] = {
     "CnLawNormVerify/AxiomAudit.lean": {
@@ -67,15 +83,13 @@ DOCUMENTED_EXEMPTIONS: dict[str, dict[str, str]] = {
         "reason": "Evidence manifest containing #print axioms commands; it is an audit artifact, not a library module.",
         "alternative_check": "scripts/verification/verify_norm_verify_audit.py (verify_all.py --stage norm-verify)",
     },
-    "Tests/Semantics/CreditorRevocationDeadline.lean": {
-        "scope": "Compile-time Lean regression check for Civil Code Art. 541 creditor revocation deadline (#2660)",
-        "reason": "Standalone test source outside lean_lib roots; compiled directly by CI regression unittest.",
-        "alternative_check": "scripts/tests/test_creditor_revocation_deadline.py + fixed-blob purity scan",
-    },
-    REVIEW_OUTPUTS: {
-        "scope": "Compile-time regression contracts for public semantics outputs (#3093)",
-        "reason": "Standalone examples outside lean_lib roots; the regression builds imports and compiles this file.",
-        "alternative_check": f"{REVIEW_OUTPUTS_TEST} + fixed-blob purity scan",
+    **{
+        path: {
+            "scope": f"Compile-time semantics regression for {Path(path).stem}",
+            "reason": "Standalone test outside lean_lib roots; its regression builds imports and compiles this file.",
+            "alternative_check": f"{runner} + fixed-blob purity scan",
+        }
+        for path, runner in SEMANTIC_RUNNERS.items()
     },
     "scripts/norm_verify_witnesses.lean": {
         "scope": "NormVerify witness template assembled into CnLaw/Generated/*/NormVerify.lean",
@@ -120,10 +134,13 @@ DOCUMENTED_EXEMPTIONS: dict[str, dict[str, str]] = {
         "reason": "Requires a separate public checkout and its matching evidence.",
         "alternative_check": "Set PROOF_PUBLIC_CHECKOUT and PROOF_PUBLIC_EVIDENCE, run python scripts/tests/review_proof_public_e2e.py",
     },
-    "results/norm_pilot/NormPilotCheck.lean": {
-        "scope": "Archived M3.3 pilot output rendered from results/norm_pilot/gemini_flash_pilot.jsonl",
-        "reason": "Frozen historical pilot artifact; norm_batch compilation is verified via Lean fixtures in verify.py.",
-        "alternative_check": "scripts/verification/verify.py (norm_batch fixture Lean compile) + purity scan",
+    **{
+        path: {
+            "scope": "Archived M3.3 pilot output rendered from results/norm_pilot/gemini_flash_pilot.jsonl",
+            "reason": "Historical pilot artifact; verify.py compiles norm_batch fixtures, not the archived output.",
+            "alternative_check": "scripts/verification/verify.py (norm_batch fixture Lean compile) + purity scan",
+        }
+        for path in PILOT_PATHS
     },
 }
 
@@ -444,7 +461,7 @@ def classify_tree(snapshot: TreeSnapshot, root: Path = ROOT) -> CoveragePlan:
             elif rel_path == "CnLawNational.lean" or rel_path.startswith("CnLawNational/"):
                 national_src[rel_path] = blob_sha
             elif (
-                rel_path == "Tests/Judgments/PropertyOvercharge.lean"
+                rel_path in PROPERTY_REPLAY_PATHS
                 or (rel_path.startswith("scripts/judgments/") and "/" not in rel_path[len("scripts/judgments/"):])
             ):
                 judgment_replays[rel_path] = blob_sha
@@ -530,8 +547,12 @@ def assert_all_classified(
             "Static scan found 0 discoverable unittest TestCase methods "
             "(use --check-test-discovery to confirm):\n  " + "\n  ".join(plan.zero_case_tests)
         )
-    if REVIEW_OUTPUTS in plan.exemptions and REVIEW_OUTPUTS_TEST not in plan.default_unit_tests:
-        issues.append(f"{REVIEW_OUTPUTS} requires its regression runner {REVIEW_OUTPUTS_TEST}")
+    for old, new in MIGRATED_PATHS:
+        if old in plan.snapshot.blobs and new in plan.snapshot.blobs:
+            issues.append(f"Duplicate migrated paths for one verification target: {old}, {new}")
+    for source, runner in SEMANTIC_RUNNERS.items():
+        if source in plan.exemptions and runner not in plan.default_unit_tests:
+            issues.append(f"{source} requires its regression runner {runner}")
     missing_explicit = sorted(set(EXPLICIT_E2E_TESTS) - set(plan.explicit_e2e_tests))
     if missing_explicit:
         issues.append("Configured explicit E2E tests missing from tree:\n  " + "\n  ".join(missing_explicit))
@@ -831,12 +852,7 @@ def check_independent_purity(plan: CoveragePlan, root: Path = ROOT) -> None:
         (rel_path, plan.independent_blobs[mod])
         for mod, rel_path in sorted(plan.independent_norm_verify.items(), key=lambda kv: kv[1])
     ]
-    for rel_path in (
-        "results/norm_pilot/NormPilotCheck.lean",
-        "tests/fixtures/review-proof/CnLaw/Fixture.lean",
-        REVIEW_OUTPUTS,
-        "Tests/Semantics/CreditorRevocationDeadline.lean",
-    ):
+    for rel_path in (*PILOT_PATHS, *SEMANTIC_RUNNERS, "tests/fixtures/review-proof/CnLaw/Fixture.lean"):
         if rel_path in plan.exemptions:
             entries.append((rel_path, plan.exemptions[rel_path]["blob_sha"]))
     sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")

@@ -213,6 +213,8 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         for rel, body in (
             ("CnLawNormVerify/AxiomAudit.lean", "-- generated manifest\n"),
             ("Tests/Semantics/CreditorRevocationDeadline.lean", "example : True := True.intro\n"),
+            ("scripts/tests/test_creditor_revocation_deadline.py",
+             (self.root / "scripts/tests/test_sample.py").read_text(encoding="utf-8")),
             ("docs/research/interpretation-impact/v1/Audit.lean", "example : True := True.intro\n"),
         ):
             p = self.root / rel
@@ -303,6 +305,93 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         contract.write_text("example : True := True.intro\n", encoding="utf-8")
         with self.assertRaisesRegex(RuntimeError, source + ": contains sorry"):
             verify_coverage.check_independent_purity(plan(), self.root)
+
+    def test_migrated_fixed_tree_requires_exact_paths_runners_and_pure_blobs(self) -> None:
+        from dataclasses import replace
+
+        moves = {
+            "results/draft_labor/Replay.lean": "tests/fixtures/draft-labor/Replay.lean",
+            "results/draft_schedule/Replay.lean": "tests/fixtures/draft-schedule/Replay.lean",
+            "results/norm_pilot/NormPilotCheck.lean": "tests/fixtures/norm-pilot/NormPilotCheck.lean",
+        }
+        for old, new in moves.items():
+            (self.root / new).parent.mkdir(parents=True, exist_ok=True)
+            _git(self.root, "mv", old, new)
+        replay = "tests/judgments/PropertyOvercharge.lean"
+        contracts = {
+            "tests/semantics/ReviewOutputs.lean": "scripts/tests/test_review_outputs.py",
+            "tests/semantics/CreditorRevocationDeadline.lean": "scripts/tests/test_creditor_revocation_deadline.py",
+            **{
+                f"tests/semantics/{name}Evidence.lean": "scripts/tests/test_evidence_boundaries.py"
+                for name in ("Donation", "FarmerBurden", "Fisheries", "Relic", "Residents", "Tourism")
+            },
+        }
+        for rel in (replay, *contracts):
+            (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / rel).write_text("example : True := True.intro\n", encoding="utf-8")
+        runners = sorted(set(contracts.values()))
+        for runner in runners:
+            shutil.copyfile(self.root / "scripts/tests/test_sample.py", self.root / runner)
+        _git(self.root, "add", replay, *contracts, *runners)
+        _git(self.root, "commit", "-qm", "move replays and add known regressions")
+
+        plan, expected, evidence = self._baseline_plan_and_evidence()
+        verify_coverage.verify_evidence_record(evidence, plan, expected)
+        self.assertIn(replay, plan.judgment_replays)
+        self.assertEqual(set(plan.draft_replays), {p for p in moves.values() if p.endswith("/Replay.lean")})
+        self.assertEqual(evidence["counts"]["judgment_replays"], 2)  # includes the baseline sample
+        self.assertEqual(evidence["counts"]["draft_replays"], 2)
+        self.assertEqual(evidence["counts"]["default_unit_tests"], 1 + len(runners))
+        verify_coverage.check_independent_purity(plan, self.root)
+
+        def classify(blobs):
+            return verify_coverage.classify_tree(replace(plan.snapshot, blobs=blobs), self.root)
+
+        for source, runner in contracts.items():
+            with self.subTest(source=source):
+                self.assertIn(runner, plan.exemptions[source]["alternative_check"])
+                blobs = dict(plan.snapshot.blobs)
+                del blobs[runner]
+                with self.assertRaisesRegex(RuntimeError, runner):
+                    verify_coverage.assert_all_classified(classify(blobs))
+
+        # Change only the fixed blob. Clean working files must not obscure it.
+        dirty = self.root / "impure.txt"
+        dirty.write_text("example : True := by sorry\n", encoding="utf-8")
+        impure = _git(self.root, "hash-object", "-w", dirty.name).strip()
+        pilot = moves["results/norm_pilot/NormPilotCheck.lean"]
+        for source in (*contracts, pilot):
+            with self.subTest(source=source), self.assertRaisesRegex(RuntimeError, source + ": contains sorry"):
+                verify_coverage.check_independent_purity(classify({**plan.snapshot.blobs, source: impure}), self.root)
+        for extra in ("tests/semantics/UnknownEvidence.lean", "tests/judgments/Other.lean",
+                      "tests/fixtures/other/Replay.lean", "Tests/Judgments/PropertyOvercharge.lean",
+                      "results/draft_labor/Replay.lean"):
+            with self.subTest(extra=extra), self.assertRaisesRegex(RuntimeError, extra):
+                verify_coverage.assert_all_classified(classify({**plan.snapshot.blobs, extra: impure}))
+
+    def test_registered_semantic_runners_invoke_lean_once_per_contract(self) -> None:
+        # Exercise the real suite bodies in either checkout layout. CI runs
+        # the same suites separately with Lake, here we inspect the commands.
+        from unittest.mock import patch
+
+        by_runner: dict[str, set[Path]] = {}
+        for source, runner in verify_coverage.SEMANTIC_RUNNERS.items():
+            if (ROOT / source).is_file():
+                by_runner.setdefault(runner, set()).add(ROOT / source)
+        self.assertTrue(by_runner)
+        for runner, contracts in by_runner.items():
+            with self.subTest(runner=runner):
+                suite = unittest.TestLoader().discover(str(ROOT / "scripts/tests"), pattern=Path(runner).name)
+                result = unittest.TestResult()
+                with patch.object(subprocess, "run") as run:
+                    suite.run(result)
+                self.assertTrue(result.wasSuccessful(), result.errors + result.failures)
+                self.assertFalse(result.skipped)
+                compiled = [
+                    Path(call.kwargs["cwd"]) / call.args[0][-1] for call in run.call_args_list
+                    if call.args[0][:3] == ["lake", "env", "lean"] and call.kwargs.get("check")
+                ]
+                self.assertCountEqual(compiled, contracts)
 
     def test_evidence_paths_do_not_hide_untracked_or_ignored_sources(self) -> None:
         snapshot = verify_coverage.git_tree_snapshot("HEAD", self.root)

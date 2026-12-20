@@ -41,6 +41,16 @@ class JudgmentReplayTests(unittest.TestCase):
             path.touch()
         self.assertEqual(verify.judgment_replays(), [replay])
 
+    def test_migrated_property_replay_is_executed_exactly_once(self):
+        rel = "tests/judgments/PropertyOvercharge.lean"
+        replay = self.root / rel
+        replay.parent.mkdir(parents=True)
+        replay.touch()
+        (replay.parent / "Unregistered.lean").touch()
+        with patch.object(verify, "run_cmd") as run:
+            verify.run_judgment_replays(verify.judgment_replays())
+        run.assert_called_once_with(verify.lean_cmd(f"lake env lean --run {rel}"), cwd=self.root)
+
     def test_replays_are_scanned_for_forbidden_proofs(self):
         (self.root / "CnLaw.lean").touch()
         (self.root / "Main.lean").touch()
