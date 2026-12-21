@@ -254,11 +254,19 @@ PROPERTY_REPLAY_PATHS = (
 
 def judgment_replays() -> list[pathlib.Path]:
     directory = ROOT / "scripts" / "judgments"
-    # WindowsPath compares aliases case-insensitively. Do not execute one
-    # file twice on Windows, or accept two distinct copies on Linux.
-    property_files = {ROOT / rel for rel in PROPERTY_REPLAY_PATHS if (ROOT / rel).is_file()}
+    # Path equality need not match the volume's case sensitivity.
+    property_files = [ROOT / rel for rel in PROPERTY_REPLAY_PATHS if (ROOT / rel).is_file()]
     if len(property_files) > 1:
-        raise RuntimeError("Duplicate PropertyOvercharge.lean replay paths")
+        current, legacy = property_files
+        if not current.samefile(legacy):
+            raise RuntimeError("Duplicate PropertyOvercharge.lean replay paths")
+        # A sibling fixture can determine the spelling of tests/ on disk.
+        # The replay directory itself distinguishes Judgments from judgments.
+        property_files = [
+            path for path in property_files if path.parent.name in os.listdir(path.parent.parent)
+        ]
+        if len(property_files) != 1:
+            raise RuntimeError("Ambiguous PropertyOvercharge.lean replay paths")
     candidates = [*directory.glob("*.lean"), *property_files]
     return sorted((p for p in candidates if p.is_file()), key=lambda p: p.name)
 
