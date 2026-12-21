@@ -25,6 +25,17 @@ def _git(root: Path, *args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=root, text=True)
 
 
+def _semantic_runner_contracts(root: Path) -> dict[str, list[Path]]:
+    # Match exact Git names before creating Paths. A case-insensitive
+    # filesystem may resolve both the old name and the new one.
+    tracked = verify_coverage.git_tree_snapshot("HEAD", root).blobs
+    by_runner: dict[str, list[Path]] = {}
+    for source, runner in verify_coverage.SEMANTIC_RUNNERS.items():
+        if source in tracked:
+            by_runner.setdefault(runner, []).append(root / source)
+    return by_runner
+
+
 def _copy_local_lean_import_closure(src_root: Path, dst_root: Path, entry_rel: str) -> list[str]:
     """Copy `entry_rel` and all transitively imported local `.lean` files from `src_root` to `dst_root`."""
     queue: list[str] = [Path(entry_rel).as_posix()]
@@ -347,6 +358,20 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         def classify(blobs):
             return verify_coverage.classify_tree(replace(plan.snapshot, blobs=blobs), self.root)
 
+        # Model a checkout where both spellings resolve to the one tracked
+        # file. The expected invocations must use only the recorded spelling.
+        from unittest.mock import patch
+
+        with patch.object(Path, "is_file", return_value=True):
+            actual = _semantic_runner_contracts(self.root)
+        self.assertCountEqual(
+            [(runner, path.relative_to(self.root).as_posix()) for runner, paths in actual.items() for path in paths],
+            [(runner, source) for source, runner in contracts.items()],
+        )
+        for old, new in (verify_coverage.CREDITOR_PATHS, verify_coverage.REVIEW_OUTPUT_PATHS):
+            with self.subTest(duplicate=old), self.assertRaisesRegex(RuntimeError, "Duplicate migrated paths"):
+                verify_coverage.assert_all_classified(classify({**plan.snapshot.blobs, old: plan.snapshot.blobs[new]}))
+
         for source, runner in contracts.items():
             with self.subTest(source=source):
                 self.assertIn(runner, plan.exemptions[source]["alternative_check"])
@@ -374,10 +399,7 @@ class VerificationCoverageClassificationTests(unittest.TestCase):
         # the same suites separately with Lake, here we inspect the commands.
         from unittest.mock import patch
 
-        by_runner: dict[str, set[Path]] = {}
-        for source, runner in verify_coverage.SEMANTIC_RUNNERS.items():
-            if (ROOT / source).is_file():
-                by_runner.setdefault(runner, set()).add(ROOT / source)
+        by_runner = _semantic_runner_contracts(ROOT)
         self.assertTrue(by_runner)
         for runner, contracts in by_runner.items():
             with self.subTest(runner=runner):
