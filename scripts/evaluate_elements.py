@@ -289,6 +289,7 @@ def load_reference(src: bytes, laws: dict) -> list:
                 raise ValueError(f"missing_source paragraph/{law_id}/{article}/{para}")
             paragraph, corpus_id, path = deep[key]
             check_reference_paragraph(row, paragraph, path, corpus_id=corpus_id)
+    source.check_sample(rows)
     return rows
 
 

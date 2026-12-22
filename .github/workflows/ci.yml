@@ -63,6 +63,7 @@ jobs:
       - name: Regenerate Lean skeleton, reports and bilingual docs without deployment bundles
         id: regenerate
         run: |
+          python3 scripts/onboard_national_source.py --check
           python3 scripts/verify_all.py --stage regenerate
 
           git add -- CnLaw/Generated reports results \
@@ -103,12 +104,14 @@ jobs:
         run: |
           printf '%s\0' \
             scripts/tests/test_site_build.py scripts/tests/test_repo_infra.py \
-            scripts/tests/test_human_readability.py scripts/tests/test_edition_links.py \
+            scripts/tests/test_repo_layout.py scripts/tests/test_human_readability.py \
+            scripts/tests/test_edition_links.py \
             scripts/tests/test_review_ledger.py scripts/tests/test_judicial_links.py \
             scripts/tests/test_ci_scope.py scripts/tests/test_legislation_coverage.py \
             scripts/tests/test_rsi_review_evidence.py scripts/tests/test_sync_contributors.py \
             scripts/tests/test_triage_and_rsi.py scripts/tests/test_contribution_brief.py \
             scripts/tests/test_triage_coalescing.py scripts/tests/test_publish_community_workflow.py \
+            scripts/tests/test_workflow_normverify_scale.py \
             | xargs -0 -n1 -P4 python3 -m unittest
 
       - name: Start corpus and offline Git regressions for core
@@ -220,24 +223,32 @@ jobs:
           NEEDS_BROWSER_TESTS: ${{ steps.changes.outputs.needs_browser_tests }}
         run: |
           python3 scripts/verification/run_ci_workers.py core <<'CHECKS'
-          proofs_dir=$PWD
           finish_pr() {
             local status=$?
             # Only this informational report can fail without blocking a merge.
             set +e
             report="$RUNNER_TEMP/law-binding-report.txt"
             python3 scripts/build_norm_verify.py --report --coverage-base "$base" | tee "$report"
-            report_status=$?
-            python3 scripts/build_norm_verify.py --check
+            report_status=${PIPESTATUS[0]}
+            python3 scripts/build_norm_verify.py --check --base "$base"
             generation_status=$?
-            # Discovery can run beside the proofs. The final Lake command
-            # requests two targets that the core axiom audit also builds.
-            # Wait for its writer before reusing that checkout at the same SHA.
+            # The gates and proofs use the same checkout. Join the required
+            # proofs before running the final standalone Lake command.
             if [[ -n "$proofs_pid" ]]; then
               wait "$proofs_pid" || status=$?
             fi
-            (cd "$proofs_dir" && lake build CnLaw.Generated.NormVerify CnLawNormVerify)
-            build_status=$?
+            affected_generated=$(python3 scripts/build_norm_verify.py --print-affected-generated "$base")
+            print_status=$?
+            if (( print_status != 0 )); then
+              build_status=$print_status
+            elif [[ -z "$affected_generated" || "$affected_generated" = "CnLaw.Generated.NormVerify" ]]; then
+              lake build CnLaw.Generated.NormVerify CnLawNormVerify
+              build_status=$?
+            else
+              read -r -a generated_targets <<< "$(printf '%s' "$affected_generated" | tr '\r\n' '  ')"
+              lake build CnLawNormVerify "${generated_targets[@]}"
+              build_status=$?
+            fi
             {
               echo '### 法源绑定及 Norm–Semantics 核验（非合并门禁）'
               echo "Discovery: $report_status; generated freshness: $generation_status; independent Lean build: $build_status"
@@ -281,11 +292,9 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             trap finish_pr EXIT
           fi
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$PR_GATE_DIR" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && -n "$CNLAW_CI_LAKE" ]]; then
             run_proofs &
             proofs_pid=$!
-            cd "$PR_GATE_DIR"
-            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           else
             run_proofs
           fi
@@ -324,6 +333,16 @@ jobs:
           bash scripts/verification/ci_checks.sh wait site "$SITE" || result=1
           bash scripts/verification/ci_checks.sh wait departments "$DEPARTMENTS" || result=1
           exit "$result"
+
+      - name: Sample changed semantics with direct downstream proofs
+        if: github.event_name == 'pull_request' && steps.changes.outputs.docs_only != 'true'
+        continue-on-error: true
+        run: |
+          timeout --kill-after=5s 90s python3 scripts/mutation_advisory.py --base HEAD^1 >> "$GITHUB_STEP_SUMMARY" || {
+            rc=$?
+            echo "变异抽样未完成（退出码 $rc，124 表示超时），请查阅步骤日志。" >> "$GITHUB_STEP_SUMMARY"
+            exit "$rc"
+          }
 
       - name: Warm Lake dependencies for isolated PR workers
         if: steps.changes.outputs.docs_only != 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.core-cache.outputs.cache-hit != 'true'

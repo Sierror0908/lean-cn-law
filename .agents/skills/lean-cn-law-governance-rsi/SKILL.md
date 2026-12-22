@@ -38,6 +38,15 @@ python scripts/sync_registry.py --check-semantics-imports
 gh api repos/lean-cn-law/lean-cn-law/codeowners/errors
 ```
 
+安排退修复审时，在已建好的本地 `build/` 目录保存同一轮取数，再离线分流：
+
+```sh
+python scripts/review_recheck.py --fetch > build/reviews.json
+python scripts/review_recheck.py --snapshot build/reviews.json > build/recheck.json
+```
+
+分母是取数时 GitHub 仍要求修改的 Ready PR。按原评审链接、审查提交和最新提交复核。仅有旧版退修（`stale_review`）先交审查者回看，不算作者静默。当前版本明确退修中，只有数学证明阻塞（`current_k_only`）的按[证明核对示例](../lean-cn-law-pr-review/tracks/lean.md)逐项判断，其他阻塞见 `current_other`。混合版本、缺证、未解决讨论或无法可靠解析时查 `needs_check` 的原因。分类和 CI 状态均不能替代审查，不据此自动批准或接管。
+
 逐项核对以下五类健康度信号（任何来源不可见时明确标为未知，不靠猜测补齐）：
 
 1. **队列对比与流动性**：开放 PR 超过百条时，为 `repo_rsi_digest.py` 调高 `--max-pr-file-fetches`（默认 40 会截断文件级热点与高影响审查采样）。对比 Ready 队列、重大决策队列（历史兼容标签 `needs-owner-decision`，实际由**全体 Maintainer 与负责人共同处理**）和法学复核队列的进出变化（`entered` / `both` / `left`），抽查具体 PR 的合入、关闭、转 Draft、改标签与最新回复，区分“状态移动”和“问题真正解决”。重点核查 Maintainer 权限是否充分用于审查和合并**其他社区贡献者的 Ready PR**（避免只审只推自己的 PR、把新人与外部贡献晾在队列里）。
@@ -47,9 +56,13 @@ gh api repos/lean-cn-law/lean-cn-law/codeowners/errors
    - NormVerify 逐条核验过渡白名单：[`scripts/verification/normverify_transition.json`](../../../scripts/verification/normverify_transition.json)（按 `semantics_paths` 限域，有效期至 `2026-12-28`）。
 4. **自动化工作流与跨仓库兼容巡检**：对照[维护者手册](../../../docs/maintainer-playbook.md)核查过期批准、合并冲突与停滞认领（按最新 40 位提交哈希查验，尊重 `Draft`），并巡检线上工作流状态——含 `ci.yml`（四分片回归耗时平衡、Lake 缓存命中与建议性诊断）、`sync-status.yml`、`contributors.yml`、`pages.yml`、`publish-community.yml`（官网自动发布）、`national-z3-replay.yml`（每周一全国数值边界独立重放）及 `triage-and-label.yml` 的已完成卡片自动归档；核查与组织兄弟仓库（`lean-cn-law.github.io`、`cn-law-files`、`LeanLawBench`）及外部锁定语料镜像（`lexifina/china-law`）的接口与许可边界，未经决策记录确认的外部语料依赖不得静默并入主干。
 5. **决策日志覆盖度与文档可读性巡检**：回查近期已合入的关键架构、内核、CI、法学复核、前端体验与协作 PR 及 Discussions，识别由各位 Maintainer 或负责人确立却尚未沉淀进 `docs/decisions.md` 的重要决策，顺手清理冗余或已被取代的旧条目；同步检查是否出现面向人类与法学界的新增内部黑话或过期文案（对照[`lean-cn-law-clear-writing`](../lean-cn-law-clear-writing/SKILL.md)）。
+- **高影响合入复盘**。复盘高影响自合时，可用 `python scripts/audit_high_impact_merges.py 2990 3013 2744` 按编号只读查询上游。脚本沿用 RSI 的路径与审查规则，逐行输出 JSON。合入前无公开 Review 时标记 `NO_PREMERGE_REVIEW`，有记录但无法确认当前提交的独立高影响审查时标记 `CHECK_EVIDENCE`。文件与审查各取至多 100 条，截断影响判断、合入同秒或事后编辑等情况标记 `INCOMPLETE`。按链接人工复核，包括改名路径、历史提交与明示豁免。普通评论及事后补审不计作合入前 Review，`EVIDENCE_FOUND` 仅表示匹配到证据，不代表允许自合。
 - **按需诊断工具**：`python scripts/preview_merge.py <branch-a> <branch-b>`（并行 PR 合并冲突预演）、`python scripts/review_impact.py snapshot --lean` + `diff`（评估 Lean 改动影响哪些复核题）、`python scripts/semantic_mutation_check.py --check`（语义证明变异测试基准健康度）。
 
 ## 二、选择瓶颈、结构性修复与复测
+
+- 先核对当前提交上的退修原文、作者回复和必需检查。摘要的 `checks_detail=OTHER` 包括运行中和证据不全的情况，不能据此认定失败。冲突状态本身无法说明冲突从何时开始。草稿只按现行规则提醒，不据此代修或转 Ready。
+- 同一类证明缺口反复出现时，先保留最小反例和应通过的对照，试跑本地检查并记录误报、漏报和耗时。调整共享规则前列出受影响的开放 PR 和过渡办法。新增强制检查须另行共决，不将试验结果批量转为退修要求。
 
 1. **复测上轮改进**：先复跑上轮同一用例并抽查一件新样本，根据实际结果保留、修正或撤回；未到观察期则标明待复测。单条标题或 PR 数量只能提示排查方向，须以具体样本核实。
 2. **选定本轮唯一高杠杆瓶颈**：按对路线图的影响、重复出现次数与能解除的阻塞选定一个问题，用来源链接说明谁遇到什么困难；约定一个可观察指标及其分母，并配一个不能变差的对照项（例如“有实质异议的评论中能追到明确处置依据的比例”，同时核查不得把未裁断意见误记成已采纳）。

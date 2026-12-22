@@ -109,7 +109,7 @@ python scripts/review_points.py scripts/tests/fixtures/review_points/points.json
 
 - **自动分流状态**：已在台账中确认、有正式处置、登记了独立法学复核或已获维护者采纳的条目，会自动归入 **「社区已复核」**；已有公开认领的待核项单列在 **「有人认领」**，不再进入默认自动出题队列。再次访问时，新发现、需要重审（`reopened`）及高优先级条目会排在前面；在线访问期间若检测到站点清单更新，页面顶部会提示刷新。
 - **证明范围勘误**：原筛查或索引概括超过定理范围时，在 [proof-scope.jsonl](proof-scope.jsonl) 用候选编号和原定理全名定位，写明同文件内支持更正的定理（`proof`）、复核问题与准确摘要。在专题 PR 中运行 `python scripts/review_ledger.py` 与 `python scripts/verify_all.py --base "<base-ref>"` 核验（勿在专题 PR 中提交全局热点 `results/unified_defects_ledger.json` 或 `site/assets/defects_ledger.json`，合并后由 `sync-status.yml` 自动重算并同步站点展示；本地预览可另行试跑 `build_defect_ledger.py` 与 `build_site.py` 后丢弃热点改动）。原扫描材料与公开复核状态保留，另按下列流程处理法律意见。
-- **全国语义体检事件**：认领、意见、异议、模型修订与复核处置统一按 [维护手册](../maintainer-playbook.md) 登记在 `results/national_300_semantic_audit/review_events.jsonl`。
+- **全国语义体检事件**：认领、意见、异议、模型修订与复核处置统一按 [维护手册](../maintainer-playbook.md) 登记在 `results/national_300_semantic_audit/review_events.jsonl`。登记处置时请注明复核人、理由和来源评论。离线校验只核对字段与链接格式，署名和处置依据由维护者对照原评论核实。
 - **对照样本与专题复核事件**：可在 `docs/review/links/` 下新增按日期命名的 JSONL 分片（按文件名和行号顺序追加，使用完整记录 ID 及仓库内公开相对路径），支持以下事件类型：
   - `work`（专题工作）、`opinion`（社区意见）、`self`（作者自查）；
   - `independent`（独立法学复核者的公开判断）、`adopted`（维护者在独立复核后明确采纳）、`reopened`（出现新证据需要重审）——这三类必须写明 `reviewer`、`reason`（含法源、版本、条件与理由）及 `edition`（语料镜像完整提交号），合入前由维护者核实身份、独立性、依据与范围；语料换版后需重新确认，不得静默沿用。
@@ -213,6 +213,25 @@ python scripts/review_desk.py --artifact ../artifact "$BEFORE" "$AFTER" "../work
 打开 `../desk/pilot.html` 或 `../desk/en/pilot.html`。程序用当前公开题库和两端快照复算清单，逐题核对完整原包和顺序。缺包、混入邻题、重复、陈旧或无可用题时停止，不能据此判定没有影响。页面展示变化字段、新增证明或依赖路径。覆盖提醒与排除项请结合原清单查看。内容核对不认证快照来源。
 
 换包或反向比较时重新生成页面。同一语料版的旧记录可在「导入记录」查看。材料标识和整份清单摘要都相同才可续写，其他记录仅供回查；换语料版时请保留原页与原文件。重新核对前不会沿用浏览器的完成标记。需离开时用「导出我的记录」保存草稿。
+
+#### 从增量工作台导入个人复核记录
+
+收到「导出我的记录」保存的 JSON 文件后，先核实意见已公开，并检查理由中没有隐私信息。把文件另存为 `../legal-review.json`，将 `REVIEWER` 设为复核者署名，`SOURCE` 设为公开意见的仓库相对路径。按生成工作台时的方式选用下面一条命令，预览社区意见的 JSONL 记录。
+
+```sh
+# 本地快照与原题包
+python scripts/review_ledger.py --ingest-notes ../legal-review.json --kind opinion \
+  --reviewer "$REVIEWER" --source "$SOURCE" --follow-up ../before.json ../after.json ../follow-up
+
+# 自动交接的完整公开产物、可信事件的前后完整 SHA 与原收件包
+python scripts/review_ledger.py --ingest-notes ../legal-review.json --kind opinion \
+  --reviewer "$REVIEWER" --source "$SOURCE" --artifact ../artifact \
+  --follow-up "$BEFORE" "$AFTER" "../work/$BEFORE-$AFTER/bundle"
+```
+
+命令会重新核对清单和题包，只接收本批次内与当前材料一致的记录。已完成的判断除「材料不足」外须填写公开依据。若还需核对证明版本，追加 `--proof-evidence` 和对应的证明证据文件路径。默认仅输出预览，核对后可用 `--out` 指定登记文件。独立法学复核仍须按上文要求核实身份和依据。
+
+#### 回收整批待核结果
 
 整批保存后可「导出整批待核结果」。每条需写理由，除「材料不足」外还要逐行填写公开依据。下载的 `results.jsonl` 只含原交换协议五个字段。以下命令按原包回收为**未完成的备料**，不会产生正式意见。它不校验路径版本，请保留配对的清单与快照，不要将同键结果跨批复用。导出前按以下工具名和最长判断标签保守预留单题及整批容量。更长的工具名可能需要进一步缩短输入。不要在依据中写入私人信息。
 

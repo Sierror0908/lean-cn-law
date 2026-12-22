@@ -221,34 +221,29 @@ class RepoInfraTests(unittest.TestCase):
             pattern = line.split()[0]
             self.assertNotEqual(pattern, "*", "Global '*' wildcard in CODEOWNERS causes review-email floods")
         patterns = {line.split()[0]: line.split()[1:] for line in lines}
-        for dept_dir in (
-            "/CnLaw/Semantics/Constitutional/",
-            "/CnLaw/Semantics/CivilCommercial/",
-            "/CnLaw/Semantics/Administrative/",
-            "/CnLaw/Semantics/Economic/",
-            "/CnLaw/Semantics/Social/",
-            "/CnLaw/Semantics/Ecology/",
-            "/CnLaw/Semantics/Criminal/",
-            "/CnLaw/Semantics/Procedural/",
-        ):
-            self.assertIn(dept_dir, patterns, f"Missing department CODEOWNERS route: {dept_dir}")
-            self.assertNotIn("@YinkaiYu", patterns[dept_dir], f"Owner should not be auto-pinged on {dept_dir}")
-        owner_paths = {pat for pat, owners in patterns.items() if "@YinkaiYu" in owners}
-        allowed_owner_paths = {
+        self.assertEqual(patterns.get("/CnLaw/Kernel/"), ["@lean-cn-law/kernel-and-ci"])
+        self.assertEqual(patterns.get("/scripts/"), ["@lean-cn-law/kernel-and-ci"])
+        self.assertEqual(patterns.get("/.github/workflows/"), ["@lean-cn-law/kernel-and-ci"])
+        self.assertEqual(patterns.get("/.github/actions/"), ["@lean-cn-law/kernel-and-ci"])
+        self.assertEqual(patterns.get("/site/"), ["@lean-cn-law/site-and-docs"])
+        for route in (
             "/AGENTS.md",
+            "/ARCHITECTURE.md",
             "/GOVERNANCE.md",
             "/LICENSE",
             "/docs/decisions.md",
             "/docs/ROADMAP.md",
             "/docs/en/ROADMAP.md",
             "/.github/",
-            "/.github/workflows/",
-            "/.github/actions/",
-        }
-        self.assertTrue(
-            owner_paths.issubset(allowed_owner_paths),
-            f"@YinkaiYu unexpectedly routed on non-constitutional paths: {owner_paths - allowed_owner_paths}",
-        )
+        ):
+            self.assertEqual(patterns.get(route), ["@lean-cn-law/governance"], route)
+        for pattern in patterns:
+            self.assertFalse(
+                pattern.startswith("/CnLaw/Semantics/"),
+                f"Department semantics must stay out of CODEOWNERS: {pattern}",
+            )
+        self.assertNotIn("/docs/mapping/", patterns)
+        self.assertNotIn("/docs/en/mapping/", patterns)
 
     def test_status_sync_keeps_generated_commit_on_its_input_revision(self) -> None:
         workflow = (ROOT / ".github/workflows/sync-status.yml").read_text(encoding="utf-8")

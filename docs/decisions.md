@@ -5,6 +5,45 @@
 
 ---
 
+## 2026-12-21 · 禁止「自开自认同」：共决与决策记录须有独立第三方附议
+
+- **主导/共识**：仓库负责人提案（[PR #3545](https://github.com/lean-cn-law/lean-cn-law/pull/3545)），由未参与提案与编写的独立第三方审查者在 PR 上签认后作为共决生效
+- **决定**：
+  1. **在 `AGENTS.md` 第四条第 5 项写入红线**：涉及治理约定、项目方向、公开结论或兼容性承诺的取舍，不得由同一账号（含其授权 Agent）既提出提案又自行认定「已采纳」或「已达成共识」；须在 Issue、Discussion 或对应 PR 上取得未参与提案与编写的独立第三方（其他维护者、负责人或社区审查者）的明确附议并留痕，方可视为共决并写入 `docs/decisions.md` 或据此修改治理文件。
+  2. **未获第三方附议不得落账**：未获独立第三方附议的提案只能停留在讨论阶段，不得以「已采纳」名义落账、修改治理文件或据以合入；审查者核对共决记录与「已采纳」声明时须确认附议记录可追溯。
+- **理由 / 适用范围**：避免提案方自行认定共识，使共决记录与治理约定具备可核验的独立第三方背书，并堵住同一账号自提自决的路径。适用于 `docs/decisions.md` 各条目与治理文件中的「已采纳 / 已共决」声明；不改变合入前独立审查与平台必需检查。
+- **出处**：[`AGENTS.md`](../AGENTS.md)
+
+## 2026-12-19 · 根目录 `ARCHITECTURE.md` 目录契约、CI 布局适应度门禁与分期清债棘轮
+
+- **主导/共识**：仓库架构治理提案 [Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)（衔接 `@crazywoola` 全仓目录审计与测试分片修复）
+- **决定**：
+  1. **确立顶层命名铁律与正交产物分工**：根目录仅 `lakefile.toml` 声明的 3 个 Lake Lean 库（`CnLaw/`、`CnLawNational/`、`CnLawNormVerify/`）使用 PascalCase，其余全部非库顶层目录（含统一后的小写 `tests/`）一律全小写；全仓严禁大小写折叠冲突。终局撤除顶层 `reports/`，数据、产物与文档正交收敛为 `corpus/`（不可变原文）、`data/`（手工结构化输入）、`results/`（纯机器 JSON/JSONL/CSV 与 `SCHEMA.md`）、`docs/`（一切人类可读 Markdown，按 `runbooks/`、`tooling/`、`review/`、`reports/`、`mapping/`、`topics/`、`research/`、`en/` 分子目录）与 `site/`（双语静态门户）。
+  2. **新增根目录 `ARCHITECTURE.md`（中文单语，< 180 行）与零重复分工**：作为目录契约、跨层导入边界与架构不变量的唯一权威地图，纳入 `.github/CODEOWNERS`（`@lean-cn-law/governance`）、`scripts/verification/ci_scope.py` 文档白名单与高影响基建审查范围；同步精简 `docs/{,en/}developer-guide.md` 中已漂移的目录树指向它，并将 `.github/national-z3-replay.md` 迁至 `docs/runbooks/national-z3-replay.md`、4 份 `scripts/*.md` 迁至 `docs/{review,tooling}/`。
+  3. **上线 CI 布局适应度门禁与只减不增单向棘轮**：新增 `scripts/verification/repo_layout.py`、`scripts/verification/repo_layout_ratchet.json` 与 `scripts/tests/test_repo_layout.py`（同时接入全量回归与 `docs_only` 快速通道），零例外拦截大小写冲突、未声明顶层条目、`.github/` 非平台文件、`scripts/` 散落 Markdown 及 `ARCHITECTURE.md` 漏列顶层目录；以路径级单向棘轮冻结 `reports/` 禁新增、`results/` 越界后缀、`data/` 生成快照、`docs/` 历史 `.lean`、`docs/{,en/}` 根目录扁平 Markdown，以及正式生产脚本读取测试样本目录（`scripts/tests/` 或 `tests/`），并相对目标分支 `HEAD^1` 的棘轮做子集比较（L11），同一 PR 新增白名单条目即失败，后续拆为独立小 PR 逐批清零。
+- **理由 / 适用范围**：在多 Agent 高并发 PR 节奏下仅靠静态说明文档无法阻止目录漂移与跨平台冲突，必须将目录契约编译为确定性 CI 适应度检查，同时以单向棘轮保护 50+ 个在途 PR 与自动同步工作流不被一次性重构打断。适用于全仓目录结构、`ARCHITECTURE.md`、`scripts/verification/repo_layout.py`、`.github/workflows/ci.yml`、`.github/CODEOWNERS` 与 `.agents/skills/`。
+- **出处**：[Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)
+
+## 2026-12-19 · 治理架构升级第二批：GitHub Teams 分工与 CODEOWNERS 精简
+
+- **主导/共识**：治理架构升级提案 [Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 经社区讨论对齐（含 Teams 名单细化）后进入第二批落地
+- **决定**：
+  1. **建立 16 个 GitHub Teams 承接分工**：`governance`、`maintainers`、`triage-reviewers`、`kernel-and-ci`、`site-and-docs`、`engineering`、`community-ops`、`legal-review` 与 8 个 `dept-*` 部门团队；`.github/CODEOWNERS` 只引用具备仓库 write 权限的守门组（`kernel-and-ci`、`governance`、`site-and-docs`）。
+  2. **精简 `.github/CODEOWNERS` 为 Teams 路由**：核心 Lean 内核、校验脚本、工作流与 actions 路由 `@lean-cn-law/kernel-and-ci`；宪法与治理文件、`.github/` 与 `.agents/skills/` 路由 `@lean-cn-law/governance`；双语官网页路由 `@lean-cn-law/site-and-docs`（两张微信群二维码另保留社区负责人）。不再为八大法律部门语义子树、生成骨架、示例、findings、语料、`/docs/` 与 `docs/mapping/` 设置个人 Owner，日常路径改由自动打标与开放审查池承接；继续禁止全局 `*` 通配符。
+- **理由 / 适用范围**：减少 CODEOWNERS 对具体个人的依赖与分配不均，高影响路径由可轮换的团队按负载均衡指派。`scripts/tests/test_triage_and_rsi.py` 与 `scripts/tests/test_repo_infra.py` 锁定新路由表，`docs/{,en/}maintainer-playbook.md` 同步更新；规则集拆分与 `require_code_owner_review` 等门禁在第二批后续 PR 另行落地。
+- **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)
+
+## 2026-12-18 · 四类零冲突分片目录、全量条文四层覆盖矩阵、跨来源复核定性联动与在途 PR 有界过渡保护
+
+- **主导/共识**：社区维护者与并行工程架构共识（针对百余在途 PR 合并热点、全国 300 部法律逐条机器核验扩展与法学复核入账瓶颈的系统治理；按职责分由三个文件零重叠、可独立合入的并行 PR 协同落地）
+- **决定**：
+  1. **确立四类零冲突分片目录并隔离全局生成热点**：将全国法律逐条原文—规则机器核验（NormVerify）登记、逐条官方语料全文、深度语义建模覆盖登记与新增疑似缺陷线索统一收归按单部法律或专题隔离的四类分片目录——`scripts/norm_verify_registrations/*.json`、`corpus/national/<law_id>/source.json`、`data/semantic_coverage/*.json` 与 `data/defect_findings/*.json`；专题 PR 无需也不得手改 `CnLaw/Generated/NormVerify.lean`、`results/unified_defects_ledger.json` 等全局汇总文件（统一由合入后同步流水线自动重算），并由内核与核验工具姊妹 PR 在 `verify.py` 中对 `CnLawNormVerify` 及各法律独立生成的 `NormVerify.lean` 公开定理执行全量标准公理白名单审计。
+  2. **全国 300 部法律 23,258 条现行条文四层覆盖矩阵**（由疑似缺陷分片与法学复核联动 [PR #2731](https://github.com/lean-cn-law/lean-cn-law/pull/2731) 交付）：以 `scripts/article_coverage_matrix.py` 统一盘点每一条现行有效条文在“官方全文入库校验、深度语义建模与规则密度分层、逐条原文—规则机器核验、疑似缺陷证明与人工复核”四个正交维度的真实进展，严格锚定主干已合入证据，拒绝薄壳占位冲量。
+  3. **跨全部发现来源的分片法学复核定性联动**（由疑似缺陷分片与法学复核联动 [PR #2731](https://github.com/lean-cn-law/lean-cn-law/pull/2731) 交付）：打通 `docs/review/links/*.jsonl`（配合零代码网页导出与 `scripts/review_ledger.py --ingest-notes`）向 `scripts/build_review.py` 与 `scripts/build_defect_ledger.py` 的统一处置通道；凡经独立人工法学复核并采纳定性的条目，在具备纯内核形式化证明时跨全部发现来源（含 `data/defect_findings/*.json` 分片）自动晋升为已人工复核确认状态（按立法技术瑕疵、待补解释空白与立法有意留白三类定性分别记账，绝不将有意留白或解释空白混同为立法技术瑕疵），确认为模型前提偏差或误报的条目自动结案退场并单独计入已排除误报统计。
+  4. **新接入全文法律对在途开放 PR 的有界过渡保护**：以 `scripts/verification/complete_text_transition.json` 为单一事实源，对首批新接入完整条文对照的 13 部非宪法法律，为快照时队列中已开出的 22 个在途社区 PR（15 个待审 Ready PR 与 7 个草稿 PR，其中公司减资回购建模 PR #2573 与核验接入 PR #2616 已率先合入主干；严格按 `semantics_paths` 冻结语义文件范围并排除负控 PR #1856、#2074、#2348 及基础设施自改 PR）设立截至 `2026-12-28` 的有界过渡保护窗口，同步登记入 `scripts/repo_rsi_digest.py` 的 7 天到期预警清单，到期自动恢复全量严格门禁并按期清退，确保社区在途贡献变基零误伤。
+- **理由 / 适用范围**：彻底消除多贡献者与多智能体高并发协作下的单文件合并冲突与法学复核入账卡点，在零妥协守护公理审计与条文忠实性的同时保护在途社区贡献。适用于 `CnLawNormVerify/`、`scripts/`、`corpus/national/`、`data/defect_findings/`、`docs/review/links/` 及 CI 核验流水线。
+- **出处**：[Issue #2034](https://github.com/lean-cn-law/lean-cn-law/issues/2034)、[Issue #2634](https://github.com/lean-cn-law/lean-cn-law/issues/2634)、[Discussion #2048](https://github.com/lean-cn-law/lean-cn-law/discussions/2048)、[Discussion #2345](https://github.com/lean-cn-law/lean-cn-law/discussions/2345)、[PR #2731](https://github.com/lean-cn-law/lean-cn-law/pull/2731)
+
 ## 2026-12-17 · 跨学科社区最宽松平等署名原则（恢复 Issue / Discussion / 评论全渠道纳入贡献者墙）
 
 - **主导/共识**：`@YinkaiYu` 明确长期治理原则（回退 [PR #2358](https://github.com/lean-cn-law/lean-cn-law/pull/2358) 对贡献者墙采集范围的收窄并向 `@maix00` 同步说明）
@@ -31,8 +70,8 @@
 
 - **主导/共识**：跨模型架构评审与维护共识（Gemini 4 Neon × GPT-6.3 Astra，取代 2026-12-11 固定三轨审查条款）
 - **决定**：
-  1. **渐进式按需 PR 审查**：废除固定三轨全量核查，升级为 **`Core（Intent / System / Safety）+ 5 个正交按需专项（S 法律语义 / K Lean 内核 / E 工程数据与 CI / W 对外出版与双语 / G 治理与 Agent 协作）+ 独立 High-Impact 附加治理 + 可选 Micro-RSI`**。审查入口（`.agents/skills/lean-cn-law-pr-review/SKILL.md`）保持短小，**只打开本次 diff 实际命中的专项清单**，避免无关长文稀释 Agent 注意力；`Intent` 须核验可证伪验收条件，`System` 强制核查“仓内耦合模块及文档/Skill 同步、关联 Issue/PR/Discussion/Project 社区对象联动、多仓库兼容适配”三层对齐，证据不足时使用 `UNVERIFIED`（阻止收敛且不可被他人 PASS 覆盖）。
-  2. **机器解析协议同步升级（兼容历史三轨）**：同步升级 `scripts/repo_rsi_digest.py` 以严格解析 `Independent PR Audit`（`Scope` 严格匹配、`High-Impact` 外层联动 `is_high_impact_infra_path()` 并在文件抓取截断时保留 `High-impact audit unknown` 状态），同时向后兼容历史三轨评论（`Independent 3-Track Audit`）并修复历史格式中额外可见阻塞行被误判收敛的缺陷；移除 `.github/PULL_REQUEST_TEMPLATE.md` 中作者代填的审查结论占位块。
+  1. **渐进式按需 PR 审查（2026-12-19 升级为直观中文标签）**：废除固定三轨全量核查，升级为**核心三项（意图对齐 / 全系统对齐 / 安全底线）+ 5 个正交按需专项（法律语义 / Lean 内核 / 工程与自动化 / 文档与站点 / 治理与协作）+ 独立「高影响基建」附加治理 + 可选「流程改进建议」**。审查入口（`.agents/skills/lean-cn-law-pr-review/SKILL.md`）保持短小，**只打开本次 diff 实际命中的专项清单**，避免无关长文稀释 Agent 注意力；`意图对齐` 须核验可证伪验收条件，`全系统对齐` 强制核查“仓内耦合模块及文档/Skill 同步、关联 Issue/PR/Discussion/Project 社区对象联动、多仓库兼容适配”三层对齐，证据不足时标 `未核实`（阻止收敛且不可被他人通过结论覆盖）。为落实读者意识、消除公开 PR 评论中外部读者看不懂的 `S/K/E/W/G` 单字母代号，2026-12-19 将新发审查评论标准模板统一改为纯中文标签，同时保持解析器向后兼容既有英文/单字母历史评论。
+  2. **机器解析协议同步升级（兼容历史格式）**：同步升级 `scripts/repo_rsi_digest.py` 以严格解析规范中文标签及既有英文/单字母格式的独立 PR 审查评论（`审查范围`/`Scope` 严格匹配、`高影响基建`/`High-Impact` 外层联动 `is_high_impact_infra_path()` 并在文件抓取截断时保留 `High-impact audit unknown` 状态），同时向后兼容历史三轨评论（`Independent 3-Track Audit`）并修复历史格式中额外可见阻塞行被误判收敛的缺陷；移除 `.github/PULL_REQUEST_TEMPLATE.md` 中作者代填的审查结论占位块。
   3. **文档与 Skills 四层零重复分工（SSOT）与读者意识**：`AGENTS.md`/`GOVERNANCE.md` 只承载恒久准则（含第四条第 4 项“读者意识与上下文工程”）与紧凑任务路由表；代码/测试承载可执行门禁；`docs/` 承载架构参考与人类概览（精简双语 `maintainer-playbook.md` 第二节，不再与 Skill 重复抄写审查清单）；`.agents/skills/` 承载 Agent 执行流程并按需拆分子文档（`contributor-feedback-loop.md` 集中维护正反馈细则，其他技能仅留单行触发指针），同时新增 `lean-cn-law-clear-writing` 技能统一规范面向首次人类读者、GitHub 协作文本、人机对话与首次进仓 Agent 的高可读性写作。
 - **理由 / 适用范围**：适应高并发、细分工仓库现状，防止“改文档被迫审法条、改协议漏改解析器”的系统割裂，并严格控制 Agent 上下文负载。适用于 `.agents/skills/`、`scripts/repo_rsi_digest.py`、`.github/PULL_REQUEST_TEMPLATE.md`、`AGENTS.md`、`GOVERNANCE.md` 与 `docs/{,en/}maintainer-playbook.md`。
 

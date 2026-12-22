@@ -67,6 +67,10 @@ def lean_cmd(inner: str) -> list[str]:
             "-lc",
             f'export PATH="$HOME/.elan/bin:$PATH"; cd "{wsl_root}" && {inner}',
         ]
+    if os.environ.get("CNLAW_CI_LAKE"):
+        # CI has selected the pinned toolchain and a private Lake launcher.
+        # A login shell would replace the worker's PATH and bypass the lock.
+        return ["bash", "-c", inner]
     return ["bash", "-lc", f'export PATH="$HOME/.elan/bin:$PATH"; {inner}']
 
 
@@ -658,11 +662,12 @@ def main(argv: list[str] | None = None) -> int:
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
     from draft_replay import render as render_draft, replay as replay_draft
 
-    for directory in ("draft_labor", "draft_schedule"):
+    for directory, fixture in (("draft_labor", "draft-labor"), ("draft_schedule", "draft-schedule")):
         evidence = ROOT / "results" / directory
+        replay_path = ROOT / "tests" / "fixtures" / fixture / "Replay.lean"
         source, names = render_draft(json.loads((evidence / "result.json").read_bytes()))
-        if not names or source.encode() != (evidence / "Replay.lean").read_bytes():
-            raise RuntimeError(f"Missing or stale draft replay in {directory}")
+        if not names or source.encode() != replay_path.read_bytes():
+            raise RuntimeError(f"Missing or stale draft replay in tests/fixtures/{fixture}/Replay.lean")
         replay_draft(source, names)
         print(f"Verified {len(names)} draft arithmetic claims in {directory}.")
     replays = judgment_replays()

@@ -1088,16 +1088,21 @@ class IncrementalConformanceSelectionTests(unittest.TestCase):
 
         check = check_semantics_conformance
         self._write("CnLaw/Semantics/Example.lean", "")
+        self._write("scripts/norm_verify_registrations.json", '{"sources": [], "groups": []}\n')
         drivers = []
 
         def capture(cmd, **kwargs):
             if cmd[:3] == ["lake", "env", "lean"]:
                 drivers.append(Path(cmd[3]).read_text(encoding="utf-8"))
-            return subprocess.CompletedProcess(cmd, 0)
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
 
         with (
             patch.object(check, "ROOT", self.root),
-            patch.object(check, "structural_snapshot_inputs", return_value=(["CnLawNational.Sample"], "[]", "[]")),
+            patch.object(
+                check,
+                "structural_snapshot_driver_inputs",
+                return_value=(["CnLawNational.Sample"], "[]", "", "[]"),
+            ),
             patch.object(check, "edition_reverse_dependents", return_value=set()) as dependents,
             patch.object(check, "edition_owner_candidates", return_value=set()),
             patch.object(check, "organization_owner_candidates", return_value=set()),
