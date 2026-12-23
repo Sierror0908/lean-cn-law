@@ -59,14 +59,35 @@ reasonable-period check under Civil Code Art. 621(2)–(3) (aligned with `#2381`
         else if noticeDay.toOrdinal ≤ disc.toOrdinal + r then .timelyNotice
         else .deemedConforming
       | _, _ => .undetermined
-    match qualityGuaranteeEnd with
-    | some qg =>
-      .determined (if noticeDay.le qg then evalReasonable else .deemedConforming)
-    | none =>
-      match cal.computePeriodEnd deliveryDay (.years 2) .excludeStartDay policy with
-      | .unknown reason => .unknown reason
-      | .determined twoYearEnd =>
-        .determined (if noticeDay.le twoYearEnd then evalReasonable else .deemedConforming)
+    if evalReasonable == .deemedConforming then
+      .determined .deemedConforming
+    else
+      match qualityGuaranteeEnd with
+      | some qg =>
+        .determined (if noticeDay.le qg then evalReasonable else .deemedConforming)
+      | none =>
+        match cal.computePeriodEnd deliveryDay (.years 2) .excludeStartDay policy with
+        | .unknown reason => .unknown reason
+        | .determined twoYearEnd =>
+          .determined (if noticeDay.le twoYearEnd then evalReasonable else .deemedConforming)
+
+/-- Independent-branch priority (Art. 621(2)): when dates are valid, the seller is not in bad
+faith, notice is not before delivery or discovery, and the externally determined reasonable
+period has already expired (`disc + r < notice`), `.determined .deemedConforming` holds
+immediately regardless of whether the 2-year outer limit has holiday-calendar coverage. -/
+theorem sale_inspection_reasonable_expired_independent_of_two_year_calendar
+    (cal : StatutoryHolidayCalendar) (deliveryDay noticeDay disc : Ymd)
+    (qualityGuaranteeEnd : Option Ymd) (policy : HolidayPolicy) (r : Nat)
+    (hd : deliveryDay.valid = true) (hn : noticeDay.valid = true)
+    (hqg : optionYmdValid qualityGuaranteeEnd = true) (hdisc : disc.valid = true)
+    (hnd : noticeDay.lt deliveryDay = false) (hndisc : noticeDay.lt disc = false)
+    (hexp : disc.toOrdinal + r < noticeDay.toOrdinal) :
+    evaluateSaleInspectionOuterLimitExact cal deliveryDay noticeDay qualityGuaranteeEnd false
+      policy (some disc) (some r) = .determined .deemedConforming := by
+  have hnotle : ¬ (noticeDay.toOrdinal ≤ disc.toOrdinal + r) := Nat.not_le.mpr hexp
+  unfold evaluateSaleInspectionOuterLimitExact
+  rw [hqg]
+  simp [optionYmdValid, hd, hn, hdisc, hnd, hndisc, hnotle]
 
 /-- Universal fail-closed guarantee aligned with `#2381`: when the seller is not in bad faith
 and either `discoveryDay` or `reasonableNoticeDays` is omitted, staying within the 2-year
@@ -86,7 +107,9 @@ theorem sale_inspection_missing_reasonable_never_timely
       · simp
       · split
         · simp
-        · cases qualityGuaranteeEnd with
+        · have hne : (InspectionNoticeResult.undetermined == .deemedConforming) = false := by decide
+          simp only [hne, Bool.false_eq_true, ↓reduceIte]
+          cases qualityGuaranteeEnd with
           | some qg =>
             dsimp only
             split <;> simp
@@ -102,16 +125,19 @@ theorem sale_inspection_missing_reasonable_never_timely
       · simp
       · split
         · simp
-        · cases discoveryDay <;> cases qualityGuaranteeEnd with
-          | some qg =>
-            dsimp only
-            split <;> simp
-          | none =>
-            cases cal.computePeriodEnd deliveryDay (.years 2) .excludeStartDay policy with
-            | unknown _ => simp
-            | determined _ =>
-              dsimp only
-              split <;> simp
+        · cases discoveryDay <;>
+          (have hne : (InspectionNoticeResult.undetermined == .deemedConforming) = false := by decide
+           simp only [hne, Bool.false_eq_true, ↓reduceIte]
+           cases qualityGuaranteeEnd with
+           | some qg =>
+             dsimp only
+             split <;> simp
+           | none =>
+             cases cal.computePeriodEnd deliveryDay (.years 2) .excludeStartDay policy with
+             | unknown _ => simp
+             | determined _ =>
+               dsimp only
+               split <;> simp)
 
 /-- Concrete witnesses reproducing the `#2381` reasonable-period boundary (`2024-01-01` delivery,
 day 10 discovery, day 100 notice) and the leap-year 2-year outer limit (`2023-03-11` → `2025-03-11`,

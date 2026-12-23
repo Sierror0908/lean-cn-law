@@ -71,6 +71,29 @@ theorem surety_default_six_months_strictly_exceeds_180
       exact (StatutoryHolidayCalendar.six_months_strictly_exceeds_180_days hc).1
   · simp [optionYmdValid, hv] at h
 
+/-- Universal specification across all `ExactGuaranteePeriodClause` branches under Civil Code
+Art. 692(2): for valid dates, `noneOrUnclear`, `untilPaidOff`, and any `agreedEndDay g` on or
+before `due` all resolve via the exact 6-calendar-month default from `due`, while an
+`agreedEndDay g` strictly after `due` resolves directly to `.determined (some g)`. -/
+theorem surety_exact_all_branches_spec
+    (cal : StatutoryHolidayCalendar) (d g : Ymd) (policy : HolidayPolicy)
+    (hd : d.valid = true) (hg : g.valid = true) :
+    let defaultSix :=
+      match cal.computePeriodEnd d (.months 6) .excludeStartDay policy with
+      | .unknown reason => TimeOutcome.unknown reason
+      | .determined endDay => .determined (some endDay)
+    effectiveGuaranteePeriodEndExact cal (some d) .noneOrUnclear policy = defaultSix ∧
+    effectiveGuaranteePeriodEndExact cal (some d) .untilPaidOff policy = defaultSix ∧
+    (g.le d = true →
+      effectiveGuaranteePeriodEndExact cal (some d) (.agreedEndDay g) policy = defaultSix) ∧
+    (g.le d = false →
+      effectiveGuaranteePeriodEndExact cal (some d) (.agreedEndDay g) policy = .determined (some g)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold effectiveGuaranteePeriodEndExact; simp [optionYmdValid, hd]
+  · unfold effectiveGuaranteePeriodEndExact; simp [optionYmdValid, hd]
+  · intro hle; unfold effectiveGuaranteePeriodEndExact; simp [optionYmdValid, hd, hg, hle]
+  · intro hle; unfold effectiveGuaranteePeriodEndExact; simp [optionYmdValid, hd, hg, hle]
+
 @[legal_source] def civilCodeArt692p2Source : SourceText where
   provision := ⟨.registered "cn_03_001", "2021-01-01", 692, "2"⟩
   quotation := "债权人与保证人可以约定保证期间，但是约定的保证期间早于主债务履行期限或者与主债务履行期限同时届满的，视为没有约定；没有约定或者约定不明确的，保证期间为主债务履行期限届满之日起六个月。"

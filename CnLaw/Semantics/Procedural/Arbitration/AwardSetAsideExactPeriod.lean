@@ -174,4 +174,40 @@ theorem art72_exact_three_month_boundary :
      externalFacts := ["多年度法定节假日日历表、法院受理之日、作出裁定之日。"] },
     @adjudicationPeriodExactInput⟩
 
+/-- Universal field-binding specification for Arbitration Law (2025) Art. 72: for valid dates,
+`setAsideWindowExactModel` binds `windowDays` to the exact 3-calendar-month raw span and
+`holidayExtensionDays` to the exact holiday rollover increment. -/
+theorem art72_exact_window_fields
+    {cal : StatutoryHolidayCalendar} {r a rawEnd adjEnd : Ymd} {policy : HolidayPolicy}
+    (hr : r.valid = true) (ha : a.valid = true)
+    (hraw : computeRawPeriodEnd r (.months 3) .excludeStartDay cal.classify = .determined rawEnd)
+    (hadj : cal.computePeriodEnd r (.months 3) .excludeStartDay policy = .determined adjEnd) :
+    setAsideWindowExactModel.expected cal (some r) (some a) policy =
+      .determined {
+        receiptDay := some r.toOrdinal
+        applicationDay := some a.toOrdinal
+        windowDays := rawEnd.toOrdinal - r.toOrdinal
+        holidayExtensionDays := adjEnd.toOrdinal - rawEnd.toOrdinal
+      } := by
+  unfold setAsideWindowExactModel setAsideWindowExactInput
+  simp [optionYmdValid, hr, ha, hraw, hadj]
+
+/-- Universal field-binding specification for Arbitration Law (2025) Art. 73: for valid dates,
+`adjudicationPeriodExactModel` binds `adjudicationDays` to the exact 2-calendar-month raw span
+and `holidayExtensionDays` to the exact holiday rollover increment. -/
+theorem art73_exact_adjudication_fields
+    {cal : StatutoryHolidayCalendar} {acc rul rawEnd adjEnd : Ymd} {policy : HolidayPolicy}
+    (hacc : acc.valid = true) (hrul : rul.valid = true)
+    (hraw : computeRawPeriodEnd acc (.months 2) .excludeStartDay cal.classify = .determined rawEnd)
+    (hadj : cal.computePeriodEnd acc (.months 2) .excludeStartDay policy = .determined adjEnd) :
+    adjudicationPeriodExactModel.expected cal (some acc) (some rul) policy =
+      .determined {
+        acceptanceDay := some acc.toOrdinal
+        rulingDay := some rul.toOrdinal
+        adjudicationDays := rawEnd.toOrdinal - acc.toOrdinal
+        holidayExtensionDays := adjEnd.toOrdinal - rawEnd.toOrdinal
+      } := by
+  unfold adjudicationPeriodExactModel adjudicationPeriodExactInput
+  simp [optionYmdValid, hacc, hrul, hraw, hadj]
+
 end CnLaw.Semantics.ExactPeriodRetrospectiveBridge

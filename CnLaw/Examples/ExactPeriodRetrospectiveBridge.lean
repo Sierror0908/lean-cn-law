@@ -132,6 +132,14 @@ theorem retrospective_twelve_modules_divergence_witnesses :
 - Art. 564(2): an independently expired demand window stays `.determined .extinguished` even
   when `knownGroundDay` (`2025-03-03`) has no 2026 holiday data; when still within the demand
   window (`2025-05-20 ≤ 2025-05-30`), uncovered 2026 data preserves `.unknown .missingHolidayData`.
+- Art. 152(1)(2)/(2): an independently expired 1-year duress window (`2023-03-11` → `2024-03-11`,
+  claim `2024-03-12`) stays `.determined .extinguished` even when the 5-year outer ceiling from
+  `2021-03-11` (`2026-03-11`) has no 2026 holiday data; on `2024-03-11` (still within the 1-year
+  window), uncovered 2026 data preserves `.unknown .missingHolidayData`.
+- Art. 621(2): an independently expired reasonable notice period (`2024-03-01` + 10d, notice
+  `2024-03-12`) stays `.determined .deemedConforming` even when the 2-year outer ceiling
+  (`2026-03-01`) has no 2026 holiday data; on `2024-03-11` (still within the reasonable period),
+  uncovered 2026 data preserves `.unknown .missingHolidayData`.
 - Art. 1082: an independently confirmed 6-month post-termination bar (`2024-01-04` → `2024-04-01`)
   stays `.determined true` even when an earlier `childbirthDay` (`2020-01-04`) has no 2021 holiday
   data; once past the 6-month window (`2024-08-01`), uncovered 2021 data preserves
@@ -144,6 +152,14 @@ theorem independent_branch_shortcircuit_witnesses :
         .rolloverToNextWorkday (some ⟨2025, 4, 1⟩) = .determined .extinguished ∧
     evaluateTerminationRightPeriodExact cal (some ⟨2025, 3, 3⟩) (some ⟨2025, 5, 20⟩) (some ⟨2025, 5, 30⟩)
         .rolloverToNextWorkday (some ⟨2025, 4, 1⟩) = .unknown .missingHolidayData ∧
+    evaluateDuressRevocationExact cal ⟨2021, 3, 11⟩ (some ⟨2023, 3, 11⟩) ⟨2024, 3, 12⟩
+        .rolloverToNextWorkday = .determined .extinguished ∧
+    evaluateDuressRevocationExact cal ⟨2021, 3, 11⟩ (some ⟨2023, 3, 11⟩) ⟨2024, 3, 11⟩
+        .rolloverToNextWorkday = .unknown .missingHolidayData ∧
+    evaluateSaleInspectionOuterLimitExact cal ⟨2024, 3, 1⟩ ⟨2024, 3, 12⟩ none false
+        .rolloverToNextWorkday (some ⟨2024, 3, 1⟩) (some 10) = .determined .deemedConforming ∧
+    evaluateSaleInspectionOuterLimitExact cal ⟨2024, 3, 1⟩ ⟨2024, 3, 11⟩ none false
+        .rolloverToNextWorkday (some ⟨2024, 3, 1⟩) (some 10) = .unknown .missingHolidayData ∧
     isHusbandDivorceFilingBarredExact cal false false false none (some ⟨2024, 1, 4⟩) (some ⟨2024, 4, 1⟩)
         .rolloverToNextWorkday = .determined true ∧
     isHusbandDivorceFilingBarredExact cal false false false (some ⟨2020, 1, 4⟩) (some ⟨2024, 1, 4⟩) (some ⟨2024, 4, 1⟩)

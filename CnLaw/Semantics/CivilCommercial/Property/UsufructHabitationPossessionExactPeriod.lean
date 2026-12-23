@@ -42,6 +42,27 @@ theorem art462_exact_immune_to_suspension_interruption
     isPossessionRecoveryAliveExact cal disp claim s policy =
       isPossessionRecoveryAliveExact cal disp claim 0 policy := rfl
 
+/-- Universal value-binding specification for Civil Code Art. 462(2): when `dispossessionDay`
+and `claimDay` are valid and the exact 1-year period ends on `endDay`, recovery is alive
+if and only if `dispossessionDay ≤ claimDay ≤ endDay` (excluding pre-dispossession and
+post-expiry claims). -/
+theorem art462_exact_window_iff
+    {cal : StatutoryHolidayCalendar} {disp c endDay : Ymd} {s : Nat} {policy : HolidayPolicy}
+    (hd : disp.valid = true) (hc : c.valid = true)
+    (h : cal.computePeriodEnd disp (.years 1) .excludeStartDay policy = .determined endDay) :
+    isPossessionRecoveryAliveExact cal disp (some c) s policy =
+      .determined (disp.le c && c.le endDay) ∧
+    (isPossessionRecoveryAliveExact cal disp (some c) s policy = .determined true ↔
+      disp.toOrdinal ≤ c.toOrdinal ∧ c.toOrdinal ≤ endDay.toOrdinal) := by
+  have hev : endDay.valid = true := computePeriodEnd_valid h
+  have heq : isPossessionRecoveryAliveExact cal disp (some c) s policy =
+      .determined (disp.le c && c.le endDay) := by
+    unfold isPossessionRecoveryAliveExact
+    simp [hd, hc, h]
+  refine ⟨heq, ?_⟩
+  rw [heq]
+  simp [ymd_le_iff_toOrdinal_le hd hc, ymd_le_iff_toOrdinal_le hc hev]
+
 @[legal_source] def civilCodeArt462p2Source : SourceText where
   provision := ⟨.registered "cn_03_001", "2021-01-01", 462, "2"⟩
   quotation := "占有人返还原物的请求权，自侵占发生之日起一年内未行使的，该请求权消灭。"

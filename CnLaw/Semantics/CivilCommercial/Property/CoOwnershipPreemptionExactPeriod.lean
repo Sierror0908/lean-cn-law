@@ -39,9 +39,14 @@ theorem coownership_preemption_six_months_strictly_exceeds_180
 @[legal_model] def preemptionFallbackExactModel :
     LegalModel (StatutoryHolidayCalendar → Ymd → HolidayPolicy → TimeOutcome Ymd) :=
   ⟨{ source := civilCodeArt305Source, methods := [.systematic]
+     supporting := [⟨SourceText.inEdition ⟨"civil_code_property_interp1", "2020-12-25"⟩
+       (ArticleId.ordinary 11) "1"
+       "优先购买权的行使期间，按份共有人之间有约定的，按照约定处理；没有约定或者约定不明的，按照下列情形确定：（一）转让人向其他按份共有人发出的包含同等条件内容的通知中载明行使期间的，以该期间为准；（二）通知中未载明行使期间，或者载明的期间短于通知送达之日起十五日的，为十五日；（三）转让人未通知的，为其他按份共有人知道或者应当知道最终确定的同等条件之日起十五日；（四）转让人未通知，且无法确定其他按份共有人知道或者应当知道最终确定的同等条件的，为共有份额权属转移之日起六个月。",
+       .relatedProvision,
+       "《民法典物权编解释（一）》第 11 条明确有约定的按约定处理，并在第（四）项确立未通知且无法确定知情日时自共有份额权属转移之日起六个月的兜底期间。"⟩]
      conclusion := "未通知且无法确定知情日时，按共有份额权属转移之日起六个公历月核算优先购买权最长行使期间。"
-     scopeNote := "对应《民法典物权编解释（一）》第 11 条第（四）项，替代旧模型 180 日近似。"
-     externalFacts := ["法定节假日日历表、共有份额权属转移之日。"] },
+     scopeNote := "仅适用于按份共有人之间无有效期限约定、转让人未通知且无法确定知情日的第 11 条第（四）项兜底情形（替代旧模型 180 日近似）；按份共有人之间有明确期限约定的，优先适用约定。"
+     externalFacts := ["法定节假日日历表、共有份额权属转移之日，以及无约定、未通知且无法确定知情日的前提事实。"] },
     @preemptionFallbackSixMonthEndExact⟩
 
 end CnLaw.Semantics.ExactPeriodRetrospectiveBridge

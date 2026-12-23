@@ -166,6 +166,44 @@ theorem art1082_six_months_bar_strictly_exceeds_180
   simp only [optionYmdValid, ht, hendV, Bool.not_true, Bool.or_self, Bool.false_eq_true,
     ↓reduceIte, h, Ymd.le, hlt, Bool.or_true, beq_self_eq_true, Bool.true_or, Bool.and_self]
 
+/-- Universal value-binding specification for Civil Code Art. 1079(3)(4): for valid separation
+start `s` and evaluation date `e`, when exact 2 calendar years resolves to `twoYearEnd`,
+full 2-year separation holds if and only if `twoYearEnd ≤ e`. -/
+theorem art1079_two_year_exact_spec
+    {cal : StatutoryHolidayCalendar} {s e twoYearEnd : Ymd} {policy : HolidayPolicy}
+    (hs : s.valid = true) (he : e.valid = true)
+    (h : cal.computePeriodEnd s (.years 2) .excludeStartDay policy = .determined twoYearEnd) :
+    hasFullTwoYearSeparationExact cal (some s) (some e) policy = .determined (twoYearEnd.le e) ∧
+    (hasFullTwoYearSeparationExact cal (some s) (some e) policy = .determined true ↔
+      twoYearEnd.toOrdinal ≤ e.toOrdinal) := by
+  have htv : twoYearEnd.valid = true := computePeriodEnd_valid h
+  have heq : hasFullTwoYearSeparationExact cal (some s) (some e) policy =
+      .determined (twoYearEnd.le e) := by
+    unfold hasFullTwoYearSeparationExact
+    simp [optionYmdValid, hs, he, h]
+  refine ⟨heq, ?_⟩
+  rw [heq]
+  simp [ymd_le_iff_toOrdinal_le htv he]
+
+/-- Universal value-binding specification for Civil Code Art. 1079(5): for valid post-denial
+separation start `s` and evaluation date `e`, when exact 1 calendar year resolves to
+`oneYearEnd`, full 1-year separation holds if and only if `oneYearEnd ≤ e`. -/
+theorem art1079_one_year_exact_spec
+    {cal : StatutoryHolidayCalendar} {s e oneYearEnd : Ymd} {policy : HolidayPolicy}
+    (hs : s.valid = true) (he : e.valid = true)
+    (h : cal.computePeriodEnd s (.years 1) .excludeStartDay policy = .determined oneYearEnd) :
+    hasFullOneYearPostDenialSeparationExact cal (some s) (some e) policy = .determined (oneYearEnd.le e) ∧
+    (hasFullOneYearPostDenialSeparationExact cal (some s) (some e) policy = .determined true ↔
+      oneYearEnd.toOrdinal ≤ e.toOrdinal) := by
+  have hov : oneYearEnd.valid = true := computePeriodEnd_valid h
+  have heq : hasFullOneYearPostDenialSeparationExact cal (some s) (some e) policy =
+      .determined (oneYearEnd.le e) := by
+    unfold hasFullOneYearPostDenialSeparationExact
+    simp [optionYmdValid, hs, he, h]
+  refine ⟨heq, ?_⟩
+  rw [heq]
+  simp [ymd_le_iff_toOrdinal_le hov he]
+
 @[legal_source] def civilCodeArt1079p3Source : SourceText where
   provision := ⟨.registered "cn_03_001", "2021-01-01", 1079, "3"⟩
   quotation := "有下列情形之一，调解无效的，应当准予离婚：（一）重婚或者与他人同居；（二）实施家庭暴力或者虐待、遗弃家庭成员；（三）有赌博、吸毒等恶习屡教不改；（四）因感情不和分居满二年；（五）其他导致夫妻感情破裂的情形。"

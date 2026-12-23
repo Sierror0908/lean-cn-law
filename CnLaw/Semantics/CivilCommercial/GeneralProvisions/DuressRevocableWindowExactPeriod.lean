@@ -18,7 +18,12 @@ open CnLaw.TimePeriod
 open CnLaw.Semantics.DuressRevocableWindow
 
 /-- Exact Gregorian 1-year duress revocation period from `coercionEndDay` coupled with the
-Art. 152(2) 5-year absolute outer ceiling from `actDay`. -/
+Art. 152(2) 5-year absolute outer ceiling from `actDay`.
+Independent-branch priority: once dates are valid and chronologically consistent (`actDay ≤ claimDay`),
+if either the 5-year ceiling or the 1-year window has independently expired, returns
+`.determined .extinguished` even when the other branch lacks holiday-calendar coverage;
+if neither branch has independently confirmed expiry and a required calendar date is uncovered,
+fails closed to `.unknown reason`. -/
 @[legal_model] def evaluateDuressRevocationExact
     (cal : StatutoryHolidayCalendar)
     (actDay : Ymd) (coercionEndDay : Option Ymd) (claimDay : Ymd)
@@ -27,19 +32,80 @@ Art. 152(2) 5-year absolute outer ceiling from `actDay`. -/
   if !actDay.valid || !claimDay.valid || !optionYmdValid coercionEndDay then .unknown .invalidDate
   else if claimDay.lt actDay then .unknown .chronologyViolation
   else
-    match cal.computePeriodEnd actDay (.years 5) .excludeStartDay policy with
-    | .unknown reason => .unknown reason
-    | .determined fiveYearEnd =>
+    let fiveYearRes := cal.computePeriodEnd actDay (.years 5) .excludeStartDay policy
+    let oneYearRes :=
+      match coercionEndDay with
+      | none => none
+      | some cEnd => some (cal.computePeriodEnd cEnd (.years 1) .excludeStartDay policy)
+    match fiveYearRes, oneYearRes with
+    | .determined fiveYearEnd, _ =>
       if fiveYearEnd.lt claimDay then .determined .extinguished
       else
-        match coercionEndDay with
+        match oneYearRes with
         | none => .determined .unterminated
-        | some cEnd =>
-          match cal.computePeriodEnd cEnd (.years 1) .excludeStartDay policy with
-          | .unknown reason => .unknown reason
-          | .determined oneYearEnd =>
-            let effEnd := minYmd oneYearEnd fiveYearEnd
-            .determined (if claimDay.le effEnd then .timely else .extinguished)
+        | some (.unknown reason) => .unknown reason
+        | some (.determined oneYearEnd) =>
+          let effEnd := minYmd oneYearEnd fiveYearEnd
+          .determined (if claimDay.le effEnd then .timely else .extinguished)
+    | .unknown reason, some (.determined oneYearEnd) =>
+      if oneYearEnd.lt claimDay then .determined .extinguished
+      else .unknown reason
+    | .unknown reason, _ => .unknown reason
+
+/-- Independent-branch priority (Art. 152(1)(2)): when dates are valid and `act ≤ claim`,
+if the 1-year window from `coercionEnd` has independently expired (`oneYearEnd < claim`),
+missing holiday data on the 5-year outer ceiling cannot downgrade `.determined .extinguished`
+to `.unknown`. -/
+theorem duress_one_year_expired_independent_of_five_year_calendar
+    {cal : StatutoryHolidayCalendar} {act cEnd claim oneYearEnd : Ymd} {policy : HolidayPolicy}
+    (ha : act.valid = true) (hce : cEnd.valid = true) (hc : claim.valid = true)
+    (hchron : claim.lt act = false)
+    (h1 : cal.computePeriodEnd cEnd (.years 1) .excludeStartDay policy = .determined oneYearEnd)
+    (hexp : oneYearEnd.lt claim = true) :
+    evaluateDuressRevocationExact cal act (some cEnd) claim policy = .determined .extinguished := by
+  unfold evaluateDuressRevocationExact
+  simp only [optionYmdValid, ha, hce, hc, Bool.not_true, Bool.or_self, Bool.false_eq_true,
+    ↓reduceIte, hchron, h1]
+  cases h5 : cal.computePeriodEnd act (.years 5) .excludeStartDay policy with
+  | unknown _ => simp [hexp]
+  | determined fiveEnd =>
+    simp only
+    by_cases h5exp : fiveEnd.lt claim = true
+    · simp [h5exp]
+    · simp only [h5exp, Bool.false_eq_true, ↓reduceIte]
+      have h1v : oneYearEnd.valid = true := computePeriodEnd_valid h1
+      have h5v : fiveEnd.valid = true := computePeriodEnd_valid h5
+      have hminV : (minYmd oneYearEnd fiveEnd).valid = true := by
+        unfold minYmd; split <;> assumption
+      have h1lt : oneYearEnd.toOrdinal < claim.toOrdinal := (toOrdinal_lt_iff h1v hc).mpr hexp
+      have hminle : (minYmd oneYearEnd fiveEnd).toOrdinal ≤ oneYearEnd.toOrdinal := by
+        unfold minYmd
+        split
+        · exact Nat.le_refl _
+        · rename_i hle
+          have hnot : ¬ oneYearEnd.toOrdinal ≤ fiveEnd.toOrdinal := by
+            intro hle'; exact hle ((ymd_le_iff_toOrdinal_le h1v h5v).mpr hle')
+          omega
+      have hnotle : claim.le (minYmd oneYearEnd fiveEnd) = false := by
+        cases hle : claim.le (minYmd oneYearEnd fiveEnd)
+        · rfl
+        · have := (ymd_le_iff_toOrdinal_le hc hminV).mp hle; omega
+      simp [hnotle]
+
+/-- Independent-branch priority (Art. 152(2)): when dates are valid and `act ≤ claim`,
+if the 5-year absolute outer ceiling from `act` has independently expired (`fiveYearEnd < claim`),
+missing holiday data on the 1-year branch cannot downgrade `.determined .extinguished` to `.unknown`. -/
+theorem duress_five_year_expired_independent_of_one_year_calendar
+    {cal : StatutoryHolidayCalendar} {act claim fiveYearEnd : Ymd} {coercionEnd : Option Ymd}
+    {policy : HolidayPolicy}
+    (ha : act.valid = true) (hc : claim.valid = true) (hce : optionYmdValid coercionEnd = true)
+    (hchron : claim.lt act = false)
+    (h5 : cal.computePeriodEnd act (.years 5) .excludeStartDay policy = .determined fiveYearEnd)
+    (hexp : fiveYearEnd.lt claim = true) :
+    evaluateDuressRevocationExact cal act coercionEnd claim policy = .determined .extinguished := by
+  unfold evaluateDuressRevocationExact
+  simp only [ha, hc, hce, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte,
+    hchron, h5, hexp]
 
 /-- A request before the act is chronologically inconsistent regardless of
 holiday coverage or whether coercion has ended. -/
