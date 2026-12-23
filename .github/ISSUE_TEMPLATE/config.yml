@@ -7,7 +7,7 @@ contact_links:
     url: "https://github.com/orgs/lean-cn-law/projects/1"
     about: "认领待形式化法条、司法解释或复核任务请直接使用组织级 GitHub Projects 看板，严禁为单条法条开设认领 Issue 刷屏。"
   - name: "⚖️ 零代码法学复核队列 / Zero-Coding Legal Review Queue"
-    url: "https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review"
+    url: "https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Alegal-review"
     about: "律师、法官与法学院师生无需写代码，挑选任意部门法复核主题并在评论区留下纯中文法学意见即可参与贡献。"
   - name: "📖 3 分钟零代码参与指南 / 3-Minute Human-in-the-Loop Guide"
     url: "https://github.com/lean-cn-law/lean-cn-law/blob/main/CONTRIBUTING.md"

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -338,5 +339,107 @@ example :
     aftercare .established .established .negated .negated = (.established, .negated) ∧
     aftercare .established .undetermined .negated .established = (.undetermined, .established) ∧
     aftercare .negated .established .established .established = (.negated, .negated) := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第41、42、45条） -/
+
+/-- 第41条第1款：省级人民政府防汛指挥机构规定汛期起止日期。 -/
+@[legal_model, legal_non_action] inductive Art41p1Duty where
+  | prescribeFloodSeasonDates
+  deriving DecidableEq, Repr
+
+@[legal_model] def art41p1Scope : LegalModel (List Art41p1Duty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_028", "2016-07-02"⟩ (.ordinary 41) "1"
+    "省、自治区、直辖市人民政府防汛指挥机构根据当地的洪水规律，规定汛期起止日期。").literalModel
+    "省级人民政府防汛指挥机构根据当地洪水规律规定汛期起止日期。"
+    "对应第41条第1款。"
+    [.prescribeFloodSeasonDates]
+
+@[legal_model] def art41p1Mapping : LegalModel.EnumerationMapping art41p1Scope :=
+  art41p1Scope.mapSingle "省、自治区、直辖市人民政府防汛指挥机构根据当地的洪水规律，规定汛期起止日期"
+
+@[norm_projection] def art41p1Projection : LegalModel.EnumerationProjection art41p1Scope :=
+  art41p1Mapping.statement .authority "省、自治区、直辖市人民政府防汛指挥机构"
+    (decode := art41p1Mapping.decodeWrapped "省、自治区、直辖市人民政府防汛指挥机构")
+
+/-- 第41条第2款：有关县级以上人民政府防汛指挥机构宣布进入紧急防汛期权限。 -/
+@[legal_model, legal_non_action] inductive Art41p2Power where
+  | declareEmergencyFloodPeriod
+  deriving DecidableEq, Repr
+
+@[legal_model] def art41p2Scope : LegalModel (List Art41p2Power) :=
+  ⟨declaration.reading, [.declareEmergencyFloodPeriod]⟩
+
+@[legal_model] def art41p2Mapping : LegalModel.EnumerationMapping art41p2Scope :=
+  art41p2Scope.mapSingle "当江河、湖泊的水情接近保证水位或者安全流量，水库水位接近设计洪水位，或者防洪工程设施发生重大险情时，有关县级以上人民政府防汛指挥机构可以宣布进入紧急防汛期"
+
+@[norm_projection] def art41p2Projection : LegalModel.EnumerationProjection art41p2Scope :=
+  art41p2Mapping.statement .authority "有关县级以上人民政府防汛指挥机构"
+    (decode := art41p2Mapping.decodeWrapped "当江河、湖泊的水情接近保证水位或者安全流量，水库水位接近设计洪水位，或者防洪工程设施发生重大险情时，有关县级以上人民政府防汛指挥机构")
+    (prerequisites := ["当江河、湖泊的水情接近保证水位或者安全流量，水库水位接近设计洪水位，或者防洪工程设施发生重大险情时"])
+
+/-- 第42条第1款：防汛指挥机构责令限期清障与强行清除程序。 -/
+@[legal_model, legal_non_action] inductive Art42p1Proc where
+  | orderOrForceObstacleClearance
+  deriving DecidableEq, Repr
+
+@[legal_model] def art42p1Scope : LegalModel (List Art42p1Proc) :=
+  ⟨clearanceRule.reading, [.orderOrForceObstacleClearance]⟩
+
+@[legal_model] def art42p1Mapping : LegalModel.EnumerationMapping art42p1Scope :=
+  art42p1Scope.mapSingle "对河道、湖泊范围内阻碍行洪的障碍物，按照谁设障、谁清除的原则，由防汛指挥机构责令限期清除；逾期不清除的，由防汛指挥机构组织强行清除，所需费用由设障者承担"
+
+@[norm_projection] def art42p1Projection : LegalModel.EnumerationProjection art42p1Scope :=
+  art42p1Mapping.statement .procedure "防汛指挥机构"
+    (decode := art42p1Mapping.decodeExact
+      "对河道、湖泊范围内阻碍行洪的障碍物，按照谁设障、谁清除的原则，责令限期清除；逾期不清除的，组织强行清除，所需费用由设障者承担"
+      "对河道、湖泊范围内阻碍行洪的障碍物，按照谁设障、谁清除的原则，由防汛指挥机构责令限期清除；逾期不清除的，由防汛指挥机构组织强行清除，所需费用由设障者承担")
+
+/-- 第42条第2款：紧急防汛期跨河工程设施紧急处置权限。 -/
+@[legal_model, legal_non_action] inductive Art42p2Power where
+  | disposeSevereCrossingObstacles
+  deriving DecidableEq, Repr
+
+@[legal_model] def art42p2Scope : LegalModel (List Art42p2Power) :=
+  ⟨disposal.reading, [.disposeSevereCrossingObstacles]⟩
+
+@[legal_model] def art42p2Mapping : LegalModel.EnumerationMapping art42p2Scope :=
+  art42p2Scope.mapSingle "在紧急防汛期，国家防汛指挥机构或者其授权的流域、省、自治区、直辖市防汛指挥机构有权对壅水、阻水严重的桥梁、引道、码头和其他跨河工程设施作出紧急处置"
+
+@[norm_projection] def art42p2Projection : LegalModel.EnumerationProjection art42p2Scope :=
+  art42p2Mapping.statement .authority "国家防汛指挥机构或者其授权的流域、省、自治区、直辖市防汛指挥机构"
+    (decode := art42p2Mapping.decodeWrapped "在紧急防汛期，国家防汛指挥机构或者其授权的流域、省、自治区、直辖市防汛指挥机构")
+    (prerequisites := ["在紧急防汛期"])
+
+/-- 第45条第1款：紧急防汛期调用物资人力、采取紧急措施与交通管制权限。 -/
+@[legal_model, legal_non_action] inductive Art45p1Power where
+  | mobilizeAndEmergencyMeasures
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45p1Scope : LegalModel (List Art45p1Power) :=
+  ⟨mobilization.reading, [.mobilizeAndEmergencyMeasures]⟩
+
+@[legal_model] def art45p1Mapping : LegalModel.EnumerationMapping art45p1Scope :=
+  art45p1Scope.mapSingle "在紧急防汛期，防汛指挥机构根据防汛抗洪的需要，有权在其管辖范围内调用物资、设备、交通运输工具和人力，决定采取取土占地、砍伐林木、清除阻水障碍物和其他必要的紧急措施；必要时，公安、交通等有关部门按照防汛指挥机构的决定，依法实施陆地和水面交通管制"
+
+@[norm_projection] def art45p1Projection : LegalModel.EnumerationProjection art45p1Scope :=
+  art45p1Mapping.statement .authority "防汛指挥机构"
+    (decode := art45p1Mapping.decodeWrapped "在紧急防汛期，防汛指挥机构根据防汛抗洪的需要，")
+    (prerequisites := ["在紧急防汛期"])
+
+/-- 第45条第2款：汛期结束后调用财物归还、补偿及取土砍伐善后义务。 -/
+@[legal_model, legal_non_action] inductive Art45p2Duty where
+  | returnCompensateAndRestore
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45p2Scope : LegalModel (List Art45p2Duty) :=
+  ⟨propertyRule.reading, [.returnCompensateAndRestore]⟩
+
+@[legal_model] def art45p2Mapping : LegalModel.EnumerationMapping art45p2Scope :=
+  art45p2Scope.mapSingle "依照前款规定调用的物资、设备、交通运输工具等，在汛期结束后应当及时归还；造成损坏或者无法归还的，按照国务院有关规定给予适当补偿或者作其他处理。取土占地、砍伐林木的，在汛期结束后依法向有关部门补办手续；有关地方人民政府对取土后的土地组织复垦，对砍伐的林木组织补种"
+
+@[norm_projection] def art45p2Projection : LegalModel.EnumerationProjection art45p2Scope :=
+  art45p2Mapping.statement .duty "调用物资、设备、交通运输工具等的单位"
+    (decode := art45p2Mapping.decodeWrapped "依照前款规定调用的物资、设备、交通运输工具等，")
+    (proceduralTiming := some "汛期结束后")
 
 end CnLaw.Semantics.FloodControl.Emergency

@@ -35,11 +35,18 @@ def collect(theorems: list[str], *, modules=(), anchors=()) -> dict[str, dict]:
     for module in modules:
         if not module.startswith("CnLaw.Semantics.") or not all(p.isidentifier() for p in module.split(".")):
             raise ValueError(f"invalid model module: {module!r}")
-    extractor = shlex.join(["lake", "env", "lean", "--run", EXTRACTOR, *modules])
-    build = shlex.join(["lake", "build", "CnLaw", *modules])
+    # Bash receives the whole command as one argument. Even two copies of the
+    # current module list exceed Linux's per-argument limit. Validated names
+    # contain neither spaces nor NUL. Read that prefix once, leaving Lean's
+    # original JSON request on stdin and passing each name as a separate word.
+    command = (
+        "IFS=' ' read -r -d '' -a cnlaw_modules && "
+        'lake build CnLaw "${cnlaw_modules[@]}" </dev/null >&2 && '
+        f'lake env lean --run {shlex.quote(EXTRACTOR)} "${{cnlaw_modules[@]}}"'
+    )
+    request = json.dumps([sorted(set(theorems)), sorted(set(anchors))], ensure_ascii=False)
     proc = subprocess.run(
-        lean_cmd(f"{build} </dev/null >&2 && {extractor}"),
-        cwd=ROOT, input=json.dumps([sorted(set(theorems)), sorted(set(anchors))], ensure_ascii=False),
+        lean_cmd(command), cwd=ROOT, input=" ".join(modules) + "\0" + request,
         capture_output=True, text=True, encoding="utf-8",
     )
     if proc.returncode:

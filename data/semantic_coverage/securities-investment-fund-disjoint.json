@@ -1,0 +1,944 @@
+[
+  {
+    "law_id": "cn_03_018",
+    "article": "1",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art2_scope_and_fallback_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "3",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art3_rights_and_risk_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art4_principles_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "5",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art5_independence_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art6_setoff_prohibition_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art7_enforcement_immunity_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art8_tax_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art9_fiduciary_prudence_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art10_association_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.GeneralProvisions.art11_supervisory_authority_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art12_manager_qualification_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art13_establishment_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art14_approval_timelines_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art14_change_review_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art14_denial_reason_and_five_percent_witnesses"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art15_disqualification_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art16_officer_qualifications_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art17_declaration_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art18_prohibition_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art19_manager_duties_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art20_prohibited_acts_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art21_governance_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art22_risk_reserve_iff_and_conservation"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art23_shareholder_controls_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art24_supervisory_measures_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art25_replacement_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art26_severe_intervention_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art27_exit_and_freeze_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art28_termination_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art29_succession_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art30_termination_audit_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundManagers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundManagers.art31_private_rulemaking_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art32_custodian_approval_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art33_custodian_conditions_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art34_cross_reference_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art35_separation_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art36_custodian_duties_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art37_instruction_handling_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art38_cross_ref_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art39_custodian_measures_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art40_revoke_custodian_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art41_custodian_termination_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art42_custodian_succession_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundCustodians",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.FundCustodians.art43_custodian_audit_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art44_operation_mode_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art45_closed_and_open_mutually_exclusive"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art45_operation_modes_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "46",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art46_holder_rights_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art47_meeting_powers_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art48_standing_body_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art49_no_interference_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art50_public_offering_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art51_registration_files_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art52_public_contract_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art53_prospectus_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art54_review_timeline_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art55_offering_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art56_advance_3days_candidates_disagree_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art56_advance_3days_disagreement_witness"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art56_disclosure_promotion_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art57_overall_compliant_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.OperationAndPublicOffering",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.OperationAndPublicOffering.art57_raising_period_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art61_listing_application_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art62_listing_conditions_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art63_listing_rules_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art64_delisting_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art65_handler_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art66_contract_schedule_regression"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art66_formation_effectiveness_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art67_redemption_payment_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art67_same_day_filing_regression"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art68_liquidity_reserve_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art68_measures_art28_alignment_and_boundaries"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art69_pricing_properties"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art70_half_percent_candidates_disagree_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art70_half_percent_disagreement_witness"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art70_handling_compliant_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art70_valuation_error_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art71_portfolio_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art74_disclosure_quality_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "75",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art75_timing_access_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art76_disclosure_scope_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "77",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.TradingAndDisclosure",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.TradingAndDisclosure.art77_prohibited_disclosure_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "78",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art78_conversion_merger_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "79",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art79_closed_end_expansion_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "80",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art80_contract_termination_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "81",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art81_liquidation_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art82_distribution_bounds"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "88",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art88_private_custody_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "89",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art89_private_registration_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art90_name_prohibition_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "91",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art91_private_restrictions_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art92_private_contract_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "93",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art93_unlimited_joint_iff_and_conservation"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art94_private_filing_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art95_private_info_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "96",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ContractChangeAndPrivateFunds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ContractChangeAndPrivateFunds.art96_private_to_public_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art97_service_entry_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art98_sales_suitability_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art99_payment_settlement_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "100",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art100_settlement_independence_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art101_delegation_non_exemption_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art102_registration_retention_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art103_advisory_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art104_rating_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art105_it_system_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art106_intermediary_liability_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art107_risk_confidentiality_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art108_membership_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "109",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art109_governance_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "110",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art110_charter_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "111",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art111_association_duties_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "112",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art112_csrc_duties_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "113",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art113_enforcement_measures_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "114",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art114_inspection_procedure_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art115_regulator_integrity_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "116",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art116_cooperation_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "117",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art117_criminal_referral_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "118",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ServiceProvidersAndAssociation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.ServiceProvidersAndAssociation.art118_revolving_door_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "120",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art120_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art121_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art122_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art123_penalty_and_disgorgement_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "124",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art124_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "125",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art125_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "126",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art126_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "127",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art127_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "128",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art128_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "131",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art131_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "132",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art132_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "133",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art133_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "134",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art134_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "135",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art135_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "136",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art136_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "137",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityCore",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityCore.art137_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "138",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art138_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "139",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art139_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art140_registrar_penalties_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "141",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art141_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "142",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art142_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "143",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art143_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "143",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art143_zero_revenue_positive_fine_rejected"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "144",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art144_penalty_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "145",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art145_civil_liability_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "146",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art146_regulator_discipline_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "147",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art147_public_security_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "148",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art148_market_ban_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "149",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art149_criminal_liability_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "150",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art150_confiscation_priority_candidates_disagree_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "150",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art150_confiscation_priority_disagreement_witness"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "150",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art150_waterfall_conservation_and_priority"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "151",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art151_own_assets_treasury_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "152",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art152_cross_border_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "153",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art153_corporate_partnership_fund_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "154",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art154_effective_date_boundaries"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "154",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestmentFundDisjoint.LegalLiabilityAndSupplementary.art154_effective_date_iff"
+  }
+]

@@ -1,0 +1,344 @@
+[
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.assessmentDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.assessmentDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.assessmentPerformance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.assessmentPerformance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.hearingDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.hearingDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.hearingPerformance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.hearingPerformance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.recommendationDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.recommendationDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.recommendationPerformance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.recommendationPerformance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.recommendationCopyDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.recommendationCopyDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.recommendationCopyPerformance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.recommendationCopyPerformance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionPerformance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionPerformance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionCopyDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionCopyDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionCopyPerformance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionCopyPerformance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.reconsiderationRight_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.reconsiderationRight_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.reconsiderationExercise_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.reconsiderationExercise_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.provincialOrganization_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.provincialOrganization_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.annualEvaluationDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.annualEvaluationDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.annualEvaluationPerformance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.annualEvaluationPerformance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.releaseOpinionDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.releaseOpinionDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.releaseDecisionAuthority_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.releaseDecisionAuthority_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.applicationRight_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.applicationRight_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.applicationExercise_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.applicationExercise_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionSupervisionDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionSupervisionDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.executionSupervisionDuty_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.executionSupervisionDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionSupervisionPerformance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.decisionSupervisionPerformance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.executionSupervisionPerformance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.executionSupervisionPerformance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.procuratorateSupervision_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.procuratorateSupervision_negated_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.no_release_across_any_number_of_years"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.annual_duty_holds_every_year"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.application_right_not_lost_by_nonexercise"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.assessment_duty_not_lost_by_delay"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.PlacementEducation",
+    "theorem": "CnLaw.Semantics.Counterterrorism.PlacementEducation.copy_duties_not_lost_by_nonperformance"
+  }
+]

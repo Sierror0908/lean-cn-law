@@ -1,0 +1,182 @@
+[
+  {
+    "law_id": "cn_02_025",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.libertyCompensationTotal_formula"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.libertyCompensationTotal_none_cases"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.libertyCompensationTotal_result_nonneg"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.libertyCompensationTotal_boundary"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.lostIncomeCompensation_below_cap"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.lostIncomeCompensation_above_cap"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.lostIncomeCompensation_result_bounds"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.lostIncomeCompensation_none_cases"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.lostIncomeCompensation_boundary"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.disabilityCompensationWithinCap_within"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.disabilityCompensationWithinCap_exceeds_clamped"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.disabilityCompensationWithinCap_result_bounds"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.disabilityCompensationWithinCap_boundary"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.totalLossDependentLivingExpense_established_iff"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.totalLossDependentLivingExpense_negated_iff"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.totalLossDependentLivingExpense_undetermined_cases"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.deathCompensationAndFuneralTotal_formula"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.deathCompensationAndFuneralTotal_none_cases"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.deathCompensationAndFuneralTotal_monotone"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.deathCompensationAndFuneralTotal_boundary"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.minorDependentLivingExpenseUntil18_established_iff"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.minorDependentLivingExpenseUntil18_negated_cases"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.minorDependentLivingExpenseUntil18_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.minorDependentLivingExpenseUntil18_invalid_age"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.minorDependentLivingExpenseUntil18_boundary"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.limitationWithinTwoYears_established_iff"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.limitationWithinTwoYears_negated_iff"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.limitationWithinTwoYears_detention_excluded"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.limitationWithinTwoYears_invalid_undetermined"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation",
+    "theorem": "CnLaw.Semantics.Constitutional.StateCompensation.AmountsAndLimitation.limitationWithinTwoYears_boundary"
+  }
+]

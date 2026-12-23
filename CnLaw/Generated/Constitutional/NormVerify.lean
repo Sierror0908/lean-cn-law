@@ -12,8 +12,19 @@ import CnLawNormVerify.Adapter
 import CnLaw.Semantics.Constitutional.EthnicUnity.Editions
 import CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations
 import CnLaw.Semantics.Constitutional.Legislation.Promulgation
+import CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations
+import CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms
+import CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview
+import CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority
+import CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork
+import CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation
+import CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure
+import CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure
+import CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical
 import CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans
+import CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties
 import CnLaw.Semantics.Constitutional.Legislation.Editions
+import CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings
 import CnLawNormVerify.TemporalValidity
 import CnLaw.Generated.Constitution.NormVerify
 import CnLawNational.N.Constitutional.S007
@@ -68,33 +79,67 @@ def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVe
 #guard CnLawNormVerify.snapshotMatchesSource CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 CnLawNational.S.Constitutional.S055.statute "2026-07-01"
 #guard CnLawNational.S.Constitutional.S055.sha256 == "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd"
 
--- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",62,0,"1","组织、策划、实施暴力恐怖活动、民族分裂活动或者宗教极端活动，构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[0,2],[3,5],[6,14],[15,21],[23,29]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",59,0,"1","任何组织和个人以民族身份为由实施就业歧视、拒绝提供商品或者服务，或者实施法律法规禁止的其他歧视行为的，由县级以上民族工作、人力资源和社会保障、市场监管等有关部门按照职责责令改正；造成不良后果或者影响的，予以警告或者通报批评。法律法规另有处罚规定的，从其规定。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[16,20],[21,31],[36,49],[56,60],[61,70],[71,75],[89,100],[101,111],[112,123],[124,128]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",64,0,"1","省、自治区、直辖市和设区的市、自治州人民代表大会及其常务委员会，可以结合当地实际情况，制定促进民族团结进步的地方性法规。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[0,1],[2,5],[6,9],[10,14],[15,24],[26,31]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",61,0,"1","网络运营者违反本法规定，未履行管理责任的，由网信、电信、公安、国家安全、新闻出版、广播电视等有关主管部门按照职责责令改正；拒不改正或者情节严重的，依法给予处罚。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[22,24],[25,27],[28,30],[31,35],[36,40],[41,45],[61,65],[67,72],[73,79]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",60,0,"1","社会团体、企业事业组织和其他社会组织对在本单位内发生的破坏民族团结进步的行为，应当及时予以制止；未及时制止，造成不良后果或者影响的，由上级机关或者有关主管部门予以警告或者通报批评，并对直接负责的主管人员和其他直接责任人员依法追究法律责任。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[0,4],[5,11],[12,18],[48,53],[54,65],[66,89],[90,118]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",62,0,"2","煽动或者资助实施前款行为，构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[0,2],[4,6]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",57,0,"1","国家机关及其工作人员不履行或者不正确履行本法规定职责的，或者对本法第五十八条、第五十九条、第六十条、第六十一条规定的违法行为未及时予以制止并依法予以处理的，由其主管部门或者有关机关责令改正；造成不良后果或者影响的，对负有责任的领导人员和直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[33,38],[39,44],[45,49],[50,55],[95,106],[107,130],[131,136],[137,145]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",54,0,"1","公民对破坏民族团结进步的行为有权进行投诉和举报，对国家机关及其工作人员不履行或者不正确履行铸牢中华民族共同体意识、促进民族团结进步法定职责的行为有权进行检举。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[18,23],[76,78]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",31,0,"2","网络运营者应当加强对其用户发布的信息的管理，发现含有前款规定的破坏民族团结进步内容的信息的，应当依法立即停止传输该信息，采取消除等处置措施，防止信息扩散，保存有关记录，并向有关主管部门报告。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[50,59],[60,69],[70,76],[77,83],[85,94]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",9,0,"1","村民委员会根据需要设人民调解、治安保卫、公共卫生、人居环境、老年人和妇女儿童工作等委员会。村民委员会成员可以兼任下属委员会的成员。人口少的村的村民委员会可以不设下属委员会，由村民委员会成员分工负责有关工作。"],"owners":["CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations"],"spans":[[2,5],[10,14],[15,19],[20,24],[25,29],[30,44],[45,64],[65,102]],"unmappedClauses":[]}
-
--- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",9,0,"1","居民委员会根据需要设人民调解、治安保卫、公共卫生、环境和物业管理、老年人和妇女儿童工作等委员会。"],"owners":["CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations"],"spans":[[2,5],[10,14],[15,19],[20,24],[25,32],[33,47]],"unmappedClauses":[]}
+-- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",76,0,"1","乡、民族乡、镇的人民政府行使下列职权："],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"],"spans":[[0,1],[2,5],[6,12]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",85,0,"1","省、自治区的人民政府在必要的时候，经国务院批准，可以设立若干派出机关。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans"],"spans":[[0,1],[2,5],[30,34]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",85,0,"2","县、自治县的人民政府在必要的时候，经省、自治区、直辖市的人民政府批准，可以设立若干区公所，作为它的派出机关。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans"],"spans":[[0,1],[2,5],[41,44]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",85,0,"3","市辖区、不设区的市的人民政府，经上一级人民政府批准，可以设立若干街道办事处，作为它的派出机关。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans"],"spans":[[0,3],[4,9],[32,37]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",86,0,"1","街道办事处在本辖区内办理派出它的人民政府交办的公共服务、公共管理、公共安全等工作，"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"],"spans":[[23,27],[28,32],[33,40]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",88,0,"1","乡、民族乡、镇的人民政府和街道办事处可以根据实际情况建立居民列席有关会议的制度。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination"],"spans":[[0,1],[2,5],[6,12],[13,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",1,0,"1","为了健全国务院的组织和工作制度，保障和规范国务院行使职权，根据宪法，制定本法。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[0,15],[16,28],[29,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",2,0,"1","中华人民共和国国务院，即中央人民政府，是最高国家权力机关的执行机关，是最高国家行政机关。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[11,18],[19,33],[34,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",3,0,"2","国务院坚持以人民为中心、全心全意为人民服务，坚持和发展全过程人民民主，始终同人民保持密切联系，倾听人民的意见和建议，建设人民满意的法治政府、创新政府、廉洁政府和服务型政府。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[65,69],[70,74],[75,79],[80,85]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",4,0,"1","国务院对全国人民代表大会负责并报告工作；在全国人民代表大会闭会期间，对全国人民代表大会常务委员会负责并报告工作。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[3,19],[20,33],[35,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",5,0,"1","国务院由总理、副总理、国务委员、各部部长、各委员会主任、中国人民银行行长、审计长、秘书长组成。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[4,6],[7,10],[11,15],[16,20],[21,27],[28,36],[37,40],[41,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",5,0,"3","副总理、国务委员协助总理工作，按照分工负责分管领域工作；受总理委托，负责其他方面的工作或者专项任务；根据统一安排，代表国务院进行外事活动。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[15,27],[28,49],[50,68]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",7,0,"1","国务院实行国务院全体会议和国务院常务会议制度。国务院全体会议由国务院全体成员组成。国务院常务会议由总理、副总理、国务委员、秘书长组成。总理召集和主持国务院全体会议和国务院常务会议。国务院工作中的重大问题，必须经国务院常务会议或者国务院全体会议讨论决定。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[52,55],[56,60],[61,64]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",8,0,"1","国务院全体会议的主要任务是讨论决定政府工作报告、国民经济和社会发展规划等国务院工作中的重大事项，部署国务院的重要工作。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties","CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[0,23],[24,47],[48,58]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",8,0,"2","国务院常务会议的主要任务是讨论法律草案、审议行政法规草案，讨论、决定、通报国务院工作中的重要事项。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties","CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[0,19],[20,28],[29,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",8,0,"3","国务院全体会议和国务院常务会议讨论决定的事项，除依法需要保密的外，应当及时公布。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties","CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[0,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",8,0,"4","国务院根据需要召开总理办公会议和国务院专题会议。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties","CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[0,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_007","2024-03-11",9,0,"1","国务院发布的行政法规、决定、命令，向全国人民代表大会或者全国人民代表大会常务委员会提出的议案，任免人员，由总理签署。"],"owners":["CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings"],"spans":[[0,16],[17,46],[47,51]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",3,0,"2","居民委员会的设立、撤销、规模调整，由街道办事处提出，报不设区的市、市辖区的人民政府批准。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[17,25],[26,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",3,0,"2","由街道办事处提出，报不设区的市、市辖区的人民政府批准。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,8],[9,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",9,0,"1","居民委员会根据需要设人民调解、治安保卫、公共卫生、环境和物业管理、老年人和妇女儿童工作等委员会。"],"owners":["CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations"],"spans":[[2,5],[10,14],[15,19],[20,24],[25,32],[33,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",14,0,"1","由本社区全体有选举权的居民或者由每户派代表选举产生；根据居民意见，也可以由居民代表选举产生。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,13],[15,25],[26,45]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",24,0,"1","居民会议或者居民代表会议"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,4],[6,12]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",24,0,"1","居民委员会成员出缺，可以通过居民会议或者居民代表会议补选。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[14,18],[20,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",26,0,"2","十分之一以上的年满十八周岁居民、户的代表或者三分之一以上的居民代表"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,15],[16,20],[22,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",26,0,"2","有十分之一以上的年满十八周岁居民、户的代表或者三分之一以上的居民代表提议，应当召集居民会议。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[1,16],[17,21],[23,34]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",27,0,"1","全体十八周岁以上的本社区居民或者户的代表"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,14],[16,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",27,0,"1","居民会议应当有全体十八周岁以上的本社区居民或者户的代表的过半数参加。"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[7,21],[23,27]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",42,0,"1","居民委员会开展本社区公益活动或者社区服务项目，可以向街道办事处以及不设区的市、市辖区的人民政府申请经费支持，也可以根据自愿原则向居民或者受益的驻社区单位筹集资金"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[64,66],[68,76]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_016","2025-10-28",42,0,"1","居民或者受益的驻社区单位"],"owners":["CnLaw.Semantics.Constitutional.ResidentsCommittee.Governance"],"spans":[[0,2],[4,12]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",9,0,"1","村民委员会根据需要设人民调解、治安保卫、公共卫生、人居环境、老年人和妇女儿童工作等委员会。村民委员会成员可以兼任下属委员会的成员。人口少的村的村民委员会可以不设下属委员会，由村民委员会成员分工负责有关工作。"],"owners":["CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations"],"spans":[[2,5],[10,14],[15,19],[20,24],[25,29],[30,44],[45,64],[65,102]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",18,0,"1","被开除中国共产党党籍，因犯罪受过刑事处罚，利用宗族或者黑恶势力从事非法活动，组织或者参加非法宗教活动或者邪教活动的，不得作为候选人。"],"owners":["CnLaw.Semantics.Constitutional.VillageElection.Procedure"],"spans":[[0,10],[11,20],[21,37],[38,56]],"unmappedClauses":[]}
 
@@ -103,6 +148,150 @@ def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVe
 -- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",23,0,"1","村民委员会成员出缺，可以由村民会议或者村民代表会议进行补选。"],"owners":["CnLaw.Semantics.Constitutional.VillageElection.Procedure"],"spans":[[13,17],[19,25]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",25,0,"2","村民会议由村民委员会召集。"],"owners":["CnLaw.Semantics.Constitutional.VillageElection.Procedure"],"spans":[[5,10]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",1,0,"1","为了促进民族团结进步，铸牢中华民族共同体意识，推进中华民族共同体建设，推动实现中华民族伟大复兴，根据宪法，制定本法。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[2,10],[11,22],[23,34],[35,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",2,0,"1","民族团结进步事业坚持中国共产党的全面领导，高举中国特色社会主义伟大旗帜，坚持马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观，全面贯彻习近平新时代中国特色社会主义思想，巩固各民族团结奋斗的共同思想政治基础，坚定不移走中国特色解决民族问题的正确道路，为强国建设、民族复兴凝聚力量。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[10,20],[75,95],[98,114],[120,135]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",3,0,"1","铸牢中华民族共同体意识，应当引导各族人民牢固树立休戚与共、荣辱与共、生死与共、命运与共的共同体理念，增强中华民族凝聚力。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[24,28],[29,33],[34,38],[39,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",4,0,"1","推进中华民族共同体建设，应当统筹经济、政治、文化、社会和生态文明建设，全面实现各民族共同繁荣发展，确保各族人民共同当家做主人，构筑中华民族共有精神家园，促进各民族全方位互嵌和广泛交往交流交融，共同守护人与自然和谐共生的生态家园，推动中华民族成为认同度更高、凝聚力更强的命运共同体。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[16,18],[19,21],[22,24],[25,27],[28,34],[35,48],[49,62],[63,75],[76,95],[96,113]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",5,0,"2","中华人民共和国各民族一律平等。禁止对任何民族的歧视和压迫。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[0,14],[23,25],[26,28]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",6,0,"1","中华民族共同体意识是民族团结之本。国家坚持增进共同性、尊重和包容差异性，促进各民族守望相助、和谐共处，维护中华民族大团结。禁止破坏民族团结和制造民族分裂的行为。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[0,16],[21,26],[27,35],[63,69],[70,76]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",7,0,"1","国家推动各民族共同团结奋斗、共同繁荣发展，促进物质文明、政治文明、精神文明、社会文明、生态文明协调发展，全面推进中华民族发展进步。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[23,27],[28,32],[33,37],[38,42],[43,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",8,0,"1","国家坚持和完善民族区域自治制度，维护国家统一和民族团结。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[2,15],[16,22],[23,27]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",9,0,"1","国家坚持依法治理民族事务，依法保障各族群众合法权益，加强宪法法律宣传教育，增强各族群众的国家意识、公民意识、法治意识，维护社会主义法治的统一、尊严和权威，在法治轨道上推进民族事务治理体系和治理能力现代化。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[4,12],[13,25],[26,36],[44,48],[49,53],[54,58],[59,76]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",10,0,"1","中华人民共和国公民有维护国家统一和全国各民族团结的义务，应当维护国家主权、安全、发展利益。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[32,36],[37,39],[40,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",10,0,"2","民族团结进步事业不受外部势力的干涉。坚决反对一切以民族、宗教、人权等借口对中华人民共和国实施污蔑抹黑、遏制打压、渗透破坏等行为。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples"],"spans":[[28,30],[31,36],[46,50],[51,55],[56,63]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",11,0,"1","国家坚持以社会主义核心价值观为引领，深化爱国主义、集体主义、社会主义教育，引导各族群众弘扬以爱国主义为核心的民族精神和以改革创新为核心的时代精神，坚定对伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义的认同。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[76,80],[81,85],[86,90],[91,96],[97,105]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",12,0,"1","国家组织开展中国共产党史、新中国史、改革开放史、社会主义发展史、中华民族发展史宣传教育，引导各族群众牢固树立正确的国家观、历史观、民族观、文化观、宗教观。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[6,12],[13,17],[18,23],[24,31],[32,39],[57,60],[61,64],[65,68],[69,72],[73,76]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",12,0,"2","中华人民共和国公民应当增强国家观念，传承和弘扬爱国主义精神，维护国旗、国歌、国徽等国家象征和标志的尊严。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[32,34],[35,37],[38,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",13,0,"3","各级人民政府应当加强对反映中华民族共同体形成和发展的文物古迹、传统建筑、名城名镇名村、历史街区、传统村落以及非物质文化遗产等各类文化资源的发掘、保护和合理利用。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[26,30],[31,35],[36,42],[43,47],[48,52],[54,68],[69,71],[72,74],[75,79]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",14,0,"2","各级人民政府应当鼓励和支持在公共设施、规划及建筑设计、景区展陈、地名命名和公众活动等方面，表现和展示中华文化符号和中华民族形象。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[14,18],[19,26],[27,31],[32,36],[37,41]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",14,0,"3","中华人民共和国公民应当维护中华民族的形象，尊重中华民族形成和发展的历史，不得进行侮辱、贬损和亵渎。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[40,42],[43,45],[46,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",15,0,"4","国家机关、社会团体、企业事业组织和其他社会组织，在公共场合需要同时使用国家通用语言文字和少数民族语言文字的，应当在位置、顺序等方面突出国家通用语言文字。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[0,4],[5,9],[10,16],[17,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",15,0,"5","国家尊重和保障少数民族语言文字的学习和使用，推动少数民族语言文字的规范化、标准化和信息化建设，支持少数民族古籍的保护、整理、研究和利用。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[56,58],[59,61],[62,64],[65,67]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",16,0,"1","各级各类学校及其他教育机构应当将铸牢中华民族共同体意识的要求贯穿教育全过程，融入课堂教学、社会实践、主题教育和网络教育相结合的教育体系。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[40,44],[45,49],[50,54],[55,59]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",17,0,"1","国家推动中国自主的中华民族共同体史料体系、话语体系、理论体系建设，支持高等学校、科研机构等单位加强对中华民族共同体重大基础性问题的研究，阐释中华民族和中华文明多元一体格局的历史与内涵，揭示中华民族形成和发展的道理、学理、哲理。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[16,20],[21,25],[26,30]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",18,0,"1","国家将铸牢中华民族共同体意识教育纳入国民教育、干部教育、社会教育体系。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[18,22],[23,27],[28,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",18,0,"2","各级人民政府应当充分利用中华优秀传统文化资源、红色资源和体现中国特色社会主义建设成就的各类资源，因地制宜采取多种形式，广泛开展铸牢中华民族共同体意识教育。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[12,22],[23,27],[28,47]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",19,0,"1","报刊、广播、电视等新闻媒体和出版单位、网络服务提供者应当开展有关铸牢中华民族共同体意识、推进中华民族共同体建设的宣传报道、成就展示等工作。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[9,13],[14,18],[19,26]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",20,0,"2","未成年人的父母或者其他监护人应当依法履行家庭教育责任，教育和引导未成年人热爱中国共产党、热爱祖国、热爱人民、热爱中华民族，树立中华民族一家亲的观念，不得向未成年人灌输不利于民族团结进步的观念。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[36,43],[44,48],[49,53],[54,60]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",21,0,"1","国家支持香港特别行政区、澳门特别行政区开展中华民族历史、中华文化和国情教育，引导香港特别行政区同胞、澳门特别行政区同胞自觉维护国家主权、安全、发展利益。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome"],"spans":[[40,59]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",22,0,"1","县级以上人民政府应当统筹经济社会发展规划和公共资源配置"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[12,20],[21,27]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",23,0,"3","地方各级人民政府"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[0,8]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",23,0,"3","地方各级人民政府应当组织和引导各族群众共同参与社区建设、社区治理、社区活动"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[0,8],[23,27],[28,32],[33,37]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",24,0,"1","县级以上人民政府应当加强民族地区之间、民族地区与其他地区之间人口流动服务平台的共建和信息的共享"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[12,18],[19,30]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",24,0,"1","民族地区之间、民族地区与其他地区之间"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[0,6],[7,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",25,0,"1","县级以上人民政府应当依法保障民族地区之间、民族地区与其他地区之间跨区域就业创业公民的合法权益"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[14,20],[21,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",25,0,"1","民族地区之间、民族地区与其他地区之间"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[0,6],[7,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",26,0,"3","各级各类学校及其他教育机构应当结合学校和学生的特点，促进各族学生共同学习、共同生活、共同成长进步"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[32,36],[37,41],[42,48]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",27,0,"1","各级人民政府应当支持学校、群团组织和其他社会组织，利用中华民族共同体形成和发展的历史文化资源，开展青少年跨区域社会实践、研学游学和参观考察等交流活动，增强民族自豪感和自信心。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[10,12],[13,17],[18,24],[55,59],[60,64],[65,74]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",28,0,"1","各级人民政府应当鼓励和支持志愿者和志愿服务组织，在各类志愿服务活动中促进各族群众的交流合作和友爱互助。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[13,16],[17,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",29,0,"2","各级人民政府应当支持图书馆、博物馆、文化馆（站）、纪念馆、美术馆、科技馆、工人文化宫、青少年宫等公共文化服务单位，开展反映中华民族历史和国家繁荣发展等方面内容的展示和交流活动。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[10,13],[14,17],[18,24],[25,28],[29,32],[33,36],[37,42],[43,56]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",29,0,"3","各级人民政府应当依托中华民族丰富的文化、体育等各类资源，鼓励和支持举办各族群众喜闻乐见、共同参与的中华民族传统节日、民俗文化、体育赛事等交流活动。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[49,57],[58,62],[63,72]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",30,0,"2","县级以上人民政府民族工作部门应当会同文化和旅游、文物等部门，依托中华民族共同体理论和史料，规范展陈展示、讲解等内容。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[18,23],[24,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",31,0,"2","网络运营者应当加强对其用户发布的信息的管理，发现含有前款规定的破坏民族团结进步内容的信息的，应当依法立即停止传输该信息，采取消除等处置措施，防止信息扩散，保存有关记录，并向有关主管部门报告。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[50,59],[60,69],[70,76],[77,83],[85,94]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",32,0,"1","国家贯彻新发展理念，支持民族地区全面深化改革开放、全面融入国家发展战略、提升自我发展能力，加快民族地区高质量发展，推进各民族共同富裕，推动各民族共同迈向社会主义现代化。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[16,24],[25,35],[36,44],[51,56],[62,66]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",33,0,"1","县级以上人民政府及其有关部门制定和实施经济社会发展领域的规划计划、政策措施，应当有利于铸牢中华民族共同体意识、推进中华民族共同体建设，有利于维护国家统一、反对分裂，有利于改善民生、凝聚人心。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[40,66],[67,81],[82,94]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",34,0,"2","国家支持民族地区结合区域主体功能定位，统筹发展和安全，在维护国家边疆安全、资源能源安全、粮食安全和生态安全等方面担起使命责任、充分发挥作用。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[30,36],[37,43],[44,48],[49,53]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",35,0,"1","国务院有关部门和县级以上地方人民政府应当加强交通、能源、水利、信息、物流等基础设施建设，推进民族地区与其他地区之间的互联互通。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[22,24],[25,27],[28,30],[31,33],[34,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",36,0,"2","国务院有关部门和县级以上地方人民政府应当支持民族地区立足资源禀赋并利用现代科学技术，发展农林牧渔业、农副食品加工业、纺织业、文化旅游业，以及传统工艺、传统医药等特色优势产业，发展壮大新型农村集体经济，推进乡村全面振兴和城乡融合发展。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[44,49],[50,57],[58,61],[62,67],[70,74],[75,86]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",37,0,"1","国务院有关部门和县级以上地方人民政府应当推动就业、教育、医疗等方面公共服务资源的合理配置，增强基本公共服务均衡性和可及性，促进民族地区各级各类教育协调发展，提高民族地区公共服务保障能力。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[22,24],[28,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",38,0,"1","国务院有关部门和县级以上地方人民政府应当统筹优化农业、生态、城镇等各类空间布局，加强民族地区的生态环境保护和自然资源的可持续利用，引导各族群众共同维护中华民族永续发展的生态空间。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[24,26],[30,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",39,0,"2","国务院有关部门和边境地区县级以上地方人民政府应当加强沿边城镇体系建设，健全开发开放政策，推进开发开放平台和产业平台设施建设，增强产业支撑能力，支持边境贸易，发展边境旅游，鼓励跨境经济合作。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[73,77],[80,84],[87,93]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",40,0,"2","国家保护公民婚姻自由。任何组织和个人不得以民族身份、风俗习惯、宗教信仰等为由干涉婚姻自由。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity"],"spans":[[0,10],[21,25],[26,30],[31,38]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",41,0,"1","坚持和完善党委统一领导、政府依法管理、统一战线工作部门牵头协调、民族工作部门履职尽责、各部门通力合作、全社会共同参与的民族工作格局，健全民族工作协调机制。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[5,11],[12,18],[19,31],[32,42],[43,50],[51,58]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",41,0,"2","中央统一战线工作部门、国务院民族工作部门负责全国铸牢中华民族共同体意识、促进民族团结进步等工作的统筹协调和督促落实。地方各级统一战线工作部门、民族工作部门负责本地区铸牢中华民族共同体意识、促进民族团结进步等工作的协调推动、组织实施和督促落实。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,20],[58,77]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",42,0,"1","中央和国家机关各部门、地方各机关各部门在各自职责范围内开展铸牢中华民族共同体意识、促进民族团结进步工作。各机关对在本单位内发生的破坏民族团结进步的行为应当及时予以制止。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,10],[11,19],[52,83]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",43,0,"1","各级人民代表大会和县级以上人民代表大会常务委员会依照法定职权，在各项工作中落实铸牢中华民族共同体意识、推进中华民族共同体建设的要求。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,8],[9,24]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",44,0,"1","工会、共产主义青年团、妇女联合会、工商业联合会、文学艺术界联合会、作家协会、科学技术协会、归国华侨联合会、台湾同胞联谊会、残疾人联合会和其他群团组织，应当发挥各自优势，面向所联系的领域开展铸牢中华民族共同体意识工作，团结所联系的群体为中华民族共同体建设贡献力量。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,2],[3,10],[11,16],[17,23],[24,32],[33,37],[38,44],[45,52],[53,60],[61,67],[68,74]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",45,0,"2","行业协会、商会、学会和基金会等社会组织，应当将铸牢中华民族共同体意识的要求，体现在行业自律规范、职业道德准则或者组织章程中，结合业务工作促进民族团结进步。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,4],[5,7],[8,10],[11,19],[41,47],[48,54],[56,60]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",46,0,"1","宗教团体、宗教院校和宗教活动场所，应当开展铸牢中华民族共同体意识宣传教育，坚持我国宗教中国化方向，引导宗教与社会主义社会相适应，引导宗教教职人员、信教群众弘扬爱国主义传统，促进民族和睦、宗教和顺、社会和谐。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,4],[5,9],[10,16]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",47,0,"1","基层人民政府应当对居民委员会、村民委员会开展铸牢中华民族共同体意识工作给予指导、支持和帮助。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[9,14],[15,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",48,0,"1","军队依照本法和有关法律规定，结合国防活动开展铸牢中华民族共同体意识宣传教育，充分利用自身资源保障中华民族共同体建设，巩固和发展军政军民团结，维护国家统一和安全。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[14,37],[38,57],[58,69],[70,79]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",49,0,"1","国家将铸牢中华民族共同体意识的要求贯穿干部的培养、选拔、使用和管理全过程，加强民族地区干部队伍建设，重视培养和使用少数民族干部。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[25,27],[31,33]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",50,0,"1","县级以上人民政府应当将铸牢中华民族共同体意识、促进民族团结进步工作纳入国民经济和社会发展规划及年度计划，将相关工作经费列入预算"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[35,46],[47,51],[61,63]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",51,0,"1","国家将民族事务纳入共建共治共享的社会治理机制，加强组织协调和基层治理力量，强化科技支撑，提升社会治理效能。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[9,22],[25,36],[39,43]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",52,0,"1","国务院有关部门和地方各级人民政府应当贯彻总体国家安全观，健全民族领域重大事项请示报告制度，加强对民族领域重大风险隐患的排查、识别、评估、预警和处置，提升防范化解风险的能力，维护国家安全和社会稳定。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[59,61],[62,64],[65,67],[68,70],[71,73]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",53,0,"1","地方各级人民政府和有关机关应当加强矛盾纠纷预防和化解能力建设，发挥多元化纠纷解决机制的作用，准确认定纠纷的性质，依法处理和化解纠纷，维护民族团结。任何组织和个人不得以民族身份、风俗习惯、宗教信仰等为由，故意引发或者激化矛盾，扰乱公共秩序。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[0,72],[83,87],[88,92],[93,100]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",54,0,"1","公民对破坏民族团结进步的行为有权进行投诉和举报，对国家机关及其工作人员不履行或者不正确履行铸牢中华民族共同体意识、促进民族团结进步法定职责的行为有权进行检举。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[18,23],[76,78]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",55,0,"2","对在民族团结进步事业中做出突出贡献的集体和个人，按照国家有关规定给予表彰、奖励。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards"],"spans":[[18,20],[21,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",57,0,"1","国家机关及其工作人员不履行或者不正确履行本法规定职责的，或者对本法第五十八条、第五十九条、第六十条、第六十一条规定的违法行为未及时予以制止并依法予以处理的，由其主管部门或者有关机关责令改正；造成不良后果或者影响的，对负有责任的领导人员和直接责任人员依法给予处分；构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[33,38],[39,44],[45,49],[50,55],[95,106],[107,130],[131,136],[137,145]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",59,0,"1","任何组织和个人以民族身份为由实施就业歧视、拒绝提供商品或者服务，或者实施法律法规禁止的其他歧视行为的，由县级以上民族工作、人力资源和社会保障、市场监管等有关部门按照职责责令改正；造成不良后果或者影响的，予以警告或者通报批评。法律法规另有处罚规定的，从其规定。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[16,20],[21,31],[36,49],[56,60],[61,70],[71,75],[89,100],[101,111],[112,123],[124,128]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",60,0,"1","社会团体、企业事业组织和其他社会组织对在本单位内发生的破坏民族团结进步的行为，应当及时予以制止；未及时制止，造成不良后果或者影响的，由上级机关或者有关主管部门予以警告或者通报批评，并对直接负责的主管人员和其他直接责任人员依法追究法律责任。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[0,4],[5,11],[12,18],[48,53],[54,65],[66,89],[90,118]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",61,0,"1","网络运营者违反本法规定，未履行管理责任的，由网信、电信、公安、国家安全、新闻出版、广播电视等有关主管部门按照职责责令改正；拒不改正或者情节严重的，依法给予处罚。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[22,24],[25,27],[28,30],[31,35],[36,40],[41,45],[61,65],[67,72],[73,79]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",62,0,"1","组织、策划、实施暴力恐怖活动、民族分裂活动或者宗教极端活动，构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[0,2],[3,5],[6,14],[15,21],[23,29]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",62,0,"2","煽动或者资助实施前款行为，构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[0,2],[4,6]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",64,0,"1","省、自治区、直辖市和设区的市、自治州人民代表大会及其常务委员会，可以结合当地实际情况，制定促进民族团结进步的地方性法规。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[0,1],[2,5],[6,9],[10,14],[15,24],[26,31]],"unmappedClauses":[]}
 
 section
 /-! 2023年《立法法》第105条第1款。全国性法律就同一事项的新一般规定与旧特别规定不一致且
@@ -882,6 +1071,2198 @@ end
     CnLaw.Semantics.Constitutional.Legislation.Promulgation.plenaryStagesProjection
     NormSemanticsPilot.legislation2023)
 
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",75,0,"2","国务院法制机构应当向国务院提出审查报告和草案修改稿，审查报告应当对草案主要问题作出说明。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art75P2ReportNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art75P2ReportNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",72,0,"2","行政法规可以就下列事项作出规定：\n（一）为执行法律的规定需要制定行政法规的事项；\n（二）宪法第八十九条规定的国务院行政管理职权的事项。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art72P2MattersNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art72P2MattersNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",73,0,"1","国务院法制机构应当根据国家总体工作部署拟订国务院年度立法计划，报国务院审批。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art73P1PlanNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art73P1PlanNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",74,0,"1","听取意见可以采取座谈会、论证会、听证会等多种形式。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art74P1FormsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art74P1FormsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",75,0,"1","行政法规起草工作完成后，起草单位应当将草案及其说明、各方面对草案主要问题的不同意见和其他有关资料送国务院法制机构进行审查。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art75P1SubmitNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art75P1SubmitNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",73,0,"2","国务院有关部门认为需要制定行政法规的，应当向国务院报请立项。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art73P2ProposalNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art73P2ProposalNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",74,0,"1","行政法规由国务院有关部门或者国务院法制机构具体负责起草，重要行政管理的法律、行政法规草案由国务院法制机构组织起草。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art74P1DraftingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art74P1DraftingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",76,0,"1","行政法规的决定程序依照中华人民共和国国务院组织法的有关规定办理。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art76DecisionNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art76DecisionNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",72,0,"1","国务院根据宪法和法律，制定行政法规。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art72P1EnactNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art72P1EnactNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",78,0,"2","在国务院公报上刊登的行政法规文本为标准文本。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art78P2StandardNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art78P2StandardNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",74,0,"1","行政法规在起草过程中，应当广泛听取有关机关、组织、人民代表大会代表和社会公众的意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art74P1ConsultNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art74P1ConsultNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",73,0,"1","国务院年度立法计划中的法律项目应当与全国人民代表大会常务委员会的立法规划和立法计划相衔接。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art73P1AlignNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art73P1AlignNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",78,0,"1","行政法规签署公布后，及时在国务院公报和中国政府法制信息网以及在全国范围内发行的报纸上刊载。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art78P1PublishNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art78P1PublishNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",79,0,"1","国务院可以根据改革发展的需要，决定就行政管理等领域的特定事项，在规定期限和范围内暂时调整或者暂时停止适用行政法规的部分规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art79PilotNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art79PilotNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",72,0,"3","应当由全国人民代表大会及其常务委员会制定法律的事项，国务院根据全国人民代表大会及其常务委员会的授权决定先制定的行政法规，经过实践检验，制定法律的条件成熟时，国务院应当及时提请全国人民代表大会及其常务委员会制定法律。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art72P3MatureNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art72P3MatureNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",77,0,"1","行政法规由总理签署国务院令公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art77P1PremierOrderNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art77P1PremierOrderNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",73,0,"1","国务院法制机构应当及时跟踪了解国务院各部门落实立法计划的情况，加强组织协调和督促指导。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art73P1TrackNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art73P1TrackNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",74,0,"2","行政法规草案应当向社会公布，征求意见，但是经国务院决定不公布的除外。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art74P2PublicCommentNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art74P2PublicCommentNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations","key":["legislation_law","2023-03-13",77,0,"2","有关国防建设的行政法规，可以由国务院总理、中央军事委员会主席共同签署国务院、中央军事委员会令公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.AdminRegNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art77P2JointOrderNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.AdministrativeRegulations.art77P2JointOrderNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",97,0,"2","地方政府规章签署公布后，及时在本级人民政府公报和中国政府法制信息网以及在本行政区域范围内发行的报纸上刊载。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art97P2PublishNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art97P2PublishNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",117,0,"1","中央军事委员会根据宪法和法律，制定军事法规。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art117P1MilRegNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art117P1MilRegNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",95,0,"2","地方政府规章应当经政府常务会议或者全体会议决定。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art95P2MeetingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art95P2MeetingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",91,0,"2","没有法律或者国务院的行政法规、决定、命令的依据，部门规章不得设定减损公民、法人和其他组织权利或者增加其义务的规范，不得增加本部门的权力或者减少本部门的法定职责。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art91P2BarNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art91P2BarNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",119,0,"3","最高人民法院、最高人民检察院以外的审判机关和检察机关，不得作出具体应用法律的解释。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art119P3BarNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art119P3BarNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",93,0,"6","没有法律、行政法规、地方性法规的依据，地方政府规章不得设定减损公民、法人和其他组织权利或者增加其义务的规范。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P6BarNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P6BarNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",94,0,"1","国务院部门规章和地方政府规章的制定程序，参照本法第三章的规定，由国务院规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art94ProcNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art94ProcNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",119,0,"1","最高人民法院、最高人民检察院作出的属于审判、检察工作中具体应用法律的解释，应当主要针对具体的法律条文，并符合立法的目的、原则和原意。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art119P1StandardsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art119P1StandardsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",93,0,"3","已经制定的地方政府规章，涉及上述事项范围以外的，继续有效。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P3LegacyNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P3LegacyNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",93,0,"4","除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市、自治州的人民政府开始制定规章的时间，与本省、自治区人民代表大会常务委员会确定的本市、自治州开始制定地方性法规的时间同步。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P4SyncNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P4SyncNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",93,0,"5","规章实施满两年需要继续实施规章所规定的行政措施的，应当提请本级人民代表大会或者其常务委员会制定地方性法规。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P5UpgradeNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P5UpgradeNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",120,0,"1","本法自2000年7月1日起施行。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art120EffectiveNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art120EffectiveNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",97,0,"1","部门规章签署公布后，及时在国务院公报或者部门公报和中国政府法制信息网以及在全国范围内发行的报纸上刊载。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art97P1PublishNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art97P1PublishNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",91,0,"2","部门规章规定的事项应当属于执行法律或者国务院的行政法规、决定、命令的事项。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art91P2ExecNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art91P2ExecNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",119,0,"1","遇有本法第四十八条第二款规定情况的，应当向全国人民代表大会常务委员会提出法律解释的要求或者提出制定、修改有关法律的议案。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art119P1ReferralNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art119P1ReferralNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",117,0,"2","中国人民解放军各战区、军兵种和中国人民武装警察部队，可以根据法律和中央军事委员会的军事法规、决定、命令，在其权限范围内，制定军事规章。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art117P2MilRuleNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art117P2MilRuleNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",96,0,"2","地方政府规章由省长、自治区主席、市长或者自治州州长签署命令予以公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art96P2SignNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art96P2SignNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",117,0,"4","军事法规、军事规章的制定、修改和废止办法，由中央军事委员会依照本法规定的原则规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art117P4MethodNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art117P4MethodNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",93,0,"5","应当制定地方性法规但条件尚不成熟的，因行政管理迫切需要，可以先制定地方政府规章。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P5ProvisionalNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P5ProvisionalNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",118,0,"1","国家监察委员会根据宪法和法律、全国人民代表大会常务委员会的有关决定，制定监察法规，报全国人民代表大会常务委员会备案。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art118SupervisionNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art118SupervisionNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",91,0,"1","国务院各部、委员会、中国人民银行、审计署和具有行政管理职能的直属机构以及法律规定的机构，可以根据法律和国务院的行政法规、决定、命令，在本部门的权限范围内，制定规章。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art91P1PowerNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art91P1PowerNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",95,0,"1","部门规章应当经部务会议或者委员会会议决定。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art95P1MeetingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art95P1MeetingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",117,0,"3","军事法规、军事规章在武装力量内部实施。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art117P3ScopeNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art117P3ScopeNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",93,0,"2","地方政府规章可以就下列事项作出规定：\n（一）为执行法律、行政法规、地方性法规的规定需要制定规章的事项；\n（二）属于本行政区域的具体行政管理事项。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P2MattersNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P2MattersNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",93,0,"3","设区的市、自治州的人民政府根据本条第一款、第二款制定地方政府规章，限于城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P3DomainsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P3DomainsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",92,0,"1","涉及两个以上国务院部门职权范围的事项，应当提请国务院制定行政法规或者由国务院有关部门联合制定规章。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art92JointNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art92JointNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",96,0,"1","部门规章由部门首长签署命令予以公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art96P1SignNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art96P1SignNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",119,0,"2","最高人民法院、最高人民检察院作出的属于审判、检察工作中具体应用法律的解释，应当自公布之日起三十日内报全国人民代表大会常务委员会备案。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.SpecialNormsClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art119P2FilingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art119P2FilingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",93,0,"1","省、自治区、直辖市和设区的市、自治州的人民政府，可以根据法律、行政法规和本省、自治区、直辖市的地方性法规，制定规章。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P1PowerNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art93P1PowerNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms","key":["legislation_law","2023-03-13",97,0,"3","在国务院公报或者部门公报和地方人民政府公报上刊登的规章文本为标准文本。","List CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.RulesNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art97P3StandardNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms.art97P3StandardNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",100,0,"2","省、自治区的人民政府制定的规章的效力高于本行政区域内的设区的市、自治州的人民政府制定的规章。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art100P2Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art100P2NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",110,0,"1","由全国人民代表大会有关的专门委员会和常务委员会工作机构进行审查、提出意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art110P1ReviewNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art110P1ReviewNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",112,0,"1","制定机关应当在两个月内研究提出是否修改或者废止的意见，并向全国人民代表大会宪法和法律委员会、有关的专门委员会或者常务委员会工作机构反馈。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art112P1FeedbackNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art112P1FeedbackNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1.5","（五）根据授权制定的法规应当报授权决定规定的机关备案；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item5DelegatedNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item5DelegatedNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",107,0,"1","法律、行政法规、地方性法规、自治条例和单行条例、规章有下列情形之一的，由有关机关依照本法第一百零八条规定的权限予以改变或者撤销：","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art107IntroNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art107IntroNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",108,0,"1.3","（三）国务院有权改变或者撤销不适当的部门规章和地方政府规章；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item3Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item3NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",101,0,"1","自治条例和单行条例依法对法律、行政法规、地方性法规作变通规定的，在本自治地方适用自治条例和单行条例的规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art101P1Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art101P1NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1","设区的市、自治州的人民代表大会及其常务委员会制定的地方性法规，由省、自治区的人民代表大会常务委员会报全国人民代表大会常务委员会和国务院备案；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item2MunNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item2MunNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1","自治条例、单行条例报送备案时，应当说明对法律、行政法规、地方性法规作出变通的情况；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item3ExplainNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item3ExplainNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",101,0,"2","经济特区法规根据授权对法律、行政法规、地方性法规作变通规定的，在本经济特区适用经济特区法规的规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art101P2Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art101P2NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",100,0,"1","地方性法规的效力高于本级和下级地方政府规章。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art100P1Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art100P1NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",114,0,"1","其他接受备案的机关对报送备案的地方性法规、自治条例和单行条例、规章的审查程序，按照维护法制统一的原则，由接受备案的机关规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art114OtherOrganNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art114OtherOrganNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",104,0,"1","法律、行政法规、地方性法规、自治条例和单行条例、规章不溯及既往，但为了更好地保护公民、法人和其他组织的权利和利益而作的特别规定除外。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art104Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art104NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",112,0,"2","制定机关按照所提意见对行政法规、地方性法规、自治条例和单行条例进行修改或者废止的，审查终止。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art112P2TerminateNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art112P2TerminateNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",106,0,"1","地方性法规、规章之间不一致时，由有关机关依照下列规定的权限作出裁决：","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P1IntroNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P1IntroNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",112,0,"3","应当向委员长会议提出予以撤销的议案、建议，由委员长会议决定提请常务委员会会议审议决定。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art112P3RevokeMotionNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art112P3RevokeMotionNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1","设区的市、自治州的人民政府制定的规章应当同时报省、自治区的人民代表大会常务委员会和人民政府备案；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item4MunProvNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item4MunProvNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",102,0,"1","部门规章之间、部门规章与地方政府规章之间具有同等效力，在各自的权限范围内施行。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art102Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art102NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1.3","（三）自治州、自治县的人民代表大会制定的自治条例和单行条例，由省、自治区、直辖市的人民代表大会常务委员会报全国人民代表大会常务委员会和国务院备案；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item3FilingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item3FilingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",108,0,"1.2","（二）全国人民代表大会常务委员会有权撤销同宪法和法律相抵触的行政法规，有权撤销同宪法、法律和行政法规相抵触的地方性法规，有权撤销省、自治区、直辖市的人民代表大会常务委员会批准的违背宪法和本法第八十五条第二款规定的自治条例和单行条例；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item2Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item2NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",105,0,"2","行政法规之间对同一事项的新的一般规定与旧的特别规定不一致，不能确定如何适用时，由国务院裁决。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art105P2Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art105P2NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1","地方政府规章应当同时报本级人民代表大会常务委员会备案；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item4LocalNpcscNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item4LocalNpcscNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",106,0,"1.2","（二）地方性法规与部门规章之间对同一事项的规定不一致，不能确定如何适用时，由国务院提出意见，国务院认为应当适用地方性法规的，应当决定在该地方适用地方性法规的规定；认为应当适用部门规章的，应当提请全国人民代表大会常务委员会裁决；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P1Item2Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P1Item2NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",115,0,"1","备案审查机关应当建立健全备案审查衔接联动机制，对应当由其他机关处理的审查要求或者审查建议，及时移送有关机关处理。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art115TransferNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art115TransferNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",112,0,"1","全国人民代表大会专门委员会、常务委员会工作机构在审查中认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题的，可以向制定机关提出书面审查意见；也可以由宪法和法律委员会与有关的专门委员会、常务委员会工作机构召开联合审查会议，要求制定机关到会说明情况，再向制定机关提出书面审查意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art112P1OpinionNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art112P1OpinionNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",99,0,"1","法律的效力高于行政法规、地方性法规、规章。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art99P1Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art99P1NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",110,0,"2","前款规定以外的其他国家机关和社会团体、企业事业组织以及公民认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触的，可以向全国人民代表大会常务委员会书面提出进行审查的建议","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art110P2SuggestNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art110P2SuggestNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1","经济特区法规、浦东新区法规、海南自由贸易港法规报送备案时，应当说明变通的情况。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item5SpecialExplainNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item5SpecialExplainNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",108,0,"1.1","（一）全国人民代表大会有权改变或者撤销它的常务委员会制定的不适当的法律，有权撤销全国人民代表大会常务委员会批准的违背宪法和本法第八十五条第二款规定的自治条例和单行条例；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item1Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item1NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",113,0,"1","并可以向社会公开。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art113PublicNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art113PublicNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",108,0,"1.6","（六）省、自治区的人民政府有权改变或者撤销下一级人民政府制定的不适当的规章；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item6Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item6NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",111,0,"2","国务院备案审查工作机构可以对报送备案的地方性法规、自治条例和单行条例，部门规章和省、自治区、直辖市的人民政府制定的规章进行主动审查，并可以根据需要进行专项审查。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art111P2Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art111P2NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1.2","（二）省、自治区、直辖市的人民代表大会及其常务委员会制定的地方性法规，报全国人民代表大会常务委员会和国务院备案；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item2ProvNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item2ProvNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",108,0,"1.7","（七）授权机关有权撤销被授权机关制定的超越授权范围或者违背授权目的的法规，必要时可以撤销授权。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item7Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item7NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",110,0,"1","国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院和各省、自治区、直辖市的人民代表大会常务委员会认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题的，可以向全国人民代表大会常务委员会书面提出进行审查的要求","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art110P1RequestNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art110P1RequestNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",103,0,"1","同一机关制定的法律、行政法规、地方性法规、自治条例和单行条例、规章，特别规定与一般规定不一致的，适用特别规定；新的规定与旧的规定不一致的，适用新的规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art103Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art103NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",108,0,"1.4","（四）省、自治区、直辖市的人民代表大会有权改变或者撤销它的常务委员会制定的和批准的不适当的地方性法规；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item4Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item4NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1.1","（一）行政法规报全国人民代表大会常务委员会备案；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item1Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item1NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",106,0,"2","根据授权制定的法规与法律规定不一致，不能确定如何适用时，由全国人民代表大会常务委员会裁决。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P2Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P2NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",113,0,"1","全国人民代表大会有关的专门委员会、常务委员会工作机构应当按照规定要求，将审查情况向提出审查建议的国家机关、社会团体、企业事业组织以及公民反馈","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art113FeedbackNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art113FeedbackNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",108,0,"1.5","（五）地方人民代表大会常务委员会有权撤销本级人民政府制定的不适当的规章；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item5Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108Item5NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",110,0,"2","由常务委员会工作机构进行审查；必要时，送有关的专门委员会进行审查、提出意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art110P2ReviewNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art110P2ReviewNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",116,0,"1","对法律、行政法规、地方性法规、自治条例和单行条例、规章和其他规范性文件，制定机关根据维护法制统一的原则和改革发展的需要进行清理。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art116CleanupNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art116CleanupNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",105,0,"1","法律之间对同一事项的新的一般规定与旧的特别规定不一致，不能确定如何适用时，由全国人民代表大会常务委员会裁决。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art105P1Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art105P1NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",111,0,"1","全国人民代表大会专门委员会、常务委员会工作机构可以对报送备案的行政法规、地方性法规、自治条例和单行条例等进行主动审查，并可以根据需要进行专项审查。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art111P1Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art111P1NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",99,0,"2","行政法规的效力高于地方性法规、规章。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art99P2Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art99P2NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1","行政法规、地方性法规、自治条例和单行条例、规章应当在公布后的三十日内依照下列规定报有关机关备案：","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109IntroNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109IntroNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",109,0,"1.4","（四）部门规章和地方政府规章报国务院备案；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item4ScNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art109Item4ScNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",106,0,"1.3","（三）部门规章之间、部门规章与地方政府规章之间对同一事项的规定不一致时，由国务院裁决。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P1Item3Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P1Item3NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",106,0,"1.1","（一）同一机关制定的新的一般规定与旧的特别规定不一致时，由制定机关裁决；","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P1Item1Norm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art106P1Item1NormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview","key":["legislation_law","2023-03-13",98,0,"1","一切法律、行政法规、地方性法规、自治条例和单行条例、规章都不得同宪法相抵触。","List CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.AppReviewStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art98NoConflictNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art98NoConflictNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",2,0,"1","法律、行政法规、地方性法规、自治条例和单行条例的制定、修改和废止，适用本法。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.NormScopeCategory","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art2P1Categories
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art2P1CategoriesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",15,0,"1","被授权机关应当严格按照授权决定行使被授予的权力。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art15P1Compliance
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art15P1ComplianceProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",11,0,"1","下列事项只能制定法律：","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art11ExclusiveLawList
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art11ExclusiveLawListProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",15,0,"2","被授权机关不得将被授予的权力转授给其他机关。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art15P2NoSubdelegation
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art15P2NoSubdelegationProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",6,0,"2","立法应当体现人民的意志，发扬社会主义民主，坚持立法公开，保障人民通过多种途径参与立法活动。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art6P2Clauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art6P2ClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",7,0,"2","法律规范应当明确、具体，具有针对性和可执行性。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art7P2Clauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art7P2ClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",13,0,"3","需要继续授权的，可以提出相关意见，由全国人民代表大会及其常务委员会决定。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art13P3Extension
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art13P3ExtensionProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",10,0,"1","全国人民代表大会和全国人民代表大会常务委员会根据宪法规定行使国家立法权。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art10P1Power
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art10P1PowerProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",10,0,"3","全国人民代表大会常务委员会制定和修改除应当由全国人民代表大会制定的法律以外的其他法律；在全国人民代表大会闭会期间，对全国人民代表大会制定的法律进行部分补充和修改，但是不得同该法律的基本原则相抵触。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art10P3NpcscLaws
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art10P3NpcscLawsProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",13,0,"1","授权决定应当明确授权的目的、事项、范围、期限以及被授权机关实施授权决定应当遵循的原则等。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art13P1Elements
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art13P1ElementsProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",4,0,"1","立法应当坚持以经济建设为中心，坚持改革开放，贯彻新发展理念，保障以中国式现代化全面推进中华民族伟大复兴。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art4DevelopmentClauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art4DevelopmentClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",13,0,"2","授权的期限不得超过五年，但是授权决定另有规定的除外。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art13P2TermLimit
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art13P2TermLimitProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",3,0,"1","立法应当坚持中国共产党的领导，坚持以马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观、习近平新时代中国特色社会主义思想为指导，推进中国特色社会主义法治体系建设，保障在法治轨道上全面建设社会主义现代化国家。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art3GuidanceClauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art3GuidanceClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",16,0,"2","修改法律的条件尚不成熟的，可以延长授权的期限，或者恢复施行有关法律规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art16P2ExtendOrRestore
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art16P2ExtendOrRestoreProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",16,0,"2","暂时调整或者暂时停止适用法律的部分规定的事项，实践证明可行的，由全国人民代表大会及其常务委员会及时修改有关法律；","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art16P2AmendDuty
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art16P2AmendDutyProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",6,0,"1","立法应当坚持和发展全过程人民民主，尊重和保障人权，保障和促进社会公平正义。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art6P1Clauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art6P1ClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",14,0,"1","法律制定后，相应立法事项的授权终止。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art14TerminationEffect
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art14TerminationEffectProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",9,0,"1","立法应当适应改革需要，坚持在法治下推进改革和在改革中完善法治相统一，引导、推动、规范、保障相关改革，发挥法治在国家治理体系和治理能力现代化中的重要作用。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art9ReformClauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art9ReformClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",16,0,"1","全国人民代表大会及其常务委员会可以根据改革发展的需要，决定就特定事项授权在规定期限和范围内暂时调整或者暂时停止适用法律的部分规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art16P1Pilot
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art16P1PilotProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",1,0,"1","为了规范立法活动，健全国家立法制度，提高立法质量，完善中国特色社会主义法律体系，发挥立法的引领和推动作用，保障和发展社会主义民主，全面推进依法治国，建设社会主义法治国家，根据宪法，制定本法。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art1PurposeExtracted
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art1PurposeExtractedProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",12,0,"1","本法第十一条规定的事项尚未制定法律的，全国人民代表大会及其常务委员会有权作出决定，授权国务院可以根据实际需要，对其中的部分事项先制定行政法规，但是有关犯罪和刑罚、对公民政治权利的剥夺和限制人身自由的强制措施和处罚、司法制度等事项除外。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art12DelegationClauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art12DelegationClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",5,0,"1","立法应当符合宪法的规定、原则和精神，依照法定的权限和程序，从国家整体利益出发，维护社会主义法制的统一、尊严、权威。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art5LegalityClauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art5LegalityClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",10,0,"1","全国人民代表大会和全国人民代表大会常务委员会根据宪法规定行使国家立法权。","List CnLaw.Organization.OrgId","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.nationalLegislativeOrgans
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.nationalLegislativeOrgansProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",7,0,"1","立法应当从实际出发，适应经济社会发展和全面深化改革的要求，科学合理地规定公民、法人和其他组织的权利与义务、国家机关的权力与责任。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art7P1Clauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art7P1ClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",2,0,"1","法律、行政法规、地方性法规、自治条例和单行条例的制定、修改和废止，适用本法。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art2P1DirectTail
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art2P1DirectTailProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",10,0,"2","全国人民代表大会制定和修改刑事、民事、国家机构的和其他的基本法律。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art10P2BasicLaws
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art10P2BasicLawsProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",2,0,"2","国务院部门规章和地方政府规章的制定、修改和废止，依照本法的有关规定执行。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.NormScopeCategory","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art2P2Categories
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art2P2CategoriesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",13,0,"3","被授权机关应当在授权期限届满的六个月以前，向授权机关报告授权决定实施的情况，并提出是否需要制定有关法律的意见；","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art13P3Report
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art13P3ReportProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",2,0,"2","国务院部门规章和地方政府规章的制定、修改和废止，依照本法的有关规定执行。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art2P2RelevantTail
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art2P2RelevantTailProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",14,0,"1","授权立法事项，经过实践检验，制定法律的条件成熟时，由全国人民代表大会及其常务委员会及时制定法律。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art14EnactDuty
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art14EnactDutyProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",10,0,"4","全国人民代表大会可以授权全国人民代表大会常务委员会制定相关法律。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art10P4Delegation
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art10P4DelegationProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority","key":["legislation_law","2023-03-13",8,0,"1","立法应当倡导和弘扬社会主义核心价值观，坚持依法治国和以德治国相结合，铸牢中华民族共同体意识，推动社会主义精神文明建设。","List CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.GeneralAuthorityNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art8CoreValuesClauses
+    CnLaw.Semantics.Constitutional.LegislationLaw.GeneralAndAuthority.art8CoreValuesClausesProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",55,0,"1","全国人民代表大会及其常务委员会坚持科学立法、民主立法、依法立法，通过制定、修改、废止、解释法律和编纂法典等多种形式，增强立法的系统性、整体性、协同性、时效性。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art55CodificationNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art55CodificationNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",58,0,"1","提出法律案，应当同时提出法律草案文本及其说明，并提供必要的参阅资料。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art58MaterialsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art58MaterialsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",57,0,"2","专业性较强的法律草案，可以吸收相关领域的专家参与起草工作，或者委托有关专家、教学科研单位、社会组织起草。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art57P2ExpertNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art57P2ExpertNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",54,0,"1","全国人民代表大会及其常务委员会加强对立法工作的组织协调，发挥在立法工作中的主导作用。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art54LeadingRoleNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art54LeadingRoleNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",56,0,"2","全国人民代表大会常务委员会工作机构负责编制立法规划、拟订立法计划，并按照全国人民代表大会常务委员会的要求，督促立法规划和立法计划的落实。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art56P2WorkOfficeNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art56P2WorkOfficeNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",49,0,"2","省、自治区、直辖市的人民代表大会常务委员会可以向全国人民代表大会常务委员会提出法律解释要求。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art49P2ProvincialNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art49P2ProvincialNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",48,0,"1","法律解释权属于全国人民代表大会常务委员会","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art48P1PowerNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art48P1PowerNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",57,0,"1","综合性、全局性、基础性的重要法律草案，可以由有关的专门委员会或者常务委员会工作机构组织起草。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art57P1ImportantNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art57P1ImportantNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",52,0,"1","法律解释草案表决稿由常务委员会全体组成人员的过半数通过，由常务委员会发布公告予以公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art52PassageNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art52PassageNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",56,0,"1","全国人民代表大会常务委员会通过立法规划和年度立法计划、专项立法计划等形式，加强对立法工作的统筹安排。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art56P1PlanNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art56P1PlanNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",53,0,"1","全国人民代表大会常务委员会的法律解释同法律具有同等效力。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art53ForceNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art53ForceNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",51,0,"1","法律解释草案经常务委员会会议审议，由宪法和法律委员会根据常务委员会组成人员的审议意见进行审议、修改，提出法律解释草案表决稿。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art51DeliberationNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art51DeliberationNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",49,0,"1","国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院、全国人民代表大会各专门委员会，可以向全国人民代表大会常务委员会提出法律解释要求或者提出相关法律案。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art49P1OrgansNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art49P1OrgansNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",59,0,"1","向全国人民代表大会及其常务委员会提出的法律案，在列入会议议程前，提案人有权撤回。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art59WithdrawNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art59WithdrawNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",50,0,"1","常务委员会工作机构研究拟订法律解释草案，由委员长会议决定列入常务委员会会议议程。","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art50AgendaNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art50AgendaNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",48,0,"2","法律有以下情况之一的，由全国人民代表大会常务委员会解释","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art48P2IntroNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art48P2IntroNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork","key":["legislation_law","2023-03-13",57,0,"1","全国人民代表大会有关的专门委员会、常务委员会工作机构应当提前参与有关方面的法律草案起草工作；","List CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.InterpWorkNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art57P1EarlyNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.InterpretationAndWork.art57P1EarlyNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",84,0,"1","经济特区所在地的省、市的人民代表大会及其常务委员会根据全国人民代表大会的授权决定，制定法规，在经济特区范围内实施。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art84P1SezNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art84P1SezNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",81,0,"4","自治州的人民代表大会及其常务委员会可以依照本条第一款规定行使设区的市制定地方性法规的职权。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P4PowerNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P4PowerNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",85,0,"1","自治区的自治条例和单行条例，报全国人民代表大会常务委员会批准后生效。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P1RegionApproveNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P1RegionApproveNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",88,0,"4","自治条例和单行条例报经批准后，分别由自治区、自治州、自治县的人民代表大会常务委员会发布公告予以公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art88P4AnnounceNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art88P4AnnounceNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",86,0,"1","规定本行政区域特别重大事项的地方性法规，应当由人民代表大会通过。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art86MajorNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art86MajorNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",89,0,"1","地方性法规、自治条例和单行条例公布后，其文本以及草案的说明、审议结果报告等，应当及时在本级人民代表大会常务委员会公报和中国人大网、本地方人民代表大会网站以及在本行政区域范围内发行的报纸上刊载。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art89P1PublishNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art89P1PublishNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",81,0,"1","设区的市的地方性法规须报省、自治区的人民代表大会常务委员会批准后施行。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P1ApprovalNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P1ApprovalNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",82,0,"4","制定地方性法规，对上位法已经明确规定的内容，一般不作重复性规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P4NoRepeatNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P4NoRepeatNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",81,0,"3","除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市开始制定地方性法规的具体步骤和时间，由省、自治区的人民代表大会常务委员会综合考虑本省、自治区所辖的设区的市的人口数量、地域面积、经济社会发展情况以及立法需求、立法能力等因素确定，并报全国人民代表大会常务委员会和国务院备案。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P3ScheduleNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P3ScheduleNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",85,0,"1","自治州、自治县的自治条例和单行条例，报省、自治区、直辖市的人民代表大会常务委员会批准后生效。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P1PrefCountyApproveNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P1PrefCountyApproveNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",88,0,"3","设区的市、自治州的人民代表大会及其常务委员会制定的地方性法规报经批准后，由设区的市、自治州的人民代表大会常务委员会发布公告予以公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art88P3AnnounceNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art88P3AnnounceNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",84,0,"2","上海市人民代表大会及其常务委员会根据全国人民代表大会常务委员会的授权决定，制定浦东新区法规，在浦东新区实施。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art84P2PudongNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art84P2PudongNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",82,0,"2","在国家制定的法律或者行政法规生效后，地方性法规同法律或者行政法规相抵触的规定无效，制定机关应当及时予以修改或者废止。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P2InvalidNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P2InvalidNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",82,0,"1","地方性法规可以就下列事项作出规定：\n（一）为执行法律、行政法规的规定，需要根据本行政区域的实际情况作具体规定的事项；\n（二）属于地方性事务需要制定地方性法规的事项。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P1MattersNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P1MattersNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",81,0,"5","省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市已经制定的地方性法规，涉及本条第一款规定事项范围以外的，继续有效。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P5LegacyNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P5LegacyNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",81,0,"2","省、自治区的人民代表大会常务委员会在对报请批准的设区的市的地方性法规进行审查时，发现其同本省、自治区的人民政府的规章相抵触的，应当作出处理决定。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P2ConflictRuleNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P2ConflictRuleNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",83,0,"2","省、自治区、直辖市和设区的市、自治州可以建立区域协同立法工作机制。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art83P2MechanismNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art83P2MechanismNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",85,0,"2","但不得违背法律或者行政法规的基本原则，不得对宪法和民族区域自治法的规定以及其他有关法律、行政法规专门就民族自治地方所作的规定作出变通规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P2RedLinesNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P2RedLinesNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",82,0,"2","除本法第十一条规定的事项外，其他事项国家尚未制定法律或者行政法规的，省、自治区、直辖市和设区的市、自治州根据本地方的具体情况和实际需要，可以先制定地方性法规。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P2AdvanceNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P2AdvanceNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",83,0,"1","省、自治区、直辖市和设区的市、自治州的人民代表大会及其常务委员会根据区域协调发展的需要，可以协同制定地方性法规，在本行政区域或者有关区域内实施。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art83P1CoordNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art83P1CoordNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",85,0,"1","民族自治地方的人民代表大会有权依照当地民族的政治、经济和文化的特点，制定自治条例和单行条例。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P1PowerNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P1PowerNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",81,0,"4","自治州开始制定地方性法规的具体步骤和时间，依照前款规定确定。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P4ScheduleNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P4ScheduleNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",90,0,"1","省、自治区、直辖市和设区的市、自治州的人民代表大会常务委员会根据实际需要设立基层立法联系点，深入听取基层群众和有关方面对地方性法规、自治条例和单行条例草案的意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art90OutreachNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art90OutreachNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",81,0,"1","设区的市的人民代表大会及其常务委员会根据本市的具体情况和实际需要，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以对城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项制定地方性法规，法律对设区的市制定地方性法规的事项另有规定的，从其规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P1DomainsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P1DomainsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",87,0,"1","地方性法规案、自治条例和单行条例案的提出、审议和表决程序，根据中华人民共和国地方各级人民代表大会和地方各级人民政府组织法，参照本法第二章第二节、第三节、第五节的规定，由本级人民代表大会规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art87P1ProcNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art87P1ProcNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",84,0,"3","海南省人民代表大会及其常务委员会根据法律规定，制定海南自由贸易港法规，在海南自由贸易港范围内实施。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art84P3HainanNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art84P3HainanNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",85,0,"2","自治条例和单行条例可以依照当地民族的特点，对法律和行政法规的规定作出变通规定","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P2AdaptNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art85P2AdaptNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",88,0,"2","省、自治区、直辖市的人民代表大会常务委员会制定的地方性法规由常务委员会发布公告予以公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art88P2AnnounceNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art88P2AnnounceNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",87,0,"2","地方性法规草案由负责统一审议的机构提出审议结果的报告和草案修改稿。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art87P2ReportNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art87P2ReportNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",82,0,"3","设区的市、自治州根据本条第一款、第二款制定地方性法规，限于本法第八十一条第一款规定的事项。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P3MunicipalLimitNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P3MunicipalLimitNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",88,0,"1","省、自治区、直辖市的人民代表大会制定的地方性法规由大会主席团发布公告予以公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art88P1AnnounceNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art88P1AnnounceNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",80,0,"1","省、自治区、直辖市的人民代表大会及其常务委员会根据本行政区域的具体情况和实际需要，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art80ProvincialNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art80ProvincialNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",82,0,"2","制定机关应当及时予以修改或者废止。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P2AmendDutyNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art82P2AmendDutyNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",81,0,"1","省、自治区的人民代表大会常务委员会对报请批准的地方性法规，应当对其合法性进行审查，认为同宪法、法律、行政法规和本省、自治区的地方性法规不抵触的，应当在四个月内予以批准。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P1ReviewNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art81P1ReviewNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation","key":["legislation_law","2023-03-13",89,0,"2","在常务委员会公报上刊登的地方性法规、自治条例和单行条例文本为标准文本。","List CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.LocalLegStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art89P2StandardNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.LocalLegislation.art89P2StandardNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",27,0,"1","由全体代表的过半数通过。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art27PassageNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art27PassageNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",21,0,"2","各代表团审议法律案时，提案人应当派人听取意见，回答询问。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art21P2SponsorAttendNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art21P2SponsorAttendNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",18,0,"2","专门委员会审议的时候，可以邀请提案人列席会议，发表意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art18P2InviteSponsorNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art18P2InviteSponsorNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",19,0,"1","向全国人民代表大会提出的法律案，在全国人民代表大会闭会期间，可以先向常务委员会提出，经常务委员会会议依照本法第二章第三节规定的有关程序审议后，决定提请全国人民代表大会审议，由常务委员会向大会全体会议作说明，或者由提案人向大会全体会议作说明。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art19P1RecessAdvanceNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art19P1RecessAdvanceNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",23,0,"1","列入全国人民代表大会会议议程的法律案，由宪法和法律委员会根据各代表团和有关的专门委员会的审议意见，对法律案进行统一审议，向主席团提出审议结果报告和法律草案修改稿，对涉及的合宪性问题以及重要的不同意见应当在审议结果报告中予以说明，经主席团会议审议通过后，印发会议。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art23UnifiedReviewNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art23UnifiedReviewNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",25,0,"1","列入全国人民代表大会会议议程的法律案，在交付表决前，提案人要求撤回的，应当说明理由，经主席团同意，并向大会报告，对该法律案的审议即行终止。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art25WithdrawalNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art25WithdrawalNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",19,0,"2","常务委员会依照前款规定审议法律案，应当通过多种形式征求全国人民代表大会代表的意见，并将有关情况予以反馈；","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art19P2FeedbackNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art19P2FeedbackNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",20,0,"1","并可以适时组织代表研读讨论，征求代表的意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art20P1StudyNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art20P1StudyNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",24,0,"1","列入全国人民代表大会会议议程的法律案，必要时，主席团常务主席可以召开各代表团团长会议，就法律案中的重大问题听取各代表团的审议意见，进行讨论，并将讨论的情况和意见向主席团报告。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art24P1HeadsMeetingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art24P1HeadsMeetingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",24,0,"2","主席团常务主席也可以就法律案中的重大的专门性问题，召集代表团推选的有关代表进行讨论，并将讨论的情况和意见向主席团报告。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art24P2SpecialMeetingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art24P2SpecialMeetingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",17,0,"1","全国人民代表大会主席团可以向全国人民代表大会提出法律案，由全国人民代表大会会议审议。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art17P1PresidiumNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art17P1PresidiumNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",17,0,"2","全国人民代表大会常务委员会、国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院、全国人民代表大会各专门委员会，可以向全国人民代表大会提出法律案，由主席团决定列入会议议程。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art17P2SevenOrgansNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art17P2SevenOrgansNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",19,0,"2","专门委员会和常务委员会工作机构进行立法调研，可以邀请有关的全国人民代表大会代表参加。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art19P2ResearchNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art19P2ResearchNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",27,0,"1","法律草案修改稿经各代表团审议，由宪法和法律委员会根据各代表团的审议意见进行修改，提出法律草案表决稿","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art27DraftNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art27DraftNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",20,0,"1","常务委员会决定提请全国人民代表大会会议审议的法律案，应当在会议举行的一个月前将法律草案发给代表，并可以适时组织代表研读讨论，征求代表的意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art20P1DistributionNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art20P1DistributionNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",26,0,"1","法律案在审议中有重大问题需要进一步研究的，经主席团提出，由大会全体会议决定，可以授权常务委员会根据代表的意见进一步审议，作出决定，并将决定情况向全国人民代表大会下次会议报告；也可以授权常务委员会根据代表的意见进一步审议，提出修改方案，提请全国人民代表大会下次会议审议决定。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art26FurtherDeliberationNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art26FurtherDeliberationNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",22,0,"1","列入全国人民代表大会会议议程的法律案，由有关的专门委员会进行审议，向主席团提出审议意见，并印发会议。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art22SpecialCommitteeNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art22SpecialCommitteeNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",21,0,"3","各代表团审议法律案时，根据代表团的要求，有关机关、组织应当派人介绍情况。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art21P3BriefingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art21P3BriefingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",27,0,"1","由主席团提请大会全体会议表决","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art27SubmitNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art27SubmitNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",21,0,"1","列入全国人民代表大会会议议程的法律案，大会全体会议听取提案人的说明后，由各代表团进行审议。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art21P1DelegationDeliberationNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art21P1DelegationDeliberationNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",28,0,"1","全国人民代表大会通过的法律由国家主席签署主席令予以公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art28PromulgationNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art28PromulgationNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure","key":["legislation_law","2023-03-13",18,0,"1","一个代表团或者三十名以上的代表联名，可以向全国人民代表大会提出法律案，由主席团决定是否列入会议议程，或者先交有关的专门委员会审议、提出是否列入会议议程的意见，再决定是否列入会议议程。","List CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.NpcProcedureNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art18P1DeputyBillNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure.art18P1DeputyBillNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",29,0,"2","国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院、全国人民代表大会各专门委员会，可以向常务委员会提出法律案，由委员长会议决定列入常务委员会会议议程，或者先交有关的专门委员会审议、提出报告，再决定列入常务委员会会议议程。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art29P2OrgansNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art29P2OrgansNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",34,0,"1","常务委员会分组会议审议法律案时，提案人应当派人听取意见，回答询问。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art34P1SponsorNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art34P1SponsorNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",33,0,"1","调整事项较为单一或者部分修改的法律案，各方面的意见比较一致，或者遇有紧急情形的，也可以经一次常务委员会会议审议即交付表决。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art33SingleReadingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art33SingleReadingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",41,0,"1","列入常务委员会会议议程的法律案，常务委员会工作机构应当收集整理分组审议的意见和各方面提出的意见以及其他有关资料，分送宪法和法律委员会、有关的专门委员会，并根据需要，印发常务委员会会议","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art41CollectNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art41CollectNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",42,0,"1","拟提请常务委员会会议审议通过的法律案，在宪法和法律委员会提出审议结果报告前，常务委员会工作机构可以对法律草案中主要制度规范的可行性、法律出台时机、法律实施的社会效果和可能出现的问题等进行评估","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art42AssessNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art42AssessNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",38,0,"1","专门委员会之间对法律草案的重要问题意见不一致时，应当向委员长会议报告","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art38DisagreementNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art38DisagreementNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",35,0,"2","有关的专门委员会审议法律案时，可以邀请其他专门委员会的成员列席会议，发表意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art35P2InviteOtherNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art35P2InviteOtherNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",31,0,"1","列入常务委员会会议议程的法律案，除特殊情况外，应当在会议举行的七日前将法律草案发给常务委员会组成人员。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art31P1SevenDaysNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art31P1SevenDaysNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",36,0,"2","宪法和法律委员会审议法律案时，应当邀请有关的专门委员会的成员列席会议，发表意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art36P2InviteNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art36P2InviteNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",44,0,"1","由委员长会议提请常务委员会全体会议表决","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P1SubmitNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P1SubmitNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",32,0,"2","常务委员会会议第一次审议法律案，在全体会议上听取提案人的说明，由分组会议进行初步审议。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P2FirstReadingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P2FirstReadingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",40,0,"1","征求意见的情况应当向社会通报","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art40NotifyNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art40NotifyNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",39,0,"4","常务委员会工作机构应当将法律草案发送相关领域的全国人民代表大会代表、地方人民代表大会常务委员会以及有关部门、组织和专家征求意见","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P4DistributeNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P4DistributeNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",31,0,"2","常务委员会会议审议法律案时，应当邀请有关的全国人民代表大会代表列席会议。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art31P2InviteDeputiesNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art31P2InviteDeputiesNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",35,0,"1","列入常务委员会会议议程的法律案，由有关的专门委员会进行审议，提出审议意见，印发常务委员会会议。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art35P1CommitteeNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art35P1CommitteeNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",39,0,"1","听取意见可以采取座谈会、论证会、听证会等多种形式","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P1FormsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P1FormsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",47,0,"1","常务委员会通过的法律由国家主席签署主席令予以公布","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art47PromulgationNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art47PromulgationNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",34,0,"2","常务委员会分组会议审议法律案时，根据小组的要求，有关机关、组织应当派人介绍情况。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art34P2BriefingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art34P2BriefingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",44,0,"3","单独表决的条款经常务委员会会议表决后，委员长会议根据单独表决的情况，可以决定将法律草案表决稿交付表决，也可以决定暂不付表决，交宪法和法律委员会、有关的专门委员会进一步审议","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P3RoutingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P3RoutingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",39,0,"2","法律案有关问题专业性较强，需要进行可行性评价的，应当召开论证会，听取有关专家、部门和全国人民代表大会代表等方面的意见","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P2ArgueNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P2ArgueNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",32,0,"1","列入常务委员会会议议程的法律案，一般应当经三次常务委员会会议审议后再交付表决。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P1ThreeReadingsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P1ThreeReadingsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",32,0,"4","常务委员会会议第三次审议法律案，在全体会议上听取宪法和法律委员会关于法律草案审议结果的报告，由分组会议对法律草案修改稿进行审议。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P4ThirdReadingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P4ThirdReadingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",45,0,"1","列入常务委员会会议审议的法律案，因各方面对制定该法律的必要性、可行性等重大问题存在较大意见分歧搁置审议满两年的，或者因暂不付表决经过两年没有再次列入常务委员会会议议程审议的，委员长会议可以决定终止审议，并向常务委员会报告；必要时，委员长会议也可以决定延期审议","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art45StallNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art45StallNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",43,0,"1","列入常务委员会会议议程的法律案，在交付表决前，提案人要求撤回的，应当说明理由，经委员长会议同意，并向常务委员会报告，对该法律案的审议即行终止","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art43WithdrawalNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art43WithdrawalNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",30,0,"1","常务委员会组成人员十人以上联名，可以向常务委员会提出法律案，由委员长会议决定是否列入常务委员会会议议程，或者先交有关的专门委员会审议、提出是否列入会议议程的意见，再决定是否列入常务委员会会议议程。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art30P1TenMembersNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art30P1TenMembersNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",39,0,"2","论证情况应当向常务委员会报告","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P2ReportNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P2ReportNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",40,0,"1","列入常务委员会会议议程的法律案，应当在常务委员会会议后将法律草案及其起草、修改的说明等向社会公布，征求意见，但是经委员长会议决定不公布的除外","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art40PublishNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art40PublishNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",46,0,"1","对多部法律中涉及同类事项的个别条款进行修改，一并提出法律案的，经委员长会议决定，可以合并表决，也可以分别表决","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art46BundledNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art46BundledNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",40,0,"1","向社会公布征求意见的时间一般不少于三十日","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art40ThirtyDaysNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art40ThirtyDaysNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",44,0,"2","法律草案表决稿交付常务委员会会议表决前，委员长会议根据常务委员会会议审议的情况，可以决定将个别意见分歧较大的重要条款提请常务委员会会议单独表决","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P2SeparateNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P2SeparateNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",29,0,"1","委员长会议可以向常务委员会提出法律案，由常务委员会会议审议。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art29P1CouncilNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art29P1CouncilNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",39,0,"3","听证情况应当向常务委员会报告","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P3ReportNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P3ReportNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",32,0,"3","常务委员会会议第二次审议法律案，在全体会议上听取宪法和法律委员会关于法律草案修改情况和主要问题的汇报，由分组会议进一步审议。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P3SecondReadingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P3SecondReadingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",32,0,"5","常务委员会审议法律案时，根据需要，可以召开联组会议或者全体会议，对法律草案中的主要问题进行讨论。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P5JointMeetingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art32P5JointMeetingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",29,0,"2","如果委员长会议认为法律案有重大问题需要进一步研究，可以建议提案人修改完善后再向常务委员会提出。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art29P2RevisionNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art29P2RevisionNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",36,0,"1","对有关的专门委员会的审议意见没有采纳的，应当向有关的专门委员会反馈。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art36P1FeedbackNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art36P1FeedbackNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",44,0,"1","由常务委员会全体组成人员的过半数通过","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P1PassNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P1PassNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",42,0,"1","评估情况由宪法和法律委员会在审议结果报告中予以说明","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art42ExplainNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art42ExplainNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",36,0,"1","列入常务委员会会议议程的法律案，由宪法和法律委员会根据常务委员会组成人员、有关的专门委员会的审议意见和各方面提出的意见，对法律案进行统一审议，提出修改情况的汇报或者审议结果报告和法律草案修改稿，对涉及的合宪性问题以及重要的不同意见应当在修改情况的汇报或者审议结果报告中予以说明。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art36P1UnifiedNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art36P1UnifiedNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",30,0,"1","不列入常务委员会会议议程的，应当向常务委员会会议报告或者向提案人说明。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art30P1NonInclusionNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art30P1NonInclusionNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",37,0,"1","专门委员会审议法律案时，应当召开全体会议审议","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art37PlenaryNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art37PlenaryNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",30,0,"2","专门委员会审议的时候，可以邀请提案人列席会议，发表意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art30P2InviteNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art30P2InviteNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",33,0,"1","列入常务委员会会议议程的法律案，各方面的意见比较一致的，可以经两次常务委员会会议审议后交付表决","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art33TwoReadingsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art33TwoReadingsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",44,0,"1","法律草案修改稿经常务委员会会议审议，由宪法和法律委员会根据常务委员会组成人员的审议意见进行修改，提出法律草案表决稿","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P1DraftNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art44P1DraftNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",39,0,"3","法律案有关问题存在重大意见分歧或者涉及利益关系重大调整，需要进行听证的，应当召开听证会，听取有关基层和群体代表、部门、人民团体、专家、全国人民代表大会代表和社会有关方面的意见","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P3HearingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P3HearingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",39,0,"1","列入常务委员会会议议程的法律案，宪法和法律委员会、有关的专门委员会和常务委员会工作机构应当听取各方面的意见","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage2NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P1ListenNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art39P1ListenNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure","key":["legislation_law","2023-03-13",37,0,"1","根据需要，可以要求有关机关、组织派有关负责人说明情况","List CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.NpcscStage1NormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art37OfficialsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.StandingCommitteeProcedure.art37OfficialsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",67,0,"1","全国人民代表大会有关的专门委员会、常务委员会工作机构可以组织对有关法律或者法律中有关规定进行立法后评估。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art67EvalNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art67EvalNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",65,0,"3","法律标题的题注应当载明制定机关、通过日期。经过修改的法律，应当依次载明修改机关、修改日期。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art65P3TitleNoteNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art65P3TitleNoteNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",70,0,"1","全国人民代表大会常务委员会工作机构根据实际需要设立基层立法联系点，深入听取基层群众和有关方面对法律草案和立法工作的意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art70OutreachNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art70OutreachNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",65,0,"2","编、章、节、条的序号用中文数字依次表述，款不编序号，项的序号用中文数字加括号依次表述，目的序号用阿拉伯数字依次表述。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art65P2NumberingNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art65P2NumberingNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",64,0,"2","宪法和法律委员会、有关的专门委员会审议法律案时，认为需要修改或者废止其他法律相关规定的，应当提出处理意见。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art64P2CommitteeNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art64P2CommitteeNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",61,0,"1","法律应当明确规定施行日期。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art61EffectiveDateNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art61EffectiveDateNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",62,0,"3","在常务委员会公报上刊登的法律文本为标准文本。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art62P3StandardNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art62P3StandardNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",63,0,"2","法律被修改的，应当公布新的法律文本。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art63P2AmendedNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art63P2AmendedNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",65,0,"4","全国人民代表大会常务委员会工作机构编制立法技术规范。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art65P4TechNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art65P4TechNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",63,0,"1","法律的修改和废止程序，适用本章的有关规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art63P1ProcNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art63P1ProcNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",65,0,"1","法律根据内容需要，可以分编、章、节、条、款、项、目。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art65P1DivisionsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art65P1DivisionsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",66,0,"1","法律规定明确要求有关国家机关对专门事项作出配套的具体规定的，有关国家机关应当自法律施行之日起一年内作出规定，法律对配套的具体规定制定期限另有规定的，从其规定。有关国家机关未能在期限内作出配套的具体规定的，应当向全国人民代表大会常务委员会说明情况。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art66CompanionNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art66CompanionNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",60,0,"1","交付全国人民代表大会及其常务委员会全体会议表决未获得通过的法律案，如果提案人认为必须制定该法律，可以按照法律规定的程序重新提出，由主席团、委员长会议决定是否列入会议议程；其中，未获得全国人民代表大会通过的法律案，应当提请全国人民代表大会审议决定。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art60ResubmitNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art60ResubmitNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",69,0,"1","全国人民代表大会常务委员会工作机构可以对有关具体问题的法律询问进行研究予以答复，并报常务委员会备案。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art69InquiryNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art69InquiryNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",71,0,"1","全国人民代表大会常务委员会工作机构加强立法宣传工作，通过多种形式发布立法信息、介绍情况、回应关切。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art71PublicityNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art71PublicityNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",64,0,"1","法律草案与其他法律相关规定不一致的，提案人应当予以说明并提出处理意见，必要时应当同时提出修改或者废止其他法律相关规定的议案。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art64P1SponsorNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art64P1SponsorNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",68,0,"1","全国人民代表大会及其常务委员会作出有关法律问题的决定，适用本法的有关规定。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art68DecisionsNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art68DecisionsNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",67,0,"1","评估情况应当向常务委员会报告。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art67ReportNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art67ReportNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",62,0,"2","法律签署公布后，法律文本以及法律草案的说明、审议结果报告等，应当及时在全国人民代表大会常务委员会公报和中国人大网以及在全国范围内发行的报纸上刊载。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art62P2PublishNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art62P2PublishNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",63,0,"3","法律被废止的，除由其他法律规定废止该法律的以外，由国家主席签署主席令予以公布。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art63P3RepealNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art63P3RepealNormProjection
+    NormSemanticsPilot.legislation2023)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical","key":["legislation_law","2023-03-13",62,0,"1","签署公布法律的主席令载明该法律的制定机关、通过和施行日期。","List CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.SupportingTechNormClause","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art62P1OrderNorm
+    CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical.art62P1OrderNormProjection
+    NormSemanticsPilot.legislation2023)
+
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans","key":["cn_02_001","2022-03-11",85,0,"3","市辖区、不设区的市的人民政府，经上一级人民政府批准，可以设立若干街道办事处，作为它的派出机关。","List (CnLaw.Semantics.Constitution.LocalOrgans.Unit × Bool)","enumeration"]}
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
@@ -930,6 +3311,38 @@ end
     CnLaw.Semantics.LocalOrganization.countyTargetProjection
     NormSemanticsPilot.snapshot_cn_02_001)
 
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties","key":["cn_02_007","2024-03-11",8,0,"2","国务院常务会议的主要任务是讨论法律草案、审议行政法规草案，讨论、决定、通报国务院工作中的重要事项。","List CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.MeetingScope","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.executiveScope
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.art8p2ExecutiveProjection
+    NormSemanticsPilot.organic)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties","key":["cn_02_007","2024-03-11",8,0,"3","国务院全体会议和国务院常务会议讨论决定的事项，除依法需要保密的外，应当及时公布。","List CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.MeetingScope","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.publicationScope
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.art8p3PublicationProjection
+    NormSemanticsPilot.organic)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties","key":["cn_02_007","2024-03-11",8,0,"1","国务院全体会议的主要任务是讨论决定政府工作报告、国民经济和社会发展规划等国务院工作中的重大事项，部署国务院的重要工作。","List CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.MeetingScope","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.plenaryScope
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.art8p1PlenaryProjection
+    NormSemanticsPilot.organic)
+
+-- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties","key":["cn_02_007","2024-03-11",8,0,"4","国务院根据需要召开总理办公会议和国务院专题会议。","List CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.MeetingScope","enumeration"]}
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.enumerationProjectionRegressions
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.auxiliaryScope
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.MeetingDuties.art8p4AuxiliaryProjection
+    NormSemanticsPilot.organic)
+
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
   (CnLawNormVerify.editionNameRegressions
     CnLaw.Semantics.Constitutional.Legislation.Editions.legislationFamily
@@ -959,3 +3372,9 @@ end
     CnLaw.Semantics.LocalOrganization.localOrganizationFamily
     NormSemanticsPilot.snapshot_cn_02_001
     CnLawNational.S.Constitutional.S001.statute)
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.editionNameRegressions
+    CnLaw.Semantics.Constitutional.StateCouncilOrg.stateCouncilOrgFamily
+    NormSemanticsPilot.organic
+    CnLawNational.S.Constitutional.S007.statute)

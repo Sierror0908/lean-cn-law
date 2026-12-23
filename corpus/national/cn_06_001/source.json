@@ -1,0 +1,16 @@
+[
+  {
+    "file": "cn_06_001.md",
+    "format": "single_md",
+    "parser": "unnumbered_decision",
+    "law_id": "cn_06_001",
+    "title_zh": "全国人民代表大会常务委员会关于批准《国务院关于工人退休、退职的暂行办法》的决议",
+    "edition": "1978-05-24",
+    "effective": "1978-05-24",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "决定/1978/全国人民代表大会常务委员会关于批准《国务院关于工人退休、退职的暂行办法》的决议.md",
+    "body_sha256": "68f82322e5925914453d4b8763b9f5c5b7c50832068c2700fe2820778a486ef3",
+    "statute_sha256": "e78f8f560860e0cdfcad32f0ab21cb312ac58143dd04918144b9b83e5b5cdeed"
+  }
+]

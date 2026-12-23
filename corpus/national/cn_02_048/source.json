@@ -1,0 +1,35 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_048",
+    "title_zh": "中华人民共和国反外国制裁法",
+    "edition": "2021-06-10",
+    "effective": "2021-06-10",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/反外国制裁法",
+    "body_sha256": "39688e5a7717ae4443cc53e867841e9df5391e38cb5204e0fe998d362c675cc0",
+    "statute_sha256": "39688e5a7717ae4443cc53e867841e9df5391e38cb5204e0fe998d362c675cc0",
+    "sha256": "014e6293e06dde3596ed7c4e0fd3e701d17724d6a71d0c1612e0acf254d358c3",
+    "files_sha256": {
+      "README.md": "a8be4d1070f89d340049f40a0aeaee45a425aa690d7fe6228403acd04eb321b4",
+      "第001条.md": "3f188a7efe43c4f8c44c9ae460470703f5759fc017c93ad8910ca4de98d8fc35",
+      "第002条.md": "62375f9e5ea449e579795ab018bf72474d561599a7608da49c1ee3a8a1925e46",
+      "第003条.md": "e8e7f7177c5f76b4367d67d351f4203e156a2705a17cefdde056f48c32525c95",
+      "第004条.md": "8fc25ff9004e7119507e8913efd458997651de90696733b96d8cc150981646bd",
+      "第005条.md": "05ebdb073ee0bb90d649099f6075e8b09dbe8b8ee93bf31a14dd20c37a7648a4",
+      "第006条.md": "1ac550a692e5380141b214ab0576066afa61430b913d37e3ce5dcada2d7086f3",
+      "第007条.md": "4f4a6c169c1630696cec408fcb7ff3d87dc0061f4f496f7e902efebcfa56fc9b",
+      "第008条.md": "75333826a5ecf8096b8d0e9c289610a4e91cf952ca07f6840ded1651158e30c2",
+      "第009条.md": "d385aa605bf4c951dcfc1016ba8f71f6d0aabe517af779f9d228a0f8b127eacc",
+      "第010条.md": "09ae17f3f1f4561c41fdadc055b870e2ae85d73007c25bff32a3528467a054cc",
+      "第011条.md": "6beb39f6864bfa09d90573b2f9f02f52950b4ad239f08930437b460c11e9c50a",
+      "第012条.md": "989bd55fcf1d129f050dd3dd1facd7bdf861b805270b6def9ad8936221c9bef7",
+      "第013条.md": "52b3aeed00dc74523946f8a680d2faed568c9b3d53087cd450fbae5297491cab",
+      "第014条.md": "1a56d22d6ebfb01926f646069ccba2f0a0967d085f8f82c0a60a599348dfe758",
+      "第015条.md": "484a0bf8001816cbe99b4e0701caa504e42b503c154383cf97fdd0f05baf9ac1",
+      "第016条.md": "08c66a53b6132e71485323a85b67197bd388d0431dccfdbdc66405f6e6e8207b"
+    }
+  }
+]

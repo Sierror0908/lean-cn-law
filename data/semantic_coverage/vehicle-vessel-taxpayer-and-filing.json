@@ -1,0 +1,152 @@
+[
+  {
+    "law_id": "cn_05_044",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.taxpayerStatus_established_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.taxpayerStatus_negated_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.taxpayerStatus_role_alone_suffices"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.taxpayerStatus_undetermined_cases"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.statutoryExemption_established_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.statutoryExemption_negated_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.statutoryExemption_undetermined_cases"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.withholdingDuty_established_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.withholdingDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.withholdingDuty_undetermined_cases"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.obligationMonth_some_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.obligationMonth_result_bounds"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.obligationMonth_invalid_none"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.obligationMonth_january_december"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.annualFilingDeadline_resolves"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.annualFilingDeadline_missing_none"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.annualFilingDeadline_invalid_none"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.annualFilingDeadline_result_bounds"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.annualFilingDeadline_same_deadline_allowed"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.annualFilingDeadline_annual_recurrence"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.annualFilingDeadline_years_may_differ"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.annualFilingDeadline_leap_boundary"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.assistanceDuty_established_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.assistanceDuty_negated_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling",
+    "theorem": "CnLaw.Semantics.Economic.VehicleVesselTax.TaxpayerAndFiling.assistanceDuty_undetermined_cases"
+  }
+]

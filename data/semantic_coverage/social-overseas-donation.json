@@ -1,0 +1,284 @@
+[
+  {
+    "law_id": "cn_06_003",
+    "article": "1",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art1_protection_scope_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "1",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art1_unlawful_claim_excluded"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "3",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art3_anti_discrimination_independent_of_care_rules"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "3",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art3_care_basis_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "4",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art4_county_level_boundary"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "5",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art5_resettlement_confined_to_returned_overseas_chinese"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art8_federation_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "9",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art9_land_protection_requires_lawful_use"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art10_relief_conjunction_and_non_employee"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "12",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art12_tax_relief_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art14_employment_wider_than_admission"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art14_overseas_child_requires_domestic_residence"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art16_three_rights_independent"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art17_communication_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art21_department_duty_without_unit"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.WelfareAndRights.art22_overseas_protection_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art23_federation_duty_independent_of_channel"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art24_liability_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art24_criminal_gate_preserves_undetermined"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art25_civil_requires_damage"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art26_farm_forest_vs_other_enterprise_disagree"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art26_farm_and_forest_agree"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art29_provincial_requires_both_bases"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art29_subprovincial_barred"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment",
+    "theorem": "CnLaw.Semantics.Social.ReturnedOverseasChinese.RemediesAndEnactment.art30_commencement_boundaries"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "1",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art1_tripartite_protection_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "2",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art2_applicability_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "3",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art3_requires_nonprofit_across_all_domains"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "5",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art5_use_principles_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art6_legality_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art7_appreciation_protected_and_institution_literal_boundary"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art8_public_commendation_requires_prior_consultation"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art9_property_requires_disposal_and_legality"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art17_foundation_ratio_exact_boundary"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art17_sale_disjunctive_vs_conjunctive_disagree"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art17_sale_partial_proceeds_fails"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art18_change_requires_both_necessity_and_consent"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.GeneralAndManagement.art23_admin_cost_exact_cap_and_source"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability.art24_enterprise_tax_relief_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability.art24_art25_disjoint_and_non_enterprise_boundary"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability.art25_individual_tax_relief_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability.art26_goods_and_art11_gov_boundary"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability.art27_project_support_iff"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability.art29_county_enforcer_and_recovery_purpose"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability.art30_item4_conjunctive_vs_disjunctive_disagree"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability.art31_requires_major_loss"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability",
+    "theorem": "CnLaw.Semantics.Social.PublicWelfareDonation.IncentivesAndLiability.art32_commencement_boundary"
+  }
+]

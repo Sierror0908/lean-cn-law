@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -22,7 +23,7 @@ private theorem notYes (a : FactStatus) : a.not = .established ↔ a = .negated 
 /-- 对照同一用人单位的男女职工。福利待遇与同工同酬分判。 -/
 @[legal_model] def disparities :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_007", "2023-01-01", 45, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_007", "2022-10-30", 45, "1"⟩,
         "实行男女同工同酬。妇女在享受福利待遇方面享有与男子平等的权利。"⟩
      methods := [.literal]
      conclusion := "同工且不同酬触发第一句。妇女享受福利待遇的权利不平等另行核对，不要求先证同工。"
@@ -47,7 +48,7 @@ theorem benefits_independent (p b : FactStatus) :
   otherCovered : FactStatus
 
 @[legal_model] def discrimination : LegalModel (Opportunity → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_007", "2023-01-01", 46, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_007", "2022-10-30", 46, "1"⟩,
         "在晋职、晋级、评聘专业技术职称和职务、培训等方面，应当坚持男女平等的原则，不得歧视妇女。"⟩
      methods := [.literal]
      conclusion := "在晋职、晋级、评聘专业技术职称和职务、培训或其他已确认涵盖事项中核对歧视妇女的行为。"
@@ -76,7 +77,7 @@ theorem training (f : Opportunity) (b : FactStatus) :
   lawfulMaternityLeave : FactStatus
 
 @[legal_model] def special : LegalModel (Periods → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_007", "2023-01-01", 47, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_007", "2022-10-30", 47, "2"⟩,
         "妇女在经期、孕期、产期、哺乳期受特殊保护。"⟩
      methods := [.literal]
      conclusion := "经期、孕期、产期、哺乳期任一成立即进入本款特殊保护。"
@@ -108,7 +109,7 @@ theorem special_iff (p : Periods) :
   unilateralRescission : FactStatus
 
 @[legal_model] def adverse : LegalModel (Reasons → ActionFacts → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_007", "2023-01-01", 48, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_007", "2022-10-30", 48, "1"⟩,
         "用人单位不得因结婚、怀孕、产假、哺乳等情形，降低女职工的工资和福利待遇，限制女职工晋职、晋级、评聘专业技术职称和职务，辞退女职工，单方解除劳动（聘用）合同或者服务协议。"⟩
      methods := [.literal]
      conclusion := "降低工资或福利、限制列明晋升评聘、辞退或单方解除之一，且由婚育等事由造成，才命中本款。"
@@ -142,7 +143,7 @@ theorem pay_cut_needs_cause (p : FactStatus) (a : ActionFacts) :
   employeeLawfulTerminationRequest : FactStatus
 
 @[legal_model] def throughLeave : LegalModel (Periods → Expiry → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_007", "2023-01-01", 48, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_007", "2022-10-30", 48, "2"⟩,
         "女职工在怀孕以及依法享受产假期间，劳动（聘用）合同或者服务协议期满的，劳动（聘用）合同或者服务协议期限自动延续至产假结束。但是，用人单位依法解除、终止劳动（聘用）合同、服务协议，或者女职工依法要求解除、终止劳动（聘用）合同、服务协议的除外。"⟩
      methods := [.literal]
      conclusion := "劳动（聘用）合同或服务协议在怀孕或依法休产假时到期，自动延续至产假结束，排除单位依法解除、终止及女职工依法要求解除、终止。"
@@ -203,5 +204,146 @@ theorem leave_and_childbirth (p : Periods) :
     laborExpiry.expected q .established .negated = (.established, .negated) := by
   simp only [throughLeave, laborExpiry]
   cases p.pregnant <;> exact ⟨rfl, rfl⟩
+
+/-! ## 逐条原文—规则机器核验投影（第 45、46、47、48 条） -/
+
+/-- 第 45、46、47、48 条规范分句。 -/
+@[legal_model, legal_non_action] inductive EqualityExpiryClause where
+  | art45EqualPay
+  | art45EqualBenefits
+  | art46EqualPromotion
+  | art47Para1WorkSafety
+  | art47Para2SpecialProtection
+  | art48Para1NoAdverseTreatment
+  | art48Para2AutoExtend
+  | art48Para2ExceptionClause
+  | art48Para3RetirementEquality
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45EqualPayModel : LegalModel (List EqualityExpiryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_007", "2022-10-30"⟩ 45 "1" "实行男女同工同酬。").literalModel
+    "实行男女同工同酬。"
+    "仅核对第 45 条前句。"
+    [.art45EqualPay]
+@[legal_model] def art45EqualPayMap : LegalModel.EnumerationMapping art45EqualPayModel :=
+  art45EqualPayModel.mapSingleExplicit "实行男女同工同酬" [.art45EqualPay]
+@[norm_projection] def art45EqualPayProjection : LegalModel.EnumerationProjection art45EqualPayModel :=
+  art45EqualPayMap.statement .duty "用人单位"
+    (decode := art45EqualPayMap.decode)
+
+@[legal_model] def art45EqualBenefitsModel : LegalModel (List EqualityExpiryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_007", "2022-10-30"⟩ 45 "1" "妇女在享受福利待遇方面享有与男子平等的权利。").literalModel
+    "妇女在享受福利待遇方面享有与男子平等的权利。"
+    "仅核对第 45 条后句。"
+    [.art45EqualBenefits]
+@[legal_model] def art45EqualBenefitsMap : LegalModel.EnumerationMapping art45EqualBenefitsModel :=
+  art45EqualBenefitsModel.mapSingleExplicit "妇女在享受福利待遇方面享有与男子平等的权利" [.art45EqualBenefits]
+@[norm_projection] def art45EqualBenefitsProjection : LegalModel.EnumerationProjection art45EqualBenefitsModel :=
+  art45EqualBenefitsMap.statement .right "妇女"
+    (decode := art45EqualBenefitsMap.decodeExact
+      "在享受福利待遇方面享有与男子平等的权利"
+      "妇女在享受福利待遇方面享有与男子平等的权利")
+
+@[legal_model] def art46ClauseModel : LegalModel (List EqualityExpiryClause) :=
+  discrimination.reading.source.literalModel
+    "在晋职、晋级、评聘专业技术职称和职务、培训等方面须坚持男女平等，不得歧视妇女。"
+    "仅核对第 46 条全文。"
+    [.art46EqualPromotion]
+@[legal_model] def art46ClauseMap : LegalModel.EnumerationMapping art46ClauseModel :=
+  art46ClauseModel.mapSingleExplicit "在晋职、晋级、评聘专业技术职称和职务、培训等方面，应当坚持男女平等的原则，不得歧视妇女" [.art46EqualPromotion]
+@[norm_projection] def art46ClauseProjection : LegalModel.EnumerationProjection art46ClauseModel :=
+  art46ClauseMap.statement .duty "用人单位"
+    (decode := art46ClauseMap.decodeExact
+      "在晋职、晋级、评聘专业技术职称和职务、培训等方面，坚持男女平等的原则，不得歧视妇女"
+      "在晋职、晋级、评聘专业技术职称和职务、培训等方面，应当坚持男女平等的原则，不得歧视妇女")
+    (prerequisites := ["在晋职、晋级、评聘专业技术职称和职务、培训等方面"])
+
+@[legal_model] def art47Para1Model : LegalModel (List EqualityExpiryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_007", "2022-10-30"⟩ 47 "1"
+    "用人单位应当根据妇女的特点，依法保护妇女在工作和劳动时的安全、健康以及休息的权利。").literalModel
+    "用人单位须根据妇女特点依法保护妇女工作和劳动时的安全、健康与休息权利。"
+    "仅核对第 47 条第 1 款。"
+    [.art47Para1WorkSafety]
+@[legal_model] def art47Para1Map : LegalModel.EnumerationMapping art47Para1Model :=
+  art47Para1Model.mapSingleExplicit "用人单位应当根据妇女的特点，依法保护妇女在工作和劳动时的安全、健康以及休息的权利" [.art47Para1WorkSafety]
+@[norm_projection] def art47Para1Projection : LegalModel.EnumerationProjection art47Para1Model :=
+  art47Para1Map.statement .duty "用人单位"
+    (decode := art47Para1Map.decodeExact
+      "根据妇女的特点，依法保护妇女在工作和劳动时的安全、健康以及休息的权利"
+      "用人单位应当根据妇女的特点，依法保护妇女在工作和劳动时的安全、健康以及休息的权利")
+
+@[legal_model] def art47Para2Model : LegalModel (List EqualityExpiryClause) :=
+  special.reading.source.literalModel
+    "妇女在经期、孕期、产期、哺乳期受特殊保护。"
+    "仅核对第 47 条第 2 款。"
+    [.art47Para2SpecialProtection]
+@[legal_model] def art47Para2Map : LegalModel.EnumerationMapping art47Para2Model :=
+  art47Para2Model.mapSingleExplicit "妇女在经期、孕期、产期、哺乳期受特殊保护" [.art47Para2SpecialProtection]
+@[norm_projection] def art47Para2Projection : LegalModel.EnumerationProjection art47Para2Model :=
+  art47Para2Map.statement .right "妇女"
+    (decode := art47Para2Map.decodeExact
+      "在经期、孕期、产期、哺乳期受特殊保护"
+      "妇女在经期、孕期、产期、哺乳期受特殊保护")
+    (prerequisites := ["在经期、孕期、产期、哺乳期"])
+
+@[legal_model] def art48Para1Model : LegalModel (List EqualityExpiryClause) :=
+  adverse.reading.source.literalModel
+    "用人单位不得因婚育等情形降低待遇、限制晋升评聘、辞退或单方解除合同协议。"
+    "仅核对第 48 条第 1 款。"
+    [.art48Para1NoAdverseTreatment]
+@[legal_model] def art48Para1Map : LegalModel.EnumerationMapping art48Para1Model :=
+  art48Para1Model.mapSingleExplicit
+    "用人单位不得因结婚、怀孕、产假、哺乳等情形，降低女职工的工资和福利待遇，限制女职工晋职、晋级、评聘专业技术职称和职务，辞退女职工，单方解除劳动（聘用）合同或者服务协议"
+    [.art48Para1NoAdverseTreatment]
+@[norm_projection] def art48Para1Projection : LegalModel.EnumerationProjection art48Para1Model :=
+  art48Para1Map.statement .prohibition "用人单位"
+    (decode := art48Para1Map.decodeExact
+      "不得因结婚、怀孕、产假、哺乳等情形，降低女职工的工资和福利待遇，限制女职工晋职、晋级、评聘专业技术职称和职务，辞退女职工，单方解除劳动（聘用）合同或者服务协议"
+      "用人单位不得因结婚、怀孕、产假、哺乳等情形，降低女职工的工资和福利待遇，限制女职工晋职、晋级、评聘专业技术职称和职务，辞退女职工，单方解除劳动（聘用）合同或者服务协议")
+    (prerequisites := ["因结婚、怀孕、产假、哺乳等情形"])
+
+@[legal_model] def art48Para2ExtendModel : LegalModel (List EqualityExpiryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_007", "2022-10-30"⟩ 48 "2"
+    "女职工在怀孕以及依法享受产假期间，劳动（聘用）合同或者服务协议期满的，劳动（聘用）合同或者服务协议期限自动延续至产假结束。").literalModel
+    "怀孕或产假期间合同协议期满的自动延续至产假结束。"
+    "仅核对第 48 条第 2 款主句。"
+    [.art48Para2AutoExtend]
+@[legal_model] def art48Para2ExtendMap : LegalModel.EnumerationMapping art48Para2ExtendModel :=
+  art48Para2ExtendModel.mapSingleExplicit
+    "女职工在怀孕以及依法享受产假期间，劳动（聘用）合同或者服务协议期满的，劳动（聘用）合同或者服务协议期限自动延续至产假结束"
+    [.art48Para2AutoExtend]
+@[norm_projection] def art48Para2ExtendProjection : LegalModel.EnumerationProjection art48Para2ExtendModel :=
+  art48Para2ExtendMap.statement .effect "女职工"
+    (decode := art48Para2ExtendMap.decodeExact
+      "劳动（聘用）合同或者服务协议期限自动延续至产假结束"
+      "女职工在怀孕以及依法享受产假期间，劳动（聘用）合同或者服务协议期满的，劳动（聘用）合同或者服务协议期限自动延续至产假结束")
+    (prerequisites := ["女职工在怀孕以及依法享受产假期间", "劳动（聘用）合同或者服务协议期满"])
+    (exceptions := ["用人单位依法解除、终止劳动（聘用）合同、服务协议", "女职工依法要求解除、终止劳动（聘用）合同、服务协议"])
+    (proceduralTiming := some "产假结束")
+
+@[legal_model] def art48Para2ExcModel : LegalModel (List EqualityExpiryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_007", "2022-10-30"⟩ 48 "2"
+    "但是，用人单位依法解除、终止劳动（聘用）合同、服务协议，或者女职工依法要求解除、终止劳动（聘用）合同、服务协议的除外。").literalModel
+    "用人单位依法解除终止或女职工依法要求解除终止的除外。"
+    "核对第 48 条第 2 款但书全文。"
+    [.art48Para2ExceptionClause]
+@[legal_model] def art48Para2ExcMap : LegalModel.EnumerationMapping art48Para2ExcModel :=
+  art48Para2ExcModel.mapSingleExplicit
+    "但是，用人单位依法解除、终止劳动（聘用）合同、服务协议，或者女职工依法要求解除、终止劳动（聘用）合同、服务协议的除外"
+    [.art48Para2ExceptionClause]
+
+@[legal_model] def art48Para3Model : LegalModel (List EqualityExpiryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_007", "2022-10-30"⟩ 48 "3" "用人单位在执行国家退休制度时，不得以性别为由歧视妇女。").literalModel
+    "用人单位执行国家退休制度时不得以性别为由歧视妇女。"
+    "仅核对第 48 条第 3 款。"
+    [.art48Para3RetirementEquality]
+@[legal_model] def art48Para3Map : LegalModel.EnumerationMapping art48Para3Model :=
+  art48Para3Model.mapSingleExplicit "用人单位在执行国家退休制度时，不得以性别为由歧视妇女" [.art48Para3RetirementEquality]
+@[norm_projection] def art48Para3Projection : LegalModel.EnumerationProjection art48Para3Model :=
+  art48Para3Map.statement .prohibition "用人单位"
+    (decode := art48Para3Map.decodeExact
+      "在执行国家退休制度时，不得以性别为由歧视妇女"
+      "用人单位在执行国家退休制度时，不得以性别为由歧视妇女")
+    (prerequisites := ["在执行国家退休制度时"])
 
 end CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry

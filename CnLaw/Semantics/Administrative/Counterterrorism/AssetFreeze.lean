@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.FixedFine
 
@@ -275,5 +276,95 @@ theorem pending_grade_iff (u p : Nat) (d : Option Nat) :
 example : checkProposal.expected .undetermined 50000000 10000000 none = .established ∧
     checkProposal.expected .undetermined 50000000 10000000 (some 5) = .undetermined ∧
     checkProposal.expected .undetermined 50000000 10000000 (some 4) = .negated := by decide
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 14、15、83、95 条） -/
+
+/-- 第 14、15、83、95 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive AssetFreezeNormClause where
+  | art14p1r0
+  | art15p2r0
+  | art15p2r1
+  | art83p1r0
+  | art95p1r0
+  deriving DecidableEq
+
+-- 第 14 条
+@[legal_model] def nvart14p1r0Model : LegalModel (List AssetFreezeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 14 "1" "金融机构和特定非金融机构对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织和人员的资金或者其他资产，应当立即予以冻结，并按照规定及时向国务院公安部门、国家安全部门和反洗钱行政主管部门报告。").literalModel
+    "第 14 条第 1 款/项规范（记录 0）。"
+    "仅核对第 14 条第 1 款/项对应规范。"
+    [.art14p1r0]
+
+@[legal_model] def nvart14p1r0Mapping : LegalModel.EnumerationMapping nvart14p1r0Model :=
+  nvart14p1r0Model.mapSingleExplicit "金融机构和特定非金融机构对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织和人员的资金或者其他资产，应当立即予以冻结，并按照规定及时向国务院公安部门、国家安全部门和反洗钱行政主管部门报告"
+  [.art14p1r0]
+
+@[norm_projection] def nvart14p1r0Projection : LegalModel.EnumerationProjection nvart14p1r0Model :=
+  nvart14p1r0Mapping.statement .duty "金融机构和特定非金融机构"
+    (decode := nvart14p1r0Mapping.decodeExact "立即予以冻结，并按照规定及时向国务院公安部门、国家安全部门和反洗钱行政主管部门报告" "金融机构和特定非金融机构对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织和人员的资金或者其他资产，应当立即予以冻结，并按照规定及时向国务院公安部门、国家安全部门和反洗钱行政主管部门报告")
+    (prerequisites := ["对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织和人员的资金或者其他资产"])
+    (proceduralTiming := some "立即")
+
+-- 第 15 条
+@[legal_model] def nvart15p2r0Model : LegalModel (List AssetFreezeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 15 "2" "国家反恐怖主义工作领导机构作出撤销认定的决定的，由国家反恐怖主义工作领导机构的办事机构予以公告；").literalModel
+    "第 15 条第 2 款/项规范（记录 0）。"
+    "仅核对第 15 条第 2 款/项对应规范。"
+    [.art15p2r0]
+
+@[legal_model] def nvart15p2r0Mapping : LegalModel.EnumerationMapping nvart15p2r0Model :=
+  nvart15p2r0Model.mapSingleExplicit "国家反恐怖主义工作领导机构作出撤销认定的决定的，由国家反恐怖主义工作领导机构的办事机构予以公告" [.art15p2r0]
+
+@[norm_projection] def nvart15p2r0Projection : LegalModel.EnumerationProjection nvart15p2r0Model :=
+  nvart15p2r0Mapping.statement .procedure "国家反恐怖主义工作领导机构的办事机构"
+    (decode := nvart15p2r0Mapping.decodeExact "予以公告" "国家反恐怖主义工作领导机构作出撤销认定的决定的，由国家反恐怖主义工作领导机构的办事机构予以公告")
+    (prerequisites := ["国家反恐怖主义工作领导机构作出撤销认定的决定"])
+
+@[legal_model] def nvart15p2r1Model : LegalModel (List AssetFreezeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 15 "2" "资金、资产已被冻结的，应当解除冻结。").literalModel
+    "第 15 条第 2 款/项规范（记录 1）。"
+    "仅核对第 15 条第 2 款/项对应规范。"
+    [.art15p2r1]
+
+@[legal_model] def nvart15p2r1Mapping : LegalModel.EnumerationMapping nvart15p2r1Model :=
+  nvart15p2r1Model.mapSingleExplicit "资金、资产已被冻结的，应当解除冻结" [.art15p2r1]
+
+@[norm_projection] def nvart15p2r1Projection : LegalModel.EnumerationProjection nvart15p2r1Model :=
+  nvart15p2r1Mapping.statement .duty "国家反恐怖主义工作领导机构的办事机构"
+    (decode := nvart15p2r1Mapping.decodeExact "解除冻结" "资金、资产已被冻结的，应当解除冻结")
+    (prerequisites := ["资金、资产已被冻结"])
+
+-- 第 83 条
+@[legal_model] def nvart83p1r0Model : LegalModel (List AssetFreezeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 83 "1" "金融机构和特定非金融机构对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织及恐怖活动人员的资金或者其他资产，未立即予以冻结的，由公安机关处二十万元以上五十万元以下罚款，并对直接负责的董事、高级管理人员和其他直接责任人员处十万元以下罚款；情节严重的，处五十万元以上罚款，并对直接负责的董事、高级管理人员和其他直接责任人员，处十万元以上五十万元以下罚款，可以并处五日以上十五日以下拘留。").literalModel
+    "第 83 条第 1 款/项规范（记录 0）。"
+    "仅核对第 83 条第 1 款/项对应规范。"
+    [.art83p1r0]
+
+@[legal_model] def nvart83p1r0Mapping : LegalModel.EnumerationMapping nvart83p1r0Model :=
+  nvart83p1r0Model.mapSingleExplicit "金融机构和特定非金融机构对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织及恐怖活动人员的资金或者其他资产，未立即予以冻结的，由公安机关处二十万元以上五十万元以下罚款，并对直接负责的董事、高级管理人员和其他直接责任人员处十万元以下罚款；情节严重的，处五十万元以上罚款，并对直接负责的董事、高级管理人员和其他直接责任人员，处十万元以上五十万元以下罚款，可以并处五日以上十五日以下拘留"
+  [.art83p1r0]
+
+@[norm_projection] def nvart83p1r0Projection : LegalModel.EnumerationProjection nvart83p1r0Model :=
+  nvart83p1r0Mapping.statement .penalty "金融机构和特定非金融机构"
+    (decode := nvart83p1r0Mapping.decodeExact "由公安机关处二十万元以上五十万元以下罚款，并对直接负责的董事、高级管理人员和其他直接责任人员处十万元以下罚款；情节严重的，处五十万元以上罚款，并对直接负责的董事、高级管理人员和其他直接责任人员，处十万元以上五十万元以下罚款，可以并处五日以上十五日以下拘留" "金融机构和特定非金融机构对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织及恐怖活动人员的资金或者其他资产，未立即予以冻结的，由公安机关处二十万元以上五十万元以下罚款，并对直接负责的董事、高级管理人员和其他直接责任人员处十万元以下罚款；情节严重的，处五十万元以上罚款，并对直接负责的董事、高级管理人员和其他直接责任人员，处十万元以上五十万元以下罚款，可以并处五日以上十五日以下拘留")
+    (prerequisites := ["对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织及恐怖活动人员的资金或者其他资产，未立即予以冻结"])
+    (quantityConstraint := some "二十万元以上五十万元以下罚款；直接责任人员十万元以下罚款；情节严重：五十万元以上罚款；直接责任人员十万元以上五十万元以下罚款；可以并处五日以上十五日以下拘留")
+
+-- 第 95 条
+@[legal_model] def nvart95p1r0Model : LegalModel (List AssetFreezeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 95 "1" "对依照本法规定查封、扣押、冻结、扣留、收缴的物品、资金等，经审查发现与恐怖主义无关的，应当及时解除有关措施，予以退还。").literalModel
+    "第 95 条第 1 款/项规范（记录 0）。"
+    "仅核对第 95 条第 1 款/项对应规范。"
+    [.art95p1r0]
+
+@[legal_model] def nvart95p1r0Mapping : LegalModel.EnumerationMapping nvart95p1r0Model :=
+  nvart95p1r0Model.mapSingleExplicit "对依照本法规定查封、扣押、冻结、扣留、收缴的物品、资金等，经审查发现与恐怖主义无关的，应当及时解除有关措施，予以退还" [.art95p1r0]
+
+@[norm_projection] def nvart95p1r0Projection : LegalModel.EnumerationProjection nvart95p1r0Model :=
+  nvart95p1r0Mapping.statement .duty "有关部门"
+    (decode := nvart95p1r0Mapping.decodeExact "应当及时解除有关措施，予以退还" "对依照本法规定查封、扣押、冻结、扣留、收缴的物品、资金等，经审查发现与恐怖主义无关的，应当及时解除有关措施，予以退还")
+    (prerequisites := ["对依照本法规定查封、扣押、冻结、扣留、收缴的物品、资金等，经审查发现与恐怖主义无关"])
 
 end CnLaw.Semantics.Counterterrorism.AssetFreeze

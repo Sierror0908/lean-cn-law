@@ -1,0 +1,770 @@
+[
+  {
+    "law_id": "cn_04_005",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art1_purpose_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art2_applicability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art3_sea_use_principles_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art4_authorities_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art5_gov_support_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art6_crew_protection_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art7_rights_duties_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art8_scitech_support_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art9_inspection_regime_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art10_nationality_dereg_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art10_sixty_day_leap_year_witnesses"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art11_safety_system_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art12_vessel_security_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art13_crew_qualifications_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art14_labor_cert_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art15_seafarer_training_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art16_overseas_emergency_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art17_vessel_scope_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art18_resource_planning_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art19_functional_zones_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art20_engineering_anticollision_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art21_support_system_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art22_support_protection_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art23_radio_admin_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art24_radio_rules_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art25_marine_forecast_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art26_nav_aids_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art27_hazard_reporting_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art28_warnings_notices_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art29_safety_info_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art30_pilotage_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art31_pilotage_execution_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.TrafficConditionsAndSupport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.TrafficConditionsAndSupport.art32_security_level_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art33_certs_manning_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art34_presailing_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art35_area_signals_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art36_devices_vdr_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art37_logbooks_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art38_master_authority_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art39_onboard_restraint_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art39_witness_count_boundary_witnesses"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art40_infectious_disease_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art41_master_succession_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art42_crew_watchkeeping_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art43_special_waters_bridge_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art44_zone_compliance_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsA.art45_oversize_towage_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art47_berthing_port_check_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art48_construction_permit_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art49_water_activity_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art50_post_activity_clearance_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art51_abandonment_does_not_exonerate"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art51_obstruction_clearance_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art52_traffic_control_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art53_non_innocent_passage_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art54_foreign_territorial_sea_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art55_foreign_internal_waters_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.NavigationAndOperationsB",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.NavigationAndOperationsB.art56_military_official_exemption_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art57_passenger_cargo_limits_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art58_passenger_dangerous_ban_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art59_passenger_notice_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art60_maritime_ferry_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art61_cargo_handling_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art62_dg_vessel_readiness_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art63_dg_shipper_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art64_dg_port_permit_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art64_timing_boundary_witnesses"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PassengerCargoTransport",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.PassengerCargoTransport.art65_bulk_liquid_transfer_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art67_sar_principles_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art68_sar_coord_mrcc_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art69_sar_funding_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art70_mrcc_member_duty_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art71_sar_forces_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art73_collision_duties_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art78_medical_aftermath_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art79_extraterritorial_sar_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art80_accident_report_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art81_accident_grading_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art82_investigation_jurisdiction_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art83_investigation_standards_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art36_art84_vdr_authority_alignment"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art84_investigation_powers_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art85_deadline_deduction_boundary_witnesses"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art85_investigation_deadlines_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art86_extraterritorial_accident_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SearchRescueAndAccident",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SearchRescueAndAccident.art87_maritime_protest_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SupervisionManagement",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SupervisionManagement.art88_supervision_framework_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SupervisionManagement",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SupervisionManagement.art89_container_unpacking_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SupervisionManagement",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SupervisionManagement.art90_underway_interception_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SupervisionManagement",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SupervisionManagement.art91_enforcement_measures_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SupervisionManagement",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SupervisionManagement.art92_expulsion_hot_pursuit_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SupervisionManagement",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SupervisionManagement.art93_public_reporting_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "94",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.SupervisionManagement",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.SupervisionManagement.art94_interagency_transfer_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art95_missing_cert_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art96_cert_flag_manning_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art97_unqualified_crew_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art98_fraud_cert_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art99_watchkeeping_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art100_support_zone_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art101_radio_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art101_tier_boundary_dual_disagreement_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art101_tier_boundary_nontautological_witnesses"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art102_pilotage_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art103_nav_op_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityA",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityA.art105_construction_activity_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "106",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art106_obstruction_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art107_foreign_entry_exit_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "108",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art108_dg_vessel_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "109",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art109_dg_shipper_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "110",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art110_accident_nonreport_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art111_hit_and_run_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art73_art111_offshore_facility_flee_asymmetry"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art112_rescue_disobedience_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art112_rescue_disobey_dual_disagreement_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art112_rescue_disobey_nontautological_witnesses"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art113_supervision_obstruction_liability_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "114",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art114_official_discipline_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art115_civil_dispute_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art116_parallel_liabilities_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "117",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art117_statutory_definitions_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "117",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art63_art117_listed_vs_unlisted_dangerous_cargo"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art118_special_vessel_jurisdictions_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "119",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art119_military_coordination_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art120_foreign_official_military_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "121",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art121_treaty_priority_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art122_effective_date_boundary_witnesses"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.LegalLiabilityBAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.LegalLiabilityBAndSupplementary.art122_effective_date_full_spec"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.GeneralAndVessels",
+    "theorem": "CnLaw.Semantics.Administrative.MaritimeTrafficSafetyDisjoint.GeneralAndVessels.art14_source_paths_aligned"
+  }
+]

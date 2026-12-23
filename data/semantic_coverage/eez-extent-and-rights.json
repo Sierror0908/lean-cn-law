@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.eezStatus_none_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.eezStatus_established_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.eezStatus_negated_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.eezStatus_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.eezStatus_boundaries"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.shelfOuterLimit_none_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.shelfOuterLimit_ge_200"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.shelfOuterLimit_eq_200_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.shelfOuterLimit_eq_edge_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.shelfOuterLimit_mono"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.shelfOuterLimit_boundaries"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.eezResourceKinds_count_nodup"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.shelfResourceKinds_count_nodup"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.jurisdictionMatters_count_nodup"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.managedSpecies_count_nodup"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.managedSpecies_anadromous_mem"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.freedom_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.freedom_negated_of_any_negated"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.freedom_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.cableRoute_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.cableRoute_consent_negated_blocks"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.cableRoute_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.freedom_without_route_consent"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.cableRoute_compliance_negated_blocks"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.cableRoute_negated_iff"
+  },
+  {
+    "law_id": "cn_02_032",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights",
+    "theorem": "CnLaw.Semantics.Constitutional.EEZContinentalShelf.ExtentAndRights.cableRoute_undetermined_iff"
+  }
+]

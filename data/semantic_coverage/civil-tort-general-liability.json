@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1165",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules.art1165_ordinary_fault_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1165",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules.art1165_presumed_fault_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1166",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules.art1166_no_fault_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1167",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.GeneralLiabilityRules.art1167_preventive_claim_iff"
+  }
+]

@@ -2,9 +2,12 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import evaluate_elements as e
+from parsers import ArticleId, Paragraph
 
 
 class ElementTests(unittest.TestCase):
@@ -124,3 +127,103 @@ class ElementTests(unittest.TestCase):
                 source = "\n".join(map(json.dumps, mutated)).encode()
                 with self.assertRaisesRegex(ValueError, error):
                     e.load_reference(source, laws)
+
+    def test_blind_export_checks_the_last_core_text_before_writing_any_rows(self):
+        rows = [json.loads(line) for line in e.REF.read_bytes().splitlines()]
+        last = next(row for row in reversed(rows) if row["split"] == "core")
+        last["text"] += "!"
+        with (
+            patch.object(e, "REF") as source,
+            patch.object(sys, "argv", ["evaluate_elements.py", "--blind"]),
+            patch.object(sys, "stdout") as output,
+            patch.object(e, "export") as export,
+        ):
+            source.read_bytes.return_value = "\n".join(map(json.dumps, rows)).encode()
+            locator = "/".join(map(str, e.location(last)))
+            with self.assertRaisesRegex(ValueError, f"source_drift paragraph/{locator}"):
+                e.main()
+            output.buffer.write.assert_not_called()
+            export.assert_not_called()
+
+    def test_real_sibling_paragraph_cannot_replace_the_sampled_one(self):
+        rows = [json.loads(line) for line in e.REF.read_bytes().splitlines()]
+        row = next(r for r in rows if e.location(r) == ("cn_03_001", "18", 1))
+        statutes = json.loads(e.INDEX.read_bytes())["statutes"]
+        paragraph, corpus_id, path = e.source.deep_paragraphs(statutes)["cn_03_001", 18, 2]
+        # Both paragraphs exist in the same edition. Even the local line, mirror
+        # line and automatic labels now belong to the replacement paragraph.
+        row.update(para=2, text=paragraph.text, corpus_id=corpus_id, corpus_path=path,
+                   corpus_line=paragraph.line_no, line=5, fields=e.source.annotate(paragraph.text))
+        data = "\n".join(map(json.dumps, rows)).encode()
+        for mode in ("--blind", "--write"):
+            with (
+                self.subTest(mode=mode),
+                patch.object(e, "REF") as source,
+                patch.object(sys, "argv", ["evaluate_elements.py", mode]),
+                patch.object(sys, "stdout") as output,
+                patch.object(e, "export") as export,
+            ):
+                source.read_bytes.return_value = data
+                with self.assertRaisesRegex(ValueError, "sample_drift core"):
+                    e.main()
+                output.buffer.write.assert_not_called()
+                export.assert_not_called()
+
+    def test_frozen_sample_checks_both_groups_without_predictions_or_labels(self):
+        rows = [json.loads(line) for line in e.REF.read_bytes().splitlines()]
+        laws = {r["law_id"]: r for r in json.loads(e.INDEX.read_bytes())["statutes"]}
+        bare = [{k: v for k, v in r.items() if k not in ("fields", "kind_origin")} for r in rows]
+        # Membership is independent of JSON serialization, row order and annotations.
+        def load(batch):
+            return e.load_reference("\n".join(map(json.dumps, batch)).encode(), laws)
+
+        self.assertEqual(load(bare[::-1]), bare[::-1])
+        core = [r for r in bare if r["split"] == "core"]
+        extra = [r for r in bare if r["split"] == "supplement"]
+        for case, replacement in (
+            ("missing", []),
+            ("duplicate", [extra[-2]]),
+            ("text", [dict(extra[-1], text=extra[-1]["text"] + "!")]),
+            ("line", [dict(extra[-1], line=extra[-1]["line"] + 1)]),
+        ):
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError, "sample_drift supplement"):
+                load(core + extra[:-1] + replacement)
+        with self.assertRaisesRegex(ValueError, "sample_drift core"):
+            load([dict(core[0], line=999)] + core[1:] + extra)
+        with self.assertRaisesRegex(ValueError, "unknown.*split"):
+            load(bare + [dict(extra[0], split="other")])
+
+    def test_core_provenance_is_checked_even_without_predictions(self):
+        laws = {r["law_id"]: r for r in json.loads(e.INDEX.read_bytes())["statutes"]}
+        first, rest = e.REF.read_bytes().split(b"\n", 1)
+        row = json.loads(first)
+        for change in ({"text": row["text"] + " "}, {"corpus_id": "other"}, {"corpus_path": "other.md"},
+                       {"corpus_line": row["corpus_line"] + 1}, {"corpus_line": float(row["corpus_line"])}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "source_drift paragraph/cn_03_001/1221/1"):
+                e.load_reference(json.dumps({**row, **change}).encode() + b"\n" + rest, laws)
+        with self.assertRaisesRegex(ValueError, "invalid reference article"):
+            e.load_reference(json.dumps({**row, "article": "122１"}).encode() + b"\n" + rest, laws)
+        with patch.object(e.source, "deep_paragraphs", return_value={}), self.assertRaisesRegex(ValueError, "missing_source"):
+            e.load_reference(e.REF.read_bytes(), laws)
+
+    def test_mirror_binds_supplement_independently_of_prediction_quotes(self):
+        paragraph = Paragraph(2, self.row["text"], line_no=7)
+        article = SimpleNamespace(article_no=ArticleId(3, 1), paragraphs=[paragraph], source_file="law/3-1.md")
+        statute = SimpleNamespace(mirror_path="law", articles={article.article_no: article})
+        laws = {self.law: {"law_id": self.law, "mirror_path": statute.mirror_path}}
+        row = {**self.row, "split": "supplement", "mirror_path": article.source_file, "line": 7}
+        with patch.object(e, "verify_pinned_mirror"), patch.object(e, "load_live_300_complete", return_value=[statute]):
+            self.assertEqual(e.source_check(Path(), laws, {}, [row]), 0)
+            self.assertEqual(e.source_check(Path(), laws, {self.slot: [self.rule]}, [row]), 1)
+            for change in ({"text": self.rule[-1]}, {"line": 8}, {"mirror_path": "other.md"}):
+                with self.subTest(change=change), self.assertRaisesRegex(ValueError, "source_drift"):
+                    e.source_check(Path(), laws, {}, [{**row, **change}])
+            with self.assertRaisesRegex(ValueError, "missing mirror paragraph"):
+                e.source_check(Path(), laws, {}, [{**row, "para": 3}])
+            paragraph.items.append("（一）列项")
+            with self.assertRaisesRegex(ValueError, "source_drift"):
+                e.source_check(Path(), laws, {}, [row])
+            item_rule = [*self.rule[:-1], "（一）列项"]
+            self.assertEqual(e.source_check(Path(), laws, {self.slot: [item_rule]}), 1)
+            with self.assertRaisesRegex(ValueError, "compiled quote outside source"):
+                e.source_check(Path(), laws, {self.slot: [[*self.rule[:-1], "乙"]]})

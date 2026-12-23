@@ -1,0 +1,164 @@
+[
+  {
+    "law_id": "cn_05_040",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.article4Rate_established"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.article4Rate_negated"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.article4Rate_undetermined"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.article4Rate_special_below_general"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxableIncome_formula"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxableIncome_conservation"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxableIncome_negative_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxableIncome_zero_boundary"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxableIncome_monotonic_in_total"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxableIncome_negative_input_none"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.incomeTotal_formula"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.incomeTotal_each_le_total"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.incomeTotal_zero_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.incomeTotal_negative_input_none"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.nontaxableIncome_established_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.nontaxableIncome_negated_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.nontaxableIncome_undetermined_cases"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.deductibleExpense_established_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.deductibleExpense_negated_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.deductibleExpense_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.deductibleExpense_negated_cases"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxPayable_formula"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxPayable_general_rate"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxPayable_special_rate"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxPayable_monotonic_in_taxable"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxPayable_relief_exceeds_negative"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate",
+    "theorem": "CnLaw.Semantics.Economic.EnterpriseIncomeTax.BaseAndRate.taxPayable_invalid_none"
+  }
+]

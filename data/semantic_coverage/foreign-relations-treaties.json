@@ -1,0 +1,464 @@
+[
+  {
+    "law_id": "cn_02_051",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art2_applicable_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art3_guidance_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art4_use_of_force_violates_policy"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art5_leadership_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art6_duty_fulfilled_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art7_reward_eligible_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art8_liability_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art8_no_harm_negates_liability"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art9_leading_organ_exclusive"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art10_npc_ratify_and_parliamentary_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art11_president_represents_state_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art12_state_council_concludes_treaties_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art13_cmc_military_exchange_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art14_mfa_and_central_organs_boundaries"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art15_mfa_unified_leadership_exclusive"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art16_para1_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art16_para2_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsGeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsGeneralAndOrgans.art16_subprovincial_outside_both"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art17_goal_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art18_layout_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art19_order_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art20_peacekeeping_and_wmd_boundaries"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art21_development_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art22_human_rights_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art23_common_values_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art24_civilization_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art25_climate_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art26_protectionism_violates_policy"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art27_aid_redlines_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art27_political_condition_bars_aid"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art28_domain_exchange_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art29_rule_of_law_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art32_enforcement_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art34_one_china_required_for_diplomatic_ties"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art34_outcomes_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art36_basis_reading_disagree"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art37_protection_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art38_para3_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art38_para2_subject_asymmetry"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art39_cooperation_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art40_guarantee_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art41_funding_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art42_talent_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art43_public_support_iff"
+  },
+  {
+    "law_id": "cn_02_051",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.ForeignRelations.ForeignRelationsTasksRegimesGuarantees",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.ForeignRelationsTasksRegimesGuarantees.art44_comm_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art1_basis_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art2_all_three_categories_in_scope"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art3_president_requires_npcsc_decision"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art3_npcsc_decides_not_ratifies_directly"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art4_name_permitted_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art6_item4_negotiate_only_asymmetry"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art10_effective_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art11_item1_requires_npcsc_and_fm_signature"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art11_unknown_scope_never_collapses_to_state_council_track"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art13_single_language_barred_for_general_bilateral_treaty"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art14_omits_other_treaty_nature_custodian"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art15_gazette_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art16_compilation_exclusive_to_mfa"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art17_un_registration_exclusive_to_mfa"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art18_io_treaty_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art19_art12_acceptance_exit_bypasses_npcsc"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art20_impl_reg_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.TreatyProcedureFull",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.TreatyProcedureFull.art21_effective_boundary"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art2_principle_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art7_finality_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art7_excludes_art8_and_art11p2"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art9_publication_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art10_coordination_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art13_local_norm_barred"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art13_authorized_iff"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art14_territorial_reading_disagree"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art15_finality_reading_disagree"
+  },
+  {
+    "law_id": "cn_02_048",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.AntiForeignSanctions.AntiForeignSanctionsComplement",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.AntiForeignSanctionsComplement.art16_effective_boundary"
+  },
+  {
+    "law_id": "cn_02_038",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.CentralBankImmunityAndCrossStatute",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.CentralBankImmunityAndCrossStatute.cn02038_art4_effective_boundary"
+  },
+  {
+    "law_id": "cn_02_038",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.CentralBankImmunityAndCrossStatute",
+    "theorem": "CnLaw.Semantics.Constitutional.ForeignRelationsTreaties.CentralBankImmunityAndCrossStatute.cn02038_art4_temporal_applicable_iff"
+  }
+]

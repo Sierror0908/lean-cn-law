@@ -1,0 +1,488 @@
+[
+  {
+    "law_id": "cn_03_002",
+    "article": "1",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.Editions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.Editions.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.Editions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.Editions.art2_competence_disjoint"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "3",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art3_exclusive_right_requires_approval"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "3",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art3_certification_requires_external_use"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art4_bad_faith_triggers_rejection"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art4_service_mark_parity"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "5",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art5_co_application_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art6_sale_barred_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art7_deception_triggers_admin_stop"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art8_nonempty_distinguishing_eligible"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art9_registration_requirements_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art10_foreign_consent_exempts"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art10_geo_other_meaning_exempts"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art11_acquired_distinctiveness_cures_bar"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art12_functional_shape_barred_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art10_11_12_acquired_distinctiveness_cannot_cure_art12"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art13_registered_cross_class_blocks_and_prohibits_use"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art13_unregistered_no_cross_class_protection"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art14_no_unnecessary_recognition"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art14_commercial_label_always_unlawful"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art15_para1_vs_para2_use_prohibition_asymmetry"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art16_good_faith_prior_registration_exempt"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art17_foreign_without_any_basis_blocked"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.GeneralProvisions.art18_foreign_self_filing_barred"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling.art19_prohibited_mandate_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling.art20_missing_disclosure_fails"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling.art21_international_reg_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling.art22_multi_class_single_application_allowed"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling.art23_outside_scope_requires_new_filing"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling.art24_sign_change_requires_reapplication_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling.art26_six_calendar_months_exceeds_180_days"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling.art26_missing_proof_forfeits_priority"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.AgencyAndFiling.art27_integrity_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art28_compliant_published"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art29_nonresponse_does_not_block_decision"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art30_conflict_refuses"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art31_statute_only_same_day_tie_unresolved"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art31_impl_reg19_resolves_tie_via_lottery"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art32_prior_right_harm_alone_bars"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art33_outsider_cannot_oppose_relative_ground_only"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art33_anyone_can_oppose_absolute_ground_within_three_months"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art34_extension_allows_month_12"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art35_remedy_asymmetry"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art36_interim_good_faith_shielded_malicious_liable"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art37_either_application_triggers_timely_duty"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ExaminationAndOpposition.art38_substantive_change_barred"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation.art39_leap_day_clamps_to_feb_28"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation.art36_art39_opposition_delay_extends_calendar_horizon"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation.art40_grace_period_avoids_deregistration"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation.art41_name_change_requires_application"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation.art44_no_five_year_limit_even_after_ten_years"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation.art45_five_year_bar_asymmetry_for_malicious_registration"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "46",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.TermRenewalAndInvalidation.art46_finality_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties.art48_trademark_use_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties.art50_leap_year_exact_boundary"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties.art51_continuous_at_threshold_and_monotone"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties.art52_continuous_and_monotone_when_violated"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties.art53_violation_fixed_100k_yuan"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.UseManagementAndPenalties.art54_day_15_timely_day_16_late"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art56_scope_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art57_item1_no_confusion_needed_vs_item2_requires_confusion"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art58_no_misleading_no_unfair_comp_route"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art59_descriptive_fair_use_cannot_be_prohibited"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art60_fine_ceiling_continuous_and_monotone"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art60_innocent_lawful_source_seller_cease_only"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art61_suspected_crime_requires_referral"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art62_seizure_requires_infringing_evidence"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art63_expenses_base_disagree_on"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art63_total_vs_additive_floor_degeneracy_and_disagree"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art63_stripped_counterfeit_reentry_always_barred"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art64_literal_text_lacks_new_registration_and_just_cause_carveout"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art65_presuit_injunction_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art66_evidence_preservation_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art67_criminal_liability_does_not_extinguish_civil_damages"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art68_agency_double_fine_bounds_valid"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.samr_order17_art12_fine_ceiling_inversion_universal"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art69_official_agency_or_commerce_barred"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art70_supervision_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.art71_misconduct_partition_no_gap"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.Editions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.Editions.art72_fee_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.Editions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.TrademarkLaw.Editions.art73_amendment2019_not_retroactive_to_2018"
+  }
+]

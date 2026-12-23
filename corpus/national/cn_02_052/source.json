@@ -1,0 +1,42 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_052",
+    "title_zh": "中华人民共和国外国国家豁免法",
+    "edition": "2023-09-01",
+    "effective": "2024-01-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/外国国家豁免法",
+    "body_sha256": "2dde8effb0dfc07a1ca4abebcb54016cf8bc47eecf83fb10030eaa557de816cb",
+    "statute_sha256": "2dde8effb0dfc07a1ca4abebcb54016cf8bc47eecf83fb10030eaa557de816cb",
+    "sha256": "81181bd4c9b8d6049da6e9f45d7424f92dc026ec2f2f877632a30a8edca4207a",
+    "files_sha256": {
+      "README.md": "efffa59a3ffc843a4f371b6f5a7f465123e7983e2c10bbb7e5d7614aadf2ef12",
+      "第001条.md": "69eb52cdf1934a2a0b65dad632288261c308cfc35a0222b37ca50fe1b17d4be8",
+      "第002条.md": "9a07327f7a96da70644b582ed9fced431fc280eb774d1e34839e70d9263531ba",
+      "第003条.md": "c9da4ad9a37b8fe6d109b8bb20ee960df53712a5461467af873ffdc21bdf3cfd",
+      "第004条.md": "71ca5e81cff4c41bb116b54a179b85f5ac03264a37a3bee96be6c1ccd8a7cce9",
+      "第005条.md": "cd7e1369b5c8e793f5295cb6f003f7ba59134d48ace587fa34b52aa510f91907",
+      "第006条.md": "a0ef2ba923f597f4b74e540ccd14819fc237059bf8402be8e24c23a83e686451",
+      "第007条.md": "87c7feb98a89c9bb95e2319f3a5d065a9410ba5dc1319b50d3b07159a43db114",
+      "第008条.md": "2e556cc8fe6acaf1ca24ae95e9bfad2f45f3d924aa9c150bd362f4b5206a5802",
+      "第009条.md": "5ecabcc39763f8435fd7dee290f0d3037aa53d58dd406e7cb11ceb8c49e30154",
+      "第010条.md": "bda10896b4551d41c65b30d227b76b4df1e652e78910cbe67fb813be2a1e1f20",
+      "第011条.md": "6be0c404b49640caf5324233f87db9130aea02569f962a89cbe83b573c5e6009",
+      "第012条.md": "da3e11201f7e0f2d102a7bd6b6230ab9463792abdba6d52f1458116191720e7d",
+      "第013条.md": "f863590fcea766d7a875665f81aea31285d5223d40f56384e4b5c5d1d4db67ee",
+      "第014条.md": "44faa6a3bff6a3c60ae10d99549f1403287dcff120c61898c5d1126f63557cd8",
+      "第015条.md": "94b8cd8b7ca2c2ddabc8934decf41794f6e902047dfb240722188a7e5b8747c6",
+      "第016条.md": "c4e7001570b9eb0b7f950c7f0faab8ceb172d14c2df3ac0213ec39b175bfdbac",
+      "第017条.md": "72d4299a04e8a097719641bd4284e2010663fae283fdcec4efff2ea85297daf1",
+      "第018条.md": "fc4c6999442d0fc5789a2ed546220fe44069b27f253aa9927ab2178ae32e3f9c",
+      "第019条.md": "edce88fd27186527c6c3ed568461bc1ff73b3397d2b82d32ae67c9e258f2a9ab",
+      "第020条.md": "4fecaa5a42d4ba6b33328462e9f745e84c2eb4b17c03ef737d73e0f2d05234d5",
+      "第021条.md": "b13d98007bbd51eee65ab90cb93d083e6af849004887eb7b2d8b88ebe7cdd0a6",
+      "第022条.md": "804f02d55ea1183b3881adcea35722ac781a5673cdde08cbc761e85c30fa2c57",
+      "第023条.md": "614f57c66f4b519e190daf597aac0f5f86e64c7aa6c852ba6d974eb96f9c355a"
+    }
+  }
+]

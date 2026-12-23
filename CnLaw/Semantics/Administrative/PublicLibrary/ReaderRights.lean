@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -202,5 +203,218 @@ theorem overdue_only (h f : FactStatus) :
 theorem unrelated_harm (d o : FactStatus) :
     civil.expected d .negated o .negated = .negated := by
   cases d <;> cases o <;> rfl
+
+/-! ## 逐条原文—规则机器核验投影（第 33、43、44、50、53 条） -/
+
+/-- 第 33、43、44、50、53 条规范分句与违法行为列举项。 -/
+@[legal_model, legal_non_action] inductive ReaderRightsClause where
+  | art33Para1EqualService
+  | art33Para2FreeServices
+  | art43Para1ProtectInfo
+  | art43Para1NoUnlawfulDisclosure
+  | art44Para1ReaderConduct
+  | art44Para1TimelyReturn
+  | art44Para2StaffIntervene
+  | art44Para2StopService
+  | art50Para1CulturalStem
+  | art50Para1Item1Disposal
+  | art50Para1Item2Privacy
+  | art50Para1Item3UnlawfulContent
+  | art50Para1Item4BusinessUse
+  | art50Para1Item5OtherBreach
+  | art50Para2PricePenalty
+  | art50Para3DirectPersonnel
+  | art53Para1CivilLiability
+  deriving DecidableEq, Repr
+
+@[legal_model] def art33Para1Model : LegalModel (List ReaderRightsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 33) "1"
+    "公共图书馆应当按照平等、开放、共享的要求向社会公众提供服务。").literalModel
+    "公共图书馆应当按照平等、开放、共享的要求向社会公众提供服务。"
+    "仅核对第 33 条第 1 款。"
+    [.art33Para1EqualService]
+@[legal_model] def art33Para1Map : LegalModel.EnumerationMapping art33Para1Model :=
+  art33Para1Model.mapSingleExplicit "公共图书馆应当按照平等、开放、共享的要求向社会公众提供服务" [.art33Para1EqualService]
+@[norm_projection] def art33Para1Projection : LegalModel.EnumerationProjection art33Para1Model :=
+  art33Para1Map.statement .duty "公共图书馆"
+    (decode := art33Para1Map.decodeExact
+      "向社会公众提供服务"
+      "公共图书馆应当按照平等、开放、共享的要求向社会公众提供服务")
+    (prerequisites := ["按照平等、开放、共享的要求"])
+
+@[legal_model] def art33Para2Model : LegalModel (List ReaderRightsClause) :=
+  basic.literalModel
+    "公共图书馆应当免费向社会公众提供四类法定基本服务。"
+    "仅核对第 33 条第 2 款。"
+    [.art33Para2FreeServices]
+@[legal_model] def art33Para2Map : LegalModel.EnumerationMapping art33Para2Model :=
+  art33Para2Model.mapSingleExplicit "公共图书馆应当免费向社会公众提供下列服务：\n（一）文献信息查询、借阅；\n（二）阅览室、自习室等公共空间设施场地开放；\n（三）公益性讲座、阅读推广、培训、展览；\n（四）国家规定的其他免费服务项目"
+  [.art33Para2FreeServices]
+@[norm_projection] def art33Para2Projection : LegalModel.EnumerationProjection art33Para2Model :=
+  art33Para2Map.statement .duty "公共图书馆"
+    (decode := art33Para2Map.decodeExact
+      "免费向社会公众提供文献信息查询、借阅；阅览室、自习室等公共空间设施场地开放；公益性讲座、阅读推广、培训、展览；国家规定的其他免费服务项目"
+      "公共图书馆应当免费向社会公众提供下列服务：\n（一）文献信息查询、借阅；\n（二）阅览室、自习室等公共空间设施场地开放；\n（三）公益性讲座、阅读推广、培训、展览；\n（四）国家规定的其他免费服务项目")
+    (joinPrintedLines := true)
+
+@[legal_model] def art43Para1ProtectModel : LegalModel (List ReaderRightsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 43) "1"
+    "公共图书馆应当妥善保护读者的个人信息、借阅信息以及其他可能涉及读者隐私的信息").literalModel
+    "公共图书馆应当妥善保护读者个人信息、借阅信息及其他可能涉隐私信息。"
+    "仅核对第 43 条第 1 款保护义务分句。"
+    [.art43Para1ProtectInfo]
+@[legal_model] def art43Para1ProtectMap : LegalModel.EnumerationMapping art43Para1ProtectModel :=
+  art43Para1ProtectModel.mapSingleExplicit "公共图书馆应当妥善保护读者的个人信息、借阅信息以及其他可能涉及读者隐私的信息" [.art43Para1ProtectInfo]
+@[norm_projection] def art43Para1ProtectProjection : LegalModel.EnumerationProjection art43Para1ProtectModel :=
+  art43Para1ProtectMap.statement .duty "公共图书馆"
+    (decode := art43Para1ProtectMap.decodeExact
+      "妥善保护读者的个人信息、借阅信息以及其他可能涉及读者隐私的信息"
+      "公共图书馆应当妥善保护读者的个人信息、借阅信息以及其他可能涉及读者隐私的信息")
+
+@[legal_model] def art43Para1NoSellModel : LegalModel (List ReaderRightsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 43) "1"
+    "不得出售或者以其他方式非法向他人提供。").literalModel
+    "公共图书馆不得出售或以其他方式非法向他人提供读者信息。"
+    "仅核对第 43 条第 1 款禁令分句。"
+    [.art43Para1NoUnlawfulDisclosure]
+@[legal_model] def art43Para1NoSellMap : LegalModel.EnumerationMapping art43Para1NoSellModel :=
+  art43Para1NoSellModel.mapSingleExplicit "不得出售或者以其他方式非法向他人提供" [.art43Para1NoUnlawfulDisclosure]
+@[norm_projection] def art43Para1NoSellProjection : LegalModel.EnumerationProjection art43Para1NoSellModel :=
+  art43Para1NoSellMap.statement .prohibition "公共图书馆"
+    (decode := art43Para1NoSellMap.decodeExact
+      "不得出售或者以其他方式非法向他人提供读者的个人信息、借阅信息以及其他可能涉及读者隐私的信息"
+      "不得出售或者以其他方式非法向他人提供")
+
+@[legal_model] def art44Para1ConductModel : LegalModel (List ReaderRightsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 44) "1"
+    "读者应当遵守公共图书馆的相关规定，自觉维护公共图书馆秩序，爱护公共图书馆的文献信息、设施设备，合法利用文献信息").literalModel
+    "读者应当遵守规定、维护秩序、爱护文献设施并合法利用。"
+    "仅核对第 44 条第 1 款前段读者义务分句。"
+    [.art44Para1ReaderConduct]
+@[legal_model] def art44Para1ConductMap : LegalModel.EnumerationMapping art44Para1ConductModel :=
+  art44Para1ConductModel.mapSingleExplicit "读者应当遵守公共图书馆的相关规定，自觉维护公共图书馆秩序，爱护公共图书馆的文献信息、设施设备，合法利用文献信息"
+  [.art44Para1ReaderConduct]
+@[norm_projection] def art44Para1ConductProjection : LegalModel.EnumerationProjection art44Para1ConductModel :=
+  art44Para1ConductMap.statement .duty "读者"
+    (decode := art44Para1ConductMap.decodeExact
+      "遵守公共图书馆的相关规定，自觉维护公共图书馆秩序，爱护公共图书馆的文献信息、设施设备，合法利用文献信息"
+      "读者应当遵守公共图书馆的相关规定，自觉维护公共图书馆秩序，爱护公共图书馆的文献信息、设施设备，合法利用文献信息")
+
+@[legal_model] def art44Para1ReturnModel : LegalModel (List ReaderRightsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 44) "1"
+    "借阅文献信息的，应当按照规定时限归还。").literalModel
+    "借阅文献信息的，读者应当按照规定时限归还。"
+    "仅核对第 44 条第 1 款后段按期归还分句。"
+    [.art44Para1TimelyReturn]
+@[legal_model] def art44Para1ReturnMap : LegalModel.EnumerationMapping art44Para1ReturnModel :=
+  art44Para1ReturnModel.mapSingleExplicit "借阅文献信息的，应当按照规定时限归还" [.art44Para1TimelyReturn]
+@[norm_projection] def art44Para1ReturnProjection : LegalModel.EnumerationProjection art44Para1ReturnModel :=
+  art44Para1ReturnMap.statement .duty "读者"
+    (prerequisites := ["借阅文献信息"])
+    (proceduralTiming := some "规定时限")
+
+@[legal_model] def art44Para2InterveneModel : LegalModel (List ReaderRightsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 44) "2"
+    "对破坏公共图书馆文献信息、设施设备，或者扰乱公共图书馆秩序的，公共图书馆工作人员有权予以劝阻、制止").literalModel
+    "工作人员对破坏文献设施或扰乱秩序的行为有权劝阻、制止。"
+    "仅核对第 44 条第 2 款前段劝阻制止分句。"
+    [.art44Para2StaffIntervene]
+@[legal_model] def art44Para2InterveneMap : LegalModel.EnumerationMapping art44Para2InterveneModel :=
+  art44Para2InterveneModel.mapSingleExplicit "对破坏公共图书馆文献信息、设施设备，或者扰乱公共图书馆秩序的，公共图书馆工作人员有权予以劝阻、制止"
+  [.art44Para2StaffIntervene]
+@[norm_projection] def art44Para2InterveneProjection : LegalModel.EnumerationProjection art44Para2InterveneModel :=
+  art44Para2InterveneMap.statement .authority "公共图书馆工作人员"
+    (decode := art44Para2InterveneMap.decodeExact
+      "对破坏公共图书馆文献信息、设施设备，或者扰乱公共图书馆秩序的行为予以劝阻、制止"
+      "对破坏公共图书馆文献信息、设施设备，或者扰乱公共图书馆秩序的，公共图书馆工作人员有权予以劝阻、制止")
+    (prerequisites := ["破坏公共图书馆文献信息、设施设备，或者扰乱公共图书馆秩序"])
+
+@[legal_model] def art44Para2StopModel : LegalModel (List ReaderRightsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 44) "2"
+    "经劝阻、制止无效的，公共图书馆可以停止为其提供服务。").literalModel
+    "经劝阻、制止无效的，公共图书馆可以停止为其提供服务。"
+    "仅核对第 44 条第 2 款后段停止服务分句。"
+    [.art44Para2StopService]
+@[legal_model] def art44Para2StopMap : LegalModel.EnumerationMapping art44Para2StopModel :=
+  art44Para2StopModel.mapSingleExplicit "经劝阻、制止无效的，公共图书馆可以停止为其提供服务" [.art44Para2StopService]
+@[norm_projection] def art44Para2StopProjection : LegalModel.EnumerationProjection art44Para2StopModel :=
+  art44Para2StopMap.statement .permission "公共图书馆"
+    (decode := art44Para2StopMap.decodeExact
+      "经劝阻、制止无效的，可以停止为其提供服务"
+      "经劝阻、制止无效的，公共图书馆可以停止为其提供服务")
+    (prerequisites := ["经劝阻、制止无效"])
+
+@[legal_model] def art50Para1StemModel : LegalModel (List ReaderRightsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 50) "1"
+    "公共图书馆及其工作人员有下列行为之一的，由文化主管部门责令改正，没收违法所得：").literalModel
+    "公共图书馆及其工作人员有列举五类行为之一的由文化主管部门责令改正并没收违法所得。"
+    "仅核对第 50 条第 1 款统领句。"
+    [.art50Para1CulturalStem]
+@[legal_model] def art50Para1StemMap : LegalModel.EnumerationMapping art50Para1StemModel :=
+  art50Para1StemModel.mapSingleExplicit "公共图书馆及其工作人员有下列行为之一的，由文化主管部门责令改正，没收违法所得" [.art50Para1CulturalStem]
+@[norm_projection] def art50Para1StemProjection : LegalModel.EnumerationProjection art50Para1StemModel :=
+  art50Para1StemMap.statement .penalty "公共图书馆及其工作人员"
+    (decode := art50Para1StemMap.decodeExact
+      "由文化主管部门责令改正，没收违法所得"
+      "公共图书馆及其工作人员有下列行为之一的，由文化主管部门责令改正，没收违法所得")
+    (prerequisites := ["有违规处置文献信息等五类行为之一"])
+
+@[legal_model] def art50Para1ItemsModel : LegalModel (List ReaderRightsClause) :=
+  cultural.literalModel
+    "第 50 条第 1 款五项列明文化主管部门处罚的违法行为。"
+    "核对第 50 条第 1 款五项违法行为全文。"
+    [.art50Para1Item1Disposal, .art50Para1Item2Privacy, .art50Para1Item3UnlawfulContent,
+     .art50Para1Item4BusinessUse, .art50Para1Item5OtherBreach]
+@[legal_model] def art50Para1ItemsMap : LegalModel.EnumerationMapping art50Para1ItemsModel :=
+  art50Para1ItemsModel.mapAtoms [
+    ("（一）违规处置文献信息", .art50Para1Item1Disposal),
+    ("（二）出售或者以其他方式非法向他人提供读者的个人信息、借阅信息以及其他可能涉及读者隐私的信息", .art50Para1Item2Privacy),
+    ("（三）向社会公众提供文献信息违反有关法律、行政法规的规定，或者向未成年人提供内容不适宜的文献信息", .art50Para1Item3UnlawfulContent),
+    ("（四）将设施设备场地用于与公共图书馆服务无关的商业经营活动", .art50Para1Item4BusinessUse),
+    ("（五）其他不履行本法规定的公共图书馆服务要求的行为", .art50Para1Item5OtherBreach)
+  ]
+
+@[legal_model] def art50Para2Model : LegalModel (List ReaderRightsClause) :=
+  pricing.literalModel
+    "对应当免费提供的服务收费或者变相收费的由价格主管部门依前款处罚。"
+    "仅核对第 50 条第 2 款。"
+    [.art50Para2PricePenalty]
+@[legal_model] def art50Para2Map : LegalModel.EnumerationMapping art50Para2Model :=
+  art50Para2Model.mapSingleExplicit "公共图书馆及其工作人员对应当免费提供的服务收费或者变相收费的，由价格主管部门依照前款规定给予处罚" [.art50Para2PricePenalty]
+@[norm_projection] def art50Para2Projection : LegalModel.EnumerationProjection art50Para2Model :=
+  art50Para2Map.statement .penalty "公共图书馆及其工作人员"
+    (decode := art50Para2Map.decodeExact
+      "由价格主管部门依照前款规定给予处罚"
+      "公共图书馆及其工作人员对应当免费提供的服务收费或者变相收费的，由价格主管部门依照前款规定给予处罚")
+    (prerequisites := ["对应当免费提供的服务收费或者变相收费"])
+
+@[legal_model] def art50Para3Model : LegalModel (List ReaderRightsClause) :=
+  personnel.literalModel
+    "对有前两款行为的直接负责的主管人员和其他直接责任人员依法追究法律责任。"
+    "仅核对第 50 条第 3 款。"
+    [.art50Para3DirectPersonnel]
+@[legal_model] def art50Para3Map : LegalModel.EnumerationMapping art50Para3Model :=
+  art50Para3Model.mapSingleExplicit "公共图书馆及其工作人员有前两款规定行为的，对直接负责的主管人员和其他直接责任人员依法追究法律责任" [.art50Para3DirectPersonnel]
+@[norm_projection] def art50Para3Projection : LegalModel.EnumerationProjection art50Para3Model :=
+  art50Para3Map.statement .penalty "直接负责的主管人员和其他直接责任人员"
+    (decode := art50Para3Map.decodeExact
+      "依法追究法律责任"
+      "公共图书馆及其工作人员有前两款规定行为的，对直接负责的主管人员和其他直接责任人员依法追究法律责任")
+    (prerequisites := ["公共图书馆及其工作人员有前两款规定行为"])
+
+@[legal_model] def art53Para1Model : LegalModel (List ReaderRightsClause) :=
+  loss.literalModel
+    "损坏文献设施或逾期未还造成财产损失或其他损害的依法承担民事责任。"
+    "仅核对第 53 条第 1 款。"
+    [.art53Para1CivilLiability]
+@[legal_model] def art53Para1Map : LegalModel.EnumerationMapping art53Para1Model :=
+  art53Para1Model.mapSingleExplicit "损坏公共图书馆的文献信息、设施设备或者未按照规定时限归还所借文献信息，造成财产损失或者其他损害的，依法承担民事责任"
+  [.art53Para1CivilLiability]
+@[norm_projection] def art53Para1Projection : LegalModel.EnumerationProjection art53Para1Model :=
+  art53Para1Map.statement .penalty "行为人"
+    (decode := art53Para1Map.decodeExact
+      "依法承担民事责任"
+      "损坏公共图书馆的文献信息、设施设备或者未按照规定时限归还所借文献信息，造成财产损失或者其他损害的，依法承担民事责任")
+    (prerequisites := ["损坏公共图书馆的文献信息、设施设备或者未按照规定时限归还所借文献信息，造成财产损失或者其他损害"])
 
 end CnLaw.Semantics.PublicLibrary.ReaderRights

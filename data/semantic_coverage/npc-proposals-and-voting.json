@@ -1,0 +1,440 @@
+[
+  {
+    "law_id": "cn_02_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art9_spec_both"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art9_spec_support_only"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art9_spec_total_only"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art9_spec_none"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art9_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art9_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art9_over"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art9_not_over"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art9_inconsistent"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art12_spec_both"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art12_spec_support_only"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art12_spec_total_only"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art12_spec_none"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art12_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art12_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art12_over"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art12_not_over"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art12_inconsistent"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_organ_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_organ_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_organ_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_organ_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_organ_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_delegation_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_delegation_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_delegation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_delegation_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art23_delegation_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art29_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art29_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art29_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art29_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art29_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art40_spec_both"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art40_spec_votes_only"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art40_spec_total_only"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art40_spec_none"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art40_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art40_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art40_over"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art40_not_over"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art40_inconsistent"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_proposer_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_proposer_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_proposer_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_proposer_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_proposer_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_form_duty_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_form_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_form_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_form_violation_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_form_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_form_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_form_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art44_recall_form_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art48_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art48_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art48_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art48_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art48_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art49_duty_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art49_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art49_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art49_violation_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art49_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art49_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art49_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art49_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art52_proposal_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art52_proposal_negated_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art52_proposal_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art52_proposal_boundaries"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.AssemblyProcedure.ProposalsAndVoting.art52_proposal_unknown_boundaries"
+  }
+]

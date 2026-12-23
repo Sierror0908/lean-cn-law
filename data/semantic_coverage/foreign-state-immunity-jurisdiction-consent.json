@@ -1,0 +1,176 @@
+[
+ {
+  "law_id": "cn_02_052",
+  "article": "3",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.default_immunity_established_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "3",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.default_immunity_negated_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.express_consent_established_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.express_consent_negated_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.express_consent_undetermined_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "4",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.express_open_ended"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.deemed_consent_established_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.deemed_consent_negated_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.deemed_consent_undetermined_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading1_established_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading2_established_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_readings_diverge"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_outside_undetermined"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "6",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.no_deemed_established_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "6",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.no_deemed_negated_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "6",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.no_deemed_undetermined_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "9",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.tort_liability_established_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "9",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.tort_liability_negated_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "9",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.tort_liability_undetermined_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading1_negated_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading1_undetermined_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading2_negated_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_reading2_undetermined_iff"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_pending_not_negated"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_candidates_diverge"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "9",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.tort_movable_causation_boundary"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "9",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.tort_non_compensation_out_of_domain"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_candidates_registry"
+ },
+ {
+  "law_id": "cn_02_052",
+  "article": "5",
+  "module": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent",
+  "theorem": "CnLaw.Semantics.Constitutional.Immunity.JurisdictionConsent.relief_case_domain_iff"
+ }
+]

@@ -24,11 +24,15 @@ RESIDUAL = "其他导致权利人不能行使请求权的障碍"
 
 
 def parse_diagnostic_span(text: str, start: int, end: int) -> Token | None:
-    """Do not propose a bound from a span that clips an adjacent negation."""
+    """Reject spans clipped inside a negation or an expiry marker."""
     if not 0 <= start < end <= len(text):
         return None
     # This is a conservative selection check, not a scope parser.
     if text[:start].rstrip().endswith(("不", "未", "不得", "不能", "无须", "无需")):
+        return None
+    # parse_at intentionally sees only the selected span. A caller can
+    # select 满三十日 inside 届满三十日前 even if whole-text scans cannot.
+    if text[start] == "满" and text[:start].rstrip().endswith("届"):
         return None
     return parse_at(text, start, end)
 
@@ -298,10 +302,38 @@ def _run(command: list[str]) -> None:
         print(result.stdout, end="", file=sys.stderr)
 
 
-def check_generated_registry() -> None:
-    """Preserve the aggregate checks from the no-argument advisory."""
-    _run([sys.executable, "scripts/build_norm_verify.py", "--check"])
-    _run(["lake", "build", "CnLaw.Generated.NormVerify"])
+def _topic_merge_base() -> str | None:
+    """Return `git merge-base HEAD origin/main` when running on a topic branch ahead of `origin/main`."""
+    head = subprocess.run(
+        ["git", "rev-parse", "--verify", "HEAD"],
+        cwd=ROOT, text=True, capture_output=True, check=False,
+    )
+    mb = subprocess.run(
+        ["git", "merge-base", "HEAD", "origin/main"],
+        cwd=ROOT, text=True, capture_output=True, check=False,
+    )
+    if head.returncode == 0 and mb.returncode == 0:
+        head_sha, base_sha = head.stdout.strip(), mb.stdout.strip()
+        if head_sha and base_sha and head_sha != base_sha:
+            return base_sha
+    return None
+
+
+def check_generated_registry(base: str | None = None) -> None:
+    """Preserve the aggregate checks from the no-argument advisory (with topic-branch isolation)."""
+    effective_base = _topic_merge_base() if base is None else base
+    check_cmd = [sys.executable, "scripts/build_norm_verify.py", "--check"]
+    if effective_base:
+        check_cmd.extend(["--base", effective_base])
+    _run(check_cmd)
+    targets = ["CnLaw.Generated.NormVerify"]
+    if effective_base:
+        affected = subprocess.run(
+            [sys.executable, "scripts/build_norm_verify.py", "--print-affected-generated", effective_base],
+            cwd=ROOT, text=True, capture_output=True, check=True,
+        )
+        targets.extend(m for m in affected.stdout.splitlines() if m and m not in targets)
+    _run(["lake", "build", *targets])
 
 
 def run_cases(ids: list[str]) -> list[dict]:

@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "36",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.ProceedsRecovery",
+    "theorem": "CnLaw.Semantics.CriminalProceedsRecovery.art36_compensation_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "36",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.ProceedsRecovery",
+    "theorem": "CnLaw.Semantics.CriminalProceedsRecovery.art36_civil_priority_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "64",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.ProceedsRecovery",
+    "theorem": "CnLaw.Semantics.CriminalProceedsRecovery.art64_disposition_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "64",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.ProceedsRecovery",
+    "theorem": "CnLaw.Semantics.CriminalProceedsRecovery.art64_illegal_gain_and_victim_return_coexist"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "64",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.ProceedsRecovery",
+    "theorem": "CnLaw.Semantics.CriminalProceedsRecovery.art64_treasury_compliance_iff"
+  }
+]

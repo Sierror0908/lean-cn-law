@@ -1,0 +1,290 @@
+[
+  {
+    "law_id": "cn_04_066",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article78_established"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article78_gates"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article78_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article78_trigger_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article78_trigger_negated_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article80_established"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article80_gates"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article80_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article80_triggers_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article80_triggers_negated_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article81_established"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article81_gates"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article81_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article81_trigger_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article81_trigger_negated_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article82_established"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article82_gates"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article82_fines_characterization"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article82_trigger_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article82_trigger_negated_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article83_established"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article83_gates"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article83_fines_characterization"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article83_triggers_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article83_correction_eq"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article83_triggers_negated_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article84_established"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article84_gates"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article84_fines_characterization"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article84_triggers_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article84_correction_eq"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article84_triggers_negated_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article87_established"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article87_gates"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article87_fines_characterization"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article87_trigger_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article87_trigger_negated_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article88_established"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article88_gates"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article88_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article88_trigger_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article88_trigger_negated_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article89_established"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article89_gates"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article89_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article89_triggers_iff"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article89_correction_eq"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.NuclearSafety.PenaltyTriggers.article89_triggers_negated_undetermined_iff"
+  }
+]

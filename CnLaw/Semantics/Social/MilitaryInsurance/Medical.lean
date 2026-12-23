@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -12,27 +13,32 @@ namespace CnLaw.Semantics.MilitaryInsurance
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art20p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_021", "2012-07-01", ⟨20, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_021", "2012-04-27", .ordinary 20, "1"⟩
   quotation := "参加军人退役医疗保险的军官、文职干部和士官应当缴纳军人退役医疗保险费，国家按照个人缴纳的军人退役医疗保险费的同等数额给予补助。"
 @[legal_source] def art20p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_021", "2012-07-01", ⟨20, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_06_021", "2012-04-27", .ordinary 20, "2"⟩
   quotation := "义务兵和供给制学员不缴纳军人退役医疗保险费，国家按照规定的标准给予军人退役医疗保险补助。"
 @[legal_source] def art21p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_021", "2012-07-01", ⟨21, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_021", "2012-04-27", .ordinary 21, "1"⟩
   quotation := "军人退役医疗保险个人缴费标准和国家补助标准，由中国人民解放军总后勤部会同国务院有关部门，按照国家规定的缴费比例、军人工资水平等因素确定。"
 
 /-- 保留第20条原称。other 表示已知不属明列身份，none 表示身份未核。 -/
-@[legal_model] inductive Role where
+@[legal_model, legal_non_action] inductive Role where
   | officer | civilianCadre | nco | conscript | supplyCadet | other
   deriving DecidableEq, Repr
 
+attribute [legal_auxiliary "非第20条明列身份的外部归类，用作适用范围外边界"] Role.other
+
 /-- 金额待核不影响已确定的缴费义务。outside 只表示本条没有触发。 -/
-@[legal_model] inductive Financing where
+@[legal_model, legal_non_action] inductive Financing where
   | contributory (matchedFen : Option Nat)
   | exempt (standardFen : Option Nat)
   | outside
   | pending
   deriving DecidableEq, Repr
+
+attribute [legal_auxiliary "缴费与补助计算结果分类构造子，非条文明列枚举词项"]
+  Financing.contributory Financing.exempt Financing.outside Financing.pending
 
 /-- 参保条件只修饰第一款三类主体。paid 是已核实的个人缴纳额，不是工资。 -/
 @[legal_model] def finance (role : Option Role) (insured : FactStatus)
@@ -82,7 +88,7 @@ theorem pending_iff (r : Option Role) (i : FactStatus) (p s : Option Nat) :
   | some r => cases r <;> cases i <;> simp [finance]
 
 @[legal_source] def art32p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_021", "2012-07-01", ⟨32, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_021", "2012-04-27", .ordinary 32, "1"⟩
   quotation := "军人应当缴纳的保险费，由其所在单位代扣代缴。"
 
 /-- 只判断本险种是否触发军人所在单位代扣代缴义务，非履行记录。 -/
@@ -119,7 +125,7 @@ example :
     unitWithholding (finance none .established none none) = .undetermined := by decide
 
 @[legal_source] def art23p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_021", "2012-07-01", ⟨23, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_021", "2012-04-27", .ordinary 23, "1"⟩
   quotation := "军人退出现役后参加职工基本医疗保险的，由军队后勤（联勤）机关财务部门将军人退役医疗保险关系和相应资金转入地方社会保险经办机构，地方社会保险经办机构办理相应的转移接续手续。"
 
 /-- 军队后勤（联勤）机关财务部门转关系及资金，地方社保经办机构接续。 -/
@@ -144,7 +150,7 @@ theorem transfer_pending_iff (r e : FactStatus) :
   cases r <;> cases e <;> decide
 
 @[legal_source] def art23p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_021", "2012-07-01", ⟨23, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_06_021", "2012-04-27", .ordinary 23, "2"⟩
   quotation := "军人服现役年限视同职工基本医疗保险缴费年限，与入伍前和退出现役后参加职工基本医疗保险的缴费年限合并计算。"
 
 /-- 在职工医保年限核算中单独计算，不把手续完成或实际个人缴费设为门槛。 -/
@@ -183,5 +189,132 @@ example :
     credited (some 0) (some 1) (some 0) = some 1 ∧
     credited (some 2) (some 3) (some 4) = some 9 ∧
     credited (some 2) none (some 4) = none := by decide
+
+section NormVerifyProjections
+
+@[legal_model] def art20p1RoleScope : LegalModel (List Role) :=
+  art20p1.literalModel "第20条第1款明列三类应缴费身份。" "仅映射第20条第1款明列身份。"
+    [.officer, .civilianCadre, .nco]
+@[legal_model] def art20p1RoleMap : LegalModel.EnumerationMapping art20p1RoleScope :=
+  art20p1RoleScope.mapAtoms [("军官", .officer), ("文职干部", .civilianCadre), ("士官", .nco)]
+
+@[legal_model] def art20p2RoleScope : LegalModel (List Role) :=
+  art20p2.literalModel "第20条第2款明列两类免缴费身份。" "仅映射第20条第2款明列身份。"
+    [.conscript, .supplyCadet]
+@[legal_model] def art20p2RoleMap : LegalModel.EnumerationMapping art20p2RoleScope :=
+  art20p2RoleScope.mapAtoms [("义务兵", .conscript), ("供给制学员", .supplyCadet)]
+
+@[legal_model, legal_non_action] inductive MedicalNormClause where
+  | nvArt20P1R1
+  | nvArt20P1R2
+  | nvArt20P2R1
+  | nvArt20P2R2
+  | nvArt23P1R1
+  | nvArt23P2R1
+  | nvArt32P1R1
+  | nvArt32P2R1
+  deriving DecidableEq
+
+@[legal_model] def nvArt20P1R1Model : LegalModel (List MedicalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_021", "2012-04-27"⟩ 20 "1"
+    "参加军人退役医疗保险的军官、文职干部和士官应当缴纳军人退役医疗保险费，国家按照个人缴纳的军人退役医疗保险费的同等数额给予补助。").literalModel
+    "第20条（1）条文规范语义映射。"
+    "仅承接第20条（1）对应条文原文。"
+    [.nvArt20P1R1]
+@[legal_model] def nvArt20P1R1Map : LegalModel.EnumerationMapping nvArt20P1R1Model :=
+  nvArt20P1R1Model.mapSingleExplicit "参加军人退役医疗保险的军官、文职干部和士官应当缴纳军人退役医疗保险费，国家按照个人缴纳的军人退役医疗保险费的同等数额给予补助" [.nvArt20P1R1]
+@[norm_projection] def nvArt20P1R1Projection : LegalModel.EnumerationProjection nvArt20P1R1Model :=
+  nvArt20P1R1Map.statement .duty "参加军人退役医疗保险的军官、文职干部和士官"
+    (decode := nvArt20P1R1Map.decodeExact "缴纳军人退役医疗保险费" "参加军人退役医疗保险的军官、文职干部和士官应当缴纳军人退役医疗保险费，国家按照个人缴纳的军人退役医疗保险费的同等数额给予补助")
+
+@[legal_model] def nvArt20P1R2Model : LegalModel (List MedicalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_021", "2012-04-27"⟩ 20 "1"
+    "国家按照个人缴纳的军人退役医疗保险费的同等数额给予补助。").literalModel
+    "第20条（1）条文规范语义映射。"
+    "仅承接第20条（1）对应条文原文。"
+    [.nvArt20P1R2]
+@[legal_model] def nvArt20P1R2Map : LegalModel.EnumerationMapping nvArt20P1R2Model :=
+  nvArt20P1R2Model.mapSingleExplicit "国家按照个人缴纳的军人退役医疗保险费的同等数额给予补助" [.nvArt20P1R2]
+@[norm_projection] def nvArt20P1R2Projection : LegalModel.EnumerationProjection nvArt20P1R2Model :=
+  nvArt20P1R2Map.statement .right "参加军人退役医疗保险的军官、文职干部和士官"
+    (decode := nvArt20P1R2Map.decodeExact "获得国家按照个人缴纳的军人退役医疗保险费的同等数额给予的补助" "国家按照个人缴纳的军人退役医疗保险费的同等数额给予补助")
+    (quantityConstraint := some "个人缴纳的军人退役医疗保险费的同等数额")
+
+@[legal_model] def nvArt20P2R1Model : LegalModel (List MedicalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_021", "2012-04-27"⟩ 20 "2"
+    "义务兵和供给制学员不缴纳军人退役医疗保险费，国家按照规定的标准给予军人退役医疗保险补助。").literalModel
+    "第20条（2）条文规范语义映射。"
+    "仅承接第20条（2）对应条文原文。"
+    [.nvArt20P2R1]
+@[legal_model] def nvArt20P2R1Map : LegalModel.EnumerationMapping nvArt20P2R1Model :=
+  nvArt20P2R1Model.mapSingleExplicit "义务兵和供给制学员不缴纳军人退役医疗保险费，国家按照规定的标准给予军人退役医疗保险补助" [.nvArt20P2R1]
+@[norm_projection] def nvArt20P2R1Projection : LegalModel.EnumerationProjection nvArt20P2R1Model :=
+  nvArt20P2R1Map.statement .exemption "义务兵和供给制学员"
+    (decode := nvArt20P2R1Map.decodeExact "不缴纳军人退役医疗保险费" "义务兵和供给制学员不缴纳军人退役医疗保险费，国家按照规定的标准给予军人退役医疗保险补助")
+
+@[legal_model] def nvArt20P2R2Model : LegalModel (List MedicalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_021", "2012-04-27"⟩ 20 "2"
+    "国家按照规定的标准给予军人退役医疗保险补助。").literalModel
+    "第20条（2）条文规范语义映射。"
+    "仅承接第20条（2）对应条文原文。"
+    [.nvArt20P2R2]
+@[legal_model] def nvArt20P2R2Map : LegalModel.EnumerationMapping nvArt20P2R2Model :=
+  nvArt20P2R2Model.mapSingleExplicit "国家按照规定的标准给予军人退役医疗保险补助" [.nvArt20P2R2]
+@[norm_projection] def nvArt20P2R2Projection : LegalModel.EnumerationProjection nvArt20P2R2Model :=
+  nvArt20P2R2Map.statement .right "义务兵和供给制学员"
+    (decode := nvArt20P2R2Map.decodeExact "获得国家按照规定的标准给予的军人退役医疗保险补助" "国家按照规定的标准给予军人退役医疗保险补助")
+    (quantityConstraint := some "规定的标准")
+
+@[legal_model] def nvArt23P1R1Model : LegalModel (List MedicalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_021", "2012-04-27"⟩ 23 "1"
+    "军人退出现役后参加职工基本医疗保险的，由军队后勤（联勤）机关财务部门将军人退役医疗保险关系和相应资金转入地方社会保险经办机构，地方社会保险经办机构办理相应的转移接续手续。").literalModel
+    "第23条（1）条文规范语义映射。"
+    "仅承接第23条（1）对应条文原文。"
+    [.nvArt23P1R1]
+@[legal_model] def nvArt23P1R1Map : LegalModel.EnumerationMapping nvArt23P1R1Model :=
+  nvArt23P1R1Model.mapSingleExplicit "军人退出现役后参加职工基本医疗保险的，由军队后勤（联勤）机关财务部门将军人退役医疗保险关系和相应资金转入地方社会保险经办机构，地方社会保险经办机构办理相应的转移接续手续"
+  [.nvArt23P1R1]
+@[norm_projection] def nvArt23P1R1Projection : LegalModel.EnumerationProjection nvArt23P1R1Model :=
+  nvArt23P1R1Map.statement .procedure "军队后勤（联勤）机关财务部门、地方社会保险经办机构"
+    (decode := nvArt23P1R1Map.decodeExact "将军人退役医疗保险关系和相应资金转入地方社会保险经办机构，地方社会保险经办机构办理相应的转移接续手续" "军人退出现役后参加职工基本医疗保险的，由军队后勤（联勤）机关财务部门将军人退役医疗保险关系和相应资金转入地方社会保险经办机构，地方社会保险经办机构办理相应的转移接续手续")
+    (prerequisites := ["军人退出现役后参加职工基本医疗保险"])
+
+@[legal_model] def nvArt23P2R1Model : LegalModel (List MedicalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_021", "2012-04-27"⟩ 23 "2"
+    "军人服现役年限视同职工基本医疗保险缴费年限，与入伍前和退出现役后参加职工基本医疗保险的缴费年限合并计算。").literalModel
+    "第23条（2）条文规范语义映射。"
+    "仅承接第23条（2）对应条文原文。"
+    [.nvArt23P2R1]
+@[legal_model] def nvArt23P2R1Map : LegalModel.EnumerationMapping nvArt23P2R1Model :=
+  nvArt23P2R1Model.mapSingleExplicit "军人服现役年限视同职工基本医疗保险缴费年限，与入伍前和退出现役后参加职工基本医疗保险的缴费年限合并计算" [.nvArt23P2R1]
+@[norm_projection] def nvArt23P2R1Projection : LegalModel.EnumerationProjection nvArt23P2R1Model :=
+  nvArt23P2R1Map.statement .other "军人"
+    (decode := nvArt23P2R1Map.decodeExact "服现役年限视同职工基本医疗保险缴费年限，与入伍前和退出现役后参加职工基本医疗保险的缴费年限合并计算" "军人服现役年限视同职工基本医疗保险缴费年限，与入伍前和退出现役后参加职工基本医疗保险的缴费年限合并计算")
+
+@[legal_model] def nvArt32P1R1Model : LegalModel (List MedicalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_021", "2012-04-27"⟩ 32 "1"
+    "军人应当缴纳的保险费，由其所在单位代扣代缴。").literalModel
+    "第32条（1）条文规范语义映射。"
+    "仅承接第32条（1）对应条文原文。"
+    [.nvArt32P1R1]
+@[legal_model] def nvArt32P1R1Map : LegalModel.EnumerationMapping nvArt32P1R1Model :=
+  nvArt32P1R1Model.mapSingleExplicit "军人应当缴纳的保险费，由其所在单位代扣代缴" [.nvArt32P1R1]
+@[norm_projection] def nvArt32P1R1Projection : LegalModel.EnumerationProjection nvArt32P1R1Model :=
+  nvArt32P1R1Map.statement .duty "军人所在单位"
+    (decode := nvArt32P1R1Map.decodeExact "代扣代缴军人应当缴纳的保险费" "军人应当缴纳的保险费，由其所在单位代扣代缴")
+
+@[legal_model] def nvArt32P2R1Model : LegalModel (List MedicalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_021", "2012-04-27"⟩ 32 "2"
+    "随军未就业的军人配偶应当缴纳的保险费，由军人所在单位代扣代缴。").literalModel
+    "第32条（2）条文规范语义映射。"
+    "仅承接第32条（2）对应条文原文。"
+    [.nvArt32P2R1]
+@[legal_model] def nvArt32P2R1Map : LegalModel.EnumerationMapping nvArt32P2R1Model :=
+  nvArt32P2R1Model.mapSingleExplicit "随军未就业的军人配偶应当缴纳的保险费，由军人所在单位代扣代缴" [.nvArt32P2R1]
+@[norm_projection] def nvArt32P2R1Projection : LegalModel.EnumerationProjection nvArt32P2R1Model :=
+  nvArt32P2R1Map.statement .duty "军人所在单位"
+    (decode := nvArt32P2R1Map.decodeExact "代扣代缴随军未就业的军人配偶应当缴纳的保险费" "随军未就业的军人配偶应当缴纳的保险费，由军人所在单位代扣代缴")
+
+end NormVerifyProjections
 
 end CnLaw.Semantics.MilitaryInsurance

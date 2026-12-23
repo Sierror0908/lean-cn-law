@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_05_030",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Price.Conduct",
+    "theorem": "CnLaw.Semantics.PriceConduct.item_eight_is_open_reference"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.Price.Conduct",
+    "theorem": "CnLaw.Semantics.PriceConduct.necessity_is_separate_condition"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.Price.Conduct",
+    "theorem": "CnLaw.Semantics.PriceConduct.hearing_scope_inside_government_scope"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.Price.Conduct",
+    "theorem": "CnLaw.Semantics.PriceConduct.filing_is_not_approval"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.Price.Conduct",
+    "theorem": "CnLaw.Semantics.PriceConduct.intervention_open_emergency_closed"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.Price.Conduct",
+    "theorem": "CnLaw.Semantics.PriceConduct.article39_cannot_revoke"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.Price.Conduct",
+    "theorem": "CnLaw.Semantics.PriceConduct.article40_has_warning_article39_not"
+  },
+  {
+    "law_id": "cn_05_030",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Price.Conduct",
+    "theorem": "CnLaw.Semantics.PriceConduct.penalty_does_not_replace_refund"
+  }
+]

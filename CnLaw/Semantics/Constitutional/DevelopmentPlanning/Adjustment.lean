@@ -1,4 +1,5 @@
 import CnLaw.Semantics.Shared.ActionVocabulary
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -12,6 +13,10 @@ import CnLaw.Kernel.Organization
 
 namespace CnLaw.Semantics.DevelopmentPlanning
 open CnLaw CnLaw.Organization
+
+@[legal_source] def art2p1 : LawSource.SourceText where
+  provision := ⟨.registered "cn_02_056", "2026-03-12", 2, "1"⟩
+  quotation := "国家发展规划的编制、审查和批准、实施及其监督等工作，适用本法。"
 
 @[legal_source] def art2p2 : LawSource.SourceText where
   provision := ⟨.registered "cn_02_056", "2026-03-12", 2, "2"⟩
@@ -169,5 +174,102 @@ example :
     duties.expected .established [1] true = .established ∧
     duties.expected .undetermined [1] true = .undetermined ∧
     duties.expected .established [] false = .undetermined := by decide
+
+/-! ## 逐条原文—规则机器核验对照 -/
+
+@[legal_source] def art20p1 : LawSource.SourceText where
+  provision := ⟨.registered "cn_02_056", "2026-03-12", 20, "1"⟩
+  quotation := "国家发展规划经全国人民代表大会审查和批准后公布实施。"
+
+/-- 第2条、第20条、第21条各款在本模块中对照的规则单元。 -/
+@[legal_model, legal_non_action] inductive PlanningRule where
+  | applicability
+  | definition
+  | approvalThenPublication
+  | noAdjustmentWithoutProcedure
+  | adjustmentProcedure
+  | publishAndReportAdjustment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art2p1Scope : LegalModel (List PlanningRule) :=
+  art2p1.literalModel
+    "国家发展规划的编制、审查和批准、实施及其监督等工作适用本法。"
+    "对应第2条第1款适用范围，只界定本法调整的工作环节。"
+    [.applicability]
+
+@[legal_model] def art2p1Mapping : LegalModel.EnumerationMapping art2p1Scope :=
+  art2p1Scope.mapSingle "国家发展规划的编制、审查和批准、实施及其监督等工作，适用本法"
+
+@[norm_projection] def art2p1Projection : LegalModel.EnumerationProjection art2p1Scope :=
+  art2p1Mapping.statement .purpose "国家发展规划的编制、审查和批准、实施及其监督等工作"
+    (decode := art2p1Mapping.decodeWrapped "国家发展规划的编制、审查和批准、实施及其监督等工作，")
+    (territorialScope := some "国家发展规划的编制、审查和批准、实施及其监督等工作")
+
+@[legal_model] def art2p2Scope : LegalModel (List PlanningRule) :=
+  art2p2.literalModel
+    "本法所称国家发展规划指国民经济和社会发展五年规划纲要，包括根据需要提出的远景目标。"
+    "对应第2条第2款定义，供第20条、第21条限定对象。"
+    [.definition]
+
+@[legal_model] def art2p2Mapping : LegalModel.EnumerationMapping art2p2Scope :=
+  art2p2Scope.mapSingle "本法所称国家发展规划，是指中华人民共和国国民经济和社会发展五年规划纲要，包括根据需要提出的远景目标"
+
+@[norm_projection] def art2p2Projection : LegalModel.EnumerationProjection art2p2Scope :=
+  art2p2Mapping.statement .composition "国家发展规划"
+    (decode := art2p2Mapping.decodeWrapped "本法所称国家发展规划，")
+
+@[legal_model] def art20p1Scope : LegalModel (List PlanningRule) :=
+  art20p1.literalModel
+    "国家发展规划经全国人民代表大会审查和批准后公布实施。"
+    "对应第20条第1款，只记录审批后公布实施的先后关系。"
+    [.approvalThenPublication]
+    (supporting := [⟨art20p2, .relatedProvision, "同条第2款对公布后的调整设程序限制。"⟩])
+
+@[legal_model] def art20p1Mapping : LegalModel.EnumerationMapping art20p1Scope :=
+  art20p1Scope.mapSingle "国家发展规划经全国人民代表大会审查和批准后公布实施"
+
+@[norm_projection] def art20p1Projection : LegalModel.EnumerationProjection art20p1Scope :=
+  art20p1Mapping.statement .effect "国家发展规划"
+    (decode := art20p1Mapping.decodeWrapped "国家发展规划")
+    (prerequisites := ["国家发展规划经全国人民代表大会审查和批准"])
+
+@[legal_model] def art20p2Scope : LegalModel (List PlanningRule) :=
+  ⟨prohibition.reading, [.noAdjustmentWithoutProcedure]⟩
+
+@[legal_model] def art20p2Mapping : LegalModel.EnumerationMapping art20p2Scope :=
+  art20p2Scope.mapSingle "国家发展规划公布后，未经法定程序，不得调整"
+
+@[norm_projection] def art20p2Projection : LegalModel.EnumerationProjection art20p2Scope :=
+  art20p2Mapping.statement .prohibition "任何机关、单位"
+    (decode := art20p2Mapping.decodeExact
+      "未经法定程序调整国家发展规划"
+      "国家发展规划公布后，未经法定程序，不得调整")
+    (prerequisites := ["国家发展规划公布后"])
+
+@[legal_model] def art21p1Scope : LegalModel (List PlanningRule) :=
+  ⟨steps.reading, [.adjustmentProcedure]⟩
+
+@[legal_model] def art21p1Mapping : LegalModel.EnumerationMapping art21p1Scope :=
+  art21p1Scope.mapSingle "国家发展规划在实施过程中经评估需要进行调整的，由国务院提出调整方案，报党中央同意后，提请全国人民代表大会常务委员会审查和批准"
+
+@[norm_projection] def art21p1Projection : LegalModel.EnumerationProjection art21p1Scope :=
+  art21p1Mapping.statement .procedure "国务院"
+    (decode := art21p1Mapping.decodeWrapped "国家发展规划在实施过程中经评估需要进行调整的，由国务院")
+    (prerequisites := ["国家发展规划在实施过程中经评估需要进行调整"])
+
+@[legal_model] def art21p2Scope : LegalModel (List PlanningRule) :=
+  ⟨duties.reading, [.publishAndReportAdjustment]⟩
+
+@[legal_model] def art21p2Mapping : LegalModel.EnumerationMapping art21p2Scope :=
+  art21p2Scope.mapSingle "经全国人民代表大会常务委员会审查和批准的国家发展规划调整方案应当及时公布，并向全国人民代表大会下次会议报告"
+
+/-- 对应第21条第2款抽取投影；本款原文未明写公布与报告主体，此处“国务院”系沿用上游规范抽取的体系推定，不缩小法定适用范围。 -/
+@[norm_projection] def art21p2Projection : LegalModel.EnumerationProjection art21p2Scope :=
+  art21p2Mapping.statement .duty "国务院"
+    (decode := art21p2Mapping.decodeExact
+      "及时公布经全国人民代表大会常务委员会审查和批准的国家发展规划调整方案，并向全国人民代表大会下次会议报告"
+      "经全国人民代表大会常务委员会审查和批准的国家发展规划调整方案应当及时公布，并向全国人民代表大会下次会议报告")
+    (prerequisites := ["国家发展规划调整方案经全国人民代表大会常务委员会审查和批准"])
+    (proceduralTiming := some "及时")
 
 end CnLaw.Semantics.DevelopmentPlanning

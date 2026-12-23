@@ -1,0 +1,230 @@
+[
+  {
+    "law_id": "cn_05_067",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.smallScaleStatus_established_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.smallScaleStatus_negated_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.smallScaleStatus_negative_none"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.smallScaleStatus_boundary"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.simplifiedTax_formula"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.simplifiedTax_not_applicable"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.simplifiedTax_negative_none"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.simplifiedTax_zero_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.simplifiedTax_monotone"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.simplifiedTax_example"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.generalTax_formula"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.generalTax_conservation"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.generalTax_excess_positive_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.generalTax_negative_balance_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.generalTax_equal_boundary"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.generalTax_negative_input_none"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.importTax_formula"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.importTax_composed_ge_components"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.importTax_zero_rate"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.importTax_negative_none"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.importTax_example"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.mixedRate_formula"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.mixedRate_ge_each"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.mixedRate_not_applicable"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.mixedRate_negative_none"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.mixedRate_example"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.thresholdExemption_established_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.thresholdExemption_negated_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.thresholdExemption_not_applicable"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.thresholdExemption_boundary"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.thresholdExemption_cliff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.simplifiedTax_requires_smallScale_and_applies"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.simplifiedTax_rate_three_percent"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.generalTax_excess_election_amount"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.mixedRate_equal_none"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.mixedRate_requires_applicable_and_not_separatelyAccounted"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.mixedRate_both_undetermined_none"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation",
+    "theorem": "CnLaw.Semantics.Economic.ValueAddedTax.SmallScaleAndComputation.thresholdExemption_invalid_none"
+  }
+]

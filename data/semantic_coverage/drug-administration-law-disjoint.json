@@ -1,0 +1,860 @@
+[
+  {
+    "law_id": "cn_04_007",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art1_purpose_all_four_required"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art2_drug_definition_requires_all_three_elements"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art2_law_applies_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art3_principles_established_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art4_herbal_protection_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art5_new_drug_rights_protected_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art6_mah_lifecycle_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art7_data_integrity_all_five_required"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art8_state_council_requires_plan_cooperation"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art9_local_gov_duty_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art10_planning_and_budget_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art11_technical_institution_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art12_both_systems_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art13_media_reporting_requires_four_standards"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art14_association_duties_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.GeneralProvisions.art15_commendation_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art16_pediatric_priority_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art17_research_norms_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art18_non_clinical_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art20_ethics_review_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art21_informed_consent_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art22_risk_violation_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art23_outside_institution_or_different_condition_blocked"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art24_unlisted_herbal_exempt_but_listed_required"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art25_bundled_approval_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art27_approved_must_disclose_and_always_protect_secrets"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art28_higher_approved_standard_overrides_national_only_pass"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.ResearchAndRegistration.art29_generic_name_bars_trademark"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art30_mah_status_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art31_entrusted_requires_audit"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art32_restricted_entrustment_blocked_unless_state_council_exception"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art34_retail_requires_license_while_self_wholesale_does_not"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art35_entrusted_logistics_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art36_traceability_duty_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art37_annual_report_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art38_overseas_mah_requires_joint_liable_domestic_designee"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art39_decoction_piece_duties_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MarketingAuthorizationHolder.art40_transfer_gate_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art41_manufacturing_license_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art42_all_four_conditions_required"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art43_gmp_leadership_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art44_decoction_piece_fallback_requires_no_national_std"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art45_raw_materials_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art46_unqualified_triggers_stop_use"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art47_factory_release_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art48_herbal_shipping_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art49_label_insert_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.Manufacturing.art50_disease_bars_direct_contact"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art34_art51_mah_wholesale_vs_retail_license_asymmetry"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art52_distribution_conditions_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art53_chain_hq_requires_unified_qms"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art54_rx_classification_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art24_art55_art60_herbal_material_vs_decoction_piece_asymmetry"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art56_incoming_inspection_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art57_records_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art58_overdose_requires_physician_override"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art59_storage_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art60_trade_fair_herbal_only_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art62_serious_violation_requires_immediate_service_stop"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art63_new_herb_requires_state_council_approval"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art64_no_clearance_sheet_bars_customs_release"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art65_urgent_import_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art66_controlled_permit_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art67_import_prohibited_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.DistributionAndImport.art68_uninspected_or_failed_blocked"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art69_non_pharma_tech_barred"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art70_medical_incoming_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art71_storage_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art72_rational_use_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art58_art73_prescription_override_symmetry"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art74_prep_license_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art75_compounding_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art77_post_market_plan_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art79_major_vs_other_change_gate"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art80_adr_monitoring_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art81_five_and_fifteen_day_calendar_boundaries"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art82_failure_to_recall_triggers_provincial_order"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.MedicalInstitutionAndPostMarket.art83_cancelled_or_expired_requires_supervised_disposal"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art84_price_supervision_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art85_pricing_violations_block_compliance"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art86_price_reporting_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art87_hospital_price_list_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art88_any_bribery_branch_violates"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art89_unapproved_ad_violation_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art90_drug_and_nondrug_ad_redlines"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art91_fallback_laws_triggered_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art92_emergency_requisition_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art93_essential_medicines_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "94",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art94_monitoring_warning_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art95_stop_shortage_production_requires_report"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art96_priority_review_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.PricingAdvertisingAndSupply.art97_export_control_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art99_enforcement_compliant_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art101_improper_announcement_requires_same_scope_correction"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art102_exact_disagreement_domain"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art102_seven_day_start_rule_divergence"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art103_gxp_inspection_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art104_inspector_qual_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art105_adverse_credit_requires_higher_frequency"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "106",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art106_whistleblower_agency_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art107_provincial_release_limited_to_local_warning_or_event"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "108",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art108_emergency_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "109",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art109_interview_trigger_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "110",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art110_local_protectionism_barred"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art111_conflict_violation_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art112_special_rules_precedence_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.SupervisionAndInspection.art113_two_way_transfer_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "114",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art114_criminal_liability_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "119",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art119_revoke_practice_cert_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art125_exact_fine_boundaries"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art126_income_percentage_exact_cross_multiplication"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art81_art134_art126_dual_reading_divergence"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art81_art134_art126_exact_disagreement_domain"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "127",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art127_seven_grounds_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art128_counterfeit_substandard_excludes_art128"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "129",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art129_five_wan_floor_exact_boundaries"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art130_violation_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art131_platform_fine_boundaries"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "132",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art132_overdue_revokes_cert_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art133_five_wan_floor_exact_boundaries"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "134",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art134_distributor_vs_hospital_suspension_asymmetry"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "134",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art81_art134_manufacturer_omission_asymmetry"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art135_ten_wan_floor_exact_boundaries"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art136_designee_liability_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "137",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art137_aggravated_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "138",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.EnterpriseLiabilityDisjoint.art138_fine_and_civil_separation"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "139",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art139_revocation_requires_original_issuer"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "140",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art140_hiring_fine_boundaries"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "141",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art141_art142_bribery_ban_asymmetry"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "141",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art141_commercial_and_official_bribery_full_spec"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "142",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art142_bribe_taking_sanctions_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "143",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art143_false_info_penalty_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "145",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art145_staff_direct_discipline_without_seriousness"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "146",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art146_unlawful_fee_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "147",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art147_revoke_and_discipline_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "148",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art148_art149_serious_discipline_asymmetry"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "149",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art149_serious_mandates_expulsion_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "150",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art150_counterfeit_dereliction_aggravated"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "151",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art151_goods_value_pricing_fallback"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "152",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art152_herbal_cultivation_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "153",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art153_folk_herbs_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "154",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art154_military_measures_iff"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "155",
+    "module": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.DrugAdministrationDisjoint.OfficialLiabilityAndSupplementary.art155_effective_date_exact_boundary"
+  }
+]

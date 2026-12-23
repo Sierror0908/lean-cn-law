@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -211,6 +212,53 @@ class OutdatedReferenceScanTests(unittest.TestCase):
                                encoding="utf-8")
         self.assertEqual(scan.run(self.root, check=True), 1)
 
+    def test_check_topic_accepts_unmodified_base_with_new_manifest_shard_and_rejects_partial_drift(self) -> None:
+        self._add_current("sample_law", "第一条 依照《中华人民共和国合同法》第十条。\n")
+        self.ws.write_manifest()
+        self.assertEqual(scan.run(self.root, check=False), 0)
+        report_path = self.root / scan.DEFAULT_REPORT_REL
+        base_report = report_path.read_text(encoding="utf-8")
+
+        # Topic PR adds a corpus/manifest.d/<id>.json shard without editing global reports/outdated_references.json.
+        shard_corpus = self.root / "corpus" / "topic_shard_law.md"
+        _write(
+            shard_corpus,
+            "# 专题分片法\n\n来源：https://example.invalid\n\n"
+            "文号：示例；版本日期：2024-01-01；生效日期：2024-01-01。\n\n"
+            "<!-- INFO END -->\n\n第一条 适用本法。\n",
+        )
+        shard_entry = {
+            "id": "topic_shard_law",
+            "local_file": "corpus/topic_shard_law.md",
+            "title_zh": "专题分片法",
+            "title_en": "Topic Shard Law",
+            "norm_level": "nationalLaw",
+            "enacted_date": "2024-01-01",
+            "effective_date": "2024-01-01",
+            "expected_start_article": 1,
+            "sha256": _digest(shard_corpus),
+        }
+        _write(
+            self.root / "corpus" / "manifest.d" / "topic_shard_law.json",
+            json.dumps(shard_entry, ensure_ascii=False, indent=2) + "\n",
+        )
+
+        # Strict --check (used by sync-status.yml) must flag out-of-date global report.
+        self.assertEqual(scan.run(self.root, check=True), 1)
+
+        # Topic isolation accepts untouched base report while verifying the new shard deterministically.
+        with patch.object(scan, "read_base_file", return_value=base_report):
+            self.assertEqual(scan.check_topic_report(self.root, base="origin/main"), 0)
+
+            # Partial hand-edit drift must fail closed.
+            _write(report_path, base_report.replace("合同法", "物权法"))
+            self.assertEqual(scan.check_topic_report(self.root, base="origin/main"), 1)
+
+            # Full regeneration passes both strict --check and --check-topic.
+            self.assertEqual(scan.run(self.root, check=False), 0)
+            self.assertEqual(scan.run(self.root, check=True), 0)
+            self.assertEqual(scan.check_topic_report(self.root, base="origin/main"), 0)
+
 
 class RealCorpusOutdatedReferenceTests(unittest.TestCase):
     @classmethod
@@ -244,9 +292,9 @@ class RealCorpusOutdatedReferenceTests(unittest.TestCase):
         self.assertIn("待人工复核", disclaimer)
 
     def test_scans_only_current_corpora(self) -> None:
-        manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
-        current = {c["id"] for c in manifest["corpora"]}
-        historical = {c["id"] for c in manifest.get("historical_editions", [])}
+        corpora, historical_entries = scan.load_manifest(ROOT)
+        current = {c["id"] for c in corpora}
+        historical = {c["id"] for c in historical_entries}
         self.assertEqual(set(self.report["scanned_corpora"]), current)
         self.assertEqual(self.report["scanned_corpus_count"], len(current))
         self.assertEqual(set(self.report["excluded_historical_editions"]), historical)
@@ -268,7 +316,9 @@ class RealCorpusOutdatedReferenceTests(unittest.TestCase):
                 self.assertIn(needle, row["context"])
 
     def test_generated_report_is_checked_in_and_up_to_date(self) -> None:
-        self.assertEqual(scan.run(ROOT, check=True), 0)
+        # Topic PRs adding corpus/manifest.d/*.json shards leave global reports/outdated_references.json
+        # untouched for post-merge sync-status.yml to refresh with strict --check.
+        self.assertEqual(scan.check_topic_report(ROOT), 0)
 
 
 if __name__ == "__main__":

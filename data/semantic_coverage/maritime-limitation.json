@@ -1,0 +1,272 @@
+[
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_mono"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_mono"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_contiguous_2000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_contiguous_30000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_contiguous_70000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_contiguous_2000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_contiguous_30000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_contiguous_70000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_at_300"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_at_500"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_at_2000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_at_30000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_at_70000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_at_300"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_at_500"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_at_2000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_at_30000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_at_70000"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.injuryCeiling_step_le"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.propertyCeiling_double"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.below_300_delegated"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.salvor_injury"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.salvor_property"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.share_le_pool"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.allocateInjuryFirst_conserved"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.allocateInjuryFirst_sufficient"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.allocateInjuryFirst_capped"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.allocateInjuryFirst_insufficient"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.allocatePortWorksFirst_conserved"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.allocatePortWorksFirst_sufficient"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.allocatePortWorksFirst_capped"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.allocatePortWorksFirst_insufficient"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.readings_order_witness"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.readings_protective_conflict"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.readings_diverge"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.portFirst_starves_injury"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.readings_agree_without_portWorks"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "220",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.passengerCeiling_mono"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "220",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.passenger_one"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "224",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.offset_ge_separate"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "224",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.offset_le_ceiling"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "224",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.offset_le_difference"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "224",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.offset_zero_of_ge"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "224",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.offset_witness"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "224",
+    "module": "CnLaw.Semantics.CivilCommercial.Maritime.Limitation",
+    "theorem": "CnLaw.Semantics.Maritime.Limitation.offset_gain"
+  }
+]

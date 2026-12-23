@@ -1,0 +1,710 @@
+[
+  {
+    "law_id": "cn_06_024",
+    "article": "1",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.participant_protection_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "2",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.lex_specialis_overrides_general"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "3",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.charity_activity_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "4",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.conduct_compliance_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "5",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.national_encouragement_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.authority_supervising_unit_conditional"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.china_charity_day_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.charity_org_status_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.recognition_ordinary_and_cap"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.charter_compliance_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "12",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.governance_accounting_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "13",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.annual_report_compliance_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.related_party_harm_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.art15_violation_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.art16_probation_divergence_and_leap_calendar"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.art17_two_year_leap_calendar_boundary"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.art18_empty_recipient_deadlock"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.industry_assoc_duties_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.CharityLaw.GeneralScope",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.GeneralScope.state_council_rulemaking_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.fundraising_definition_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.direct_cert_issuance_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.territorial_offline_vs_media"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.fundraising_plan_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.onsite_publicity_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.internet_platform_compliance_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.media_verification_requires_both_certs"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.art31_anti_deception_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.art32_anti_apportionment_and_order_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.art33_fake_charity_fraud_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.art34_donation_voluntary_gratuitous_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.donation_definition_and_channel_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.physical_goods_require_standards"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.commercial_pledge_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.receipt_branch_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.written_agreement_contents_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.prohibited_promotion_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.art41_internet_venue_divergence"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.donor_feedback_independent_of_query"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.FundraisingAndDonations.soe_donation_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.charity_trust_def_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.trust_tax_gate_requires_timely_filing"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.trust_beneficiary_compliance_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.non_statutory_trustee_rejected"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.trustee_annual_report_at_least_once"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.supervisor_independent_standing_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.trust_cascade_partition"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.art52_all_three_property_sources_covered"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.property_exclusivity_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.inkind_auction_net_proceeds_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.art55_major_investment_two_thirds_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.project_management_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.art58_disjunctive_vs_conjunctive_divergence"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.art59_beneficiary_selection_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.beneficiary_remedy_two_stage_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.TrustsAndProperty.art61_trust_spending_and_fee_cliffs"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.charity_service_def_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.service_dignity_privacy_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.specialized_skill_triggers_standards_and_training"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.volunteer_recruitment_mandatory_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.volunteer_certificate_triggered_by_request"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.volunteer_fitness_and_discipline_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.art68_volunteer_management_and_training_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.hazardous_service_requires_prior_insurance"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "70",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.emergency_coord_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.art71_charity_guided_participation_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.art72_five_day_disclosure_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.ServicesAndEmergency.logistics_two_tier_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure.unified_platform_duties_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure.gov_disclosure_all_nine_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure.disclosure_quality_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure.art78_audit_only_for_public_fundraising_charities"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure.art79_calendar_six_months_and_companion_resolution"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "80",
+    "module": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure.art80_targeted_notice_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure.art81_beneficiary_notice_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.InformationDisclosure.art82_confidentiality_overrides_general_disclosure"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "83",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.gov_planning_sharing_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "84",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art84_cross_dept_info_sharing_required"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "85",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art85_unfiled_trust_does_not_trigger_tax_handling"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "86",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art86_charity_org_tax_preference_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "87",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art87_carryforward_conservation"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.trust_tax_preference_gated_by_art45"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "89",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art89_beneficiary_tax_preference_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "90",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art90_timely_tax_procedure_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art91_direct_donation_not_fee_exempt"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art92_special_incentive_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art93_land_strictly_limited_to_art3_items_1_and_2"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "94",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art94_financial_service_support_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art95_gov_purchase_requires_procurement_disclosure"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "96",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art96_community_charity_support_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "97",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art97_school_and_media_obligations"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "98",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art98_venue_facilitation_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "99",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art99_naming_requires_beneficiary_consent_and_approval"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "100",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art100_commendation_eligibility_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "101",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art101_credit_incentive_inclusion_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "102",
+    "module": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.PromotionMeasures.art102_overseas_requires_approval_and_filing"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "103",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art103_supervision_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "104",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art104_account_query_approval_and_trustee_asymmetry"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "105",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art105_at_least_two_officers_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "106",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art106_credit_and_eval_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "107",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art107_self_regulation_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "108",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art108_complaint_channel_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "109",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art109_serious_triggers_revocation"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "110",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art110_para3_qiankuan_vs_qianliangkuan_divergence"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "111",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art111_five_year_reapply_bar_calendar"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "112",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art112_fine_bounds_and_org_personal_asymmetry"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "113",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art113_fine_requires_serious"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "114",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art114_provincial_and_state_council_competence"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "115",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art115_overdue_stop_activity_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "116",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art116_vs_art117_revocation_threshold"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "117",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art117_national_security_mandatory_revocation_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "118",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art118_closed_list_and_fine_bounds"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "119",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art119_ordinary_negligence_no_recourse_and_force_majeure"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "120",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art120_official_sanction_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "121",
+    "module": "CnLaw.Semantics.Social.CharityLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.LegalLiability.art121_bridge_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "122",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art122_mutual_aid_strictly_internal"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "123",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art123_other_org_charity_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art124_platform_duties_and_art114_separation"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "125",
+    "module": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Social.CharityLaw.SupervisionAndEnforcement.art125_temporal_phases_boundary"
+  }
+]

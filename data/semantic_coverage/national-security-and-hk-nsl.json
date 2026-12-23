@@ -1,0 +1,866 @@
+[
+  {
+    "law_id": "cn_02_040",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art1_purpose_requires_constitution_and_goal"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art2_national_security_dual_limb_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art2_capability_alone_insufficient"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art3_holistic_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art4_leadership_system_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art5_central_competence_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art6_strategy_complete_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art7_rule_of_law_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art8_coordination_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art9_prevention_mass_line_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art10_intl_cooperation_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art11_listed_subject_has_duty"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art11_art13_foreign_subject_asymmetry"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art12_commendation_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art13_official_liability_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art13_general_liability_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art14_april_15_established"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art14_adjacent_days_negated"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "84",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.GeneralPrinciples.art84_effective_day_boundary"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art15_political_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art16_people_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art17_territorial_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art18_military_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art19_economic_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art20_financial_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art21_resource_energy_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art22_food_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art23_cultural_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art24_scitech_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art25_cyber_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art26_ethnic_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art27_normal_religion_protected_and_cult_outlawed"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art28_counter_terrorism_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art29_social_public_safety_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art30_ecological_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art31_nuclear_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art32_frontier_security_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art33_overseas_protection_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SecurityTasks.art34_dynamic_task_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art39_central_dept_duty_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art41_judicial_power_bijection"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art42_specialized_authority_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art43_official_red_lines_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art44_unified_mechanism_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art45_key_field_coord_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art46_supervision_accountability_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art47_strategy_implementation_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art48_cross_dept_consultation_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art49_synergy_mechanism_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art50_advisory_mechanism_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art51_intel_system_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art52_collection_and_reporting_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art53_intel_analysis_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art54_intel_report_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art54_any_prohibition_negates_compliance"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art55_risk_plans_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art56_risk_assessment_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art57_risk_warning_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art58_reporting_and_leapfrog_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art58_township_excluded_boundary"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art61_provincial_review_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art62_crisis_system_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art63_major_event_activation_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art63_major_event_without_art65_state_decision_blocks_special_measures"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art65_special_measures_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "66",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art66_proportionality_when_multiple_options"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "66",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art66_undetermined_options_does_not_collapse_when_best_negated"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "67",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art67_crisis_info_release_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "68",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.OrgansAndMechanisms.art68_lift_measures_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "69",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art69_safeguard_system_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "70",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art70_legal_system_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "71",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art71_budget_equipment_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "72",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art72_reserve_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "73",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art73_scitech_innovation_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "74",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art74_talent_and_staff_protection_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "75",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art75_specialized_means_and_support_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "76",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art76_education_integration_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "77",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art77_prohibition_applies_to_any_actor"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "77",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art77_citizen_obligations_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "77",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art77_foreign_individual_p1_disagreement"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "78",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art78_unit_education_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "79",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art79_enterprise_cooperation_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "82",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art82_dual_supervision_rights_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "82",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalSecurity.SafeguardsAndCitizenDuties.art82_criticism_right_independent_of_misconduct"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art2_fundamental_ceiling_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art3_responsibility_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art4_human_rights_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art5_nullum_crimen_and_double_jeopardy"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art6_oath_required_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art7_legislation_duty_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art8_enforcement_duty_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art9_supervision_requires_measures_when_sector_involves_ns"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art10_education_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art11_ce_reporting_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art12_committee_establishment_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art13_seat_count_and_sg_appointment"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art14_shield_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art15_adviser_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art16_police_ns_head_requires_osns_consultation"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art17_police_ns_competence_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art18_prosecutor_vs_head_appointment_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.GeneralAndOrgans.art19_funding_and_annual_report_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art20_secession_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art20_force_irrelevant"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art20_art21_sentencing_floor_and_ceiling_inversion"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art21_inciting_secession_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art21_middle_severity_disagreement"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art20_vs_art22_unlawful_means_asymmetry"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art22_subversion_requires_unlawful_means"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art23_inciting_subversion_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art22_art23_sentencing_inversion"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art24_other_circumstances_minimum_three_years"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art25_leader_mandatory_confiscation"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art26_concurrence_heavier_offence_selected"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art27_advocating_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art28_savings_preserves_hk_law"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art29_item4_sanctions_no_serious_consequence_prong"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art29_item2_obstruction_requires_serious_consequence"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art30_scoped_strictly_to_art20_art22"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art31_corporate_liability_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art32_confiscation_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art33_exemption_requires_minor_offence"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art33_p2_excludes_non_nsl_or_known_offence"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art34_permanent_resident_immune_from_deportation"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art34_non_permanent_resident_deportation_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art35_requires_court_conviction"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art35_sworn_incumbent_loses_office_on_conviction"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art43_item6_interception_requires_ce_approval_and_suspicion"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art45_other_hk_law_applies_iff_no_nsl_override"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art48_osns_establishment_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art49_case_handling_requires_art55"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art50_osns_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art51_central_funding_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art52_coordination_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art53_dual_coordination_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art54_management_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art58_defence_lawyer_right_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art59_witness_duty_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art50_art60_non_duty_acts_not_immune"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art61_cooperation_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art63_confidentiality_iff"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art64_translation_scope_and_narrowing"
+  },
+  {
+    "law_id": "cn_02_047",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.MeasuresOfficeAndSupplementary.art65_exclusive_to_npcsc"
+  }
+]

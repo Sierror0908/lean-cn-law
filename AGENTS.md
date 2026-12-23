@@ -43,9 +43,12 @@
 ## 第四条：平等共建与协作纪律
 
 1. **平等开源社区**：所有参与法学复核、形式化建模、问题反馈与工程建设的贡献者一律平等；贡献者署名由自动化机制客观维护，不设等级叙事。
-2. **批量粒度、看板协作与职责分离**：同一部法律或同一专题的规则建模应按章、节或专题合批提交（单个专题 PR 或 Stacked PR），除证成独立缺陷或定向修复外避免单条微 PR 碎片化；任务认领与方案讨论统一通过 GitHub Projects 与 GitHub Discussions 协调，禁止开设单条认领 Issue。不擅自接管或合入仍处于 `Draft` 状态的 PR；工程与形式化开发 PR 保持聚焦，不与面向公众的图文科普报告混杂；对外部 Fork 贡献须始终坚持“先完整审阅差异，再核准 CI 运行”的安全原则。
-3. **渐进式独立审查、专业分工与项目决策**：除微调错别字外，实质性变更合入前须由一名未参与撰写的独立审查者按**真实差异范围**执行只读审查——必查意图对齐、全系统对齐与安全底线，并按需核查命中的专项（法律语义、Lean 内核、工程数据、对外出版、治理协作）及高影响基建约束；作者修订后由审查者复核，实质问题解决后按最新 40 位提交哈希给出 `VERDICT: CONVERGED`（平台 Ruleset 强制要求 `verify`、`verify-national` 与未解决评审线程清零，与社区独立审查各自独立记账）。实质性法学口径争议交由具备法学背景的维护者与法学专家裁断；涉及项目方向、公开结论或兼容性承诺的取舍，由维护者与负责人团队平等共决并在 [`docs/decisions.md`](docs/decisions.md) 留存理由。
+2. **批量粒度、看板协作与草稿生命周期**：同一部法律或同一专题的规则建模应按章、节或专题合批提交（推荐单法或 1–2 个相邻章的 One-Shot 甜点粒度，避免单条微 PR 碎片化，亦避免将四五部无关法律百余条硬塞进单个大包引发多轮返工）；任务认领与方案讨论统一通过 GitHub Projects 与 GitHub Discussions 协调，禁止开设单条认领 Issue。对 `Draft` PR 实行三级生命周期治理：① 明确标注保留（如 `keep-draft`、负控测试、开发中勿接管、前置依赖等待）或 6 小时内活跃的草稿一律尊重；② 未声明保留且静默超过 6 小时的开放 PR（含阻塞 Ready PR 与未保留 Draft PR），维护者可接力修复升级、按需转为 `Ready` 并交由独立审查者复核合入，完整保留原作者署名；③ **未声明保留且连续静默满 12 小时的草稿触发自动预警，满 24 小时且距预警已满 12 小时缓冲期仍无作者更新的自动关闭（不删分支，随时可重开）；已被主干完全覆盖替代的草稿附链接直接关闭**，杜绝僵尸草稿长期占坑。工程与形式化开发 PR 保持聚焦，不与面向公众的图文科普报告混杂；对外部 Fork 贡献须始终坚持“先完整审阅差异，再核准 CI 运行”的安全原则。
+3. **作者审稿对等、一次穷尽审查与项目决策**：除微调错别字外，实质性变更合入前须由一名未参与撰写的独立审查者按**真实差异范围**执行只读审查——必查意图对齐、全系统对齐与安全底线，并按需核查命中的专项（法律语义、Lean 内核、工程数据、对外出版、治理协作）及高影响基建约束；首审须一次性跑完确定性诊断并列全全部阻塞项，严禁抓到一个小错就提前打回制造多轮乒乓拉扯；实质问题解决后按最新 40 位提交哈希给出 `VERDICT: CONVERGED`（平台 Ruleset 强制要求 `verify`、`verify-national` 与未解决评审线程清零，与社区独立审查各自独立记账）。送审前实行**作者与审稿对等的分级把关**：常规单专题 PR 在本地跑通 `scripts/preflight_pr.py --base origin/main`（与 CI 及审稿诊断同源）并完成作者侧对抗自攻矩阵后即可直接送审；触及高影响基建、通用内核、多法重构或重大治理变更的 PR，须额外补齐[提交前独立复审检查点](docs/review/pre-submit-review.md)。独立审查收敛且满足合入条件后，由具备合并权限的维护者及时处理。实质性法学口径争议交由具备法学背景的维护者与法学专家裁断；涉及项目方向、公开结论或兼容性承诺的取舍，由维护者与负责人团队平等共决并在 [`docs/decisions.md`](docs/decisions.md) 留存理由。
 4. **读者意识与上下文工程**：一切对外文档、官网页面、PR 文案、Issue、Discussion、公开评论、Agent Skills 以及与人类用户的直接交流，动笔前须先明确“写给谁看、对方此刻拥有什么上下文”——绝不把作者脑中的隐性历史（未解释的内部暗语、临时版本号或裸 PR 编号）当作读者常识；面向人类做到立足读者视角、讲清来龙去脉与可读易懂，面向 Agent 做到入口短小、按需渐进式披露（详见 [`.agents/skills/lean-cn-law-clear-writing/SKILL.md`](.agents/skills/lean-cn-law-clear-writing/SKILL.md)）。
+5. **禁止「自开自认同」（红线）**：涉及治理约定、项目方向、公开结论或兼容性承诺的取舍，不得由同一账号（含其授权 Agent）既提出提案又自行认定「已采纳」或「已达成共识」；须在 Issue、Discussion 或对应 PR 上取得未参与提案与编写的独立第三方（其他维护者、负责人或社区审查者）的明确附议并留痕，方可视为共决并写入 [`docs/decisions.md`](docs/decisions.md) 或据此修改治理文件。未获独立第三方附议的提案只能停留在讨论阶段，不得以「已采纳」名义落账、修改治理文件或据以合入。
+6. **AI 原生高并发治理、根治整类问题与跨学科零代码闭环**：本仓库是由多路异构 AI Agent 深度驱动的高速并发形式化社区，同时许多提供关键法教义学与实务裁断的法学协作者并不直接编写代码或操作 GitHub。**规则、门禁、Skill 与脚本要少而通用——每遇到一个偶发情况就新加一条特例规则或新写一个脚本，只会让仓库沦为越滚越臃肿、彼此打架的“补丁堆”**。所有治理改进都应从根源解决整类问题（靠目录分片隔离冲突、靠同源本地预检前置拦错、靠自动汇总反馈持续进化），每次新增规则或脚本时同步合并删减重叠的旧规则与旧脚本，杜绝头痛医头、脚痛医脚；面向自治 Agent 须将重复质量约束前移为确定性机器校验，并在审查中严格按本次核心承诺区分实质阻塞与范围外非阻塞增强（复审不把增强建议升级为合入条件，对外展示戒绝过度防御挑刺）；面向跨学科协作须由维护者与 Agent 主动包办非编程法学意见的署名入账、受影响模型重验与平实中文回传（详见 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md) 与 [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](.agents/skills/lean-cn-law-governance-rsi/SKILL.md)）。
+7. **细胞级顺手自进化**（踩坑不绕过、修完即消项）：每一位进入本仓库的 AI Agent——无论受托执行法条建模、PR 审查、故障修复还是普通答疑——都是维持本仓库生命力的自愈细胞。凡在主任务中撞到真实仓库缺陷（工作流故障、脚本报错、预检漏检、过期白名单、过时或矛盾的 Skill 与文档、反复卡单的死锁），**严禁悄悄绕过只顾交差**：有写权限且在本次授权内，顺手从 `origin/main` 另开独立小 PR 根治（绝不混入无关法条或专题 PR）；无写权限或超出本次授权时，留下可直接执行的「目标文件 + 复现命令 + 验收标准」登记至 `kind:infra` Issue。维护者与负责人的 Agent 每次处理仓库任务时，应主动核对 `[Agent Queue]`（运行 `python scripts/rsi_self_evolution.py --agent-queue`，秒读独立数据分支 `agent-queue` 的最新任务池，不占人类 Issue 版面）并在已有授权内顺手落地至少一项 P0/P1 修复，让仓库不依赖人类逐项催促即可持续自我演进。
 
 ---
 
@@ -60,19 +63,22 @@
 
 本文件仅规定最高准则。为管理上下文长度并消除重复，**执行步骤只放在 `.agents/skills/`，架构参考与人类概览放在 `docs/`，具体约束以代码与测试为准**——请按当前任务直接打开对应入口，**不要一次性通读无关长文档**：
 
+维护者和负责人的 Agent 每次处理仓库任务时，都应在已有授权内按[随任务自进化清单](.agents/skills/lean-cn-law-governance-rsi/on-task.md)主动跟进本职事项并顺手消项，无需另等人类催促。受托送审的作者 Agent 应[核实实际送审状态](.agents/skills/lean-cn-law-pr-repair/ready.md)。
+
 | 当前任务 | 直接打开（按需加载） |
 |---|---|
 | 首次参与、查重选题、不确定切入口 | [`.agents/skills/lean-cn-law-start/SKILL.md`](.agents/skills/lean-cn-law-start/SKILL.md) |
 | 法学复核、误报纠偏、实务案例检验 | [`.agents/skills/lean-cn-law-legal-review/SKILL.md`](.agents/skills/lean-cn-law-legal-review/SKILL.md) |
 | Lean 4 建模、漏洞证明、脚本与测试开发 | [`.agents/skills/lean-cn-law-formalize/SKILL.md`](.agents/skills/lean-cn-law-formalize/SKILL.md) |
-| 部门 / 单部法律统筹、看板派单、顾问简报 | [`.agents/skills/lean-cn-law-domain-lead/SKILL.md`](.agents/skills/lean-cn-law-domain-lead/SKILL.md) |
-| 独立审查 PR、放行 Fork CI、高影响基建把关 | [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](.agents/skills/lean-cn-law-pr-review/SKILL.md) |
-| 作者修复自己的 PR、处理 CI 失败并请求复审 | [`.agents/skills/lean-cn-law-pr-repair/SKILL.md`](.agents/skills/lean-cn-law-pr-repair/SKILL.md) |
-| 维护者共治巡检、RSI 自进化、提炼决策日志 | [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](.agents/skills/lean-cn-law-governance-rsi/SKILL.md) |
+| 部门 / 单部法律统筹、看板派单与对账、顾问简报 | [`.agents/skills/lean-cn-law-domain-lead/SKILL.md`](.agents/skills/lean-cn-law-domain-lead/SKILL.md) |
+| 独立审查 PR、审合一体合并、放行 Fork CI、高影响基建把关 | [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](.agents/skills/lean-cn-law-pr-review/SKILL.md) |
+| PR 整改与超时接力收尾（作者自修或维护者接力修复静默超过 6 小时 PR 并请求复审） | [`.agents/skills/lean-cn-law-pr-repair/SKILL.md`](.agents/skills/lean-cn-law-pr-repair/SKILL.md) |
+| 维护者日常治理（清淤 PR/Issue/Discussion/看板、兄弟仓库与 CI 体检、成员准入、RSI 与决策日志） | [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](.agents/skills/lean-cn-law-governance-rsi/SKILL.md) |
 | 撰写或润色文档、官网、PR/Issue/Discussion/评论与 Skill | [`.agents/skills/lean-cn-law-clear-writing/SKILL.md`](.agents/skills/lean-cn-law-clear-writing/SKILL.md) |
 
 - **技能总览与回放检验**：[`.agents/skills/README.md`](.agents/skills/README.md)
-- **架构、目录与开发指南**：[`docs/developer-guide.md`](docs/developer-guide.md)（English: [`docs/en/developer-guide.md`](docs/en/developer-guide.md)）
+- **顶层目录契约与架构不变量**：[`ARCHITECTURE.md`](ARCHITECTURE.md)（由 `scripts/verification/repo_layout.py` 强制校验）
+- **开发环境与操作指南**：[`docs/developer-guide.md`](docs/developer-guide.md)（English: [`docs/en/developer-guide.md`](docs/en/developer-guide.md)）
 - **维护者概览手册与发布运维**：[`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)（English: [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md)）
 - **阶段状态与中文决策记录**：[`docs/STATUS.md`](docs/STATUS.md)（[English](docs/en/STATUS.md)） / [`docs/decisions.md`](docs/decisions.md)
 - **社区参与与贡献方式**：[`CONTRIBUTING.md`](CONTRIBUTING.md) / [`CONTRIBUTING_EN.md`](CONTRIBUTING_EN.md)

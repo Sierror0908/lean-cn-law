@@ -1,0 +1,752 @@
+[
+  {
+    "law_id": "cn_06_005",
+    "article": "1",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art1_legislative_purpose_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "2",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art2_age_boundary"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "3",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art3_anti_discrimination_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "4",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art4_best_interests_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "5",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art5_education_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art6_shared_responsibility_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art7_guardian_state_dual_duty"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art8_county_and_above_budget_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "9",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art9_coordination_competence_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art10_assistance_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art11_mandatory_report_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "12",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art12_research_support_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "13",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art13_statistics_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art14_commendation_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection.art15_cohabiting_adult_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection.art16_all_duties_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection.art17_prohibition_triggered_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection.art18_three_domain_safety_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection.art19_prior_hearing_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection.art20_escalated_reporting_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection.art23_weekly_contact_and_intervention_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.FamilyProtection.art24_divorce_snatch_and_visitation_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art25_school_mission_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art26_kindergarten_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art27_corporal_punishment_ban_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art28_expulsion_and_dropout_chain_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art29_school_care_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art30_guidance_duties_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art31_labor_education_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art32_anti_waste_education_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art33_holiday_tutoring_and_preschool_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art34_hygiene_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art35_campus_safety_three_tiers_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art36_school_bus_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art37_accident_response_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art38_commercial_ban_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art39_bullying_escalation_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art40_sexual_harm_zero_concealment_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SchoolProtection.art41_reference_scope_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art42_social_encouragement_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art43_committee_delegation_supervision_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art44_mandatory_free_vs_discounted_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art45_transport_concession_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art46_facility_encouragement_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art47_no_unlawful_restriction_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art48_cultural_encouragement_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art49_media_privacy_limits_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art50_harmful_media_ban_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art51_prominent_notice_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art52_possession_ban_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art53_three_ad_bans_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art54_three_crime_bans_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art55_unlabeled_sale_ban_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art56_lost_child_alert_and_priority_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art57_lodging_inquiry_and_report_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art58_arcade_holiday_exception_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art59_tobacco_alcohol_lottery_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art60_dangerous_item_ban_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.SocialProtection.art63_correspondence_privacy_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art64_literacy_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art65_online_support_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art66_cyberspace_supervision_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art67_joint_standards_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art68_harmful_intervention_ban_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art69_terminal_disjunctive_compliance_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "70",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art70_classroom_device_and_notice_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "71",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art71_guardian_online_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art72_under14_consent_boundary_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art73_private_info_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art74_three_service_rules_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art75_game_curfew_boundary_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art76_livestream_age_threshold_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art77_cyberbullying_notice_takedown_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art78_complaint_channel_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art79_public_report_right_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "80",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.NetworkProtection.art80_three_tier_isp_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art81_tier_staffing_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "82",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art82_family_education_service_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "83",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art83_dropout_enforcement_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "84",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art84_childcare_development_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "85",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art85_vocational_education_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "86",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art86_disability_placement_partition_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "87",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art87_campus_oversight_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art88_perimeter_security_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "89",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art89_venue_protection_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "90",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art90_health_education_competence_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art91_classified_support_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art95_adoption_terminates_guardianship_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "96",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art96_guardianship_cooperation_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "97",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art97_hotline_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "98",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art98_free_query_system_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "99",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GovernmentProtection.art99_social_work_support_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "100",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art100_four_organ_duty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "101",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art101_specialized_unit_female_requirement_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "102",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art102_child_friendly_hearing_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "103",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art103_identity_nondisclosure_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "104",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art104_legal_aid_assignment_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "105",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art105_procuratorial_supervision_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "106",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art106_procuratorial_standing_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "107",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art107_age8_divorce_wishes_boundary"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "108",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art108_revocation_retains_support_duty"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "109",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art109_social_investigation_power_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "110",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art110_appropriate_adult_and_testimony_safeguard_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "111",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art111_victim_multi_agency_protection_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "112",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art112_female_interviewer_mandatory_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "113",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art113_anti_discrimination_after_penalty_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "114",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art114_one_month_calendar_deadline"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "115",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art115_legal_publicity_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "116",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.JudicialProtection.art116_social_judicial_support_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "117",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art117_requires_serious_consequence"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "118",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art118_two_stage_reprimand_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "119",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art119_covered_articles_exact"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "120",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art120_fine_band_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "121",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art121_tier_and_gain_bounds"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "122",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art122_aggravated_fine_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "123",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art123_discretionary_tier2_fine"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "124",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art124_dual_subject_fines"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "125",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art125_child_labor_fine_tiers"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "126",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art126_mandatory_tier1_and_tier2_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "127",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art127_network_fine_and_personal_penalty"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "128",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art128_official_sanction_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "129",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.LegalLiability.art129_three_liability_tracks_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "130",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art130_close_contact_unit_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "131",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art131_territorial_protection_iff"
+  },
+  {
+    "law_id": "cn_06_005",
+    "article": "132",
+    "module": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.MinorsProtectionLaw.GeneralProvisions.art132_temporal_boundary"
+  }
+]

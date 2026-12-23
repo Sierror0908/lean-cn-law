@@ -1,0 +1,22 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_038",
+    "title_zh": "中华人民共和国外国中央银行财产司法强制措施豁免法",
+    "edition": "2005-10-25",
+    "effective": "2005-10-25",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/外国中央银行财产司法强制措施豁免法",
+    "body_sha256": "3d28e6bc79ae09c519e699a1040cd26ef00a8d8f2c9513baf79cd676247f2580",
+    "statute_sha256": "3d28e6bc79ae09c519e699a1040cd26ef00a8d8f2c9513baf79cd676247f2580",
+    "sha256": "00831216ad9d53dc893abffc976605112eaaa0ca2a2a5ef4238640f1017b37d9",
+    "files_sha256": {
+      "第001条.md": "ab68f250dfdd3a676d5e2611e6b8ae3f6606993b33cf751b08ade644aa5701b4",
+      "第002条.md": "79ab454233a4b656c6e81f63e346bdf3923c7309ff3671c827d8181a1bd54fdd",
+      "第003条.md": "7e7ec7524c2c7a3320ab60bc7d621a58d234621b9c6648c1621ea205c2a200ff",
+      "第004条.md": "fdb27d2e5b391397951dc841db5559f8a6f012d134293a609ae35d2f3ab6ab6c"
+    }
+  }
+]

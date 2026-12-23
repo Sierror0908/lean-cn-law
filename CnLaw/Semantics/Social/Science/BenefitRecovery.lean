@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -324,5 +325,214 @@ theorem recoveryCandidates_disagree_and_pending :
     · simp [includeAllNonMonetaryCandidate, coveredByReturn, qualificationOnlyCase]
     · intro h
       simp [includeTaxCandidate, coveredByReturn, qualificationOnlyCase] at h
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第49、50、55、57条） -/
+
+/-- 第49条第1款前段：境内外的组织和个人依法捐赠财产资助科普事业许可。 -/
+@[legal_model, legal_non_action] inductive Art49p1DonatePerm where
+  | lawfullyDonateToSciencePop
+  deriving DecidableEq, Repr
+
+@[legal_model] def art49p1DonateScope : LegalModel (List Art49p1DonatePerm) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 49) "1"
+    "国家鼓励境内外的组织和个人依法捐赠财产资助科普事业").literalModel
+    "国家鼓励境内外的组织和个人依法捐赠财产资助科普事业。"
+    "对应第49条第1款前段。"
+    [.lawfullyDonateToSciencePop]
+
+@[legal_model] def art49p1DonateMapping : LegalModel.EnumerationMapping art49p1DonateScope :=
+  art49p1DonateScope.mapSingle "国家鼓励境内外的组织和个人依法捐赠财产资助科普事业"
+
+@[norm_projection] def art49p1DonateProjection :
+    LegalModel.EnumerationProjection art49p1DonateScope :=
+  art49p1DonateMapping.statement .permission "境内外的组织和个人"
+    (decode := art49p1DonateMapping.decodeWrapped "国家鼓励境内外的组织和个人")
+
+/-- 第49条第1款后段：捐赠财产用于科普事业或投资建设科普场馆设施依法给予优惠许可。 -/
+@[legal_model, legal_non_action] inductive Art49p1PrefPerm where
+  | grantStatutoryPreferences
+  deriving DecidableEq, Repr
+
+@[legal_model] def art49p1PrefScope : LegalModel (List Art49p1PrefPerm) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 49) "1"
+    "对捐赠财产用于科普事业或者投资建设科普场馆、设施的，依法给予优惠。").literalModel
+    "对捐赠财产用于科普事业或者投资建设科普场馆、设施的，依法给予优惠。"
+    "对应第49条第1款后段。"
+    [.grantStatutoryPreferences]
+
+@[legal_model] def art49p1PrefMapping : LegalModel.EnumerationMapping art49p1PrefScope :=
+  art49p1PrefScope.mapSingle "对捐赠财产用于科普事业或者投资建设科普场馆、设施的，依法给予优惠"
+
+@[norm_projection] def art49p1PrefProjection :
+    LegalModel.EnumerationProjection art49p1PrefScope :=
+  art49p1PrefMapping.statement .permission "捐赠财产用于科普事业或者投资建设科普场馆、设施的组织和个人"
+    (decode := art49p1PrefMapping.decodeWrapped "对捐赠财产用于科普事业或者投资建设科普场馆、设施的，")
+    (prerequisites := ["捐赠财产用于科普事业或者投资建设科普场馆、设施"])
+
+/-- 第49条第2款科普组织依法获得资助和捐赠许可。 -/
+@[legal_model, legal_non_action] inductive Art49p2ReceivePerm where
+  | receiveFundingAndDonations
+  deriving DecidableEq, Repr
+
+@[legal_model] def art49p2Scope : LegalModel (List Art49p2ReceivePerm) :=
+  art49p2.literalModel
+    "科普组织开展科普活动、兴办科普事业，可以依法获得资助和捐赠。"
+    "对应第49条第2款。"
+    [.receiveFundingAndDonations]
+
+@[legal_model] def art49p2Mapping : LegalModel.EnumerationMapping art49p2Scope :=
+  art49p2Scope.mapSingle "科普组织开展科普活动、兴办科普事业，可以依法获得资助和捐赠"
+
+@[norm_projection] def art49p2Projection : LegalModel.EnumerationProjection art49p2Scope :=
+  art49p2Mapping.statement .permission "科普组织"
+    (decode := art49p2Mapping.decodeWrapped "科普组织开展科普活动、兴办科普事业，可以")
+    (prerequisites := ["开展科普活动、兴办科普事业"])
+
+/-- 第50条国家依法对科普事业实行税收优惠义务。 -/
+@[legal_model, legal_non_action] inductive Art50TaxDuty where
+  | implementTaxPreferences
+  deriving DecidableEq, Repr
+
+@[legal_model] def art50Scope : LegalModel (List Art50TaxDuty) :=
+  art50p1.literalModel
+    "国家依法对科普事业实行税收优惠。"
+    "对应第50条。"
+    [.implementTaxPreferences]
+
+@[legal_model] def art50Mapping : LegalModel.EnumerationMapping art50Scope :=
+  art50Scope.mapSingle "国家依法对科普事业实行税收优惠"
+
+@[norm_projection] def art50Projection : LegalModel.EnumerationProjection art50Scope :=
+  art50Mapping.statement .duty "国家"
+    (decode := art50Mapping.decodeWrapped "国家")
+
+/-- 第55条前置违法行为词项映射（补全上游抽取省略句首部分）。 -/
+@[legal_model, legal_non_action] inductive Art55Premise where
+  | divertFundsOrDefraudSupport
+  deriving DecidableEq, Repr
+
+@[legal_model] def art55PremiseScope : LegalModel (List Art55Premise) :=
+  ⟨recovery55Model.reading, [.divertFundsOrDefraudSupport]⟩
+
+@[legal_model] def art55PremiseMapping : LegalModel.EnumerationMapping art55PremiseScope :=
+  art55PremiseScope.mapSingle "违反本法规定，克扣、截留、挪用科普款物或者骗取科普优惠政策支持的"
+
+/-- 第55条第1分句：有关主管部门责令限期退还相关款物。 -/
+@[legal_model, legal_non_action] inductive Art55ReturnPenalty where
+  | orderReturnOfFundsAndGoods
+  deriving DecidableEq, Repr
+
+@[legal_model] def art55ReturnScope : LegalModel (List Art55ReturnPenalty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 55) "1"
+    "由有关主管部门责令限期退还相关款物").literalModel
+    "有关主管部门责令限期退还相关款物。"
+    "对应第55条第1抽取记录。"
+    [.orderReturnOfFundsAndGoods]
+
+@[legal_model] def art55ReturnMapping : LegalModel.EnumerationMapping art55ReturnScope :=
+  art55ReturnScope.mapSingle "由有关主管部门责令限期退还相关款物"
+
+@[norm_projection] def art55ReturnProjection :
+    LegalModel.EnumerationProjection art55ReturnScope :=
+  art55ReturnMapping.statement .penalty "有关主管部门"
+    (decode := art55ReturnMapping.decodeWrapped "由有关主管部门")
+    (prerequisites := ["违反本法规定", "克扣、截留、挪用科普款物或者骗取科普优惠政策支持"])
+    (proceduralTiming := some "限期")
+
+/-- 第55条第2分句：对负有责任的领导人员和直接责任人员依法给予处分。 -/
+@[legal_model, legal_non_action] inductive Art55DisciplinePenalty where
+  | disciplineResponsiblePersonnel
+  deriving DecidableEq, Repr
+
+@[legal_model] def art55DisciplineScope : LegalModel (List Art55DisciplinePenalty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 55) "1"
+    "对负有责任的领导人员和直接责任人员依法给予处分").literalModel
+    "对负有责任的领导人员和直接责任人员依法给予处分。"
+    "对应第55条第2抽取记录。"
+    [.disciplineResponsiblePersonnel]
+
+@[legal_model] def art55DisciplineMapping : LegalModel.EnumerationMapping art55DisciplineScope :=
+  art55DisciplineScope.mapSingle "对负有责任的领导人员和直接责任人员依法给予处分"
+
+@[norm_projection] def art55DisciplineProjection :
+    LegalModel.EnumerationProjection art55DisciplineScope :=
+  art55DisciplineMapping.statement .penalty "负有责任的领导人员和直接责任人员"
+    (decode := art55DisciplineMapping.decodeWrapped "对负有责任的领导人员和直接责任人员")
+    (prerequisites := ["违反本法规定", "克扣、截留、挪用科普款物或者骗取科普优惠政策支持"])
+
+/-- 第55条第3分句：情节严重的禁止一定期限内申请科普优惠政策支持。 -/
+@[legal_model, legal_non_action] inductive Art55BanPenalty where
+  | banPreferenceApplications
+  deriving DecidableEq, Repr
+
+@[legal_model] def art55BanScope : LegalModel (List Art55BanPenalty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 55) "1"
+    "情节严重的，禁止一定期限内申请科普优惠政策支持。").literalModel
+    "情节严重的禁止一定期限内申请科普优惠政策支持。"
+    "对应第55条第3抽取记录。"
+    [.banPreferenceApplications]
+
+@[legal_model] def art55BanMapping : LegalModel.EnumerationMapping art55BanScope :=
+  art55BanScope.mapSingle "情节严重的，禁止一定期限内申请科普优惠政策支持"
+
+@[norm_projection] def art55BanProjection : LegalModel.EnumerationProjection art55BanScope :=
+  art55BanMapping.statement .penalty "违反本法规定，克扣、截留、挪用科普款物或者骗取科普优惠政策支持的单位或个人"
+    (decode := art55BanMapping.decodeWrapped "情节严重的，")
+    (prerequisites := ["违反本法规定", "克扣、截留、挪用科普款物或者骗取科普优惠政策支持", "情节严重"])
+    (proceduralTiming := some "一定期限内")
+
+/-- 第57条前置违法行为词项映射（补全上游抽取省略句首部分）。 -/
+@[legal_model, legal_non_action] inductive Art57Premise where
+  | defraudAwardsAndHonors
+  deriving DecidableEq, Repr
+
+@[legal_model] def art57PremiseScope : LegalModel (List Art57Premise) :=
+  ⟨awardRecoveryModel.reading, [.defraudAwardsAndHonors]⟩
+
+@[legal_model] def art57PremiseMapping : LegalModel.EnumerationMapping art57PremiseScope :=
+  art57PremiseScope.mapSingle "骗取科普表彰、奖励的"
+
+/-- 第57条前段：授予表彰、奖励的部门或单位撤销荣誉、收回奖章证书、追回物质奖励。 -/
+@[legal_model, legal_non_action] inductive Art57RevokePenalty where
+  | revokeHonorAndRecoverAwards
+  deriving DecidableEq, Repr
+
+@[legal_model] def art57RevokeScope : LegalModel (List Art57RevokePenalty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 57) "1"
+    "由授予表彰、奖励的部门或者单位撤销其所获荣誉，收回奖章、证书，追回其所获奖金等物质奖励").literalModel
+    "授予表彰、奖励的部门或者单位撤销荣誉、收回奖章证书并追回奖金等物质奖励。"
+    "对应第57条第1抽取记录。"
+    [.revokeHonorAndRecoverAwards]
+
+@[legal_model] def art57RevokeMapping : LegalModel.EnumerationMapping art57RevokeScope :=
+  art57RevokeScope.mapSingle
+    "由授予表彰、奖励的部门或者单位撤销其所获荣誉，收回奖章、证书，追回其所获奖金等物质奖励"
+
+@[norm_projection] def art57RevokeProjection :
+    LegalModel.EnumerationProjection art57RevokeScope :=
+  art57RevokeMapping.statement .penalty "授予表彰、奖励的部门或者单位"
+    (decode := art57RevokeMapping.decodeWrapped "由授予表彰、奖励的部门或者单位")
+    (prerequisites := ["骗取科普表彰、奖励"])
+
+/-- 第57条后段：所在单位或者有关部门依法给予处分。 -/
+@[legal_model, legal_non_action] inductive Art57DisciplinePenalty where
+  | disciplineAwardDefrauder
+  deriving DecidableEq, Repr
+
+@[legal_model] def art57DisciplineScope : LegalModel (List Art57DisciplinePenalty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 57) "1"
+    "并由其所在单位或者有关部门依法给予处分。").literalModel
+    "骗取科普表彰、奖励的并由其所在单位或者有关部门依法给予处分。"
+    "对应第57条第2抽取记录。"
+    [.disciplineAwardDefrauder]
+
+@[legal_model] def art57DisciplineMapping : LegalModel.EnumerationMapping art57DisciplineScope :=
+  art57DisciplineScope.mapSingle "并由其所在单位或者有关部门依法给予处分"
+
+@[norm_projection] def art57DisciplineProjection :
+    LegalModel.EnumerationProjection art57DisciplineScope :=
+  art57DisciplineMapping.statement .penalty "骗取科普表彰、奖励者所在单位或者有关部门"
+    (decode := art57DisciplineMapping.decodeWrapped "并由其所在单位或者有关部门")
+    (prerequisites := ["骗取科普表彰、奖励"])
 
 end CnLaw.Semantics.ScienceBenefitRecovery

@@ -1,0 +1,1430 @@
+[
+  {
+    "law_id": "cn_05_029",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article64_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article64_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article64_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph1_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph3_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph3_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph3_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph4_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph4_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph4_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Joint_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Joint_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Joint_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph2_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph2_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph2_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph2_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Liability_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Liability_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Liability_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph2_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph2_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article72_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article72_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article72_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Penalty_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Penalty_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Penalty_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Repair_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Repair_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Repair_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Criminal_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Criminal_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Criminal_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph1_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph2_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph2_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article77_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article77_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article77_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article78_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article78_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article78_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article80_established"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article80_gates"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article80_characterization"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article64_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article64_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article64_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article64_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article64_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article64_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_fifthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph2_fifthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph3_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph3_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph3_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph3_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph3_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph3_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph4_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph4_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph4_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph4_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph4_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article65Paragraph4_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_fifthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Penalty_fifthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Joint_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article66Joint_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_fifthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph1_fifthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article67Paragraph2_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph1_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article68Paragraph2_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Penalty_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Liability_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Liability_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Liability_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph1Liability_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article69Paragraph2_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article70_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph1_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article71Paragraph2_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article72_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article72_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article72_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article72_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article72_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article72_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_fifthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article73_fifthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Penalty_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Penalty_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Penalty_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Penalty_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Penalty_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Penalty_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Repair_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Repair_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Criminal_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article74Criminal_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph1_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph1_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article76Paragraph2_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article77_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article77_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article77_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article77_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article77_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article77_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article78_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article78_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article78_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article78_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_fourthTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article79_fourthTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article80_negated_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Economic.Construction.PenaltyTriggers.article80_undetermined_iff"
+  }
+]

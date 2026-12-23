@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -39,7 +40,7 @@ private theorem or_est_iff (a b : FactStatus) :
 /-! ## 第 178 条：不服第一审裁定的上诉一律使用裁定 -/
 
 @[legal_source] def art178 : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_003", "2024-01-01", ArticleId.ordinary 178, "1"⟩
+  provision := ⟨.registered "cn_09_003", "2023-09-01", ArticleId.ordinary 178, "1"⟩
   quotation := "第二审人民法院对不服第一审人民法院裁定的上诉案件的处理，一律使用裁定。"
 
 @[legal_model] structure RulingAppealForm where
@@ -84,7 +85,7 @@ theorem conforms178_other (f : RulingAppealForm)
 /-! ## 第 180 条：撤回上诉的期限节点与裁定上诉对象 -/
 
 @[legal_source] def art180 : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_003", "2024-01-01", ArticleId.ordinary 180, "1"⟩
+  provision := ⟨.registered "cn_09_003", "2023-09-01", ArticleId.ordinary 180, "1"⟩
   quotation := "第二审人民法院判决宣告前，上诉人申请撤回上诉的，是否准许，由第二审人民法院裁定。"
 
 @[legal_model] structure AppealWithdrawalFacts where
@@ -185,15 +186,15 @@ theorem ruling_appeal_withdrawal_contrast :
 /-! ## 第 198、200、201 条：民事行为能力认定申请、判决与撤销衔接 -/
 
 @[legal_source] def art198p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_003", "2024-01-01", ArticleId.ordinary 198, "1"⟩
+  provision := ⟨.registered "cn_09_003", "2023-09-01", ArticleId.ordinary 198, "1"⟩
   quotation := "申请认定公民无民事行为能力或者限制民事行为能力，由利害关系人或者有关组织向该公民住所地基层人民法院提出。"
 
 @[legal_source] def art200p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_003", "2024-01-01", ArticleId.ordinary 200, "2"⟩
+  provision := ⟨.registered "cn_09_003", "2023-09-01", ArticleId.ordinary 200, "2"⟩
   quotation := "人民法院经审理认定申请有事实根据的，判决该公民为无民事行为能力或者限制民事行为能力人；认定申请没有事实根据的，应当判决予以驳回。"
 
 @[legal_source] def art201 : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_003", "2024-01-01", ArticleId.ordinary 201, "1"⟩
+  provision := ⟨.registered "cn_09_003", "2023-09-01", ArticleId.ordinary 201, "1"⟩
   quotation := "人民法院根据被认定为无民事行为能力人、限制民事行为能力人本人、利害关系人或者有关组织的申请，证实该公民无民事行为能力或者限制民事行为能力的原因已经消除的，应当作出新判决，撤销原判决。"
 
 @[legal_model] structure CapacityFacts where
@@ -559,5 +560,132 @@ theorem capacity_scope_readings_disagree :
   · intro h
     simp [literal201Candidate, art201Duty, applicant201, FactStatus.all,
       FactStatus.and, FactStatus.or] at h
+
+
+/-! ## NormVerify 逐条结构化对照投影 -/
+
+/-- 本模块已建模条款的逐条结构化规范分句索引（供 NormVerify 机器对照核验）。 -/
+@[legal_model, legal_non_action] inductive AppealCapacityNormClause where
+  | art178_r0
+  | art180_r0
+  | art198_r0
+  | art198_r1
+  | art200_r0
+  | art200_r1
+  | art201_r0
+  deriving DecidableEq
+
+@[legal_model] def cpacArt178R0Model : LegalModel (List AppealCapacityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 178 "1"
+    "第二审人民法院对不服第一审人民法院裁定的上诉案件的处理，一律使用裁定。").literalModel
+    "第178条第1款规定：第二审人民法院——对不服第一审人民法院裁定的上诉案件的处理，一律使用裁定。"
+    "仅核对第178条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art178_r0]
+
+@[legal_model] def cpacArt178R0Mapping : LegalModel.EnumerationMapping cpacArt178R0Model :=
+  cpacArt178R0Model.mapSingleExplicit "第二审人民法院对不服第一审人民法院裁定的上诉案件的处理，一律使用裁定" [.art178_r0]
+
+@[norm_projection] def cpacArt178R0Projection : LegalModel.EnumerationProjection cpacArt178R0Model :=
+  cpacArt178R0Mapping.statement .procedure "第二审人民法院"
+    (decode := cpacArt178R0Mapping.decodeExact "对不服第一审人民法院裁定的上诉案件的处理，一律使用裁定"
+      "第二审人民法院对不服第一审人民法院裁定的上诉案件的处理，一律使用裁定")
+    (prerequisites := ["处理不服第一审人民法院裁定的上诉案件"])
+
+@[legal_model] def cpacArt180R0Model : LegalModel (List AppealCapacityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 180 "1"
+    "第二审人民法院判决宣告前，上诉人申请撤回上诉的，是否准许，由第二审人民法院裁定。").literalModel
+    "第180条第1款规定：第二审人民法院——第二审人民法院判决宣告前，上诉人申请撤回上诉的，是否准许，由第二审人民法院裁定。"
+    "仅核对第180条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art180_r0]
+
+@[legal_model] def cpacArt180R0Mapping : LegalModel.EnumerationMapping cpacArt180R0Model :=
+  cpacArt180R0Model.mapSingleExplicit "第二审人民法院判决宣告前，上诉人申请撤回上诉的，是否准许，由第二审人民法院裁定" [.art180_r0]
+
+@[norm_projection] def cpacArt180R0Projection : LegalModel.EnumerationProjection cpacArt180R0Model :=
+  cpacArt180R0Mapping.statement .procedure "第二审人民法院"
+    (decode := cpacArt180R0Mapping.decodeExact "第二审人民法院判决宣告前，上诉人申请撤回上诉的，是否准许，由第二审人民法院裁定"
+      "第二审人民法院判决宣告前，上诉人申请撤回上诉的，是否准许，由第二审人民法院裁定")
+    (prerequisites := ["第二审人民法院判决宣告前", "上诉人申请撤回上诉"])
+    (proceduralTiming := some "第二审人民法院判决宣告前")
+
+@[legal_model] def cpacArt198R0Model : LegalModel (List AppealCapacityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 198 "1"
+    "申请认定公民无民事行为能力或者限制民事行为能力，由利害关系人或者有关组织向该公民住所地基层人民法院提出。").literalModel
+    "第198条第1款规定：利害关系人或者有关组织——向该公民住所地基层人民法院提出申请认定公民无民事行为能力或者限制民事行为能力。"
+    "仅核对第198条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art198_r0]
+
+@[legal_model] def cpacArt198R0Mapping : LegalModel.EnumerationMapping cpacArt198R0Model :=
+  cpacArt198R0Model.mapSingleExplicit "申请认定公民无民事行为能力或者限制民事行为能力，由利害关系人或者有关组织向该公民住所地基层人民法院提出" [.art198_r0]
+
+@[norm_projection] def cpacArt198R0Projection : LegalModel.EnumerationProjection cpacArt198R0Model :=
+  cpacArt198R0Mapping.statement .procedure "利害关系人或者有关组织"
+    (decode := cpacArt198R0Mapping.decodeExact "向该公民住所地基层人民法院提出申请认定公民无民事行为能力或者限制民事行为能力"
+      "申请认定公民无民事行为能力或者限制民事行为能力，由利害关系人或者有关组织向该公民住所地基层人民法院提出")
+
+@[legal_model] def cpacArt198R1Model : LegalModel (List AppealCapacityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 198 "2"
+    "申请书应当写明该公民无民事行为能力或者限制民事行为能力的事实和根据。").literalModel
+    "第198条第2款规定：申请人——在申请书中写明该公民无民事行为能力或者限制民事行为能力的事实和根据。"
+    "仅核对第198条第2款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art198_r1]
+
+@[legal_model] def cpacArt198R1Mapping : LegalModel.EnumerationMapping cpacArt198R1Model :=
+  cpacArt198R1Model.mapSingleExplicit "申请书应当写明该公民无民事行为能力或者限制民事行为能力的事实和根据" [.art198_r1]
+
+@[norm_projection] def cpacArt198R1Projection : LegalModel.EnumerationProjection cpacArt198R1Model :=
+  cpacArt198R1Mapping.statement .duty "申请人"
+    (decode := cpacArt198R1Mapping.decodeExact "在申请书中写明该公民无民事行为能力或者限制民事行为能力的事实和根据"
+      "申请书应当写明该公民无民事行为能力或者限制民事行为能力的事实和根据")
+
+@[legal_model] def cpacArt200R0Model : LegalModel (List AppealCapacityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 200 "1"
+    "人民法院审理认定公民无民事行为能力或者限制民事行为能力的案件，应当由该公民的近亲属为代理人，但申请人除外。近亲属互相推诿的，由人民法院指定其中一人为代理人。该公民健康情况许可的，还应当询问本人的意见。").literalModel
+    "第200条第1款规定：人民法院——由该公民的近亲属为代理人，但申请人除外；近亲属互相推诿的，由人民法院指定其中一人为代理人；该公民健康情况许可的，还应当询问本人的意见。"
+    "仅核对第200条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art200_r0]
+
+@[legal_model] def cpacArt200R0Mapping : LegalModel.EnumerationMapping cpacArt200R0Model :=
+  cpacArt200R0Model.mapSingleExplicit "人民法院审理认定公民无民事行为能力或者限制民事行为能力的案件，应当由该公民的近亲属为代理人，但申请人除外。近亲属互相推诿的，由人民法院指定其中一人为代理人。该公民健康情况许可的，还应当询问本人的意见"
+  [.art200_r0]
+
+@[norm_projection] def cpacArt200R0Projection : LegalModel.EnumerationProjection cpacArt200R0Model :=
+  cpacArt200R0Mapping.statement .duty "人民法院"
+    (decode := cpacArt200R0Mapping.decodeExact "由该公民的近亲属为代理人，但申请人除外；近亲属互相推诿的，由人民法院指定其中一人为代理人；该公民健康情况许可的，还应当询问本人的意见"
+      "人民法院审理认定公民无民事行为能力或者限制民事行为能力的案件，应当由该公民的近亲属为代理人，但申请人除外。近亲属互相推诿的，由人民法院指定其中一人为代理人。该公民健康情况许可的，还应当询问本人的意见")
+    (prerequisites := ["审理认定公民无民事行为能力或者限制民事行为能力的案件"])
+    (exceptions := ["申请人除外"])
+
+@[legal_model] def cpacArt200R1Model : LegalModel (List AppealCapacityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 200 "2"
+    "人民法院经审理认定申请有事实根据的，判决该公民为无民事行为能力或者限制民事行为能力人；认定申请没有事实根据的，应当判决予以驳回。").literalModel
+    "第200条第2款规定：人民法院——经审理认定申请有事实根据的，判决该公民为无民事行为能力或者限制民事行为能力人；认定申请没有事实根据的，应当判决予以驳回。"
+    "仅核对第200条第2款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art200_r1]
+
+@[legal_model] def cpacArt200R1Mapping : LegalModel.EnumerationMapping cpacArt200R1Model :=
+  cpacArt200R1Model.mapSingleExplicit "人民法院经审理认定申请有事实根据的，判决该公民为无民事行为能力或者限制民事行为能力人；认定申请没有事实根据的，应当判决予以驳回" [.art200_r1]
+
+@[norm_projection] def cpacArt200R1Projection : LegalModel.EnumerationProjection cpacArt200R1Model :=
+  cpacArt200R1Mapping.statement .procedure "人民法院"
+    (decode := cpacArt200R1Mapping.decodeExact "经审理认定申请有事实根据的，判决该公民为无民事行为能力或者限制民事行为能力人；认定申请没有事实根据的，应当判决予以驳回"
+      "人民法院经审理认定申请有事实根据的，判决该公民为无民事行为能力或者限制民事行为能力人；认定申请没有事实根据的，应当判决予以驳回")
+
+@[legal_model] def cpacArt201R0Model : LegalModel (List AppealCapacityNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 201 "1"
+    "人民法院根据被认定为无民事行为能力人、限制民事行为能力人本人、利害关系人或者有关组织的申请，证实该公民无民事行为能力或者限制民事行为能力的原因已经消除的，应当作出新判决，撤销原判决。").literalModel
+    "第201条第1款规定：人民法院——作出新判决，撤销原判决。"
+    "仅核对第201条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art201_r0]
+
+@[legal_model] def cpacArt201R0Mapping : LegalModel.EnumerationMapping cpacArt201R0Model :=
+  cpacArt201R0Model.mapSingleExplicit "人民法院根据被认定为无民事行为能力人、限制民事行为能力人本人、利害关系人或者有关组织的申请，证实该公民无民事行为能力或者限制民事行为能力的原因已经消除的，应当作出新判决，撤销原判决"
+  [.art201_r0]
+
+@[norm_projection] def cpacArt201R0Projection : LegalModel.EnumerationProjection cpacArt201R0Model :=
+  cpacArt201R0Mapping.statement .duty "人民法院"
+    (decode := cpacArt201R0Mapping.decodeExact "作出新判决，撤销原判决"
+      "人民法院根据被认定为无民事行为能力人、限制民事行为能力人本人、利害关系人或者有关组织的申请，证实该公民无民事行为能力或者限制民事行为能力的原因已经消除的，应当作出新判决，撤销原判决")
+    (prerequisites := ["根据被认定为无民事行为能力人、限制民事行为能力人本人、利害关系人或者有关组织的申请", "证实该公民无民事行为能力或者限制民事行为能力的原因已经消除"])
 
 end CnLaw.Semantics.CivilProcedure.AppealAndCapacity

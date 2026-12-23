@@ -1,0 +1,692 @@
+[
+  {
+    "law_id": "cn_04_022",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art2_execution_scope_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art3_system_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art4_policy_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art5_governance_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art6_supervision_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art7_budget_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art8_openness_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art9_encouragement_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art10_commendation_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art11_approval_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art12_construction_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art13_asset_protection_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art14_informatization_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art15_perimeter_guard_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art16_cordon_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art17_assist_duty_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art17_prohibition_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.GeneralAndGovernance.art18_safety_coop_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art19_staffing_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art20_police_standard_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art21_training_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art22_duty_authority_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art23_violation_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art24_inspection_and_comp_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art25_protection_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art26_right_protection_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art27_health_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art28_prisoner_duty_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art29_rights_notice_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art30_legal_aid_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art35_dossier_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art38_no_child_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art41_forwarding_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art42_error_referral_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art42_start_day_disagree_domain_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art42_start_day_disagreeOn"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PoliceAndRights.art43_non_retaliation_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art44_outside_execution_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art45_approval_procedure_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art46_review_and_service_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art46_start_day_disagree_domain_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art46_start_day_disagreeOn"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art47_transfer_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art48_termination_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art58_pre_release_education_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art59_release_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art60_resettlement_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art61_social_support_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.TemporaryExecutionAndRelease.art62_non_discrimination_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole.art49_commutation_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole.art50_review_procedure_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole.art51_commutation_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole.art52_death_reprieve_commutation_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole.art53_parole_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole.art54_parole_execution_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole.art55_reasoned_ruling_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole.art56_correction_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.CommutationAndParole.art57_timely_impartial_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art63_segregation_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art64_special_management_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art65_implements_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art66_weapons_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art67_limit_and_record_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art68_correspondence_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art69_visit_and_call_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art70_lawyer_visit_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art71_visit_violation_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art72_facilities_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art73_living_standard_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art74_bedding_supply_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art75_parcel_money_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art76_customs_care_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art77_dormitory_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art78_outdoor_activity_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art79_basic_medical_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art80_social_insurance_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art81_prisoner_death_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art82_assessment_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art83_reward_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art84_penalty_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art87_case_transfer_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art88_intentional_crime_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art89_prison_investigation_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art90_escape_pursuit_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.PrisonAdministration.art91_external_assist_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art92_education_goal_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art93_reform_plan_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "94",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art94_behavior_ed_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art95_ideological_ed_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art96_mental_health_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art97_cultural_ed_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art98_vocational_training_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art99_ed_facilities_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art100_social_coop_ed_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art101_legal_publicity_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art102_labor_assignment_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "103",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art103_labor_hours_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art104_remuneration_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "105",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art105_work_injury_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "106",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art106_juvenile_facility_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art107_retention_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "108",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art108_juvenile_rights_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "109",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art109_juvenile_police_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art110_juvenile_policy_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art112_juvenile_psych_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art113_juvenile_ed_transition_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "114",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art114_juvenile_linkage_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art115_record_sealing_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art116_fallback_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "117",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art117_official_liability_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art118_third_party_liability_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "119",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art119_foreign_prisoner_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art120_inclusive_bound_iff"
+  },
+  {
+    "law_id": "cn_04_022",
+    "article": "121",
+    "module": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PrisonLaw.EducationJuvenileAndLiability.art121_commencement_iff"
+  }
+]

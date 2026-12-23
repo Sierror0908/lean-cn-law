@@ -35,6 +35,7 @@ from parsers import (  # noqa: E402
     parse_single_markdown,
     UNNUMBERED_PARSERS,
 )
+from topic_base import TopicBaseError, read_base_file  # noqa: E402
 
 MANIFEST_REL = pathlib.Path("corpus") / "manifest.json"
 DEFAULT_REPORT_REL = pathlib.Path("reports") / "outdated_references.json"
@@ -81,7 +82,9 @@ def load_manifest(root: pathlib.Path) -> Tuple[List[Dict[str, Any]], List[Dict[s
     if not path.is_file():
         raise ValueError(f"Missing corpus manifest: {MANIFEST_REL.as_posix()}")
     try:
-        data = json.loads(_read_text(path))
+        from corpus_manifest import load_corpus_manifest
+
+        data = load_corpus_manifest(root)
     except json.JSONDecodeError as exc:
         raise ValueError(f"Invalid JSON in {MANIFEST_REL.as_posix()}: {exc}") from exc
     if not isinstance(data, dict):
@@ -379,6 +382,68 @@ def render_report(report: Dict[str, Any]) -> str:
     return json.dumps(report, ensure_ascii=False, indent=2) + "\n"
 
 
+def check_topic_report(
+    root: pathlib.Path = ROOT,
+    *,
+    base: Optional[str] = None,
+    report_rel: pathlib.Path = DEFAULT_REPORT_REL,
+) -> int:
+    """Validate outdated-reference report deterministically in topic isolation.
+
+    Topic PRs adding ``corpus/manifest.d/*.json`` shards do not need to edit the global
+    ``reports/outdated_references.json`` hotspot (post-merge ``sync-status.yml`` refreshes
+    it centrally and verifies strict ``--check``). Always verifies checksum integrity and
+    deterministic report generation across all current corpora (including shards), plus
+    UTF-8/LF JSON validity of the checked-in file; when ``base`` is given, rejects stale
+    partial hand-edits to ``reports/outdated_references.json``.
+    """
+    out_path = root / report_rel
+    if not out_path.is_file():
+        print(f"Missing generated report: {report_rel.as_posix()}", file=sys.stderr)
+        return 1
+    raw = out_path.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf") or b"\r\n" in raw:
+        print(f"Non-UTF-8-LF report file: {report_rel.as_posix()}", file=sys.stderr)
+        return 1
+    try:
+        committed_doc = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print(f"Invalid JSON in {report_rel.as_posix()}: {exc}", file=sys.stderr)
+        return 1
+    if not isinstance(committed_doc, dict) or not isinstance(committed_doc.get("scanned_corpora"), list):
+        print(f"Malformed report structure in {report_rel.as_posix()}", file=sys.stderr)
+        return 1
+
+    report = build_report(root)
+    text = render_report(report)
+    if render_report(build_report(root)) != text:
+        print("Non-deterministic outdated-reference report generation", file=sys.stderr)
+        return 1
+
+    if base is not None:
+        rel = report_rel.as_posix()
+        try:
+            prev = read_base_file(root, base, rel)
+        except TopicBaseError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        if prev is not None:
+            cur = raw.decode("utf-8")
+            prev_norm = prev.replace("\r\n", "\n")
+            if cur != prev_norm and cur != text:
+                print(
+                    f"Restore base {rel} or regenerate the complete report with scripts/scan_outdated_references.py",
+                    file=sys.stderr,
+                )
+                return 1
+
+    print(
+        f"Topic outdated-reference scan check passed in isolation "
+        f"({len(report['candidates'])} candidates across {report['scanned_corpus_count']} current corpora)."
+    )
+    return 0
+
+
 def run(root: pathlib.Path = ROOT, check: bool = False,
         report_rel: pathlib.Path = DEFAULT_REPORT_REL) -> int:
     report = build_report(root)
@@ -414,8 +479,20 @@ def main(argv: Optional[List[str]] = None) -> int:
         action="store_true",
         help="Verify reports/outdated_references.json is up to date without writing.",
     )
+    parser.add_argument(
+        "--check-topic",
+        action="store_true",
+        help="Verify deterministic generation in topic isolation without requiring hotspot edits.",
+    )
+    parser.add_argument(
+        "--base",
+        default=None,
+        help="Base git ref for --check-topic partial-edit detection.",
+    )
     args = parser.parse_args(argv)
     try:
+        if args.check_topic:
+            return check_topic_report(ROOT, base=args.base)
         return run(ROOT, args.check)
     except (ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)

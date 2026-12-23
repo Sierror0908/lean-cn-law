@@ -1,0 +1,524 @@
+[
+  {
+    "law_id": "cn_02_006",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art8_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art8_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art8_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art8_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art8_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art16_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art16_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art16_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art16_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art16_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art17_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art17_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art17_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art17_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art17_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art20_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art20_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art20_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art20_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art20_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art21_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art21_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art21_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art21_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art21_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art23_resignation_duty_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art23_resignation_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art23_resignation_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art23_resignation_violation_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art23_resignation_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art23_resignation_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art23_resignation_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art23_resignation_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art29_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art29_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art29_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art29_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art29_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art30_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art30_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art30_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art30_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art30_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_state_council_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_state_council_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_state_council_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_state_council_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_state_council_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_cmc_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_cmc_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_cmc_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_cmc_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art31_cmc_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art33_duty_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art33_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art33_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art33_violation_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art33_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art33_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art33_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art33_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art41_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art41_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art41_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art41_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art41_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art46_duty_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art46_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art46_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art46_violation_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art46_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art46_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art46_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art46_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_permission_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_permission_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_permission_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_permission_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_permission_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_detention_report_duty_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_detention_report_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_detention_report_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_detention_report_violation_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_detention_report_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_detention_report_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_detention_report_boundaries"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw",
+    "theorem": "CnLaw.Semantics.Constitutional.NPCOrganization.OrganizationLaw.art49_detention_report_unknown_boundaries"
+  }
+]

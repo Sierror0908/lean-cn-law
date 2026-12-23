@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -20,7 +21,7 @@ harm 指继续享有将严重损害国家最高荣誉的声誉。输出为全国
   (sentenced.or other).and harm
 
 @[legal_source] def art18 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_041", "2016-01-01", ⟨18, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_02_041", "2015-12-27", .ordinary 18, "1"⟩
   quotation := "国家勋章和国家荣誉称号获得者因犯罪被依法判处刑罚或者有其他严重违法、违纪等行为，继续享有国家勋章、国家荣誉称号将会严重损害国家最高荣誉的声誉的，由全国人民代表大会常务委员会决定撤销其国家勋章、国家荣誉称号并予以公告。"
 
 @[legal_model] def groundsModel : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
@@ -56,10 +57,12 @@ example : groundsModel.expected .established .negated .negated = .negated ∧
 /-- 对在世获得者，revoked 专指该项荣誉已依本法被撤销的法律状态。 -/
 @[legal_model] def stillEnjoys (revoked : FactStatus) : FactStatus := revoked.not
 
+@[legal_source] def art13 : LawSource.SourceText where
+  provision := ⟨.registered "cn_02_041", "2015-12-27", .ordinary 13, "1"⟩
+  quotation := "国家勋章和国家荣誉称号为其获得者终身享有，但依照本法规定被撤销的除外。"
+
 @[legal_model] def enjoymentModel : LegalModel (FactStatus → FactStatus) :=
-  ⟨{ source := {
-       provision := ⟨.registered "cn_02_041", "2016-01-01", ⟨13, 0⟩, "1"⟩
-       quotation := "国家勋章和国家荣誉称号为其获得者终身享有，但依照本法规定被撤销的除外。" }
+  ⟨{ source := art13
      methods := [.literal, .systematic]
      conclusion := "终身享有以已依法撤销为例外。即使具备第十八条的实体条件，也不能用该判断替代已经撤销的事实。"
      scopeNote := "限在世获得者，不判断决定与公告的效力时点或身后实物保管。"
@@ -79,5 +82,54 @@ theorem grounds_do_not_end_enjoyment :
     groundsModel.expected .established .undetermined .established = .established ∧
     enjoymentModel.expected .negated = .established ∧
     enjoymentModel.expected .established = .negated := by decide
+
+/-! ## 逐条原文—规则机器核验对照 -/
+
+/-- 第十三条终身享有规则与第十八条撤销决定规则。 -/
+@[legal_model, legal_non_action] inductive HonorRule where
+  | lifetimeEnjoymentUnlessRevoked
+  | revocationGrounds
+  | revocationDecisionAndAnnouncement
+  deriving DecidableEq, Repr
+
+@[legal_model] def art13Scope : LegalModel (List HonorRule) :=
+  ⟨enjoymentModel.reading, [.lifetimeEnjoymentUnlessRevoked]⟩
+
+@[legal_model] def art13Mapping : LegalModel.EnumerationMapping art13Scope :=
+  art13Scope.mapSingle "国家勋章和国家荣誉称号为其获得者终身享有，但依照本法规定被撤销的除外"
+
+@[norm_projection] def art13Projection : LegalModel.EnumerationProjection art13Scope :=
+  art13Mapping.statement .right "国家勋章和国家荣誉称号获得者"
+    (decode := art13Mapping.decodeExact
+      "终身享有国家勋章和国家荣誉称号"
+      "国家勋章和国家荣誉称号为其获得者终身享有，但依照本法规定被撤销的除外")
+    (exceptions := ["依照本法规定被撤销的除外"])
+    (proceduralTiming := some "终身")
+
+/-- 第十八条全句：两类行为与声誉要件构成的撤销条件。 -/
+@[legal_model] def art18Scope : LegalModel (List HonorRule) :=
+  ⟨groundsModel.reading, [.revocationGrounds]⟩
+
+@[legal_model] def art18Mapping : LegalModel.EnumerationMapping art18Scope :=
+  art18Scope.mapSingle "国家勋章和国家荣誉称号获得者因犯罪被依法判处刑罚或者有其他严重违法、违纪等行为，继续享有国家勋章、国家荣誉称号将会严重损害国家最高荣誉的声誉的，由全国人民代表大会常务委员会决定撤销其国家勋章、国家荣誉称号并予以公告"
+
+/-- 第十八条后句：全国人大常委会决定撤销并予以公告。 -/
+@[legal_model] def art18DecisionScope : LegalModel (List HonorRule) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_041", "2015-12-27"⟩ (.ordinary 18) "1"
+    "由全国人民代表大会常务委员会决定撤销其国家勋章、国家荣誉称号并予以公告。").literalModel
+    "具备第十八条条件时，由全国人大常委会决定撤销该项荣誉并予以公告。"
+    "对应第十八条后句的决定机关与行为，不推定决定已经作出。"
+    [.revocationDecisionAndAnnouncement]
+    (supporting := [⟨art18, .relatedProvision, "同条前半句的撤销条件。"⟩])
+
+@[legal_model] def art18DecisionMapping : LegalModel.EnumerationMapping art18DecisionScope :=
+  art18DecisionScope.mapSingle "由全国人民代表大会常务委员会决定撤销其国家勋章、国家荣誉称号并予以公告"
+
+@[norm_projection] def art18Projection : LegalModel.EnumerationProjection art18DecisionScope :=
+  art18DecisionMapping.statement .authority "全国人民代表大会常务委员会"
+    (decode := art18DecisionMapping.decodeWrapped "由全国人民代表大会常务委员会")
+    (prerequisites :=
+      ["因犯罪被依法判处刑罚或者有其他严重违法、违纪等行为",
+       "继续享有国家勋章、国家荣誉称号将会严重损害国家最高荣誉的声誉"])
 
 end CnLaw.Semantics.StateHonors

@@ -11,29 +11,179 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+from corpus_manifest import load_corpus_manifest
 from generation.temporal_validity import render_validity_events, exact_commencement_date
-from parsers import parse_single_markdown, extract_refs_for_corpus
+from parsers import (
+    PINNED_SPANS,
+    UNNUMBERED_PARSERS,
+    extract_refs_for_corpus,
+    parse_china_law_dir,
+    parse_single_markdown,
+)
+
+
+def _parse_edition(row):
+    path = ROOT / row["local_file"]
+    corpus_format = row.get("format", "single_md")
+    if corpus_format == "per_article_dir":
+        return parse_china_law_dir(row["id"], path, rel_root=ROOT)
+    if corpus_format in UNNUMBERED_PARSERS:
+        return UNNUMBERED_PARSERS[corpus_format](row["id"], path, row["local_file"])
+    if corpus_format in ("single_md", "enumerated_md"):
+        return parse_single_markdown(
+            row["id"],
+            path,
+            row["local_file"],
+            enumerated=corpus_format == "enumerated_md",
+        )
+    raise ValueError(f"Unsupported corpus format for {row['id']}: {corpus_format}")
+
+
+def _shard_is_present_in_actual(row, actual):
+    cid_lit = json.dumps(row["id"], ensure_ascii=False)
+    if f".corpus {cid_lit}" in actual or f".provision {cid_lit}" in actual:
+        return True
+    edition = row.get("amended_date") or row.get("enacted_date")
+    if edition:
+        identity_lit = json.dumps(row.get("historical_edition_of", row["id"]), ensure_ascii=False)
+        edition_lit = json.dumps(edition, ensure_ascii=False)
+        if f"⟨{identity_lit}, {edition_lit}⟩" in actual:
+            return True
+    return False
 
 
 class TemporalValidityGeneratorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
+        base_manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
+        cls.base_ids = {
+            r["id"] for r in base_manifest["corpora"] + base_manifest.get("historical_editions", [])
+        }
+        manifest = load_corpus_manifest(ROOT)
         cls.editions = manifest["corpora"] + manifest.get("historical_editions", [])
+        registered_authorities = {
+            repeal["authority_id"]
+            for row in cls.editions
+            for repeal in row.get("repealed_paragraphs", [])
+            if repeal.get("authority_evidence")
+        }
         needed = {r["id"] for r in cls.editions if r.get("commencement_provisions")}
-        needed |= {repeal["authority_id"] for row in cls.editions
-                   for repeal in row.get("repealed_paragraphs", []) if repeal.get("authority_evidence")}
+        needed |= registered_authorities
         needed |= {r["id"] for r in cls.editions if r.get("repealed_paragraphs")}
-        cls.parsed = {r["id"]: parse_single_markdown(r["id"], ROOT / r["local_file"], r["local_file"])
-                      for r in cls.editions if r["id"] in needed or r.get("format", "single_md") == "single_md"}
-        cls.refs = [r for r in extract_refs_for_corpus({cid: {a.article_no: a for a in arts} for cid, arts in cls.parsed.items()})
-                    if not r.is_external and r.resolved]
-        cls.digests = {r["id"]: hashlib.sha256((ROOT / r["local_file"]).read_bytes()).hexdigest()
-                       for r in cls.editions if r["id"] in needed}
+        cls.parsed = {
+            r["id"]: _parse_edition(r)
+            for r in cls.editions
+            if r["id"] in needed or r.get("format", "single_md") == "single_md"
+        }
+        cls.refs = [
+            r
+            for r in extract_refs_for_corpus(
+                {cid: {a.article_no: a for a in arts} for cid, arts in cls.parsed.items()}
+            )
+            if not r.is_external and r.resolved
+        ]
+        cls.digests = {
+            r["id"]: (
+                r["sha256"]
+                if r["id"] in PINNED_SPANS
+                else hashlib.sha256((ROOT / r["local_file"]).read_bytes()).hexdigest()
+            )
+            for r in cls.editions
+            if r["id"] in registered_authorities
+        }
+
+    def _assert_generation_reproducible(self, actual, *, editions=None, base_ids=None):
+        editions = self.editions if editions is None else editions
+        base_ids = self.base_ids if base_ids is None else base_ids
+        rendered_unified = render_validity_events(ROOT, editions, self.parsed, self.refs, self.digests)
+        self.assertEqual(
+            rendered_unified,
+            render_validity_events(ROOT, editions, self.parsed, self.refs, self.digests),
+        )
+        if actual == rendered_unified:
+            return
+        synced_editions = [
+            row
+            for row in editions
+            if row["id"] in base_ids or _shard_is_present_in_actual(row, actual)
+        ]
+        if len(synced_editions) < len(editions):
+            rendered_synced = render_validity_events(
+                ROOT, synced_editions, self.parsed, self.refs, self.digests
+            )
+            self.assertEqual(rendered_synced, actual)
+            return
+        self.assertEqual(rendered_unified, actual)
 
     def test_registered_generation_is_reproducible(self):
-        self.assertEqual(render_validity_events(ROOT, self.editions, self.parsed, self.refs, self.digests),
-                         (ROOT / "CnLaw/Generated/ValidityEvents.lean").read_text(encoding="utf-8"))
+        actual = (ROOT / "CnLaw/Generated/ValidityEvents.lean").read_text(encoding="utf-8")
+        self._assert_generation_reproducible(actual)
+
+    def test_reproducibility_supports_synced_and_pending_manifest_shards(self):
+        rendered_unified = render_validity_events(
+            ROOT, self.editions, self.parsed, self.refs, self.digests
+        )
+        # Synced state (e.g. post-merge bot/sync-status): exact match against unified manifest.
+        self._assert_generation_reproducible(rendered_unified)
+
+        # Current corpus/manifest.d pending-sync state (when shards exist outside manifest.json).
+        if len(self.base_ids) < len(self.editions):
+            base_only_editions = [r for r in self.editions if r["id"] in self.base_ids]
+            rendered_base_only = render_validity_events(
+                ROOT, base_only_editions, self.parsed, self.refs, self.digests
+            )
+            self._assert_generation_reproducible(rendered_base_only)
+
+        # Mixed k-synced + m-pending shard state: one shard synced, one pending.
+        simulated_base_ids = set(self.base_ids) - {"annual_leave_regulation", "company_law"}
+        mixed_editions = [r for r in self.editions if r["id"] != "company_law"]
+        rendered_mixed = render_validity_events(
+            ROOT, mixed_editions, self.parsed, self.refs, self.digests
+        )
+        self._assert_generation_reproducible(rendered_mixed, base_ids=simulated_base_ids)
+
+    def test_reproducibility_rejects_tampering_and_missing_base_entry(self):
+        rendered_unified = render_validity_events(
+            ROOT, self.editions, self.parsed, self.refs, self.digests
+        )
+        # Negative control 1: 1-byte mutation in synced state must fail closed.
+        mutated_synced = rendered_unified.replace("本条例自2008年1月1日起施行。", "本条例自2008年1月2日起施行。", 1)
+        self.assertNotEqual(mutated_synced, rendered_unified)
+        with self.assertRaises(AssertionError):
+            self._assert_generation_reproducible(mutated_synced)
+
+        # Negative control 2: 1-byte mutation in pending-shard state must fail closed.
+        simulated_base_ids = set(self.base_ids) - {"company_law"}
+        pending_editions = [r for r in self.editions if r["id"] != "company_law"]
+        rendered_pending = render_validity_events(
+            ROOT, pending_editions, self.parsed, self.refs, self.digests
+        )
+        mutated_pending = rendered_pending.replace("本条例自2008年1月1日起施行。", "本条例自2008年1月2日起施行。", 1)
+        self.assertNotEqual(mutated_pending, rendered_pending)
+        with self.assertRaises(AssertionError):
+            self._assert_generation_reproducible(mutated_pending, base_ids=simulated_base_ids)
+
+        # Negative control 3: deleting a base entry must fail closed (both synced and pending-shard).
+        without_base_editions = [r for r in self.editions if r["id"] != "annual_leave_regulation"]
+        rendered_without_base = render_validity_events(
+            ROOT, without_base_editions, self.parsed, self.refs, self.digests
+        )
+        with self.assertRaises(AssertionError):
+            self._assert_generation_reproducible(rendered_without_base)
+        with self.assertRaises(AssertionError):
+            self._assert_generation_reproducible(
+                rendered_without_base, base_ids=simulated_base_ids
+            )
+
+        # Negative control 4: mutating a synced shard entry must fail closed.
+        simulated_two_shard_base_ids = set(self.base_ids) - {"annual_leave_regulation", "company_law"}
+        mutated_synced_shard = rendered_pending.replace(
+            "本条例自2008年1月1日起施行。", "本条例自2008年1月2日起施行。", 1
+        )
+        with self.assertRaises(AssertionError):
+            self._assert_generation_reproducible(
+                mutated_synced_shard, base_ids=simulated_two_shard_base_ids
+            )
 
     def test_unregistered_exact_commencement_is_found_without_model_quote(self):
         rendered = render_validity_events(ROOT, self.editions, self.parsed, self.refs, self.digests)

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -217,5 +218,146 @@ example :
     inBand (some 100) 4 = .negated ∧ inBand (some 100) 5 = .established ∧
     inBand (some 100) 20 = .established ∧ inBand (some 100) 21 = .negated ∧
     inBand (some 101) 5 = .negated ∧ inBand (some 101) 6 = .established := by decide
+
+
+/-! ## NormVerify 逐条结构化对照投影 -/
+
+/-- 本模块已建模条款的逐条结构化规范分句索引（供 NormVerify 机器对照核验）。 -/
+@[legal_model, legal_non_action] inductive InspectionImportsNormClause where
+  | art11_r0
+  | art12_r0
+  | art12_r1
+  | art13_r0
+  | art21_r0
+  | art32_u0
+  | art32_r0
+  | art32_r1
+  deriving DecidableEq
+
+@[legal_model] def ieimpArt11R0Model : LegalModel (List InspectionImportsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 11 "1"
+    "本法规定必须经商检机构检验的进口商品的收货人或者其代理人，应当向报关地的商检机构报检。").literalModel
+    "第11条第1款规定：本法规定必须经商检机构检验的进口商品的收货人或者其代理人——应当向报关地的商检机构报检。"
+    "仅核对第11条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art11_r0]
+
+@[legal_model] def ieimpArt11R0Mapping : LegalModel.EnumerationMapping ieimpArt11R0Model :=
+  ieimpArt11R0Model.mapSingleExplicit "本法规定必须经商检机构检验的进口商品的收货人或者其代理人，应当向报关地的商检机构报检" [.art11_r0]
+
+@[norm_projection] def ieimpArt11R0Projection : LegalModel.EnumerationProjection ieimpArt11R0Model :=
+  ieimpArt11R0Mapping.statement .duty "本法规定必须经商检机构检验的进口商品的收货人或者其代理人"
+    (decode := ieimpArt11R0Mapping.decodeExact "应当向报关地的商检机构报检"
+      "本法规定必须经商检机构检验的进口商品的收货人或者其代理人，应当向报关地的商检机构报检")
+    (prerequisites := ["进口商品属于本法规定必须经商检机构检验的商品"])
+
+@[legal_model] def ieimpArt12R0Model : LegalModel (List InspectionImportsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 12 "1"
+    "本法规定必须经商检机构检验的进口商品的收货人或者其代理人，应当在商检机构规定的地点和期限内，接受商检机构对进口商品的检验。").literalModel
+    "第12条第1款规定：本法规定必须经商检机构检验的进口商品的收货人或者其代理人——应当在商检机构规定的地点和期限内，接受商检机构对进口商品的检验。"
+    "仅核对第12条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art12_r0]
+
+@[legal_model] def ieimpArt12R0Mapping : LegalModel.EnumerationMapping ieimpArt12R0Model :=
+  ieimpArt12R0Model.mapSingleExplicit "本法规定必须经商检机构检验的进口商品的收货人或者其代理人，应当在商检机构规定的地点和期限内，接受商检机构对进口商品的检验" [.art12_r0]
+
+@[norm_projection] def ieimpArt12R0Projection : LegalModel.EnumerationProjection ieimpArt12R0Model :=
+  ieimpArt12R0Mapping.statement .duty "本法规定必须经商检机构检验的进口商品的收货人或者其代理人"
+    (decode := ieimpArt12R0Mapping.decodeExact "应当在商检机构规定的地点和期限内，接受商检机构对进口商品的检验"
+      "本法规定必须经商检机构检验的进口商品的收货人或者其代理人，应当在商检机构规定的地点和期限内，接受商检机构对进口商品的检验")
+    (prerequisites := ["进口商品属于本法规定必须经商检机构检验的商品"])
+    (proceduralTiming := some "商检机构规定的期限内")
+
+@[legal_model] def ieimpArt12R1Model : LegalModel (List InspectionImportsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 12 "1"
+    "商检机构应当在国家商检部门统一规定的期限内检验完毕，并出具检验证单。").literalModel
+    "第12条第1款规定：商检机构——应当在国家商检部门统一规定的期限内检验完毕，并出具检验证单。"
+    "仅核对第12条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art12_r1]
+
+@[legal_model] def ieimpArt12R1Mapping : LegalModel.EnumerationMapping ieimpArt12R1Model :=
+  ieimpArt12R1Model.mapSingleExplicit "商检机构应当在国家商检部门统一规定的期限内检验完毕，并出具检验证单" [.art12_r1]
+
+@[norm_projection] def ieimpArt12R1Projection : LegalModel.EnumerationProjection ieimpArt12R1Model :=
+  ieimpArt12R1Mapping.statement .duty "商检机构"
+    (decode := ieimpArt12R1Mapping.decodeExact "应当在国家商检部门统一规定的期限内检验完毕，并出具检验证单"
+      "商检机构应当在国家商检部门统一规定的期限内检验完毕，并出具检验证单")
+    (proceduralTiming := some "国家商检部门统一规定的期限内")
+
+@[legal_model] def ieimpArt13R0Model : LegalModel (List InspectionImportsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 13 "1"
+    "本法规定必须经商检机构检验的进口商品以外的进口商品的收货人，发现进口商品质量不合格或者残损短缺，需要由商检机构出证索赔的，应当向商检机构申请检验出证。").literalModel
+    "第13条第1款规定：进口商品的收货人——向商检机构申请检验出证。"
+    "仅核对第13条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art13_r0]
+
+@[legal_model] def ieimpArt13R0Mapping : LegalModel.EnumerationMapping ieimpArt13R0Model :=
+  ieimpArt13R0Model.mapSingleExplicit "本法规定必须经商检机构检验的进口商品以外的进口商品的收货人，发现进口商品质量不合格或者残损短缺，需要由商检机构出证索赔的，应当向商检机构申请检验出证"
+  [.art13_r0]
+
+@[norm_projection] def ieimpArt13R0Projection : LegalModel.EnumerationProjection ieimpArt13R0Model :=
+  ieimpArt13R0Mapping.statement .duty "进口商品的收货人"
+    (decode := ieimpArt13R0Mapping.decodeExact "向商检机构申请检验出证"
+      "本法规定必须经商检机构检验的进口商品以外的进口商品的收货人，发现进口商品质量不合格或者残损短缺，需要由商检机构出证索赔的，应当向商检机构申请检验出证")
+    (prerequisites := ["发现进口商品质量不合格或者残损短缺", "需要由商检机构出证索赔", "商品属于本法规定必须经商检机构检验的进口商品以外的进口商品"])
+
+@[legal_model] def ieimpArt21R0Model : LegalModel (List InspectionImportsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 21 "1"
+    "为进出口货物的收发货人办理报检手续的代理人办理报检手续时应当向商检机构提交授权委托书。").literalModel
+    "第21条第1款规定：为进出口货物的收发货人办理报检手续的代理人——向商检机构提交授权委托书。"
+    "仅核对第21条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art21_r0]
+
+@[legal_model] def ieimpArt21R0Mapping : LegalModel.EnumerationMapping ieimpArt21R0Model :=
+  ieimpArt21R0Model.mapSingleExplicit "为进出口货物的收发货人办理报检手续的代理人办理报检手续时应当向商检机构提交授权委托书" [.art21_r0]
+
+@[norm_projection] def ieimpArt21R0Projection : LegalModel.EnumerationProjection ieimpArt21R0Model :=
+  ieimpArt21R0Mapping.statement .duty "为进出口货物的收发货人办理报检手续的代理人"
+    (decode := ieimpArt21R0Mapping.decodeExact "向商检机构提交授权委托书"
+      "为进出口货物的收发货人办理报检手续的代理人办理报检手续时应当向商检机构提交授权委托书")
+    (prerequisites := ["办理报检手续时"])
+
+@[legal_model] def ieimpArt32U0Model : LegalModel (List InspectionImportsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 32 "1"
+    "违反本法规定，将必须经商检机构检验的进口商品未报经检验而擅自销售或者使用的，或者将必须经商检机构检验的出口商品未报经检验合格而擅自出口的，").literalModel
+    "第32条第1款（项）原文规范内容：违反本法规定，将必须经商检机构检验的进口商品未报经检验而擅自销售或者使用的，或者将必须经商检机构检验的出口商品未报经检验合格而擅自出口的。"
+    "补齐第32条第1款（项）未被上游抽取引文覆盖的原文文字映射；如实保留上游抽取边界。"
+    [.art32_u0]
+
+@[legal_model] def ieimpArt32U0Mapping : LegalModel.EnumerationMapping ieimpArt32U0Model :=
+  ieimpArt32U0Model.mapSingleExplicit "违反本法规定，将必须经商检机构检验的进口商品未报经检验而擅自销售或者使用的，或者将必须经商检机构检验的出口商品未报经检验合格而擅自出口的"
+  [.art32_u0]
+
+@[legal_model] def ieimpArt32R0Model : LegalModel (List InspectionImportsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 32 "1"
+    "由商检机构没收违法所得，并处货值金额百分之五以上百分之二十以下的罚款").literalModel
+    "第32条第1款规定：商检机构——没收违法所得，并处货值金额百分之五以上百分之二十以下的罚款。"
+    "仅核对第32条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art32_r0]
+
+@[legal_model] def ieimpArt32R0Mapping : LegalModel.EnumerationMapping ieimpArt32R0Model :=
+  ieimpArt32R0Model.mapSingleExplicit "由商检机构没收违法所得，并处货值金额百分之五以上百分之二十以下的罚款" [.art32_r0]
+
+@[norm_projection] def ieimpArt32R0Projection : LegalModel.EnumerationProjection ieimpArt32R0Model :=
+  ieimpArt32R0Mapping.statement .penalty "商检机构"
+    (decode := ieimpArt32R0Mapping.decodeExact "没收违法所得，并处货值金额百分之五以上百分之二十以下的罚款"
+      "由商检机构没收违法所得，并处货值金额百分之五以上百分之二十以下的罚款")
+    (prerequisites := ["将必须经商检机构检验的进口商品未报经检验而擅自销售或者使用，或者将必须经商检机构检验的出口商品未报经检验合格而擅自出口"])
+    (quantityConstraint := some "货值金额百分之五以上百分之二十以下")
+
+@[legal_model] def ieimpArt32R1Model : LegalModel (List InspectionImportsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 32 "1"
+    "构成犯罪的，依法追究刑事责任。").literalModel
+    "第32条第1款规定：构成犯罪的——依法追究刑事责任。"
+    "仅核对第32条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art32_r1]
+
+@[legal_model] def ieimpArt32R1Mapping : LegalModel.EnumerationMapping ieimpArt32R1Model :=
+  ieimpArt32R1Model.mapSingleExplicit "构成犯罪的，依法追究刑事责任" [.art32_r1]
+
+@[norm_projection] def ieimpArt32R1Projection : LegalModel.EnumerationProjection ieimpArt32R1Model :=
+  ieimpArt32R1Mapping.statement .penalty "构成犯罪的"
+    (decode := ieimpArt32R1Mapping.decodeExact "依法追究刑事责任"
+      "构成犯罪的，依法追究刑事责任")
+    (prerequisites := ["构成犯罪"])
 
 end CnLaw.Semantics.Economic.ImportExportInspection.Imports

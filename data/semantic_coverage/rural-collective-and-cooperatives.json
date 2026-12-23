@@ -1,0 +1,680 @@
+[
+  {
+    "law_id": "cn_03_024",
+    "article": "1",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.legislativePurposeCompliance_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.qualifiesAsCollectiveOrg_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "3",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.governanceRolePositioning_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.adheresToAllPrinciples_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "5",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.collectiveFunctions_complete"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.art6_bankruptcy_always_excluded"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.art6_invested_liability_bounded"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.operationalConductCompliant_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.art8_listed_pretext_violates"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.art9_award_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.art10_registration_competence_unique"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.art13_art15_core_member_rights_exclusive"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.art14_duty_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.art21_name_and_domicile_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveFoundationAndMembers.art25_deregistration_required_for_termination"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity.art33_minutes_required_when_held"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity.art34_barred_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity.art34_seniorManager_omission_gap"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity.art35_fiduciary_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art37_regime_distinctions"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art38_household_contract_land_excluded"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art39_paid_transfer_requires_lawful_procedure"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art41_all_pathways_listed"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art42_allocation_exact_conservation"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art42_unquantified_zero_denominator_gap"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art43_systems_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art44_personal_account_always_violates"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art45_disclosure_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "46",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art46_ten_day_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art47_audit_office_requires_fiscal_funds"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art48_supervision_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art49_priority_project_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art50_art51_tax_and_cost_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art51_cost_accounting_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art52_all_financial_providers_covered"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art53_land_support_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art54_talent_support_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art55_infra_support_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art56p1_arbitration_and_litigation_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art56p2_vs_art8p3_scope_asymmetry"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity.art58_guarantee_unconditionally_invalid"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveGovernanceIntegrity.art58p2_vs_art57p1_bonaFide_divergence"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art59_standing_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art60_small_org_deadlock"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art60_supervisor_defendant_self_petition_gap"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art62_superior_order_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art63_remedies_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art64_reference_application_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art65_transitional_boundaries"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art66_reform_member_exempt_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art67_effective_date_boundary"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "1",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art1_purpose_requires_nonempty_service"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art1_to_3_definition_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "3",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art3_business_categories_complete"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art4_principles_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "5",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art5_property_sources_complete"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art6_member_liability_bounded"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art7_infringement_negates_protection"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art8_ultra_vires_prohibited"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art9_federation_requires_registration_and_voluntariness"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art10_award_eligibility_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art10_art11_coordination_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art13_dual_setoff_prohibited"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art14_charter_unanimity_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art15_charter_complete_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art16_twenty_day_and_zero_fee_boundaries"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art16_agency_name_reform_divergence"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art17_annual_report_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFoundationAndRegistration.art18_investment_liability_bounded"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art19_public_affairs_unit_always_barred"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art19_limitedCapacity_citizen_divergence"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art21_member_rights_complete"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art23_member_duties_complete"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art24_admission_blocks_unit_cap_breach"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art29_assembly_powers_complete"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art32_floor_overrides_ten_percent_band"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art33_supervisor_incompatibility_barred"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art34_minutes_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art33_art35_chair_may_be_manager_not_supervisor"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art37_incumbent_supervisor_compete_asymmetry"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art38_disqualifies_all_five_roles"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art39_finance_system_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art40_fifteen_day_boundary"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art41_art44_separate_accounting_enables_zero_member_trade_surplus"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art42_reserve_over_surplus_rejected"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art43_account_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art45_internal_audit_requires_report"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art48_merger_exempt_and_fifteen_day_boundary"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art49_duties_complete"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art50_deadlines_waiver_and_moratorium"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art52_insolvency_mandates_bankruptcy"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art53_fiscal_subsidy_excluded_from_member_distribution"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art54_liquidator_liability_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art55_waterfall_conserves_estate"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFinanceAndLiquidation.art55_farmer_trade_claims_strict_priority"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art57_federation_license_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art58_federation_cap_strictly_below_art6_when_reserve_positive"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art59_representative_assembly_strictly_barred"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art61_federation_surplus_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art62_exact_calendar_six_months_boundary"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art62_optional_board_recipient_gap"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art63_chapter7_fallback_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art64_project_entrustment_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art65_priority_regions_complete"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art66_finance_channels_complete"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art67_tax_preference_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art68_electricity_and_land_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art69_interference_liability_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art70_fine_cap_and_escalation_boundaries"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art71_exact_two_calendar_years_leap_boundaries"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art72_false_report_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art73_state_farm_worker_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeFederationAndLiability.art74_effective_date_boundary"
+  }
+]

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -181,5 +182,265 @@ theorem cancellation_alone (a b : FactStatus) :
 theorem seal_evidence (s : FactStatus) :
     finalSteps.expected .established s .established = s := by
   cases s <;> rfl
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第56、57、58、59、60条） -/
+
+/-- 第56条民办学校法定终止义务（含上游抽取省略三项子目引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art56CloseDuty where
+  | terminateUponStatutoryGrounds
+  deriving DecidableEq, Repr
+
+@[legal_model] def art56Scope : LegalModel (List Art56CloseDuty) :=
+  ⟨mustClose.reading, [.terminateUponStatutoryGrounds]⟩
+
+@[legal_model] def art56Mapping : LegalModel.EnumerationMapping art56Scope :=
+  art56Scope.mapSingle "民办学校有下列情形之一的，应当终止"
+
+@[norm_projection] def art56Projection : LegalModel.EnumerationProjection art56Scope :=
+  art56Mapping.statement .duty "民办学校"
+    (decode := art56Mapping.decodeWrapped "民办学校有下列情形之一的，")
+    (prerequisites :=
+      ["根据学校章程规定要求终止，并经审批机关批准的",
+       "被吊销办学许可证的",
+       "因资不抵债无法继续办学的"])
+
+/-- 第56条三项法定终止事由词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art56GroundItem where
+  | charterApprovedTermination
+  | permitRevoked
+  | insolventUnableToContinue
+  deriving DecidableEq, Repr
+
+@[legal_model] def art56ItemsScope : LegalModel (List Art56GroundItem) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 56) "1"
+    "民办学校有下列情形之一的，应当终止：\n（一）根据学校章程规定要求终止，并经审批机关批准的；\n（二）被吊销办学许可证的；\n（三）因资不抵债无法继续办学的。").literalModel
+    "明列第56条三项法定终止事由。"
+    "与统领句投影共同覆盖第56条全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.charterApprovedTermination, .permitRevoked, .insolventUnableToContinue]
+
+@[legal_model] def art56ItemsMapping : LegalModel.EnumerationMapping art56ItemsScope :=
+  art56ItemsScope.mapAtoms
+    [("根据学校章程规定要求终止，并经审批机关批准的", .charterApprovedTermination),
+     ("被吊销办学许可证的", .permitRevoked),
+     ("因资不抵债无法继续办学的", .insolventUnableToContinue)]
+
+/-- 第57条前句：民办学校终止时妥善安置在校学生义务。 -/
+@[legal_model, legal_non_action] inductive Art57PlaceDuty where
+  | properlyPlaceStudents
+  deriving DecidableEq, Repr
+
+@[legal_model] def art57PlaceScope : LegalModel (List Art57PlaceDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 57) "1"
+    "民办学校终止时，应当妥善安置在校学生。").literalModel
+    "民办学校终止时应当妥善安置在校学生。"
+    "对应第57条第1句。"
+    [.properlyPlaceStudents]
+
+@[legal_model] def art57PlaceMapping : LegalModel.EnumerationMapping art57PlaceScope :=
+  art57PlaceScope.mapSingle "民办学校终止时，应当妥善安置在校学生"
+
+@[norm_projection] def art57PlaceProjection : LegalModel.EnumerationProjection art57PlaceScope :=
+  art57PlaceMapping.statement .duty "民办学校"
+    (decode := art57PlaceMapping.decodeWrapped "民办学校终止时，应当")
+    (prerequisites := ["民办学校终止时"])
+
+/-- 第57条后句：义务教育民办学校终止时审批机关协助继续就学义务。 -/
+@[legal_model, legal_non_action] inductive Art57AssistDuty where
+  | assistStudentsContinueSchooling
+  deriving DecidableEq, Repr
+
+@[legal_model] def art57AssistScope : LegalModel (List Art57AssistDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 57) "1"
+    "实施义务教育的民办学校终止时，审批机关应当协助学校安排学生继续就学。").literalModel
+    "实施义务教育的民办学校终止时，审批机关应当协助学校安排学生继续就学。"
+    "对应第57条第2句。"
+    [.assistStudentsContinueSchooling]
+
+@[legal_model] def art57AssistMapping : LegalModel.EnumerationMapping art57AssistScope :=
+  art57AssistScope.mapSingle "实施义务教育的民办学校终止时，审批机关应当协助学校安排学生继续就学"
+
+@[norm_projection] def art57AssistProjection : LegalModel.EnumerationProjection art57AssistScope :=
+  art57AssistMapping.statement .duty "审批机关"
+    (decode := art57AssistMapping.decodeWrapped "实施义务教育的民办学校终止时，审批机关应当")
+    (prerequisites := ["实施义务教育的民办学校终止时"])
+
+/-- 第58条第1款终止时依法财务清算义务。 -/
+@[legal_model, legal_non_action] inductive Art58p1LiquidateDuty where
+  | conductFinancialLiquidation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art58p1Scope : LegalModel (List Art58p1LiquidateDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 58) "1"
+    "民办学校终止时，应当依法进行财务清算。").literalModel
+    "民办学校终止时应当依法进行财务清算。"
+    "对应第58条第1款。"
+    [.conductFinancialLiquidation]
+
+@[legal_model] def art58p1Mapping : LegalModel.EnumerationMapping art58p1Scope :=
+  art58p1Scope.mapSingle "民办学校终止时，应当依法进行财务清算"
+
+@[norm_projection] def art58p1Projection : LegalModel.EnumerationProjection art58p1Scope :=
+  art58p1Mapping.statement .duty "民办学校"
+    (decode := art58p1Mapping.decodeWrapped "民办学校终止时，应当")
+    (prerequisites := ["民办学校终止时"])
+
+/-- 第58条第2款第1分句：民办学校自己要求终止的由民办学校组织清算。 -/
+@[legal_model, legal_non_action] inductive Art58p2SchoolLiq where
+  | schoolOrganizesLiquidation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art58p2SchoolScope : LegalModel (List Art58p2SchoolLiq) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 58) "2"
+    "民办学校自己要求终止的，由民办学校组织清算；").literalModel
+    "民办学校自己要求终止的，由民办学校组织清算。"
+    "对应第58条第2款第1分句。"
+    [.schoolOrganizesLiquidation]
+
+@[legal_model] def art58p2SchoolMapping : LegalModel.EnumerationMapping art58p2SchoolScope :=
+  art58p2SchoolScope.mapSingle "民办学校自己要求终止的，由民办学校组织清算"
+
+@[norm_projection] def art58p2SchoolProjection :
+    LegalModel.EnumerationProjection art58p2SchoolScope :=
+  art58p2SchoolMapping.statement .procedure "民办学校"
+    (decode := art58p2SchoolMapping.decodeWrapped "民办学校自己要求终止的，由民办学校")
+    (prerequisites := ["民办学校自己要求终止的"])
+
+/-- 第58条第2款第2分句：被审批机关依法撤销的由审批机关组织清算。 -/
+@[legal_model, legal_non_action] inductive Art58p2AuthorityLiq where
+  | authorityOrganizesLiquidation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art58p2AuthorityScope : LegalModel (List Art58p2AuthorityLiq) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 58) "2"
+    "被审批机关依法撤销的，由审批机关组织清算；").literalModel
+    "被审批机关依法撤销的，由审批机关组织清算。"
+    "对应第58条第2款第2分句。"
+    [.authorityOrganizesLiquidation]
+
+@[legal_model] def art58p2AuthorityMapping : LegalModel.EnumerationMapping art58p2AuthorityScope :=
+  art58p2AuthorityScope.mapSingle "被审批机关依法撤销的，由审批机关组织清算"
+
+@[norm_projection] def art58p2AuthorityProjection :
+    LegalModel.EnumerationProjection art58p2AuthorityScope :=
+  art58p2AuthorityMapping.statement .procedure "审批机关"
+    (decode := art58p2AuthorityMapping.decodeWrapped "被审批机关依法撤销的，由审批机关")
+    (prerequisites := ["被审批机关依法撤销的"])
+
+/-- 第58条第2款第3分句：因资不抵债无法继续办学而被终止的由人民法院组织清算。 -/
+@[legal_model, legal_non_action] inductive Art58p2CourtLiq where
+  | courtOrganizesLiquidation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art58p2CourtScope : LegalModel (List Art58p2CourtLiq) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 58) "2"
+    "因资不抵债无法继续办学而被终止的，由人民法院组织清算。").literalModel
+    "因资不抵债无法继续办学而被终止的，由人民法院组织清算。"
+    "对应第58条第2款第3分句。"
+    [.courtOrganizesLiquidation]
+
+@[legal_model] def art58p2CourtMapping : LegalModel.EnumerationMapping art58p2CourtScope :=
+  art58p2CourtScope.mapSingle "因资不抵债无法继续办学而被终止的，由人民法院组织清算"
+
+@[norm_projection] def art58p2CourtProjection :
+    LegalModel.EnumerationProjection art58p2CourtScope :=
+  art58p2CourtMapping.statement .procedure "人民法院"
+    (decode := art58p2CourtMapping.decodeWrapped "因资不抵债无法继续办学而被终止的，由人民法院")
+    (prerequisites := ["因资不抵债无法继续办学而被终止的"])
+
+/-- 第59条第1款民办学校财产法定清偿顺序（含上游抽取省略三项子目引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art59p1PriorityProc where
+  | statutoryRepaymentOrder
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p1Scope : LegalModel (List Art59p1PriorityProc) :=
+  ⟨distribution.reading, [.statutoryRepaymentOrder]⟩
+
+@[legal_model] def art59p1Mapping : LegalModel.EnumerationMapping art59p1Scope :=
+  art59p1Scope.mapSingle "对民办学校的财产按照下列顺序清偿"
+
+@[norm_projection] def art59p1Projection : LegalModel.EnumerationProjection art59p1Scope :=
+  art59p1Mapping.statement .procedure "民办学校清算组"
+    (decode := art59p1Mapping.decodeExact
+      "按照下列顺序清偿：应退受教育者学费、杂费和其他费用；应发教职工的工资及应缴纳的社会保险费用；偿还其他债务"
+      "对民办学校的财产按照下列顺序清偿")
+    (prerequisites := ["对民办学校的财产进行清偿"])
+
+/-- 第59条第1款三项法定清偿顺位词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art59p1OrderItem where
+  | studentRefunds
+  | staffWagesAndSocialInsurance
+  | otherDebts
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p1ItemsScope : LegalModel (List Art59p1OrderItem) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 59) "1"
+    "对民办学校的财产按照下列顺序清偿：\n（一）应退受教育者学费、杂费和其他费用；\n（二）应发教职工的工资及应缴纳的社会保险费用；\n（三）偿还其他债务。").literalModel
+    "明列第59条第1款三档法定清偿顺位。"
+    "与统领句投影共同覆盖第59条第1款全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.studentRefunds, .staffWagesAndSocialInsurance, .otherDebts]
+
+@[legal_model] def art59p1ItemsMapping : LegalModel.EnumerationMapping art59p1ItemsScope :=
+  art59p1ItemsScope.mapAtoms
+    [("应退受教育者学费、杂费和其他费用", .studentRefunds),
+     ("应发教职工的工资及应缴纳的社会保险费用", .staffWagesAndSocialInsurance),
+     ("偿还其他债务", .otherDebts)]
+
+/-- 第59条第2款前段：非营利性民办学校剩余财产继续用于其他非营利性学校办学。 -/
+@[legal_model, legal_non_action] inductive Art59p2NonProfitSurplus where
+  | continueForNonProfitEducation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p2NonProfitScope : LegalModel (List Art59p2NonProfitSurplus) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 59) "2"
+    "非营利性民办学校清偿上述债务后的剩余财产继续用于其他非营利性学校办学；").literalModel
+    "非营利性民办学校清偿债务后的剩余财产继续用于其他非营利性学校办学。"
+    "对应第59条第2款前段。"
+    [.continueForNonProfitEducation]
+
+@[legal_model] def art59p2NonProfitMapping : LegalModel.EnumerationMapping art59p2NonProfitScope :=
+  art59p2NonProfitScope.mapSingle "非营利性民办学校清偿上述债务后的剩余财产继续用于其他非营利性学校办学"
+
+@[norm_projection] def art59p2NonProfitProjection :
+    LegalModel.EnumerationProjection art59p2NonProfitScope :=
+  art59p2NonProfitMapping.statement .procedure "非营利性民办学校"
+    (decode := art59p2NonProfitMapping.decodeWrapped "非营利性民办学校")
+    (prerequisites := ["非营利性民办学校清偿上述债务后的剩余财产"])
+
+/-- 第59条第2款后段：营利性民办学校剩余财产依照公司法有关规定处理。 -/
+@[legal_model, legal_non_action] inductive Art59p2ForProfitSurplus where
+  | handlePerCompanyLaw
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p2ForProfitScope : LegalModel (List Art59p2ForProfitSurplus) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 59) "2"
+    "营利性民办学校清偿上述债务后的剩余财产，依照公司法的有关规定处理。").literalModel
+    "营利性民办学校清偿债务后的剩余财产依照公司法有关规定处理。"
+    "对应第59条第2款后段。"
+    [.handlePerCompanyLaw]
+
+@[legal_model] def art59p2ForProfitMapping : LegalModel.EnumerationMapping art59p2ForProfitScope :=
+  art59p2ForProfitScope.mapSingle "营利性民办学校清偿上述债务后的剩余财产，依照公司法的有关规定处理"
+
+@[norm_projection] def art59p2ForProfitProjection :
+    LegalModel.EnumerationProjection art59p2ForProfitScope :=
+  art59p2ForProfitMapping.statement .procedure "营利性民办学校"
+    (decode := art59p2ForProfitMapping.decodeWrapped "营利性民办学校")
+    (prerequisites := ["营利性民办学校清偿上述债务后的剩余财产"])
+
+/-- 第60条终止民办学校收回许可证、销毁印章并注销登记义务。 -/
+@[legal_model, legal_non_action] inductive Art60FinalizeDuty where
+  | reclaimPermitDestroySealsAndCancel
+  deriving DecidableEq, Repr
+
+@[legal_model] def art60Scope : LegalModel (List Art60FinalizeDuty) :=
+  ⟨finalSteps.reading, [.reclaimPermitDestroySealsAndCancel]⟩
+
+@[legal_model] def art60Mapping : LegalModel.EnumerationMapping art60Scope :=
+  art60Scope.mapSingle "终止的民办学校，由审批机关收回办学许可证和销毁印章，并注销登记"
+
+@[norm_projection] def art60Projection : LegalModel.EnumerationProjection art60Scope :=
+  art60Mapping.statement .duty "审批机关"
+    (decode := art60Mapping.decodeWrapped "终止的民办学校，由审批机关")
+    (prerequisites := ["民办学校终止"])
 
 end CnLaw.Semantics.PrivateEducation.SchoolClosure

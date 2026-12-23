@@ -1,0 +1,16 @@
+[
+  {
+    "file": "cn_06_002.md",
+    "format": "single_md",
+    "parser": "unnumbered_decision",
+    "law_id": "cn_06_002",
+    "title_zh": "全国人民代表大会常务委员会关于批准《国务院关于职工探亲待遇的规定》的决议",
+    "edition": "1981-03-06",
+    "effective": "1981-03-06",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "决定/1981/第五届全国人民代表大会常务委员会关于批准《国务院关于职工探亲待遇的规定》的决议.md",
+    "body_sha256": "c98d84bc1be6f75c66956ddfba1c86647ecc9215fe1f7a36d3e611b2b4fbf2b8",
+    "statute_sha256": "da63d5547faf3d91de45b54d6da27603b7395aea5583ecd48f27f8ce95f0fbe4"
+  }
+]

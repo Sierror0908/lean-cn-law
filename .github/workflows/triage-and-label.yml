@@ -7,13 +7,12 @@ name: Triage & Auto-Label Issues and PRs
 # - Reads untrusted event payloads exclusively from $GITHUB_EVENT_PATH in Python
 #   (never interpolated into shell commands).
 # - Non-destructive: only adds missing labels and never overwrites manual human edits.
+# PR events are handled by pr-governance.yml; this workflow keeps Issues, the
+# scheduled label reconciliation and the maintenance jobs.
 
 on:
   issues:
     types: [opened, edited]
-  workflow_run:
-    workflows: ["Verify Lean 4 Formalization & Corpus Sync"]
-    types: [requested]
   schedule:
     # Reconcile missing labels even for conflicting PRs that cannot start CI.
     - cron: "17,47 * * * *"
@@ -36,12 +35,16 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: triage-and-label-${{ github.event.issue.number || github.event.workflow_run.id || github.event.inputs.item_number || github.run_id }}
+  # Keep the active label writer. Scheduled reconciliation, manual runs and
+  # each issue stay independent.
+  group: >-
+    triage-and-label-${{
+      github.event.issue.number ||
+      format('run-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
   triage:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout trusted main (never fork PR code)
@@ -50,6 +53,11 @@ jobs:
           ref: main
           fetch-depth: 1
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/repo_rsi_digest.py
+            /scripts/verification/*transition.json
+            /reports/national_300_skeleton_index.json
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -78,6 +86,35 @@ jobs:
               --event-name "$GITHUB_EVENT_NAME" \
               --repo "$GITHUB_REPOSITORY"
           fi
+
+  nudge-stale-drafts:
+    if: github.event_name == 'schedule' && github.repository == 'lean-cn-law/lean-cn-law'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    concurrency:
+      group: nudge-stale-drafts
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted main (never fork PR code)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Nudge stale or CI-green Draft PRs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/nudge_stale_drafts.py --repo "$GITHUB_REPOSITORY" --apply
 
   archive-done:
     if: github.event_name == 'schedule' && github.repository == 'lean-cn-law/lean-cn-law'

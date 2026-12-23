@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "30",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime",
+    "theorem": "CnLaw.Semantics.CriminalUnitCrime.unit_subjects_exact"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "30",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime",
+    "theorem": "CnLaw.Semantics.CriminalUnitCrime.art30_unit_liability_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "31",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime",
+    "theorem": "CnLaw.Semantics.CriminalUnitCrime.art31_punishment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "31",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.UnitCrime",
+    "theorem": "CnLaw.Semantics.CriminalUnitCrime.art31_special_displaces_general"
+  }
+]

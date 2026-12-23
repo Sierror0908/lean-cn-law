@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1252",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage.joint_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1252",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage.cause_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1252",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage.unit_recourse_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1253",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage.liability_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1253",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.StructuralDamage.keeper_recourse_iff"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "file": "cn_02_013.md",
+    "format": "single_md",
+    "parser": "unnumbered_decision",
+    "law_id": "cn_02_013",
+    "title_zh": "全国人民代表大会常务委员会关于批准中央军事委员会《关于授予军队离休干部中国人民解放军功勋荣誉章的规定》的决定",
+    "edition": "1988-07-01",
+    "effective": "1988-07-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "决定/1988/全国人民代表大会常务委员会关于批准中央军事委员会《关于授予军队离休干部中国人民解放军功勋荣誉章的规定》的决定.md",
+    "body_sha256": "529ccd51529159cc7389d665074abaaf5f7023ff03ab6b9e7e4512b4cf3f9778",
+    "statute_sha256": "d9c9cf2650eb2040c456e3c2dbe8352de0ba1bcdfa56e1d97605035a75d570e5"
+  }
+]

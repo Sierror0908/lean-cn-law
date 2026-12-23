@@ -1,0 +1,284 @@
+[
+  {
+    "law_id": "cn_05_058",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxpayer_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxpayer_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxpayer_negated_of_recipient_negated"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxableTransfer_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxableTransfer_excluded_negated"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxableTransfer_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.rateProcedure_decided_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.rateProcedure_filingGap_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.rateProcedure_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.differentialRate_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.differentialRate_no_procedure_negated"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.differentialRate_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.councilRelief_mayPrescribe_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.councilRelief_reportingGap_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.councilRelief_uncertain_report"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialRelief_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialRelief_no_decision_negated"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialRelief_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialRelief_established_despite_undetermined_other"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialProcedure_decided_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialProcedure_filingGap_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.clawback_established_amount"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.clawback_neither_negated"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.clawback_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxpayer_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxpayer_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxableTransfer_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.taxableTransfer_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.rateProcedure_decided_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.rateProcedure_decided_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.rateProcedure_filingGap_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.rateProcedure_filingGap_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.differentialRate_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.differentialRate_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.councilRelief_mayPrescribe_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.councilRelief_mayPrescribe_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.councilRelief_reportingGap_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.councilRelief_reportingGap_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialRelief_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialRelief_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialProcedure_decided_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialProcedure_decided_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialProcedure_filingGap_negated_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.provincialProcedure_filingGap_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.clawback_established_pair_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.clawback_negated_pair_iff"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.DeedTaxScopeAndRelief.clawback_undetermined_pair_iff"
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_018",
+    "title_zh": "中华人民共和国台湾同胞投资保护法",
+    "edition": "2019-12-28",
+    "effective": "2020-01-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/台湾同胞投资保护法",
+    "body_sha256": "5c0c0aa2ab6ce1cb38c299d515d7ee4f02ca7de23968b69f5903cbf0dbb5f598",
+    "statute_sha256": "5c0c0aa2ab6ce1cb38c299d515d7ee4f02ca7de23968b69f5903cbf0dbb5f598",
+    "sha256": "057edddf49ac4589ebde9fb6fc75df4aaef26cb2bc539dad3701f2ca197a146a",
+    "files_sha256": {
+      "README.md": "4c3f75b352698f16eb69123762d44c8d6a87c4b184f927259c9001ad07e49482",
+      "第001条.md": "98395605e957c2ef0b92c75d80f5a48fb91a46d6c9f569e3e90df80a162721e8",
+      "第002条.md": "f69e8004ddc6fd20d879f2694c5df415bdbadc479aa19beef5a9f63014a78dc4",
+      "第003条.md": "e884d8d457a1d3c69b1cddf845b15b1bcc470e7d31000c826aee36f04b008e32",
+      "第004条.md": "309ebbd3789a71b8ccfe95a0ea7cb3b300ab66751e2fb756f2032707b979fc2b",
+      "第005条.md": "b0ab339095b9080d8c1697e2b5554e6e20473c97e83689857050b54527856b62",
+      "第006条.md": "6a1e099eb6d0b4d595a238f3ba58e1eadc2389d88689d8a77abf95b8448ea9c9",
+      "第007条.md": "360853bd38929b9a22ee611f9d118abf3afb4a4c74aff6fc5a4c1b051708d568",
+      "第008条.md": "143058d36b563df0829574bb015825c8d6a0a4268baddf268d1859585a0c63fe",
+      "第009条.md": "7857207de18b8c8fda9baae88e9de01d1bbc223dad409e2a2f4e080a1dcf96be",
+      "第010条.md": "0da7b0aeb7612c1b91d9e27042b674bf2a132f8f2b187ccc2f542fee328c1efe",
+      "第011条.md": "f39eb6d41e5565bfbae6efaab1a8de107af4e778899edc501dd1dac7a9c04120",
+      "第012条.md": "02e5a63fab68958b1705f88f038c4dc98db1401659876a8d063c5e4a68341e23",
+      "第013条.md": "0ca0a4002fb06795c4783efab99cd0d85e0834ce9994f6cfc00cb3d4a3fdc39b",
+      "第014条.md": "ef9f7b47bb11d05f7160a62b95044016248b34cd4ae2544aacfca34caa038953"
+    }
+  }
+]

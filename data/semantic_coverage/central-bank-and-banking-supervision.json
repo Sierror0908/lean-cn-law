@@ -1,0 +1,638 @@
+[
+  {
+    "law_id": "cn_05_023",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art1_purpose_all_elements"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art2_mandate_requires_state_council_leadership"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art3_stability_prerequisite_for_goal"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art4_residual_duty_requires_state_council"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art6_report_requires_both_topics"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art7_any_external_interference_prohibited"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art8_capital_state_owned_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art9_coordination_requires_state_council"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art10_single_governor_boundary"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art10_npcsc_cannot_replace_npc_in_session"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art10_governor_requires_president_and_premier"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art11_responsibility_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art12_committee_requires_sc_rules_and_npcsc_filing"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art13_branch_cannot_act_without_authorization"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art14_foundation_moonlighting_prohibited"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art14_concurrent_breach_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art15_secrecy_requires_both"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art16_refusal_prohibited_for_domestic_debt"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art17_unit_conversion_exact"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art19_prohibition_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art19_deliberate_destruction_lacks_direct_ch7_penalty"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art21_damaged_rmb_requires_pboc"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art22_branch_transfer_requires_superior_order"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art23_rediscount_requires_pboc_account"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art23_art52_policy_bank_ordinary_loan_gap"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art24_treasury_requires_statutory_compliance"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art25_agency_requires_all_three"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art25_art23_art29_channel_partition"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art27_payment_rules_require_joint_issuance"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art29_issuance_day_intermediary_divergence"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art31_monitoring_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art35_reporting_and_sharing_bounds"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art36_statistics_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art37_internal_audit_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art38_budget_requires_mof_review_and_supervision"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art39_surplus_conservation"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art39_deficit_covered"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art39_invalid_ratio_fails_closed"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art40_oversight_requires_both_organs"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art41_deadline_always_march31"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art41_leap_year_day_approx_mismatch"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art42_unwitting_transport_no_liability"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art43_unwitting_purchase_divergence"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art43_unwitting_hold_or_use_no_liability"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art44_fine_ceiling_boundary"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art45_purpose_and_ceiling_boundary"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art46_lex_specialis_preempts_residual"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art46_upper_bound_500k_cliff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art46_sub_500k_fivefold_exceeds_cap"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art32_art46_supervision_consistent_with_art30_ban"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art47_litigation_right_iff"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art48_compensation_requires_loss"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.ch4_art29_not_in_art48_or_art49_special_triggers"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art49_coercion_requires_art30_breach"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art50_criminal_and_discipline_split"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art51_misconduct_split"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art52_domestic_required"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCGovernance.art53_amendment_window_divergence"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art2_overseas_jurisdiction_bounds"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.cross_law_overseas_jurisdiction_delta"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art3_objectives_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art4_all_four_principles_required"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art5_interference_prohibited_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art6_info_sharing_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.cross_law_info_sharing_symmetry"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art7_cross_border_requires_national_regulator"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art8_dispatched_office_cannot_exceed_authorization"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art9_qualification_requires_both"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art10_integrity_and_moonlighting_bounds"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.cross_law_moonlighting_foundation_delta"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art11_cross_border_requires_secrecy_arrangement"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art12_all_three_required"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art13_cooperation_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art14_oversight_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art15_rulemaking_requires_national_and_law"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art16_licensing_requires_all_three"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art19_unapproved_conduct_prohibited"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art20_qualification_required_for_directors_and_executives"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art21_single_pillar_breach_fails_compliance"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art23_offsite_requires_all_three"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art24_framework_exact"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art25_consolidated_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art26_reply_exact_boundary"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art27_rating_system_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art28_emergency_trigger_dunhao_divergence"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art28_tier2_requires_head_determination"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art29_disposal_plan_requires_all_four"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art30_statistics_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art31_sro_charter_filing_required"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art32_international_exchange_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art33_reporting_power_iff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art35_interview_requires_director_or_exec"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art36_disclosure_requires_truthful_and_all_categories"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.art43_para1_vs_para2_criminal_gate_asymmetry"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.art44_upper_bound_500k_cliff"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.art44_vs_art45_criminal_fine_text_asymmetry"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.art45_cliff_and_escalation"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.cross_law_500k_penalty_cliff_uniformity"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.art46_immediate_fine_and_escalation"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.art47_cure_safe_harbor_vs_art46_immediate_fine"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.art48_item2_barred_when_institution_crime"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionLiability.art49_unlawful_inspection_no_obstruction_liability"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art50_lex_specialis_bounds"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art51_foreign_lex_specialis_bounds"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg",
+    "theorem": "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionOrg.art52_2006_amendment_window_divergence"
+  }
+]

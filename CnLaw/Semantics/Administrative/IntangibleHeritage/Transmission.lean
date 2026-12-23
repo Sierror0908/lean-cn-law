@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -22,7 +23,7 @@ private theorem denied (a : FactStatus) :
 
 /-- 对已经发生的调查，核对可确证的权益保障违反情形，独立于境外调查审批。 -/
 @[legal_model] def infringement : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-06-01", 16, "1"⟩, "进行非物质文化遗产调查，应当征得调查对象的同意，尊重其风俗习惯，不得损害其合法权益。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-02-25", 16, "1"⟩, "进行非物质文化遗产调查，应当征得调查对象的同意，尊重其风俗习惯，不得损害其合法权益。"⟩
      methods := [.literal]
      conclusion := "未征得同意、不尊重风俗习惯、损害合法权益各自足以认定本条要求未获遵守。"
      scopeNote := "只查调查者对该调查对象的行为，不判断处罚。"
@@ -41,7 +42,7 @@ theorem consent_pending (r h : FactStatus) :
 /-- 已经发现的项目。分别检查县级文化主管部门的抢救措施缺口及传承支持义务。 -/
 @[legal_model] def rescue : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-06-01", 17, "1"⟩, "对通过调查或者其他途径发现的濒临消失的非物质文化遗产项目，县级人民政府文化主管部门应当立即予以记录并收集有关实物，或者采取其他抢救性保存措施；对需要传承的，应当采取有效措施支持传承。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-02-25", 17, "1"⟩, "对通过调查或者其他途径发现的濒临消失的非物质文化遗产项目，县级人民政府文化主管部门应当立即予以记录并收集有关实物，或者采取其他抢救性保存措施；对需要传承的，应当采取有效措施支持传承。"⟩
      methods := [.literal]
      conclusion := "濒危时立即记录并收集有关实物，或采取其他抢救性保存措施。需要传承时另须有效支持。"
      scopeNote := "发现途径不限于调查。第二个结果只问是否应支持，不评价实际支持。"
@@ -66,10 +67,10 @@ theorem alternative_preserves_support (r c n : FactStatus) :
 /-- 对国务院及所查省级文化主管部门，分别返回应组织制定规划、应重点保护。 -/
 @[legal_model] def planning : LegalModel
     (Listings → FactStatus → (FactStatus × FactStatus) × (FactStatus × FactStatus)) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-06-01", 25, "3"⟩, "制定非物质文化遗产代表性项目保护规划，应当对濒临消失的非物质文化遗产代表性项目予以重点保护。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-02-25", 25, "3"⟩, "制定非物质文化遗产代表性项目保护规划，应当对濒临消失的非物质文化遗产代表性项目予以重点保护。"⟩
      methods := [.literal, .systematic]
-     supporting := [⟨⟨⟨.registered "cn_04_056", "2011-06-01", 25, "1"⟩, "国务院文化主管部门应当组织制定保护规划，对国家级非物质文化遗产代表性项目予以保护。"⟩, .relatedProvision, "国家级规划责任。"⟩,
-       ⟨⟨⟨.registered "cn_04_056", "2011-06-01", 25, "2"⟩, "省、自治区、直辖市人民政府文化主管部门应当组织制定保护规划，对本级人民政府批准公布的地方非物质文化遗产代表性项目予以保护。"⟩, .relatedProvision, "本级批准公布的地方项目规划责任。"⟩]
+     supporting := [⟨⟨⟨.registered "cn_04_056", "2011-02-25", 25, "1"⟩, "国务院文化主管部门应当组织制定保护规划，对国家级非物质文化遗产代表性项目予以保护。"⟩, .relatedProvision, "国家级规划责任。"⟩,
+       ⟨⟨⟨.registered "cn_04_056", "2011-02-25", 25, "2"⟩, "省、自治区、直辖市人民政府文化主管部门应当组织制定保护规划，对本级人民政府批准公布的地方非物质文化遗产代表性项目予以保护。"⟩, .relatedProvision, "本级批准公布的地方项目规划责任。"⟩]
      conclusion := "各自的项目范围决定规划责任，濒临消失再触发规划中的重点保护。"
      scopeNote := "仅核两款所列机关各自制定规划时的责任。"
      externalFacts := ["两个层级的项目归属及濒危状态。"] },
@@ -90,7 +91,7 @@ theorem rescue_before_listing (n : FactStatus) :
 /-- 对法定主管部门负责监督的规划，分别核查监督检查缺口、发现实施不力后的处置缺口。 -/
 @[legal_model] def oversight : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-06-01", 27, "1"⟩, "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门应当对非物质文化遗产代表性项目保护规划的实施情况进行监督检查；发现保护规划未能有效实施的，应当及时纠正、处理。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-02-25", 27, "1"⟩, "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门应当对非物质文化遗产代表性项目保护规划的实施情况进行监督检查；发现保护规划未能有效实施的，应当及时纠正、处理。"⟩
      methods := [.literal]
      conclusion := "监督检查不以先发现问题为条件。发现未能有效实施后，及时纠正和处理均须落实。"
      scopeNote := "仅对国务院或省级文化主管部门所涉规划核查，不推定问题只能经检查发现。"
@@ -112,11 +113,11 @@ theorem no_discovery (c h : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def criteria : LegalModel (List Criterion) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-06-01", 29, "2"⟩, "非物质文化遗产代表性项目的代表性传承人应当符合下列条件："⟩
+  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-02-25", 29, "2"⟩, "非物质文化遗产代表性项目的代表性传承人应当符合下列条件："⟩
      methods := [.literal]
-     supporting := [⟨⟨⟨.registered "cn_04_056", "2011-06-01", 29, "2.1"⟩, "（一）熟练掌握其传承的非物质文化遗产；"⟩, .relatedProvision, "掌握程度。"⟩,
-       ⟨⟨⟨.registered "cn_04_056", "2011-06-01", 29, "2.2"⟩, "（二）在特定领域内具有代表性，并在一定区域内具有较大影响；"⟩, .relatedProvision, "领域与区域要求并列。"⟩,
-       ⟨⟨⟨.registered "cn_04_056", "2011-06-01", 29, "2.3"⟩, "（三）积极开展传承活动。"⟩, .relatedProvision, "实际传承活动。"⟩]
+     supporting := [⟨⟨⟨.registered "cn_04_056", "2011-02-25", 29, "2.1"⟩, "（一）熟练掌握其传承的非物质文化遗产；"⟩, .relatedProvision, "掌握程度。"⟩,
+       ⟨⟨⟨.registered "cn_04_056", "2011-02-25", 29, "2.2"⟩, "（二）在特定领域内具有代表性，并在一定区域内具有较大影响；"⟩, .relatedProvision, "领域与区域要求并列。"⟩,
+       ⟨⟨⟨.registered "cn_04_056", "2011-02-25", 29, "2.3"⟩, "（三）积极开展传承活动。"⟩, .relatedProvision, "实际传承活动。"⟩]
      conclusion := "三个编号项均为必要条件。"
      scopeNote := "仅限本法代表性传承人认定的实体条件。" },
    [.mastery, .standing, .active]⟩
@@ -134,7 +135,7 @@ theorem no_discovery (c h : FactStatus) :
 
 /-- 分别核对国务院和本省级文化主管部门认定此人的项目与个人条件。 -/
 @[legal_model] def recognition : LegalModel (Listings → Candidate → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-06-01", 29, "1"⟩, "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门对本级人民政府批准公布的非物质文化遗产代表性项目，可以认定代表性传承人。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-02-25", 29, "1"⟩, "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门对本级人民政府批准公布的非物质文化遗产代表性项目，可以认定代表性传承人。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨criteria.reading.source, .relatedProvision, "同条第二款的三项条件。"⟩]
      conclusion := "本级政府批准公布与个人条件须同时成立，满足条件仍属可以认定。"
@@ -161,7 +162,7 @@ theorem national_only (p : FactStatus) :
 
 /-- 已作认定的程序核查。参照评审及认定后公布分别取证。 -/
 @[legal_model] def procedure : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-06-01", 29, "3"⟩, "认定非物质文化遗产代表性项目的代表性传承人，应当参照执行本法有关非物质文化遗产代表性项目评审的规定，并将所认定的代表性传承人名单予以公布。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-02-25", 29, "3"⟩, "认定非物质文化遗产代表性项目的代表性传承人，应当参照执行本法有关非物质文化遗产代表性项目评审的规定，并将所认定的代表性传承人名单予以公布。"⟩
      methods := [.literal]
      conclusion := "应当参照项目评审规定并公布已认定名单，推荐人选公示不能充当名单公布。"
      scopeNote := "仅查已认定情形这两项程序要求，不把项目公示期间直接移作传承人期限。"
@@ -180,12 +181,12 @@ theorem eligible_without_publication (reviewed : FactStatus) (l : Listings) :
   deriving DecidableEq
 
 @[legal_model] def duties : LegalModel (List Duty) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-06-01", 31, "1"⟩, "非物质文化遗产代表性项目的代表性传承人应当履行下列义务："⟩
+  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-02-25", 31, "1"⟩, "非物质文化遗产代表性项目的代表性传承人应当履行下列义务："⟩
      methods := [.literal]
-     supporting := [⟨⟨⟨.registered "cn_04_056", "2011-06-01", 31, "1.1"⟩, "（一）开展传承活动，培养后继人才；"⟩, .relatedProvision, "传承及人才培养。"⟩,
-       ⟨⟨⟨.registered "cn_04_056", "2011-06-01", 31, "1.2"⟩, "（二）妥善保存相关的实物、资料；"⟩, .relatedProvision, "实物资料保管。"⟩,
-       ⟨⟨⟨.registered "cn_04_056", "2011-06-01", 31, "1.3"⟩, "（三）配合文化主管部门和其他有关部门进行非物质文化遗产调查；"⟩, .relatedProvision, "配合部门调查。"⟩,
-       ⟨⟨⟨.registered "cn_04_056", "2011-06-01", 31, "1.4"⟩, "（四）参与非物质文化遗产公益性宣传。"⟩, .relatedProvision, "公益性宣传。"⟩]
+     supporting := [⟨⟨⟨.registered "cn_04_056", "2011-02-25", 31, "1.1"⟩, "（一）开展传承活动，培养后继人才；"⟩, .relatedProvision, "传承及人才培养。"⟩,
+       ⟨⟨⟨.registered "cn_04_056", "2011-02-25", 31, "1.2"⟩, "（二）妥善保存相关的实物、资料；"⟩, .relatedProvision, "实物资料保管。"⟩,
+       ⟨⟨⟨.registered "cn_04_056", "2011-02-25", 31, "1.3"⟩, "（三）配合文化主管部门和其他有关部门进行非物质文化遗产调查；"⟩, .relatedProvision, "配合部门调查。"⟩,
+       ⟨⟨⟨.registered "cn_04_056", "2011-02-25", 31, "1.4"⟩, "（四）参与非物质文化遗产公益性宣传。"⟩, .relatedProvision, "公益性宣传。"⟩]
      conclusion := "四项义务分别核查，履行其中一项不能替代另一项。"
      scopeNote := "仅限本项目的代表性传承人，配合调查与调查者的义务分开。" },
    [.succession, .custody, .cooperation, .outreach]⟩
@@ -206,7 +207,7 @@ theorem eligible_without_publication (reviewed : FactStatus) (l : Listings) :
 不从丧失能力反推无正当理由。 -/
 @[legal_model] def grounds : LegalModel
     (FactStatus → (Duty → Record) → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-06-01", 31, "2"⟩, "非物质文化遗产代表性项目的代表性传承人无正当理由不履行前款规定义务的，文化主管部门可以取消其代表性传承人资格，重新认定该项目的代表性传承人；丧失传承能力的，文化主管部门可以重新认定该项目的代表性传承人。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_04_056", "2011-02-25", 31, "2"⟩, "非物质文化遗产代表性项目的代表性传承人无正当理由不履行前款规定义务的，文化主管部门可以取消其代表性传承人资格，重新认定该项目的代表性传承人；丧失传承能力的，文化主管部门可以重新认定该项目的代表性传承人。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨duties.reading.source, .relatedProvision, "逐项核实前款义务。"⟩]
      conclusion := "无正当理由不履行可取消并重新认定。丧失能力独立支持重新认定。"
@@ -266,5 +267,217 @@ example :
        [(29,"2"), (29,"2.1"), (29,"2.2"), (29,"2.3")], [(29,"1"), (29,"2")],
        [(29,"3")], [(31,"1"), (31,"1.1"), (31,"1.2"), (31,"1.3"), (31,"1.4")],
        [(31,"2"), (31,"1")]] := by rfl
+
+/-! ## 逐条原文—规则机器核验投影（第 16–17、25、27、29、31 条） -/
+
+/-- 第 16–17、25、27、29、31 条规范分句。 -/
+@[legal_model, legal_non_action] inductive TransmissionClause where
+  | art16Para1ConsentAndRespect
+  | art16Para1NoHarm
+  | art17Para1RescueSave
+  | art17Para1SupportTransmission
+  | art25Para1NationalPlan
+  | art25Para2LocalPlan
+  | art25Para3EndangeredFocus
+  | art27Para1PlanOversight
+  | art29Para1RecognizeBearers
+  | art29Para2BearerCriteria
+  | art29Para3BearerProcedure
+  | art31Para1BearerDuties
+  | art31Para2CancelOrReassign
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16Para1DutyModel : LegalModel (List TransmissionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 16) "1"
+    "进行非物质文化遗产调查，应当征得调查对象的同意，尊重其风俗习惯，").literalModel
+    "进行非物质文化遗产调查应当征得调查对象同意并尊重其风俗习惯。"
+    "仅核对第 16 条第 1 款义务分句。"
+    [.art16Para1ConsentAndRespect]
+@[legal_model] def art16Para1DutyMap : LegalModel.EnumerationMapping art16Para1DutyModel :=
+  art16Para1DutyModel.mapSingleExplicit "进行非物质文化遗产调查，应当征得调查对象的同意，尊重其风俗习惯" [.art16Para1ConsentAndRespect]
+@[norm_projection] def art16Para1DutyProjection : LegalModel.EnumerationProjection art16Para1DutyModel :=
+  art16Para1DutyMap.statement .duty "进行非物质文化遗产调查的主体"
+    (decode := art16Para1DutyMap.decodeExact
+      "征得调查对象的同意，尊重其风俗习惯"
+      "进行非物质文化遗产调查，应当征得调查对象的同意，尊重其风俗习惯")
+    (prerequisites := ["进行非物质文化遗产调查"])
+
+@[legal_model] def art16Para1BanModel : LegalModel (List TransmissionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 16) "1"
+    "不得损害其合法权益。").literalModel
+    "进行非物质文化遗产调查不得损害调查对象的合法权益。"
+    "仅核对第 16 条第 1 款禁令分句。"
+    [.art16Para1NoHarm]
+@[legal_model] def art16Para1BanMap : LegalModel.EnumerationMapping art16Para1BanModel :=
+  art16Para1BanModel.mapSingleExplicit "不得损害其合法权益" [.art16Para1NoHarm]
+@[norm_projection] def art16Para1BanProjection : LegalModel.EnumerationProjection art16Para1BanModel :=
+  art16Para1BanMap.statement .prohibition "进行非物质文化遗产调查的主体"
+    (decode := art16Para1BanMap.decodeExact "损害调查对象的合法权益" "不得损害其合法权益")
+    (prerequisites := ["进行非物质文化遗产调查"])
+
+@[legal_model] def art17Para1RescueModel : LegalModel (List TransmissionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 17) "1"
+    "对通过调查或者其他途径发现的濒临消失的非物质文化遗产项目，县级人民政府文化主管部门应当立即予以记录并收集有关实物，或者采取其他抢救性保存措施；").literalModel
+    "县级文化主管部门对发现的濒临消失项目应当立即记录并收集实物或采取其他抢救性保存措施。"
+    "仅核对第 17 条第 1 款抢救保存分句。"
+    [.art17Para1RescueSave]
+@[legal_model] def art17Para1RescueMap : LegalModel.EnumerationMapping art17Para1RescueModel :=
+  art17Para1RescueModel.mapSingleExplicit "对通过调查或者其他途径发现的濒临消失的非物质文化遗产项目，县级人民政府文化主管部门应当立即予以记录并收集有关实物，或者采取其他抢救性保存措施"
+  [.art17Para1RescueSave]
+@[norm_projection] def art17Para1RescueProjection : LegalModel.EnumerationProjection art17Para1RescueModel :=
+  art17Para1RescueMap.statement .duty "县级人民政府文化主管部门"
+    (decode := art17Para1RescueMap.decodeExact
+      "立即予以记录并收集有关实物，或者采取其他抢救性保存措施"
+      "对通过调查或者其他途径发现的濒临消失的非物质文化遗产项目，县级人民政府文化主管部门应当立即予以记录并收集有关实物，或者采取其他抢救性保存措施")
+    (prerequisites := ["对通过调查或者其他途径发现的濒临消失的非物质文化遗产项目"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def art17Para1SupportModel : LegalModel (List TransmissionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 17) "1"
+    "对需要传承的，应当采取有效措施支持传承。").literalModel
+    "对需要传承的濒临消失项目应当采取有效措施支持传承。"
+    "仅核对第 17 条第 1 款支持传承分句。"
+    [.art17Para1SupportTransmission]
+@[legal_model] def art17Para1SupportMap : LegalModel.EnumerationMapping art17Para1SupportModel :=
+  art17Para1SupportModel.mapSingleExplicit "对需要传承的，应当采取有效措施支持传承" [.art17Para1SupportTransmission]
+@[norm_projection] def art17Para1SupportProjection : LegalModel.EnumerationProjection art17Para1SupportModel :=
+  art17Para1SupportMap.statement .duty "县级人民政府文化主管部门"
+    (decode := art17Para1SupportMap.decodeExact
+      "采取有效措施支持传承"
+      "对需要传承的，应当采取有效措施支持传承")
+    (prerequisites := ["对需要传承的"])
+
+@[legal_model] def art25Para1Model : LegalModel (List TransmissionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 25) "1"
+    "国务院文化主管部门应当组织制定保护规划，对国家级非物质文化遗产代表性项目予以保护。").literalModel
+    "国务院文化主管部门应当组织制定国家级代表性项目保护规划。"
+    "仅核对第 25 条第 1 款。"
+    [.art25Para1NationalPlan]
+@[legal_model] def art25Para1Map : LegalModel.EnumerationMapping art25Para1Model :=
+  art25Para1Model.mapSingleExplicit "国务院文化主管部门应当组织制定保护规划，对国家级非物质文化遗产代表性项目予以保护" [.art25Para1NationalPlan]
+@[norm_projection] def art25Para1Projection : LegalModel.EnumerationProjection art25Para1Model :=
+  art25Para1Map.statement .duty "国务院文化主管部门"
+    (decode := art25Para1Map.decodeExact
+      "组织制定保护规划，对国家级非物质文化遗产代表性项目予以保护"
+      "国务院文化主管部门应当组织制定保护规划，对国家级非物质文化遗产代表性项目予以保护")
+
+@[legal_model] def art25Para2Model : LegalModel (List TransmissionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 25) "2"
+    "省、自治区、直辖市人民政府文化主管部门应当组织制定保护规划，对本级人民政府批准公布的地方非物质文化遗产代表性项目予以保护。").literalModel
+    "省级文化主管部门应当组织制定本级政府批准公布的地方项目保护规划。"
+    "仅核对第 25 条第 2 款。"
+    [.art25Para2LocalPlan]
+@[legal_model] def art25Para2Map : LegalModel.EnumerationMapping art25Para2Model :=
+  art25Para2Model.mapSingleExplicit "省、自治区、直辖市人民政府文化主管部门应当组织制定保护规划，对本级人民政府批准公布的地方非物质文化遗产代表性项目予以保护"
+  [.art25Para2LocalPlan]
+@[norm_projection] def art25Para2Projection : LegalModel.EnumerationProjection art25Para2Model :=
+  art25Para2Map.statement .duty "省、自治区、直辖市人民政府文化主管部门"
+    (decode := art25Para2Map.decodeExact
+      "组织制定保护规划，对本级人民政府批准公布的地方非物质文化遗产代表性项目予以保护"
+      "省、自治区、直辖市人民政府文化主管部门应当组织制定保护规划，对本级人民政府批准公布的地方非物质文化遗产代表性项目予以保护")
+
+@[legal_model] def art25Para3Model : LegalModel (List TransmissionClause) :=
+  planning.reading.source.literalModel
+    "制定代表性项目保护规划应当对濒临消失的代表性项目予以重点保护。"
+    "仅核对第 25 条第 3 款。"
+    [.art25Para3EndangeredFocus]
+@[legal_model] def art25Para3Map : LegalModel.EnumerationMapping art25Para3Model :=
+  art25Para3Model.mapSingleExplicit "制定非物质文化遗产代表性项目保护规划，应当对濒临消失的非物质文化遗产代表性项目予以重点保护" [.art25Para3EndangeredFocus]
+@[norm_projection] def art25Para3Projection : LegalModel.EnumerationProjection art25Para3Model :=
+  art25Para3Map.statement .duty "制定非物质文化遗产代表性项目保护规划的部门"
+    (decode := art25Para3Map.decodeExact
+      "对濒临消失的非物质文化遗产代表性项目予以重点保护"
+      "制定非物质文化遗产代表性项目保护规划，应当对濒临消失的非物质文化遗产代表性项目予以重点保护")
+
+@[legal_model] def art27Para1Model : LegalModel (List TransmissionClause) :=
+  oversight.reading.source.literalModel
+    "国务院及省级文化主管部门应当对保护规划实施情况进行监督检查，发现未有效实施的及时纠正处理。"
+    "仅核对第 27 条第 1 款。"
+    [.art27Para1PlanOversight]
+@[legal_model] def art27Para1Map : LegalModel.EnumerationMapping art27Para1Model :=
+  art27Para1Model.mapSingleExplicit "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门应当对非物质文化遗产代表性项目保护规划的实施情况进行监督检查；发现保护规划未能有效实施的，应当及时纠正、处理"
+  [.art27Para1PlanOversight]
+@[norm_projection] def art27Para1Projection : LegalModel.EnumerationProjection art27Para1Model :=
+  art27Para1Map.statement .duty "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门"
+    (decode := art27Para1Map.decodeExact
+      "对非物质文化遗产代表性项目保护规划的实施情况进行监督检查；发现保护规划未能有效实施的，应当及时纠正、处理"
+      "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门应当对非物质文化遗产代表性项目保护规划的实施情况进行监督检查；发现保护规划未能有效实施的，应当及时纠正、处理")
+
+@[legal_model] def art29Para1Model : LegalModel (List TransmissionClause) :=
+  recognition.reading.source.literalModel
+    "国务院及省级文化主管部门对本级政府批准公布的代表性项目可以认定代表性传承人。"
+    "仅核对第 29 条第 1 款。"
+    [.art29Para1RecognizeBearers]
+@[legal_model] def art29Para1Map : LegalModel.EnumerationMapping art29Para1Model :=
+  art29Para1Model.mapSingleExplicit "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门对本级人民政府批准公布的非物质文化遗产代表性项目，可以认定代表性传承人"
+  [.art29Para1RecognizeBearers]
+@[norm_projection] def art29Para1Projection : LegalModel.EnumerationProjection art29Para1Model :=
+  art29Para1Map.statement .authority "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门"
+    (decode := art29Para1Map.decodeExact
+      "对本级人民政府批准公布的非物质文化遗产代表性项目，可以认定代表性传承人"
+      "国务院文化主管部门和省、自治区、直辖市人民政府文化主管部门对本级人民政府批准公布的非物质文化遗产代表性项目，可以认定代表性传承人")
+    (prerequisites := ["对本级人民政府批准公布的非物质文化遗产代表性项目"])
+
+@[legal_model] def art29Para2Model : LegalModel (List TransmissionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 29) "2"
+    "非物质文化遗产代表性项目的代表性传承人应当符合下列条件：\n（一）熟练掌握其传承的非物质文化遗产；\n（二）在特定领域内具有代表性，并在一定区域内具有较大影响；\n（三）积极开展传承活动。").literalModel
+    "代表性传承人应当符合熟练掌握、特定领域代表性与区域影响、积极开展传承活动三项条件。"
+    "仅核对第 29 条第 2 款。"
+    [.art29Para2BearerCriteria]
+@[legal_model] def art29Para2Map : LegalModel.EnumerationMapping art29Para2Model :=
+  art29Para2Model.mapSingleExplicit "非物质文化遗产代表性项目的代表性传承人应当符合下列条件：\n（一）熟练掌握其传承的非物质文化遗产；\n（二）在特定领域内具有代表性，并在一定区域内具有较大影响；\n（三）积极开展传承活动"
+  [.art29Para2BearerCriteria]
+@[norm_projection] def art29Para2Projection : LegalModel.EnumerationProjection art29Para2Model :=
+  art29Para2Map.statement .composition "非物质文化遗产代表性项目的代表性传承人"
+    (decode := art29Para2Map.decodeExact
+      "应当符合下列条件：（一）熟练掌握其传承的非物质文化遗产；（二）在特定领域内具有代表性，并在一定区域内具有较大影响；（三）积极开展传承活动"
+      "非物质文化遗产代表性项目的代表性传承人应当符合下列条件：\n（一）熟练掌握其传承的非物质文化遗产；\n（二）在特定领域内具有代表性，并在一定区域内具有较大影响；\n（三）积极开展传承活动")
+    (joinPrintedLines := true)
+
+@[legal_model] def art29Para3Model : LegalModel (List TransmissionClause) :=
+  procedure.reading.source.literalModel
+    "认定代表性传承人应当参照项目评审规定并将认定名单予以公布。"
+    "仅核对第 29 条第 3 款。"
+    [.art29Para3BearerProcedure]
+@[legal_model] def art29Para3Map : LegalModel.EnumerationMapping art29Para3Model :=
+  art29Para3Model.mapSingleExplicit "认定非物质文化遗产代表性项目的代表性传承人，应当参照执行本法有关非物质文化遗产代表性项目评审的规定，并将所认定的代表性传承人名单予以公布"
+  [.art29Para3BearerProcedure]
+@[norm_projection] def art29Para3Projection : LegalModel.EnumerationProjection art29Para3Model :=
+  art29Para3Map.statement .procedure "认定非物质文化遗产代表性项目的代表性传承人的部门"
+    (decode := art29Para3Map.decodeExact
+      "参照执行本法有关非物质文化遗产代表性项目评审的规定，并将所认定的代表性传承人名单予以公布"
+      "认定非物质文化遗产代表性项目的代表性传承人，应当参照执行本法有关非物质文化遗产代表性项目评审的规定，并将所认定的代表性传承人名单予以公布")
+    (prerequisites := ["认定非物质文化遗产代表性项目的代表性传承人"])
+
+@[legal_model] def art31Para1Model : LegalModel (List TransmissionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 31) "1"
+    "非物质文化遗产代表性项目的代表性传承人应当履行下列义务：\n（一）开展传承活动，培养后继人才；\n（二）妥善保存相关的实物、资料；\n（三）配合文化主管部门和其他有关部门进行非物质文化遗产调查；\n（四）参与非物质文化遗产公益性宣传。").literalModel
+    "代表性传承人应当履行四项法定义务。"
+    "仅核对第 31 条第 1 款。"
+    [.art31Para1BearerDuties]
+@[legal_model] def art31Para1Map : LegalModel.EnumerationMapping art31Para1Model :=
+  art31Para1Model.mapSingleExplicit "非物质文化遗产代表性项目的代表性传承人应当履行下列义务：\n（一）开展传承活动，培养后继人才；\n（二）妥善保存相关的实物、资料；\n（三）配合文化主管部门和其他有关部门进行非物质文化遗产调查；\n（四）参与非物质文化遗产公益性宣传"
+  [.art31Para1BearerDuties]
+@[norm_projection] def art31Para1Projection : LegalModel.EnumerationProjection art31Para1Model :=
+  art31Para1Map.statement .duty "非物质文化遗产代表性项目的代表性传承人"
+    (decode := art31Para1Map.decodeExact
+      "履行下列义务：（一）开展传承活动，培养后继人才；（二）妥善保存相关的实物、资料；（三）配合文化主管部门和其他有关部门进行非物质文化遗产调查；（四）参与非物质文化遗产公益性宣传"
+      "非物质文化遗产代表性项目的代表性传承人应当履行下列义务：\n（一）开展传承活动，培养后继人才；\n（二）妥善保存相关的实物、资料；\n（三）配合文化主管部门和其他有关部门进行非物质文化遗产调查；\n（四）参与非物质文化遗产公益性宣传")
+    (joinPrintedLines := true)
+
+@[legal_model] def art31Para2Model : LegalModel (List TransmissionClause) :=
+  grounds.reading.source.literalModel
+    "无正当理由不履行义务的可取消资格并重新认定，丧失传承能力的可重新认定。"
+    "仅核对第 31 条第 2 款。"
+    [.art31Para2CancelOrReassign]
+@[legal_model] def art31Para2Map : LegalModel.EnumerationMapping art31Para2Model :=
+  art31Para2Model.mapSingleExplicit "非物质文化遗产代表性项目的代表性传承人无正当理由不履行前款规定义务的，文化主管部门可以取消其代表性传承人资格，重新认定该项目的代表性传承人；丧失传承能力的，文化主管部门可以重新认定该项目的代表性传承人"
+  [.art31Para2CancelOrReassign]
+@[norm_projection] def art31Para2Projection : LegalModel.EnumerationProjection art31Para2Model :=
+  art31Para2Map.statement .authority "文化主管部门"
+    (decode := art31Para2Map.decodeExact
+      "取消其代表性传承人资格，重新认定该项目的代表性传承人；丧失传承能力的，可以重新认定该项目的代表性传承人"
+      "非物质文化遗产代表性项目的代表性传承人无正当理由不履行前款规定义务的，文化主管部门可以取消其代表性传承人资格，重新认定该项目的代表性传承人；丧失传承能力的，文化主管部门可以重新认定该项目的代表性传承人")
+    (prerequisites := ["非物质文化遗产代表性项目的代表性传承人无正当理由不履行前款规定义务", "丧失传承能力"])
 
 end CnLaw.Semantics.IntangibleHeritage.Transmission

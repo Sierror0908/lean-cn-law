@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_05_019",
+    "article": "89",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_audit_both"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "89",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_duties_scope"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_duties_omission"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_department_duties"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "91",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_complaint_omissions"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "92",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_responsibility_cases"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "92",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_ground_composition"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "92",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_adjustment_account"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "93",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_diversion_grounds"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "94",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_debt_guarantee"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "94",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_demotion_difference"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "95",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_remittance_fraud"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "95",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_gains_independent"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "96",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_referral_routes"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "96",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_referral_by_measure"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "96",
+    "module": "CnLaw.Semantics.Economic.Budget.DutiesLiability",
+    "theorem": "CnLaw.Semantics.Budget.DutiesLiability.budget_crime_conditions"
+  }
+]

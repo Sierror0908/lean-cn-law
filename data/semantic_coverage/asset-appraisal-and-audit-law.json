@@ -1,0 +1,698 @@
+[
+  {
+    "law_id": "cn_05_047",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art1_purpose_alignment_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art2_definition_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art2_without_report_not_statutory_appraisal"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art3_statutory_appraisal_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art3_state_asset_without_law_not_statutory"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art3_voluntary_permitted_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art4_principles_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art4_unlawful_loses_protection"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art6_association_compliance_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art7_county_lacks_supervision_competence"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art7_prefectural_and_above_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art9_exam_eligibility_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art9_exam_organization_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art10_roster_disclosure_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art11_non_covered_negligent_crime_not_barred"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art11_calendar_five_year_leap_divergence"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art11_audit_negligence_barred_exact_boundary"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art12_right_exercise_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art13_recusal_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGeneral.art13_confidentiality_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art16_filing_thirty_day_boundary"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art16_filing_timely_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art16_stale_agency_name_divergence"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art17_three_duties_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art21_risk_mechanism_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art22_two_parties_requires_consultation"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art22_single_party_no_joint_consultation"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art22_autonomous_selection_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art23_kickback_defeats_payment_compliance"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art23_material_responsibility_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art25_investigation_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art31_complaint_duty_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art31_investigation_without_reply_fails"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art32_exemption_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalInstitutions.art32_compliant_use_no_exemption"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art33_self_regulation_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art34_charter_procedure_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art34_unapproved_charter_invalid"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art35_membership_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art36_duty_compliance_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art37_coordination_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art38_pay_to_play_breach"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art38_custody_lawful_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art39_only_state_council_formulates_basic_standards"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art40_county_barred_and_disclosure_required"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art41_inspection_trigger_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art42_unlawful_restriction_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalGovernance.art43_integrity_breach_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art44_shared_one_year_boundary_no_inversion"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art45_shared_five_year_boundary"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art45_lifetime_ban_overrides_art11_five_year_expiry"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art46_zero_gains_no_statutory_fine"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.arts46_48_stale_agency_divergence"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art47_para2_requires_refusal_before_fine"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art48_zero_gain_fine_cliff_and_six_month_boundary"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art49_suspension_excluded_and_leap_year_window"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art50_ordinary_negligence_bars_recourse"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art50_recourse_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art51_fine_range_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art52_non_statutory_client_no_admin_fine"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art52_narrowing_vs_art27_counterexample"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art53_escalation_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art54_misconduct_iff"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AppraisalLiability.art55_commencement_boundary"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art1_audit_purpose_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art2_township_has_no_audit_organ"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art2_supervision_scope_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art3_legality_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art4_annual_report_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art5_interference_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art6_conduct_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art7_national_audit_leadership_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art8_local_dual_leadership_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art9_accountability_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art10_dispatched_agency_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art11_budget_guarantee_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art12_supervision_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art13_competence_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art14_prohibition_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art15_recusal_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art16_confidentiality_breach_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditInstitutions.art17_arbitrary_removal_and_missing_consultation_barred"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art18_budget_audit_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art19_central_vs_local_report_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art20_central_bank_exclusive_to_nao"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art21_public_institution_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art22_extraordinary_audit_requires_nao_and_state_council"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art23_construction_audit_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art24_resources_or_funds_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art25_aid_loan_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art26_policy_audit_requires_approved_plan"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art27_residual_audit_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art28_audit_mode_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art29_special_investigation_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art30_risk_alert_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art31_non_delegation_hard_bar"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art32_internal_audit_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditMandate.art33_social_audit_verification_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art39_two_step_escalation_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art39_cannot_skip_first_step"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art40_disclosure_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art41_cooperation_duty_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art37_art47_third_party_asymmetry_theorem"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art46_superior_supervision_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art48_tampering_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art49_fiscal_no_penalty_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art50_financial_penalty_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "50",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art49_art50_asymmetry_and_art53_remedy_split"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art52_rectification_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art54_referral_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art55_criminal_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art56_retaliation_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art57_auditor_misconduct_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art58_cadre_audit_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art59_military_audit_iff"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability",
+    "theorem": "CnLaw.Semantics.Economic.AssetAppraisalAndAudit.AuditPowersAndLiability.art60_historical_retention_vs_2021_amendment_boundary"
+  }
+]

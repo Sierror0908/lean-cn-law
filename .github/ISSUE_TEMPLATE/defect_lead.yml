@@ -1,7 +1,7 @@
 name: "🔍 法律漏洞 / 算例冲突线索（Statutory Defect Lead）"
 description: "提交实务或法条研读中发现的算术断崖、跨法条号错位、逻辑死锁、概念真空或口径分裂线索"
 title: "[漏洞线索] 《法规名称》第X条："
-labels: ["defect-lead"]
+labels: ["kind:defect"]
 body:
   - type: markdown
     attributes:

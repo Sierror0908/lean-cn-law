@@ -1,0 +1,848 @@
+[
+  {
+    "law_id": "cn_04_052",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art2_scope_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art3_principles_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art4_operator_duty_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art5_central_division_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art6_local_governance_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art7_accountability_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art8_budget_and_coord_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art9_association_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art10_education_media_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art11_research_pesticide_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art12_public_rights_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art13_reward_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art14_risk_monitoring_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art15_monitoring_agency_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art16_hazard_alert_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art17_risk_assessment_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art18_assessment_trigger_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art19_ministry_proposal_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art20_health_agri_exchange_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art21_unsafe_conclusion_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art22_risk_warning_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art23_risk_communication_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art24_standard_purpose_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art25_mandatory_exclusivity_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art26_standard_content_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art27_national_standard_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art28_standard_procedure_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art29_local_standard_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art30_enterprise_standard_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art31_standard_publication_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.GeneralAndRiskStandards.art32_standard_evaluation_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art33_operation_conditions_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art34_prohibited_foods_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art36_small_workshop_vendor_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art37_novel_product_review_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art37_start_day_disagree_domain_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art37_submission_receipt_deadline_boundaries"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art37_start_day_disagreeOn"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art38_medicine_homology_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art39_additive_license_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art40_additive_usage_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art42_traceability_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art43_scale_insurance_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art44_enterprise_management_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art45_health_management_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art46_production_control_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art47_self_inspection_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art48_gmp_haccp_cert_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art49_agri_inputs_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art50_incoming_check_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art50_retention_calendar_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art50_retention_disagree_domain_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art50_retention_disagreeOn"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art51_outgoing_record_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art52_release_inspection_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art53_operator_records_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art54_storage_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art55_catering_raw_material_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art56_catering_facility_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art57_institutional_dining_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art58_disinfection_unit_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art59_additive_outgoing_record_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art60_additive_incoming_record_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art61_market_organizer_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.ProductionAndProcessControl.art62_online_platform_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art64_wholesale_market_test_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art65_edible_agri_record_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art66_agri_preservative_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art67_prepackaged_label_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art68_bulk_sale_label_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art69_gmo_label_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art70_additive_label_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art71_label_truthfulness_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art72_warning_sale_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art73_food_advertising_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art74_special_food_scope_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art75_health_food_basis_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art76_health_food_track_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art77_health_food_dossier_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art78_health_food_label_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art79_health_food_ad_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art80_fsmp_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art81_infant_formula_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art82_special_food_registrant_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LabelsAdsAndSpecialFoods.art83_special_food_gmp_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art84_testing_agency_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art85_inspector_duty_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art86_report_signature_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art89_entrusted_testing_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art90_additive_testing_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art91_import_export_authority_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art92_import_compliance_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art93_no_national_std_import_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "94",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art94_importer_audit_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art95_import_emergency_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art96_overseas_registration_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art97_import_chinese_label_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art98_importer_records_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art99_export_food_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art100_import_export_info_credit_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.InspectionImportExport.art101_foreign_system_eval_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art102_emergency_plan_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "106",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art106_accident_investigation_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art107_investigation_scope_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "108",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art108_investigation_coop_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "109",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art109_annual_supervision_plan_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "110",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art110_inspection_powers_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art111_interim_limits_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "112",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art112_rapid_testing_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art113_credit_archive_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "114",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art114_operator_interview_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "115",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art115_complaint_whistleblower_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art116_enforcement_staff_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "117",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art117_govt_interview_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "118",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art118_info_publication_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "119",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art119_info_reporting_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "120",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art120_false_info_control_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "121",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.AccidentsAndSupervision.art121_criminal_admin_bridge_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "127",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art127_small_vendor_penalty_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "129",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art129_import_export_penalty_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "137",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art137_false_monitoring_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "138",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art138_false_test_report_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "138",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art138_139_fee_threshold_continuous_and_monotone"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "138",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art138_ban_disagree_domain_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "138",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art138_ban_disagreeOn"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "139",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art139_false_certification_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "140",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art140_food_ad_liability_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "141",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art141_false_info_liability_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "142",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art142_local_govt_severe_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "143",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art143_local_govt_general_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "144",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art144_dept_severe_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "145",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art145_dept_adverse_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "146",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art146_unlawful_enforcement_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "147",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art147_civil_priority_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "149",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art149_criminal_reservation_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "150",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art150_statutory_definitions_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "151",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art151_gmo_salt_fallback_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "152",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art152_special_regimes_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "153",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art153_system_adjustment_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "154",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.LiabilityAndSupplementary.art154_commencement_iff"
+  }
+]

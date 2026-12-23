@@ -1,0 +1,212 @@
+[
+  {
+    "law_id": "cn_05_002",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.residentStatus_established_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.residentStatus_negated_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.residentStatus_boundary"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.residentStatus_domicile_established_any_days"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.residentStatus_invalid_days_undetermined"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.residentStatus_invalid_days_undetermined_all"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.rentalTaxableIncome_low_formula"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.rentalTaxableIncome_high_formula"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.rentalTaxableIncome_at_threshold"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.rentalTaxableIncome_below_expense_negative"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.rentalTaxableIncome_monotone"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.rentalTaxableIncome_negative_none"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_capped_formula"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_at_cap_boundary"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_full_overrides_cap"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_undetermined_under_cap_determined"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_not_charitable_none"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_invalid_none"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_undetermined_declared_200000"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_negative_donation_none"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.donationDeduction_negative_declared_none_without_full"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.foreignTaxCredit_formula"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.foreignTaxCredit_over_cap_not_credited"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.foreignTaxCredit_under_and_at_cap"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.foreignTaxCredit_not_resident_none"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.foreignTaxCredit_invalid_none"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.foreignTaxCredit_monotone_paid"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.foreignTaxCredit_negative_none"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.withholdingFee_formula"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.withholdingFee_concrete"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.withholdingFee_not_agent_none"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.withholdingFee_lt_withheld"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.withholdingFee_monotone"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.ResidenceRentalDonationCredit.withholdingFee_negative_none"
+  }
+]

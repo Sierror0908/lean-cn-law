@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -146,5 +147,84 @@ example :
     check (some 1) 4 = .established ∧ check (some 1) 5 = .established ∧
     check (some 1) 6 = .negated ∧ check (some 0) 1 = .negated ∧
     check none 1 = .undetermined := by decide
+
+/-! ## 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive SeedlingsClause where
+  | art53p1LossReduction
+  | art53p2ProhibitDestruction
+  | art53p3TechSupport
+  | art70p1StopAndFine
+  deriving DecidableEq, Repr
+
+@[legal_model] def art53p1Model : LegalModel (List SeedlingsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_065", "2023-12-29"⟩ 53 "1"
+    "粮食生产者应当加强粮食作物生长期保护和生产作业管理，减少播种、田间管理、收获等环节的粮食损失和浪费。").literalModel
+    "粮食生产者应当加强粮食作物生长期保护和生产作业管理，减少各环节损失和浪费。"
+    "仅核对第 53 条第 1 款。"
+    [.art53p1LossReduction]
+
+@[legal_model] def art53p1Map : LegalModel.EnumerationMapping art53p1Model :=
+  art53p1Model.mapSingleExplicit
+    "粮食生产者应当加强粮食作物生长期保护和生产作业管理，减少播种、田间管理、收获等环节的粮食损失和浪费"
+    [.art53p1LossReduction]
+
+@[norm_projection] def art53p1Projection : LegalModel.EnumerationProjection art53p1Model :=
+  art53p1Map.statement .duty "粮食生产者"
+    (decode := art53p1Map.decodeExact
+      "加强粮食作物生长期保护和生产作业管理，减少播种、田间管理、收获等环节的粮食损失和浪费"
+      "粮食生产者应当加强粮食作物生长期保护和生产作业管理，减少播种、田间管理、收获等环节的粮食损失和浪费")
+
+@[legal_model] def art53p2Model : LegalModel (List SeedlingsClause) :=
+  art53p2.literalModel
+    "禁止故意毁坏在耕地上种植的粮食作物青苗。"
+    "仅核对第 53 条第 2 款。"
+    [.art53p2ProhibitDestruction]
+
+@[legal_model] def art53p2Map : LegalModel.EnumerationMapping art53p2Model :=
+  art53p2Model.mapSingleExplicit "禁止故意毁坏在耕地上种植的粮食作物青苗" [.art53p2ProhibitDestruction]
+
+@[norm_projection] def art53p2Projection : LegalModel.EnumerationProjection art53p2Model :=
+  art53p2Map.statement .prohibition "任何主体"
+    (decode := art53p2Map.decodeExact
+      "故意毁坏在耕地上种植的粮食作物青苗"
+      "禁止故意毁坏在耕地上种植的粮食作物青苗")
+
+@[legal_model] def art53p3Model : LegalModel (List SeedlingsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_065", "2023-12-29"⟩ 53 "3"
+    "国家鼓励和支持推广适时农业机械收获和产地烘干等实用技术，引导和扶持粮食生产者科学收获、储存粮食，改善粮食收获、储存条件，保障粮食品质良好，减少产后损失。").literalModel
+    "国家鼓励和支持推广适时农机收获和产地烘干等实用技术，引导扶持粮食生产者减少产后损失。"
+    "仅核对第 53 条第 3 款。"
+    [.art53p3TechSupport]
+
+@[legal_model] def art53p3Map : LegalModel.EnumerationMapping art53p3Model :=
+  art53p3Model.mapSingleExplicit
+    "国家鼓励和支持推广适时农业机械收获和产地烘干等实用技术，引导和扶持粮食生产者科学收获、储存粮食，改善粮食收获、储存条件，保障粮食品质良好，减少产后损失"
+    [.art53p3TechSupport]
+
+@[norm_projection] def art53p3Projection : LegalModel.EnumerationProjection art53p3Model :=
+  art53p3Map.statement .purpose "国家"
+    (decode := art53p3Map.decodeExact
+      "鼓励和支持推广适时农业机械收获和产地烘干等实用技术，引导和扶持粮食生产者科学收获、储存粮食，改善粮食收获、储存条件，保障粮食品质良好，减少产后损失"
+      "国家鼓励和支持推广适时农业机械收获和产地烘干等实用技术，引导和扶持粮食生产者科学收获、储存粮食，改善粮食收获、储存条件，保障粮食品质良好，减少产后损失")
+
+@[legal_model] def art70p1Model : LegalModel (List SeedlingsClause) :=
+  art70.literalModel
+    "故意毁坏在耕地上种植的粮食作物青苗的，由县级以上地方人民政府农业农村主管部门责令停止违法行为，情节严重的可处价值五倍以下罚款。"
+    "仅核对第 70 条第 1 款。"
+    [.art70p1StopAndFine]
+
+@[legal_model] def art70p1Map : LegalModel.EnumerationMapping art70p1Model :=
+  art70p1Model.mapSingleExplicit
+    "违反本法规定，故意毁坏在耕地上种植的粮食作物青苗的，由县级以上地方人民政府农业农村主管部门责令停止违法行为；情节严重的，可以处毁坏粮食作物青苗价值五倍以下罚款"
+    [.art70p1StopAndFine]
+
+@[norm_projection] def art70p1Projection : LegalModel.EnumerationProjection art70p1Model :=
+  art70p1Map.statement .penalty "县级以上地方人民政府农业农村主管部门"
+    (decode := art70p1Map.decodeExact
+      "责令停止违法行为；情节严重的，可以处毁坏粮食作物青苗价值五倍以下罚款"
+      "违反本法规定，故意毁坏在耕地上种植的粮食作物青苗的，由县级以上地方人民政府农业农村主管部门责令停止违法行为；情节严重的，可以处毁坏粮食作物青苗价值五倍以下罚款")
+    (prerequisites := ["违反本法规定", "故意毁坏在耕地上种植的粮食作物青苗"])
+    (quantityConstraint := some "毁坏粮食作物青苗价值五倍以下罚款")
 
 end CnLaw.Semantics.FoodSecurity.Seedlings

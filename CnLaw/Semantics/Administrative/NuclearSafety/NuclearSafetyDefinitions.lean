@@ -1,6 +1,7 @@
 import Init
 
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 /-!
 # CnLaw.Semantics.NuclearSafetyDefinitions — 《中华人民共和国核安全法》第93条用语定义语义建模（节选）
 
@@ -270,7 +271,7 @@ def demoOutput : IO Unit := do
 以下 `LegalModel` 只声明「原文—解释方法—模型判断」的关联，不构成立法或解释结论。 -/
 
 @[legal_source] def art93p2 : SourceText where
-  provision := ⟨.registered "cn_04_066", "2018-01-01", 93, "2"⟩
+  provision := ⟨.registered "cn_04_066", "2017-09-01", 93, "2"⟩
   quotation := "核事故，是指核设施内的核燃料、放射性产物、放射性废物或者运入运出核设施的核材料所发生的放射性、毒害性、爆炸性或者其他危害性事故，或者一系列事故。"
 
 @[legal_model] def modelArt93p2 : LegalModel (NuclearAccidentFacts → Bool) := LegalModel.mk
@@ -282,7 +283,7 @@ def demoOutput : IO Unit := do
     externalFacts := ["核燃料、放射性产物、放射性废物、运入运出核材料的事实归属；危害类型与系列性。"] } isNuclearAccident
 
 @[legal_source] def art93p5 : SourceText where
-  provision := ⟨.registered "cn_04_066", "2018-01-01", 93, "5"⟩
+  provision := ⟨.registered "cn_04_066", "2017-09-01", 93, "5"⟩
   quotation := "核安全设备，是指在核设施中使用的执行核安全功能的设备，包括核安全机械设备和核安全电气设备。"
 
 @[legal_model] def modelArt93p5 : LegalModel (NuclearSafetyEquipmentFacts → Bool) := LegalModel.mk
@@ -294,7 +295,7 @@ def demoOutput : IO Unit := do
     externalFacts := ["使用场所、功能与设备属性的事实认定。"] } isNuclearSafetyEquipment
 
 @[legal_source] def art93p6 : SourceText where
-  provision := ⟨.registered "cn_04_066", "2018-01-01", 93, "6"⟩
+  provision := ⟨.registered "cn_04_066", "2017-09-01", 93, "6"⟩
   quotation := "乏燃料，是指在反应堆堆芯内受过辐照并从堆芯永久卸出的核燃料。"
 
 @[legal_model] def modelArt93p6 : LegalModel (SpentFuelFacts → Bool) := LegalModel.mk
@@ -306,7 +307,7 @@ def demoOutput : IO Unit := do
     externalFacts := ["燃料属性、辐照位置与卸出状态。"] } isSpentFuel
 
 @[legal_source] def art93p7 : SourceText where
-  provision := ⟨.registered "cn_04_066", "2018-01-01", 93, "7"⟩
+  provision := ⟨.registered "cn_04_066", "2017-09-01", 93, "7"⟩
   quotation := "停闭，是指核设施已经停止运行，并且不再启动。"
 
 @[legal_model] def modelArt93p7 : LegalModel (ShutdownFacts → Bool) := LegalModel.mk
@@ -316,5 +317,175 @@ def demoOutput : IO Unit := do
     scopeNote := "仅界定第93条第7款用语；与退役的先后关系原文未明言，不臆断。"
     assumptions := ["「不再启动」作外部事实认定。"]
     externalFacts := ["停止运行状态与是否再启动。"] } isShutdown
+
+/-! ### 第 93 条全十款官方定义单元映射与 NormVerify 结构化对照 -/
+
+/-- 第 93 条全部 10 款（第 1 款导语及第 2–10 款九项法定用语定义）规范单元标识。 -/
+@[legal_model, legal_non_action]
+inductive Art93DefUnit where
+  | intro
+  | nuclearAccident
+  | defenseInDepth
+  | nuclearOperator
+  | nuclearSafetyEquipment
+  | spentFuel
+  | shutdown
+  | decommissioning
+  | experienceFeedback
+  | consignor
+  deriving DecidableEq, Repr
+
+@[legal_model] def art93p1UnitModel : LegalModel (List Art93DefUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "1"⟩, "本法中下列用语的含义："⟩
+    "第93条第1款为本法九项法定用语定义的统领导语。"
+    "仅核对第93条第1款导语与抽取记录对照。"
+    [.intro]
+
+@[legal_model] def art93p1UnitMapping : EnumerationMapping art93p1UnitModel :=
+  art93p1UnitModel.mapSingleExplicit "本法中下列用语的含义：" [.intro]
+
+@[norm_projection] def art93p1UnitProjection : EnumerationProjection art93p1UnitModel :=
+  art93p1UnitMapping.statement .composition "本法"
+    (decode := art93p1UnitMapping.decodeExact "界定本法中下列用语的含义" "本法中下列用语的含义：")
+
+@[legal_model] def art93p2UnitModel : LegalModel (List Art93DefUnit) :=
+  art93p2.literalModel
+    "第93条第2款界定核事故的来源范围与危害类型。"
+    "仅核对第93条第2款全文与抽取记录对照。"
+    [.nuclearAccident]
+
+@[legal_model] def art93p2UnitMapping : EnumerationMapping art93p2UnitModel :=
+  art93p2UnitModel.mapSingleExplicit
+    "核事故，是指核设施内的核燃料、放射性产物、放射性废物或者运入运出核设施的核材料所发生的放射性、毒害性、爆炸性或者其他危害性事故，或者一系列事故。"
+    [.nuclearAccident]
+
+@[norm_projection] def art93p2UnitProjection : EnumerationProjection art93p2UnitModel :=
+  art93p2UnitMapping.statement .composition "核事故"
+    (decode := art93p2UnitMapping.decodeWrapped "核事故，" "。")
+
+@[legal_model] def art93p3UnitModel : LegalModel (List Art93DefUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "3"⟩,
+     "纵深防御，是指通过设定一系列递进并且独立的防护、缓解措施或者实物屏障，防止核事故发生，减轻核事故后果。"⟩
+    "第93条第3款界定纵深防御的措施序列与目的。"
+    "仅核对第93条第3款全文与抽取记录对照。"
+    [.defenseInDepth]
+
+@[legal_model] def art93p3UnitMapping : EnumerationMapping art93p3UnitModel :=
+  art93p3UnitModel.mapSingleExplicit
+    "纵深防御，是指通过设定一系列递进并且独立的防护、缓解措施或者实物屏障，防止核事故发生，减轻核事故后果。"
+    [.defenseInDepth]
+
+@[norm_projection] def art93p3UnitProjection : EnumerationProjection art93p3UnitModel :=
+  art93p3UnitMapping.statement .composition "纵深防御"
+    (decode := art93p3UnitMapping.decodeWrapped "纵深防御，" "。")
+
+@[legal_model] def art93p4UnitModel : LegalModel (List Art93DefUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "4"⟩,
+     "核设施营运单位，是指在中华人民共和国境内，申请或者持有核设施安全许可证，可以经营和运行核设施的单位。"⟩
+    "第93条第4款界定核设施营运单位的地域、许可与经营运行要件。"
+    "仅核对第93条第4款全文与抽取记录对照。"
+    [.nuclearOperator]
+
+@[legal_model] def art93p4UnitMapping : EnumerationMapping art93p4UnitModel :=
+  art93p4UnitModel.mapSingleExplicit
+    "核设施营运单位，是指在中华人民共和国境内，申请或者持有核设施安全许可证，可以经营和运行核设施的单位。"
+    [.nuclearOperator]
+
+@[norm_projection] def art93p4UnitProjection : EnumerationProjection art93p4UnitModel :=
+  art93p4UnitMapping.statement .composition "核设施营运单位"
+    (decode := art93p4UnitMapping.decodeWrapped "核设施营运单位，" "。")
+
+@[legal_model] def art93p5UnitModel : LegalModel (List Art93DefUnit) :=
+  art93p5.literalModel
+    "第93条第5款界定核安全设备的使用场所、功能与子类列举。"
+    "仅核对第93条第5款全文与抽取记录对照。"
+    [.nuclearSafetyEquipment]
+
+@[legal_model] def art93p5UnitMapping : EnumerationMapping art93p5UnitModel :=
+  art93p5UnitModel.mapSingleExplicit
+    "核安全设备，是指在核设施中使用的执行核安全功能的设备，包括核安全机械设备和核安全电气设备。"
+    [.nuclearSafetyEquipment]
+
+@[norm_projection] def art93p5UnitProjection : EnumerationProjection art93p5UnitModel :=
+  art93p5UnitMapping.statement .composition "核安全设备"
+    (decode := art93p5UnitMapping.decodeWrapped "核安全设备，" "。")
+
+@[legal_model] def art93p6UnitModel : LegalModel (List Art93DefUnit) :=
+  art93p6.literalModel
+    "第93条第6款界定乏燃料的辐照与永久卸出要件。"
+    "仅核对第93条第6款全文与抽取记录对照。"
+    [.spentFuel]
+
+@[legal_model] def art93p6UnitMapping : EnumerationMapping art93p6UnitModel :=
+  art93p6UnitModel.mapSingleExplicit "乏燃料，是指在反应堆堆芯内受过辐照并从堆芯永久卸出的核燃料。" [.spentFuel]
+
+@[norm_projection] def art93p6UnitProjection : EnumerationProjection art93p6UnitModel :=
+  art93p6UnitMapping.statement .composition "乏燃料"
+    (decode := art93p6UnitMapping.decodeWrapped "乏燃料，" "。")
+
+@[legal_model] def art93p7UnitModel : LegalModel (List Art93DefUnit) :=
+  art93p7.literalModel
+    "第93条第7款界定停闭的停止运行且不再启动要件。"
+    "仅核对第93条第7款全文与抽取记录对照。"
+    [.shutdown]
+
+@[legal_model] def art93p7UnitMapping : EnumerationMapping art93p7UnitModel :=
+  art93p7UnitModel.mapSingleExplicit "停闭，是指核设施已经停止运行，并且不再启动。" [.shutdown]
+
+@[norm_projection] def art93p7UnitProjection : EnumerationProjection art93p7UnitModel :=
+  art93p7UnitMapping.statement .composition "停闭"
+    (decode := art93p7UnitMapping.decodeWrapped "停闭，" "。")
+
+@[legal_model] def art93p8UnitModel : LegalModel (List Art93DefUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "8"⟩,
+     "退役，是指采取去污、拆除和清除等措施，使核设施不再使用的场所或者设备的辐射剂量满足国家相关标准的要求。"⟩
+    "第93条第8款界定退役的措施与辐射剂量达标要求。"
+    "仅核对第93条第8款全文与抽取记录对照。"
+    [.decommissioning]
+
+@[legal_model] def art93p8UnitMapping : EnumerationMapping art93p8UnitModel :=
+  art93p8UnitModel.mapSingleExplicit
+    "退役，是指采取去污、拆除和清除等措施，使核设施不再使用的场所或者设备的辐射剂量满足国家相关标准的要求。"
+    [.decommissioning]
+
+@[norm_projection] def art93p8UnitProjection : EnumerationProjection art93p8UnitModel :=
+  art93p8UnitMapping.statement .composition "退役"
+    (decode := art93p8UnitMapping.decodeWrapped "退役，" "。")
+
+@[legal_model] def art93p9UnitModel : LegalModel (List Art93DefUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "9"⟩,
+     "经验反馈，是指对核设施的事件、质量问题和良好实践等信息进行收集、筛选、评价、分析、处理和分发，总结推广良好实践经验，防止类似事件和问题重复发生。"⟩
+    "第93条第9款界定经验反馈的信息处理流程与目的。"
+    "仅核对第93条第9款全文与抽取记录对照。"
+    [.experienceFeedback]
+
+@[legal_model] def art93p9UnitMapping : EnumerationMapping art93p9UnitModel :=
+  art93p9UnitModel.mapSingleExplicit
+    "经验反馈，是指对核设施的事件、质量问题和良好实践等信息进行收集、筛选、评价、分析、处理和分发，总结推广良好实践经验，防止类似事件和问题重复发生。"
+    [.experienceFeedback]
+
+@[norm_projection] def art93p9UnitProjection : EnumerationProjection art93p9UnitModel :=
+  art93p9UnitMapping.statement .composition "经验反馈"
+    (decode := art93p9UnitMapping.decodeWrapped "经验反馈，" "。")
+
+@[legal_model] def art93p10UnitModel : LegalModel (List Art93DefUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "10"⟩,
+     "托运人，是指在中华人民共和国境内，申请将托运货物提交运输并获得批准的单位。"⟩
+    "第93条第10款界定托运人的境内、申请与获批单位要件。"
+    "仅核对第93条第10款全文与抽取记录对照。"
+    [.consignor]
+
+@[legal_model] def art93p10UnitMapping : EnumerationMapping art93p10UnitModel :=
+  art93p10UnitModel.mapSingleExplicit "托运人，是指在中华人民共和国境内，申请将托运货物提交运输并获得批准的单位。" [.consignor]
+
+@[norm_projection] def art93p10UnitProjection : EnumerationProjection art93p10UnitModel :=
+  art93p10UnitMapping.statement .composition "托运人"
+    (decode := art93p10UnitMapping.decodeWrapped "托运人，" "。")
 
 end CnLaw.Semantics.NuclearSafetyDefinitions

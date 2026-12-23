@@ -88,6 +88,25 @@ theorem inspection_iff (k : ObjectKind) (a : Approval) (s : FactStatus) :
          (danger = .negated ∧ refused.or residual = .established) then .negated else domain)
        (.all [danger, refused.or residual, .ofBool (decide (m ∈ remedies.expected))]))⟩
 
+/-- 查验中的整改义务取决于危害，后续措施另查拒改或残余隐患，同一节点的矛盾记录待核。 -/
+theorem correction_status (domain danger refused residual : FactStatus) (m : Measure) :
+    correction.expected domain danger refused residual m =
+      if domain = .established then
+        (danger, if (refused = .established ∧ residual = .established) ∨
+            (danger = .negated ∧ (refused = .established ∨ residual = .established)) then
+          .undetermined
+        else if m = .seal ∨ m = .seize then danger.and (refused.or residual)
+        else .negated)
+      else (.undetermined, .undetermined) := by
+  have hm : m ∈ remedies.expected ↔ m = .seal ∨ m = .seize := by cases m <;> decide
+  simp only [correction, FactStatus.and_eq_established_iff, FactStatus.or_eq_established_iff,
+    FactStatus.all, FactStatus.and_established]
+  by_cases h : m ∈ remedies.expected
+  · simp [h, hm.mp h, FactStatus.ofBool, FactStatus.and_established]
+    cases domain <;> split <;> simp_all [inScope]
+  · simp [h, mt hm.mpr h, FactStatus.ofBool, FactStatus.and_negated]
+    cases domain <;> split <;> simp_all [inScope]
+
 theorem refusal_measures (m : Measure) :
     (correction.expected .established .established .established .negated m).2 = .established ↔
       m = .seal ∨ m = .seize := by
@@ -109,6 +128,12 @@ example : (correction.expected .established .established .established .establish
      externalFacts := ["国家安全机关依前款已采取措施、措施种类、危害情形消除。"] },
    fun actual m cleared =>
      inScope (actual.and (.ofBool (decide (m ∈ remedies.expected)))) cleared⟩
+
+/-- 只有确认依前款实际查封或扣押时，解除义务才随危害消除状态确定。 -/
+theorem releaseDue_status (actual : FactStatus) (m : Measure) (cleared : FactStatus) :
+    releaseDue.expected actual m cleared =
+      if actual = .established ∧ (m = .seal ∨ m = .seize) then cleared else .undetermined := by
+  cases actual <;> cases m <;> rfl
 
 theorem release_scope (c : FactStatus) :
     releaseDue.expected .established .seal c = c ∧
@@ -214,6 +239,15 @@ theorem routes (s : Summons) :
      externalFacts := ["本款传唤场景、无正当理由的拒不接受、逃避传唤。"] },
    fun domain unjustifiedRefusal evasion => inScope domain (unjustifiedRefusal.or evasion)⟩
 
+/-- 在传唤场景内，无正当理由拒绝和逃避任一成立即满足强制传唤的行为条件。 -/
+theorem compulsion_status (domain refusal evasion : FactStatus) :
+    compulsion.expected domain refusal evasion =
+      if domain = .established then
+        if refusal = .established ∨ evasion = .established then .established
+        else if refusal = .negated ∧ evasion = .negated then .negated else .undetermined
+      else .undetermined := by
+  cases domain <;> cases refusal <;> cases evasion <;> decide
+
 example : compulsion.expected .established .negated .undetermined = .undetermined := by decide
 
 @[legal_model] def venue : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
@@ -224,6 +258,15 @@ example : compulsion.expected .established .negated .undetermined = .undetermine
      scopeNote := "仅询问地点，不推断住所必在该市县。"
      externalFacts := ["国家安全机关询问被传唤人、在所在市县内指定地点、在本人住所。"] },
    fun domain localDesignated home => inScope domain (localDesignated.or home)⟩
+
+/-- 适用本款时，所在市县指定地点和住所都排除才否定询问地点合规。 -/
+theorem venue_status (domain designated home : FactStatus) :
+    venue.expected domain designated home =
+      if domain = .established then
+        if designated = .established ∨ home = .established then .established
+        else if designated = .negated ∧ home = .negated then .negated else .undetermined
+      else .undetermined := by
+  cases domain <;> cases designated <;> cases home <;> decide
 
 example : venue.expected .established .negated .established = .established := by decide
 
@@ -352,6 +395,23 @@ example : familyNotice.expected .negated .undetermined .established =
      (inScope applies (if suspected.and unrelated = .established then .undetermined
        else .all [a.sufficient, suspected, unrelated.not]), inScope applies unrelated)⟩
 
+/-- 调查措施和对象均在范围内才分别核对批准与用途、无关对象禁令，关联证据冲突时权限待核。 -/
+theorem investigation_status (domain : FactStatus) (m : Measure) (k : ObjectKind) (a : Approval)
+    (suspected unrelated : FactStatus) :
+    investigation.expected domain m k a suspected unrelated =
+      if domain = .established ∧ (m = .seal ∨ m = .seize ∨ m = .freeze) ∧
+          (k = .site ∨ k = .facility ∨ k = .property) then
+        (if suspected = .established ∧ unrelated = .established then .undetermined
+         else (a.chiefApproved.and a.cityOrAbove).and (suspected.and unrelated.not), unrelated)
+      else (.undetermined, .undetermined) := by
+  have hm : m ∈ restraints.expected ↔ m = .seal ∨ m = .seize ∨ m = .freeze := by cases m <;> decide
+  have hk : k ∈ investigationObjects.expected ↔ k = .site ∨ k = .facility ∨ k = .property := by
+    cases k <;> decide
+  simp only [investigation, Approval.sufficient, FactStatus.all, FactStatus.and_established,
+    FactStatus.and_eq_established_iff, ← hm, ← hk]
+  cases domain <;> by_cases h : m ∈ restraints.expected <;>
+    by_cases j : k ∈ investigationObjects.expected <;> simp [h, j, FactStatus.ofBool] <;> constructor <;> rfl
+
 theorem unrelated_object (a : Approval) (s : FactStatus) :
     investigation.expected .established .seize .property a s .established =
       (if s = .established then .undetermined else .negated, .established) := by
@@ -449,6 +509,29 @@ theorem staff_threshold (n : Nat) :
       inScope (domain.and ((listed important.expected).or otherImportant))
        (e.fullRecording.and e.retained))⟩
 
+/-- 共同手续与重要取证录音录像分别按明列措施或另核依据判断，未确认适用的分项待核。 -/
+theorem evidence_status (domain : FactStatus) (m : Option Measure) (other importantOther : FactStatus)
+    (e : Evidence) :
+    evidence.expected domain m other importantOther e =
+      (if domain = .established ∧ (m.isSome ∨ other = .established) then
+         (staffing.expected e.workers).and (e.credentials.and (e.documents.and e.signedAndSealed))
+       else .undetermined,
+       if domain = .established ∧
+           (m = some .inspect ∨ m = some .seal ∨ m = some .seize ∨ importantOther = .established)
+       then e.fullRecording.and e.retained else .undetermined) := by
+  apply Prod.ext
+  · cases m with
+    | none => cases domain <;> cases other <;> simp [evidence, FactStatus.all,
+        FactStatus.and_established, FactStatus.ofBool] <;> rfl
+    | some m =>
+      have h : FactStatus.ofBool (decide (∃ x ∈ common.expected, some m = some x)) =
+          .established := by cases m <;> decide
+      simp only [evidence, h, FactStatus.established_or, FactStatus.all, FactStatus.and_established]
+      cases domain <;> rfl
+  · cases m with
+    | none => cases domain <;> cases importantOther <;> simp [evidence, FactStatus.ofBool] <;> rfl
+    | some m => cases m <;> cases domain <;> cases importantOther <;> rfl
+
 theorem common_steps (e : Evidence) (m : Measure) (o : FactStatus) :
     (evidence.expected .established (some m) o o e).1 = .established ↔
       staffing.expected e.workers = .established ∧ e.credentials = .established ∧
@@ -488,6 +571,17 @@ example : evidence.expected .established none .undetermined .established
      let eligible := inScope (central.and citizen) ((danger.or loss).and limited)
      (eligible, inScope eligible notified)⟩
 
+/-- 主管部门和公民身份确认后核对风险及期限，决定条件成立才在已作决定的假设下核通知。 -/
+theorem citizenDecision_status (central citizen danger loss limited notified : FactStatus) :
+    citizenDecision.expected central citizen danger loss limited notified =
+      if central = .established ∧ citizen = .established then
+        ((danger.or loss).and limited,
+         if (danger = .established ∨ loss = .established) ∧ limited = .established
+         then notified else .undetermined)
+      else (.undetermined, .undetermined) := by
+  cases central <;> cases citizen <;> try rfl
+  cases danger <;> cases loss <;> cases limited <;> rfl
+
 @[legal_model] def suspectNotice : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
   ⟨{ source := ⟨⟨.registered "cn_08_002", "2023-07-01", 33, "2"⟩,
         "对涉嫌间谍行为人员，省级以上国家安全机关可以通知移民管理机构不准其出境。"⟩
@@ -496,6 +590,15 @@ example : evidence.expected .established none .undetermined .established
      scopeNote := "仅判本款通知移民管理机构不准出境的条件，不推定第一款决定权限。"
      externalFacts := ["国家安全机关身份、达到省级、涉嫌间谍行为。"] },
    fun authority provincial suspect => inScope authority (provincial.and suspect)⟩
+
+/-- 机关身份确认后，省级以上和涉嫌间谍行为缺一即否定通知条件，证据不足则待核。 -/
+theorem suspectNotice_status (authority provincial suspect : FactStatus) :
+    suspectNotice.expected authority provincial suspect =
+      if authority = .established then
+        if provincial = .negated ∨ suspect = .negated then .negated
+        else if provincial = .established ∧ suspect = .established then .established else .undetermined
+      else .undetermined := by
+  cases authority <;> cases provincial <;> cases suspect <;> decide
 
 /-- 省级机关并非国务院国家安全主管部门时，第一款不能直接适用。 -/
 theorem provincial_route (citizen danger loss limited notified : FactStatus) :

@@ -10,14 +10,17 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import build_defect_ledger
 import build_review as review
 import review_proof_version
+from verification import ci_scope
 
 
 class ReviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = review.collect()
+        cls.ledger = build_defect_ledger.build_ledger(review.ROOT, include_source_proofs=True)
+        cls.data = review.collect(ledger=cls.ledger)
 
     def test_source_link_uses_live_section_after_block_comment(self):
         rel = Path("CnLawNational/S/Economic/S038.lean")
@@ -72,8 +75,12 @@ class ReviewTests(unittest.TestCase):
 
     def test_distinct_evidence(self):
         semantic, _, numeric, static = self.data["groups"]
-        ledger = json.loads(review.read(review.ROOT / "results/unified_defects_ledger.json"))
+        ledger = self.ledger
         merged = [r for r in semantic + numeric + static if r["dep"] != "行政法规"]
+        scope, = [r for r in merged if r["id"] == "361dfe5b9568"]
+        self.assertEqual(scope["evidence"]["sources"], [["norm_verify", scope["id"]]])
+        self.assertNotIn(scope["id"], {item["primary_id"] for item in ledger["items"]})
+        merged.remove(scope)
         self.assertEqual({r["id"] for r in merged}, {r["primary_id"] for r in ledger["items"]})
         self.assertEqual({i for r in merged for i in [r["id"], *r["aliases"]]},
                          {x["id"] for item in ledger["items"] for x in item["source_ids"]})
@@ -89,10 +96,8 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse(any("reviewStatus" in x for x in numeric))
 
     def test_month_boundary_scope_matches_live_ledger(self):
-        from build_defect_ledger import build_ledger
-
         cid = "896a74238945"
-        item = next(r for r in build_ledger()["items"] if r["primary_id"] == cid)
+        item = next(r for r in self.ledger["items"] if r["primary_id"] == cid)
         record = next(r for group in self.data["groups"] for r in group if r["id"] == cid)
         self.assertEqual(record["headline"], item["title_zh"])
         self.assertEqual(record["summary"], item["summary_zh"])
@@ -375,6 +380,8 @@ class ReviewTests(unittest.TestCase):
                 self.run_pilot(incomplete, missing_part_probe, lang, setup)
 
     def run_pilot(self, data, probe, lang="zh", setup=""):
+        if ci_scope.browser_tests_skipped():
+            self.skipTest("statute-only change: headless browser probes skipped")
         browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
         if not browser:
             self.skipTest("Chrome or Chromium not on PATH")
@@ -385,10 +392,102 @@ class ReviewTests(unittest.TestCase):
             page.write_text(f'<html lang="{lang}"><meta charset="utf-8"><main id="review"></main>'
                             f'<script type="application/json" id="review-data">{payload}</script>'
                             f'<script>{setup}</script><script>{script}</script><script>{probe}</script>', encoding="utf-8")
+            # A sibling headless probe stalled 41.4 s on a shared runner (#2680);
+            # keep a bounded failure with room for cold starts.
             result = subprocess.run([browser, "--headless", "--disable-background-networking",
                                      f"--user-data-dir={tmp}/profile", "--dump-dom", page.as_uri()],
-                                    check=True, capture_output=True, timeout=40)
+                                    check=True, capture_output=True, timeout=120)
             self.assertIn(b"<body>passed</body>", result.stdout[-300:], result.stderr[-500:])
+
+    def test_follow_up_isolates_same_key_history_and_exports_complete_results(self):
+        row = next(r for r in self.data["groups"][0] if review.available(r))
+        change = dict(oldKey=row["key"], material=[], paths=[["Example.main", "Example.helper"]], added=[],
+                      budget=dict(units=150, size=400))
+        change["bindings"] = {
+            side: [dict(relation=relation, binding="Example." + side, path=["Example.root", "Example.helper"],
+                        reasons=["binding_changed"])]
+            for side, relation in (("before", "binding_dependency"), ("after", "model_candidate"))}
+        context = dict(scope="a"*64, comparison=dict(before="a", after="b"), excluded=[],
+                       coverage=dict(compared_declarations=True, unlinked={}, unresolved={}),
+                       changes={row["id"]: change})
+        data = dict(self.data, groups=[[row], [], [], []], pilot=[row["id"]], practice=True, followUp=context)
+        probe = r"""
+        (async()=>{
+          const el=id=>document.getElementById(id), data=JSON.parse(el("review-data").textContent);
+          const {id,key}=data.groups[0][0];
+          const panel=el("case").querySelector("aside").textContent;
+          if(!panel.includes("Example.before") || !panel.includes("Example.after") ||
+             !/模型候选|Model candidate/.test(panel) || !/绑定依赖|Binding dependency/.test(panel))return;
+          const old={id,key,scope:"b".repeat(64),finished:true,choice:"unknown",reason:"earlier"};
+          const file=el("file");
+          Object.defineProperty(file,"files",{value:[{size:200,text:async()=>JSON.stringify({
+            version:"review-2/"+data.edition,records:[old]})}]});
+          await file.onchange();
+          old.references="another reference";
+          await file.onchange();
+          old.scope="c".repeat(64);
+          await file.onchange();
+          await file.onchange();
+          if(document.querySelectorAll("#earlier details").length!==3)return;
+          if(!el("earlier") || el("why").value || !el("save").disabled ||
+             !el("case").textContent.includes("Example.helper"))return;
+          let blob;
+          const blobUrl=URL.createObjectURL.bind(URL);
+          URL.createObjectURL=x=>{blob=x;return "blob:test";};
+          HTMLAnchorElement.prototype.click=()=>{};
+          el("results").click();
+          if(blob)return;
+          el("decision").querySelector("input[value=yes]").click();
+          el("why").value="current";el("why").oninput();
+          if(!el("finish").disabled)return;
+          el("refs").value="public reference";el("refs").oninput();
+          el("why").value="x".repeat(10000);el("why").oninput();
+          el("finish").click();el("results").click();
+          if(blob || !el("message").textContent.includes(id))return;
+          el("why").value="current";el("why").oninput();
+          el("finish").click();el("results").click();
+          // Chrome can dump the DOM before an asynchronous Blob read completes.
+          // Read the exported bytes from the real in-memory URL before returning.
+          const url=blobUrl(blob), read=new XMLHttpRequest();
+          read.open("GET",url,false);
+          try { read.send(); } finally { URL.revokeObjectURL(url); }
+          const result=JSON.parse(read.responseText);
+          if(result.id===id && result.key===key && result.reason==="current" &&
+             result.assessment==="yes" && result.sources[0]==="public reference")
+            document.body.textContent="passed";
+        })();
+        """
+        for lang in ("zh", "en"):
+            with self.subTest(lang=lang):
+                self.run_pilot(data, probe, lang)
+
+    def test_norm_card_is_not_a_ledger_finding_or_proof(self):
+        scope, = [r for r in self.data["groups"][0] if r["id"] == "361dfe5b9568"]
+        finding = dict(scope, id="finding", kind="other", title="Finding",
+                       url=scope["url"] + "?other", theorems=["Example.theorem"])
+        data = dict(self.data, groups=[[scope, finding], [], [], []], practice=False, pilot=[])
+        probe = r"""
+        (()=>{
+          const [scope,finding]=JSON.parse(document.getElementById("review-data").textContent).groups[0];
+          const entry=r=>document.getElementById("r-"+r.id);
+          const material=document.getElementById("material");
+          const select=value=>{material.value=value; material.oninput();};
+          document.getElementById("state").value="4";
+          select("0");
+          if(!/1 项跨来源合并去重总清单|1-item deduplicated defect ledger/.test(
+              document.querySelector(".rv-tabs + .rv-scope-note").textContent))return;
+          if(!entry(scope).querySelector('a[href="'+scope.url+'"]') ||
+              entry(finding).querySelector('a[href="'+finding.url+'"]'))return;
+          select("1");
+          if(entry(scope) || !entry(finding))return;
+          select("3");
+          if(!entry(scope) || entry(finding))return;
+          document.body.textContent="passed";
+        })();
+        """
+        for lang in ("zh", "en"):
+            with self.subTest(lang=lang):
+                self.run_pilot(data, probe, lang)
 
     def test_editorial_callout_and_scope_clarification(self):
         import build_site

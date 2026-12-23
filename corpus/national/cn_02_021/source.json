@@ -1,0 +1,38 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_021",
+    "title_zh": "中华人民共和国国徽法",
+    "edition": "2020-10-17",
+    "effective": "2021-01-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/国徽法",
+    "body_sha256": "8b3ef3d18aaf5598074d935f382f1d6dac985760925b5af2a02ddfbebd3d35e0",
+    "statute_sha256": "8b3ef3d18aaf5598074d935f382f1d6dac985760925b5af2a02ddfbebd3d35e0",
+    "sha256": "77379671f97b69838756ed7e809a530092d9c8297c209f7ca2037e71ff57e27d",
+    "files_sha256": {
+      "第001条.md": "4ca6b90da8fad39ba5ca0554ae5f7d456045942fd62406f0d97e3c4561c3494c",
+      "第002条.md": "35b91134418eaadbe219419d608b2c1a4b037162737b0d82bd6664b47852ddcb",
+      "第003条.md": "c5f5fe7dffc5bbedefb10528e7622ea9c35e236fbc5b285a5e04e9e8d11f02e1",
+      "第004条.md": "5274ff42bf500879c198eb9cc7b4fdbbf536c91093fcf2c98bd5daafa2a781ad",
+      "第005条.md": "5eb49668a1fbb2e05e9f929ecdf4574aaec8053c60df79364e060b0b5ccc1fd7",
+      "第006条.md": "9bb6f49417ec24e58229681a66d02266938eaaeb759e2da85cd4eb4b53b3ce54",
+      "第007条.md": "c2a72fb2cdcff6aeb4ae9405a8fee51433b7a88dc5065c6207fc47dc164a9539",
+      "第008条.md": "575111375e045255648da3015b889c583cf96702ceb838cbd7c4e1edb9cc2903",
+      "第009条.md": "4afa3a40d3b3eefcd77d3a91786e4f4a9c8c5b7544eb91168300aa37bb673601",
+      "第010条.md": "93c2544edb26ef781361d96bc3f9605eb442f196fe0df1287d687aaa4a492b0c",
+      "第011条.md": "77d17d00e7d7a3be044ab52cf9abbc8b39d22bcb1e8ecca469c0a9a57cadaf01",
+      "第012条.md": "447b1dc5807ca9d26e49c9d70fc69c781b1140f2ffdf0b76d62bb382051defc9",
+      "第013条.md": "57bcba6d303351ea60d7d31fb78035e7badc15889e38ab0b116288a01877b2ef",
+      "第014条.md": "f9f2c76977ab637792647089ef94fffce3f9e0353914709de0913903ca1bd58c",
+      "第015条.md": "bb06509bfe8e28d10ce70adb335542dd4b2bf79f109e57abcc6847cc2c60317e",
+      "第016条.md": "aa2790f9da3071376b0c4fd0d31e6642e274531a148543523a7ab6778f82e36e",
+      "第017条.md": "bc7b6af5df817a0a1ca81f71dd365d2f0a94406203ce23b562aa7a3377fb8104",
+      "第018条.md": "967c697fe8c4df9a9f40c9bd5f85e273e5b5338bae8b8fabc315276b1cc638d2",
+      "第019条.md": "103825047e3136718db3a72f45595f8a65a9c7bb8bb1e9298485be63629c2050",
+      "附件1.md": "13a4b80d799a5c5869263c4f850fe72e194cc99aa434c210904326c82df444d4"
+    }
+  }
+]

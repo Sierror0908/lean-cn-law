@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -279,5 +280,250 @@ example : safeguards.expected
     ⟨.negated, .established, .negated, .negated, .undetermined, .negated, .negated⟩
       .negated .negated .negated .established .established =
         (.undetermined, .undetermined) := by decide
+
+/-! ## 逐条机器核验投影（第2、4、15、33、36条） -/
+
+@[legal_model, legal_non_action] inductive WasteRecoveryNormClause where
+  | art2p1CircularEconomyDef
+  | art2p2ReductionDef
+  | art2p3ReuseDef
+  | art2p4ResourceRecoveryDef
+  | art4p1ReductionFirstPrinciple
+  | art4p2ProcessSafeguards
+  | art15p1ProducerMandatoryRecovery
+  | art15p2EntrustedRecovery
+  | art15p3ConsumerHandover
+  | art15p4MandatoryCatalogueAuthority
+  | art33p1ConstructionSelfUtilize
+  | art33p1ConstructionEntrust
+  | art36p1WasteExchangeInfoSystem
+  | art36p2EnterpriseSupplyWaste
+  deriving DecidableEq, Repr
+
+@[legal_model] def art2p1Model : LegalModel (List WasteRecoveryNormClause) :=
+  (reuse.reading.source.atPosition 2 "1"
+    "本法所称循环经济，是指在生产、流通和消费等过程中进行的减量化、再利用、资源化活动的总称。").literalModel
+    "循环经济是指在生产、流通和消费等过程中进行的减量化、再利用、资源化活动的总称。"
+    "仅核对第2条第1款。"
+    [.art2p1CircularEconomyDef]
+
+@[legal_model] def art2p1Mapping : LegalModel.EnumerationMapping art2p1Model :=
+  art2p1Model.mapSingleExplicit "本法所称循环经济，是指在生产、流通和消费等过程中进行的减量化、再利用、资源化活动的总称" [.art2p1CircularEconomyDef]
+
+@[norm_projection] def art2p1Projection : LegalModel.EnumerationProjection art2p1Model :=
+  art2p1Mapping.statement .composition "本法"
+    (decode := art2p1Mapping.decodeExact
+      "循环经济是指在生产、流通和消费等过程中进行的减量化、再利用、资源化活动的总称"
+      "本法所称循环经济，是指在生产、流通和消费等过程中进行的减量化、再利用、资源化活动的总称")
+
+@[legal_model] def art2p2Model : LegalModel (List WasteRecoveryNormClause) :=
+  (reuse.reading.source.atPosition 2 "2"
+    "本法所称减量化，是指在生产、流通和消费等过程中减少资源消耗和废物产生。").literalModel
+    "减量化是指在生产、流通和消费等过程中减少资源消耗和废物产生。"
+    "仅核对第2条第2款。"
+    [.art2p2ReductionDef]
+
+@[legal_model] def art2p2Mapping : LegalModel.EnumerationMapping art2p2Model :=
+  art2p2Model.mapSingleExplicit "本法所称减量化，是指在生产、流通和消费等过程中减少资源消耗和废物产生" [.art2p2ReductionDef]
+
+@[norm_projection] def art2p2Projection : LegalModel.EnumerationProjection art2p2Model :=
+  art2p2Mapping.statement .composition "本法"
+    (decode := art2p2Mapping.decodeExact
+      "减量化是指在生产、流通和消费等过程中减少资源消耗和废物产生"
+      "本法所称减量化，是指在生产、流通和消费等过程中减少资源消耗和废物产生")
+
+@[legal_model] def art2p3Model : LegalModel (List WasteRecoveryNormClause) :=
+  reuse.reading.source.literalModel
+    "再利用是指将废物直接作为产品、经加工后继续作为产品使用，或将全部或部分作为其他产品部件使用。"
+    "仅核对第2条第3款。"
+    [.art2p3ReuseDef]
+
+@[legal_model] def art2p3Mapping : LegalModel.EnumerationMapping art2p3Model :=
+  art2p3Model.mapSingleExplicit "本法所称再利用，是指将废物直接作为产品或者经修复、翻新、再制造后继续作为产品使用，或者将废物的全部或者部分作为其他产品的部件予以使用" [.art2p3ReuseDef]
+
+@[norm_projection] def art2p3Projection : LegalModel.EnumerationProjection art2p3Model :=
+  art2p3Mapping.statement .composition "本法"
+    (decode := art2p3Mapping.decodeExact
+      "再利用是指将废物直接作为产品或者经修复、翻新、再制造后继续作为产品使用，或者将废物的全部或者部分作为其他产品的部件予以使用"
+      "本法所称再利用，是指将废物直接作为产品或者经修复、翻新、再制造后继续作为产品使用，或者将废物的全部或者部分作为其他产品的部件予以使用")
+
+@[legal_model] def art2p4Model : LegalModel (List WasteRecoveryNormClause) :=
+  recovery.reading.source.literalModel
+    "资源化是指将废物直接作为原料进行利用或者对废物进行再生利用。"
+    "仅核对第2条第4款。"
+    [.art2p4ResourceRecoveryDef]
+
+@[legal_model] def art2p4Mapping : LegalModel.EnumerationMapping art2p4Model :=
+  art2p4Model.mapSingleExplicit "本法所称资源化，是指将废物直接作为原料进行利用或者对废物进行再生利用" [.art2p4ResourceRecoveryDef]
+
+@[norm_projection] def art2p4Projection : LegalModel.EnumerationProjection art2p4Model :=
+  art2p4Mapping.statement .composition "本法"
+    (decode := art2p4Mapping.decodeExact
+      "资源化是指将废物直接作为原料进行利用或者对废物进行再生利用"
+      "本法所称资源化，是指将废物直接作为原料进行利用或者对废物进行再生利用")
+
+@[legal_model] def art4p1Model : LegalModel (List WasteRecoveryNormClause) :=
+  (reuse.reading.source.atPosition 4 "1"
+    "发展循环经济应当在技术可行、经济合理和有利于节约资源、保护环境的前提下，按照减量化优先的原则实施。").literalModel
+    "发展循环经济应当在技术可行、经济合理和有利于节约资源、保护环境的前提下按减量化优先原则实施。"
+    "仅核对第4条第1款。"
+    [.art4p1ReductionFirstPrinciple]
+
+@[legal_model] def art4p1Mapping : LegalModel.EnumerationMapping art4p1Model :=
+  art4p1Model.mapSingleExplicit "发展循环经济应当在技术可行、经济合理和有利于节约资源、保护环境的前提下，按照减量化优先的原则实施" [.art4p1ReductionFirstPrinciple]
+
+@[norm_projection] def art4p1Projection : LegalModel.EnumerationProjection art4p1Model :=
+  art4p1Mapping.statement .duty "发展循环经济的单位和个人"
+    (decode := art4p1Mapping.decodeExact
+      "按照减量化优先的原则实施"
+      "发展循环经济应当在技术可行、经济合理和有利于节约资源、保护环境的前提下，按照减量化优先的原则实施")
+    (prerequisites := ["技术可行", "经济合理", "有利于节约资源、保护环境"])
+
+@[legal_model] def art4p2Model : LegalModel (List WasteRecoveryNormClause) :=
+  safeguards.reading.source.literalModel
+    "在废物再利用和资源化过程中，应当保障生产安全，保证产品质量符合国家规定标准并防止产生再次污染。"
+    "仅核对第4条第2款。"
+    [.art4p2ProcessSafeguards]
+
+@[legal_model] def art4p2Mapping : LegalModel.EnumerationMapping art4p2Model :=
+  art4p2Model.mapSingleExplicit "在废物再利用和资源化过程中，应当保障生产安全，保证产品质量符合国家规定的标准，并防止产生再次污染" [.art4p2ProcessSafeguards]
+
+@[norm_projection] def art4p2Projection : LegalModel.EnumerationProjection art4p2Model :=
+  art4p2Mapping.statement .duty "从事废物再利用和资源化活动的单位和个人"
+    (decode := art4p2Mapping.decodeExact
+      "保障生产安全，保证产品质量符合国家规定的标准，并防止产生再次污染"
+      "在废物再利用和资源化过程中，应当保障生产安全，保证产品质量符合国家规定的标准，并防止产生再次污染")
+    (prerequisites := ["在废物再利用和资源化过程中"])
+
+@[legal_model] def art15p1Model : LegalModel (List WasteRecoveryNormClause) :=
+  producer.reading.source.literalModel
+    "生产列入强制回收名录的产品或包装物的企业必须负责回收，并分别负责利用或无害化处置。"
+    "仅核对第15条第1款。"
+    [.art15p1ProducerMandatoryRecovery]
+
+@[legal_model] def art15p1Mapping : LegalModel.EnumerationMapping art15p1Model :=
+  art15p1Model.mapSingleExplicit "生产列入强制回收名录的产品或者包装物的企业，必须对废弃的产品或者包装物负责回收；对其中可以利用的，由各该生产企业负责利用；对因不具备技术经济条件而不适合利用的，由各该生产企业负责无害化处置"
+  [.art15p1ProducerMandatoryRecovery]
+
+@[norm_projection] def art15p1Projection : LegalModel.EnumerationProjection art15p1Model :=
+  art15p1Mapping.statement .duty "生产列入强制回收名录的产品或者包装物的企业"
+    (decode := art15p1Mapping.decodeExact
+      "对废弃的产品或者包装物负责回收；对其中可以利用的，由各该生产企业负责利用；对因不具备技术经济条件而不适合利用的，由各该生产企业负责无害化处置"
+      "生产列入强制回收名录的产品或者包装物的企业，必须对废弃的产品或者包装物负责回收；对其中可以利用的，由各该生产企业负责利用；对因不具备技术经济条件而不适合利用的，由各该生产企业负责无害化处置")
+    (prerequisites := ["生产列入强制回收名录的产品或者包装物"])
+
+@[legal_model] def art15p2Model : LegalModel (List WasteRecoveryNormClause) :=
+  entrusted.reading.source.literalModel
+    "受托负责回收或利用、处置的受托方应当依法和依约履行相应义务。"
+    "仅核对第15条第2款。"
+    [.art15p2EntrustedRecovery]
+
+@[legal_model] def art15p2Mapping : LegalModel.EnumerationMapping art15p2Model :=
+  art15p2Model.mapSingleExplicit "对前款规定的废弃产品或者包装物，生产者委托销售者或者其他组织进行回收的，或者委托废物利用或者处置企业进行利用或者处置的，受托方应当依照有关法律、行政法规的规定和合同的约定负责回收或者利用、处置"
+  [.art15p2EntrustedRecovery]
+
+@[norm_projection] def art15p2Projection : LegalModel.EnumerationProjection art15p2Model :=
+  art15p2Mapping.statement .duty "受托方"
+    (decode := art15p2Mapping.decodeExact
+      "依照有关法律、行政法规的规定和合同的约定负责回收或者利用、处置"
+      "对前款规定的废弃产品或者包装物，生产者委托销售者或者其他组织进行回收的，或者委托废物利用或者处置企业进行利用或者处置的，受托方应当依照有关法律、行政法规的规定和合同的约定负责回收或者利用、处置")
+    (prerequisites := ["生产者委托销售者或者其他组织进行回收的，或者委托废物利用或者处置企业进行利用或者处置的"])
+
+@[legal_model] def art15p3Model : LegalModel (List WasteRecoveryNormClause) :=
+  handover.reading.source.literalModel
+    "对列入强制回收名录的产品和包装物，消费者应当将废弃物交给生产者或其委托回收的销售者或其他组织。"
+    "仅核对第15条第3款。"
+    [.art15p3ConsumerHandover]
+
+@[legal_model] def art15p3Mapping : LegalModel.EnumerationMapping art15p3Model :=
+  art15p3Model.mapSingleExplicit "对列入强制回收名录的产品和包装物，消费者应当将废弃的产品或者包装物交给生产者或者其委托回收的销售者或者其他组织" [.art15p3ConsumerHandover]
+
+@[norm_projection] def art15p3Projection : LegalModel.EnumerationProjection art15p3Model :=
+  art15p3Mapping.statement .duty "消费者"
+    (decode := art15p3Mapping.decodeExact
+      "将废弃的产品或者包装物交给生产者或者其委托回收的销售者或者其他组织"
+      "对列入强制回收名录的产品和包装物，消费者应当将废弃的产品或者包装物交给生产者或者其委托回收的销售者或者其他组织")
+    (prerequisites := ["对列入强制回收名录的产品和包装物"])
+
+@[legal_model] def art15p4Model : LegalModel (List WasteRecoveryNormClause) :=
+  (reuse.reading.source.atPosition 15 "4"
+    "强制回收的产品和包装物的名录及管理办法，由国务院循环经济发展综合管理部门规定。").literalModel
+    "强制回收的产品和包装物名录及管理办法由国务院循环经济发展综合管理部门规定。"
+    "仅核对第15条第4款。"
+    [.art15p4MandatoryCatalogueAuthority]
+
+@[legal_model] def art15p4Mapping : LegalModel.EnumerationMapping art15p4Model :=
+  art15p4Model.mapSingleExplicit "强制回收的产品和包装物的名录及管理办法，由国务院循环经济发展综合管理部门规定" [.art15p4MandatoryCatalogueAuthority]
+
+@[norm_projection] def art15p4Projection : LegalModel.EnumerationProjection art15p4Model :=
+  art15p4Mapping.statement .authority "国务院循环经济发展综合管理部门"
+    (decode := art15p4Mapping.decodeExact
+      "规定强制回收的产品和包装物的名录及管理办法"
+      "强制回收的产品和包装物的名录及管理办法，由国务院循环经济发展综合管理部门规定")
+
+@[legal_model] def art33p1Clause1Model : LegalModel (List WasteRecoveryNormClause) :=
+  (reuse.reading.source.atPosition 33 "1"
+    "建设单位应当对工程施工中产生的建筑废物进行综合利用；").literalModel
+    "建设单位应当对工程施工中产生的建筑废物进行综合利用。"
+    "仅核对第33条第1款前分句。"
+    [.art33p1ConstructionSelfUtilize]
+
+@[legal_model] def art33p1Clause1Mapping : LegalModel.EnumerationMapping art33p1Clause1Model :=
+  art33p1Clause1Model.mapSingleExplicit "建设单位应当对工程施工中产生的建筑废物进行综合利用" [.art33p1ConstructionSelfUtilize]
+
+@[norm_projection] def art33p1Clause1Projection : LegalModel.EnumerationProjection art33p1Clause1Model :=
+  art33p1Clause1Mapping.statement .duty "建设单位"
+    (decode := art33p1Clause1Mapping.decodeExact
+      "对工程施工中产生的建筑废物进行综合利用"
+      "建设单位应当对工程施工中产生的建筑废物进行综合利用")
+
+@[legal_model] def art33p1Clause2Model : LegalModel (List WasteRecoveryNormClause) :=
+  (reuse.reading.source.atPosition 33 "1"
+    "不具备综合利用条件的，应当委托具备条件的生产经营者进行综合利用或者无害化处置。").literalModel
+    "不具备综合利用条件的建设单位应当委托具备条件的生产经营者进行综合利用或无害化处置。"
+    "仅核对第33条第1款后分句。"
+    [.art33p1ConstructionEntrust]
+
+@[legal_model] def art33p1Clause2Mapping : LegalModel.EnumerationMapping art33p1Clause2Model :=
+  art33p1Clause2Model.mapSingleExplicit "不具备综合利用条件的，应当委托具备条件的生产经营者进行综合利用或者无害化处置" [.art33p1ConstructionEntrust]
+
+@[norm_projection] def art33p1Clause2Projection : LegalModel.EnumerationProjection art33p1Clause2Model :=
+  art33p1Clause2Mapping.statement .duty "建设单位"
+    (decode := art33p1Clause2Mapping.decodeExact
+      "委托具备条件的生产经营者进行综合利用或者无害化处置"
+      "不具备综合利用条件的，应当委托具备条件的生产经营者进行综合利用或者无害化处置")
+    (prerequisites := ["不具备综合利用条件"])
+
+@[legal_model] def art36p1Model : LegalModel (List WasteRecoveryNormClause) :=
+  (reuse.reading.source.atPosition 36 "1"
+    "国家支持生产经营者建立产业废物交换信息系统，促进企业交流产业废物信息。").literalModel
+    "国家支持生产经营者建立产业废物交换信息系统并促进企业交流产业废物信息。"
+    "仅核对第36条第1款。"
+    [.art36p1WasteExchangeInfoSystem]
+
+@[legal_model] def art36p1Mapping : LegalModel.EnumerationMapping art36p1Model :=
+  art36p1Model.mapSingleExplicit "国家支持生产经营者建立产业废物交换信息系统，促进企业交流产业废物信息" [.art36p1WasteExchangeInfoSystem]
+
+@[norm_projection] def art36p1Projection : LegalModel.EnumerationProjection art36p1Model :=
+  art36p1Mapping.statement .purpose "国家"
+    (decode := art36p1Mapping.decodeExact
+      "支持生产经营者建立产业废物交换信息系统，促进企业交流产业废物信息"
+      "国家支持生产经营者建立产业废物交换信息系统，促进企业交流产业废物信息")
+
+@[legal_model] def art36p2Model : LegalModel (List WasteRecoveryNormClause) :=
+  production.reading.source.literalModel
+    "企业对生产过程中产生的废物不具备综合利用条件的，应当提供给具备条件的生产经营者进行综合利用。"
+    "仅核对第36条第2款。"
+    [.art36p2EnterpriseSupplyWaste]
+
+@[legal_model] def art36p2Mapping : LegalModel.EnumerationMapping art36p2Model :=
+  art36p2Model.mapSingleExplicit "企业对生产过程中产生的废物不具备综合利用条件的，应当提供给具备条件的生产经营者进行综合利用" [.art36p2EnterpriseSupplyWaste]
+
+@[norm_projection] def art36p2Projection : LegalModel.EnumerationProjection art36p2Model :=
+  art36p2Mapping.statement .duty "企业"
+    (decode := art36p2Mapping.decodeExact
+      "提供给具备条件的生产经营者进行综合利用"
+      "企业对生产过程中产生的废物不具备综合利用条件的，应当提供给具备条件的生产经营者进行综合利用")
+    (prerequisites := ["对生产过程中产生的废物不具备综合利用条件"])
 
 end CnLaw.Semantics.Ecology.WasteRecovery.Duties

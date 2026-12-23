@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "173",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyTerminationGrounds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyTerminationGrounds.art173_grounds_exact"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "173",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyTerminationGrounds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyTerminationGrounds.art173_termination_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "175",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyTerminationGrounds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyTerminationGrounds.art175_grounds_exact"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "175",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyTerminationGrounds",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyTerminationGrounds.art175_termination_iff"
+  }
+]

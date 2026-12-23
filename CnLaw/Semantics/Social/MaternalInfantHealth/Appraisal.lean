@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -17,7 +18,7 @@ open CnLaw CnLaw.Organization
 /-! ## 第25条 -/
 
 @[legal_source] def art25 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_011", "2017-11-05", ⟨25,0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_011", "2017-11-04", ArticleId.ordinary 25, "1"⟩
   quotation := "县级以上地方人民政府可以设立医学技术鉴定组织，负责对婚前医学检查、遗传病诊断和产前诊断结果有异议的进行医学技术鉴定。"
 
 /-- 主体须为地方人民政府；达到县级包括本级。 -/
@@ -25,9 +26,23 @@ open CnLaw CnLaw.Organization
   localGovernment.and countyOrAbove
 
 /-- 其他已知结果与尚不知结果类别（none）分开。 -/
-@[legal_model] inductive ResultKind where
+@[legal_model, legal_non_action] inductive ResultKind where
   | premaritalExam | geneticDiagnosis | prenatalDiagnosis | other
   deriving DecidableEq
+
+attribute [legal_auxiliary "非本条明列的结果类别"] ResultKind.other
+
+@[legal_model] def resultKindsModel : LegalModel (List ResultKind) :=
+  art25.literalModel
+    "第 25 条明列三类可申请医学技术鉴定的异议结果类别。"
+    "仅核对第 25 条明列的三类结果类别。"
+    [.premaritalExam, .geneticDiagnosis, .prenatalDiagnosis]
+
+@[legal_model] def resultKindsMapping : LegalModel.EnumerationMapping resultKindsModel :=
+  resultKindsModel.mapAtoms [
+    ("婚前医学检查", .premaritalExam),
+    ("遗传病诊断", .geneticDiagnosis),
+    ("产前诊断", .prenatalDiagnosis)]
 
 /-- 对具体结果提出异议，独立于当地是否实际设立组织。 -/
 @[legal_model] def inScope (kind : Option ResultKind) (objection : FactStatus) : FactStatus :=
@@ -61,26 +76,53 @@ theorem unknown_result (o : FactStatus) :
 /-! ## 第26条与实施办法第31条 -/
 
 @[legal_source] def art26p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_011", "2017-11-05", ⟨26,0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_011", "2017-11-04", ArticleId.ordinary 26, "1"⟩
   quotation := "从事医学技术鉴定的人员，必须具有临床经验和医学遗传学知识，并具有主治医师以上的专业技术职务。"
 
 @[legal_source] def countyRank : LawSource.SourceText where
-  provision := ⟨.registered "1680", "2023-07-20", ⟨31,0⟩, "2"⟩
+  provision := ⟨.registered "1680", "2023-07-20", ArticleId.ordinary 31, "2"⟩
   quotation := "（一）县级母婴保健医学技术鉴定委员会成员应当具有主治医师以上专业技术职务；"
 
 @[legal_source] def higherRank : LawSource.SourceText where
-  provision := ⟨.registered "1680", "2023-07-20", ⟨31,0⟩, "2"⟩
+  provision := ⟨.registered "1680", "2023-07-20", ArticleId.ordinary 31, "2"⟩
   quotation := "（二）设区的市级和省级母婴保健医学技术鉴定委员会成员应当具有副主任医师以上专业技术职务。"
 
 /-- 仅按实施办法明列层级归类；无法归类用 none。 -/
-@[legal_model] inductive Tier where
+@[legal_model, legal_non_action] inductive Tier where
   | county | districtedCity | province
   deriving DecidableEq
 
 /-- 分别为未达主治、已达主治未达副主任、已达副主任。 -/
-@[legal_model] inductive Rank where
+@[legal_model, legal_non_action] inductive Rank where
   | belowAttending | attending | associateChiefOrAbove
   deriving DecidableEq
+
+attribute [legal_auxiliary "未达到主治医师的职级状态"] Rank.belowAttending
+
+@[legal_model] def tiersModel : LegalModel (List Tier) :=
+  LegalModel.literal countyRank
+    "实施办法第 31 条第 2 款明列三级母婴保健医学技术鉴定委员会层级。"
+    "仅核对县级、设区的市级与省级三级委员会层级。"
+    [.county, .districtedCity, .province]
+    (supporting := [.companion higherRank "设区的市级与省级委员会层级。"])
+
+@[legal_model] def tiersMapping : LegalModel.EnumerationMapping tiersModel :=
+  tiersModel.mapAtoms [
+    ("县级", .county),
+    ("设区的市级", .districtedCity),
+    ("省级", .province)]
+
+@[legal_model] def ranksModel : LegalModel (List Rank) :=
+  LegalModel.literal countyRank
+    "实施办法第 31 条第 2 款明列两档专业技术职务下限。"
+    "仅核对主治医师以上与副主任医师以上两档法定职级。"
+    [.attending, .associateChiefOrAbove]
+    (supporting := [.companion higherRank "设区的市级和省级委员会职级下限。"])
+
+@[legal_model] def ranksMapping : LegalModel.EnumerationMapping ranksModel :=
+  ranksModel.mapAtoms [
+    ("主治医师以上", .attending),
+    ("副主任医师以上", .associateChiefOrAbove)]
 
 /-- 层级未明时，两端职级仍能确定是否满足这三个层级的职级条件。 -/
 @[legal_model] def rankMet (tier : Option Tier) : Option Rank → FactStatus
@@ -132,7 +174,7 @@ theorem rank_unresolved_iff (t : Option Tier) (r : Option Rank) :
     | some r => cases t <;> cases r <;> decide
 
 @[legal_source] def art26p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_011", "2017-11-05", ⟨26,0⟩, "2"⟩
+  provision := ⟨.registered "cn_06_011", "2017-11-04", ArticleId.ordinary 26, "2"⟩
   quotation := "医学技术鉴定组织的组成人员，由卫生行政部门提名，同级人民政府聘任。"
 
 @[legal_model] def appointment (healthNomination sameLevelGovernmentAppointment : FactStatus) :=
@@ -152,7 +194,7 @@ theorem appointment_iff (n a : FactStatus) :
 /-! ## 第27条与实施办法第33条第1款 -/
 
 @[legal_source] def art27 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_011", "2017-11-05", ⟨27,0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_011", "2017-11-04", ArticleId.ordinary 27, "1"⟩
   quotation := "医学技术鉴定实行回避制度。凡与当事人有利害关系，可能影响公正鉴定的人员，应当回避。"
 
 @[legal_model] def mustRecuse (interest possibleBias : FactStatus) :=
@@ -175,7 +217,7 @@ theorem recusal_pending_iff (i b : FactStatus) :
   cases i <;> cases b <;> decide
 
 @[legal_source] def rule33 : LawSource.SourceText where
-  provision := ⟨.registered "1680", "2023-07-20", ⟨33,0⟩, "1"⟩
+  provision := ⟨.registered "1680", "2023-07-20", ArticleId.ordinary 33, "1"⟩
   quotation := "母婴保健医学技术鉴定委员会进行医学鉴定时须有5名以上相关专业医学技术鉴定委员会成员参加。"
 
 /-- 其他实际参加的相关专业委员人数，加上一名拟参加的相关专业委员。
@@ -227,5 +269,82 @@ theorem quorum_examples :
     quorum 4 .established .undetermined = .undetermined ∧
     quorum 4 .established .established = .negated ∧
     quorum 5 .established .established = .established := by decide
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 25、26、27 条） -/
+
+/-- 第 25、26、27 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive AppraisalNormClause where
+  | art25p1r0
+  | art26p1r0
+  | art26p2r0
+  | art27p1r0
+  | art27p1TruncSeg0
+  deriving DecidableEq
+
+-- 第 25 条
+@[legal_model] def nvart25p1r0Model : LegalModel (List AppraisalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 25 "1" "县级以上地方人民政府可以设立医学技术鉴定组织，负责对婚前医学检查、遗传病诊断和产前诊断结果有异议的进行医学技术鉴定。").literalModel
+    "第 25 条第 1 款/项规范（记录 0）。"
+    "仅核对第 25 条第 1 款/项对应规范。"
+    [.art25p1r0]
+
+@[legal_model] def nvart25p1r0Mapping : LegalModel.EnumerationMapping nvart25p1r0Model :=
+  nvart25p1r0Model.mapSingleExplicit "县级以上地方人民政府可以设立医学技术鉴定组织，负责对婚前医学检查、遗传病诊断和产前诊断结果有异议的进行医学技术鉴定" [.art25p1r0]
+
+@[norm_projection] def nvart25p1r0Projection : LegalModel.EnumerationProjection nvart25p1r0Model :=
+  nvart25p1r0Mapping.statement .authority "县级以上地方人民政府"
+    (decode := nvart25p1r0Mapping.decodeExact "设立医学技术鉴定组织，负责对婚前医学检查、遗传病诊断和产前诊断结果有异议的进行医学技术鉴定" "县级以上地方人民政府可以设立医学技术鉴定组织，负责对婚前医学检查、遗传病诊断和产前诊断结果有异议的进行医学技术鉴定")
+
+-- 第 26 条
+@[legal_model] def nvart26p1r0Model : LegalModel (List AppraisalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 26 "1" "从事医学技术鉴定的人员，必须具有临床经验和医学遗传学知识，并具有主治医师以上的专业技术职务。").literalModel
+    "第 26 条第 1 款/项规范（记录 0）。"
+    "仅核对第 26 条第 1 款/项对应规范。"
+    [.art26p1r0]
+
+@[legal_model] def nvart26p1r0Mapping : LegalModel.EnumerationMapping nvart26p1r0Model :=
+  nvart26p1r0Model.mapSingleExplicit "从事医学技术鉴定的人员，必须具有临床经验和医学遗传学知识，并具有主治医师以上的专业技术职务" [.art26p1r0]
+
+@[norm_projection] def nvart26p1r0Projection : LegalModel.EnumerationProjection nvart26p1r0Model :=
+  nvart26p1r0Mapping.statement .duty "从事医学技术鉴定的人员"
+    (decode := nvart26p1r0Mapping.decodeExact "必须具有临床经验和医学遗传学知识，并具有主治医师以上的专业技术职务" "从事医学技术鉴定的人员，必须具有临床经验和医学遗传学知识，并具有主治医师以上的专业技术职务")
+
+@[legal_model] def nvart26p2r0Model : LegalModel (List AppraisalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 26 "2" "医学技术鉴定组织的组成人员，由卫生行政部门提名，同级人民政府聘任。").literalModel
+    "第 26 条第 2 款/项规范（记录 0）。"
+    "仅核对第 26 条第 2 款/项对应规范。"
+    [.art26p2r0]
+
+@[legal_model] def nvart26p2r0Mapping : LegalModel.EnumerationMapping nvart26p2r0Model :=
+  nvart26p2r0Model.mapSingleExplicit "医学技术鉴定组织的组成人员，由卫生行政部门提名，同级人民政府聘任" [.art26p2r0]
+
+@[norm_projection] def nvart26p2r0Projection : LegalModel.EnumerationProjection nvart26p2r0Model :=
+  nvart26p2r0Mapping.statement .procedure "卫生行政部门、同级人民政府"
+    (decode := nvart26p2r0Mapping.decodeExact "医学技术鉴定组织的组成人员由卫生行政部门提名，同级人民政府聘任" "医学技术鉴定组织的组成人员，由卫生行政部门提名，同级人民政府聘任")
+
+-- 第 27 条
+@[legal_model] def nvart27p1r0Model : LegalModel (List AppraisalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 27 "1" "凡与当事人有利害关系，可能影响公正鉴定的人员，应当回避。").literalModel
+    "第 27 条第 1 款/项规范（记录 0）。"
+    "仅核对第 27 条第 1 款/项对应规范。"
+    [.art27p1r0]
+
+@[legal_model] def nvart27p1r0Mapping : LegalModel.EnumerationMapping nvart27p1r0Model :=
+  nvart27p1r0Model.mapSingleExplicit "凡与当事人有利害关系，可能影响公正鉴定的人员，应当回避" [.art27p1r0]
+
+@[norm_projection] def nvart27p1r0Projection : LegalModel.EnumerationProjection nvart27p1r0Model :=
+  nvart27p1r0Mapping.statement .duty "与当事人有利害关系，可能影响公正鉴定的人员"
+    (decode := nvart27p1r0Mapping.decodeExact "应当回避" "凡与当事人有利害关系，可能影响公正鉴定的人员，应当回避")
+    (prerequisites := ["与当事人有利害关系，可能影响公正鉴定"])
+
+@[legal_model] def nvart27p1TruncSeg0Model : LegalModel (List AppraisalNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 27 "1" "医学技术鉴定实行回避制度。").literalModel
+    "第 27 条第 1 款上游抽取截断片段的本地完整映射。"
+    "仅核对第 27 条第 1 款上游抽取截断正文。"
+    [.art27p1TruncSeg0]
+
+@[legal_model] def nvart27p1TruncSeg0Mapping : LegalModel.EnumerationMapping nvart27p1TruncSeg0Model :=
+  nvart27p1TruncSeg0Model.mapSingleExplicit "医学技术鉴定实行回避制度" [.art27p1TruncSeg0]
 
 end CnLaw.Semantics.Social.MaternalInfantHealth.Appraisal

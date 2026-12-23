@@ -1,0 +1,20 @@
+{
+  "id": "investor_suitability_measures",
+  "department": "CivilCommercial",
+  "local_file": "corpus/investor_suitability_measures.md",
+  "lawrefbook_path": "",
+  "china_law_path": "",
+  "source_url": "https://www.csrc.gov.cn/csrc/c101953/c5359211/content.shtml",
+  "title_zh": "证券期货投资者适当性管理办法",
+  "title_en": "Measures for the Suitability Management of Securities and Futures Investors",
+  "norm_level": "departmentalRule",
+  "enacted_date": "2016-12-12",
+  "amended_date": "2022-08-12",
+  "effective_date": "2022-08-12",
+  "expected_start_article": 1,
+  "parent_law_id": null,
+  "sha256": "b42796b1360ae69d4370339082ce57a89bede07e2a1f3789092b23513632dfd5",
+  "bytes": 21002,
+  "lines": 245,
+  "document_number": "中国证券监督管理委员会令第130号（证监会令第177号、第202号修正，第202号令附件1.1重新公布）"
+}

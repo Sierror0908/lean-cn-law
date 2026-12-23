@@ -1,0 +1,182 @@
+[
+  {
+    "law_id": "cn_05_066",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.measureHigherRate_established"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.measureHigherRate_ge_both"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.measureHigherRate_sum_branch"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.measureHigherRate_ordinary_branch"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.measureHigherRate_monotone_measure"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.measureHigherRate_unestablished_none"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.measureHigherRate_negative_none"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.generalRateAnchor_preApproved"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.generalRateAnchor_not_preApproved"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.generalRateAnchor_undetermined_none"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.specialRateAnchor_any_established"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.specialRateAnchor_all_negated"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.specialRateAnchor_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.supplementaryRateAnchor_special"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.supplementaryRateAnchor_general"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.supplementaryRateAnchor_unestablished_none"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.supplementaryRateAnchor_special_undetermined_none"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.recoveryRateAnchor_violationDay"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.recoveryRateAnchor_discoveryDay"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.recoveryRateAnchor_undetermined_none"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_adValorem"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_adValorem_irrelevant_inputs"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_specific"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_specific_irrelevant_inputs"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_compound"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_compound_eq_sum"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_compound_ge_components"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_zero_price_quantity"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_monotone_price"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment",
+    "theorem": "CnLaw.Semantics.Economic.CustomsDuty.RateTimingAndAssessment.taxAssessment_negative_none"
+  }
+]

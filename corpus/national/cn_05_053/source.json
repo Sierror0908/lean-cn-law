@@ -1,0 +1,35 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_053",
+    "title_zh": "中华人民共和国耕地占用税法",
+    "edition": "2018-12-29",
+    "effective": "2019-09-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/耕地占用税法",
+    "body_sha256": "1020bf9052cdb78936cd090dd401b66229f566d28c0452914c695ba9eee5e5d2",
+    "statute_sha256": "1020bf9052cdb78936cd090dd401b66229f566d28c0452914c695ba9eee5e5d2",
+    "sha256": "11319fec39451bdf4944b4052ebcc7e9485ce126afd956a70ecc3d4ac30447c7",
+    "files_sha256": {
+      "README.md": "294018525ca75160baafd61135b949b4762472773723c03756e8ee7bad523d8c",
+      "第001条.md": "29a9ab8511c1682f21f1b3d2e3b0973805ac72b54662ef9760950af2565b50ff",
+      "第002条.md": "0372344de94bdc49f2ec79320c6db617769e4a8a8828a89db948b674f9362b79",
+      "第003条.md": "a263946a25e167f33a78c50218b9fdf67a683e5633cced4177793801ef922a51",
+      "第004条.md": "adb75880bdb8167acf92a511d1bdc0d1dddbfa6760e6994d7b63ea3055a74bd7",
+      "第005条.md": "930a1a630fe47bbe0fb97a082f1fc016b443344db19f46936eec231d2c998548",
+      "第006条.md": "5b59b61307fc575b229f467f4b2c472b37b0990ecdabdc2175722df52eca5670",
+      "第007条.md": "efbb9c11a6c92835c4835354ecff2c01232c0fbcd73e441a8503b8fe7aeeb759",
+      "第008条.md": "90e50c37f880fc00af297bd8fb3e3fa406b8bb2080ecf0dc20cd8742280409b8",
+      "第009条.md": "ea8a65b89c4b87e454086510f0f6b494e9a25a55be3c9bbedfbfd2d89b359374",
+      "第010条.md": "1acd293550fabd982dcb34d88ffc8ca1b9cd9361a0ffa39531fc3f264ac1b56b",
+      "第011条.md": "489b759c0618f82a6c7d2d58d372d62f7502af6ede5d7b3a2e9dbe760dc0311e",
+      "第012条.md": "df97fedd0ad7fb4433d1123becbe15d8ece7c34ecb48f2a2710271df5ba30ce6",
+      "第013条.md": "847e46bcb51cec9ad31a9952afe96f7a956678ca27af8b2e38d72a6722b581dc",
+      "第014条.md": "01f2c3f4af77a0c5ec314b87eed084804e7c6b0a5122d608f38b70df29401118",
+      "第015条.md": "131d40c154fae2125edbd88317c410cfc9953f2795157f7a3645a031ef9e59ed",
+      "第016条.md": "da0c3bd957c1062b43b23ed033e665552f2f3d10540d9a69ca1b3e33cb5e2d4f"
+    }
+  }
+]

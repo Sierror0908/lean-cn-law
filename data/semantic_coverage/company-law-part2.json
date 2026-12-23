@@ -1,0 +1,782 @@
+[
+  {
+    "law_id": "cn_03_007",
+    "article": "134",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art134_listed_company_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "135",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art135_trigger_and_compliance_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "136",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art136_governance_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "137",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art137_prior_approval_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "138",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art138_board_secretary_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "139",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art139_escalation_and_compliance_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art140_disclosure_and_nominee_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "141",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art141_cross_holding_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "142",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art142_share_par_regime_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "143",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art143_fair_issuance_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "144",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art144_class_share_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "145",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art145_class_share_charter_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "147",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art147_registered_stock_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "148",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art148_par_issue_price_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "149",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art149_certificate_form_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "150",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art150_stock_delivery_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "151",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art151_new_share_resolution_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "152",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art152_three_year_window_full_characterization"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "153",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art153_board_issuance_vote_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "154",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art154_public_offering_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art155_underwriting_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "156",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ListedCompanyAndShareIssuance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ListedCompanyAndShareIssuance.art156_bank_collection_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "157",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art157_share_transfer_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "158",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art158_transfer_venue_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "159",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art159_register_change_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "160",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art160_calendar_lockup_full_and_disagreement"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "161",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art161_six_month_disposal_full_characterization"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "163",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art163_financial_assistance_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "164",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art164_lost_stock_reissue_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "165",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art165_listed_trading_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "166",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art166_listed_disclosure_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "167",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art167_shareholder_inheritance_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "168",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art168_state_invested_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "169",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art169_contributor_authority_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "170",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art170_party_org_governance_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "171",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art171_wholly_state_charter_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "172",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art172_delegation_boundary_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "173",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art173_wholly_state_board_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "174",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art174_manager_appointment_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "175",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art175_concurrent_office_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "176",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art176_audit_committee_replacement_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "177",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.ShareTransferAndStateInvested",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.ShareTransferAndStateInvested.art177_internal_compliance_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "178",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art178_within_years_bar_full_characterization"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "179",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art179_compliance_duty_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "180",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art180_fiduciary_duty_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "181",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art181_prohibited_act_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "182",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art182_self_dealing_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "183",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art183_corporate_opportunity_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "184",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art184_non_compete_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "185",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art185_board_recusal_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "186",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art186_disgorgement_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "187",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art187_attendance_inquiry_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "188",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art188_company_damages_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "189",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art189_derivative_suit_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "190",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art190_direct_suit_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "191",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art191_external_tort_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "192",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art192_shadow_instruction_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "193",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DirectorsOfficersDuties",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DirectorsOfficersDuties.art193_director_insurance_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "194",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art194_corporate_bond_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "195",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art195_public_bond_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "196",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art196_paper_bond_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "197",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art197_registered_bond_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "198",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art198_bond_register_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "199",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art199_depository_system_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "200",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art200_bond_transfer_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "201",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art201_bond_endorsement_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "202",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art202_convertible_bond_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "203",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art203_conversion_option_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "204",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art204_bondholder_meeting_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "205",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art205_bond_trustee_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "206",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art206_trustee_duty_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "207",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art207_accounting_system_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "208",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art208_annual_report_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "209",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art209_report_delivery_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "210",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art210_profit_distribution_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "211",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art211_illegal_dividend_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "212",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art212_dividend_deadline_full_characterization"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "213",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art213_capital_reserve_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "214",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art214_reserve_use_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "215",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art215_auditor_decision_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "216",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art216_audit_materials_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "217",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.CorporateBondsAndFinance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.CorporateBondsAndFinance.art217_offbook_and_account_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "218",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art218_merger_effect_full"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "219",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art219_short_form_merger_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "220",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art220_merger_procedure_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "221",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art221_merger_succession_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "222",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art222_division_procedure_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "223",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art223_division_debt_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "225",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art225_simple_reduction_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "226",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art226_illegal_reduction_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "227",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art227_preemptive_increase_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "228",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.MergerDivisionCapitalChanges",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.MergerDivisionCapitalChanges.art228_capital_increase_payment_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "229",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art229_dissolution_disclosure_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "230",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art230_continuation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "231",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art231_judicial_dissolution_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "232",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art232_liquidation_obligation_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "233",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art233_court_liquidation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "234",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art234_liquidation_power_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "235",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art235_liquidation_notice_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "236",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art236_liquidation_waterfall_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "237",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art237_bankruptcy_transition_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "238",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art238_committee_liability_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "239",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art239_deregistration_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "240",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art240_simple_deregistration_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "241",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art241_three_years_full_characterization"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "242",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art242_bankruptcy_referral_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "243",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art243_foreign_company_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "244",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art244_branch_establishment_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "245",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art245_branch_rep_and_funds_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "246",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art246_branch_name_charter_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "247",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art247_branch_liability_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "248",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art248_branch_conduct_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "249",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.DissolutionLiquidationAndForeignBranches",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.DissolutionLiquidationAndForeignBranches.art249_branch_withdrawal_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "250",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art250_registration_fraud_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "251",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art251_disclosure_penalty_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "252",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art252_contribution_default_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "253",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art253_capital_flight_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "254",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art254_accounting_offense_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "255",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art255_creditor_notice_offense_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "256",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art256_liquidation_offense_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "257",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art257_intermediary_liability_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "258",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art258_registry_misconduct_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "259",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art259_impersonation_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "260",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art260_six_month_threshold_full_characterization"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "261",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art261_unauthorized_foreign_branch_full_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "262",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art262_national_security_revocation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "263",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art263_civil_priority_full"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "264",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art264_criminal_referral_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "265",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art265_controlling_shareholder_full_and_exact_disagreement"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "266",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LegalLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art266_in_force_full_characterization"
+  }
+]

@@ -9,7 +9,20 @@
       "items": "CnLawNational.N.CivilCommercial.S001.items",
       "statute": "CnLawNational.S.CivilCommercial.S001.statute",
       "fingerprint": "CnLawNational.S.CivilCommercial.S001.sha256",
-      "sha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5"
+      "sha256": "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5",
+      "complete_text": {
+        "manifest": "corpus/manifest.json",
+        "corpus_ids": [
+          "civil_code_general",
+          "civil_code_property",
+          "civil_code_contracts",
+          "civil_code_personality",
+          "civil_code_family",
+          "civil_code_succession",
+          "civil_code_tort",
+          "civil_code_supplementary"
+        ]
+      }
     },
     {
       "declaration": "NormSemanticsPilot.constitution",
@@ -35,7 +48,11 @@
       "items": "CnLawNational.N.Constitutional.S007.items",
       "statute": "CnLawNational.S.Constitutional.S007.statute",
       "fingerprint": "CnLawNational.S.Constitutional.S007.sha256",
-      "sha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9"
+      "sha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+      "complete_text": {
+        "manifest": "corpus/national/cn_02_007/source.json",
+        "file": "articles"
+      }
     },
     {
       "declaration": "NormSemanticsPilot.electoral",
@@ -57,7 +74,11 @@
       "items": "CnLawNational.N.Constitutional.S035.items",
       "statute": "CnLawNational.S.Constitutional.S035.statute",
       "fingerprint": "CnLawNational.S.Constitutional.S035.sha256",
-      "sha256": "60f2a776f5c42086fc97155ffdfe1aa9db15a06e4db9acd79a73ba42116d2fd4"
+      "sha256": "60f2a776f5c42086fc97155ffdfe1aa9db15a06e4db9acd79a73ba42116d2fd4",
+      "complete_text": {
+        "manifest": "corpus/manifest.json",
+        "corpus_id": "legislation_law"
+      }
     },
     {
       "declaration": "NormSemanticsPilot.snapshot_cn_09_009",

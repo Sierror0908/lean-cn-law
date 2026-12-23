@@ -19,8 +19,9 @@ jobs:
     concurrency:
       group: contributor-wall
       cancel-in-progress: false
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository == 'lean-cn-law/lean-cn-law'
     runs-on: ubuntu-latest
+    environment: generated-sync
     steps:
       - name: Checkout main (trusted base)
         uses: actions/checkout@v5
@@ -75,10 +76,24 @@ jobs:
             echo "Contributor wall already up to date."
           fi
 
+      - name: Mint short-lived sync App token (direct push only)
+        id: sync-app
+        continue-on-error: true
+        if: steps.changes.outputs.changed == 'true' && vars.SYNC_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+          owner: lean-cn-law
+          repositories: lean-cn-law
+          permission-contents: write
+
       - name: Write back to main (with protected-branch rolling PR fallback)
         if: steps.changes.outputs.changed == 'true'
         id: writeback
         env:
+          SYNC_APP_CLIENT_ID: ${{ vars.SYNC_APP_CLIENT_ID }}
+          SYNC_PUSH_TOKEN: ${{ steps.sync-app.outputs.token }}
           USE_BUILTIN_TOKEN: ${{ secrets.SYNC_WRITE_TOKEN == '' }}
           GH_TOKEN: ${{ secrets.SYNC_WRITE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
@@ -87,12 +102,35 @@ jobs:
           git commit -m "chore(contributors): sync equal contributor wall [skip ci]"
 
           git pull --rebase origin main
+          orig_hdr="$(git config --get http.https://github.com/.extraheader || true)"
+          extraheader_swapped=false
+          restore_extraheader() {
+            if [ "$extraheader_swapped" = true ]; then
+              git config --unset-all http.https://github.com/.extraheader 2>/dev/null || true
+              if [ -n "$orig_hdr" ]; then
+                git config http.https://github.com/.extraheader "$orig_hdr"
+              fi
+              extraheader_swapped=false
+            fi
+          }
+          trap restore_extraheader EXIT
+          if [ -n "${SYNC_PUSH_TOKEN:-}" ]; then
+            push_hdr="$(printf 'x-access-token:%s' "$SYNC_PUSH_TOKEN" | base64 | tr -d '\n')"
+            echo "::add-mask::$push_hdr"
+            extraheader_swapped=true
+            git config --unset-all http.https://github.com/.extraheader 2>/dev/null || true
+            git config http.https://github.com/.extraheader "AUTHORIZATION: basic $push_hdr"
+          elif [ -n "${SYNC_APP_CLIENT_ID:-}" ]; then
+            echo "::warning::Short-lived sync App token unavailable; falling back to default token/rolling PR."
+          fi
           if git push origin HEAD:main; then
+            restore_extraheader
             echo "pushed_main=true" >> "$GITHUB_OUTPUT"
             printf '\nCommitted and pushed refreshed equal contributor wall directly to `main`.\n' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 
+          restore_extraheader
           echo "pushed_main=false" >> "$GITHUB_OUTPUT"
           echo "Direct push to protected main was rejected; falling back to rolling sync PR."
           git commit --amend -m "chore(contributors): sync equal contributor wall"
@@ -115,10 +153,16 @@ jobs:
       - name: Dispatch org website publish (Publish community website)
         if: steps.writeback.outputs.pushed_main == 'true'
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ORG_DISPATCH_TOKEN: ${{ secrets.ORG_PAGES_DISPATCH_TOKEN || secrets.SYNC_WRITE_TOKEN }}
         run: |
+          if gh workflow run publish-community.yml -R "$GITHUB_REPOSITORY" --ref main; then
+            printf '\nDispatched `publish-community.yml` on `main` to refresh the community website.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ -z "$ORG_DISPATCH_TOKEN" ]; then
-            printf '\nOrg Pages dispatch token (`ORG_PAGES_DISPATCH_TOKEN`) is not configured; `lean-cn-law/lean-cn-law.github.io` (`Publish community website`) will pick up the updated `site/assets/contributors.json` on its scheduled 30-minute run.\n' >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Could not dispatch publish-community.yml and ORG_PAGES_DISPATCH_TOKEN is not configured; org Pages scheduled sync will publish automatically."
+            printf '\nCould not dispatch `publish-community.yml` and `ORG_PAGES_DISPATCH_TOKEN` is not configured; org Pages scheduled sync will publish automatically.\n' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           if GH_TOKEN="$ORG_DISPATCH_TOKEN" gh api --method POST \
@@ -126,7 +170,7 @@ jobs:
             -f ref=main; then
             printf '\nDispatched `Publish community website` on `lean-cn-law/lean-cn-law.github.io`.\n' >> "$GITHUB_STEP_SUMMARY"
           else
-            printf '\n::warning::Could not dispatch `Publish community website` (insufficient cross-repo token scope); org Pages scheduled sync will publish automatically.\n'
+            echo "::warning::Could not dispatch Publish community website (insufficient cross-repo token scope); org Pages scheduled sync will publish automatically."
           fi
 
       - name: Upload contributor wall patch artifact (fallback)

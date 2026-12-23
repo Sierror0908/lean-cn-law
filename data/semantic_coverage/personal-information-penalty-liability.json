@@ -1,0 +1,290 @@
+[
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph1_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph1_organization_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph1_person_ceiling_tenth_of_organization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph1_person_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph1_only_failure_of_duty_person"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph2_ceiling_thresholds"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph2_organization_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph2_ceiling_monotone"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph2_person_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph2_suspension_or_revocation_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph2_position_ban_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph2_only_failure_of_duty_serious"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article66Paragraph2_person_and_qualifications_turnover_independent"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article67_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article67_gates"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article67_established_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article67_negated_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article68Paragraph1_established"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article68Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article68Paragraph1_established_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article68Paragraph1_negated_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article68Paragraph2_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article68Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article68Paragraph2_established_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article68Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article69Paragraph1_established"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article69Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article69Paragraph1_established_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article69Paragraph1_negated_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article69Paragraph2_each_basis_independent"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article69Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article69Paragraph2_amount_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article69Paragraph2_equal_bases_agree"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article70_established"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article70_gates"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article70_procuratorate_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article70_all_subjects_equal"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article70_procuratorate_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article70_consumer_organization_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article70_designated_organization_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article71_each_referral_independent"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article71_gates"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article71_public_security_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article71_criminal_iff"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article71_public_security_characterization"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability",
+    "theorem": "CnLaw.Semantics.Economic.PersonalInformation.PenaltyLiability.article71_criminal_characterization"
+  }
+]

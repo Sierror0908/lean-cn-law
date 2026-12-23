@@ -1,6 +1,7 @@
 import Init
 
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 /-!
 # CnLaw.Semantics.NuclearSafetyScopeDefinitions — 《中华人民共和国核安全法》第2条适用范围与定义、第93条补建定义语义建模（节选）
 
@@ -478,21 +479,21 @@ def demoOutput : IO Unit := do
 `CnLawNational/N/Administrative/S066/Part001.lean`（i_1–i_4）与 `Part002.lean`（i_172、i_177–i_179）。 -/
 
 @[legal_source] def art2p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 2, "1"⟩, "在中华人民共和国领域及管辖的其他海域内，对核设施、核材料及相关放射性废物采取充分的预防、保护、缓解和监管等安全措施，防止由于技术原因、人为原因或者自然灾害造成核事故，最大限度减轻核事故情况下的放射性后果的活动，适用本法。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 2, "1"⟩, "在中华人民共和国领域及管辖的其他海域内，对核设施、核材料及相关放射性废物采取充分的预防、保护、缓解和监管等安全措施，防止由于技术原因、人为原因或者自然灾害造成核事故，最大限度减轻核事故情况下的放射性后果的活动，适用本法。"⟩
 @[legal_source] def art2p2 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 2, "2"⟩, "核设施，是指：（一）核电厂、核热电厂、核供汽供热厂等核动力厂及装置；（二）核动力厂以外的研究堆、实验堆、临界装置等其他反应堆；（三）核燃料生产、加工、贮存和后处理设施等核燃料循环设施；（四）放射性废物的处理、贮存、处置设施。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 2, "2"⟩, "核设施，是指：\n（一）核电厂、核热电厂、核供汽供热厂等核动力厂及装置；\n（二）核动力厂以外的研究堆、实验堆、临界装置等其他反应堆；\n（三）核燃料生产、加工、贮存和后处理设施等核燃料循环设施；\n（四）放射性废物的处理、贮存、处置设施。"⟩
 @[legal_source] def art2p3 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 2, "3"⟩, "核材料，是指：（一）铀－235材料及其制品；（二）铀－233材料及其制品；（三）钚－239材料及其制品；（四）法律、行政法规规定的其他需要管制的核材料。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 2, "3"⟩, "核材料，是指：\n（一）铀－235材料及其制品；\n（二）铀－233材料及其制品；\n（三）钚－239材料及其制品；\n（四）法律、行政法规规定的其他需要管制的核材料。"⟩
 @[legal_source] def art2p4 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 2, "4"⟩, "放射性废物，是指核设施运行、退役产生的，含有放射性核素或者被放射性核素污染，其浓度或者比活度大于国家确定的清洁解控水平，预期不再使用的废弃物。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 2, "4"⟩, "放射性废物，是指核设施运行、退役产生的，含有放射性核素或者被放射性核素污染，其浓度或者比活度大于国家确定的清洁解控水平，预期不再使用的废弃物。"⟩
 @[legal_source] def art93p3 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 93, "3"⟩, "纵深防御，是指通过设定一系列递进并且独立的防护、缓解措施或者实物屏障，防止核事故发生，减轻核事故后果。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "3"⟩, "纵深防御，是指通过设定一系列递进并且独立的防护、缓解措施或者实物屏障，防止核事故发生，减轻核事故后果。"⟩
 @[legal_source] def art93p8 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 93, "8"⟩, "退役，是指采取去污、拆除和清除等措施，使核设施不再使用的场所或者设备的辐射剂量满足国家相关标准的要求。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "8"⟩, "退役，是指采取去污、拆除和清除等措施，使核设施不再使用的场所或者设备的辐射剂量满足国家相关标准的要求。"⟩
 @[legal_source] def art93p9 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 93, "9"⟩, "经验反馈，是指对核设施的事件、质量问题和良好实践等信息进行收集、筛选、评价、分析、处理和分发，总结推广良好实践经验，防止类似事件和问题重复发生。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "9"⟩, "经验反馈，是指对核设施的事件、质量问题和良好实践等信息进行收集、筛选、评价、分析、处理和分发，总结推广良好实践经验，防止类似事件和问题重复发生。"⟩
 @[legal_source] def art93p10 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 93, "10"⟩, "托运人，是指在中华人民共和国境内，申请将托运货物提交运输并获得批准的单位。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "10"⟩, "托运人，是指在中华人民共和国境内，申请将托运货物提交运输并获得批准的单位。"⟩
 
 @[legal_model] def modelArt2p1 : LegalModel (ScopeFacts → Bool) := LegalModel.mk
   { source := art2p1
@@ -557,5 +558,86 @@ def demoOutput : IO Unit := do
     scopeNote := "只界定第93条第10款用语；运输章的具体义务不在本模型内。"
     assumptions := ["四要件为外部事实认定。"]
     externalFacts := ["境内、申请、批准与单位属性。"] } isConsignor
+
+/-! ### 第 2 条全四款官方单元映射与 NormVerify 结构化对照（第 93 条由 NuclearSafetyDefinitions 主责投影） -/
+
+/-- 第 2 条全部四款（适用范围、核设施、核材料、放射性废物）规范单元标识。 -/
+@[legal_model, legal_non_action]
+inductive Art2ScopeUnit where
+  | applicabilityScope
+  | nuclearFacilityDef
+  | nuclearMaterialDef
+  | radioactiveWasteDef
+  deriving DecidableEq, Repr
+
+@[legal_model] def art2p1UnitModel : LegalModel (List Art2ScopeUnit) :=
+  art2p1.literalModel
+    "第2条第1款界定本法在中华人民共和国领域及管辖的其他海域内的适用范围与核安全活动对象。"
+    "仅核对第2条第1款全文与抽取记录对照。"
+    [.applicabilityScope]
+
+@[legal_model] def art2p1UnitMapping : EnumerationMapping art2p1UnitModel :=
+  art2p1UnitModel.mapSingleExplicit
+    "在中华人民共和国领域及管辖的其他海域内，对核设施、核材料及相关放射性废物采取充分的预防、保护、缓解和监管等安全措施，防止由于技术原因、人为原因或者自然灾害造成核事故，最大限度减轻核事故情况下的放射性后果的活动，适用本法。"
+    [.applicabilityScope]
+
+@[norm_projection] def art2p1UnitProjection : EnumerationProjection art2p1UnitModel :=
+  art2p1UnitMapping.statement .purpose
+    "在中华人民共和国领域及管辖的其他海域内从事核设施、核材料及相关放射性废物安全活动的单位和个人"
+    (decode := art2p1UnitMapping.decodeExact
+      "对核设施、核材料及相关放射性废物采取充分的预防、保护、缓解和监管等安全措施，防止造成核事故，最大限度减轻放射性后果的活动，适用本法"
+      "在中华人民共和国领域及管辖的其他海域内，对核设施、核材料及相关放射性废物采取充分的预防、保护、缓解和监管等安全措施，防止由于技术原因、人为原因或者自然灾害造成核事故，最大限度减轻核事故情况下的放射性后果的活动，适用本法。")
+    (territorialScope := some "中华人民共和国领域及管辖的其他海域")
+
+@[legal_model] def art2p2UnitModel : LegalModel (List Art2ScopeUnit) :=
+  art2p2.literalModel
+    "第2条第2款分四项界定核设施法定范围。"
+    "仅核对第2条第2款全文与合并换行抽取记录对照。"
+    [.nuclearFacilityDef]
+
+@[legal_model] def art2p2UnitMapping : EnumerationMapping art2p2UnitModel :=
+  art2p2UnitModel.mapSingleExplicit
+    "核设施，是指：\n（一）核电厂、核热电厂、核供汽供热厂等核动力厂及装置；\n（二）核动力厂以外的研究堆、实验堆、临界装置等其他反应堆；\n（三）核燃料生产、加工、贮存和后处理设施等核燃料循环设施；\n（四）放射性废物的处理、贮存、处置设施。"
+    [.nuclearFacilityDef]
+
+@[norm_projection] def art2p2UnitProjection : EnumerationProjection art2p2UnitModel :=
+  art2p2UnitMapping.statement .composition "核设施"
+    (decode := art2p2UnitMapping.decodeExact
+      "是指核电厂、核热电厂、核供汽供热厂等核动力厂及装置；核动力厂以外的研究堆、实验堆、临界装置等其他反应堆；核燃料生产、加工、贮存和后处理设施等核燃料循环设施；放射性废物的处理、贮存、处置设施"
+      "核设施，是指：\n（一）核电厂、核热电厂、核供汽供热厂等核动力厂及装置；\n（二）核动力厂以外的研究堆、实验堆、临界装置等其他反应堆；\n（三）核燃料生产、加工、贮存和后处理设施等核燃料循环设施；\n（四）放射性废物的处理、贮存、处置设施。")
+    (joinPrintedLines := true)
+
+@[legal_model] def art2p3UnitModel : LegalModel (List Art2ScopeUnit) :=
+  art2p3.literalModel
+    "第2条第3款分四项界定核材料法定范围。"
+    "仅核对第2条第3款全文与合并换行抽取记录对照。"
+    [.nuclearMaterialDef]
+
+@[legal_model] def art2p3UnitMapping : EnumerationMapping art2p3UnitModel :=
+  art2p3UnitModel.mapSingleExplicit
+    "核材料，是指：\n（一）铀－235材料及其制品；\n（二）铀－233材料及其制品；\n（三）钚－239材料及其制品；\n（四）法律、行政法规规定的其他需要管制的核材料。"
+    [.nuclearMaterialDef]
+
+@[norm_projection] def art2p3UnitProjection : EnumerationProjection art2p3UnitModel :=
+  art2p3UnitMapping.statement .composition "核材料"
+    (decode := art2p3UnitMapping.decodeExact
+      "是指铀－235材料及其制品；铀－233材料及其制品；钚－239材料及其制品；法律、行政法规规定的其他需要管制的核材料"
+      "核材料，是指：\n（一）铀－235材料及其制品；\n（二）铀－233材料及其制品；\n（三）钚－239材料及其制品；\n（四）法律、行政法规规定的其他需要管制的核材料。")
+    (joinPrintedLines := true)
+
+@[legal_model] def art2p4UnitModel : LegalModel (List Art2ScopeUnit) :=
+  art2p4.literalModel
+    "第2条第4款界定放射性废物的产生来源、放射性核素状态、清洁解控水平与废弃属性。"
+    "仅核对第2条第4款全文与抽取记录对照。"
+    [.radioactiveWasteDef]
+
+@[legal_model] def art2p4UnitMapping : EnumerationMapping art2p4UnitModel :=
+  art2p4UnitModel.mapSingleExplicit
+    "放射性废物，是指核设施运行、退役产生的，含有放射性核素或者被放射性核素污染，其浓度或者比活度大于国家确定的清洁解控水平，预期不再使用的废弃物。"
+    [.radioactiveWasteDef]
+
+@[norm_projection] def art2p4UnitProjection : EnumerationProjection art2p4UnitModel :=
+  art2p4UnitMapping.statement .composition "放射性废物"
+    (decode := art2p4UnitMapping.decodeWrapped "放射性废物，" "。")
 
 end CnLaw.Semantics.NuclearSafetyScopeDefinitions

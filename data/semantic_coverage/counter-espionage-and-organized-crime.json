@@ -1,0 +1,920 @@
+[
+  {
+    "law_id": "cn_08_002",
+    "article": "1",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "2",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art2_principles_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "3",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art3_legality_rights_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "4",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.espionage_and_third_country_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "4",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.third_country_requires_prc_harm"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "5",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art5_coordination_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "6",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art6_competent_organ_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "7",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.citizen_harm_breaches_art7"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "8",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art8_support_secrecy_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "9",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.protection_and_reward_triggers"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "10",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art10_extraterritorial_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "11",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art11_conduct_and_info_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "12",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art12_tiered_prevention_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "13",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art13_publicity_education_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "14",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art14_secret_acquisition_breach_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "15",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art15_spy_equipment_breach_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art16_reporting_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "17",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art17_key_unit_system_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "18",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art18_key_unit_declass_duty_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "19",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art19_key_unit_physical_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "20",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art20_key_unit_technical_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "21",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art21_control_zone_licensing_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "22",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageScopeAndPrevention.art22_tech_inspection_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "23",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art23_lawful_power_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "24",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art24_unverified_assignment_undetermined"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "24",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art24_out_of_scope_assignment_undetermined"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "24",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art24_verified_assignment_negated_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "24",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art24_baggage_check_conjunctive"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "28",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art28_female_body_requires_female_staff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "29",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art29_property_query_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "32",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art32_truthful_provision_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "34",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art34_foreign_entry_ban_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art36_emergency_scope_strict_subset"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "36",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art36_emergency_rejects_unlisted_measure"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "37",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art37_tech_recon_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "38",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art38_secrecy_appraisal_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "39",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art39_criminal_filing_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "40",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art40_staff_protection_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "41",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art41_logistics_support_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art42_priority_transit_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "43",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art43_restricted_area_requires_approval"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art44_requisition_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "45",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art45_customs_exemption_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "46",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art46_safety_protection_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "47",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art47_resettlement_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "48",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art48_benefits_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art49_tech_innovation_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "50",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art50_talent_training_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "51",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art51_internal_oversight_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "52",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageInvestigationAndSafeguards.art52_protects_complainants_and_assistants"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "53",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art53_criminal_liability_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "54",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art54_fine_ranges_eq"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "54",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art54_threshold_fivefold_ceiling_cliff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "54",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art54_dual_penalty_gain_basis_divergence"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "54",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art54_individual_bounds_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "55",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art55_leniency_and_exemption_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "55",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art55_leniency_and_exemption_eq"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "56",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art56_prevention_escalation_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "56",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art56_to_art58_full_components_eq"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "57",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art57_construction_breach_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "58",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art58_support_breach_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "59",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art59_data_retrieval_refusal_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art32_art60_noncriminal_refusal_gap"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "60",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art52_art60_whistleblower_retaliation_asymmetry"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "61",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art14_art15_art61_organization_no_fine_asymmetry"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "62",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art62_art63_nonconfiscable_related_property_gap"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "63",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art63_confiscation_grounds_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "64",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art64_spy_benefit_recovery_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "65",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art65_treasury_deposit_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "66",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art66_ten_year_ban_exact_calendar"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "66",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art66_deportation_expulsion_eq"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "67",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art67_pre_penalty_notice_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "68",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art66_art68_finality_tension_and_reconsideration_first"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "69",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art69_staff_misconduct_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "70",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art70_mutatis_mutandis_iff"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "71",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.CounterEspionageLiabilityAndRemedies.art71_effective_date_boundaries"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "1",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "2",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art2p3_overseas_triad_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "3",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art3_prevention_system_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "4",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art4_work_principles_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "5",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art5_legality_rights_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "6",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art6_organ_cooperation_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "7",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art7_assistance_protection_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "8",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art8_reporting_reward_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "9",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art9_gov_assessment_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "10",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art10_publicity_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "11",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art11p1_campus_mechanism_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "12",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art12_grassroots_vetting_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "13",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art13_industry_monitoring_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "14",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art14_written_suggestions_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art15p1_priority_designation_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "16",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art16_online_governance_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "17",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art17_aml_report_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "18",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art18_corrections_resettlement_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "20",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art20_enterprise_scrutiny_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "21",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeGovernanceAndPrevention.art21_border_control_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "22",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art22_case_policy_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "23",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art23p2_soft_violence_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "24",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art24_clue_mechanism_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "25",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art25_other_organ_transfer_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "26",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art26_clue_inquiry_truthful_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art27p1_property_query_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "28",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art28_criminal_filing_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "29",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art29_exit_restriction_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "30",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art30_remote_custody_notice_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "31",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art31_special_investigation_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "32",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art32_case_severance_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "33",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art33_org_leader_strict_leniency"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "34",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art34_mandatory_confiscation_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "35",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art35_cross_province_execution_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art36_parole_broader_than_commutation"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "37",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art36_art37_double_subject_asymmetry"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "38",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art38_consideration_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "39",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art39_probative_seizure_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "40",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art40_asset_probe_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art41_three_day_release_calendar"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "42",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art42_aml_query_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "43",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art43_securities_require_rightholder_application"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art44_asset_hearing_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art45_commingled_fen_conservation"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art46_family_property_cap"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "47",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art47_exact_calendar_year_and_evil_force_asymmetry"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "47",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art47_fugitive_confiscation_eq"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "48",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeProcedureAndAssets.art48_laundering_probe_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "50",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art50_official_aggravation_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "51",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art51_official_clue_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "52",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art52_case_official_prohibition_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "53",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art53_malicious_complaint_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "54",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art54_treaty_reciprocity_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "55",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art55_border_mechanism_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "56",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art56_mla_extradition_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "57",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art57_intl_evidence_exclusion_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "58",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art58_guarantee_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "59",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art59_specialized_force_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "60",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art60_fiscal_budget_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "61",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art61_witness_protection_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "62",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art62_identity_change_requires_mps"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "62",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art62_contact_ban_requires_police_execution"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "63",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art63_cooperating_offender_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "64",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art64_officer_protection_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "65",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art65_benefits_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "66",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art66_criminal_accountability_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "67",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art67_minor_aggravation_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "68",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art68_occupational_ban_notice_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "69",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art69_tiers_restitution_and_judicial_organ_divergence"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art70_five_year_calendar_and_refusal_bounds"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art70_reporting_violation_penalty_eq"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "72",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art72_isp_refusal_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "73",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art73_organ_dereliction_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "74",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art74_confidentiality_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "75",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art75_official_sanction_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "76",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art76_vs_counterespionage_art68_remedy_contrast"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "77",
+    "module": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation",
+    "theorem": "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art77_effective_date_boundaries"
+  }
+]

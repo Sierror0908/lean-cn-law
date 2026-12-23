@@ -23,9 +23,11 @@ from citation_index import INDEX_PATH, render_citation_index  # noqa: E402
 from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
 from corpus_checksums import inspect_corpus_paths, read_verified_corpus  # noqa: E402
+from corpus_manifest import build_module_name_map, load_corpus_manifest, resolve_module_name  # noqa: E402
 from dated_references import repeal_path  # noqa: E402
 from law_departments import DEPARTMENT_NAMES  # noqa: E402
 import pension_payment_schedule  # noqa: E402
+from topic_base import TopicBaseError, topic_merge_base, read_base_file  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ArticleNumber,
@@ -116,6 +118,7 @@ MODULE_NAMES: Dict[str, str] = {
     "labor_arbitration_case_rules": "LaborArbitrationCaseRules",
     "migrant_worker_wage_payment_regulation": "MigrantWorkerWagePaymentRegulation",
     "sme_payment_regulation": "SmePaymentRegulation",
+    "private_fund_regulation": "PrivateFundRegulation",
     "network_data_security_regulation": "NetworkDataSecurityRegulation",
     "enterprise_annuity_fund": "EnterpriseAnnuityFund",
     "enterprise_annuity_measures": "EnterpriseAnnuityMeasures",
@@ -155,6 +158,8 @@ MODULE_NAMES: Dict[str, str] = {
     "work_injury_regulation_article_17": "WorkInjuryRegulationArticle17",
     "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
     "beneficial_ownership_measures": "BeneficialOwnershipMeasures",
+    "public_fund_operation_measures": "PublicFundOperationMeasures",
+    "cac_cross_border_flows_2024": "CacCrossBorderFlows2024",
 }
 
 MODULE_NAMES.update(civil_modules())
@@ -572,6 +577,33 @@ def write_if_changed(path: pathlib.Path, content: str, check: bool) -> bool:
 SHARDED_STATUTES = ("civil_code_contracts", "company_law")
 SHARD_SIZE = 120
 
+# Pure auto-generated global skeleton outputs refreshed post-merge by sync-status.yml.
+# Per-statute generated Lean files (`CnLaw/Generated/<Dept>/<Module>*.lean`) stay
+# isolated in each statute PR and are verified via `--exclude-global` / `--check-topic`.
+GLOBAL_SKELETON_OUTPUTS: frozenset[str] = frozenset(
+    {
+        "CnLaw/Generated/CorpusDigests.lean",
+        "CnLaw/Generated/SkeletonProofs.lean",
+        "CnLaw/Generated/DatedReferenceData.lean",
+        "CnLaw/Generated/ValidityEvents.lean",
+        "CnLaw/Generated/EditionHistory.lean",
+        "reports/citation_index.json",
+        "reports/skeleton_audit.json",
+        "reports/civil_structure_refs.json",
+        "results/SCHEMA.md",
+        "results/faults.csv",
+        "results/faults.json",
+        "results/faults.jsonl",
+        "results/summary.csv",
+        "results/summary.json",
+        "results/by-family/reference.csv",
+        "results/by-family/numbering.csv",
+        "results/by-family/wording.csv",
+        "results/by-family/logic.csv",
+        "results/by-family/outdated.csv",
+    }
+)
+
 StatuteLocation = tuple[ArticleNumber, int | None]
 
 
@@ -595,9 +627,10 @@ def statute_repealed_locations(meta: Dict[str, Any], articles: List[Article]) ->
 def render_statute_files(meta: Dict[str, Any], articles: List[Article],
                          *, split_shards: bool = True,
                          repealed: set[StatuteLocation] | None = None,
-                         supplementary_decls: List[str] | None = None) -> dict[str, str]:
-    mod = MODULE_NAMES[meta["id"]]
-    sharded = split_shards and meta["id"] in SHARDED_STATUTES and bool(articles)
+                         supplementary_decls: List[str] | None = None,
+                         module_names: Dict[str, str] | None = None) -> dict[str, str]:
+    mod = resolve_module_name(meta, module_names if module_names is not None else MODULE_NAMES)
+    sharded = split_shards and (meta["id"] in SHARDED_STATUTES or bool(meta.get("sharded"))) and bool(articles)
     files: dict[str, str] = {}
     parts = [f"Part{index // SHARD_SIZE + 1:03d}" for index in
              range(0, len(articles), SHARD_SIZE)] if sharded else []
@@ -724,25 +757,30 @@ def render_statute_files(meta: Dict[str, Any], articles: List[Article],
     return files
 
 
-def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
+def render_statute_module(meta: Dict[str, Any], articles: List[Article],
+                          *, module_names: Dict[str, str] | None = None) -> str:
     """Render the original self-contained module for callers requesting one string."""
-    return render_statute_files(meta, articles, split_shards=False)[f"{MODULE_NAMES[meta['id']]}.lean"]
+    mod = resolve_module_name(meta, module_names if module_names is not None else MODULE_NAMES)
+    return render_statute_files(meta, articles, split_shards=False, module_names=module_names)[f"{mod}.lean"]
 
 
 def relocate_statute_outputs(
     generated: pathlib.Path,
     outputs: dict[pathlib.Path, str],
     editions: List[Dict[str, Any]],
+    *,
+    module_names: Dict[str, str] | None = None,
 ) -> tuple[dict[pathlib.Path, str], dict[pathlib.Path, str]]:
     """Organize generated imports, without changing Lean declaration namespaces."""
+    mod_map = module_names if module_names is not None else build_module_name_map(editions, MODULE_NAMES)
     departments = {}
     for row in editions:
-        if "department" not in row:
+        if "department" not in row or row["department"] is None:
             continue
         department = row["department"]
         if not isinstance(department, str) or department not in DEPARTMENT_NAMES:
             raise ValueError(f"{row['id']}: unknown legal department {department!r}")
-        departments[MODULE_NAMES[row["id"]]] = department
+        departments[mod_map[row["id"]]] = department
 
     relocated = {}
     obsolete = {}
@@ -770,7 +808,8 @@ def relocate_statute_outputs(
 
 def sync_generated_outputs(generated: pathlib.Path, outputs: dict[pathlib.Path, str],
                            check: bool, *,
-                           obsolete: dict[pathlib.Path, str] | None = None) -> list[pathlib.Path]:
+                           obsolete: dict[pathlib.Path, str] | None = None,
+                           sharded_modules: set[str] | None = None) -> list[pathlib.Path]:
     """Check ownership before updating files; only remove obsolete generated parts."""
     stale = []
     # A flat path can be removed only if its bytes match the old generator layout.
@@ -783,8 +822,9 @@ def sync_generated_outputs(generated: pathlib.Path, outputs: dict[pathlib.Path, 
             ):
                 raise ValueError(f"Obsolete path does not match the old generated output: {path}")
             stale.append(path)
-    for law_id in SHARDED_STATUTES:
-        name = MODULE_NAMES[law_id]
+    shard_names = ({MODULE_NAMES[law_id] for law_id in SHARDED_STATUTES}
+                   if sharded_modules is None else sharded_modules)
+    for name in sorted(shard_names):
         directories = {generated / name}
         for path in outputs:
             if path.is_relative_to(generated) and path.name == f"{name}.lean":
@@ -816,8 +856,9 @@ def sync_generated_outputs(generated: pathlib.Path, outputs: dict[pathlib.Path, 
     return mismatches
 
 
-def loc_expr(art_map: Dict[str, Dict[ArticleNumber, Article]], law_id: str, art_no: ArticleNumber, para_no: int | None) -> str:
-    mod = MODULE_NAMES[law_id]
+def loc_expr(art_map: Dict[str, Dict[ArticleNumber, Article]], law_id: str, art_no: ArticleNumber, para_no: int | None,
+             *, module_names: Dict[str, str] | None = None) -> str:
+    mod = resolve_module_name(law_id, module_names if module_names is not None else MODULE_NAMES)
     sec_ref = f"CnLaw.Generated.{mod}.sec_{lean_section_components(art_no)[2]}"
     if para_no is None:
         return f'{{ sec := {sec_ref}, path := "", idx := none }}'
@@ -848,8 +889,11 @@ def render_skeleton_proofs(
     parsed_articles: Dict[str, List[Article]],
     resolved_refs: List[ExtractedRef],
     historical_refs: List[ExtractedRef],
+    *,
+    module_names: Dict[str, str] | None = None,
 ) -> str:
-    imports = "\n".join(f"import CnLaw.Generated.{MODULE_NAMES[c['id']]}" for c in corpora)
+    mod_map = module_names if module_names is not None else build_module_name_map(corpora, MODULE_NAMES)
+    imports = "\n".join(f"import CnLaw.Generated.{mod_map[c['id']]}" for c in corpora)
     chunk_size = 64
     chunks = [
         resolved_refs[i : i + chunk_size]
@@ -874,8 +918,8 @@ def render_skeleton_proofs(
     for cidx, chunk in enumerate(chunks):
         lines.append(f"def resolvedRefs_chunk_{cidx} : List Ref := [")
         for r in chunk:
-            site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para)
-            tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para)
+            site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para, module_names=mod_map)
+            tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para, module_names=mod_map)
             lines.append(f"  {{ site := {site_s}, target := {tgt_s}, words := {lean_str(r.words)} }},")
         lines.extend(["]", ""])
 
@@ -896,22 +940,22 @@ def render_skeleton_proofs(
         ]
     )
     for r in historical_refs:
-        site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para)
-        tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para)
+        site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para, module_names=mod_map)
+        tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para, module_names=mod_map)
         lines.append(f"  {{ site := {site_s}, target := {tgt_s}, words := {lean_str(r.words)} }},")
     lines.extend(
         [
             "]",
             "",
             "def allStatutes : List Statute := [",
-            "  " + ", ".join(f"CnLaw.Generated.{MODULE_NAMES[c['id']]}.statute" for c in corpora),
+            "  " + ", ".join(f"CnLaw.Generated.{mod_map[c['id']]}.statute" for c in corpora),
             "]",
             "",
         ]
     )
 
     for c in corpora:
-        mod = MODULE_NAMES[c["id"]]
+        mod = mod_map[c["id"]]
         arts_list = parsed_articles[c["id"]]
         n_secs = len(arts_list)
         if n_secs <= 150:
@@ -1203,15 +1247,20 @@ def historical_ref_details(historical_refs, repeal_rows, statutes, authority_dig
     return historical_details
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Build or check Lean 4 statutory skeleton and results.")
-    parser.add_argument("--check", action="store_true", help="Verify generated files match corpus without modifying disk.")
-    args = parser.parse_args()
+def _normalize_output_text(content: str) -> str:
+    normalized = content.replace("\r\n", "\n")
+    if not normalized.endswith("\n"):
+        normalized += "\n"
+    return normalized
 
-    manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+
+def build_all_outputs(root: pathlib.Path = ROOT) -> dict[str, Any]:
+    """Parse all registered corpora (manifest.json + manifest.d/*.json) and render all outputs in memory."""
+    manifest = load_corpus_manifest(root)
     corpora: List[Dict[str, Any]] = manifest["corpora"]
     archived = manifest.get("historical_editions", [])
     editions = corpora + archived
+    module_names = build_module_name_map(editions, MODULE_NAMES)
     registered_authorities = {
         row["authority_id"]
         for edition in editions
@@ -1219,10 +1268,9 @@ def main() -> int:
         if row.get("authority_evidence")
     }
     authority_digests = {}
-    events = json.loads((ROOT / "corpus" / "edition_events.json").read_text(encoding="utf-8"))
+    events = json.loads((root / "corpus" / "edition_events.json").read_text(encoding="utf-8"))
     change_endpoints = {pos[0] for event in events for change in event["changes"]
                         for side in ("from", "to") for pos in change[side]}
-
 
     statutes: Dict[str, Dict[ArticleNumber, Article]] = {}
     parsed_articles: Dict[str, List[Article]] = {}
@@ -1242,17 +1290,17 @@ def main() -> int:
 
     civil_counts = civil_article_counts()
     for c in corpora:
-        path, _ = inspect_corpus_paths(ROOT, c)
+        path, _ = inspect_corpus_paths(root, c)
         corpus_format = c.get("format", "single_md")
         unnumbered = corpus_format in UNNUMBERED_PARSERS
         if corpus_format == "per_article_dir":
-            arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
+            arts = parse_china_law_dir(c["id"], path, rel_root=root)
         elif unnumbered:
             arts = UNNUMBERED_PARSERS[corpus_format](c["id"], path, c["local_file"])
         elif corpus_format in ("single_md", "enumerated_md"):
             source_bytes = None
             if c["id"] in PINNED_SPANS or c["id"] in change_endpoints:
-                source_bytes = read_verified_corpus(ROOT, c)[c["local_file"]]
+                source_bytes = read_verified_corpus(root, c)[c["local_file"]]
             elif c["id"] in registered_authorities:
                 source_bytes = path.read_bytes()
             if c["id"] in registered_authorities:
@@ -1304,8 +1352,8 @@ def main() -> int:
 
     # Snapshot liveness is not the same thing as locating a historical reference.
     for c in archived:
-        path, _ = inspect_corpus_paths(ROOT, c)
-        verified = (read_verified_corpus(ROOT, c)[c["local_file"]]
+        path, _ = inspect_corpus_paths(root, c)
+        verified = (read_verified_corpus(root, c)[c["local_file"]]
                     if c["id"] in change_endpoints else None)
         arts = parse_single_markdown(c["id"], path, c["local_file"], source_bytes=verified)
         parsed_articles[c["id"]] = arts
@@ -1383,13 +1431,13 @@ def main() -> int:
         )
 
     outputs: Dict[pathlib.Path, str] = {}
-    outputs[ROOT / INDEX_PATH] = render_citation_index(editions, all_statutes, all_refs, repealed_locations)
+    outputs[root / INDEX_PATH] = render_citation_index(editions, all_statutes, all_refs, repealed_locations)
     from generation.temporal_validity import render_validity_events
-    outputs[ROOT / "CnLaw" / "Generated" / "ValidityEvents.lean"] = render_validity_events(ROOT, editions, parsed_articles, historical_refs, authority_digests)
+    outputs[root / "CnLaw" / "Generated" / "ValidityEvents.lean"] = render_validity_events(root, editions, parsed_articles, historical_refs, authority_digests)
     from edition_history import render_history
 
-    outputs[ROOT / "CnLaw" / "Generated" / "EditionHistory.lean"] = render_history(
-        editions, archived, parsed_articles, events, MODULE_NAMES
+    outputs[root / "CnLaw" / "Generated" / "EditionHistory.lean"] = render_history(
+        editions, archived, parsed_articles, events, module_names
     )
     digest_lines = [
         "-- Auto-generated from corpus/manifest.json by scripts/build_skeleton.py.",
@@ -1403,24 +1451,45 @@ def main() -> int:
         "end CnLaw.Generated",
         "",
     ]
-    outputs[ROOT / "CnLaw" / "Generated" / "CorpusDigests.lean"] = "\n".join(digest_lines)
-    generated_dir = ROOT / "CnLaw" / "Generated"
+    outputs[root / "CnLaw" / "Generated" / "CorpusDigests.lean"] = "\n".join(digest_lines)
+    generated_dir = root / "CnLaw" / "Generated"
+    statute_paths_by_id: dict[str, set[pathlib.Path]] = {}
     for c in editions:
         law = c["id"]
         supplementary_decls = None
         if law == pension_payment_schedule.CORPUS_ID:
-            body = (ROOT / c["local_file"]).read_text(encoding="utf-8")
+            body = (root / c["local_file"]).read_text(encoding="utf-8")
             supplementary_decls = pension_payment_schedule.lean_schedule(body)
-        for relative, source in render_statute_files(
-            c, parsed_articles[law], repealed=repealed_by_statute[law], supplementary_decls=supplementary_decls,
-        ).items():
-            outputs[generated_dir / relative] = source
+        rendered = render_statute_files(
+            c,
+            parsed_articles[law],
+            repealed=repealed_by_statute[law],
+            supplementary_decls=supplementary_decls,
+            module_names=module_names,
+        )
+        statute_paths_by_id[law] = set()
+        for relative, source in rendered.items():
+            out_path = generated_dir / relative
+            # Check both the temporary flat slot and the final department path
+            # before any assignment. --only must not clobber another producer.
+            dest = generated_dir / (c.get("department") or "") / relative
+            if out_path in outputs or dest.relative_to(root).as_posix() in GLOBAL_SKELETON_OUTPUTS:
+                raise ValueError(f"Generated output paths collide: {dest}")
+            if dest.resolve() != dest.absolute():
+                raise ValueError(f"Refusing to update linked statute output: {dest}")
+            if dest.exists():
+                previous = dest.read_text(encoding="utf-8")
+                if (not previous.startswith("-- Generated by scripts/build_skeleton.py;")
+                        and "请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。" not in previous):
+                    raise ValueError(f"Existing statute path is not generator-owned: {dest}")
+            outputs[out_path] = source
+            statute_paths_by_id[law].add(out_path)
 
-    outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
-        corpora, statutes, parsed_articles, in_scope_resolved, historical_refs
+    outputs[root / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
+        corpora, statutes, parsed_articles, in_scope_resolved, historical_refs, module_names=module_names
     )
 
-    outputs[ROOT / "CnLaw" / "Generated" / "DatedReferenceData.lean"] = render_dated_references(
+    outputs[root / "CnLaw" / "Generated" / "DatedReferenceData.lean"] = render_dated_references(
         corpora,
         all_statutes,
         repeal_rows,
@@ -1463,12 +1532,12 @@ def main() -> int:
         "parenthesis_issue_details": paren_issues_all,
         "numbering_issue_details": numbering_issues_all,
     }
-    outputs[ROOT / "reports" / "skeleton_audit.json"] = json.dumps(
+    outputs[root / "reports" / "skeleton_audit.json"] = json.dumps(
         audit_report, ensure_ascii=False, indent=2
     )
 
-    outputs[ROOT / "reports" / "civil_structure_refs.json"] = json.dumps(
-        structural_references(ROOT, parsed_articles), ensure_ascii=False, indent=2
+    outputs[root / "reports" / "civil_structure_refs.json"] = json.dumps(
+        structural_references(root, parsed_articles), ensure_ascii=False, indent=2
     )
 
     fault_rows = build_fault_rows(mechanical_faults)
@@ -1489,17 +1558,17 @@ def main() -> int:
         "featured",
         "reviewStatus",
     ]
-    outputs[ROOT / "results" / "SCHEMA.md"] = render_results_schema()
-    outputs[ROOT / "results" / "faults.csv"] = render_csv(fault_rows, fault_fields)
-    outputs[ROOT / "results" / "faults.json"] = json.dumps(fault_rows, ensure_ascii=False, indent=2)
-    outputs[ROOT / "results" / "faults.jsonl"] = "\n".join(
+    outputs[root / "results" / "SCHEMA.md"] = render_results_schema()
+    outputs[root / "results" / "faults.csv"] = render_csv(fault_rows, fault_fields)
+    outputs[root / "results" / "faults.json"] = json.dumps(fault_rows, ensure_ascii=False, indent=2)
+    outputs[root / "results" / "faults.jsonl"] = "\n".join(
         json.dumps(r, ensure_ascii=False) for r in fault_rows
     )
 
     confirmed = [row for row in fault_rows if row["reviewStatus"] == "confirmed"]
     for fam in ("reference", "numbering", "wording", "logic", "outdated"):
         fam_rows = [r for r in confirmed if r["family"] == fam]
-        outputs[ROOT / "results" / "by-family" / f"{fam}.csv"] = render_csv(fam_rows, fault_fields)
+        outputs[root / "results" / "by-family" / f"{fam}.csv"] = render_csv(fam_rows, fault_fields)
 
     summary_counts: Dict[tuple[str, str, str], int] = {}
     for r in confirmed:
@@ -1510,10 +1579,10 @@ def main() -> int:
         {"family": k[0], "kind": k[1], "basis": k[2], "count": v}
         for k, v in sorted(summary_counts.items())
     ]
-    outputs[ROOT / "results" / "summary.csv"] = render_csv(
+    outputs[root / "results" / "summary.csv"] = render_csv(
         summary_rows, ["family", "kind", "basis", "count"]
     )
-    outputs[ROOT / "results" / "summary.json"] = json.dumps(
+    outputs[root / "results" / "summary.json"] = json.dumps(
         {
             "total_faults": len(confirmed),
             "total_registered": len(fault_rows),
@@ -1532,9 +1601,178 @@ def main() -> int:
         indent=2,
     )
 
+    relocated, obsolete = relocate_statute_outputs(
+        generated_dir, outputs, editions, module_names=module_names
+    )
+    relocated_statute_paths: dict[str, set[pathlib.Path]] = {}
+    for c in editions:
+        law = c["id"]
+        dept = c.get("department")
+        paths: set[pathlib.Path] = set()
+        for raw_p in statute_paths_by_id[law]:
+            rel = raw_p.relative_to(generated_dir)
+            paths.add(generated_dir / dept / rel if dept else raw_p)
+        relocated_statute_paths[law] = paths
+
+    # Previously sharded laws may now render a single file. Still check their
+    # own part directories, never those of an unselected statute under --only.
+    sharded_modules = set(module_names.values())
+    return {
+        "outputs": relocated,
+        "obsolete": obsolete,
+        "audit_report": audit_report,
+        "fault_rows": fault_rows,
+        "editions": editions,
+        "module_names": module_names,
+        "statute_paths_by_id": relocated_statute_paths,
+        "sharded_modules": sharded_modules,
+    }
+
+
+def _split_global_and_statute_outputs(
+    root: pathlib.Path, outputs: dict[pathlib.Path, str]
+) -> tuple[dict[pathlib.Path, str], dict[pathlib.Path, str]]:
+    global_out: dict[pathlib.Path, str] = {}
+    statute_out: dict[pathlib.Path, str] = {}
+    for path, content in outputs.items():
+        rel = path.relative_to(root).as_posix()
+        if rel in GLOBAL_SKELETON_OUTPUTS:
+            global_out[path] = content
+        else:
+            statute_out[path] = content
+    return global_out, statute_out
+
+
+def main(argv: List[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build or check Lean 4 statutory skeleton and results.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Verify all generated files (per-statute + global) match corpus without modifying disk.")
+    mode.add_argument("--check-topic", action="store_true", help="Verify per-statute generated Lean files on disk and check global skeleton outputs in isolation for topic PRs.")
+    mode.add_argument("--exclude-global", action="store_true", help="Regenerate only per-statute generated Lean files, leaving global skeleton outputs untouched.")
+    mode.add_argument("--only", action="append", metavar="CORPUS_ID", help="Regenerate only the per-statute generated Lean file(s) for the specified corpus ID(s).")
+    parser.add_argument("--base", help="Base commit SHA for --check-topic global output isolation checks.")
+    args = parser.parse_args(argv)
+    if args.base is not None and not args.check_topic:
+        parser.error("--base requires --check-topic")
+    if args.base:
+        try:
+            args.base = topic_merge_base(ROOT, args.base)
+        except TopicBaseError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+
+    built = build_all_outputs(ROOT)
+
+    outputs: dict[pathlib.Path, str] = built["outputs"]
+    obsolete: dict[pathlib.Path, str] = built["obsolete"]
+    audit_report = built["audit_report"]
+    fault_rows = built["fault_rows"]
+    statute_paths_by_id: dict[str, set[pathlib.Path]] = built["statute_paths_by_id"]
+    sharded_modules: set[str] = built["sharded_modules"]
+    generated_dir = ROOT / "CnLaw" / "Generated"
+
+    if args.only:
+        unknown = [cid for cid in args.only if cid not in statute_paths_by_id]
+        if unknown:
+            print(f"Unknown corpus ID(s) for --only: {', '.join(unknown)}", file=sys.stderr)
+            return 1
+        target_paths = {p for cid in args.only for p in statute_paths_by_id[cid]}
+        selected = {p: outputs[p] for p in target_paths if p in outputs}
+        selected_obsolete = {
+            p: src
+            for p, src in obsolete.items()
+            if p.stem in {built["module_names"][cid] for cid in args.only}
+            or p.parent.name in {built["module_names"][cid] for cid in args.only}
+        }
+        selected_sharded = {built["module_names"][cid] for cid in args.only}
+        try:
+            sync_generated_outputs(
+                generated_dir,
+                selected,
+                check=False,
+                obsolete=selected_obsolete,
+                sharded_modules=selected_sharded,
+            )
+        except ValueError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print(f"Generated {len(selected)} per-statute skeleton file(s) for: {', '.join(args.only)}")
+        return 0
+
+    if args.exclude_global:
+        _, statute_outputs = _split_global_and_statute_outputs(ROOT, outputs)
+        try:
+            sync_generated_outputs(
+                generated_dir,
+                statute_outputs,
+                check=False,
+                obsolete=obsolete,
+                sharded_modules=sharded_modules,
+            )
+        except ValueError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print(f"Synchronized {len(statute_outputs)} per-statute skeleton file(s) (global aggregates excluded).")
+        return 0
+
+    if args.check_topic:
+        global_outputs, statute_outputs = _split_global_and_statute_outputs(ROOT, outputs)
+        try:
+            mismatches = sync_generated_outputs(
+                generated_dir,
+                statute_outputs,
+                check=True,
+                obsolete=obsolete,
+                sharded_modules=sharded_modules,
+            )
+        except ValueError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        if mismatches:
+            print("TOPIC SKELETON CHECK FAILED. Out-of-date per-statute skeleton file(s):", file=sys.stderr)
+            path_to_id = {p: cid for cid, paths in statute_paths_by_id.items() for p in paths}
+            hint_ids = sorted({path_to_id[m] for m in mismatches if m in path_to_id})
+            for m in mismatches:
+                print(f"  - {m.relative_to(ROOT)}", file=sys.stderr)
+            if hint_ids:
+                only_flags = " ".join(f"--only {cid}" for cid in hint_ids)
+                print(f"Regenerate with: python scripts/build_skeleton.py {only_flags}", file=sys.stderr)
+            return 1
+
+        if args.base:
+            partial_errors: list[str] = []
+            for path, content in sorted(global_outputs.items()):
+                rel = path.relative_to(ROOT).as_posix()
+                if not path.exists():
+                    partial_errors.append(f"Missing global skeleton output: {rel}")
+                    continue
+                current = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+                expected = _normalize_output_text(content)
+                if current == expected:
+                    continue
+                try:
+                    prev = read_base_file(ROOT, args.base, rel)
+                except TopicBaseError as exc:
+                    print(exc, file=sys.stderr)
+                    return 1
+                if prev is None or current != prev.replace("\r\n", "\n"):
+                    partial_errors.append(
+                        f"{rel}: modified without matching full regeneration; restore with `git checkout {args.base} -- {rel}`"
+                    )
+            if partial_errors:
+                for err in partial_errors:
+                    print(f"ERROR: {err}", file=sys.stderr)
+                return 1
+        print(
+            f"Topic skeleton check passed ({len(statute_outputs)} per-statute files verified, "
+            f"{len(global_outputs)} global outputs checked in isolation)."
+        )
+        return 0
+
     try:
-        outputs, obsolete = relocate_statute_outputs(generated_dir, outputs, editions)
-        mismatches = sync_generated_outputs(generated_dir, outputs, check=args.check, obsolete=obsolete)
+        mismatches = sync_generated_outputs(
+            generated_dir, outputs, check=args.check, obsolete=obsolete, sharded_modules=sharded_modules
+        )
     except ValueError as exc:
         print(exc, file=sys.stderr)
         return 1

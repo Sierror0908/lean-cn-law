@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.FixedFine
 
@@ -15,11 +16,11 @@ namespace CnLaw.Semantics.Sports.Events
 open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
 
 @[legal_source] def consultText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", 90, "2"⟩
+  provision := ⟨.registered "cn_04_025", "2022-06-24", 90, "2"⟩
   quotation := "大型体育赛事活动组织者应当和参与者协商投保体育意外伤害保险。"
 
 @[legal_source] def insureText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", 90, "3"⟩
+  provision := ⟨.registered "cn_04_025", "2022-06-24", 90, "3"⟩
   quotation := "高危险性体育赛事活动组织者应当投保体育意外伤害保险。"
 
 /-- 分别检查尚未履行的协商、投保义务。 -/
@@ -45,11 +46,11 @@ example :
     insuranceGaps .established .negated .established .negated = (.negated, .negated) := by decide
 
 @[legal_source] def applicationText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", 106, "1"⟩
-  quotation := "举办高危险性体育赛事活动，应当符合下列条件，并向县级以上地方人民政府体育行政部门提出申请：（一）配备具有相应资格或者资质的专业技术人员；（二）配置符合相关标准和要求的场地、器材和设施；（三）制定通信、安全、交通、卫生健康、食品、应急救援等相关保障措施。"
+  provision := ⟨.registered "cn_04_025", "2022-06-24", 106, "1"⟩
+  quotation := "举办高危险性体育赛事活动，应当符合下列条件，并向县级以上地方人民政府体育行政部门提出申请：\n（一）配备具有相应资格或者资质的专业技术人员；\n（二）配置符合相关标准和要求的场地、器材和设施；\n（三）制定通信、安全、交通、卫生健康、食品、应急救援等相关保障措施。"
 
 @[legal_source] def catalogueText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", 106, "3"⟩
+  provision := ⟨.registered "cn_04_025", "2022-06-24", 106, "3"⟩
   quotation := "国务院体育行政部门会同有关部门制定、调整高危险性体育赛事活动目录并予以公布。"
 
 /-- 第106条第一款三项条件的核定栏位，依次为人员、场地器材设施、保障措施。 -/
@@ -96,7 +97,7 @@ theorem requirements_iff (s f g a : FactStatus) :
   simp only [requirementsMet, requirements, List.foldr, FactStatus.and_eq_established_iff]
 
 @[legal_source] def reviewText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", 106, "2"⟩
+  provision := ⟨.registered "cn_04_025", "2022-06-24", 106, "2"⟩
   quotation := "县级以上地方人民政府体育行政部门应当自收到申请之日起三十日内进行实地核查，并作出批准或者不予批准的决定。"
 
 /-- 两个已完成行为各自的法定计日数，从收到申请这一事件统一计量。 -/
@@ -119,7 +120,7 @@ example :
     timelyReview 30 31 = false ∧ timelyReview 31 30 = false := by decide
 
 @[legal_source] def stopText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", 102, "4"⟩
+  provision := ⟨.registered "cn_04_025", "2022-06-24", 102, "4"⟩
   quotation := "体育赛事活动因发生极端天气、自然灾害、公共卫生事件等突发事件，不具备办赛条件的，体育赛事活动组织者应当及时予以中止；未中止的，县级以上人民政府应当责令其中止。"
 
 /-- 第一分量为组织者及时中止义务，第二分量为当前政府责令中止义务。 -/
@@ -141,8 +142,8 @@ theorem suspension_iff (e l s : FactStatus) :
   cases s <;> simp [suspension, FactStatus.and_eq_established_iff, FactStatus.not]
 
 @[legal_source] def liabilityText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", 113, "1"⟩
-  quotation := "体育赛事活动组织者有下列行为之一的，由县级以上地方人民政府体育行政部门责令改正，处五万元以上五十万元以下的罚款；有违法所得的，没收违法所得；情节严重的，给予一年以上三年以下禁止组织体育赛事活动的处罚：（一）未经许可举办高危险性体育赛事活动的；（二）体育赛事活动因突发事件不具备办赛条件时，未及时中止的；（三）安全条件不符合要求的；（四）有违反体育道德和体育赛事规则，弄虚作假、营私舞弊等行为的；（五）未按要求采取风险防范及应急处置预案等保障措施的。"
+  provision := ⟨.registered "cn_04_025", "2022-06-24", 113, "1"⟩
+  quotation := "体育赛事活动组织者有下列行为之一的，由县级以上地方人民政府体育行政部门责令改正，处五万元以上五十万元以下的罚款；有违法所得的，没收违法所得；情节严重的，给予一年以上三年以下禁止组织体育赛事活动的处罚：\n（一）未经许可举办高危险性体育赛事活动的；\n（二）体育赛事活动因突发事件不具备办赛条件时，未及时中止的；\n（三）安全条件不符合要求的；\n（四）有违反体育道德和体育赛事规则，弄虚作假、营私舞弊等行为的；\n（五）未按要求采取风险防范及应急处置预案等保障措施的。"
 
 /-- 第113条各项成立与否的判断依据，依次为许可缺失、中止迟延或遗漏、安全不达标、违规舞弊及保障不足。可同时成立。 -/
 @[legal_model, legal_non_action] inductive LiabilityGround where
@@ -271,5 +272,289 @@ example :
     sanctions established established established 49999999 36 = (established, established, established) ∧
     sanctions established undetermined undetermined 50000000 36 = (established, undetermined, undetermined) ∧
     sanctions established negated established 50000001 37 = (negated, negated, negated) := by decide
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 90、102、106、113 条） -/
+
+/-- 第 90、102、106、113 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive SportsEventsNormClause where
+  | art90p1r0
+  | art90p2r0
+  | art90p3r0
+  | art90p4r0
+  | art102p1r0
+  | art102p2r0
+  | art102p3r0
+  | art102p4r0
+  | art102p4r1
+  | art106p1r0
+  | art106p2r0
+  | art106p3r0
+  | art106p1i1TruncItem
+  | art106p1i2TruncItem
+  | art106p1i3TruncItem
+  | art113p1r0
+  | art113p1i1TruncItem
+  | art113p1i2TruncItem
+  | art113p1i3TruncItem
+  | art113p1i4TruncItem
+  | art113p1i5TruncItem
+  deriving DecidableEq
+
+-- 第 90 条
+@[legal_model] def nvart90p1r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 90 "1" "国家鼓励建立健全运动员伤残保险、体育意外伤害保险和场所责任保险制度。").literalModel
+    "第 90 条第 1 款/项规范（记录 0）。"
+    "仅核对第 90 条第 1 款/项对应规范。"
+    [.art90p1r0]
+
+@[legal_model] def nvart90p1r0Mapping : LegalModel.EnumerationMapping nvart90p1r0Model :=
+  nvart90p1r0Model.mapSingleExplicit "国家鼓励建立健全运动员伤残保险、体育意外伤害保险和场所责任保险制度" [.art90p1r0]
+
+@[norm_projection] def nvart90p1r0Projection : LegalModel.EnumerationProjection nvart90p1r0Model :=
+  nvart90p1r0Mapping.statement .purpose "国家"
+    (decode := nvart90p1r0Mapping.decodeExact "鼓励建立健全运动员伤残保险、体育意外伤害保险和场所责任保险制度" "国家鼓励建立健全运动员伤残保险、体育意外伤害保险和场所责任保险制度")
+
+@[legal_model] def nvart90p2r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 90 "2" "大型体育赛事活动组织者应当和参与者协商投保体育意外伤害保险。").literalModel
+    "第 90 条第 2 款/项规范（记录 0）。"
+    "仅核对第 90 条第 2 款/项对应规范。"
+    [.art90p2r0]
+
+@[legal_model] def nvart90p2r0Mapping : LegalModel.EnumerationMapping nvart90p2r0Model :=
+  nvart90p2r0Model.mapSingleExplicit "大型体育赛事活动组织者应当和参与者协商投保体育意外伤害保险" [.art90p2r0]
+
+@[norm_projection] def nvart90p2r0Projection : LegalModel.EnumerationProjection nvart90p2r0Model :=
+  nvart90p2r0Mapping.statement .duty "大型体育赛事活动组织者"
+    (decode := nvart90p2r0Mapping.decodeExact "应当和参与者协商投保体育意外伤害保险" "大型体育赛事活动组织者应当和参与者协商投保体育意外伤害保险")
+
+@[legal_model] def nvart90p3r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 90 "3" "高危险性体育赛事活动组织者应当投保体育意外伤害保险。").literalModel
+    "第 90 条第 3 款/项规范（记录 0）。"
+    "仅核对第 90 条第 3 款/项对应规范。"
+    [.art90p3r0]
+
+@[legal_model] def nvart90p3r0Mapping : LegalModel.EnumerationMapping nvart90p3r0Model :=
+  nvart90p3r0Model.mapSingleExplicit "高危险性体育赛事活动组织者应当投保体育意外伤害保险" [.art90p3r0]
+
+@[norm_projection] def nvart90p3r0Projection : LegalModel.EnumerationProjection nvart90p3r0Model :=
+  nvart90p3r0Mapping.statement .duty "高危险性体育赛事活动组织者"
+    (decode := nvart90p3r0Mapping.decodeExact "应当投保体育意外伤害保险" "高危险性体育赛事活动组织者应当投保体育意外伤害保险")
+
+@[legal_model] def nvart90p4r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 90 "4" "高危险性体育项目经营者应当投保体育意外伤害保险和场所责任保险。").literalModel
+    "第 90 条第 4 款/项规范（记录 0）。"
+    "仅核对第 90 条第 4 款/项对应规范。"
+    [.art90p4r0]
+
+@[legal_model] def nvart90p4r0Mapping : LegalModel.EnumerationMapping nvart90p4r0Model :=
+  nvart90p4r0Model.mapSingleExplicit "高危险性体育项目经营者应当投保体育意外伤害保险和场所责任保险" [.art90p4r0]
+
+@[norm_projection] def nvart90p4r0Projection : LegalModel.EnumerationProjection nvart90p4r0Model :=
+  nvart90p4r0Mapping.statement .duty "高危险性体育项目经营者"
+    (decode := nvart90p4r0Mapping.decodeExact "应当投保体育意外伤害保险和场所责任保险" "高危险性体育项目经营者应当投保体育意外伤害保险和场所责任保险")
+
+-- 第 102 条
+@[legal_model] def nvart102p1r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 102 "1" "县级以上人民政府体育行政部门对体育赛事活动依法进行监管，对赛事活动场地实施现场检查，查阅、复制有关合同、票据、账簿，检查赛事活动组织方案、安全应急预案等材料。").literalModel
+    "第 102 条第 1 款/项规范（记录 0）。"
+    "仅核对第 102 条第 1 款/项对应规范。"
+    [.art102p1r0]
+
+@[legal_model] def nvart102p1r0Mapping : LegalModel.EnumerationMapping nvart102p1r0Model :=
+  nvart102p1r0Model.mapSingleExplicit "县级以上人民政府体育行政部门对体育赛事活动依法进行监管，对赛事活动场地实施现场检查，查阅、复制有关合同、票据、账簿，检查赛事活动组织方案、安全应急预案等材料"
+  [.art102p1r0]
+
+@[norm_projection] def nvart102p1r0Projection : LegalModel.EnumerationProjection nvart102p1r0Model :=
+  nvart102p1r0Mapping.statement .authority "县级以上人民政府体育行政部门"
+    (decode := nvart102p1r0Mapping.decodeExact "对体育赛事活动依法进行监管，对赛事活动场地实施现场检查，查阅、复制有关合同、票据、账簿，检查赛事活动组织方案、安全应急预案等材料" "县级以上人民政府体育行政部门对体育赛事活动依法进行监管，对赛事活动场地实施现场检查，查阅、复制有关合同、票据、账簿，检查赛事活动组织方案、安全应急预案等材料")
+
+@[legal_model] def nvart102p2r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 102 "2" "县级以上人民政府公安、市场监管、应急管理等部门按照各自职责对体育赛事活动进行监督管理。").literalModel
+    "第 102 条第 2 款/项规范（记录 0）。"
+    "仅核对第 102 条第 2 款/项对应规范。"
+    [.art102p2r0]
+
+@[legal_model] def nvart102p2r0Mapping : LegalModel.EnumerationMapping nvart102p2r0Model :=
+  nvart102p2r0Model.mapSingleExplicit "县级以上人民政府公安、市场监管、应急管理等部门按照各自职责对体育赛事活动进行监督管理" [.art102p2r0]
+
+@[norm_projection] def nvart102p2r0Projection : LegalModel.EnumerationProjection nvart102p2r0Model :=
+  nvart102p2r0Mapping.statement .authority "县级以上人民政府公安、市场监管、应急管理等部门"
+    (decode := nvart102p2r0Mapping.decodeExact "按照各自职责对体育赛事活动进行监督管理" "县级以上人民政府公安、市场监管、应急管理等部门按照各自职责对体育赛事活动进行监督管理")
+
+@[legal_model] def nvart102p3r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 102 "3" "体育赛事活动组织者应当履行安全保障义务，提供符合要求的安全条件，制定风险防范及应急处置预案等保障措施，维护体育赛事活动的安全。").literalModel
+    "第 102 条第 3 款/项规范（记录 0）。"
+    "仅核对第 102 条第 3 款/项对应规范。"
+    [.art102p3r0]
+
+@[legal_model] def nvart102p3r0Mapping : LegalModel.EnumerationMapping nvart102p3r0Model :=
+  nvart102p3r0Model.mapSingleExplicit "体育赛事活动组织者应当履行安全保障义务，提供符合要求的安全条件，制定风险防范及应急处置预案等保障措施，维护体育赛事活动的安全" [.art102p3r0]
+
+@[norm_projection] def nvart102p3r0Projection : LegalModel.EnumerationProjection nvart102p3r0Model :=
+  nvart102p3r0Mapping.statement .duty "体育赛事活动组织者"
+    (decode := nvart102p3r0Mapping.decodeExact "履行安全保障义务，提供符合要求的安全条件，制定风险防范及应急处置预案等保障措施，维护体育赛事活动的安全" "体育赛事活动组织者应当履行安全保障义务，提供符合要求的安全条件，制定风险防范及应急处置预案等保障措施，维护体育赛事活动的安全")
+
+@[legal_model] def nvart102p4r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 102 "4" "体育赛事活动因发生极端天气、自然灾害、公共卫生事件等突发事件，不具备办赛条件的，体育赛事活动组织者应当及时予以中止；未中止的，县级以上人民政府应当责令其中止。").literalModel
+    "第 102 条第 4 款/项规范（记录 0）。"
+    "仅核对第 102 条第 4 款/项对应规范。"
+    [.art102p4r0]
+
+@[legal_model] def nvart102p4r0Mapping : LegalModel.EnumerationMapping nvart102p4r0Model :=
+  nvart102p4r0Model.mapSingleExplicit "体育赛事活动因发生极端天气、自然灾害、公共卫生事件等突发事件，不具备办赛条件的，体育赛事活动组织者应当及时予以中止；未中止的，县级以上人民政府应当责令其中止"
+  [.art102p4r0]
+
+@[norm_projection] def nvart102p4r0Projection : LegalModel.EnumerationProjection nvart102p4r0Model :=
+  nvart102p4r0Mapping.statement .duty "体育赛事活动组织者"
+    (decode := nvart102p4r0Mapping.decodeExact "及时予以中止" "体育赛事活动因发生极端天气、自然灾害、公共卫生事件等突发事件，不具备办赛条件的，体育赛事活动组织者应当及时予以中止；未中止的，县级以上人民政府应当责令其中止")
+    (prerequisites := ["因发生极端天气、自然灾害、公共卫生事件等突发事件，不具备办赛条件"])
+
+@[legal_model] def nvart102p4r1Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 102 "4" "未中止的，县级以上人民政府应当责令其中止。").literalModel
+    "第 102 条第 4 款/项规范（记录 1）。"
+    "仅核对第 102 条第 4 款/项对应规范。"
+    [.art102p4r1]
+
+@[legal_model] def nvart102p4r1Mapping : LegalModel.EnumerationMapping nvart102p4r1Model :=
+  nvart102p4r1Model.mapSingleExplicit "未中止的，县级以上人民政府应当责令其中止" [.art102p4r1]
+
+@[norm_projection] def nvart102p4r1Projection : LegalModel.EnumerationProjection nvart102p4r1Model :=
+  nvart102p4r1Mapping.statement .authority "县级以上人民政府"
+    (decode := nvart102p4r1Mapping.decodeExact "责令其中止" "未中止的，县级以上人民政府应当责令其中止")
+    (prerequisites := ["未中止的"])
+
+-- 第 106 条
+@[legal_model] def nvart106p1r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 106 "1" "举办高危险性体育赛事活动，应当符合下列条件，并向县级以上地方人民政府体育行政部门提出申请：").literalModel
+    "第 106 条第 1 款/项规范（记录 0）。"
+    "仅核对第 106 条第 1 款/项对应规范。"
+    [.art106p1r0]
+
+@[legal_model] def nvart106p1r0Mapping : LegalModel.EnumerationMapping nvart106p1r0Model :=
+  nvart106p1r0Model.mapSingleExplicit "举办高危险性体育赛事活动，应当符合下列条件，并向县级以上地方人民政府体育行政部门提出申请" [.art106p1r0]
+
+@[norm_projection] def nvart106p1r0Projection : LegalModel.EnumerationProjection nvart106p1r0Model :=
+  nvart106p1r0Mapping.statement .duty "举办高危险性体育赛事活动的组织者"
+    (decode := nvart106p1r0Mapping.decodeExact "符合法定条件，并向县级以上地方人民政府体育行政部门提出申请" "举办高危险性体育赛事活动，应当符合下列条件，并向县级以上地方人民政府体育行政部门提出申请")
+    (prerequisites := ["举办高危险性体育赛事活动"])
+
+@[legal_model] def nvart106p2r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 106 "2" "县级以上地方人民政府体育行政部门应当自收到申请之日起三十日内进行实地核查，并作出批准或者不予批准的决定。").literalModel
+    "第 106 条第 2 款/项规范（记录 0）。"
+    "仅核对第 106 条第 2 款/项对应规范。"
+    [.art106p2r0]
+
+@[legal_model] def nvart106p2r0Mapping : LegalModel.EnumerationMapping nvart106p2r0Model :=
+  nvart106p2r0Model.mapSingleExplicit "县级以上地方人民政府体育行政部门应当自收到申请之日起三十日内进行实地核查，并作出批准或者不予批准的决定" [.art106p2r0]
+
+@[norm_projection] def nvart106p2r0Projection : LegalModel.EnumerationProjection nvart106p2r0Model :=
+  nvart106p2r0Mapping.statement .procedure "县级以上地方人民政府体育行政部门"
+    (decode := nvart106p2r0Mapping.decodeExact "自收到申请之日起三十日内进行实地核查，并作出批准或者不予批准的决定" "县级以上地方人民政府体育行政部门应当自收到申请之日起三十日内进行实地核查，并作出批准或者不予批准的决定")
+    (prerequisites := ["收到申请"])
+    (proceduralTiming := some "自收到申请之日起三十日内")
+    (quantityConstraint := some "三十日")
+
+@[legal_model] def nvart106p3r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 106 "3" "国务院体育行政部门会同有关部门制定、调整高危险性体育赛事活动目录并予以公布。").literalModel
+    "第 106 条第 3 款/项规范（记录 0）。"
+    "仅核对第 106 条第 3 款/项对应规范。"
+    [.art106p3r0]
+
+@[legal_model] def nvart106p3r0Mapping : LegalModel.EnumerationMapping nvart106p3r0Model :=
+  nvart106p3r0Model.mapSingleExplicit "国务院体育行政部门会同有关部门制定、调整高危险性体育赛事活动目录并予以公布" [.art106p3r0]
+
+@[norm_projection] def nvart106p3r0Projection : LegalModel.EnumerationProjection nvart106p3r0Model :=
+  nvart106p3r0Mapping.statement .authority "国务院体育行政部门会同有关部门"
+    (decode := nvart106p3r0Mapping.decodeExact "制定、调整高危险性体育赛事活动目录并予以公布" "国务院体育行政部门会同有关部门制定、调整高危险性体育赛事活动目录并予以公布")
+
+@[legal_model] def nvart106p1i1TruncItemModel : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 106 "1.1" "（一）配备具有相应资格或者资质的专业技术人员；").literalModel
+    "第 106 条第 1.1 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 106 条第 1.1 项上游抽取截断正文。"
+    [.art106p1i1TruncItem]
+
+@[legal_model] def nvart106p1i1TruncItemMapping : LegalModel.EnumerationMapping nvart106p1i1TruncItemModel :=
+  nvart106p1i1TruncItemModel.mapSingleExplicit "配备具有相应资格或者资质的专业技术人员" [.art106p1i1TruncItem]
+
+@[legal_model] def nvart106p1i2TruncItemModel : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 106 "1.2" "（二）配置符合相关标准和要求的场地、器材和设施；").literalModel
+    "第 106 条第 1.2 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 106 条第 1.2 项上游抽取截断正文。"
+    [.art106p1i2TruncItem]
+
+@[legal_model] def nvart106p1i2TruncItemMapping : LegalModel.EnumerationMapping nvart106p1i2TruncItemModel :=
+  nvart106p1i2TruncItemModel.mapSingleExplicit "配置符合相关标准和要求的场地、器材和设施" [.art106p1i2TruncItem]
+
+@[legal_model] def nvart106p1i3TruncItemModel : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 106 "1.3" "（三）制定通信、安全、交通、卫生健康、食品、应急救援等相关保障措施。").literalModel
+    "第 106 条第 1.3 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 106 条第 1.3 项上游抽取截断正文。"
+    [.art106p1i3TruncItem]
+
+@[legal_model] def nvart106p1i3TruncItemMapping : LegalModel.EnumerationMapping nvart106p1i3TruncItemModel :=
+  nvart106p1i3TruncItemModel.mapSingleExplicit "制定通信、安全、交通、卫生健康、食品、应急救援等相关保障措施" [.art106p1i3TruncItem]
+
+-- 第 113 条
+@[legal_model] def nvart113p1r0Model : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 113 "1" "体育赛事活动组织者有下列行为之一的，由县级以上地方人民政府体育行政部门责令改正，处五万元以上五十万元以下的罚款；有违法所得的，没收违法所得；情节严重的，给予一年以上三年以下禁止组织体育赛事活动的处罚：").literalModel
+    "第 113 条第 1 款/项规范（记录 0）。"
+    "仅核对第 113 条第 1 款/项对应规范。"
+    [.art113p1r0]
+
+@[legal_model] def nvart113p1r0Mapping : LegalModel.EnumerationMapping nvart113p1r0Model :=
+  nvart113p1r0Model.mapSingleExplicit "体育赛事活动组织者有下列行为之一的，由县级以上地方人民政府体育行政部门责令改正，处五万元以上五十万元以下的罚款；有违法所得的，没收违法所得；情节严重的，给予一年以上三年以下禁止组织体育赛事活动的处罚"
+  [.art113p1r0]
+
+@[norm_projection] def nvart113p1r0Projection : LegalModel.EnumerationProjection nvart113p1r0Model :=
+  nvart113p1r0Mapping.statement .penalty "体育赛事活动组织者"
+    (decode := nvart113p1r0Mapping.decodeExact "由县级以上地方人民政府体育行政部门责令改正，处五万元以上五十万元以下的罚款；有违法所得的，没收违法所得；情节严重的，给予一年以上三年以下禁止组织体育赛事活动的处罚" "体育赛事活动组织者有下列行为之一的，由县级以上地方人民政府体育行政部门责令改正，处五万元以上五十万元以下的罚款；有违法所得的，没收违法所得；情节严重的，给予一年以上三年以下禁止组织体育赛事活动的处罚")
+    (prerequisites := ["有下列行为之一：未经许可举办高危险性体育赛事活动；体育赛事活动因突发事件不具备办赛条件时未及时中止；安全条件不符合要求；有违反体育道德和体育赛事规则，弄虚作假、营私舞弊等行为；未按要求采取风险防范及应急处置预案等保障措施"])
+    (quantityConstraint := some "五万元以上五十万元以下；一年以上三年以下禁止组织体育赛事活动")
+
+@[legal_model] def nvart113p1i1TruncItemModel : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 113 "1.1" "（一）未经许可举办高危险性体育赛事活动的；").literalModel
+    "第 113 条第 1.1 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 113 条第 1.1 项上游抽取截断正文。"
+    [.art113p1i1TruncItem]
+
+@[legal_model] def nvart113p1i1TruncItemMapping : LegalModel.EnumerationMapping nvart113p1i1TruncItemModel :=
+  nvart113p1i1TruncItemModel.mapSingleExplicit "未经许可举办高危险性体育赛事活动的" [.art113p1i1TruncItem]
+
+@[legal_model] def nvart113p1i2TruncItemModel : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 113 "1.2" "（二）体育赛事活动因突发事件不具备办赛条件时，未及时中止的；").literalModel
+    "第 113 条第 1.2 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 113 条第 1.2 项上游抽取截断正文。"
+    [.art113p1i2TruncItem]
+
+@[legal_model] def nvart113p1i2TruncItemMapping : LegalModel.EnumerationMapping nvart113p1i2TruncItemModel :=
+  nvart113p1i2TruncItemModel.mapSingleExplicit "体育赛事活动因突发事件不具备办赛条件时，未及时中止的" [.art113p1i2TruncItem]
+
+@[legal_model] def nvart113p1i3TruncItemModel : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 113 "1.3" "（三）安全条件不符合要求的；").literalModel
+    "第 113 条第 1.3 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 113 条第 1.3 项上游抽取截断正文。"
+    [.art113p1i3TruncItem]
+
+@[legal_model] def nvart113p1i3TruncItemMapping : LegalModel.EnumerationMapping nvart113p1i3TruncItemModel :=
+  nvart113p1i3TruncItemModel.mapSingleExplicit "安全条件不符合要求的" [.art113p1i3TruncItem]
+
+@[legal_model] def nvart113p1i4TruncItemModel : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 113 "1.4" "（四）有违反体育道德和体育赛事规则，弄虚作假、营私舞弊等行为的；").literalModel
+    "第 113 条第 1.4 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 113 条第 1.4 项上游抽取截断正文。"
+    [.art113p1i4TruncItem]
+
+@[legal_model] def nvart113p1i4TruncItemMapping : LegalModel.EnumerationMapping nvart113p1i4TruncItemModel :=
+  nvart113p1i4TruncItemModel.mapSingleExplicit "有违反体育道德和体育赛事规则，弄虚作假、营私舞弊等行为的" [.art113p1i4TruncItem]
+
+@[legal_model] def nvart113p1i5TruncItemModel : LegalModel (List SportsEventsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 113 "1.5" "（五）未按要求采取风险防范及应急处置预案等保障措施的。").literalModel
+    "第 113 条第 1.5 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 113 条第 1.5 项上游抽取截断正文。"
+    [.art113p1i5TruncItem]
+
+@[legal_model] def nvart113p1i5TruncItemMapping : LegalModel.EnumerationMapping nvart113p1i5TruncItemModel :=
+  nvart113p1i5TruncItemModel.mapSingleExplicit "未按要求采取风险防范及应急处置预案等保障措施的" [.art113p1i5TruncItem]
 
 end CnLaw.Semantics.Sports.Events

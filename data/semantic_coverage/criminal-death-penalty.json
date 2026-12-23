@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "48",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.DeathPenalty",
+    "theorem": "CnLaw.Semantics.CriminalDeathPenalty.art48_death_eligibility_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "48",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.DeathPenalty",
+    "theorem": "CnLaw.Semantics.CriminalDeathPenalty.art48_reprieve_permitted_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "48",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.DeathPenalty",
+    "theorem": "CnLaw.Semantics.CriminalDeathPenalty.art48_approval_routes_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "49",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.DeathPenalty",
+    "theorem": "CnLaw.Semantics.CriminalDeathPenalty.art49_death_penalty_bar_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "50",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.DeathPenalty",
+    "theorem": "CnLaw.Semantics.CriminalDeathPenalty.art50_outcome_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "50",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.DeathPenalty",
+    "theorem": "CnLaw.Semantics.CriminalDeathPenalty.art50_restriction_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "51",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.DeathPenalty",
+    "theorem": "CnLaw.Semantics.CriminalDeathPenalty.art51_reprieve_start_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "51",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.DeathPenalty",
+    "theorem": "CnLaw.Semantics.CriminalDeathPenalty.art51_reduced_term_start_iff"
+  }
+]

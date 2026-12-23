@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -22,7 +23,7 @@ private theorem not_pos (x : FactStatus) :
   cases x <;> decide
 
 @[legal_model] def size : LegalModel (Nat → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 42, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 42, "1"⟩,
        "仲裁庭可以由三名仲裁员或者一名仲裁员组成。由三名仲裁员组成的，设首席仲裁员。"⟩
      methods := [.literal]
      conclusion := "独任满足人数条件，三人庭另须设置首席，其他人数不符合。"
@@ -41,7 +42,7 @@ theorem count_edges :
     size.expected 2 .established = .negated ∧ size.expected 3 .negated = .negated ∧
     size.expected 3 .undetermined = .undetermined := by decide
 
-@[legal_source] def panel : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 43, "1"⟩,
+@[legal_source] def panel : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 43, "1"⟩,
        "当事人约定由三名仲裁员组成仲裁庭的，应当各自选定或者各自委托仲裁机构主任按照仲裁规则确定的程序指定一名仲裁员；第三名仲裁员由当事人共同选定，也可以由当事人共同委托仲裁机构主任按照仲裁规则确定的程序指定。当事人约定第三名仲裁员由其各自选定的仲裁员共同选定的，从其约定。第三名仲裁员是首席仲裁员。"⟩
 
 /-- 已约定独任，或三人庭中前两名的各自选定或委托指定已经核实。
@@ -55,7 +56,7 @@ theorem count_edges :
 
 /-- 第一个输出供已约定独任时使用，第二个供已约定三人庭时使用。 -/
 @[legal_model] def selection : LegalModel (Selection → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 43, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 43, "2"⟩,
        "当事人约定由一名仲裁员成立仲裁庭的，仲裁员由当事人共同选定，也可以由当事人共同委托仲裁机构主任按照仲裁规则确定的程序指定。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨panel, .relatedProvision, "第三名仲裁员的特别选法及首席身份。"⟩]
@@ -96,7 +97,7 @@ theorem agreement_switch :
 
 /-- 两项判断分别针对组成方式及所需人选各自的规则期限。未到期且未完成记待定。 -/
 @[legal_model] def fallback : LegalModel (FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 44, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 44, "1"⟩,
        "当事人没有在仲裁规则规定的期限内约定仲裁庭的组成方式或者选定仲裁员的，由仲裁机构主任按照仲裁规则确定的程序确定或者指定。"⟩
      methods := [.literal]
      conclusion := "组成方式未按期约定、仲裁员未按期选定，分别触发主任按规则确定方式、指定人选。"
@@ -112,14 +113,14 @@ theorem vacancy_only :
     fallback.expected .established .negated = (.negated, .established) ∧
     fallback.expected .established .undetermined = (.negated, .undetermined) := by decide
 
-@[legal_source] def notice : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 45, "2"⟩,
+@[legal_source] def notice : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 45, "2"⟩,
        "仲裁机构应当将仲裁员书面披露情况、仲裁庭的组成情况书面通知当事人。"⟩
 
 /-- 核查时点的仲裁员书面披露与机构书面通知是两个方向的义务。
 机构部分按实际披露情况核实，披露不完整的责任不自动归给机构。 -/
 @[legal_model] def disclosure :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 45, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 45, "1"⟩,
        "仲裁员存在可能导致当事人对其独立性、公正性产生合理怀疑情形的，该仲裁员应当及时向仲裁机构书面披露。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨notice, .relatedProvision, "向当事人书面通知的两类内容。"⟩]
@@ -139,16 +140,16 @@ theorem incomplete_forwarding :
     disclosure.expected .established .undetermined .undetermined .established =
       (.undetermined, .undetermined) := by decide
 
-@[legal_source] def identity : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 46, "1.1"⟩,
+@[legal_source] def identity : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 46, "1.1"⟩,
        "（一）是本案当事人、代理人，或者当事人、代理人的近亲属；"⟩
 
-@[legal_source] def interest : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 46, "1.2"⟩,
+@[legal_source] def interest : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 46, "1.2"⟩,
        "（二）与本案有利害关系；"⟩
 
-@[legal_source] def relation : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 46, "1.3"⟩,
+@[legal_source] def relation : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 46, "1.3"⟩,
        "（三）与本案当事人、代理人有其他关系，可能影响公正仲裁；"⟩
 
-@[legal_source] def conduct : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 46, "1.4"⟩,
+@[legal_source] def conduct : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 46, "1.4"⟩,
        "（四）私自会见当事人、代理人，或者接受当事人、代理人的请客送礼。"⟩
 
 /-- 关系和接触对象均包括当事人与代理人。第三项须再查可能影响公正仲裁。 -/
@@ -162,7 +163,7 @@ theorem incomplete_forwarding :
   hospitalityOrGifts : FactStatus
 
 @[legal_model] def recusal : LegalModel (Grounds → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 46, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 46, "1"⟩,
        "仲裁员有下列情形之一的，必须回避，当事人也有权提出回避申请："⟩
      methods := [.literal]
      supporting := [⟨identity, .relatedProvision, "当事人、代理人或其近亲属。"⟩,
@@ -197,7 +198,7 @@ theorem disclosure_and_recusal :
 /-- 已有开庭程序，理由在申请时已知。首次开庭后才知是对同一事由的独立时间判断。 -/
 @[legal_model] def challenge :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 47, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 47, "1"⟩,
        "当事人提出回避申请，应当说明理由，在首次开庭前提出。回避事由在首次开庭后知道的，可以在最后一次开庭终结前提出。"⟩
      methods := [.literal]
      conclusion := "申请须说明理由。首次开庭前提出，或首次开庭后才知道事由并在末次开庭终结前提出。"
@@ -218,7 +219,7 @@ theorem later_knowledge :
 
 /-- 核对决定主体，首参指被申请回避的仲裁员本人是否为仲裁机构主任。 -/
 @[legal_model] def decider : LegalModel (Bool → Bool → Bool → Bool) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 48, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 48, "1"⟩,
        "仲裁员是否回避，由仲裁机构主任决定；仲裁机构主任担任仲裁员时，其是否回避由仲裁机构的其他组成人员集体决定。"⟩
      methods := [.literal]
      conclusion := "通常由主任决定，主任本人担任仲裁员且被审查是否回避时改由其他组成人员集体决定。"
@@ -230,13 +231,13 @@ theorem self_decision_excluded :
     decider.expected true true false = false ∧ decider.expected true false true = true ∧
     decider.expected false true false = true := by decide
 
-@[legal_source] def restart : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 49, "2"⟩,
+@[legal_source] def restart : LawSource.SourceText := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 49, "2"⟩,
        "因回避而重新选定或者指定仲裁员后，当事人可以请求已进行的仲裁程序重新进行，是否准许，由仲裁庭决定；仲裁庭也可以自行决定已进行的仲裁程序是否重新进行。"⟩
 
 /-- 重新选定或指定的义务和已进行程序的重行裁量分开计算。 -/
 @[legal_model] def replacement :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_004", "2026-03-01", .ordinary 49, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 49, "1"⟩,
        "仲裁员因回避或者其他原因不能履行职责的，应当依照本法规定重新选定或者指定仲裁员。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨restart, .relatedProvision, "因回避已补选或指定后，当事人可请求，仲裁庭亦可自行决定。"⟩]
@@ -258,5 +259,368 @@ theorem no_automatic_restart :
     replacement.expected .established .negated .established .negated = (.established, .negated) ∧
     replacement.expected .negated .established .established .undetermined =
       (.established, .negated) := by decide
+
+/-! ## NormVerify 逐条逐款结构化对照投影（第 42–49 条） -/
+
+/-- 第 46 条四项法定回避事由枚举。 -/
+@[legal_model, legal_non_action] inductive RecusalGroundItem where
+  | partyOrCloseRelative | caseInterest | otherRelationAffectingFairness | privateMeetingOrGift
+  deriving DecidableEq
+
+@[legal_model] def art46p1Grounds : LegalModel (List RecusalGroundItem) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 46, "1"⟩,
+     "仲裁员有下列情形之一的，必须回避，当事人也有权提出回避申请：\n（一）是本案当事人、代理人，或者当事人、代理人的近亲属；\n（二）与本案有利害关系；\n（三）与本案当事人、代理人有其他关系，可能影响公正仲裁；\n（四）私自会见当事人、代理人，或者接受当事人、代理人的请客送礼。"⟩
+    "第 46 条完整列举仲裁员必须回避且当事人有权申请回避的四项法定事由。"
+    "完整覆盖第 46 条统领句及全部四项，实体判断见 recusal。"
+    [.partyOrCloseRelative, .caseInterest, .otherRelationAffectingFairness, .privateMeetingOrGift]
+
+@[legal_model] def art46p1GroundsMapping : LegalModel.EnumerationMapping art46p1Grounds :=
+  art46p1Grounds.mapAtoms [
+    ("是本案当事人、代理人，或者当事人、代理人的近亲属", .partyOrCloseRelative),
+    ("与本案有利害关系", .caseInterest),
+    ("与本案当事人、代理人有其他关系，可能影响公正仲裁", .otherRelationAffectingFairness),
+    ("私自会见当事人、代理人，或者接受当事人、代理人的请客送礼", .privateMeetingOrGift)
+  ]
+
+/-- 《仲裁法》组庭、披露与回避专题逐款对照条款标记。 -/
+@[legal_model, legal_non_action] inductive TribunalNormClause where
+  | art42Size
+  | art42Chair
+  | art43p1EachSelect
+  | art43p1ThirdSelect
+  | art43p1SpecialSelect
+  | art43p1ThirdIsChair
+  | art43p2SoleSelect
+  | art44Fallback
+  | art45p1Disclosure
+  | art45p2Notice
+  | art46MustRecuse
+  | art46PartyRight
+  | art47BeforeFirst
+  | art47LearnedLater
+  | art48DirectorDecides
+  | art48OthersDecide
+  | art49p1Replace
+  | art49p2PartyRequest
+  | art49p2TribunalDecide
+  deriving DecidableEq
+
+@[legal_model] def art42SizeClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 42, "1"⟩,
+     "仲裁庭可以由三名仲裁员或者一名仲裁员组成。"⟩
+    "第 42 条首句：仲裁庭可由三名或一名仲裁员组成。"
+    "对照第 42 条首句，实体判断见 size。"
+    [.art42Size]
+
+@[legal_model] def art42SizeMapping : LegalModel.EnumerationMapping art42SizeClause :=
+  art42SizeClause.mapSingleExplicit "仲裁庭可以由三名仲裁员或者一名仲裁员组成" [.art42Size]
+
+@[norm_projection] def art42SizeProjection : LegalModel.EnumerationProjection art42SizeClause :=
+  art42SizeMapping.statement .permission "当事人"
+    (decode := art42SizeMapping.decodeExact "仲裁庭由三名仲裁员或者一名仲裁员组成"
+      "仲裁庭可以由三名仲裁员或者一名仲裁员组成")
+
+@[legal_model] def art42ChairClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 42, "1"⟩,
+     "由三名仲裁员组成的，设首席仲裁员。"⟩
+    "第 42 条次句：由三名仲裁员组成的设首席仲裁员。"
+    "对照第 42 条次句，实体判断见 size。"
+    [.art42Chair]
+
+@[legal_model] def art42ChairMapping : LegalModel.EnumerationMapping art42ChairClause :=
+  art42ChairClause.mapSingleExplicit "由三名仲裁员组成的，设首席仲裁员" [.art42Chair]
+
+@[norm_projection] def art42ChairProjection : LegalModel.EnumerationProjection art42ChairClause :=
+  art42ChairMapping.statement .duty "由三名仲裁员组成的仲裁庭"
+    (decode := art42ChairMapping.decodeWrapped "由三名仲裁员组成的，")
+    (prerequisites := ["仲裁庭由三名仲裁员组成"])
+
+@[legal_model] def art43p1EachClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 43, "1"⟩,
+     "当事人约定由三名仲裁员组成仲裁庭的，应当各自选定或者各自委托仲裁机构主任按照仲裁规则确定的程序指定一名仲裁员"⟩
+    "第 43 条第 1 款首分句：三人庭由双方各自选定或各自委托主任指定一名仲裁员。"
+    "对照第 43 条第 1 款第 1 条记录。"
+    [.art43p1EachSelect]
+
+@[legal_model] def art43p1EachMapping : LegalModel.EnumerationMapping art43p1EachClause :=
+  art43p1EachClause.mapSingleExplicit
+    "当事人约定由三名仲裁员组成仲裁庭的，应当各自选定或者各自委托仲裁机构主任按照仲裁规则确定的程序指定一名仲裁员"
+    [.art43p1EachSelect]
+
+@[norm_projection] def art43p1EachProjection : LegalModel.EnumerationProjection art43p1EachClause :=
+  art43p1EachMapping.statement .duty "当事人"
+    (decode := art43p1EachMapping.decodeWrapped "当事人约定由三名仲裁员组成仲裁庭的，应当")
+    (prerequisites := ["当事人约定由三名仲裁员组成仲裁庭"])
+
+@[legal_model] def art43p1ThirdClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 43, "1"⟩,
+     "第三名仲裁员由当事人共同选定，也可以由当事人共同委托仲裁机构主任按照仲裁规则确定的程序指定。"⟩
+    "第 43 条第 1 款第 2 分句：第三名仲裁员由当事人共同选定或共同委托主任指定。"
+    "对照第 43 条第 1 款第 2 条记录，实体判断见 selection。"
+    [.art43p1ThirdSelect]
+
+@[legal_model] def art43p1ThirdMapping : LegalModel.EnumerationMapping art43p1ThirdClause :=
+  art43p1ThirdClause.mapSingleExplicit
+    "第三名仲裁员由当事人共同选定，也可以由当事人共同委托仲裁机构主任按照仲裁规则确定的程序指定"
+    [.art43p1ThirdSelect]
+
+@[norm_projection] def art43p1ThirdProjection : LegalModel.EnumerationProjection art43p1ThirdClause :=
+  art43p1ThirdMapping.statement .permission "当事人"
+    (decode := art43p1ThirdMapping.decodeExact
+      "共同选定第三名仲裁员，也可以共同委托仲裁机构主任按照仲裁规则确定的程序指定第三名仲裁员"
+      "第三名仲裁员由当事人共同选定，也可以由当事人共同委托仲裁机构主任按照仲裁规则确定的程序指定")
+    (prerequisites := ["当事人约定由三名仲裁员组成仲裁庭"])
+
+@[legal_model] def art43p1SpecialClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 43, "1"⟩,
+     "当事人约定第三名仲裁员由其各自选定的仲裁员共同选定的，从其约定。"⟩
+    "第 43 条第 1 款第 3 句：约定第三名由双方各自选定仲裁员共同选定的从其约定。"
+    "对照第 43 条第 1 款第 3 条记录，实体判断见 selection。"
+    [.art43p1SpecialSelect]
+
+@[legal_model] def art43p1SpecialMapping : LegalModel.EnumerationMapping art43p1SpecialClause :=
+  art43p1SpecialClause.mapSingleExplicit "当事人约定第三名仲裁员由其各自选定的仲裁员共同选定的，从其约定" [.art43p1SpecialSelect]
+
+@[norm_projection] def art43p1SpecialProjection : LegalModel.EnumerationProjection art43p1SpecialClause :=
+  art43p1SpecialMapping.statement .permission "当事人"
+    (decode := art43p1SpecialMapping.decodeWrapped "当事人" "的，从其约定")
+
+@[legal_model] def art43p1ChairClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 43, "1"⟩,
+     "第三名仲裁员是首席仲裁员。"⟩
+    "第 43 条第 1 款末句：第三名仲裁员是首席仲裁员。"
+    "映射第 43 条第 1 款末句（实体判断见 selection）；上游 N 抽取未覆盖本句，诚实保留待补。"
+    [.art43p1ThirdIsChair]
+
+@[legal_model] def art43p1ChairMapping : LegalModel.EnumerationMapping art43p1ChairClause :=
+  art43p1ChairClause.mapSingleExplicit "第三名仲裁员是首席仲裁员" [.art43p1ThirdIsChair]
+
+@[legal_model] def art43p2Clause : LegalModel (List TribunalNormClause) :=
+  selection.withExpected [.art43p2SoleSelect]
+    (conclusion := "第 43 条第 2 款：独任仲裁员由当事人共同选定或共同委托主任指定。")
+    (scopeNote := "对照第 43 条第 2 款全文，实体判断见 selection。")
+
+@[legal_model] def art43p2Mapping : LegalModel.EnumerationMapping art43p2Clause :=
+  art43p2Clause.mapSingleExplicit
+    "当事人约定由一名仲裁员成立仲裁庭的，仲裁员由当事人共同选定，也可以由当事人共同委托仲裁机构主任按照仲裁规则确定的程序指定"
+    [.art43p2SoleSelect]
+
+@[norm_projection] def art43p2Projection : LegalModel.EnumerationProjection art43p2Clause :=
+  art43p2Mapping.statement .permission "当事人"
+    (decode := art43p2Mapping.decodeExact
+      "共同选定仲裁员，也可以共同委托仲裁机构主任按照仲裁规则确定的程序指定仲裁员"
+      "当事人约定由一名仲裁员成立仲裁庭的，仲裁员由当事人共同选定，也可以由当事人共同委托仲裁机构主任按照仲裁规则确定的程序指定")
+    (prerequisites := ["当事人约定由一名仲裁员成立仲裁庭"])
+
+@[legal_model] def art44Clause : LegalModel (List TribunalNormClause) :=
+  fallback.withExpected [.art44Fallback]
+    (conclusion := "第 44 条：未按期约定组成方式或选定仲裁员的，由仲裁机构主任依规则确定或指定。")
+    (scopeNote := "对照第 44 条全文，实体判断见 fallback。")
+
+@[legal_model] def art44Mapping : LegalModel.EnumerationMapping art44Clause :=
+  art44Clause.mapSingleExplicit
+    "当事人没有在仲裁规则规定的期限内约定仲裁庭的组成方式或者选定仲裁员的，由仲裁机构主任按照仲裁规则确定的程序确定或者指定"
+    [.art44Fallback]
+
+@[norm_projection] def art44Projection : LegalModel.EnumerationProjection art44Clause :=
+  art44Mapping.statement .authority "仲裁机构主任"
+    (decode := art44Mapping.decodeExact
+      "按照仲裁规则确定的程序确定或者指定仲裁庭的组成方式或者仲裁员"
+      "当事人没有在仲裁规则规定的期限内约定仲裁庭的组成方式或者选定仲裁员的，由仲裁机构主任按照仲裁规则确定的程序确定或者指定")
+    (prerequisites := ["当事人没有在仲裁规则规定的期限内约定仲裁庭的组成方式或者选定仲裁员"])
+    (proceduralTiming := some "仲裁规则规定的期限届满后")
+
+@[legal_model] def art45p1Clause : LegalModel (List TribunalNormClause) :=
+  disclosure.withExpected [.art45p1Disclosure]
+    (conclusion := "第 45 条第 1 款：存在可能产生合理怀疑情形的仲裁员应及时向仲裁机构书面披露。")
+    (scopeNote := "对照第 45 条第 1 款全文，实体判断见 disclosure。")
+
+@[legal_model] def art45p1Mapping : LegalModel.EnumerationMapping art45p1Clause :=
+  art45p1Clause.mapSingleExplicit
+    "仲裁员存在可能导致当事人对其独立性、公正性产生合理怀疑情形的，该仲裁员应当及时向仲裁机构书面披露"
+    [.art45p1Disclosure]
+
+@[norm_projection] def art45p1Projection : LegalModel.EnumerationProjection art45p1Clause :=
+  art45p1Mapping.statement .duty "仲裁员"
+    (decode := art45p1Mapping.decodeWrapped
+      "仲裁员存在可能导致当事人对其独立性、公正性产生合理怀疑情形的，该仲裁员应当")
+    (prerequisites := ["仲裁员存在可能导致当事人对其独立性、公正性产生合理怀疑情形"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def art45p2Clause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal notice
+    "第 45 条第 2 款：仲裁机构应当将仲裁员书面披露情况、仲裁庭组成情况书面通知当事人。"
+    "对照第 45 条第 2 款全文，实体判断见 disclosure。"
+    [.art45p2Notice]
+
+@[legal_model] def art45p2Mapping : LegalModel.EnumerationMapping art45p2Clause :=
+  art45p2Clause.mapSingleExplicit "仲裁机构应当将仲裁员书面披露情况、仲裁庭的组成情况书面通知当事人" [.art45p2Notice]
+
+@[norm_projection] def art45p2Projection : LegalModel.EnumerationProjection art45p2Clause :=
+  art45p2Mapping.statement .duty "仲裁机构"
+    (decode := art45p2Mapping.decodeWrapped "仲裁机构应当")
+
+@[legal_model] def art46MustRecuseClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 46, "1"⟩,
+     "仲裁员有下列情形之一的，必须回避"⟩
+    "第 46 条统领前句：仲裁员有法定四项情形之一的必须回避。"
+    "对照第 46 条第 1 条记录，四项明细见 art46p1GroundsMapping。"
+    [.art46MustRecuse]
+
+@[legal_model] def art46MustRecuseMapping : LegalModel.EnumerationMapping art46MustRecuseClause :=
+  art46MustRecuseClause.mapSingleExplicit "仲裁员有下列情形之一的，必须回避" [.art46MustRecuse]
+
+@[norm_projection] def art46MustRecuseProjection : LegalModel.EnumerationProjection art46MustRecuseClause :=
+  art46MustRecuseMapping.statement .duty "仲裁员"
+    (decode := art46MustRecuseMapping.decodeWrapped "仲裁员有下列情形之一的，必须")
+    (prerequisites := [
+      "是本案当事人、代理人，或者当事人、代理人的近亲属",
+      "与本案有利害关系",
+      "与本案当事人、代理人有其他关系，可能影响公正仲裁",
+      "私自会见当事人、代理人，或者接受当事人、代理人的请客送礼"
+    ])
+
+@[legal_model] def art46PartyRightClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 46, "1"⟩,
+     "当事人也有权提出回避申请"⟩
+    "第 46 条统领后句：当事人也有权提出回避申请。"
+    "对照第 46 条第 2 条记录，实体判断见 recusal。"
+    [.art46PartyRight]
+
+@[legal_model] def art46PartyRightMapping : LegalModel.EnumerationMapping art46PartyRightClause :=
+  art46PartyRightClause.mapSingleExplicit "当事人也有权提出回避申请" [.art46PartyRight]
+
+@[norm_projection] def art46PartyRightProjection : LegalModel.EnumerationProjection art46PartyRightClause :=
+  art46PartyRightMapping.statement .right "当事人"
+    (decode := art46PartyRightMapping.decodeWrapped "当事人也有权")
+    (prerequisites := ["仲裁员有法定回避情形之一"])
+
+@[legal_model] def art47EarlyClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 47, "1"⟩,
+     "当事人提出回避申请，应当说明理由，在首次开庭前提出。"⟩
+    "第 47 条首句：提出回避申请应当说明理由并在首次开庭前提出。"
+    "对照第 47 条首句，实体判断见 challenge。"
+    [.art47BeforeFirst]
+
+@[legal_model] def art47EarlyMapping : LegalModel.EnumerationMapping art47EarlyClause :=
+  art47EarlyClause.mapSingleExplicit "当事人提出回避申请，应当说明理由，在首次开庭前提出" [.art47BeforeFirst]
+
+@[norm_projection] def art47EarlyProjection : LegalModel.EnumerationProjection art47EarlyClause :=
+  art47EarlyMapping.statement .procedure "当事人"
+    (decode := art47EarlyMapping.decodeExact "说明理由，在首次开庭前提出回避申请"
+      "当事人提出回避申请，应当说明理由，在首次开庭前提出")
+    (prerequisites := ["提出回避申请"])
+    (proceduralTiming := some "首次开庭前")
+
+@[legal_model] def art47LaterClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 47, "1"⟩,
+     "回避事由在首次开庭后知道的，可以在最后一次开庭终结前提出。"⟩
+    "第 47 条次句：首次开庭后知道回避事由的，可在最后一次开庭终结前提出。"
+    "对照第 47 条次句，实体判断见 challenge。"
+    [.art47LearnedLater]
+
+@[legal_model] def art47LaterMapping : LegalModel.EnumerationMapping art47LaterClause :=
+  art47LaterClause.mapSingleExplicit "回避事由在首次开庭后知道的，可以在最后一次开庭终结前提出" [.art47LearnedLater]
+
+@[norm_projection] def art47LaterProjection : LegalModel.EnumerationProjection art47LaterClause :=
+  art47LaterMapping.statement .procedure "当事人"
+    (decode := art47LaterMapping.decodeExact "在最后一次开庭终结前提出回避申请"
+      "回避事由在首次开庭后知道的，可以在最后一次开庭终结前提出")
+    (prerequisites := ["回避事由在首次开庭后知道"])
+    (proceduralTiming := some "最后一次开庭终结前")
+
+@[legal_model] def art48DirectorClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 48, "1"⟩,
+     "仲裁员是否回避，由仲裁机构主任决定"⟩
+    "第 48 条前分句：一般情形下仲裁员是否回避由仲裁机构主任决定。"
+    "对照第 48 条前分句，实体判断见 decider。"
+    [.art48DirectorDecides]
+
+@[legal_model] def art48DirectorMapping : LegalModel.EnumerationMapping art48DirectorClause :=
+  art48DirectorClause.mapSingleExplicit "仲裁员是否回避，由仲裁机构主任决定" [.art48DirectorDecides]
+
+@[norm_projection] def art48DirectorProjection : LegalModel.EnumerationProjection art48DirectorClause :=
+  art48DirectorMapping.statement .authority "仲裁机构主任"
+    (decode := art48DirectorMapping.decodeExact "决定仲裁员是否回避"
+      "仲裁员是否回避，由仲裁机构主任决定")
+
+@[legal_model] def art48OthersClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 48, "1"⟩,
+     "仲裁机构主任担任仲裁员时，其是否回避由仲裁机构的其他组成人员集体决定。"⟩
+    "第 48 条后分句：仲裁机构主任担任仲裁员时，是否回避由仲裁机构其他组成人员集体决定。"
+    "对照第 48 条后分句，实体判断见 decider。"
+    [.art48OthersDecide]
+
+@[legal_model] def art48OthersMapping : LegalModel.EnumerationMapping art48OthersClause :=
+  art48OthersClause.mapSingleExplicit "仲裁机构主任担任仲裁员时，其是否回避由仲裁机构的其他组成人员集体决定" [.art48OthersDecide]
+
+@[norm_projection] def art48OthersProjection : LegalModel.EnumerationProjection art48OthersClause :=
+  art48OthersMapping.statement .authority "仲裁机构的其他组成人员集体"
+    (decode := art48OthersMapping.decodeExact "决定仲裁机构主任担任仲裁员时是否回避"
+      "仲裁机构主任担任仲裁员时，其是否回避由仲裁机构的其他组成人员集体决定")
+    (prerequisites := ["仲裁机构主任担任仲裁员"])
+
+@[legal_model] def art49p1Clause : LegalModel (List TribunalNormClause) :=
+  replacement.withExpected [.art49p1Replace]
+    (conclusion := "第 49 条第 1 款：因回避或其他原因不能履职的应当依法重新选定或指定仲裁员。")
+    (scopeNote := "对照第 49 条第 1 款全文，实体判断见 replacement。")
+
+@[legal_model] def art49p1Mapping : LegalModel.EnumerationMapping art49p1Clause :=
+  art49p1Clause.mapSingleExplicit "仲裁员因回避或者其他原因不能履行职责的，应当依照本法规定重新选定或者指定仲裁员" [.art49p1Replace]
+
+@[norm_projection] def art49p1Projection : LegalModel.EnumerationProjection art49p1Clause :=
+  art49p1Mapping.statement .duty "仲裁员"
+    (decode := art49p1Mapping.decodeWrapped "仲裁员")
+    (prerequisites := ["仲裁员因回避或者其他原因不能履行职责"])
+
+@[legal_model] def art49p2PartyClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 49, "2"⟩,
+     "因回避而重新选定或者指定仲裁员后，当事人可以请求已进行的仲裁程序重新进行，是否准许，由仲裁庭决定；"⟩
+    "第 49 条第 2 款前分句：因回避重选仲裁员后，当事人可请求重行程序，是否准许由仲裁庭决定。"
+    "对照第 49 条第 2 款首条记录，实体判断见 replacement。"
+    [.art49p2PartyRequest]
+
+@[legal_model] def art49p2PartyMapping : LegalModel.EnumerationMapping art49p2PartyClause :=
+  art49p2PartyClause.mapSingleExplicit
+    "因回避而重新选定或者指定仲裁员后，当事人可以请求已进行的仲裁程序重新进行，是否准许，由仲裁庭决定"
+    [.art49p2PartyRequest]
+
+@[norm_projection] def art49p2PartyProjection : LegalModel.EnumerationProjection art49p2PartyClause :=
+  art49p2PartyMapping.statement .permission "当事人"
+    (decode := art49p2PartyMapping.decodeWrapped
+      "因回避而重新选定或者指定仲裁员后，当事人" "，是否准许，由仲裁庭决定")
+    (prerequisites := ["因回避而重新选定或者指定仲裁员后"])
+
+@[legal_model] def art49p2TribunalClause : LegalModel (List TribunalNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_004", "2025-09-12", .ordinary 49, "2"⟩,
+     "是否准许，由仲裁庭决定；仲裁庭也可以自行决定已进行的仲裁程序是否重新进行。"⟩
+    "第 49 条第 2 款后分句：仲裁庭决定是否准许请求，也可自行决定是否重新进行。"
+    "对照第 49 条第 2 款第二条记录，实体判断见 replacement。"
+    [.art49p2TribunalDecide]
+
+@[legal_model] def art49p2TribunalMapping : LegalModel.EnumerationMapping art49p2TribunalClause :=
+  art49p2TribunalClause.mapSingleExplicit "是否准许，由仲裁庭决定；仲裁庭也可以自行决定已进行的仲裁程序是否重新进行" [.art49p2TribunalDecide]
+
+@[norm_projection] def art49p2TribunalProjection : LegalModel.EnumerationProjection art49p2TribunalClause :=
+  art49p2TribunalMapping.statement .authority "仲裁庭"
+    (decode := art49p2TribunalMapping.decodeExact
+      "决定是否准许当事人重新进行仲裁程序的请求，并可以自行决定已进行的仲裁程序是否重新进行"
+      "是否准许，由仲裁庭决定；仲裁庭也可以自行决定已进行的仲裁程序是否重新进行")
+    (prerequisites := ["因回避而重新选定或者指定仲裁员后"])
 
 end CnLaw.Semantics.Arbitration.TribunalAndRecusal

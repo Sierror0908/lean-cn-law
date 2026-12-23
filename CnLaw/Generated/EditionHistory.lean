@@ -16,6 +16,7 @@ def editionVersion_beijing_pension_adjustment_2025 : Version := ⟨"beijing_pens
 def editionVersion_beijing_social_insurance_bases_2026 : Version := ⟨"beijing_social_insurance_bases_2026", "beijing_social_insurance_bases_2026", "1c9f4caf1afe133e6daea7b560a2f70a00164e1314803c4cd3058d6ed740249a", 20260701, none⟩
 def editionVersion_beneficial_ownership_measures : Version := ⟨"beneficial_ownership_measures", "beneficial_ownership_measures", "38cc3aafbfa4605f6e1b92bf10385f4864b54e90ae259eca4cb19eccfe6fb425", 20241101, none⟩
 def editionVersion_bride_price_rules : Version := ⟨"bride_price_rules", "bride_price_rules", "f36d2b6017fba3b17f2946870a7e9348947f01425528120204aa45bb61590067", 20240201, none⟩
+def editionVersion_cac_cross_border_flows_2024 : Version := ⟨"cac_cross_border_flows_2024", "cac_cross_border_flows_2024", "abc89b1b431b0763a362c263bebe9204f7cb54ba8a54bbc50552389b07d55770", 20240322, none⟩
 def editionVersion_child_labor_prohibition : Version := ⟨"child_labor_prohibition", "child_labor_prohibition", "7929bfd2a46ff2e937fb247ff6d322c2a2f8a66f5b55ffe151e2a83de34d2cf0", 20021201, none⟩
 def editionVersion_civil_code_contract_general_interp : Version := ⟨"civil_code_contract_general_interp", "civil_code_contract_general_interp", "9a15da3cb76ee45cdd967d18c28cf3222a7fec0cf07752fb5486e3a29249e7d8", 20231205, none⟩
 def editionVersion_civil_code_contracts : Version := ⟨"civil_code_contracts", "civil_code_contracts", "364c933616570b699df229b796c8f6aa85d89587c9963d4c97fba6b80aa97363", 20210101, none⟩
@@ -63,6 +64,7 @@ def editionVersion_illegal_employment_compensation : Version := ⟨"illegal_empl
 def editionVersion_income_tax_impl : Version := ⟨"income_tax_impl", "income_tax_impl", "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43", 20190101, none⟩
 def editionVersion_income_tax_law : Version := ⟨"income_tax_law", "income_tax_law", "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3", 20190101, none⟩
 def editionVersion_insurance_law_2015_article_56 : Version := ⟨"insurance_law_2015_article_56", "insurance_law_2015_article_56", "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff", 20150424, none⟩
+def editionVersion_investor_suitability_measures : Version := ⟨"investor_suitability_measures", "investor_suitability_measures", "b42796b1360ae69d4370339082ce57a89bede07e2a1f3789092b23513632dfd5", 20220812, none⟩
 def editionVersion_ip_punitive_interp : Version := ⟨"ip_punitive_interp", "ip_punitive_interp", "f45a0077ac9528f3e6e2dbfb6d97158f8729f1c9a0c4b6981bc4b760d203e9b1", 20260501, none⟩
 def editionVersion_labor_arbitration_case_rules : Version := ⟨"labor_arbitration_case_rules", "labor_arbitration_case_rules", "4a01ab37913f0d6900b029b496a1242d97d0925ad805d623512cfa8318748cec", 20170701, none⟩
 def editionVersion_labor_arbitration_law : Version := ⟨"labor_arbitration_law", "labor_arbitration_law", "2501af39ba4bfc9402123cd3f5143043cc155da3c5aa4febe15e7e0e3f2a5e12", 20080501, none⟩
@@ -96,8 +98,11 @@ def editionVersion_personal_injury_interp : Version := ⟨"personal_injury_inter
 def editionVersion_personal_pension_measures : Version := ⟨"personal_pension_measures", "personal_pension_measures", "75e7db53d86755a34e78d6ecee2c554dca9f7fea9bf6d526757fe0a1230aeb2d", 20221026, none⟩
 def editionVersion_personal_pension_tax_notice : Version := ⟨"personal_pension_tax_notice", "personal_pension_tax_notice", "80e66cc3276b4d1fcec739c514ff8459a8ddf71b7064749c35b2194dac3b4a97", 20240101, none⟩
 def editionVersion_personal_pension_withdrawal_notice : Version := ⟨"personal_pension_withdrawal_notice", "personal_pension_withdrawal_notice", "8259b1d2ddee86eaa0a0ff3fb004aa2f750c277187faeab31c5222a5353aca9a", 20250901, none⟩
+def editionVersion_private_fund_interim_measures : Version := ⟨"private_fund_interim_measures", "private_fund_interim_measures", "0044e395980c6d1e7cc4b3dd756f6d57eef8b28f882040c612d4872a5a726cb8", 20140821, none⟩
+def editionVersion_private_fund_regulation : Version := ⟨"private_fund_regulation", "private_fund_regulation", "d6f4a1c970446c1a4364839aa17fec33976fb4b56e34c88e782a4d7dbb558309", 20230901, none⟩
 def editionVersion_private_lending_interp : Version := ⟨"private_lending_interp", "private_lending_interp", "55572d29a91cbc092d11bc4183a7857fbe4187e1cebc3bab0871a4b04dd6bcdc", 20210101, none⟩
 def editionVersion_property_service_interp : Version := ⟨"property_service_interp", "property_service_interp", "f9a65c06dfeb9dd1d0cf95657a7c573787d667325c74add1bd6ba7e228b6c90d", 20210101, none⟩
+def editionVersion_public_fund_operation_measures : Version := ⟨"public_fund_operation_measures", "public_fund_operation_measures", "2f3d6f300a80f24ece269ebc1052777eb321359a95333f97813fb90d901a4bed", 20140808, none⟩
 def editionVersion_public_institution_absence : Version := ⟨"public_institution_absence", "public_institution_absence", "63746b8668a9485eaf88e9ba68c044cff816dc6c3509b58c2c7c85b16b39b2b1", 20140701, none⟩
 def editionVersion_public_institution_article_16 : Version := ⟨"public_institution_article_16", "public_institution_article_16", "42d27f418460e4763e4909b7cd70b42f8df2679d9c0f0fa14563fea7d87763fc", 20140701, none⟩
 def editionVersion_public_institution_personnel : Version := ⟨"public_institution_personnel", "public_institution_personnel", "d038ae1f57c928c028b45aff7df108a9d7a5f864d8d4d4a22a18fa0a62c589ef", 20140701, none⟩
@@ -107,6 +112,7 @@ def editionVersion_public_institution_service_reply : Version := ⟨"public_inst
 def editionVersion_road_traffic_safety_law : Version := ⟨"road_traffic_safety_law", "road_traffic_safety_law", "11e91bdb5e06c449a1ba092e9b855503cda0551fdc3b146b4f1ec05993e65d0d", 20210429, none⟩
 def editionVersion_road_traffic_safety_law_impl : Version := ⟨"road_traffic_safety_law_impl", "road_traffic_safety_law_impl", "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d", 20171007, none⟩
 def editionVersion_sale_contract_interp : Version := ⟨"sale_contract_interp", "sale_contract_interp", "7f4d49926b5999ad00a140e751f2c1dedf047555ce658b18e09fb47b57df01d4", 20210101, none⟩
+def editionVersion_securities_futures_investment_consulting : Version := ⟨"securities_futures_investment_consulting", "securities_futures_investment_consulting", "63dd0d4fcdcea885202228b15a2a2dde72b21902d4f5a134ebf30eb6a37ceee6", 19980401, none⟩
 def editionVersion_shanghai_enterprise_pension_notice : Version := ⟨"shanghai_enterprise_pension_notice", "shanghai_enterprise_pension_notice", "a14d6a97857d23a6f05310f3750f25408001aef473387b6537edc40d51eb6ef0", 20260816, some (20310816, .expired)⟩
 def editionVersion_shanghai_resident_pension_implementation : Version := ⟨"shanghai_resident_pension_implementation", "shanghai_resident_pension_implementation", "44cddf39f07f9b5a03f1c639e7737b578262e0ddfebe1c7307e2c1b8d356b791", 20240501, some (20290501, .expired)⟩
 def editionVersion_shanghai_resident_pension_measures : Version := ⟨"shanghai_resident_pension_measures", "shanghai_resident_pension_measures", "9c3977e4d50b32d68fc80e85a334028ebd45276149e80980687d413ae0bdc752", 20240501, some (20290501, .expired)⟩
@@ -153,6 +159,7 @@ def versions : List Version := [
   editionVersion_beijing_social_insurance_bases_2026,
   editionVersion_beneficial_ownership_measures,
   editionVersion_bride_price_rules,
+  editionVersion_cac_cross_border_flows_2024,
   editionVersion_child_labor_prohibition,
   editionVersion_civil_code_contract_general_interp,
   editionVersion_civil_code_contracts,
@@ -200,6 +207,7 @@ def versions : List Version := [
   editionVersion_income_tax_impl,
   editionVersion_income_tax_law,
   editionVersion_insurance_law_2015_article_56,
+  editionVersion_investor_suitability_measures,
   editionVersion_ip_punitive_interp,
   editionVersion_labor_arbitration_case_rules,
   editionVersion_labor_arbitration_law,
@@ -233,8 +241,11 @@ def versions : List Version := [
   editionVersion_personal_pension_measures,
   editionVersion_personal_pension_tax_notice,
   editionVersion_personal_pension_withdrawal_notice,
+  editionVersion_private_fund_interim_measures,
+  editionVersion_private_fund_regulation,
   editionVersion_private_lending_interp,
   editionVersion_property_service_interp,
+  editionVersion_public_fund_operation_measures,
   editionVersion_public_institution_absence,
   editionVersion_public_institution_article_16,
   editionVersion_public_institution_personnel,
@@ -244,6 +255,7 @@ def versions : List Version := [
   editionVersion_road_traffic_safety_law,
   editionVersion_road_traffic_safety_law_impl,
   editionVersion_sale_contract_interp,
+  editionVersion_securities_futures_investment_consulting,
   editionVersion_shanghai_enterprise_pension_notice,
   editionVersion_shanghai_resident_pension_implementation,
   editionVersion_shanghai_resident_pension_measures,

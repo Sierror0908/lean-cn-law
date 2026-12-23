@@ -1,6 +1,7 @@
 import Init
 
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Administrative.NuclearSafety.NuclearSafetyCore
 /-!
 # CnLaw.Semantics.NuclearSafetyLiabilityReferrals — 《中华人民共和国核安全法》责任转致与赔偿分配（第 75、76、90、91、92 条）
@@ -419,19 +420,19 @@ def demoOutput : IO Unit := do
 （i_150、i_151、i_165–i_169）。 -/
 
 @[legal_source] def art75p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 75, "1"⟩, "违反本法规定，有下列情形之一的，对直接负责的主管人员和其他直接责任人员依法给予处分："⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 75, "1"⟩, "违反本法规定，有下列情形之一的，对直接负责的主管人员和其他直接责任人员依法给予处分：\n（一）国务院核安全监督管理部门或者其他有关部门未依法对许可申请进行审批的；\n（二）国务院有关部门或者核设施所在地省、自治区、直辖市人民政府指定的部门未依法公开核安全相关信息的；\n（三）核设施所在地省、自治区、直辖市人民政府未就影响公众利益的重大核安全事项征求利益相关方意见的；\n（四）国务院核安全监督管理部门或者其他有关部门未将监督检查情况形成报告，或者未建立档案的；\n（五）核安全监督检查人员执行监督检查任务，未出示有效证件，或者对获知的国家秘密、商业秘密、个人信息未依法予以保密的；\n（六）国务院核安全监督管理部门或者其他有关部门，省、自治区、直辖市人民政府有关部门有其他滥用职权、玩忽职守、徇私舞弊行为的。"⟩
 @[legal_source] def art76p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 76, "1"⟩, "违反本法规定，危害核设施、核材料安全，或者编造、散布核安全虚假信息，构成违反治安管理行为的，由公安机关依法给予治安管理处罚。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 76, "1"⟩, "违反本法规定，危害核设施、核材料安全，或者编造、散布核安全虚假信息，构成违反治安管理行为的，由公安机关依法给予治安管理处罚。"⟩
 @[legal_source] def art90p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 90, "1"⟩, "因核事故造成他人人身伤亡、财产损失或者环境损害的，核设施营运单位应当按照国家核损害责任制度承担赔偿责任，但能够证明损害是因战争、武装冲突、暴乱等情形造成的除外。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 90, "1"⟩, "因核事故造成他人人身伤亡、财产损失或者环境损害的，核设施营运单位应当按照国家核损害责任制度承担赔偿责任，但能够证明损害是因战争、武装冲突、暴乱等情形造成的除外。"⟩
 @[legal_source] def art90p2 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 90, "2"⟩, "为核设施营运单位提供设备、工程以及服务等的单位不承担核损害赔偿责任。核设施营运单位与其有约定的，在承担赔偿责任后，可以按照约定追偿。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 90, "2"⟩, "为核设施营运单位提供设备、工程以及服务等的单位不承担核损害赔偿责任。核设施营运单位与其有约定的，在承担赔偿责任后，可以按照约定追偿。"⟩
 @[legal_source] def art90p3 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 90, "3"⟩, "核设施营运单位应当通过投保责任保险、参加互助机制等方式，作出适当的财务保证安排，确保能够及时、有效履行核损害赔偿责任。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 90, "3"⟩, "核设施营运单位应当通过投保责任保险、参加互助机制等方式，作出适当的财务保证安排，确保能够及时、有效履行核损害赔偿责任。"⟩
 @[legal_source] def art91p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 91, "1"⟩, "违反本法规定，构成犯罪的，依法追究刑事责任。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 91, "1"⟩, "违反本法规定，构成犯罪的，依法追究刑事责任。"⟩
 @[legal_source] def art92p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 92, "1"⟩, "军工、军事核安全，由国务院、中央军事委员会依照本法规定的原则另行规定。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 92, "1"⟩, "军工、军事核安全，由国务院、中央军事委员会依照本法规定的原则另行规定。"⟩
 
 @[legal_model] def modelArt75 : LegalModel (Art75Facts → Bool) := LegalModel.mk
   { source := art75p1
@@ -522,5 +523,177 @@ def demoOutput : IO Unit := do
     complete := by decide }
 
 attribute [legal_auxiliary "条文未列举的第三类主体，仅用于「条文未表态」分支"] DamageLiabilityRole.other
+
+/-! ### 第 75、76、90、91、92 条全量官方条款单元映射与 NormVerify 结构化对照 -/
+
+/-- 第 75、76、90、91、92 条全部官方款项规范单元标识。 -/
+@[legal_model, legal_non_action]
+inductive LiabilityReferralUnit where
+  | art75p1Intro
+  | art75p1Item1
+  | art75p1Item2
+  | art75p1Item3
+  | art75p1Item4
+  | art75p1Item5
+  | art75p1Item6
+  | art76p1
+  | art90p1
+  | art90p2SupplierExempt
+  | art90p2OperatorRecourse
+  | art90p3
+  | art91p1
+  | art92p1
+  deriving DecidableEq, Repr
+
+@[legal_model] def art75p1UnitModel : LegalModel (List LiabilityReferralUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 75, "1"⟩,
+     "违反本法规定，有下列情形之一的，对直接负责的主管人员和其他直接责任人员依法给予处分："⟩
+    "第75条条首规定有列举情形之一的，对直接负责的主管人员和其他直接责任人员依法给予处分。"
+    "仅核对第75条第1款导语与抽取记录对照；六项具体情形另按子项映射。"
+    [.art75p1Intro]
+
+@[legal_model] def art75p1UnitMapping : EnumerationMapping art75p1UnitModel :=
+  art75p1UnitModel.mapSingleExplicit "违反本法规定，有下列情形之一的，对直接负责的主管人员和其他直接责任人员依法给予处分：" [.art75p1Intro]
+
+@[norm_projection] def art75p1UnitProjection : EnumerationProjection art75p1UnitModel :=
+  art75p1UnitMapping.statement .penalty "直接负责的主管人员和其他直接责任人员"
+    (decode := art75p1UnitMapping.decodeWrapped "违反本法规定，有下列情形之一的，对直接负责的主管人员和其他直接责任人员" "：")
+    (prerequisites := ["违反本法规定，有列举情形之一"])
+
+@[legal_model] def art75p1ItemsModel : LegalModel (List LiabilityReferralUnit) :=
+  LegalModel.literal art75p1
+    "第75条第1款列明六项对直接负责的主管人员和其他直接责任人员依法给予处分的违法情形。"
+    "逐项覆盖第75条第1款第（一）项至第（六）项全部实质原文。"
+    [.art75p1Item1, .art75p1Item2, .art75p1Item3, .art75p1Item4, .art75p1Item5, .art75p1Item6]
+    (supporting := [
+      .related (art75p1.atPosition 75 "1.1" "（一）国务院核安全监督管理部门或者其他有关部门未依法对许可申请进行审批的；") "第75条第1款第（一）项",
+      .related (art75p1.atPosition 75 "1.2" "（二）国务院有关部门或者核设施所在地省、自治区、直辖市人民政府指定的部门未依法公开核安全相关信息的；") "第75条第1款第（二）项",
+      .related (art75p1.atPosition 75 "1.3" "（三）核设施所在地省、自治区、直辖市人民政府未就影响公众利益的重大核安全事项征求利益相关方意见的；") "第75条第1款第（三）项",
+      .related (art75p1.atPosition 75 "1.4" "（四）国务院核安全监督管理部门或者其他有关部门未将监督检查情况形成报告，或者未建立档案的；") "第75条第1款第（四）项",
+      .related (art75p1.atPosition 75 "1.5" "（五）核安全监督检查人员执行监督检查任务，未出示有效证件，或者对获知的国家秘密、商业秘密、个人信息未依法予以保密的；") "第75条第1款第（五）项",
+      .related (art75p1.atPosition 75 "1.6" "（六）国务院核安全监督管理部门或者其他有关部门，省、自治区、直辖市人民政府有关部门有其他滥用职权、玩忽职守、徇私舞弊行为的。") "第75条第1款第（六）项"])
+
+@[legal_model] def art75p1ItemsMapping : EnumerationMapping art75p1ItemsModel :=
+  art75p1ItemsModel.mapAtoms [
+    ("（一）国务院核安全监督管理部门或者其他有关部门未依法对许可申请进行审批的；", .art75p1Item1),
+    ("（二）国务院有关部门或者核设施所在地省、自治区、直辖市人民政府指定的部门未依法公开核安全相关信息的；", .art75p1Item2),
+    ("（三）核设施所在地省、自治区、直辖市人民政府未就影响公众利益的重大核安全事项征求利益相关方意见的；", .art75p1Item3),
+    ("（四）国务院核安全监督管理部门或者其他有关部门未将监督检查情况形成报告，或者未建立档案的；", .art75p1Item4),
+    ("（五）核安全监督检查人员执行监督检查任务，未出示有效证件，或者对获知的国家秘密、商业秘密、个人信息未依法予以保密的；", .art75p1Item5),
+    ("（六）国务院核安全监督管理部门或者其他有关部门，省、自治区、直辖市人民政府有关部门有其他滥用职权、玩忽职守、徇私舞弊行为的。", .art75p1Item6)]
+
+@[legal_model] def art76p1UnitModel : LegalModel (List LiabilityReferralUnit) :=
+  art76p1.literalModel
+    "第76条规定危害核安全或编造散布虚假信息构成违反治安管理行为的由公安机关依法处罚。"
+    "仅核对第76条第1款全文与抽取记录对照。"
+    [.art76p1]
+
+@[legal_model] def art76p1UnitMapping : EnumerationMapping art76p1UnitModel :=
+  art76p1UnitModel.mapSingleExplicit
+    "违反本法规定，危害核设施、核材料安全，或者编造、散布核安全虚假信息，构成违反治安管理行为的，由公安机关依法给予治安管理处罚。"
+    [.art76p1]
+
+@[norm_projection] def art76p1UnitProjection : EnumerationProjection art76p1UnitModel :=
+  art76p1UnitMapping.statement .penalty "公安机关"
+    (decode := art76p1UnitMapping.decodeWrapped
+      "违反本法规定，危害核设施、核材料安全，或者编造、散布核安全虚假信息，构成违反治安管理行为的，由公安机关" "。")
+    (prerequisites := ["违反本法规定，危害核设施、核材料安全，或者编造、散布核安全虚假信息，构成违反治安管理行为"])
+
+@[legal_model] def art90p1UnitModel : LegalModel (List LiabilityReferralUnit) :=
+  art90p1.literalModel
+    "第90条第1款规定核事故致损时营运单位的赔偿责任及战争、武装冲突、暴乱等除外情形。"
+    "仅核对第90条第1款全文与抽取记录对照。"
+    [.art90p1]
+
+@[legal_model] def art90p1UnitMapping : EnumerationMapping art90p1UnitModel :=
+  art90p1UnitModel.mapSingleExplicit
+    "因核事故造成他人人身伤亡、财产损失或者环境损害的，核设施营运单位应当按照国家核损害责任制度承担赔偿责任，但能够证明损害是因战争、武装冲突、暴乱等情形造成的除外。"
+    [.art90p1]
+
+@[norm_projection] def art90p1UnitProjection : EnumerationProjection art90p1UnitModel :=
+  art90p1UnitMapping.statement .duty "核设施营运单位"
+    (decode := art90p1UnitMapping.decodeWrapped
+      "因核事故造成他人人身伤亡、财产损失或者环境损害的，核设施营运单位应当"
+      "，但能够证明损害是因战争、武装冲突、暴乱等情形造成的除外。")
+    (prerequisites := ["因核事故造成他人人身伤亡、财产损失或者环境损害"])
+    (exceptions := ["能够证明损害是因战争、武装冲突、暴乱等情形造成的"])
+
+@[legal_model] def art90p2SupplierModel : LegalModel (List LiabilityReferralUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 90, "2"⟩,
+     "为核设施营运单位提供设备、工程以及服务等的单位不承担核损害赔偿责任。"⟩
+    "第90条第2款前句规定供应商不承担核损害赔偿责任。"
+    "仅核对第90条第2款前句与第一条抽取记录对照。"
+    [.art90p2SupplierExempt]
+
+@[legal_model] def art90p2SupplierMapping : EnumerationMapping art90p2SupplierModel :=
+  art90p2SupplierModel.mapSingleExplicit "为核设施营运单位提供设备、工程以及服务等的单位不承担核损害赔偿责任。" [.art90p2SupplierExempt]
+
+@[norm_projection] def art90p2SupplierProjection : EnumerationProjection art90p2SupplierModel :=
+  art90p2SupplierMapping.statement .exemption "为核设施营运单位提供设备、工程以及服务等的单位"
+    (decode := art90p2SupplierMapping.decodeWrapped "为核设施营运单位提供设备、工程以及服务等的单位" "。")
+
+@[legal_model] def art90p2RecourseModel : LegalModel (List LiabilityReferralUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 90, "2"⟩,
+     "核设施营运单位与其有约定的，在承担赔偿责任后，可以按照约定追偿。"⟩
+    "第90条第2款后句规定营运单位有约定并在承担赔偿责任后可以追偿。"
+    "仅核对第90条第2款后句与第二条抽取记录对照。"
+    [.art90p2OperatorRecourse]
+
+@[legal_model] def art90p2RecourseMapping : EnumerationMapping art90p2RecourseModel :=
+  art90p2RecourseModel.mapSingleExplicit "核设施营运单位与其有约定的，在承担赔偿责任后，可以按照约定追偿。" [.art90p2OperatorRecourse]
+
+@[norm_projection] def art90p2RecourseProjection : EnumerationProjection art90p2RecourseModel :=
+  art90p2RecourseMapping.statement .right "核设施营运单位"
+    (decode := art90p2RecourseMapping.decodeWrapped "核设施营运单位与其有约定的，" "。")
+    (prerequisites := ["核设施营运单位与提供设备、工程以及服务等的单位有约定"])
+    (proceduralTiming := some "承担赔偿责任后")
+
+@[legal_model] def art90p3UnitModel : LegalModel (List LiabilityReferralUnit) :=
+  art90p3.literalModel
+    "第90条第3款规定核设施营运单位应当作出适当财务保证安排以确保履行核损害赔偿责任。"
+    "仅核对第90条第3款全文与抽取记录对照；具体数额与方式属立法有意留白，不作量化断言。"
+    [.art90p3]
+
+@[legal_model] def art90p3UnitMapping : EnumerationMapping art90p3UnitModel :=
+  art90p3UnitModel.mapSingleExplicit
+    "核设施营运单位应当通过投保责任保险、参加互助机制等方式，作出适当的财务保证安排，确保能够及时、有效履行核损害赔偿责任。"
+    [.art90p3]
+
+@[norm_projection] def art90p3UnitProjection : EnumerationProjection art90p3UnitModel :=
+  art90p3UnitMapping.statement .duty "核设施营运单位"
+    (decode := art90p3UnitMapping.decodeWrapped "核设施营运单位应当" "。")
+
+@[legal_model] def art91p1UnitModel : LegalModel (List LiabilityReferralUnit) :=
+  art91p1.literalModel
+    "第91条规定违反本法规定构成犯罪的依法追究刑事责任。"
+    "仅核对第91条第1款全文与抽取记录对照。"
+    [.art91p1]
+
+@[legal_model] def art91p1UnitMapping : EnumerationMapping art91p1UnitModel :=
+  art91p1UnitModel.mapSingleExplicit "违反本法规定，构成犯罪的，依法追究刑事责任。" [.art91p1]
+
+@[norm_projection] def art91p1UnitProjection : EnumerationProjection art91p1UnitModel :=
+  art91p1UnitMapping.statement .penalty "构成犯罪的单位或个人"
+    (decode := art91p1UnitMapping.decodeWrapped "违反本法规定，构成犯罪的，" "。")
+    (prerequisites := ["违反本法规定，构成犯罪"])
+
+@[legal_model] def art92p1UnitModel : LegalModel (List LiabilityReferralUnit) :=
+  art92p1.literalModel
+    "第92条规定军工、军事核安全由国务院、中央军事委员会依照本法原则另行规定。"
+    "仅核对第92条第1款全文与抽取记录对照。"
+    [.art92p1]
+
+@[legal_model] def art92p1UnitMapping : EnumerationMapping art92p1UnitModel :=
+  art92p1UnitModel.mapSingleExplicit "军工、军事核安全，由国务院、中央军事委员会依照本法规定的原则另行规定。" [.art92p1]
+
+@[norm_projection] def art92p1UnitProjection : EnumerationProjection art92p1UnitModel :=
+  art92p1UnitMapping.statement .other "国务院、中央军事委员会"
+    (decode := art92p1UnitMapping.decodeExact
+      "依照本法规定的原则另行规定军工、军事核安全"
+      "军工、军事核安全，由国务院、中央军事委员会依照本法规定的原则另行规定。")
+    (territorialScope := some "军工、军事核安全")
 
 end CnLaw.Semantics.NuclearSafetyLiabilityReferrals

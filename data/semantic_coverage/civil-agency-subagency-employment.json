@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "169",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencySubagencyEmployment",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencySubagencyEmployment.art169_subagency_authorization_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "169",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencySubagencyEmployment",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencySubagencyEmployment.art169_authorized_subagency_liability_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "169",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencySubagencyEmployment",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencySubagencyEmployment.art169_unauthorized_subagency_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "170",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencySubagencyEmployment",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencySubagencyEmployment.art170_employment_direct_effect_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "170",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencySubagencyEmployment",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencySubagencyEmployment.art170_restriction_nonassertable_iff"
+  }
+]

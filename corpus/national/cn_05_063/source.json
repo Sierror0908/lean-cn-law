@@ -1,0 +1,39 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_063",
+    "title_zh": "中华人民共和国印花税法",
+    "edition": "2021-06-10",
+    "effective": "2022-07-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/印花税法",
+    "body_sha256": "79fd305aabbc79f4d8d7c2d5e363246500eb99cc61f0b1c860b0aef5fa2c0cda",
+    "statute_sha256": "79fd305aabbc79f4d8d7c2d5e363246500eb99cc61f0b1c860b0aef5fa2c0cda",
+    "sha256": "4306fbccdb638189a9dfed688fe519afd03ae807a9c66d57bbb47beafc230f22",
+    "files_sha256": {
+      "README.md": "8bda3aadd5500cf4d1490746ccfa0c394a93675260b8ab89653fe18622487a69",
+      "第001条.md": "95fc1b02f158c80f2d773c92e1e97eefc451dbce80f672153e26930735c2ff7a",
+      "第002条.md": "0d6cfdd8df5314d194d5cb08ec95ab750029959db904863fd52e7ec1b986a783",
+      "第003条.md": "f0ae598b371b2bbe763eba7a11c01d23b7672556e088248819f9b75ea115d983",
+      "第004条.md": "5c2f8578c6e54b622624b76110032113c3bb4fef7ec278e58ea8de9b6109526b",
+      "第005条.md": "be0a47b972f92194f70661e37e44077db3943579e119627d59f02a3080c0ed23",
+      "第006条.md": "6bf9902fe08c5f4e0e2db65e9bcbf9fbd23ba7a25651a76d1d31bc67a0e0a629",
+      "第007条.md": "36fb9f0d6a8bff5ce98cae8293d0fdd373923cf45900f59bb4f6346ac6990c2f",
+      "第008条.md": "1f4b51c46a4694053c51f56c73526f0d26691663da362c67197b457f29efddea",
+      "第009条.md": "5e45b164f49a6569d3d6dd44a73a1af7c3ef757dd9bfec24a9b065ca89cb1432",
+      "第010条.md": "d6a44d0a947e299c849608b0fafd2a91da00b0f4e756efbe5d8a6a107b1d1e07",
+      "第011条.md": "36f711b1aa832bdfae993c92aeeaba076129bcd1b63000a8d266259eb51f9997",
+      "第012条.md": "0ae43ef45751626cf28d57e708e7aa2edf7e69e59a6aef144622b394b8c1fe32",
+      "第013条.md": "d436a21ca424e5ef9c557470e7a7ac831a6a9237e4434a6f18e8fd25b1ad48c5",
+      "第014条.md": "6ab84dbf9b20d9b4afa5ada9204cc02f4dbb43495349ebf0853716097f877282",
+      "第015条.md": "9c7c0b6b6057c318b66168022c56fb855cfc11f3f007eb10f9e934a9e8139b63",
+      "第016条.md": "9140335346c8d630e563a7e92c3881f3eaf1bd6266a47b0fcb8d648d6507700b",
+      "第017条.md": "ccf80fa7635d81208fe264f872579fb5090f8b0449ff69e84e386c2ec9b3c0cf",
+      "第018条.md": "2c815a4c033d9006a2697bec8978cdc61c145567362577bfbd28dda6a1381592",
+      "第019条.md": "ce3c964629e3638a8f5de532143ce504b627f9a6caee47f362916e5aef4439b3",
+      "第020条.md": "8aef437f2d6f2453c5c974eb4397082e7ba92a92d9513943b95ab1c1e63b38ca"
+    }
+  }
+]

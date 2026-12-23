@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilCodeDefenses.art180_force_majeure_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilCodeDefenses.art180_exemption_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "181",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilCodeDefenses.art181_no_liability_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "181",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilCodeDefenses.art181_excessive_liability_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilCodeDefenses.art182_danger_creator_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilCodeDefenses.art182_actor_liability_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeDefenses",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilCodeDefenses.art182_natural_compensation_iff"
+  }
+]

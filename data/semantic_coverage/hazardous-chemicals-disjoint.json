@@ -1,0 +1,800 @@
+[
+  {
+    "law_id": "cn_06_030",
+    "article": "1",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "2",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art2_scope_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "3",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art3_definition_and_catalogue_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "4",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art4_governance_principles_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "5",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art5_unit_responsibility_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "6",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art6_prohibited_and_restricted_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "7",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art7_department_competence_injective"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "8",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art8_inspection_authority_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "9",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art9_coordination_and_transfer_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "10",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art10_reporting_and_confidentiality_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "11",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art11_informatization_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art12_tech_encouragement_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "13",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art13_major_hazard_source_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "14",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art14_publicity_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "15",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.GeneralProvisions.art15_commendation_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout.art16_spatial_planning_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "17",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout.art17_chemical_park_designation_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "18",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout.art18_park_entry_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout.art19_park_risk_assessment_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "19",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout.art19_three_year_leap_boundary"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout.art20_safety_control_line_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout.art21_transport_infrastructure_planning_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.PlanningAndLayout.art22_sensitive_distance_and_siting_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art23_safety_condition_review_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art24_three_simultaneous_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "25",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art25_design_responsibility_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art26_safety_facility_design_review_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art27_construction_and_acceptance_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art28_pipeline_safety_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art29_producer_personnel_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art30_producer_permit_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art31_sds_and_label_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "32",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art32_packaging_fitness_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "33",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionConstructionAndSafety.art33_packaging_and_reuse_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "34",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art34_risk_control_and_banned_tech_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art35_process_safety_management_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art36_auto_control_and_warning_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art37_workplace_facilities_and_signs_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art38_alarm_and_anti_tampering_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art39_periodic_safety_evaluation_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art40_toxic_precursor_security_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art41_dedicated_storage_and_dual_custody_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art42_inventory_and_toxic_filing_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art43_storage_facility_security_and_test_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art44_rd_trial_gate_and_transfer_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.ProductionOpsAndStorage.art45_closure_disposal_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "46",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art46_use_supervision_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "47",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art47_use_conditions_and_sop_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art49_safe_use_permit_conditions_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art50_safe_use_permit_procedure_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art51_user_sds_and_individual_duty_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "52",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art52_use_cross_application_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art53_operation_permit_and_exemptions_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "54",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art54_operation_conditions_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art55_operation_approval_and_samr_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art56_store_storage_limit_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art57_sales_sds_label_and_buyer_right_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "58",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art58_purchase_qualification_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art59_toxic_purchase_permit_procedure_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art60_controlled_sale_verification_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art61_sales_record_and_three_day_filing_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art61_three_day_candidates_disagree_witness"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art61_three_day_candidates_disagreement_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art61_three_day_filing_rule_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art62_lending_and_transfer_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.SafeUseAndOperation.art63_online_controlled_trade_ban_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "64",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art64_road_waterway_law_compliance_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "65",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art65_carrier_licensing_and_no_affiliation_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "66",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art66_personnel_qual_and_loading_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "67",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art67_transport_protection_and_tank_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "68",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art68_road_vehicle_compliance_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "69",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art69_escort_and_driving_limits_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "70",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art70_restricted_zone_entry_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "72",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art72_road_incident_response_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "73",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art73_vessel_safety_conditions_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art74_inland_waterway_prohibition_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art75_inland_classification_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art76_inland_vessel_fitness_and_insurance_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art77_inland_packaging_and_vessel_cap_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art78_inland_dock_and_berth_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art79_inland_port_reporting_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "80",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art80_vessel_signals_and_pilotage_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art81_water_source_and_reserve_protection_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "82",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art82_consignment_and_loader_duty_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "83",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art83_anti_concealment_and_postal_ban_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "84",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.TransportSafety.art84_rail_and_air_cross_reference_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "85",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art85_registration_system_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "86",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art86_registration_duty_and_amendment_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "87",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art87_registration_exemption_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art88_registration_data_sharing_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "89",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art89_new_chemical_env_reg_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "90",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art90_govt_emergency_plan_and_military_rescue_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "91",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art91_unit_emergency_prep_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "92",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art92_park_rescue_force_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art93_accident_immediate_report_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "94",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art94_emergency_evacuation_authority_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art95_govt_rescue_and_measures_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "96",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art96_unit_rescue_assistance_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "97",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.RegistrationAndEmergency.art97_unified_pollution_info_release_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "98",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art98_prohibited_and_restricted_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "98",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art98_restricted_use_disposal_candidates_disagreement_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "98",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art98_restricted_use_disposal_disagree_witness"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "98",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art98_threshold_boundary_continuity"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "99",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art99_construction_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "101",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art101_seventeen_compliance_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "102",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art102_uninspected_container_and_vessel_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "103",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art103_major_safety_and_storage_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "104",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art104_record_and_filing_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "105",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art105_closure_disposal_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "106",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art106_unlicensed_procurement_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "107",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art107_controlled_trade_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "107",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art107_fine_and_overdue_isolation"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "107",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art107_online_purchase_candidates_disagreement_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "107",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art107_online_purchase_disagree_witness"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "107",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart1.art107_online_purchase_eval_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "108",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art108_unlicensed_transport_cross_ref_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "109",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art109_transport_ten_violations_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "110",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art110_serious_transport_and_postal_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "111",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art111_police_road_heavy_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "112",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art112_police_road_general_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "113",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art113_traffic_accident_hazard_ban_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "114",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art114_transport_mgr_and_dock_emergency_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "115",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art115_inland_and_port_law_cross_ref_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "116",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art116_forged_or_transferred_permit_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "117",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art117_accident_leader_and_civil_liability_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "118",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art118_govt_rescue_failure_sanction_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "119",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art119_regulator_misconduct_sanction_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "121",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art121_special_category_exclusions_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "122",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art122_import_export_and_control_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "123",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art123_ownerless_and_confiscated_disposal_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "125",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art125_port_tank_supervision_split_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "126",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art126_military_hazchem_mgmt_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "127",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary",
+    "theorem": "CnLaw.Semantics.Social.HazardousChemicals.LegalLiabilityPart2AndSupplementary.art127_effective_date_iff"
+  }
+]

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -14,16 +15,16 @@ namespace CnLaw.Semantics.Economic.SeedLaw.Quality
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art48p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", 48, "1"⟩
+  provision := ⟨.registered "cn_05_031", "2021-12-24", 48, "1"⟩
   quotation := "禁止生产经营假、劣种子。农业农村、林业草原主管部门和有关部门依法打击生产经营假、劣种子的违法行为，保护农民合法权益，维护公平竞争的市场秩序。"
 
 @[legal_source] def art48p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", 48, "2"⟩
-  quotation := "下列种子为假种子：（一）以非种子冒充种子或者以此种品种种子冒充其他品种种子的；（二）种子种类、品种与标签标注的内容不符或者没有标签的。"
+  provision := ⟨.registered "cn_05_031", "2021-12-24", 48, "2"⟩
+  quotation := "下列种子为假种子：\n（一）以非种子冒充种子或者以此种品种种子冒充其他品种种子的；\n（二）种子种类、品种与标签标注的内容不符或者没有标签的。"
 
 @[legal_source] def art48p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", 48, "3"⟩
-  quotation := "下列种子为劣种子：（一）质量低于国家规定标准的；（二）质量低于标签标注指标的；（三）带有国家规定的检疫性有害生物的。"
+  provision := ⟨.registered "cn_05_031", "2021-12-24", 48, "3"⟩
+  quotation := "下列种子为劣种子：\n（一）质量低于国家规定标准的；\n（二）质量低于标签标注指标的；\n（三）带有国家规定的检疫性有害生物的。"
 
 /-- 同一批次。各字段依次对应第2款两项中的四种情形和第3款三项。
 标签不符仅指种类或品种；质量指标另查。无标签不能凭空推定低于标签指标。 -/
@@ -126,11 +127,11 @@ theorem label_quality_only (q : FactStatus) :
   cases q <;> decide
 
 @[legal_source] def art74p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", 74, "1"⟩
+  provision := ⟨.registered "cn_05_031", "2021-12-24", 74, "1"⟩
   quotation := "违反本法第四十八条规定，生产经营假种子的，由县级以上人民政府农业农村、林业草原主管部门责令停止生产经营，没收违法所得和种子，吊销种子生产经营许可证；违法生产经营的货值金额不足二万元的，并处二万元以上二十万元以下罚款；货值金额二万元以上的，并处货值金额十倍以上二十倍以下罚款。"
 
 @[legal_source] def art75p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", 75, "1"⟩
+  provision := ⟨.registered "cn_05_031", "2021-12-24", 75, "1"⟩
   quotation := "违反本法第四十八条规定，生产经营劣种子的，由县级以上人民政府农业农村、林业草原主管部门责令停止生产经营，没收违法所得和种子；违法生产经营的货值金额不足二万元的，并处一万元以上十万元以下罚款；货值金额二万元以上的，并处货值金额五倍以上十倍以下罚款；情节严重的，吊销种子生产经营许可证。"
 
 /-- 违法生产经营货值与闭区间端点均为整数分。先列假种子，再列劣种子。 -/
@@ -251,5 +252,189 @@ example (s : FactStatus) :
     assess e .established s none =
       (⟨.established, none, .established⟩, ⟨.established, none, s⟩) := by
   cases s <;> decide
+
+/-! ## NormVerify 逐条核验投影（第 48、74、75 条） -/
+
+/-- 第48条禁止生产经营假劣种子、执法打击义务与假劣种子定义统领句。 -/
+@[legal_model, legal_non_action] inductive Art48FakeInferiorRule where
+  | prohibitFakeOrInferiorSeeds
+  | enforceAgainstViolations
+  | fakeSeedLead
+  | inferiorSeedLead
+  deriving DecidableEq, Repr
+
+@[legal_model] def art48p1BanScope : LegalModel (List Art48FakeInferiorRule) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_031", "2021-12-24"⟩ 48 "1" "禁止生产经营假、劣种子。").literalModel
+    "禁止生产经营假、劣种子。"
+    "对应第48条第1款前句。"
+    [.prohibitFakeOrInferiorSeeds]
+
+@[legal_model] def art48p1BanMapping : LegalModel.EnumerationMapping art48p1BanScope :=
+  art48p1BanScope.mapSingleExplicit "禁止生产经营假、劣种子" [.prohibitFakeOrInferiorSeeds]
+
+@[norm_projection] def art48p1BanProjection : LegalModel.EnumerationProjection art48p1BanScope :=
+  art48p1BanMapping.statement .prohibition "任何单位和个人"
+    (decode := art48p1BanMapping.decodeWrapped "禁止")
+
+@[legal_model] def art48p1EnforceScope : LegalModel (List Art48FakeInferiorRule) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_031", "2021-12-24"⟩ 48 "1"
+    "农业农村、林业草原主管部门和有关部门依法打击生产经营假、劣种子的违法行为，保护农民合法权益，维护公平竞争的市场秩序。").literalModel
+    "农业农村、林业草原主管部门和有关部门依法打击假劣种子违法行为。"
+    "对应第48条第1款后句。"
+    [.enforceAgainstViolations]
+
+@[legal_model] def art48p1EnforceMapping : LegalModel.EnumerationMapping art48p1EnforceScope :=
+  art48p1EnforceScope.mapSingleExplicit "农业农村、林业草原主管部门和有关部门依法打击生产经营假、劣种子的违法行为，保护农民合法权益，维护公平竞争的市场秩序"
+  [.enforceAgainstViolations]
+
+@[norm_projection] def art48p1EnforceProjection : LegalModel.EnumerationProjection art48p1EnforceScope :=
+  art48p1EnforceMapping.statement .duty "农业农村、林业草原主管部门和有关部门"
+    (decode := art48p1EnforceMapping.decodeWrapped "农业农村、林业草原主管部门和有关部门")
+
+@[legal_model] def art48p2LeadScope : LegalModel (List Art48FakeInferiorRule) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_031", "2021-12-24"⟩ 48 "2" "下列种子为假种子：").literalModel
+    "下列种子为假种子（上游 N 截断第1、2项子项引文）。"
+    "对应第48条第2款统领句。"
+    [.fakeSeedLead]
+
+@[legal_model] def art48p2LeadMapping : LegalModel.EnumerationMapping art48p2LeadScope :=
+  art48p2LeadScope.mapSingleExplicit "下列种子为假种子" [.fakeSeedLead]
+
+@[norm_projection] def art48p2LeadProjection : LegalModel.EnumerationProjection art48p2LeadScope :=
+  art48p2LeadMapping.statement .composition "种子"
+    (decode := art48p2LeadMapping.decodeExact
+      "下列种子为假种子：（一）以非种子冒充种子或者以此种品种种子冒充其他品种种子的；（二）种子种类、品种与标签标注的内容不符或者没有标签的。"
+      "下列种子为假种子")
+
+@[legal_model] def art48p3LeadScope : LegalModel (List Art48FakeInferiorRule) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_031", "2021-12-24"⟩ 48 "3" "下列种子为劣种子：").literalModel
+    "下列种子为劣种子（上游 N 截断第1至3项子项引文）。"
+    "对应第48条第3款统领句。"
+    [.inferiorSeedLead]
+
+@[legal_model] def art48p3LeadMapping : LegalModel.EnumerationMapping art48p3LeadScope :=
+  art48p3LeadScope.mapSingleExplicit "下列种子为劣种子" [.inferiorSeedLead]
+
+@[norm_projection] def art48p3LeadProjection : LegalModel.EnumerationProjection art48p3LeadScope :=
+  art48p3LeadMapping.statement .composition "种子"
+    (decode := art48p3LeadMapping.decodeExact
+      "下列种子为劣种子：（一）质量低于国家规定标准的；（二）质量低于标签标注指标的；（三）带有国家规定的检疫性有害生物的。"
+      "下列种子为劣种子")
+
+/-- 第48条第2、3款假、劣种子整项完整法源词项映射（含“或者”及“的”等虚词）。 -/
+@[legal_model, legal_non_action] inductive Art48ClauseItem where
+  | fakeItem1
+  | fakeItem2
+  | inferiorItem1
+  | inferiorItem2
+  | inferiorItem3
+  deriving DecidableEq, Repr
+
+@[legal_model] def art48p2FullScope : LegalModel (List Art48ClauseItem) :=
+  art48p2.literalModel
+    "假种子两项法定情形整项词项映射。"
+    "对应第48条第2款两项完整分句。"
+    [.fakeItem1, .fakeItem2]
+
+@[legal_model] def art48p2FullMapping : LegalModel.EnumerationMapping art48p2FullScope :=
+  art48p2FullScope.mapAtoms
+    [("以非种子冒充种子或者以此种品种种子冒充其他品种种子的", .fakeItem1),
+     ("种子种类、品种与标签标注的内容不符或者没有标签的", .fakeItem2)]
+
+@[legal_model] def art48p3FullScope : LegalModel (List Art48ClauseItem) :=
+  art48p3.literalModel
+    "劣种子三项法定情形整项词项映射。"
+    "对应第48条第3款三项完整分句。"
+    [.inferiorItem1, .inferiorItem2, .inferiorItem3]
+
+@[legal_model] def art48p3FullMapping : LegalModel.EnumerationMapping art48p3FullScope :=
+  art48p3FullScope.mapAtoms
+    [("质量低于国家规定标准的", .inferiorItem1),
+     ("质量低于标签标注指标的", .inferiorItem2),
+     ("带有国家规定的检疫性有害生物的", .inferiorItem3)]
+
+/-- 第74条假种子行政处罚与五年行业禁入。 -/
+@[legal_model, legal_non_action] inductive Art74FakeSeedSanction where
+  | adminPenaltyAndRevocation
+  | fiveYearOfficeBar
+  deriving DecidableEq, Repr
+
+@[legal_model] def art74p1Scope : LegalModel (List Art74FakeSeedSanction) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_031", "2021-12-24"⟩ 74 "1" art74p1.quotation).literalModel
+    "生产经营假种子的责令停止、没收、吊销许可证及分档罚款处罚。"
+    "对应第74条第1款。"
+    [.adminPenaltyAndRevocation]
+
+@[legal_model] def art74p1Mapping : LegalModel.EnumerationMapping art74p1Scope :=
+  art74p1Scope.mapSingleExplicit "违反本法第四十八条规定，生产经营假种子的，由县级以上人民政府农业农村、林业草原主管部门责令停止生产经营，没收违法所得和种子，吊销种子生产经营许可证；违法生产经营的货值金额不足二万元的，并处二万元以上二十万元以下罚款；货值金额二万元以上的，并处货值金额十倍以上二十倍以下罚款"
+  [.adminPenaltyAndRevocation]
+
+@[norm_projection] def art74p1Projection : LegalModel.EnumerationProjection art74p1Scope :=
+  art74p1Mapping.statement .penalty "县级以上人民政府农业农村、林业草原主管部门"
+    (decode := art74p1Mapping.decodeExact
+      "对生产经营假种子的，责令停止生产经营，没收违法所得和种子，吊销种子生产经营许可证，并处罚款"
+      "违反本法第四十八条规定，生产经营假种子的，由县级以上人民政府农业农村、林业草原主管部门责令停止生产经营，没收违法所得和种子，吊销种子生产经营许可证；违法生产经营的货值金额不足二万元的，并处二万元以上二十万元以下罚款；货值金额二万元以上的，并处货值金额十倍以上二十倍以下罚款")
+    (prerequisites := ["违反本法第四十八条规定，生产经营假种子"])
+    (quantityConstraint := some "货值金额不足二万元的，并处二万元以上二十万元以下罚款；货值金额二万元以上的，并处货值金额十倍以上二十倍以下罚款")
+
+@[legal_model] def art74p2Scope : LegalModel (List Art74FakeSeedSanction) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_031", "2021-12-24"⟩ 74 "2"
+    "因生产经营假种子犯罪被判处有期徒刑以上刑罚的，种子企业或者其他单位的法定代表人、直接负责的主管人员自刑罚执行完毕之日起五年内不得担任种子企业的法定代表人、高级管理人员。").literalModel
+    "因生产经营假种子犯罪被判有期徒刑以上刑罚的责任人员五年内行业禁入。"
+    "对应第74条第2款。"
+    [.fiveYearOfficeBar]
+
+@[legal_model] def art74p2Mapping : LegalModel.EnumerationMapping art74p2Scope :=
+  art74p2Scope.mapSingleExplicit "因生产经营假种子犯罪被判处有期徒刑以上刑罚的，种子企业或者其他单位的法定代表人、直接负责的主管人员自刑罚执行完毕之日起五年内不得担任种子企业的法定代表人、高级管理人员"
+  [.fiveYearOfficeBar]
+
+@[norm_projection] def art74p2Projection : LegalModel.EnumerationProjection art74p2Scope :=
+  art74p2Mapping.statement .prohibition "种子企业或者其他单位的法定代表人、直接负责的主管人员"
+    (decode := art74p2Mapping.decodeWrapped "因生产经营假种子犯罪被判处有期徒刑以上刑罚的，种子企业或者其他单位的法定代表人、直接负责的主管人员自刑罚执行完毕之日起五年内")
+    (prerequisites := ["因生产经营假种子犯罪被判处有期徒刑以上刑罚"])
+    (proceduralTiming := some "自刑罚执行完毕之日起五年内")
+    (quantityConstraint := some "五年内")
+
+/-- 第75条劣种子行政处罚与五年行业禁入。 -/
+@[legal_model, legal_non_action] inductive Art75InferiorSeedSanction where
+  | adminPenaltyAndConditionalRevocation
+  | fiveYearOfficeBar
+  deriving DecidableEq, Repr
+
+@[legal_model] def art75p1Scope : LegalModel (List Art75InferiorSeedSanction) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_031", "2021-12-24"⟩ 75 "1" art75p1.quotation).literalModel
+    "生产经营劣种子的责令停止、没收、分档罚款及情节严重吊销许可证处罚。"
+    "对应第75条第1款。"
+    [.adminPenaltyAndConditionalRevocation]
+
+@[legal_model] def art75p1Mapping : LegalModel.EnumerationMapping art75p1Scope :=
+  art75p1Scope.mapSingleExplicit "违反本法第四十八条规定，生产经营劣种子的，由县级以上人民政府农业农村、林业草原主管部门责令停止生产经营，没收违法所得和种子；违法生产经营的货值金额不足二万元的，并处一万元以上十万元以下罚款；货值金额二万元以上的，并处货值金额五倍以上十倍以下罚款；情节严重的，吊销种子生产经营许可证"
+  [.adminPenaltyAndConditionalRevocation]
+
+@[norm_projection] def art75p1Projection : LegalModel.EnumerationProjection art75p1Scope :=
+  art75p1Mapping.statement .penalty "县级以上人民政府农业农村、林业草原主管部门"
+    (decode := art75p1Mapping.decodeExact
+      "对生产经营劣种子的，责令停止生产经营，没收违法所得和种子，并处罚款；情节严重的，吊销种子生产经营许可证"
+      "违反本法第四十八条规定，生产经营劣种子的，由县级以上人民政府农业农村、林业草原主管部门责令停止生产经营，没收违法所得和种子；违法生产经营的货值金额不足二万元的，并处一万元以上十万元以下罚款；货值金额二万元以上的，并处货值金额五倍以上十倍以下罚款；情节严重的，吊销种子生产经营许可证")
+    (prerequisites := ["违反本法第四十八条规定，生产经营劣种子"])
+    (quantityConstraint := some "货值金额不足二万元的，并处一万元以上十万元以下罚款；货值金额二万元以上的，并处货值金额五倍以上十倍以下罚款")
+
+@[legal_model] def art75p2Scope : LegalModel (List Art75InferiorSeedSanction) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_031", "2021-12-24"⟩ 75 "2"
+    "因生产经营劣种子犯罪被判处有期徒刑以上刑罚的，种子企业或者其他单位的法定代表人、直接负责的主管人员自刑罚执行完毕之日起五年内不得担任种子企业的法定代表人、高级管理人员。").literalModel
+    "因生产经营劣种子犯罪被判有期徒刑以上刑罚的责任人员五年内行业禁入。"
+    "对应第75条第2款。"
+    [.fiveYearOfficeBar]
+
+@[legal_model] def art75p2Mapping : LegalModel.EnumerationMapping art75p2Scope :=
+  art75p2Scope.mapSingleExplicit "因生产经营劣种子犯罪被判处有期徒刑以上刑罚的，种子企业或者其他单位的法定代表人、直接负责的主管人员自刑罚执行完毕之日起五年内不得担任种子企业的法定代表人、高级管理人员"
+  [.fiveYearOfficeBar]
+
+@[norm_projection] def art75p2Projection : LegalModel.EnumerationProjection art75p2Scope :=
+  art75p2Mapping.statement .prohibition "种子企业或者其他单位的法定代表人、直接负责的主管人员"
+    (decode := art75p2Mapping.decodeWrapped "因生产经营劣种子犯罪被判处有期徒刑以上刑罚的，种子企业或者其他单位的法定代表人、直接负责的主管人员自刑罚执行完毕之日起五年内")
+    (prerequisites := ["因生产经营劣种子犯罪被判处有期徒刑以上刑罚"])
+    (proceduralTiming := some "自刑罚执行完毕之日起五年内")
+    (quantityConstraint := some "五年内")
 
 end CnLaw.Semantics.Economic.SeedLaw.Quality

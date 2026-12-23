@@ -1,0 +1,19 @@
+## Restoration of Chinese nationality, representation, filing and certification
+
+Module `CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication`, namespace `CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication`.
+
+The [Nationality Law of the People’s Republic of China](https://www.nia.gov.cn/n741440/n741547/c1013967/content.html) (`cn_02_005`) was adopted, promulgated and took effect on 10 September 1980. Articles 13–16 and the supporting text of Article 9 were checked against the National Immigration Administration’s Chinese text and the [pinned source](../../../../corpus/national/cn_02_005/source.json). The [model and proofs](../../../../CnLaw/Semantics/Constitutional/PublicOffice/NationalityApplication.lean) distinguish the right to apply, receipt, approval and certification.
+
+Consider a 17-year-old foreign national who previously held Chinese nationality and whose reasons for restoration are established as legitimate. A legal representative other than a parent may file on the applicant’s behalf. Filing abroad with a Chinese consular post satisfies the receiving-authority rule. Receipt alone cannot establish approval by the Ministry of Public Security or issuance of a certificate.
+
+| Provision | What the model checks | Theorems |
+| --- | --- | --- |
+| Article 13 | A foreign national who previously held Chinese nationality needs legitimate reasons to apply. The restriction on retaining foreign nationality applies upon approval. | `restoration_eligibility_iff`, `retention_requires_approval` |
+| Article 14 with Article 9 | Both loss routes require prior Chinese nationality. The automatic-loss exception requires settlement abroad and voluntary acquisition of foreign nationality. Confirmed absence of settlement abroad rules out the exception. When voluntariness is unknown, settlement alone cannot settle the filing question. | `automatic_loss_exception`, `loss_routes_exclusive` |
+| Article 14 | Parents or other legal representatives may file for applicants under 18. This permission ends at age 18. Even if age is unknown, ruling out both representative capacities rules out this permission. | `representation_iff`, `missing_age` |
+| Article 15 | In China the competent receiving office is the local city or county public security bureau. Abroad it is a Chinese diplomatic mission or consular post. A city bureau’s local competence needs separate evidence. | `reception_iff`, `reception_denied_iff` |
+| Article 16 with Article 13 | The Ministry of Public Security decides applications for naturalization, renunciation and restoration. Approval triggers the duty to issue a certificate. An explicit refusal by the ministry rules out that duty. An unknown decision does not establish refusal. The restriction following approval of restoration applies even when issuance is unverified. | `certificate_iff`, `retention_independent_of_certificate` |
+
+Findings may be established, negated or undetermined. Legitimate reasons, nationality, settlement, representative capacity and local competence require external assessment. Article 14 permits representation without requiring it. Falling outside that permission does not settle other forms of representation. The two results for Article 16 track whether certification is due and whether both approval and issuance by the Ministry are established. Missing evidence of issuance cannot establish a refusal.
+
+The article-by-article checks (NormVerify) compare seven structured records for eligibility, restrictions after approval, the filing requirement and its exception, representation, receiving offices, approval powers and certification. Article 9 serves only as a supporting provision. The model covers ordinary applications. Nationality at birth, special arrangements in the special administrative regions, discretion, the effect of decisions outside an authority’s powers and the evidentiary weight of certificates require separate analysis.

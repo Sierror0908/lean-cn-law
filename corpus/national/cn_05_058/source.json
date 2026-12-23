@@ -1,0 +1,35 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_058",
+    "title_zh": "中华人民共和国契税法",
+    "edition": "2020-08-11",
+    "effective": "2021-09-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/契税法",
+    "body_sha256": "ea30e6d8fdafe038398447c05ee2c2e28068bd0a362aa44ac84c9621f281a4d3",
+    "statute_sha256": "ea30e6d8fdafe038398447c05ee2c2e28068bd0a362aa44ac84c9621f281a4d3",
+    "sha256": "4f58f660ab52f98590179b1ac494d72562caabefffa663287d627426db3c5f4c",
+    "files_sha256": {
+      "README.md": "1009461d713191d40e67af987b890d7c2369bf5e180e9277e96e47c4f80d8f74",
+      "第001条.md": "b578d06c37cbc0c34271de8c8e41c8ab4ce4587c22d4a797de6dd3bb1be3ce67",
+      "第002条.md": "8a710e97375f252f124be1d1169f09c10cd73c91586ea95d9fb5786a8e6802f7",
+      "第003条.md": "8250cdec088725ecfd0bec6c9fab8358eb9c8d96ca49a298e715e9968d0b7dbf",
+      "第004条.md": "16a7a3a6b9a55e838d93af855027bd4de22a750ff6808e56c4293d64f665891d",
+      "第005条.md": "4dfe273b4d308bcd27e6bd3ba93f0370648cea75b33c4cf00d4f1fec6de28f98",
+      "第006条.md": "b8262f17807703677135c557d23590274bc18d423858c1d75222b6b95d0ea987",
+      "第007条.md": "031ee8fdce077ce64ebf1542c019d3ede55f5225ba482cd73409f6c5b88df099",
+      "第008条.md": "e1f30a55fa3458b5a12664b49182c2dfe2ac6e9ba5aec1bdb41a3bb2c31418d5",
+      "第009条.md": "54400e211309e3b8dea8f380c332a15825954cf5186de99df476d5bb281eaf1b",
+      "第010条.md": "86c48fbc848e51e2f880d1aab0202d16e2629fc4e6f1a441018c54a72e22e4a9",
+      "第011条.md": "26202e834f697b24a0557d556cb58e42dd5cea68445ede285175cfb1b2a2607c",
+      "第012条.md": "f373a44e5846440e1ca36c9ac9b4c8d1c5b3d08a3203764fae85eaa665f45813",
+      "第013条.md": "1d25b6bbf5d610276654a340a5270132b22e26b918c2127b25d97ac0402aadc1",
+      "第014条.md": "915f103550431d2b415e4051d1418584706a8ba6a0ce365b0335cd411825e36a",
+      "第015条.md": "131d40c154fae2125edbd88317c410cfc9953f2795157f7a3645a031ef9e59ed",
+      "第016条.md": "ff4f845df9d353086907b39498851691a02f16fd9eb203822d6cafb4f842f8cd"
+    }
+  }
+]

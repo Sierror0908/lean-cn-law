@@ -1,0 +1,980 @@
+[
+  {
+    "law_id": "cn_09_003",
+    "article": "1",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art1_enacting_basis_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "2",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art2_statutory_tasks_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "3",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art3_scope_of_application_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "4",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art4_territorial_scope_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "5",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art5_equal_and_reciprocity_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "6",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art6_independent_adjudication_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "7",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art7_facts_and_law_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "8",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art8_equality_principle_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art9_mediation_and_judgment_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "10",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art10_basic_trial_systems_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "11",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art11_ethnic_language_rights_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art12_debate_right_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "13",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art13_good_faith_and_disposal_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art14_procuratorial_supervision_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art15_support_to_sue_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "16",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art16_online_litigation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.GeneralPrinciples.art17_autonomous_adaptation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art18_basic_court_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "19",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art19_intermediate_court_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art20_high_court_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art21_supreme_court_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art22_general_territorial_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art23_plaintiff_forum_exceptions_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art24_contract_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art25_insurance_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art26_negotiable_instrument_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art27_company_dispute_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art28_transport_contract_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "29",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art29_tort_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art30_transport_accident_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art31_ship_collision_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "32",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art32_maritime_salvage_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art33_general_average_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "34",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art34_exclusive_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art36_concurrent_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art37_transfer_and_no_retransfer_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "38",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art38_designated_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "39",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Jurisdiction.art39_jurisdiction_transfer_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "40",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art40_first_instance_trial_org_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art41_second_instance_and_retrial_org_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art42_single_judge_prohibition_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "43",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art43_conversion_to_panel_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art44_presiding_judge_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art45_deliberation_rules_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art46_judicial_integrity_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art47_recusal_grounds_and_scope_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art48_recusal_timing_and_suspension_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art49_recusal_decision_authority_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "50",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art50_reconsideration_and_continuity_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "50",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialOrgAndRecusal.art50_three_day_deadline_boundaries"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "51",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art51_party_capacity_and_representative_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "52",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art52_party_rights_and_duties_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "53",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art53_voluntary_settlement_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "54",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art54_claim_disposal_and_counterclaim_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "55",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art55_joint_litigation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "56",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art56_fixed_representative_litigation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art57_unfixed_representative_litigation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "58",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art58_public_interest_litigation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "59",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art59_six_month_calendar_month_end_boundaries"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "59",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art59_third_party_and_revocation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "60",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art60_statutory_agent_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "61",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art61_entrusted_agent_limit_and_qual_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "62",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art62_power_of_attorney_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "63",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art63_authority_change_notice_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "64",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art64_agent_evidence_and_inspection_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "65",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PartiesAndAgents.art65_divorce_personal_appearance_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "66",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art66_evidence_admissibility_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "67",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art67_burden_and_court_collection_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "68",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art68_overdue_evidence_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "69",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art69_evidence_receipt_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "70",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art70_court_investigation_and_doc_review_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "71",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art71_cross_examination_and_secrecy_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "72",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art72_notarized_evidence_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "73",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art73_originals_and_translation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "74",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art74_audiovisual_verification_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "75",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art75_witness_duty_and_capacity_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "76",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art76_witness_appearance_and_alternatives_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "77",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art77_witness_expenses_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "78",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art78_party_statement_and_refusal_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "79",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art79_appraisal_selection_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "80",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art80_appraiser_rights_and_form_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "81",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art81_appraiser_appearance_and_refusal_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "82",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art82_expert_assistant_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "83",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art83_inspection_procedure_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "84",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.Evidence.art84_evidence_preservation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "85",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art85_holiday_rollover_witness"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "85",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art85_period_computation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "86",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art86_extension_application_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "86",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art86_ten_day_window_boundaries"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "87",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art87_service_receipt_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "88",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art88_direct_service_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "89",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art89_leaving_service_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "90",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art90_electronic_service_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "91",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art91_entrusted_and_postal_service_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "92",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art92_military_service_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "93",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art93_custodial_forwarding_service_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art94_forwarding_delivery_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "95",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art95_public_announcement_service_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "95",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art95_start_day_candidates_non_tautological_witness"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "95",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art95_start_day_disagreement_domain_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "96",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art96_mediation_principles_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "97",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art97_mediation_presiding_and_notice_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "98",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art98_mediation_assistance_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "99",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art99_mediation_agreement_validity_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "100",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art100_mediation_statement_effect_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "101",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art101_mediation_without_statement_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "102",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PeriodsServiceAndMediation.art102_mediation_failure_timely_judgment_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "105",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art105_preservation_scope_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "106",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art106_property_preservation_methods_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "107",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art107_lift_preservation_on_security_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "108",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art108_wrongful_preservation_liability_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "109",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art109_advance_execution_scope_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "110",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art110_advance_execution_conditions_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "111",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art111_preservation_reconsideration_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "112",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art112_compulsory_summons_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "113",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art113_courtroom_order_sanctions_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "114",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art114_obstruction_acts_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "115",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art115_sham_litigation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "116",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art116_evasion_of_enforcement_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "117",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art117_assistance_refusal_sanctions_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "118",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art118_exact_fen_and_day_endpoints"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "118",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art118_fine_and_detention_bounds_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "118",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art118_individual_lower_bound_disagreement_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "118",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art118_individual_lower_bound_witness"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "119",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art119_coercive_approval_and_reconsideration_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "120",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art120_court_exclusivity_and_no_self_help_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "121",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PreservationCoercionAndFees.art121_litigation_fees_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "122",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art122_filing_conditions_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "123",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art123_complaint_form_and_copies_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "124",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art124_complaint_contents_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "125",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art125_pre_litigation_mediation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "127",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art127_divorce_six_month_cooling_off_witness"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "127",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art127_special_filing_dispositions_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "129",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art129_rights_notice_on_acceptance_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "131",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art131_judge_assignment_notice_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "131",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art131_three_day_boundaries"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "132",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art132_pretrial_review_and_collection_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "133",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art133_investigation_credentials_and_record_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "134",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art134_entrusted_investigation_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "134",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art134_thirty_day_boundaries"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "135",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art135_notify_missing_necessary_party_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "136",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialFilingAndPrep.art136_pretrial_case_management_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "137",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art137_open_trial_and_exceptions_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "138",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art138_circuit_trial_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "139",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art139_pre_hearing_notice_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "139",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art139_three_days_prior_boundaries"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "140",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art140_hearing_opening_procedure_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "141",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art141_court_investigation_order_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "142",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art142_in_court_evidence_and_questioning_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "143",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art143_consolidated_trial_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "144",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art144_court_debate_order_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "145",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art145_post_debate_mediation_and_judgment_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "146",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art146_plaintiff_default_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "147",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art147_defendant_default_judgment_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "148",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art148_withdrawal_and_denied_default_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "149",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art149_hearing_adjournment_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "150",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art150_five_day_reading_and_correction_witness"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "150",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art150_hearing_transcript_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "151",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art151_judgment_pronouncement_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "151",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art151_ten_day_delivery_and_divorce_notice_witness"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "153",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art153_litigation_suspension_and_resumption_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "154",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art154_litigation_termination_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "155",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart1.OrdinaryTrialHearingAndJudgment.art155_judgment_form_and_contents_iff"
+  }
+]

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -14,7 +15,7 @@ namespace CnLaw.Semantics.BlackSoil
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art20 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_021", "2022-06-24", ⟨20, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_021", "2022-06-24", ArticleId.ordinary 20, "1"⟩
   quotation := "任何组织和个人不得破坏黑土地资源和生态环境。禁止盗挖、滥挖和非法买卖黑土。国务院自然资源主管部门会同农业农村、水行政、公安、交通运输、市场监督管理等部门应当建立健全保护黑土地资源监督管理制度，提高对盗挖、滥挖、非法买卖黑土和其他破坏黑土地资源、生态环境行为的综合治理能力。"
 
 /-- 任何组织或个人是否触及第二句中的至少一项禁令。 -/
@@ -34,12 +35,15 @@ theorem ban_iff (t e i : FactStatus) :
   cases t <;> cases e <;> cases i <;> decide
 
 /-- 第37条的特殊范围须先查明有关法律是否就该行为作了规定。 -/
-@[legal_model] inductive Scope where
+@[legal_model, legal_non_action] inductive Scope where
   | direct
   | special (coveredByOtherLaw : FactStatus)
   | outside
   | unresolved
   deriving DecidableEq
+
+attribute [legal_auxiliary "本法适用范围外的技术分类状态"] Scope.outside
+attribute [legal_auxiliary "适用范围尚待外部核定的技术状态"] Scope.unresolved
 
 /-- 是否进入第32条（直接适用或参照）。否定只排除此路径。 -/
 @[legal_model] def access : Scope → FactStatus
@@ -49,7 +53,7 @@ theorem ban_iff (t e i : FactStatus) :
   | .unresolved => .undetermined
 
 @[legal_source] def art37 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_021", "2022-06-24", ⟨37, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_021", "2022-06-24", ArticleId.ordinary 37, "1"⟩
   quotation := "林地、草原、湿地、河湖等范围内黑土的保护，适用《中华人民共和国森林法》、《中华人民共和国草原法》、《中华人民共和国湿地保护法》、《中华人民共和国水法》等有关法律；有关法律对盗挖、滥挖、非法买卖黑土未作规定的，参照本法第三十二条的规定处罚。"
 
 @[legal_model] def route : LegalModel (Scope → FactStatus) :=
@@ -59,6 +63,18 @@ theorem ban_iff (t e i : FactStatus) :
      scopeNote := "限盗挖、滥挖、非法买卖黑土的处罚入口，不推导其他法律的后果。"
      externalFacts := ["直接适用、特殊范围、范围外或未定的分类及相关法律核查结果。"] }, access⟩
 
+@[legal_model] def scopesModel : LegalModel (List Scope) :=
+  LegalModel.literal art37
+    "区分本法直接适用与林地、草原、湿地、河湖等范围参照适用两类法定路径。"
+    "仅核对两类法定适用路径。"
+    [.direct, .special .negated]
+    (supporting := [.related art20 "本法直接适用的黑土保护范围。"])
+
+@[legal_model] def scopesMapping : LegalModel.EnumerationMapping scopesModel :=
+  scopesModel.mapAtoms [
+    ("盗挖、滥挖和非法买卖黑土", .direct),
+    ("林地、草原、湿地、河湖等范围内黑土", .special .negated)]
+
 theorem access_iff (s : Scope) :
     route.expected s = .established ↔ s = .direct ∨ s = .special .negated := by
   cases s with
@@ -66,7 +82,7 @@ theorem access_iff (s : Scope) :
   | _ => decide
 
 @[legal_source] def art32p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_021", "2022-06-24", ⟨32, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_021", "2022-06-24", ArticleId.ordinary 32, "1"⟩
   quotation := "违反本法第二十条规定，盗挖、滥挖黑土的，依照土地管理等有关法律法规的规定从重处罚。"
 
 /-- 盗挖或滥挖转致从重处罚，单有非法交易不能触发此款。 -/
@@ -90,27 +106,63 @@ theorem digging_iff (s : Scope) (t e : FactStatus) :
   cases t <;> cases e <;> simp [FactStatus.or]
 
 @[legal_source] def art32p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_021", "2022-06-24", ⟨32, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_07_021", "2022-06-24", ArticleId.ordinary 32, "2"⟩
   quotation := "非法出售黑土的，由县级以上地方人民政府市场监督管理、农业农村、自然资源等部门按照职责分工没收非法出售的黑土和违法所得，并处每立方米五百元以上五千元以下罚款；明知是非法出售的黑土而购买的，没收非法购买的黑土，并处货值金额一倍以上三倍以下罚款。"
 
 /-- 同一笔黑土交易。买方须另查购买及明知，卖方不以买方明知为条件。 -/
-@[legal_model] inductive Party where
+@[legal_model, legal_non_action] inductive Party where
   | seller
   | buyer (purchased knew : FactStatus)
   deriving DecidableEq
 
 /-- 本款明列的没收对象和并处罚款基准。 -/
-@[legal_model] inductive Sanction where
+@[legal_model, legal_non_action] inductive Sanction where
   | soilAndProceedsPerVolume
   | soilPerValue
   deriving DecidableEq
 
 /-- 待核、未触发和已触发本款严格区分。 -/
-@[legal_model] inductive Outcome where
+@[legal_model, legal_non_action] inductive Outcome where
   | pending
   | excluded
   | applies (effect : Sanction)
   deriving DecidableEq
+
+attribute [legal_auxiliary "触发条件尚待外部核定的技术状态"] Outcome.pending
+attribute [legal_auxiliary "未触发本款处罚的技术状态"] Outcome.excluded
+
+@[legal_model] def partiesModel : LegalModel (List Party) :=
+  art32p2.literalModel
+    "第 32 条第 2 款区分非法出售黑土与明知非法出售而购买两类违法交易相对方。"
+    "仅核对两类交易相对方。"
+    [.seller, .buyer .established .established]
+
+@[legal_model] def partiesMapping : LegalModel.EnumerationMapping partiesModel :=
+  partiesModel.mapAtoms [
+    ("非法出售黑土的", .seller),
+    ("明知是非法出售的黑土而购买的", .buyer .established .established)]
+
+@[legal_model] def sanctionsModel : LegalModel (List Sanction) :=
+  art32p2.literalModel
+    "第 32 条第 2 款明列按体积与按货值两类没收及罚款组合。"
+    "仅核对两类法定处罚组合。"
+    [.soilAndProceedsPerVolume, .soilPerValue]
+
+@[legal_model] def sanctionsMapping : LegalModel.EnumerationMapping sanctionsModel :=
+  sanctionsModel.mapAtoms [
+    ("没收非法出售的黑土和违法所得，并处每立方米五百元以上五千元以下罚款", .soilAndProceedsPerVolume),
+    ("没收非法购买的黑土，并处货值金额一倍以上三倍以下罚款", .soilPerValue)]
+
+@[legal_model] def outcomesModel : LegalModel (List Outcome) :=
+  art32p2.literalModel
+    "第 32 条第 2 款触发后适用两类对应的具体处罚结果。"
+    "仅核对已触发状态下的两类法定处罚结果。"
+    [.applies .soilAndProceedsPerVolume, .applies .soilPerValue]
+
+@[legal_model] def outcomesMapping : LegalModel.EnumerationMapping outcomesModel :=
+  outcomesModel.mapAtoms [
+    ("没收非法出售的黑土和违法所得，并处每立方米五百元以上五千元以下罚款", .applies .soilAndProceedsPerVolume),
+    ("没收非法购买的黑土，并处货值金额一倍以上三倍以下罚款", .applies .soilPerValue)]
 
 @[legal_model] def impose (s : Scope) (illegalSale : FactStatus) (p : Party) : Outcome :=
   let common := (access s).and illegalSale
@@ -230,5 +282,120 @@ example :
     within .soilAndProceedsPerVolume (1, ⟨2, by decide⟩) 250001 = false ∧
     within .soilPerValue 0 1 = false ∧ within .soilPerValue 1 3 = true ∧
     within .soilPerValue 1 4 = false := by decide
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 20、32、37 条） -/
+
+/-- 第 20、32、37 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive BlackSoilTradeNormClause where
+  | art20p1r0
+  | art20p1r1
+  | art20p1r2
+  | art32p1r0
+  | art32p2r0
+  | art37p1r0
+  | art37p1r1
+  deriving DecidableEq
+
+-- 第 20 条
+@[legal_model] def nvart20p1r0Model : LegalModel (List BlackSoilTradeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 20 "1" "任何组织和个人不得破坏黑土地资源和生态环境。").literalModel
+    "第 20 条第 1 款/项规范（记录 0）。"
+    "仅核对第 20 条第 1 款/项对应规范。"
+    [.art20p1r0]
+
+@[legal_model] def nvart20p1r0Mapping : LegalModel.EnumerationMapping nvart20p1r0Model :=
+  nvart20p1r0Model.mapSingleExplicit "任何组织和个人不得破坏黑土地资源和生态环境" [.art20p1r0]
+
+@[norm_projection] def nvart20p1r0Projection : LegalModel.EnumerationProjection nvart20p1r0Model :=
+  nvart20p1r0Mapping.statement .prohibition "任何组织和个人"
+    (decode := nvart20p1r0Mapping.decodeExact "不得破坏黑土地资源和生态环境" "任何组织和个人不得破坏黑土地资源和生态环境")
+
+@[legal_model] def nvart20p1r1Model : LegalModel (List BlackSoilTradeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 20 "1" "禁止盗挖、滥挖和非法买卖黑土。").literalModel
+    "第 20 条第 1 款/项规范（记录 1）。"
+    "仅核对第 20 条第 1 款/项对应规范。"
+    [.art20p1r1]
+
+@[legal_model] def nvart20p1r1Mapping : LegalModel.EnumerationMapping nvart20p1r1Model :=
+  nvart20p1r1Model.mapSingleExplicit "禁止盗挖、滥挖和非法买卖黑土" [.art20p1r1]
+
+@[norm_projection] def nvart20p1r1Projection : LegalModel.EnumerationProjection nvart20p1r1Model :=
+  nvart20p1r1Mapping.statement .prohibition "任何组织和个人"
+
+@[legal_model] def nvart20p1r2Model : LegalModel (List BlackSoilTradeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 20 "1" "国务院自然资源主管部门会同农业农村、水行政、公安、交通运输、市场监督管理等部门应当建立健全保护黑土地资源监督管理制度，提高对盗挖、滥挖、非法买卖黑土和其他破坏黑土地资源、生态环境行为的综合治理能力。").literalModel
+    "第 20 条第 1 款/项规范（记录 2）。"
+    "仅核对第 20 条第 1 款/项对应规范。"
+    [.art20p1r2]
+
+@[legal_model] def nvart20p1r2Mapping : LegalModel.EnumerationMapping nvart20p1r2Model :=
+  nvart20p1r2Model.mapSingleExplicit "国务院自然资源主管部门会同农业农村、水行政、公安、交通运输、市场监督管理等部门应当建立健全保护黑土地资源监督管理制度，提高对盗挖、滥挖、非法买卖黑土和其他破坏黑土地资源、生态环境行为的综合治理能力"
+  [.art20p1r2]
+
+@[norm_projection] def nvart20p1r2Projection : LegalModel.EnumerationProjection nvart20p1r2Model :=
+  nvart20p1r2Mapping.statement .duty "国务院自然资源主管部门会同农业农村、水行政、公安、交通运输、市场监督管理等部门"
+    (decode := nvart20p1r2Mapping.decodeExact "建立健全保护黑土地资源监督管理制度，提高对盗挖、滥挖、非法买卖黑土和其他破坏黑土地资源、生态环境行为的综合治理能力" "国务院自然资源主管部门会同农业农村、水行政、公安、交通运输、市场监督管理等部门应当建立健全保护黑土地资源监督管理制度，提高对盗挖、滥挖、非法买卖黑土和其他破坏黑土地资源、生态环境行为的综合治理能力")
+
+-- 第 32 条
+@[legal_model] def nvart32p1r0Model : LegalModel (List BlackSoilTradeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 32 "1" "违反本法第二十条规定，盗挖、滥挖黑土的，依照土地管理等有关法律法规的规定从重处罚。").literalModel
+    "第 32 条第 1 款/项规范（记录 0）。"
+    "仅核对第 32 条第 1 款/项对应规范。"
+    [.art32p1r0]
+
+@[legal_model] def nvart32p1r0Mapping : LegalModel.EnumerationMapping nvart32p1r0Model :=
+  nvart32p1r0Model.mapSingleExplicit "违反本法第二十条规定，盗挖、滥挖黑土的，依照土地管理等有关法律法规的规定从重处罚" [.art32p1r0]
+
+@[norm_projection] def nvart32p1r0Projection : LegalModel.EnumerationProjection nvart32p1r0Model :=
+  nvart32p1r0Mapping.statement .penalty "盗挖、滥挖黑土的行为人"
+    (decode := nvart32p1r0Mapping.decodeExact "依照土地管理等有关法律法规的规定从重处罚" "违反本法第二十条规定，盗挖、滥挖黑土的，依照土地管理等有关法律法规的规定从重处罚")
+    (prerequisites := ["违反本法第二十条规定，盗挖、滥挖黑土"])
+
+@[legal_model] def nvart32p2r0Model : LegalModel (List BlackSoilTradeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 32 "2" "非法出售黑土的，由县级以上地方人民政府市场监督管理、农业农村、自然资源等部门按照职责分工没收非法出售的黑土和违法所得，并处每立方米五百元以上五千元以下罚款；明知是非法出售的黑土而购买的，没收非法购买的黑土，并处货值金额一倍以上三倍以下罚款。").literalModel
+    "第 32 条第 2 款/项规范（记录 0）。"
+    "仅核对第 32 条第 2 款/项对应规范。"
+    [.art32p2r0]
+
+@[legal_model] def nvart32p2r0Mapping : LegalModel.EnumerationMapping nvart32p2r0Model :=
+  nvart32p2r0Model.mapSingleExplicit "非法出售黑土的，由县级以上地方人民政府市场监督管理、农业农村、自然资源等部门按照职责分工没收非法出售的黑土和违法所得，并处每立方米五百元以上五千元以下罚款；明知是非法出售的黑土而购买的，没收非法购买的黑土，并处货值金额一倍以上三倍以下罚款"
+  [.art32p2r0]
+
+@[norm_projection] def nvart32p2r0Projection : LegalModel.EnumerationProjection nvart32p2r0Model :=
+  nvart32p2r0Mapping.statement .penalty "县级以上地方人民政府市场监督管理、农业农村、自然资源等部门"
+    (decode := nvart32p2r0Mapping.decodeExact "没收非法出售的黑土和违法所得，并处每立方米五百元以上五千元以下罚款；明知是非法出售的黑土而购买的，没收非法购买的黑土，并处货值金额一倍以上三倍以下罚款" "非法出售黑土的，由县级以上地方人民政府市场监督管理、农业农村、自然资源等部门按照职责分工没收非法出售的黑土和违法所得，并处每立方米五百元以上五千元以下罚款；明知是非法出售的黑土而购买的，没收非法购买的黑土，并处货值金额一倍以上三倍以下罚款")
+    (prerequisites := ["非法出售黑土；明知是非法出售的黑土而购买"])
+    (quantityConstraint := some "每立方米五百元以上五千元以下罚款；货值金额一倍以上三倍以下罚款")
+
+-- 第 37 条
+@[legal_model] def nvart37p1r0Model : LegalModel (List BlackSoilTradeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 37 "1" "林地、草原、湿地、河湖等范围内黑土的保护，适用《中华人民共和国森林法》、《中华人民共和国草原法》、《中华人民共和国湿地保护法》、《中华人民共和国水法》等有关法律；").literalModel
+    "第 37 条第 1 款/项规范（记录 0）。"
+    "仅核对第 37 条第 1 款/项对应规范。"
+    [.art37p1r0]
+
+@[legal_model] def nvart37p1r0Mapping : LegalModel.EnumerationMapping nvart37p1r0Model :=
+  nvart37p1r0Model.mapSingleExplicit "林地、草原、湿地、河湖等范围内黑土的保护，适用《中华人民共和国森林法》、《中华人民共和国草原法》、《中华人民共和国湿地保护法》、《中华人民共和国水法》等有关法律"
+  [.art37p1r0]
+
+@[norm_projection] def nvart37p1r0Projection : LegalModel.EnumerationProjection nvart37p1r0Model :=
+  nvart37p1r0Mapping.statement .procedure "林地、草原、湿地、河湖等范围内黑土的保护"
+    (decode := nvart37p1r0Mapping.decodeExact "适用《中华人民共和国森林法》、《中华人民共和国草原法》、《中华人民共和国湿地保护法》、《中华人民共和国水法》等有关法律" "林地、草原、湿地、河湖等范围内黑土的保护，适用《中华人民共和国森林法》、《中华人民共和国草原法》、《中华人民共和国湿地保护法》、《中华人民共和国水法》等有关法律")
+    (territorialScope := some "林地、草原、湿地、河湖等范围内黑土的保护")
+
+@[legal_model] def nvart37p1r1Model : LegalModel (List BlackSoilTradeNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 37 "1" "有关法律对盗挖、滥挖、非法买卖黑土未作规定的，参照本法第三十二条的规定处罚。").literalModel
+    "第 37 条第 1 款/项规范（记录 1）。"
+    "仅核对第 37 条第 1 款/项对应规范。"
+    [.art37p1r1]
+
+@[legal_model] def nvart37p1r1Mapping : LegalModel.EnumerationMapping nvart37p1r1Model :=
+  nvart37p1r1Model.mapSingleExplicit "有关法律对盗挖、滥挖、非法买卖黑土未作规定的，参照本法第三十二条的规定处罚" [.art37p1r1]
+
+@[norm_projection] def nvart37p1r1Projection : LegalModel.EnumerationProjection nvart37p1r1Model :=
+  nvart37p1r1Mapping.statement .procedure "有关法律对盗挖、滥挖、非法买卖黑土未作规定的"
+    (decode := nvart37p1r1Mapping.decodeExact "参照本法第三十二条的规定处罚" "有关法律对盗挖、滥挖、非法买卖黑土未作规定的，参照本法第三十二条的规定处罚")
+    (prerequisites := ["有关法律对盗挖、滥挖、非法买卖黑土未作规定"])
 
 end CnLaw.Semantics.BlackSoil

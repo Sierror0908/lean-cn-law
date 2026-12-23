@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -20,7 +21,7 @@ open CnLaw CnLaw.Organization
   deriving DecidableEq
 
 @[legal_model] def events : LegalModel (List Event) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 13 "3"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 13 "3"
         "出现严重干旱、省际或者重要控制断面流量降至预警流量、水库运行故障、重大水污染事故"
      methods := [.literal]
      conclusion := "预警流量限省际或者重要控制断面，干旱和水污染事故各有程度限定。"
@@ -34,7 +35,7 @@ open CnLaw CnLaw.Organization
 /-- 黄河流域管理机构组织实施应急调度的义务。风险须与所查情形相关。 -/
 @[legal_model] def emergency :
     LegalModel ((Event → FactStatus) → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 13 "3"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 13 "3"
         "出现严重干旱、省际或者重要控制断面流量降至预警流量、水库运行故障、重大水污染事故等情形，可能造成供水危机、黄河断流时，黄河流域管理机构应当组织实施应急调度。"
      methods := [.literal]
      conclusion := "至少一种情形出现，并可能引起任一所列后果，无须等到实际断流。"
@@ -61,7 +62,7 @@ theorem emergency_iff (f : Event → FactStatus) (o c d : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def plans : LegalModel (List Plan) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 46 "2"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 46 "2"
         "黄河流域管理机构商黄河流域省级人民政府制定和调整黄河水量分配方案和跨省支流水量分配方案。"
      methods := [.literal]
      conclusion := "流域管理机构商流域省级人民政府制定和调整的两种方案分别报批。"
@@ -73,7 +74,7 @@ theorem emergency_iff (f : Event → FactStatus) (o c d : FactStatus) :
 /-- 两项审查以本次报送时为界。末两个参数分别核报国务院、报国务院授权的部门。 -/
 @[legal_model] def submission :
     LegalModel (Option Plan → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 46 "2"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 46 "2"
         "黄河流域管理机构商黄河流域省级人民政府制定和调整黄河水量分配方案和跨省支流水量分配方案。黄河水量分配方案经国务院发展改革部门、水行政主管部门审查后，报国务院批准。跨省支流水量分配方案报国务院授权的部门批准。"
      methods := [.literal]
      conclusion := "两种方案均需商省级政府制定或调整。黄河方案须两部门先审再报国务院，跨省支流方案报授权部门。"
@@ -96,7 +97,7 @@ theorem plan_routes (c d w g a : FactStatus) :
 /-- 第49条第1款地表水部分。可比的区域总量与方案指标用同一精确单位的整数表示。 -/
 @[legal_model] def surface :
     LegalModel (Option (Nat × Nat) → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 49 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 49 "1"
         "黄河流域县级以上行政区域的地表水取用水总量不得超过水量分配方案确定的控制指标，并符合生态流量和生态水位的管控指标要求"
      methods := [.literal]
      conclusion := "总量可以等于上限，生态流量和生态水位须分别符合指标。"
@@ -129,7 +130,7 @@ theorem surface_missing (f l : FactStatus) :
 流域机构须研究取水口所在地省级水行政部门意见。均限依法进入本款的申请。 -/
 @[legal_model] def routing :
     LegalModel (FactStatus → FactStatus → Option (Nat × Nat) → FactStatus × FactStatus × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 50 "2"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 50 "2"
         "黄河干流取水，以及跨省重要支流指定河段限额以上取水，由黄河流域管理机构负责审批取水申请，审批时应当研究取水口所在地的省级人民政府水行政主管部门的意见；其他取水由黄河流域县级以上地方人民政府水行政主管部门负责审批取水申请。指定河段和限额标准由国务院水行政主管部门确定公布、适时调整。"
      methods := [.literal]
      conclusion := "干流不限额。跨省重要支流须位于指定河段且达到限额，以上含本数。研究意见不等于取得同意。"
@@ -177,7 +178,7 @@ theorem missing_limit (m d : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def zones : LegalModel (List Zone) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 51 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 51 "1"
         "评估结果作为划定水资源超载地区、临界超载地区、不超载地区的依据。"
      methods := [.literal]
      conclusion := "评估结果是划区依据，三类区域分列。"
@@ -190,7 +191,7 @@ theorem missing_limit (m d : FactStatus) :
 /-- 输入为是否把句首例外延及分号后、分区、新增、民生保障。输出为禁止、严格限制。 -/
 @[legal_model] def restrictions :
     LegalModel (Bool → Option Zone → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 51 "3"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 51 "3"
         "除生活用水等民生保障用水外，黄河流域水资源超载地区不得新增取水许可；水资源临界超载地区应当严格限制新增取水许可。"
      methods := [.literal]
      conclusion := "分号前禁止新增并排除民生用水。分号后另列严格限制，比较独立分句与句首例外统领两句的读法。"
@@ -233,7 +234,7 @@ theorem cap_not_zone (k : Nat) (r : Bool) :
 /-- 第54条第1款。同一建设项目分别核准入负面清单和淘汰类目录。
 true 按并列列举任一命中，false 按同时列入。 -/
 @[legal_model] def refusal : LegalModel (Bool → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 54 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 54 "1"
         "列入高耗水产业准入负面清单和淘汰类高耗水产业目录的建设项目，取水申请不予批准。"
      methods := [.literal, .systematic]
      conclusion := "比较两种理解。和可连接两种独立制度的对象，也可按列入的累积条件检验。"
@@ -300,7 +301,7 @@ theorem critical_livelihood (extend : Bool) :
   deriving DecidableEq
 
 @[legal_model] def facilities : LegalModel (List Facility) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 26 "2"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 26 "2"
         "禁止在黄河干支流岸线管控范围内新建、扩建化工园区和化工项目。禁止在黄河干流岸线和重要支流岸线的管控范围内新建、改建、扩建尾矿库"
      methods := [.literal]
      conclusion := "前句并列化工园区和化工项目，后句另指尾矿库。"
@@ -316,7 +317,7 @@ theorem critical_livelihood (extend : Bool) :
 @[legal_model] def shoreline :
     LegalModel ((Facility → FactStatus) → FactStatus → FactStatus → FactStatus →
       FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_07_022", "2023-04-01"⟩ 26 "2"
+  ⟨{ source := .inEdition ⟨"cn_07_022", "2022-10-30"⟩ 26 "2"
         "禁止在黄河干支流岸线管控范围内新建、扩建化工园区和化工项目。禁止在黄河干流岸线和重要支流岸线的管控范围内新建、改建、扩建尾矿库；但是以提升安全水平、生态环境保护水平为目的的改建除外。"
      methods := [.literal]
      conclusion := "化工禁令及于干支流管控区的新扩建，尾矿库限干流和重要支流管控区，提升目的只可能排除改建。"
@@ -352,5 +353,736 @@ example :
      surface.reading.source, routing.reading.source, zones.reading.source, restrictions.reading.source,
      refusal.reading.source, facilities.reading.source, shoreline.reading.source].map (·.provision.article) =
     [13, 13, 46, 46, 49, 50, 51, 51, 54, 26, 26] := by decide
+
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第13、26、46、49、50、51、54条） -/
+
+/-- 第51条第1款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt51p1LeadClause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt51p1LeadScope : LegalModel (List NvArt51p1LeadClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 51) "1"
+    "国家在黄河流域实行水资源差别化管理。").literalModel
+    "对应第51条第1款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt51p1LeadMapping : LegalModel.EnumerationMapping nvArt51p1LeadScope :=
+  nvArt51p1LeadScope.mapSingle "国家在黄河流域实行水资源差别化管理。"
+
+/-- 第54条第1款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt54p1LeadClause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt54p1LeadScope : LegalModel (List NvArt54p1LeadClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 54) "1"
+    "国家在黄河流域实行高耗水产业准入负面清单和淘汰类高耗水产业目录制度。").literalModel
+    "对应第54条第1款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt54p1LeadMapping : LegalModel.EnumerationMapping nvArt54p1LeadScope :=
+  nvArt54p1LeadScope.mapSingle "国家在黄河流域实行高耗水产业准入负面清单和淘汰类高耗水产业目录制度。"
+
+/-- 第13条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt13p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt13p1Scope : LegalModel (List NvArt13p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 13) "1"
+    "国家加强黄河流域自然灾害的预防与应急准备、监测与预警、应急处置与救援、事后恢复与重建体系建设，维护相关工程和设施安全，控制、减轻和消除自然灾害引起的危害。").literalModel
+    "对应第13条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt13p1Mapping : LegalModel.EnumerationMapping nvArt13p1Scope :=
+  nvArt13p1Scope.mapSingle "国家加强黄河流域自然灾害的预防与应急准备、监测与预警、应急处置与救援、事后恢复与重建体系建设，维护相关工程和设施安全，控制、减轻和消除自然灾害引起的危害。"
+
+@[norm_projection] def nvArt13p1Projection :
+    LegalModel.EnumerationProjection nvArt13p1Scope :=
+  nvArt13p1Mapping.statement .duty "国家"
+    (decode := nvArt13p1Mapping.decodeExact
+      "加强黄河流域自然灾害的预防与应急准备、监测与预警、应急处置与救援、事后恢复与重建体系建设，维护相关工程和设施安全，控制、减轻和消除自然灾害引起的危害"
+      "国家加强黄河流域自然灾害的预防与应急准备、监测与预警、应急处置与救援、事后恢复与重建体系建设，维护相关工程和设施安全，控制、减轻和消除自然灾害引起的危害。")
+    (territorialScope := some "黄河流域")
+
+/-- 第13条第2款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt13p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt13p2Scope : LegalModel (List NvArt13p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 13) "2"
+    "国务院生态环境主管部门应当会同国务院有关部门和黄河流域省级人民政府，建立健全黄河流域突发生态环境事件应急联动工作机制，与国家突发事件应急体系相衔接，加强对黄河流域突发生态环境事件的应对管理。").literalModel
+    "对应第13条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt13p2Mapping : LegalModel.EnumerationMapping nvArt13p2Scope :=
+  nvArt13p2Scope.mapSingle "国务院生态环境主管部门应当会同国务院有关部门和黄河流域省级人民政府，建立健全黄河流域突发生态环境事件应急联动工作机制，与国家突发事件应急体系相衔接，加强对黄河流域突发生态环境事件的应对管理。"
+
+@[norm_projection] def nvArt13p2Projection :
+    LegalModel.EnumerationProjection nvArt13p2Scope :=
+  nvArt13p2Mapping.statement .duty "国务院生态环境主管部门"
+    (decode := nvArt13p2Mapping.decodeExact
+      "会同国务院有关部门和黄河流域省级人民政府，建立健全黄河流域突发生态环境事件应急联动工作机制，与国家突发事件应急体系相衔接，加强对黄河流域突发生态环境事件的应对管理"
+      "国务院生态环境主管部门应当会同国务院有关部门和黄河流域省级人民政府，建立健全黄河流域突发生态环境事件应急联动工作机制，与国家突发事件应急体系相衔接，加强对黄河流域突发生态环境事件的应对管理。")
+    (territorialScope := some "黄河流域")
+
+/-- 第13条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt13p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt13p3Scope : LegalModel (List NvArt13p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 13) "3"
+    "出现严重干旱、省际或者重要控制断面流量降至预警流量、水库运行故障、重大水污染事故等情形，可能造成供水危机、黄河断流时，黄河流域管理机构应当组织实施应急调度。").literalModel
+    "对应第13条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt13p3Mapping : LegalModel.EnumerationMapping nvArt13p3Scope :=
+  nvArt13p3Scope.mapSingle "出现严重干旱、省际或者重要控制断面流量降至预警流量、水库运行故障、重大水污染事故等情形，可能造成供水危机、黄河断流时，黄河流域管理机构应当组织实施应急调度。"
+
+@[norm_projection] def nvArt13p3Projection :
+    LegalModel.EnumerationProjection nvArt13p3Scope :=
+  nvArt13p3Mapping.statement .duty "黄河流域管理机构"
+    (decode := nvArt13p3Mapping.decodeExact
+      "组织实施应急调度"
+      "出现严重干旱、省际或者重要控制断面流量降至预警流量、水库运行故障、重大水污染事故等情形，可能造成供水危机、黄河断流时，黄河流域管理机构应当组织实施应急调度。")
+    (prerequisites := ["出现严重干旱、省际或者重要控制断面流量降至预警流量、水库运行故障、重大水污染事故等情形，可能造成供水危机、黄河断流时"])
+    (territorialScope := some "黄河流域")
+
+/-- 第26条第1款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt26p1aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt26p1aScope : LegalModel (List NvArt26p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 26) "1"
+    "黄河流域省级人民政府根据本行政区域的生态环境和资源利用状况，按照生态保护红线、环境质量底线、资源利用上线的要求，制定生态环境分区管控方案和生态环境准入清单，报国务院生态环境主管部门备案后实施。").literalModel
+    "对应第26条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt26p1aMapping : LegalModel.EnumerationMapping nvArt26p1aScope :=
+  nvArt26p1aScope.mapSingle "黄河流域省级人民政府根据本行政区域的生态环境和资源利用状况，按照生态保护红线、环境质量底线、资源利用上线的要求，制定生态环境分区管控方案和生态环境准入清单，报国务院生态环境主管部门备案后实施。"
+
+@[norm_projection] def nvArt26p1aProjection :
+    LegalModel.EnumerationProjection nvArt26p1aScope :=
+  nvArt26p1aMapping.statement .duty "黄河流域省级人民政府"
+    (decode := nvArt26p1aMapping.decodeExact
+      "制定生态环境分区管控方案和生态环境准入清单，报国务院生态环境主管部门备案后实施"
+      "黄河流域省级人民政府根据本行政区域的生态环境和资源利用状况，按照生态保护红线、环境质量底线、资源利用上线的要求，制定生态环境分区管控方案和生态环境准入清单，报国务院生态环境主管部门备案后实施。")
+    (prerequisites := ["根据本行政区域的生态环境和资源利用状况", "按照生态保护红线、环境质量底线、资源利用上线的要求"])
+    (territorialScope := some "本行政区域")
+
+/-- 第26条第1款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt26p1bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt26p1bScope : LegalModel (List NvArt26p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 26) "1"
+    "生态环境分区管控方案和生态环境准入清单应当与国土空间规划相衔接。").literalModel
+    "对应第26条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt26p1bMapping : LegalModel.EnumerationMapping nvArt26p1bScope :=
+  nvArt26p1bScope.mapSingle "生态环境分区管控方案和生态环境准入清单应当与国土空间规划相衔接。"
+
+@[norm_projection] def nvArt26p1bProjection :
+    LegalModel.EnumerationProjection nvArt26p1bScope :=
+  nvArt26p1bMapping.statement .duty "生态环境分区管控方案和生态环境准入清单"
+    (decode := nvArt26p1bMapping.decodeExact
+      "应当与国土空间规划相衔接"
+      "生态环境分区管控方案和生态环境准入清单应当与国土空间规划相衔接。")
+
+/-- 第26条第2款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt26p2aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt26p2aScope : LegalModel (List NvArt26p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 26) "2"
+    "禁止在黄河干支流岸线管控范围内新建、扩建化工园区和化工项目。").literalModel
+    "对应第26条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt26p2aMapping : LegalModel.EnumerationMapping nvArt26p2aScope :=
+  nvArt26p2aScope.mapSingle "禁止在黄河干支流岸线管控范围内新建、扩建化工园区和化工项目。"
+
+@[norm_projection] def nvArt26p2aProjection :
+    LegalModel.EnumerationProjection nvArt26p2aScope :=
+  nvArt26p2aMapping.statement .prohibition "任何单位或个人"
+    (decode := nvArt26p2aMapping.decodeExact
+      "禁止在黄河干支流岸线管控范围内新建、扩建化工园区和化工项目"
+      "禁止在黄河干支流岸线管控范围内新建、扩建化工园区和化工项目。")
+    (prerequisites := ["在黄河干支流岸线管控范围内"])
+    (territorialScope := some "黄河干支流岸线管控范围内")
+
+/-- 第26条第2款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt26p2bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt26p2bScope : LegalModel (List NvArt26p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 26) "2"
+    "禁止在黄河干流岸线和重要支流岸线的管控范围内新建、改建、扩建尾矿库；但是以提升安全水平、生态环境保护水平为目的的改建除外。").literalModel
+    "对应第26条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt26p2bMapping : LegalModel.EnumerationMapping nvArt26p2bScope :=
+  nvArt26p2bScope.mapSingle "禁止在黄河干流岸线和重要支流岸线的管控范围内新建、改建、扩建尾矿库；但是以提升安全水平、生态环境保护水平为目的的改建除外。"
+
+@[norm_projection] def nvArt26p2bProjection :
+    LegalModel.EnumerationProjection nvArt26p2bScope :=
+  nvArt26p2bMapping.statement .prohibition "任何单位或个人"
+    (decode := nvArt26p2bMapping.decodeExact
+      "禁止在黄河干流岸线和重要支流岸线的管控范围内新建、改建、扩建尾矿库"
+      "禁止在黄河干流岸线和重要支流岸线的管控范围内新建、改建、扩建尾矿库；但是以提升安全水平、生态环境保护水平为目的的改建除外。")
+    (prerequisites := ["在黄河干流岸线和重要支流岸线的管控范围内"])
+    (exceptions := ["以提升安全水平、生态环境保护水平为目的的改建"])
+    (territorialScope := some "黄河干流岸线和重要支流岸线的管控范围内")
+
+/-- 第26条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt26p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt26p3Scope : LegalModel (List NvArt26p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 26) "3"
+    "干支流目录、岸线管控范围由国务院水行政、自然资源、生态环境主管部门按照职责分工，会同黄河流域省级人民政府确定并公布。").literalModel
+    "对应第26条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt26p3Mapping : LegalModel.EnumerationMapping nvArt26p3Scope :=
+  nvArt26p3Scope.mapSingle "干支流目录、岸线管控范围由国务院水行政、自然资源、生态环境主管部门按照职责分工，会同黄河流域省级人民政府确定并公布。"
+
+@[norm_projection] def nvArt26p3Projection :
+    LegalModel.EnumerationProjection nvArt26p3Scope :=
+  nvArt26p3Mapping.statement .authority "国务院水行政、自然资源、生态环境主管部门"
+    (decode := nvArt26p3Mapping.decodeExact
+      "按照职责分工，会同黄河流域省级人民政府确定并公布干支流目录、岸线管控范围"
+      "干支流目录、岸线管控范围由国务院水行政、自然资源、生态环境主管部门按照职责分工，会同黄河流域省级人民政府确定并公布。")
+
+/-- 第46条第1款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt46p1aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt46p1aScope : LegalModel (List NvArt46p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 46) "1"
+    "国家对黄河水量实行统一配置。").literalModel
+    "对应第46条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt46p1aMapping : LegalModel.EnumerationMapping nvArt46p1aScope :=
+  nvArt46p1aScope.mapSingle "国家对黄河水量实行统一配置。"
+
+@[norm_projection] def nvArt46p1aProjection :
+    LegalModel.EnumerationProjection nvArt46p1aScope :=
+  nvArt46p1aMapping.statement .duty "国家"
+    (decode := nvArt46p1aMapping.decodeExact
+      "对黄河水量实行统一配置"
+      "国家对黄河水量实行统一配置。")
+
+/-- 第46条第1款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt46p1bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt46p1bScope : LegalModel (List NvArt46p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 46) "1"
+    "制定和调整黄河水量分配方案，应当充分考虑黄河流域水资源条件、生态环境状况、区域用水状况、节水水平、洪水资源化利用等，统筹当地水和外调水、常规水和非常规水，科学确定水资源可利用总量和河道输沙入海水量，分配区域地表水取用水总量。").literalModel
+    "对应第46条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt46p1bMapping : LegalModel.EnumerationMapping nvArt46p1bScope :=
+  nvArt46p1bScope.mapSingle "制定和调整黄河水量分配方案，应当充分考虑黄河流域水资源条件、生态环境状况、区域用水状况、节水水平、洪水资源化利用等，统筹当地水和外调水、常规水和非常规水，科学确定水资源可利用总量和河道输沙入海水量，分配区域地表水取用水总量。"
+
+@[norm_projection] def nvArt46p1bProjection :
+    LegalModel.EnumerationProjection nvArt46p1bScope :=
+  nvArt46p1bMapping.statement .duty "制定和调整黄河水量分配方案的部门"
+    (decode := nvArt46p1bMapping.decodeExact
+      "应当充分考虑黄河流域水资源条件、生态环境状况、区域用水状况、节水水平、洪水资源化利用等，统筹当地水和外调水、常规水和非常规水，科学确定水资源可利用总量和河道输沙入海水量，分配区域地表水取用水总量"
+      "制定和调整黄河水量分配方案，应当充分考虑黄河流域水资源条件、生态环境状况、区域用水状况、节水水平、洪水资源化利用等，统筹当地水和外调水、常规水和非常规水，科学确定水资源可利用总量和河道输沙入海水量，分配区域地表水取用水总量。")
+    (prerequisites := ["制定和调整黄河水量分配方案"])
+
+/-- 第46条第2款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt46p2aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt46p2aScope : LegalModel (List NvArt46p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 46) "2"
+    "黄河流域管理机构商黄河流域省级人民政府制定和调整黄河水量分配方案和跨省支流水量分配方案。").literalModel
+    "对应第46条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt46p2aMapping : LegalModel.EnumerationMapping nvArt46p2aScope :=
+  nvArt46p2aScope.mapSingle "黄河流域管理机构商黄河流域省级人民政府制定和调整黄河水量分配方案和跨省支流水量分配方案。"
+
+@[norm_projection] def nvArt46p2aProjection :
+    LegalModel.EnumerationProjection nvArt46p2aScope :=
+  nvArt46p2aMapping.statement .procedure "黄河流域管理机构"
+    (decode := nvArt46p2aMapping.decodeExact
+      "商黄河流域省级人民政府制定和调整黄河水量分配方案和跨省支流水量分配方案"
+      "黄河流域管理机构商黄河流域省级人民政府制定和调整黄河水量分配方案和跨省支流水量分配方案。")
+
+/-- 第46条第2款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt46p2bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt46p2bScope : LegalModel (List NvArt46p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 46) "2"
+    "黄河水量分配方案经国务院发展改革部门、水行政主管部门审查后，报国务院批准。").literalModel
+    "对应第46条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt46p2bMapping : LegalModel.EnumerationMapping nvArt46p2bScope :=
+  nvArt46p2bScope.mapSingle "黄河水量分配方案经国务院发展改革部门、水行政主管部门审查后，报国务院批准。"
+
+@[norm_projection] def nvArt46p2bProjection :
+    LegalModel.EnumerationProjection nvArt46p2bScope :=
+  nvArt46p2bMapping.statement .procedure "国务院发展改革部门、水行政主管部门"
+    (decode := nvArt46p2bMapping.decodeExact
+      "审查黄河水量分配方案后报国务院批准"
+      "黄河水量分配方案经国务院发展改革部门、水行政主管部门审查后，报国务院批准。")
+
+/-- 第46条第2款第3项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt46p2cClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt46p2cScope : LegalModel (List NvArt46p2cClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 46) "2"
+    "跨省支流水量分配方案报国务院授权的部门批准。").literalModel
+    "对应第46条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt46p2cMapping : LegalModel.EnumerationMapping nvArt46p2cScope :=
+  nvArt46p2cScope.mapSingle "跨省支流水量分配方案报国务院授权的部门批准。"
+
+@[norm_projection] def nvArt46p2cProjection :
+    LegalModel.EnumerationProjection nvArt46p2cScope :=
+  nvArt46p2cMapping.statement .procedure "国务院授权的部门"
+    (decode := nvArt46p2cMapping.decodeExact
+      "批准跨省支流水量分配方案"
+      "跨省支流水量分配方案报国务院授权的部门批准。")
+
+/-- 第46条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt46p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt46p3Scope : LegalModel (List NvArt46p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 46) "3"
+    "黄河流域省级人民政府水行政主管部门根据黄河水量分配方案和跨省支流水量分配方案，制定和调整本行政区域水量分配方案，经省级人民政府批准后，报黄河流域管理机构备案。").literalModel
+    "对应第46条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt46p3Mapping : LegalModel.EnumerationMapping nvArt46p3Scope :=
+  nvArt46p3Scope.mapSingle "黄河流域省级人民政府水行政主管部门根据黄河水量分配方案和跨省支流水量分配方案，制定和调整本行政区域水量分配方案，经省级人民政府批准后，报黄河流域管理机构备案。"
+
+@[norm_projection] def nvArt46p3Projection :
+    LegalModel.EnumerationProjection nvArt46p3Scope :=
+  nvArt46p3Mapping.statement .duty "黄河流域省级人民政府水行政主管部门"
+    (decode := nvArt46p3Mapping.decodeExact
+      "根据黄河水量分配方案和跨省支流水量分配方案，制定和调整本行政区域水量分配方案，经省级人民政府批准后，报黄河流域管理机构备案"
+      "黄河流域省级人民政府水行政主管部门根据黄河水量分配方案和跨省支流水量分配方案，制定和调整本行政区域水量分配方案，经省级人民政府批准后，报黄河流域管理机构备案。")
+
+/-- 第49条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt49p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt49p1Scope : LegalModel (List NvArt49p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 49) "1"
+    "黄河流域县级以上行政区域的地表水取用水总量不得超过水量分配方案确定的控制指标，并符合生态流量和生态水位的管控指标要求；地下水取水总量不得超过本行政区域地下水取水总量控制指标，并符合地下水水位控制指标要求。").literalModel
+    "对应第49条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt49p1Mapping : LegalModel.EnumerationMapping nvArt49p1Scope :=
+  nvArt49p1Scope.mapSingle "黄河流域县级以上行政区域的地表水取用水总量不得超过水量分配方案确定的控制指标，并符合生态流量和生态水位的管控指标要求；地下水取水总量不得超过本行政区域地下水取水总量控制指标，并符合地下水水位控制指标要求。"
+
+@[norm_projection] def nvArt49p1Projection :
+    LegalModel.EnumerationProjection nvArt49p1Scope :=
+  nvArt49p1Mapping.statement .prohibition "黄河流域县级以上行政区域"
+    (decode := nvArt49p1Mapping.decodeExact
+      "地表水取用水总量不得超过水量分配方案确定的控制指标，并符合生态流量和生态水位的管控指标要求；地下水取水总量不得超过本行政区域地下水取水总量控制指标，并符合地下水水位控制指标要求"
+      "黄河流域县级以上行政区域的地表水取用水总量不得超过水量分配方案确定的控制指标，并符合生态流量和生态水位的管控指标要求；地下水取水总量不得超过本行政区域地下水取水总量控制指标，并符合地下水水位控制指标要求。")
+    (territorialScope := some "黄河流域县级以上行政区域")
+
+/-- 第49条第2款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt49p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt49p2Scope : LegalModel (List NvArt49p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 49) "2"
+    "黄河流域县级以上地方人民政府应当根据本行政区域取用水总量控制指标，统筹考虑经济社会发展用水需求、节水标准和产业政策，制定本行政区域农业、工业、生活及河道外生态等用水量控制指标。").literalModel
+    "对应第49条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt49p2Mapping : LegalModel.EnumerationMapping nvArt49p2Scope :=
+  nvArt49p2Scope.mapSingle "黄河流域县级以上地方人民政府应当根据本行政区域取用水总量控制指标，统筹考虑经济社会发展用水需求、节水标准和产业政策，制定本行政区域农业、工业、生活及河道外生态等用水量控制指标。"
+
+@[norm_projection] def nvArt49p2Projection :
+    LegalModel.EnumerationProjection nvArt49p2Scope :=
+  nvArt49p2Mapping.statement .duty "黄河流域县级以上地方人民政府"
+    (decode := nvArt49p2Mapping.decodeExact
+      "根据本行政区域取用水总量控制指标，统筹考虑经济社会发展用水需求、节水标准和产业政策，制定本行政区域农业、工业、生活及河道外生态等用水量控制指标"
+      "黄河流域县级以上地方人民政府应当根据本行政区域取用水总量控制指标，统筹考虑经济社会发展用水需求、节水标准和产业政策，制定本行政区域农业、工业、生活及河道外生态等用水量控制指标。")
+    (territorialScope := some "黄河流域县级以上地方人民政府")
+
+/-- 第50条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt50p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt50p1Scope : LegalModel (List NvArt50p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 50) "1"
+    "在黄河流域取用水资源，应当依法取得取水许可。").literalModel
+    "对应第50条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt50p1Mapping : LegalModel.EnumerationMapping nvArt50p1Scope :=
+  nvArt50p1Scope.mapSingle "在黄河流域取用水资源，应当依法取得取水许可。"
+
+@[norm_projection] def nvArt50p1Projection :
+    LegalModel.EnumerationProjection nvArt50p1Scope :=
+  nvArt50p1Mapping.statement .duty "取用水资源的单位或个人"
+    (decode := nvArt50p1Mapping.decodeExact
+      "依法取得取水许可"
+      "在黄河流域取用水资源，应当依法取得取水许可。")
+    (prerequisites := ["在黄河流域取用水资源"])
+    (territorialScope := some "黄河流域")
+
+/-- 第50条第2款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt50p2aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt50p2aScope : LegalModel (List NvArt50p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 50) "2"
+    "黄河干流取水，以及跨省重要支流指定河段限额以上取水，由黄河流域管理机构负责审批取水申请，审批时应当研究取水口所在地的省级人民政府水行政主管部门的意见；").literalModel
+    "对应第50条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt50p2aMapping : LegalModel.EnumerationMapping nvArt50p2aScope :=
+  nvArt50p2aScope.mapSingle "黄河干流取水，以及跨省重要支流指定河段限额以上取水，由黄河流域管理机构负责审批取水申请，审批时应当研究取水口所在地的省级人民政府水行政主管部门的意见；"
+
+@[norm_projection] def nvArt50p2aProjection :
+    LegalModel.EnumerationProjection nvArt50p2aScope :=
+  nvArt50p2aMapping.statement .authority "黄河流域管理机构"
+    (decode := nvArt50p2aMapping.decodeExact
+      "负责审批黄河干流取水以及跨省重要支流指定河段限额以上取水的取水申请，审批时应当研究取水口所在地的省级人民政府水行政主管部门的意见"
+      "黄河干流取水，以及跨省重要支流指定河段限额以上取水，由黄河流域管理机构负责审批取水申请，审批时应当研究取水口所在地的省级人民政府水行政主管部门的意见；")
+    (prerequisites := ["黄河干流取水，以及跨省重要支流指定河段限额以上取水"])
+    (territorialScope := some "黄河干流、跨省重要支流指定河段限额以上取水")
+
+/-- 第50条第2款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt50p2bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt50p2bScope : LegalModel (List NvArt50p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 50) "2"
+    "其他取水由黄河流域县级以上地方人民政府水行政主管部门负责审批取水申请。").literalModel
+    "对应第50条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt50p2bMapping : LegalModel.EnumerationMapping nvArt50p2bScope :=
+  nvArt50p2bScope.mapSingle "其他取水由黄河流域县级以上地方人民政府水行政主管部门负责审批取水申请。"
+
+@[norm_projection] def nvArt50p2bProjection :
+    LegalModel.EnumerationProjection nvArt50p2bScope :=
+  nvArt50p2bMapping.statement .authority "黄河流域县级以上地方人民政府水行政主管部门"
+    (decode := nvArt50p2bMapping.decodeExact
+      "负责审批其他取水申请"
+      "其他取水由黄河流域县级以上地方人民政府水行政主管部门负责审批取水申请。")
+    (prerequisites := ["其他取水"])
+    (territorialScope := some "黄河流域县级以上行政区域")
+
+/-- 第50条第2款第3项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt50p2cClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt50p2cScope : LegalModel (List NvArt50p2cClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 50) "2"
+    "指定河段和限额标准由国务院水行政主管部门确定公布、适时调整。").literalModel
+    "对应第50条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt50p2cMapping : LegalModel.EnumerationMapping nvArt50p2cScope :=
+  nvArt50p2cScope.mapSingle "指定河段和限额标准由国务院水行政主管部门确定公布、适时调整。"
+
+@[norm_projection] def nvArt50p2cProjection :
+    LegalModel.EnumerationProjection nvArt50p2cScope :=
+  nvArt50p2cMapping.statement .authority "国务院水行政主管部门"
+    (decode := nvArt50p2cMapping.decodeExact
+      "确定公布、适时调整指定河段和限额标准"
+      "指定河段和限额标准由国务院水行政主管部门确定公布、适时调整。")
+    (territorialScope := some "黄河流域")
+    (proceduralTiming := some "适时")
+
+/-- 第51条第1款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt51p1aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt51p1aScope : LegalModel (List NvArt51p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 51) "1"
+    "国务院水行政主管部门应当会同国务院自然资源主管部门定期组织开展黄河流域水资源评价和承载能力调查评估。").literalModel
+    "对应第51条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt51p1aMapping : LegalModel.EnumerationMapping nvArt51p1aScope :=
+  nvArt51p1aScope.mapSingle "国务院水行政主管部门应当会同国务院自然资源主管部门定期组织开展黄河流域水资源评价和承载能力调查评估。"
+
+@[norm_projection] def nvArt51p1aProjection :
+    LegalModel.EnumerationProjection nvArt51p1aScope :=
+  nvArt51p1aMapping.statement .duty "国务院水行政主管部门会同国务院自然资源主管部门"
+    (decode := nvArt51p1aMapping.decodeExact
+      "定期组织开展黄河流域水资源评价和承载能力调查评估"
+      "国务院水行政主管部门应当会同国务院自然资源主管部门定期组织开展黄河流域水资源评价和承载能力调查评估。")
+    (territorialScope := some "黄河流域")
+    (proceduralTiming := some "定期")
+
+/-- 第51条第1款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt51p1bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt51p1bScope : LegalModel (List NvArt51p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 51) "1"
+    "评估结果作为划定水资源超载地区、临界超载地区、不超载地区的依据。").literalModel
+    "对应第51条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt51p1bMapping : LegalModel.EnumerationMapping nvArt51p1bScope :=
+  nvArt51p1bScope.mapSingle "评估结果作为划定水资源超载地区、临界超载地区、不超载地区的依据。"
+
+@[norm_projection] def nvArt51p1bProjection :
+    LegalModel.EnumerationProjection nvArt51p1bScope :=
+  nvArt51p1bMapping.statement .other "评估结果"
+    (decode := nvArt51p1bMapping.decodeExact
+      "作为划定水资源超载地区、临界超载地区、不超载地区的依据"
+      "评估结果作为划定水资源超载地区、临界超载地区、不超载地区的依据。")
+    (territorialScope := some "黄河流域")
+
+/-- 第51条第2款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt51p2aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt51p2aScope : LegalModel (List NvArt51p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 51) "2"
+    "水资源超载地区县级以上地方人民政府应当制定水资源超载治理方案，采取产业结构调整、强化节水等措施，实施综合治理。").literalModel
+    "对应第51条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt51p2aMapping : LegalModel.EnumerationMapping nvArt51p2aScope :=
+  nvArt51p2aScope.mapSingle "水资源超载地区县级以上地方人民政府应当制定水资源超载治理方案，采取产业结构调整、强化节水等措施，实施综合治理。"
+
+@[norm_projection] def nvArt51p2aProjection :
+    LegalModel.EnumerationProjection nvArt51p2aScope :=
+  nvArt51p2aMapping.statement .duty "水资源超载地区县级以上地方人民政府"
+    (decode := nvArt51p2aMapping.decodeExact
+      "制定水资源超载治理方案，采取产业结构调整、强化节水等措施，实施综合治理"
+      "水资源超载地区县级以上地方人民政府应当制定水资源超载治理方案，采取产业结构调整、强化节水等措施，实施综合治理。")
+    (prerequisites := ["水资源超载地区"])
+    (territorialScope := some "水资源超载地区")
+
+/-- 第51条第2款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt51p2bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt51p2bScope : LegalModel (List NvArt51p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 51) "2"
+    "水资源临界超载地区县级以上地方人民政府应当采取限制性措施，防止水资源超载。").literalModel
+    "对应第51条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt51p2bMapping : LegalModel.EnumerationMapping nvArt51p2bScope :=
+  nvArt51p2bScope.mapSingle "水资源临界超载地区县级以上地方人民政府应当采取限制性措施，防止水资源超载。"
+
+@[norm_projection] def nvArt51p2bProjection :
+    LegalModel.EnumerationProjection nvArt51p2bScope :=
+  nvArt51p2bMapping.statement .duty "水资源临界超载地区县级以上地方人民政府"
+    (decode := nvArt51p2bMapping.decodeExact
+      "采取限制性措施，防止水资源超载"
+      "水资源临界超载地区县级以上地方人民政府应当采取限制性措施，防止水资源超载。")
+    (prerequisites := ["水资源临界超载地区"])
+    (territorialScope := some "水资源临界超载地区")
+
+/-- 第51条第3款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt51p3aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt51p3aScope : LegalModel (List NvArt51p3aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 51) "3"
+    "除生活用水等民生保障用水外，黄河流域水资源超载地区不得新增取水许可；").literalModel
+    "对应第51条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt51p3aMapping : LegalModel.EnumerationMapping nvArt51p3aScope :=
+  nvArt51p3aScope.mapSingle "除生活用水等民生保障用水外，黄河流域水资源超载地区不得新增取水许可；"
+
+@[norm_projection] def nvArt51p3aProjection :
+    LegalModel.EnumerationProjection nvArt51p3aScope :=
+  nvArt51p3aMapping.statement .prohibition "黄河流域水资源超载地区"
+    (decode := nvArt51p3aMapping.decodeExact
+      "不得新增取水许可"
+      "除生活用水等民生保障用水外，黄河流域水资源超载地区不得新增取水许可；")
+    (exceptions := ["生活用水等民生保障用水除外"])
+    (territorialScope := some "黄河流域水资源超载地区")
+
+/-- 第51条第3款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt51p3bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt51p3bScope : LegalModel (List NvArt51p3bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 51) "3"
+    "水资源临界超载地区应当严格限制新增取水许可。").literalModel
+    "对应第51条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt51p3bMapping : LegalModel.EnumerationMapping nvArt51p3bScope :=
+  nvArt51p3bScope.mapSingle "水资源临界超载地区应当严格限制新增取水许可。"
+
+@[norm_projection] def nvArt51p3bProjection :
+    LegalModel.EnumerationProjection nvArt51p3bScope :=
+  nvArt51p3bMapping.statement .duty "水资源临界超载地区"
+    (decode := nvArt51p3bMapping.decodeExact
+      "严格限制新增取水许可"
+      "水资源临界超载地区应当严格限制新增取水许可。")
+    (territorialScope := some "黄河流域水资源临界超载地区")
+
+/-- 第54条第1款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt54p1aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt54p1aScope : LegalModel (List NvArt54p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 54) "1"
+    "列入高耗水产业准入负面清单和淘汰类高耗水产业目录的建设项目，取水申请不予批准。").literalModel
+    "对应第54条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt54p1aMapping : LegalModel.EnumerationMapping nvArt54p1aScope :=
+  nvArt54p1aScope.mapSingle "列入高耗水产业准入负面清单和淘汰类高耗水产业目录的建设项目，取水申请不予批准。"
+
+@[norm_projection] def nvArt54p1aProjection :
+    LegalModel.EnumerationProjection nvArt54p1aScope :=
+  nvArt54p1aMapping.statement .prohibition "取水申请审批机关"
+    (decode := nvArt54p1aMapping.decodeExact
+      "对列入高耗水产业准入负面清单和淘汰类高耗水产业目录的建设项目，取水申请不予批准"
+      "列入高耗水产业准入负面清单和淘汰类高耗水产业目录的建设项目，取水申请不予批准。")
+    (prerequisites := ["建设项目列入高耗水产业准入负面清单和淘汰类高耗水产业目录"])
+    (territorialScope := some "黄河流域")
+
+/-- 第54条第1款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt54p1bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt54p1bScope : LegalModel (List NvArt54p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 54) "1"
+    "高耗水产业准入负面清单和淘汰类高耗水产业目录由国务院发展改革部门会同国务院水行政主管部门制定并发布。").literalModel
+    "对应第54条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt54p1bMapping : LegalModel.EnumerationMapping nvArt54p1bScope :=
+  nvArt54p1bScope.mapSingle "高耗水产业准入负面清单和淘汰类高耗水产业目录由国务院发展改革部门会同国务院水行政主管部门制定并发布。"
+
+@[norm_projection] def nvArt54p1bProjection :
+    LegalModel.EnumerationProjection nvArt54p1bScope :=
+  nvArt54p1bMapping.statement .authority "国务院发展改革部门会同国务院水行政主管部门"
+    (decode := nvArt54p1bMapping.decodeExact
+      "制定并发布高耗水产业准入负面清单和淘汰类高耗水产业目录"
+      "高耗水产业准入负面清单和淘汰类高耗水产业目录由国务院发展改革部门会同国务院水行政主管部门制定并发布。")
+    (territorialScope := some "全国")
+
+/-- 第54条第2款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt54p2aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt54p2aScope : LegalModel (List NvArt54p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 54) "2"
+    "严格限制从黄河流域向外流域扩大供水量，严格限制新增引黄灌溉用水量。").literalModel
+    "对应第54条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt54p2aMapping : LegalModel.EnumerationMapping nvArt54p2aScope :=
+  nvArt54p2aScope.mapSingle "严格限制从黄河流域向外流域扩大供水量，严格限制新增引黄灌溉用水量。"
+
+@[norm_projection] def nvArt54p2aProjection :
+    LegalModel.EnumerationProjection nvArt54p2aScope :=
+  nvArt54p2aMapping.statement .prohibition "任何单位"
+    (decode := nvArt54p2aMapping.decodeExact
+      "严格限制从黄河流域向外流域扩大供水量，严格限制新增引黄灌溉用水量"
+      "严格限制从黄河流域向外流域扩大供水量，严格限制新增引黄灌溉用水量。")
+    (territorialScope := some "黄河流域")
+
+/-- 第54条第2款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt54p2bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt54p2bScope : LegalModel (List NvArt54p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_022", "2022-10-30"⟩ (.ordinary 54) "2"
+    "因实施国家重大战略确需新增用水量的，应当严格进行水资源论证，并取得黄河流域管理机构批准的取水许可。").literalModel
+    "对应第54条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt54p2bMapping : LegalModel.EnumerationMapping nvArt54p2bScope :=
+  nvArt54p2bScope.mapSingle "因实施国家重大战略确需新增用水量的，应当严格进行水资源论证，并取得黄河流域管理机构批准的取水许可。"
+
+@[norm_projection] def nvArt54p2bProjection :
+    LegalModel.EnumerationProjection nvArt54p2bScope :=
+  nvArt54p2bMapping.statement .procedure "因实施国家重大战略确需新增用水量的单位"
+    (decode := nvArt54p2bMapping.decodeExact
+      "应当严格进行水资源论证，并取得黄河流域管理机构批准的取水许可"
+      "因实施国家重大战略确需新增用水量的，应当严格进行水资源论证，并取得黄河流域管理机构批准的取水许可。")
+    (prerequisites := ["因实施国家重大战略确需新增用水量"])
+    (territorialScope := some "黄河流域")
 
 end CnLaw.Semantics.YellowRiver.WaterControl

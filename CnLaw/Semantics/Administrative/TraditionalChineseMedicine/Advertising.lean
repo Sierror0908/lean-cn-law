@@ -1,10 +1,11 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
 # 《中华人民共和国中医药法》第十九条、第五十七条：中医医疗广告
 
-2016-12-25 通过，依第六十三条自 2017-07-01 施行。版本键取全国目录施行日。
+2016-12-25 通过，依第六十三条自 2017-07-01 施行。版本键取通过日 2016-12-25。
 官方全文 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_6955e10a898d449b8b8adb3b0f25f25d.html
 
 先查拟发布内容，再对实际发布行为分别判断撤销、后续申请限制和转致。
@@ -14,7 +15,7 @@ namespace CnLaw.Semantics.TCM.Advertising
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art19 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_063", "2017-07-01", 19, "1"⟩
+  provision := ⟨.registered "cn_04_063", "2016-12-25", 19, "1"⟩
   quotation := "医疗机构发布中医医疗广告，应当经所在地省、自治区、直辖市人民政府中医药主管部门审查批准；未经审查批准，不得发布。发布的中医医疗广告内容应当与经审查批准的内容相符合，并符合《中华人民共和国广告法》的有关规定。"
 
 /-- 核验的是所在地省级中医药主管部门的批准。只有已批准才比较内容。 -/
@@ -58,7 +59,7 @@ example :
     compliant .unknown .negated = .negated := by decide
 
 @[legal_source] def art57p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_063", "2017-07-01", 57, "1"⟩
+  provision := ⟨.registered "cn_04_063", "2016-12-25", 57, "1"⟩
   quotation := "违反本法规定，发布的中医医疗广告内容与经审查批准的内容不相符的，由原审查部门撤销该广告的审查批准文件，一年内不受理该医疗机构的广告审查申请。"
 
 /-- 两条明示的批准与内容比对情形。已获批但比对未定仍可输入，不列作法定词项。 -/
@@ -136,7 +137,7 @@ theorem missing_period (p : FactStatus) (r : Review) (s : FactStatus) :
   cases revoke p r <;> cases s <;> decide
 
 @[legal_source] def art57p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_063", "2017-07-01", 57, "2"⟩
+  provision := ⟨.registered "cn_04_063", "2016-12-25", 57, "2"⟩
   quotation := "违反本法规定，发布中医医疗广告有前款规定以外违法行为的，依照《中华人民共和国广告法》的规定给予处罚。"
 
 /-- other 指除未获批和内容不符之外另经核定的违法行为。 -/
@@ -178,5 +179,68 @@ example :
     refuse .established (.approved .negated) .established (some 1) = .negated ∧
     refuse .established (.approved .negated) .negated (some 0) = .negated ∧
     refuse .established (.approved .negated) .established none = .undetermined := by decide
+
+/-! ## 法条原文规范抽取对照投影（第 19 条、第 57 条） -/
+
+@[legal_model, legal_non_action] inductive AdvertisingNormClause where
+  | art19Approval | art19UnapprovedBar | art19ContentDuty
+  | art57RevokeAndBar | art57AdLawReferral
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19ApprovalScope : LegalModel (List AdvertisingNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_04_063", "2016-12-25"⟩ 19 "1" "医疗机构发布中医医疗广告，应当经所在地省、自治区、直辖市人民政府中医药主管部门审查批准")
+    "医疗机构发布中医医疗广告须经省级中医药主管部门审查批准。"
+    "限第19条第1款审批程序分句。" [.art19Approval]
+@[legal_model] def art19ApprovalMapping :=
+  art19ApprovalScope.mapSingleExplicit "医疗机构发布中医医疗广告，应当经所在地省、自治区、直辖市人民政府中医药主管部门审查批准" [.art19Approval]
+@[norm_projection] def art19ApprovalProjection :=
+  art19ApprovalMapping.statement .procedure "医疗机构"
+    (decode := art19ApprovalMapping.decodeExact "发布中医医疗广告，应当经所在地省、自治区、直辖市人民政府中医药主管部门审查批准" "医疗机构发布中医医疗广告，应当经所在地省、自治区、直辖市人民政府中医药主管部门审查批准") (prerequisites := ["发布中医医疗广告"])
+
+@[legal_model] def art19UnapprovedBarScope : LegalModel (List AdvertisingNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_04_063", "2016-12-25"⟩ 19 "1" "未经审查批准，不得发布。")
+    "未经审查批准禁止发布中医医疗广告。"
+    "限第19条第1款禁令分句。" [.art19UnapprovedBar]
+@[legal_model] def art19UnapprovedBarMapping :=
+  art19UnapprovedBarScope.mapSingleExplicit "未经审查批准，不得发布。" [.art19UnapprovedBar]
+@[norm_projection] def art19UnapprovedBarProjection :=
+  art19UnapprovedBarMapping.statement .prohibition "医疗机构"
+    (decode := art19UnapprovedBarMapping.decodeExact "未经审查批准发布中医医疗广告" "未经审查批准，不得发布。")
+    (prerequisites := ["未经审查批准"])
+
+@[legal_model] def art19ContentDutyScope : LegalModel (List AdvertisingNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_04_063", "2016-12-25"⟩ 19 "1" "发布的中医医疗广告内容应当与经审查批准的内容相符合，并符合《中华人民共和国广告法》的有关规定。")
+    "已发布中医医疗广告内容须与批准内容相符并符合广告法。"
+    "限第19条第1款内容相符与广告法合规义务分句。" [.art19ContentDuty]
+@[legal_model] def art19ContentDutyMapping :=
+  art19ContentDutyScope.mapSingleExplicit "发布的中医医疗广告内容应当与经审查批准的内容相符合，并符合《中华人民共和国广告法》的有关规定。" [.art19ContentDuty]
+@[norm_projection] def art19ContentDutyProjection :=
+  art19ContentDutyMapping.statement .duty "发布中医医疗广告的医疗机构"
+    (decode := art19ContentDutyMapping.decodeExact "发布的中医医疗广告内容应当与经审查批准的内容相符合，并符合《中华人民共和国广告法》的有关规定" "发布的中医医疗广告内容应当与经审查批准的内容相符合，并符合《中华人民共和国广告法》的有关规定。")
+
+@[legal_model] def art57RevokeAndBarScope : LegalModel (List AdvertisingNormClause) :=
+  LegalModel.literal art57p1
+    "发布内容与批准内容不符时，原审查部门撤销批准文件并一年内不受理申请。"
+    "限第57条第1款罚则。" [.art57RevokeAndBar]
+@[legal_model] def art57RevokeAndBarMapping :=
+  art57RevokeAndBarScope.mapSingleExplicit "违反本法规定，发布的中医医疗广告内容与经审查批准的内容不相符的，由原审查部门撤销该广告的审查批准文件，一年内不受理该医疗机构的广告审查申请。"
+  [.art57RevokeAndBar]
+@[norm_projection] def art57RevokeAndBarProjection :=
+  art57RevokeAndBarMapping.statement .penalty "发布中医医疗广告的医疗机构"
+    (decode := art57RevokeAndBarMapping.decodeExact "由原审查部门撤销该广告的审查批准文件，一年内不受理该医疗机构的广告审查申请" "违反本法规定，发布的中医医疗广告内容与经审查批准的内容不相符的，由原审查部门撤销该广告的审查批准文件，一年内不受理该医疗机构的广告审查申请。")
+    (prerequisites := ["违反本法规定", "发布的中医医疗广告内容与经审查批准的内容不相符"])
+    (proceduralTiming := some "一年内")
+    (quantityConstraint := some "一年")
+
+@[legal_model] def art57AdLawReferralScope : LegalModel (List AdvertisingNormClause) :=
+  LegalModel.literal art57p2
+    "前款规定以外的违法发布中医医疗广告行为依广告法处罚。"
+    "限第57条第2款转致罚则。" [.art57AdLawReferral]
+@[legal_model] def art57AdLawReferralMapping :=
+  art57AdLawReferralScope.mapSingleExplicit "违反本法规定，发布中医医疗广告有前款规定以外违法行为的，依照《中华人民共和国广告法》的规定给予处罚。" [.art57AdLawReferral]
+@[norm_projection] def art57AdLawReferralProjection :=
+  art57AdLawReferralMapping.statement .penalty "发布中医医疗广告的医疗机构"
+    (decode := art57AdLawReferralMapping.decodeExact "依照《中华人民共和国广告法》的规定给予处罚" "违反本法规定，发布中医医疗广告有前款规定以外违法行为的，依照《中华人民共和国广告法》的规定给予处罚。")
+    (prerequisites := ["违反本法规定", "发布中医医疗广告有前款规定以外违法行为"])
 
 end CnLaw.Semantics.TCM.Advertising

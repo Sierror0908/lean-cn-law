@@ -1,0 +1,40 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_041",
+    "title_zh": "中华人民共和国国家勋章和国家荣誉称号法",
+    "edition": "2015-12-27",
+    "effective": "2016-01-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/国家勋章和国家荣誉称号法",
+    "body_sha256": "3d9e2ac14657aebe60cf75b4aa8696da76bca14d08e00d441b86deab86de5bcb",
+    "statute_sha256": "3d9e2ac14657aebe60cf75b4aa8696da76bca14d08e00d441b86deab86de5bcb",
+    "sha256": "3a0f6b15ea3ce2bccb6b57ad0b3bd3057f100c9d9814e984c789cef7171418b0",
+    "files_sha256": {
+      "README.md": "5e3a40063e4435497cd7bd44873b39268ebd686821337a071d575511168fb3fa",
+      "第001条.md": "ed3ba6a59370083210ca332e6eb43fc8ed0a7b4b6df0816a50b28bedf3ee9391",
+      "第002条.md": "762de8ba341d6cb5dfc07935352049afdf9161eef9135eeaa2c9101d539b2df6",
+      "第003条.md": "53d9b899d5129aaa4a70f91ab5ce1670ac171202a9144d0f6590b961049ff75e",
+      "第004条.md": "8eb76a5988b833e90653a05b1a53d836aca8f2d30650e26229ae7607ec92cf44",
+      "第005条.md": "8b8ad721af00dba6d86c71b2ea56bd5cd9658376bd6e4dff39de26463a6a2712",
+      "第006条.md": "60499038b727c95a5b64cdde63977ee1db88dc40cf9dda4b81b8e5419137538c",
+      "第007条.md": "989cce051732d0625abc9949af4789d762ac2458ac33e12a6151de02f315e394",
+      "第008条.md": "eeaffba0c96fa61ab96c584c3fc242471eecfc159f469c966d9a8da97ece7ad2",
+      "第009条.md": "be0fb2e6bcd39f42d05a7e5983dc46cddee8efddf70caee45f831155799042eb",
+      "第010条.md": "d003188bd31715964a93cc4524eac6e1e899d2b8280846837f60b8a4dadf79b0",
+      "第011条.md": "a784d321e2af6441cf69a72bf22ac7948a0a9a04a62af14ce23308ca5ae99fe2",
+      "第012条.md": "68233fafb6e1c7c5dcfa23a042cd342d744d9fc27c95315f768e1e21aa0af8aa",
+      "第013条.md": "ffacf969ab7e383ae226cf89e85cbe8814ff78bc60b5c3248c68a81ac365694e",
+      "第014条.md": "11267859eea952ec64b65e6970256e9928f69423abf5bc36884e81bda210d71e",
+      "第015条.md": "7a469b6e0e0e1aef475cd155ab448aa0570ce774d09f2e5da325d816168fc9a7",
+      "第016条.md": "f3b641d48ad377be461549b1384b1d35568a59d1dd514cb8e537da5b5bfa7e09",
+      "第017条.md": "3a48846c57bd765f6854ae1de8351814f8685fb86e29fc6d0c8ad4dcb7e36116",
+      "第018条.md": "77f345e7befad4449a2ecf911511890ad4b041310553cce8bf8639ea0a9ee823",
+      "第019条.md": "c449f6570a2af25d31712169f5a95442fc255de9cb675f0794aac90fcdacb72b",
+      "第020条.md": "0d86e97d14935c49a831ac366479110883c944022473af7a526a34714e530d58",
+      "第021条.md": "81cdfe8b2721534261f97bd90bbd1f32d99917140bf1d177591ff9e5f4e4afa2"
+    }
+  }
+]

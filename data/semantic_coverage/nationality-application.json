@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_02_005",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.restoration_eligibility_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.retention_requires_approval"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.automatic_loss_exception"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.loss_routes_exclusive"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.representation_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.missing_age"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.reception_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.reception_denied_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.certificate_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication",
+    "theorem": "CnLaw.Semantics.Constitutional.PublicOffice.NationalityApplication.retention_independent_of_certificate"
+  }
+]

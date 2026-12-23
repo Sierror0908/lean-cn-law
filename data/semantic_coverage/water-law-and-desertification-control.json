@@ -1,0 +1,662 @@
+[
+  {
+    "law_id": "cn_07_007",
+    "article": "1",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art2_scope_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art3_ownership_and_collective_use_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art3_reservoir_requires_both_built_and_managed"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art4_coordination_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art5_infrastructure_duty_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art6_rights_and_duty_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art7_permit_and_exemption_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art8_water_saving_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art9_ecological_protection_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art10_science_support_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art11_reward_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art12_competence_spec"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.GeneralAndGovernance.art13_division_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Planning",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Planning.art14_classification_spec"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Planning",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Planning.art15_comprehensive_must_coordinate"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Planning",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Planning.art15_regional_specialized_double_subordination"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Planning",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Planning.art16_survey_and_disclosure_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Planning",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Planning.art17_approval_routes_spec"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Planning",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Planning.art18_modification_lock_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Planning",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Planning.art19_important_river_requires_basin_consent"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Planning",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Planning.art19_local_consent_insufficient_on_cross_provincial"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art20_development_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art21_priority_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art22_transfer_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art23_layout_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art24_encouraged_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art25_rural_water_spec"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art26_hydropower_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art27_dam_requires_arrangement_even_with_approved_remedy"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art27_navigable_after_dam_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art28_violation_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art29_resettlement_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art30_flow_duty_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Development",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Development.art31_liability_spec"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art32_agency_name_candidates_disagree"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art32_monitoring_alert_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art33_zone_duty_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art34_outlet_rules_spec"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art35_remedy_and_compensation_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art36_groundwater_spec"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art37_floodway_bans_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art38_illegal_facility_carveout"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art39_sand_mining_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art40_lake_vs_riverbed_asymmetry"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art41_violation_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art42_safety_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.Protection",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.Protection.art43_protection_violation_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art44_local_plan_requires_superior_plan"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art45_boundary_project_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art46_dispatch_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art47_total_control_edges"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art48_art7_exemption_divergence"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art49_surcharge_edges"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art50_agricultural_saving_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art51_phaseout_violation_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art52_urban_saving_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art54_improvement_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art55_water_fee_and_pricing_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision.art56_freeze_violation_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision.art57_direct_suit_without_mediation"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision.art58_obedience_duty_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision.art59_supervision_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision.art60_power_authorized_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision.art61_cooperation_violation_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "62",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision.art62_credential_duty_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.DisputesAndSupervision.art63_correction_order_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art64_criminal_vs_disciplinary_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "65",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art65_p2_candidates_disagree"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "65",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art65_p2_vs_p3_penalty_inversion_under_chained_reading"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "66",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art66_fine_boundaries"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "68",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art68_fine_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "69",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art69_unapproved_serious_revocation_mismatch"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art70_day500_parity_and_day501_exceeds_principal"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art70_partial_payment_fine_base_disjoint"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art72_admin_fine_boundaries"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art73_non_criminal_literal_silence"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "74",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art74_violence_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "75",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art75_non_interregional_excluded"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "76",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art76_civil_liability_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "77",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art77_delegation_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art78_treaty_reservation_spec"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art79_water_project_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art80_seawater_referral_eq"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art81_water_pollution_repeal_boundary"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "82",
+    "module": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art82_retained_effective_date_split"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "1",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art2_general_vs_statutory_desertification_separation"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art3_all_principles_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art4_county_report_duty_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art5_coordination_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art6_land_user_duties_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art7_support_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art8_tiered_rewards_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art9_education_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art11_modification_lock_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art12_municipal_county_cannot_set_closed_zone"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art13_alignment_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art14_dual_reporting_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art18_carrying_capacity_edges"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.GovernanceAndPlanning.art19_water_vegetation_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art23_restoration_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art30_requires_desertified_land"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art31_voluntary_prerequisite"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art32_budget_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art33_mandatory_vs_discretionary_tax_split"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art36_research_incentive_iff"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art45_non_criminal_gap_and_candidate_disagreement"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art46_environmental_law_repeal_boundary"
+  },
+  {
+    "law_id": "cn_07_012",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.DesertificationControl.MeasuresAndLiability.art47_retained_effective_date_split"
+  }
+]

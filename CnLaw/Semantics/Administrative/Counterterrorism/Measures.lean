@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -310,5 +311,535 @@ example :
     (release.reading.supporting ++ competence.reading.supporting).map
       (fun x => (x.source.provision.article, x.source.provision.paragraph)) =
       [(53, "3"), (61, "1")] := by decide
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 12、15、21、34、35、53、54、61 条） -/
+
+/-- 第 12、15、21、34、35、53、54、61 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive CounterterrorismMeasuresNormClause where
+  | art12p1r0
+  | art12p1r1
+  | art15p1r0
+  | art15p1r1
+  | art15p1r2
+  | art21p1r0
+  | art21p1r1
+  | art34p1r0
+  | art34p1r1
+  | art34p1r2
+  | art35p1r0
+  | art53p1r0
+  | art53p1i1r1
+  | art53p1i2r2
+  | art53p1i3r3
+  | art53p1i4r4
+  | art53p1i5r5
+  | art53p1i6r6
+  | art53p2r0
+  | art53p3r0
+  | art54p1r0
+  | art54p1r1
+  | art61p1r0
+  | art61p1r1
+  | art61p1r2
+  | art61p1r3
+  | art61p1r4
+  | art61p1r5
+  | art61p1r6
+  | art61p1r7
+  | art61p1r8
+  | art61p1r9
+  | art61p2r0
+  | art61p2r1
+  | art61p2r2
+  deriving DecidableEq
+
+-- 第 12 条
+@[legal_model] def nvart12p1r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 12 "1" "国家反恐怖主义工作领导机构根据本法第三条的规定，认定恐怖活动组织和人员").literalModel
+    "第 12 条第 1 款/项规范（记录 0）。"
+    "仅核对第 12 条第 1 款/项对应规范。"
+    [.art12p1r0]
+
+@[legal_model] def nvart12p1r0Mapping : LegalModel.EnumerationMapping nvart12p1r0Model :=
+  nvart12p1r0Model.mapSingleExplicit "国家反恐怖主义工作领导机构根据本法第三条的规定，认定恐怖活动组织和人员" [.art12p1r0]
+
+@[norm_projection] def nvart12p1r0Projection : LegalModel.EnumerationProjection nvart12p1r0Model :=
+  nvart12p1r0Mapping.statement .authority "国家反恐怖主义工作领导机构"
+    (decode := nvart12p1r0Mapping.decodeExact "根据本法第三条的规定，认定恐怖活动组织和人员" "国家反恐怖主义工作领导机构根据本法第三条的规定，认定恐怖活动组织和人员")
+
+@[legal_model] def nvart12p1r1Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 12 "1" "由国家反恐怖主义工作领导机构的办事机构予以公告。").literalModel
+    "第 12 条第 1 款/项规范（记录 1）。"
+    "仅核对第 12 条第 1 款/项对应规范。"
+    [.art12p1r1]
+
+@[legal_model] def nvart12p1r1Mapping : LegalModel.EnumerationMapping nvart12p1r1Model :=
+  nvart12p1r1Model.mapSingleExplicit "由国家反恐怖主义工作领导机构的办事机构予以公告" [.art12p1r1]
+
+@[norm_projection] def nvart12p1r1Projection : LegalModel.EnumerationProjection nvart12p1r1Model :=
+  nvart12p1r1Mapping.statement .procedure "国家反恐怖主义工作领导机构的办事机构"
+    (decode := nvart12p1r1Mapping.decodeExact "予以公告" "由国家反恐怖主义工作领导机构的办事机构予以公告")
+    (prerequisites := ["国家反恐怖主义工作领导机构认定恐怖活动组织和人员"])
+
+-- 第 15 条
+@[legal_model] def nvart15p1r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 15 "1" "被认定的恐怖活动组织和人员对认定不服的，可以通过国家反恐怖主义工作领导机构的办事机构申请复核。").literalModel
+    "第 15 条第 1 款/项规范（记录 0）。"
+    "仅核对第 15 条第 1 款/项对应规范。"
+    [.art15p1r0]
+
+@[legal_model] def nvart15p1r0Mapping : LegalModel.EnumerationMapping nvart15p1r0Model :=
+  nvart15p1r0Model.mapSingleExplicit "被认定的恐怖活动组织和人员对认定不服的，可以通过国家反恐怖主义工作领导机构的办事机构申请复核" [.art15p1r0]
+
+@[norm_projection] def nvart15p1r0Projection : LegalModel.EnumerationProjection nvart15p1r0Model :=
+  nvart15p1r0Mapping.statement .right "被认定的恐怖活动组织和人员"
+    (decode := nvart15p1r0Mapping.decodeExact "对认定不服的，可以通过国家反恐怖主义工作领导机构的办事机构申请复核" "被认定的恐怖活动组织和人员对认定不服的，可以通过国家反恐怖主义工作领导机构的办事机构申请复核")
+    (prerequisites := ["对认定不服"])
+
+@[legal_model] def nvart15p1r1Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 15 "1" "国家反恐怖主义工作领导机构应当及时进行复核，作出维持或者撤销认定的决定。").literalModel
+    "第 15 条第 1 款/项规范（记录 1）。"
+    "仅核对第 15 条第 1 款/项对应规范。"
+    [.art15p1r1]
+
+@[legal_model] def nvart15p1r1Mapping : LegalModel.EnumerationMapping nvart15p1r1Model :=
+  nvart15p1r1Model.mapSingleExplicit "国家反恐怖主义工作领导机构应当及时进行复核，作出维持或者撤销认定的决定" [.art15p1r1]
+
+@[norm_projection] def nvart15p1r1Projection : LegalModel.EnumerationProjection nvart15p1r1Model :=
+  nvart15p1r1Mapping.statement .duty "国家反恐怖主义工作领导机构"
+    (decode := nvart15p1r1Mapping.decodeExact "及时进行复核，作出维持或者撤销认定的决定" "国家反恐怖主义工作领导机构应当及时进行复核，作出维持或者撤销认定的决定")
+    (prerequisites := ["被认定的恐怖活动组织和人员申请复核"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def nvart15p1r2Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 15 "1" "复核决定为最终决定。").literalModel
+    "第 15 条第 1 款/项规范（记录 2）。"
+    "仅核对第 15 条第 1 款/项对应规范。"
+    [.art15p1r2]
+
+@[legal_model] def nvart15p1r2Mapping : LegalModel.EnumerationMapping nvart15p1r2Model :=
+  nvart15p1r2Model.mapSingleExplicit "复核决定为最终决定" [.art15p1r2]
+
+@[norm_projection] def nvart15p1r2Projection : LegalModel.EnumerationProjection nvart15p1r2Model :=
+  nvart15p1r2Mapping.statement .effect "国家反恐怖主义工作领导机构"
+
+-- 第 21 条
+@[legal_model] def nvart21p1r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 21 "1" "电信、互联网、金融、住宿、长途客运、机动车租赁等业务经营者、服务提供者，应当对客户身份进行查验。").literalModel
+    "第 21 条第 1 款/项规范（记录 0）。"
+    "仅核对第 21 条第 1 款/项对应规范。"
+    [.art21p1r0]
+
+@[legal_model] def nvart21p1r0Mapping : LegalModel.EnumerationMapping nvart21p1r0Model :=
+  nvart21p1r0Model.mapSingleExplicit "电信、互联网、金融、住宿、长途客运、机动车租赁等业务经营者、服务提供者，应当对客户身份进行查验" [.art21p1r0]
+
+@[norm_projection] def nvart21p1r0Projection : LegalModel.EnumerationProjection nvart21p1r0Model :=
+  nvart21p1r0Mapping.statement .duty "电信、互联网、金融、住宿、长途客运、机动车租赁等业务经营者、服务提供者"
+    (decode := nvart21p1r0Mapping.decodeExact "对客户身份进行查验" "电信、互联网、金融、住宿、长途客运、机动车租赁等业务经营者、服务提供者，应当对客户身份进行查验")
+
+@[legal_model] def nvart21p1r1Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 21 "1" "对身份不明或者拒绝身份查验的，不得提供服务。").literalModel
+    "第 21 条第 1 款/项规范（记录 1）。"
+    "仅核对第 21 条第 1 款/项对应规范。"
+    [.art21p1r1]
+
+@[legal_model] def nvart21p1r1Mapping : LegalModel.EnumerationMapping nvart21p1r1Model :=
+  nvart21p1r1Model.mapSingleExplicit "对身份不明或者拒绝身份查验的，不得提供服务" [.art21p1r1]
+
+@[norm_projection] def nvart21p1r1Projection : LegalModel.EnumerationProjection nvart21p1r1Model :=
+  nvart21p1r1Mapping.statement .prohibition "业务经营者、服务提供者"
+    (decode := nvart21p1r1Mapping.decodeExact "不得提供服务" "对身份不明或者拒绝身份查验的，不得提供服务")
+    (prerequisites := ["对身份不明或者拒绝身份查验的"])
+
+-- 第 34 条
+@[legal_model] def nvart34p1r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 34 "1" "大型活动承办单位以及重点目标的管理单位应当依照规定，对进入大型活动场所、机场、火车站、码头、城市轨道交通站、公路长途客运站、口岸等重点目标的人员、物品和交通工具进行安全检查。").literalModel
+    "第 34 条第 1 款/项规范（记录 0）。"
+    "仅核对第 34 条第 1 款/项对应规范。"
+    [.art34p1r0]
+
+@[legal_model] def nvart34p1r0Mapping : LegalModel.EnumerationMapping nvart34p1r0Model :=
+  nvart34p1r0Model.mapSingleExplicit "大型活动承办单位以及重点目标的管理单位应当依照规定，对进入大型活动场所、机场、火车站、码头、城市轨道交通站、公路长途客运站、口岸等重点目标的人员、物品和交通工具进行安全检查"
+  [.art34p1r0]
+
+@[norm_projection] def nvart34p1r0Projection : LegalModel.EnumerationProjection nvart34p1r0Model :=
+  nvart34p1r0Mapping.statement .duty "大型活动承办单位以及重点目标的管理单位"
+    (decode := nvart34p1r0Mapping.decodeExact "依照规定，对进入大型活动场所、机场、火车站、码头、城市轨道交通站、公路长途客运站、口岸等重点目标的人员、物品和交通工具进行安全检查" "大型活动承办单位以及重点目标的管理单位应当依照规定，对进入大型活动场所、机场、火车站、码头、城市轨道交通站、公路长途客运站、口岸等重点目标的人员、物品和交通工具进行安全检查")
+
+@[legal_model] def nvart34p1r1Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 34 "1" "发现违禁品和管制物品，应当予以扣留并立即向公安机关报告；").literalModel
+    "第 34 条第 1 款/项规范（记录 1）。"
+    "仅核对第 34 条第 1 款/项对应规范。"
+    [.art34p1r1]
+
+@[legal_model] def nvart34p1r1Mapping : LegalModel.EnumerationMapping nvart34p1r1Model :=
+  nvart34p1r1Model.mapSingleExplicit "发现违禁品和管制物品，应当予以扣留并立即向公安机关报告" [.art34p1r1]
+
+@[norm_projection] def nvart34p1r1Projection : LegalModel.EnumerationProjection nvart34p1r1Model :=
+  nvart34p1r1Mapping.statement .duty "大型活动承办单位以及重点目标的管理单位"
+    (decode := nvart34p1r1Mapping.decodeExact "予以扣留并立即向公安机关报告" "发现违禁品和管制物品，应当予以扣留并立即向公安机关报告")
+    (prerequisites := ["发现违禁品和管制物品"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def nvart34p1r2Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 34 "1" "发现涉嫌违法犯罪人员，应当立即向公安机关报告。").literalModel
+    "第 34 条第 1 款/项规范（记录 2）。"
+    "仅核对第 34 条第 1 款/项对应规范。"
+    [.art34p1r2]
+
+@[legal_model] def nvart34p1r2Mapping : LegalModel.EnumerationMapping nvart34p1r2Model :=
+  nvart34p1r2Model.mapSingleExplicit "发现涉嫌违法犯罪人员，应当立即向公安机关报告" [.art34p1r2]
+
+@[norm_projection] def nvart34p1r2Projection : LegalModel.EnumerationProjection nvart34p1r2Model :=
+  nvart34p1r2Mapping.statement .duty "大型活动承办单位以及重点目标的管理单位"
+    (decode := nvart34p1r2Mapping.decodeExact "立即向公安机关报告" "发现涉嫌违法犯罪人员，应当立即向公安机关报告")
+    (prerequisites := ["发现涉嫌违法犯罪人员"])
+    (proceduralTiming := some "立即")
+
+-- 第 35 条
+@[legal_model] def nvart35p1r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 35 "1" "对航空器、列车、船舶、城市轨道车辆、公共电汽车等公共交通运输工具，营运单位应当依照规定配备安保人员和相应设备、设施，加强安全检查和保卫工作。").literalModel
+    "第 35 条第 1 款/项规范（记录 0）。"
+    "仅核对第 35 条第 1 款/项对应规范。"
+    [.art35p1r0]
+
+@[legal_model] def nvart35p1r0Mapping : LegalModel.EnumerationMapping nvart35p1r0Model :=
+  nvart35p1r0Model.mapSingleExplicit "对航空器、列车、船舶、城市轨道车辆、公共电汽车等公共交通运输工具，营运单位应当依照规定配备安保人员和相应设备、设施，加强安全检查和保卫工作"
+  [.art35p1r0]
+
+@[norm_projection] def nvart35p1r0Projection : LegalModel.EnumerationProjection nvart35p1r0Model :=
+  nvart35p1r0Mapping.statement .duty "营运单位"
+    (decode := nvart35p1r0Mapping.decodeExact "依照规定配备安保人员和相应设备、设施，加强安全检查和保卫工作" "对航空器、列车、船舶、城市轨道车辆、公共电汽车等公共交通运输工具，营运单位应当依照规定配备安保人员和相应设备、设施，加强安全检查和保卫工作")
+    (prerequisites := ["对航空器、列车、船舶、城市轨道车辆、公共电汽车等公共交通运输工具"])
+
+-- 第 53 条
+@[legal_model] def nvart53p1r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 53 "1" "公安机关调查恐怖活动嫌疑，经县级以上公安机关负责人批准，可以根据其危险程度，责令恐怖活动嫌疑人员遵守下列一项或者多项约束措施：").literalModel
+    "第 53 条第 1 款/项规范（记录 0）。"
+    "仅核对第 53 条第 1 款/项对应规范。"
+    [.art53p1r0]
+
+@[legal_model] def nvart53p1r0Mapping : LegalModel.EnumerationMapping nvart53p1r0Model :=
+  nvart53p1r0Model.mapSingleExplicit "公安机关调查恐怖活动嫌疑，经县级以上公安机关负责人批准，可以根据其危险程度，责令恐怖活动嫌疑人员遵守下列一项或者多项约束措施" [.art53p1r0]
+
+@[norm_projection] def nvart53p1r0Projection : LegalModel.EnumerationProjection nvart53p1r0Model :=
+  nvart53p1r0Mapping.statement .authority "公安机关"
+    (decode := nvart53p1r0Mapping.decodeExact "责令恐怖活动嫌疑人员遵守约束措施" "公安机关调查恐怖活动嫌疑，经县级以上公安机关负责人批准，可以根据其危险程度，责令恐怖活动嫌疑人员遵守下列一项或者多项约束措施")
+    (prerequisites := ["调查恐怖活动嫌疑", "经县级以上公安机关负责人批准", "根据其危险程度"])
+
+@[legal_model] def nvart53p1i1r1Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 53 "1.1" "（一）未经公安机关批准不得离开所居住的市、县或者指定的处所；").literalModel
+    "第 53 条第 1.1 款/项规范（记录 1）。"
+    "仅核对第 53 条第 1.1 款/项对应规范。"
+    [.art53p1i1r1]
+
+@[legal_model] def nvart53p1i1r1Mapping : LegalModel.EnumerationMapping nvart53p1i1r1Model :=
+  nvart53p1i1r1Model.mapSingleExplicit "未经公安机关批准不得离开所居住的市、县或者指定的处所" [.art53p1i1r1]
+
+@[norm_projection] def nvart53p1i1r1Projection : LegalModel.EnumerationProjection nvart53p1i1r1Model :=
+  nvart53p1i1r1Mapping.statement .prohibition "恐怖活动嫌疑人员"
+    (prerequisites := ["被责令遵守约束措施"])
+
+@[legal_model] def nvart53p1i2r2Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 53 "1.2" "（二）不得参加大型群众性活动或者从事特定的活动；").literalModel
+    "第 53 条第 1.2 款/项规范（记录 2）。"
+    "仅核对第 53 条第 1.2 款/项对应规范。"
+    [.art53p1i2r2]
+
+@[legal_model] def nvart53p1i2r2Mapping : LegalModel.EnumerationMapping nvart53p1i2r2Model :=
+  nvart53p1i2r2Model.mapSingleExplicit "不得参加大型群众性活动或者从事特定的活动" [.art53p1i2r2]
+
+@[norm_projection] def nvart53p1i2r2Projection : LegalModel.EnumerationProjection nvart53p1i2r2Model :=
+  nvart53p1i2r2Mapping.statement .prohibition "恐怖活动嫌疑人员"
+    (prerequisites := ["被责令遵守约束措施"])
+
+@[legal_model] def nvart53p1i3r3Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 53 "1.3" "（三）未经公安机关批准不得乘坐公共交通工具或者进入特定的场所；").literalModel
+    "第 53 条第 1.3 款/项规范（记录 3）。"
+    "仅核对第 53 条第 1.3 款/项对应规范。"
+    [.art53p1i3r3]
+
+@[legal_model] def nvart53p1i3r3Mapping : LegalModel.EnumerationMapping nvart53p1i3r3Model :=
+  nvart53p1i3r3Model.mapSingleExplicit "未经公安机关批准不得乘坐公共交通工具或者进入特定的场所" [.art53p1i3r3]
+
+@[norm_projection] def nvart53p1i3r3Projection : LegalModel.EnumerationProjection nvart53p1i3r3Model :=
+  nvart53p1i3r3Mapping.statement .prohibition "恐怖活动嫌疑人员"
+    (prerequisites := ["被责令遵守约束措施"])
+
+@[legal_model] def nvart53p1i4r4Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 53 "1.4" "（四）不得与特定的人员会见或者通信；").literalModel
+    "第 53 条第 1.4 款/项规范（记录 4）。"
+    "仅核对第 53 条第 1.4 款/项对应规范。"
+    [.art53p1i4r4]
+
+@[legal_model] def nvart53p1i4r4Mapping : LegalModel.EnumerationMapping nvart53p1i4r4Model :=
+  nvart53p1i4r4Model.mapSingleExplicit "不得与特定的人员会见或者通信" [.art53p1i4r4]
+
+@[norm_projection] def nvart53p1i4r4Projection : LegalModel.EnumerationProjection nvart53p1i4r4Model :=
+  nvart53p1i4r4Mapping.statement .prohibition "恐怖活动嫌疑人员"
+    (prerequisites := ["被责令遵守约束措施"])
+
+@[legal_model] def nvart53p1i5r5Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 53 "1.5" "（五）定期向公安机关报告活动情况；").literalModel
+    "第 53 条第 1.5 款/项规范（记录 5）。"
+    "仅核对第 53 条第 1.5 款/项对应规范。"
+    [.art53p1i5r5]
+
+@[legal_model] def nvart53p1i5r5Mapping : LegalModel.EnumerationMapping nvart53p1i5r5Model :=
+  nvart53p1i5r5Model.mapSingleExplicit "定期向公安机关报告活动情况" [.art53p1i5r5]
+
+@[norm_projection] def nvart53p1i5r5Projection : LegalModel.EnumerationProjection nvart53p1i5r5Model :=
+  nvart53p1i5r5Mapping.statement .duty "恐怖活动嫌疑人员"
+    (prerequisites := ["被责令遵守约束措施"])
+    (proceduralTiming := some "定期")
+
+@[legal_model] def nvart53p1i6r6Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 53 "1.6" "（六）将护照等出入境证件、身份证件、驾驶证件交公安机关保存。").literalModel
+    "第 53 条第 1.6 款/项规范（记录 6）。"
+    "仅核对第 53 条第 1.6 款/项对应规范。"
+    [.art53p1i6r6]
+
+@[legal_model] def nvart53p1i6r6Mapping : LegalModel.EnumerationMapping nvart53p1i6r6Model :=
+  nvart53p1i6r6Model.mapSingleExplicit "将护照等出入境证件、身份证件、驾驶证件交公安机关保存" [.art53p1i6r6]
+
+@[norm_projection] def nvart53p1i6r6Projection : LegalModel.EnumerationProjection nvart53p1i6r6Model :=
+  nvart53p1i6r6Mapping.statement .duty "恐怖活动嫌疑人员"
+    (prerequisites := ["被责令遵守约束措施"])
+
+@[legal_model] def nvart53p2r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 53 "2" "公安机关可以采取电子监控、不定期检查等方式对其遵守约束措施的情况进行监督。").literalModel
+    "第 53 条第 2 款/项规范（记录 0）。"
+    "仅核对第 53 条第 2 款/项对应规范。"
+    [.art53p2r0]
+
+@[legal_model] def nvart53p2r0Mapping : LegalModel.EnumerationMapping nvart53p2r0Model :=
+  nvart53p2r0Model.mapSingleExplicit "公安机关可以采取电子监控、不定期检查等方式对其遵守约束措施的情况进行监督" [.art53p2r0]
+
+@[norm_projection] def nvart53p2r0Projection : LegalModel.EnumerationProjection nvart53p2r0Model :=
+  nvart53p2r0Mapping.statement .permission "公安机关"
+    (decode := nvart53p2r0Mapping.decodeExact "采取电子监控、不定期检查等方式对遵守约束措施的情况进行监督" "公安机关可以采取电子监控、不定期检查等方式对其遵守约束措施的情况进行监督")
+    (prerequisites := ["恐怖活动嫌疑人员被采取约束措施"])
+
+@[legal_model] def nvart53p3r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 53 "3" "采取前两款规定的约束措施的期限不得超过三个月。对不需要继续采取约束措施的，应当及时解除。").literalModel
+    "第 53 条第 3 款/项规范（记录 0）。"
+    "仅核对第 53 条第 3 款/项对应规范。"
+    [.art53p3r0]
+
+@[legal_model] def nvart53p3r0Mapping : LegalModel.EnumerationMapping nvart53p3r0Model :=
+  nvart53p3r0Model.mapSingleExplicit "采取前两款规定的约束措施的期限不得超过三个月。对不需要继续采取约束措施的，应当及时解除" [.art53p3r0]
+
+@[norm_projection] def nvart53p3r0Projection : LegalModel.EnumerationProjection nvart53p3r0Model :=
+  nvart53p3r0Mapping.statement .procedure "公安机关"
+    (decode := nvart53p3r0Mapping.decodeExact "约束措施的期限不得超过三个月；对不需要继续采取约束措施的，应当及时解除" "采取前两款规定的约束措施的期限不得超过三个月。对不需要继续采取约束措施的，应当及时解除")
+    (prerequisites := ["采取约束措施"])
+    (proceduralTiming := some "三个月")
+    (quantityConstraint := some "三个月")
+
+-- 第 54 条
+@[legal_model] def nvart54p1r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 54 "1" "公安机关经调查，发现犯罪事实或者犯罪嫌疑人的，应当依照刑事诉讼法的规定立案侦查。").literalModel
+    "第 54 条第 1 款/项规范（记录 0）。"
+    "仅核对第 54 条第 1 款/项对应规范。"
+    [.art54p1r0]
+
+@[legal_model] def nvart54p1r0Mapping : LegalModel.EnumerationMapping nvart54p1r0Model :=
+  nvart54p1r0Model.mapSingleExplicit "公安机关经调查，发现犯罪事实或者犯罪嫌疑人的，应当依照刑事诉讼法的规定立案侦查" [.art54p1r0]
+
+@[norm_projection] def nvart54p1r0Projection : LegalModel.EnumerationProjection nvart54p1r0Model :=
+  nvart54p1r0Mapping.statement .duty "公安机关"
+    (decode := nvart54p1r0Mapping.decodeExact "依照刑事诉讼法的规定立案侦查" "公安机关经调查，发现犯罪事实或者犯罪嫌疑人的，应当依照刑事诉讼法的规定立案侦查")
+    (prerequisites := ["经调查发现犯罪事实或者犯罪嫌疑人"])
+
+@[legal_model] def nvart54p1r1Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 54 "1" "本章规定的有关期限届满，公安机关未立案侦查的，应当解除有关措施。").literalModel
+    "第 54 条第 1 款/项规范（记录 1）。"
+    "仅核对第 54 条第 1 款/项对应规范。"
+    [.art54p1r1]
+
+@[legal_model] def nvart54p1r1Mapping : LegalModel.EnumerationMapping nvart54p1r1Model :=
+  nvart54p1r1Model.mapSingleExplicit "本章规定的有关期限届满，公安机关未立案侦查的，应当解除有关措施" [.art54p1r1]
+
+@[norm_projection] def nvart54p1r1Projection : LegalModel.EnumerationProjection nvart54p1r1Model :=
+  nvart54p1r1Mapping.statement .duty "公安机关"
+    (decode := nvart54p1r1Mapping.decodeExact "解除有关措施" "本章规定的有关期限届满，公安机关未立案侦查的，应当解除有关措施")
+    (prerequisites := ["本章规定的有关期限届满", "公安机关未立案侦查"])
+    (proceduralTiming := some "期限届满")
+
+-- 第 61 条
+@[legal_model] def nvart61p1r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "恐怖事件发生后，负责应对处置的反恐怖主义工作领导机构可以决定由有关部门和单位采取下列一项或者多项应对处置措施：").literalModel
+    "第 61 条第 1 款/项规范（记录 0）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r0]
+
+@[legal_model] def nvart61p1r0Mapping : LegalModel.EnumerationMapping nvart61p1r0Model :=
+  nvart61p1r0Model.mapSingleExplicit "恐怖事件发生后，负责应对处置的反恐怖主义工作领导机构可以决定由有关部门和单位采取下列一项或者多项应对处置措施" [.art61p1r0]
+
+@[norm_projection] def nvart61p1r0Projection : LegalModel.EnumerationProjection nvart61p1r0Model :=
+  nvart61p1r0Mapping.statement .authority "负责应对处置的反恐怖主义工作领导机构"
+    (decode := nvart61p1r0Mapping.decodeExact "决定由有关部门和单位采取一项或者多项应对处置措施" "恐怖事件发生后，负责应对处置的反恐怖主义工作领导机构可以决定由有关部门和单位采取下列一项或者多项应对处置措施")
+    (prerequisites := ["恐怖事件发生后"])
+
+@[legal_model] def nvart61p1r1Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "组织营救和救治受害人员，疏散、撤离并妥善安置受到威胁的人员以及采取其他救助措施；").literalModel
+    "第 61 条第 1 款/项规范（记录 1）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r1]
+
+@[legal_model] def nvart61p1r1Mapping : LegalModel.EnumerationMapping nvart61p1r1Model :=
+  nvart61p1r1Model.mapSingleExplicit "组织营救和救治受害人员，疏散、撤离并妥善安置受到威胁的人员以及采取其他救助措施" [.art61p1r1]
+
+@[norm_projection] def nvart61p1r1Projection : LegalModel.EnumerationProjection nvart61p1r1Model :=
+  nvart61p1r1Mapping.statement .duty "有关部门和单位"
+    (prerequisites := ["反恐怖主义工作领导机构决定采取应对处置措施"])
+
+@[legal_model] def nvart61p1r2Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "封锁现场和周边道路，查验现场人员的身份证件，在有关场所附近设置临时警戒线；").literalModel
+    "第 61 条第 1 款/项规范（记录 2）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r2]
+
+@[legal_model] def nvart61p1r2Mapping : LegalModel.EnumerationMapping nvart61p1r2Model :=
+  nvart61p1r2Model.mapSingleExplicit "封锁现场和周边道路，查验现场人员的身份证件，在有关场所附近设置临时警戒线" [.art61p1r2]
+
+@[norm_projection] def nvart61p1r2Projection : LegalModel.EnumerationProjection nvart61p1r2Model :=
+  nvart61p1r2Mapping.statement .duty "有关部门和单位"
+    (prerequisites := ["反恐怖主义工作领导机构决定采取应对处置措施"])
+
+@[legal_model] def nvart61p1r3Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "在特定区域内实施空域、海（水）域管制，对特定区域内的交通运输工具进行检查；").literalModel
+    "第 61 条第 1 款/项规范（记录 3）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r3]
+
+@[legal_model] def nvart61p1r3Mapping : LegalModel.EnumerationMapping nvart61p1r3Model :=
+  nvart61p1r3Model.mapSingleExplicit "在特定区域内实施空域、海（水）域管制，对特定区域内的交通运输工具进行检查" [.art61p1r3]
+
+@[norm_projection] def nvart61p1r3Projection : LegalModel.EnumerationProjection nvart61p1r3Model :=
+  nvart61p1r3Mapping.statement .duty "有关部门和单位"
+    (prerequisites := ["反恐怖主义工作领导机构决定采取应对处置措施"])
+
+@[legal_model] def nvart61p1r4Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "在特定区域内实施互联网、无线电、通讯管制；").literalModel
+    "第 61 条第 1 款/项规范（记录 4）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r4]
+
+@[legal_model] def nvart61p1r4Mapping : LegalModel.EnumerationMapping nvart61p1r4Model :=
+  nvart61p1r4Model.mapSingleExplicit "在特定区域内实施互联网、无线电、通讯管制" [.art61p1r4]
+
+@[norm_projection] def nvart61p1r4Projection : LegalModel.EnumerationProjection nvart61p1r4Model :=
+  nvart61p1r4Mapping.statement .duty "有关部门和单位"
+    (prerequisites := ["反恐怖主义工作领导机构决定采取应对处置措施"])
+
+@[legal_model] def nvart61p1r5Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "在特定区域内或者针对特定人员实施出境入境管制；").literalModel
+    "第 61 条第 1 款/项规范（记录 5）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r5]
+
+@[legal_model] def nvart61p1r5Mapping : LegalModel.EnumerationMapping nvart61p1r5Model :=
+  nvart61p1r5Model.mapSingleExplicit "在特定区域内或者针对特定人员实施出境入境管制" [.art61p1r5]
+
+@[norm_projection] def nvart61p1r5Projection : LegalModel.EnumerationProjection nvart61p1r5Model :=
+  nvart61p1r5Mapping.statement .duty "有关部门和单位"
+    (prerequisites := ["反恐怖主义工作领导机构决定采取应对处置措施"])
+
+@[legal_model] def nvart61p1r6Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "禁止或者限制使用有关设备、设施，关闭或者限制使用有关场所，中止人员密集的活动或者可能导致危害扩大的生产经营活动；").literalModel
+    "第 61 条第 1 款/项规范（记录 6）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r6]
+
+@[legal_model] def nvart61p1r6Mapping : LegalModel.EnumerationMapping nvart61p1r6Model :=
+  nvart61p1r6Model.mapSingleExplicit "禁止或者限制使用有关设备、设施，关闭或者限制使用有关场所，中止人员密集的活动或者可能导致危害扩大的生产经营活动" [.art61p1r6]
+
+@[norm_projection] def nvart61p1r6Projection : LegalModel.EnumerationProjection nvart61p1r6Model :=
+  nvart61p1r6Mapping.statement .duty "有关部门和单位"
+    (prerequisites := ["反恐怖主义工作领导机构决定采取应对处置措施"])
+
+@[legal_model] def nvart61p1r7Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "抢修被损坏的交通、电信、互联网、广播电视、供水、排水、供电、供气、供热等公共设施；").literalModel
+    "第 61 条第 1 款/项规范（记录 7）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r7]
+
+@[legal_model] def nvart61p1r7Mapping : LegalModel.EnumerationMapping nvart61p1r7Model :=
+  nvart61p1r7Model.mapSingleExplicit "抢修被损坏的交通、电信、互联网、广播电视、供水、排水、供电、供气、供热等公共设施" [.art61p1r7]
+
+@[norm_projection] def nvart61p1r7Projection : LegalModel.EnumerationProjection nvart61p1r7Model :=
+  nvart61p1r7Mapping.statement .duty "有关部门和单位"
+    (prerequisites := ["反恐怖主义工作领导机构决定采取应对处置措施"])
+
+@[legal_model] def nvart61p1r8Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "组织志愿人员参加反恐怖主义救援工作，要求具有特定专长的人员提供服务；").literalModel
+    "第 61 条第 1 款/项规范（记录 8）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r8]
+
+@[legal_model] def nvart61p1r8Mapping : LegalModel.EnumerationMapping nvart61p1r8Model :=
+  nvart61p1r8Model.mapSingleExplicit "组织志愿人员参加反恐怖主义救援工作，要求具有特定专长的人员提供服务" [.art61p1r8]
+
+@[norm_projection] def nvart61p1r8Projection : LegalModel.EnumerationProjection nvart61p1r8Model :=
+  nvart61p1r8Mapping.statement .duty "有关部门和单位"
+    (prerequisites := ["反恐怖主义工作领导机构决定采取应对处置措施"])
+
+@[legal_model] def nvart61p1r9Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "1" "其他必要的应对处置措施。").literalModel
+    "第 61 条第 1 款/项规范（记录 9）。"
+    "仅核对第 61 条第 1 款/项对应规范。"
+    [.art61p1r9]
+
+@[legal_model] def nvart61p1r9Mapping : LegalModel.EnumerationMapping nvart61p1r9Model :=
+  nvart61p1r9Model.mapSingleExplicit "其他必要的应对处置措施" [.art61p1r9]
+
+@[norm_projection] def nvart61p1r9Projection : LegalModel.EnumerationProjection nvart61p1r9Model :=
+  nvart61p1r9Mapping.statement .other "有关部门和单位"
+    (decode := nvart61p1r9Mapping.decodeExact "采取其他必要的应对处置措施" "其他必要的应对处置措施")
+    (prerequisites := ["反恐怖主义工作领导机构决定采取应对处置措施"])
+
+@[legal_model] def nvart61p2r0Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "2" "采取前款第三项至第五项规定的应对处置措施，由省级以上反恐怖主义工作领导机构决定或者批准；").literalModel
+    "第 61 条第 2 款/项规范（记录 0）。"
+    "仅核对第 61 条第 2 款/项对应规范。"
+    [.art61p2r0]
+
+@[legal_model] def nvart61p2r0Mapping : LegalModel.EnumerationMapping nvart61p2r0Model :=
+  nvart61p2r0Model.mapSingleExplicit "采取前款第三项至第五项规定的应对处置措施，由省级以上反恐怖主义工作领导机构决定或者批准" [.art61p2r0]
+
+@[norm_projection] def nvart61p2r0Projection : LegalModel.EnumerationProjection nvart61p2r0Model :=
+  nvart61p2r0Mapping.statement .procedure "省级以上反恐怖主义工作领导机构"
+    (decode := nvart61p2r0Mapping.decodeExact "决定或者批准采取前款第三项至第五项规定的应对处置措施" "采取前款第三项至第五项规定的应对处置措施，由省级以上反恐怖主义工作领导机构决定或者批准")
+    (prerequisites := ["采取前款第三项至第五项规定的应对处置措施"])
+
+@[legal_model] def nvart61p2r1Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "2" "采取前款第六项规定的应对处置措施，由设区的市级以上反恐怖主义工作领导机构决定。").literalModel
+    "第 61 条第 2 款/项规范（记录 1）。"
+    "仅核对第 61 条第 2 款/项对应规范。"
+    [.art61p2r1]
+
+@[legal_model] def nvart61p2r1Mapping : LegalModel.EnumerationMapping nvart61p2r1Model :=
+  nvart61p2r1Model.mapSingleExplicit "采取前款第六项规定的应对处置措施，由设区的市级以上反恐怖主义工作领导机构决定" [.art61p2r1]
+
+@[norm_projection] def nvart61p2r1Projection : LegalModel.EnumerationProjection nvart61p2r1Model :=
+  nvart61p2r1Mapping.statement .procedure "设区的市级以上反恐怖主义工作领导机构"
+    (decode := nvart61p2r1Mapping.decodeExact "决定采取前款第六项规定的应对处置措施" "采取前款第六项规定的应对处置措施，由设区的市级以上反恐怖主义工作领导机构决定")
+    (prerequisites := ["采取前款第六项规定的应对处置措施"])
+
+@[legal_model] def nvart61p2r2Model : LegalModel (List CounterterrorismMeasuresNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_060", "2018-04-27"⟩ 61 "2" "应对处置措施应当明确适用的时间和空间范围，并向社会公布。").literalModel
+    "第 61 条第 2 款/项规范（记录 2）。"
+    "仅核对第 61 条第 2 款/项对应规范。"
+    [.art61p2r2]
+
+@[legal_model] def nvart61p2r2Mapping : LegalModel.EnumerationMapping nvart61p2r2Model :=
+  nvart61p2r2Model.mapSingleExplicit "应对处置措施应当明确适用的时间和空间范围，并向社会公布" [.art61p2r2]
+
+@[norm_projection] def nvart61p2r2Projection : LegalModel.EnumerationProjection nvart61p2r2Model :=
+  nvart61p2r2Mapping.statement .duty "反恐怖主义工作领导机构"
+    (decode := nvart61p2r2Mapping.decodeExact "明确应对处置措施适用的时间和空间范围，并向社会公布" "应对处置措施应当明确适用的时间和空间范围，并向社会公布")
+    (prerequisites := ["采取应对处置措施"])
 
 end CnLaw.Semantics.Counterterrorism.Measures

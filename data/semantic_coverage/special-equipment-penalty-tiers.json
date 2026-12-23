@@ -1,0 +1,512 @@
+[
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_confiscation_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_restoration_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_confiscation_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_confiscation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_restoration_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_restoration_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article74_review_counterexamples"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article75_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article75_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article75_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "75",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article75_fine_bounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article76_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article76_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article76_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "76",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article76_fine_bounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article77_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article77_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article77_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "77",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article77_fine_bounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article78_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article78_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article78_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "78",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article78_fine_bounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article79_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article79_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article79_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article79_additional_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article79_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article79_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "79",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article79_review_counterexamples"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph2_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph2_fine_bounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph3_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph3_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph3_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph3_additional_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph3_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph3_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article81Paragraph3_review_counterexamples"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "85",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article85Paragraph2_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "85",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article85Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "85",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article85Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "85",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article85Paragraph2_fine_bounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article88Paragraph1_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article88Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article88Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article88Paragraph1_fine_bounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article88Paragraph2_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article88Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article88Paragraph2_established_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article88Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article88Paragraph2_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article93Paragraph2_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article93Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article93Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article93Paragraph2_additional_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article93Paragraph2_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article93Paragraph2_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "93",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article93Paragraph2_review_counterexamples"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph1_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph1_fine_bounds"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph2_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph2_additional_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph2_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph2_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article95Paragraph2_review_counterexamples"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "96",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article96_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "96",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article96_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "96",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article96_established_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "96",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article96_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "96",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article96_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "97",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article97Paragraph2_established"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "97",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article97Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "97",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article97Paragraph2_established_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "97",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article97Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "97",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.SpecialEquipment.PenaltyTiers.article97Paragraph2_undetermined_iff"
+  }
+]

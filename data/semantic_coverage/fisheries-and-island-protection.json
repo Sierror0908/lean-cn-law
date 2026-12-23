@@ -1,0 +1,776 @@
+[
+  {
+    "law_id": "cn_07_004",
+    "article": "1",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art2_scope_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art3_policy_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art4_primary_sector_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art5_planning_duty_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art6_competence_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art7_cross_region_deadlock_has_superior_fallback"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art8_scitech_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art9_transition_support_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art10_safety_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art11_association_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art12_coop_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art13_foreign_entry_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art14_award_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art15_aquaculture_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art16_prohibited_zone_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art17_priority_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art18_dispute_standstill_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art19_compensation_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art20_base_protection_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art21_germplasm_farm_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art22_seedling_exemption_and_license_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art23_quarantine_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art24_gmo_and_quarantine_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art25_guidance_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art26_banned_input_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art27_tailwater_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art28_two_year_calendar_leap_boundaries"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art29_alien_breeding_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art30_cross_provincial_deadlock_and_art7_contrast"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art30_deduction_exact"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art30_other_inland_water_authority_gap_and_divergence"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art37_three_no_conjunctive_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art38_port_consultation_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art39_distant_water_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art40_plan_eia_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art41_reserve_ban_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art42_first_time_import_requires_biosafety"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art43_fee_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art45_juvenile_ratio_omitted_from_p3_delegation"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art46_lawful_capture_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art47_three_simultaneities_and_reserve_report_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art48_dispatch_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art49_reclamation_ban_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art50_underwater_works_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art51_release_ban_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art52_accidental_catch_duty_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art53_coercive_measures_require_suspicion"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art54_coast_guard_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art55_two_officer_threshold_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art56_berth_obligation_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art57_exit_entry_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art58_port_state_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art59_iuu_vessel_always_barred"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art60_credit_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art61_conflict_ban_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "62",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art62_collision_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art63_joint_enforcement_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art64_report_handling_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art65_leap_year_and_fine_boundary"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "66",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art66_zero_value_collapse_and_p2_bounds"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "67",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art67_fine_tier_boundaries"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "68",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art68_cure_asymmetry_and_zero_value_collapse"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "69",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art69_bounds_and_six_calendar_months"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art70_fine_band_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art71_foreign_waters_tiers_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art72_three_no_strict_conjunction_and_p2_bounds"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "73",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art73_scienter_asymmetry_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "74",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art74_offense_and_fine_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "75",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art75_shared_endpoint_and_bounds"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "77",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art77_zero_and_tier_endpoints"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art79_dual_fine_and_escalation_endpoints"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art80_redirect_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art81_bounds_and_substitute_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "82",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesLiability.art82_foreign_vessel_asymmetry_and_eez_bond"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "83",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art83_coast_guard_cannot_directly_revoke_license"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "83",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art83_on_the_spot_cap_and_uncapped_at_sea_item2"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "83",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art83_spoliation_presumption_rebuttable"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "85",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art85_discipline_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "86",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesSupervisionAndEnforcement.art86_three_tracks_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "87",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art87_open_water_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "88",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art88_recreational_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "89",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art89_facility_aquaculture_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "90",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture",
+    "theorem": "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art90_effective_day_boundary"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "1",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art2_direct_scope_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art3_gov_duty_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art4_ownership_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art5_uninhabited_exclusive_to_marine"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art6_naming_requires_joint_determination"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art6_sign_ban_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art6_name_sign_chapter5_gap"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art7_report_right_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art8_procedure_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art11_county_plan_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art11_special_plan_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art12_art13_plan_approval_and_amendment_gap"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art12_art13_readings_disagree"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art14_statistics_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art15_monitoring_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art17_support_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art18_research_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art19_species_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art20_pilot_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art21_fund_use_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art22_protection_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art23_compliance_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art32_building_control_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art33_solid_waste_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art34_ban_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art36_listed_protected"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art38_inhabited_defense_zone_topography_gap"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art38_uninhabited_nonsevere_topography_gap"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art39_approver_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art40_supervision_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art41_division_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art42_art54_obstruction_gap_and_divergence"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art43_referral_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art44_default_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art46_coral_mangrove_and_repeal_boundary"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art49_pollution_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art51_baseline_marker_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art52_military_public_facility_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art54_fine_boundary_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art55_criminal_and_civil_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art56_low_tide_elevation_analogy_iff"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art57_artificial_feature_excluded"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art57_island_and_lowTide_mutually_exclusive"
+  },
+  {
+    "law_id": "cn_07_016",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning",
+    "theorem": "CnLaw.Semantics.Ecology.IslandProtection.IslandDefinitionsAndPlanning.art58_effective_day_boundary"
+  }
+]

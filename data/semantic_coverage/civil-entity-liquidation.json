@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art68_registered_termination_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art68_registered_termination_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art69_dissolution_ground_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art69_dissolution_ground_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art70_liquidation_group_duty_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art70_liquidation_group_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art70_default_liquidator_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art70_default_liquidator_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art70_liquidator_liability_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art70_liquidator_liability_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art70_seek_judicial_appointment_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art70_seek_judicial_appointment_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art71_company_law_reference_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art71_company_law_reference_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art72_unrelated_activity_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art72_unrelated_activity_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art72_residual_default_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art72_residual_default_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art72_completion_route_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art72_completion_route_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art73_bankruptcy_end_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.LegalPersonLiquidation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.LegalPersonLiquidation.art73_bankruptcy_end_negated_iff"
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art87_nonprofit_status_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art87_nonprofit_status_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "88",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art88_public_institution_status_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "88",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art88_public_institution_status_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "89",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art89_council_decision_body_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "89",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art89_council_decision_body_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art90_association_status_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art90_association_status_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "91",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art91_association_organs_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "91",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art91_association_organs_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art92_endowed_status_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art92_endowed_status_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art92_religious_venue_application_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art92_religious_venue_application_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "93",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art93_endowed_organs_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "93",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art93_endowed_organs_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art94_donor_reply_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art94_donor_reply_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art94_challenge_decision_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art94_challenge_decision_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art94_good_faith_relation_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art94_good_faith_relation_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art95_residual_ban_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art95_residual_ban_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art95_residual_transfer_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.NonprofitLegalPersons",
+    "theorem": "CnLaw.Semantics.CivilCommercial.NonprofitLegalPersons.art95_residual_transfer_negated_iff"
+  }
+]

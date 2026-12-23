@@ -136,6 +136,12 @@ def corpusDigest? : String → Option String
   | "litigation_fee_measures" => some "ebde3f1ac55aa3ae3e9d18f4a24b1c56889fea4dd3872cf25dc500c93dcc5e13"
   | "sme_payment_regulation" => some "b8caaa77c49423bc2de6bfa4e2972173f3532d12e465f87ce4da6059cde02b90"
   | "network_data_security_regulation" => some "6ad4c1309f8b533e5c3d26162293d71ca84bdcecabd22080360afcb3bf43b300"
+  | "private_fund_regulation" => some "d6f4a1c970446c1a4364839aa17fec33976fb4b56e34c88e782a4d7dbb558309"
+  | "public_fund_operation_measures" => some "2f3d6f300a80f24ece269ebc1052777eb321359a95333f97813fb90d901a4bed"
+  | "cac_cross_border_flows_2024" => some "abc89b1b431b0763a362c263bebe9204f7cb54ba8a54bbc50552389b07d55770"
+  | "investor_suitability_measures" => some "b42796b1360ae69d4370339082ce57a89bede07e2a1f3789092b23513632dfd5"
+  | "private_fund_interim_measures" => some "0044e395980c6d1e7cc4b3dd756f6d57eef8b28f882040c612d4872a5a726cb8"
+  | "securities_futures_investment_consulting" => some "63dd0d4fcdcea885202228b15a2a2dde72b21902d4f5a134ebf30eb6a37ceee6"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | id => (ValidityEvents.nationalVersions.find? (fun v => v.corpusId == id)).map (·.sha256)

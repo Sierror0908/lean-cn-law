@@ -1,0 +1,35 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_042",
+    "title_zh": "中华人民共和国国歌法",
+    "edition": "2017-09-01",
+    "effective": "2017-10-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/国歌法",
+    "body_sha256": "81ef42575c9996b9c8258e5fa7107a82c7db54d45041603477f58392ce62c8d5",
+    "statute_sha256": "81ef42575c9996b9c8258e5fa7107a82c7db54d45041603477f58392ce62c8d5",
+    "sha256": "dc164bad6e1aa6e55755c0fbb231330452f38a7987d0247d0c98769d3ea5180f",
+    "files_sha256": {
+      "第001条.md": "035f80d180e712c6ffe058188f70171252e0dd5d1356cb580a8c81ac59e6a17e",
+      "第002条.md": "7bb00809f4cca02b4800f0269a0c7ac18a2f6399228021a194f169696ddc1a42",
+      "第003条.md": "80b43ce29905aa7f2fc39f749cf33c5fd54904b2757ad64658bac5e0e05bb280",
+      "第004条.md": "f10daf1b6676ac9dfc81127a2e93d51106a8e616ec9531f0e541f4238ba681dc",
+      "第005条.md": "1c97f7c3dc72693f8cc76fb45669ea55001fc7b6a40ff2b3cc1d3fba41a6e61d",
+      "第006条.md": "018b2fad1430bff663166a0d30b86a60d1a039145e446e2adad89c10203f4e84",
+      "第007条.md": "af6cecb93f94a9228c4b867b568122c139769c0446bb91b5572830f2307b641f",
+      "第008条.md": "aaba0434f8745326ff721afef5596a7ffed5d211b0efaacee9262db0aceaeead",
+      "第009条.md": "0c328f5b76aeab57349dbebaa780e01c4419302262618d526dbc535d1779bd89",
+      "第010条.md": "b3802e5db895c1be02496019c1560fb00c25333c426ba1f35fcaa6edd98c99ac",
+      "第011条.md": "7bd52bb659e1574e7ea4b685048f54511c42eb23b1087334e1ff7c3a2c3b8cbc",
+      "第012条.md": "1f97236c49faf15a53a586d4dbf3be159da1f998fe8da90d91faa8172d67ad20",
+      "第013条.md": "fe0eb7fb375d45b77962a616c984dbd6a8bd6f9e3de48e50adc44384a84d5e6d",
+      "第014条.md": "4e85fff9d6a47b1be2998881b7706e636bfd9fdc2d649ef151929bcef3107635",
+      "第015条.md": "d3ce3571738523f7da45a35d4886746dab07bd7011b45a1a6ce9b916ab55f4d7",
+      "第016条.md": "24aaf348c7f3cc9de168ee80b0aa0d6b03fb7259c9d463d95cfabd50e98fc9b2",
+      "附件1.md": "0d85f69512cecf54d6c1f89ecb0d49a5fd946eb6ea6a471edb5f30209f810c51"
+    }
+  }
+]

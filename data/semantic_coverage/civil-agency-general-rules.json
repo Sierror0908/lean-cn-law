@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "161",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyGeneralRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyGeneralRules.art161_agency_permitted_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "161",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyGeneralRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyGeneralRules.art161_personal_required_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "162",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyGeneralRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyGeneralRules.art162_effect_attribution_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyGeneralRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyGeneralRules.art163_agency_kinds_exact"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyGeneralRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyGeneralRules.art163_authority_basis_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "164",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyGeneralRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyGeneralRules.art164_breach_liability_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "164",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyGeneralRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyGeneralRules.art164_joint_liability_iff"
+  }
+]

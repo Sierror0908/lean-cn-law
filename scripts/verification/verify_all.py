@@ -2,6 +2,7 @@
 """Run the full local verification suite or one stage of CI."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import subprocess
@@ -12,10 +13,15 @@ ROOT = Path(__file__).resolve().parents[2]
 STAGES = {
     "topic": (
         ("sync_registry.py", "--check-topic"),
+        ("build_skeleton.py", "--check-topic"),
+        ("defect_findings.py", "--check"),
         ("build_defect_ledger.py", "--check-topic"),
+        ("verification/repo_layout.py", "--check"),
+        ("generated_hotspots.py", "--check-topic"),
+        ("article_dedup_index.py", "--check-topic"),
     ),
     "regenerate": (
-        ("build_skeleton.py",),
+        ("build_skeleton.py", "--exclude-global"),
         ("build_site.py", "--exclude-phase3"),
     ),
     "checks": (
@@ -28,9 +34,10 @@ STAGES = {
     "core": (("verify.py",),),
     "core-proofs": (("verify.py", "--external-regressions"),),
     "national": (("verify_national.py",),),
+    "norm-verify": (("verify_norm_verify_audit.py",),),
 }
 # Locally, the topic site check and verify.py check generated files on disk.
-LOCAL_STAGES = ("topic", "checks", "departments", "core", "national")
+LOCAL_STAGES = ("topic", "checks", "departments", "core", "national", "norm-verify")
 
 
 def resolve_commit(ref: str) -> str:
@@ -47,7 +54,11 @@ def main(argv: list[str] | None = None) -> int:
     baseline.add_argument("--base", help="compare against this local Git commit or ref")
     baseline.add_argument("--no-base", action="store_true", help="check main without a comparison base")
     baseline.add_argument("--ci", action="store_true", help="use the GitHub Actions checkout and event")
+    parser.add_argument("--allow-hotspots", action="store_true",
+                        help="allow generated files during local preflight, retaining manifest isolation")
     args = parser.parse_args(argv)
+    if args.allow_hotspots and not args.base:
+        parser.error("--allow-hotspots requires local --base and cannot be used with --ci")
 
     stages = (args.stage,) if args.stage else LOCAL_STAGES
     commands = [command for stage in stages for command in STAGES[stage]]
@@ -73,14 +84,34 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, subprocess.CalledProcessError):
             parser.error("cannot resolve the comparison base or the PR merge parents")
 
-    for script, *options in commands:
-        if base and "--check-topic" in options:
+    def execute(spec):
+        script, *options = spec
+        if script == "verification/repo_layout.py":
+            # Omitting --base means HEAD^1 for layout (including push CI).
+            # Only an explicit local --no-base disables the parent comparison.
+            if base or args.no_base:
+                options.extend(("--base", base or ""))
+        elif base and "--check-topic" in options:
             options.extend(("--base", base))
+            if args.ci and script == "generated_hotspots.py":
+                options.append("--ci")
+            if args.allow_hotspots and script == "generated_hotspots.py":
+                options.append("--allow-hotspots")
         command = [sys.executable, f"scripts/{script}", *options]
         print("+", *command, flush=True)
         status = subprocess.run(command, cwd=ROOT).returncode
+        return status if status >= 0 else 128 - status
+
+    # These two stages only read the checkout and generate in private
+    # directories. Preserve the barriers around regeneration and builds.
+    if args.ci and args.stage in ("topic", "checks"):
+        with ThreadPoolExecutor(max_workers=len(commands)) as pool:
+            statuses = list(pool.map(execute, commands))
+        return next((code for code in statuses if code), 0)
+    for spec in commands:
+        status = execute(spec)
         if status:
-            return status if status > 0 else 128 - status
+            return status
     return 0
 
 

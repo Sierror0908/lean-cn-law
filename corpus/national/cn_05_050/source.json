@@ -1,0 +1,29 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_050",
+    "title_zh": "中华人民共和国烟叶税法",
+    "edition": "2017-12-27",
+    "effective": "2018-07-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/烟叶税法",
+    "body_sha256": "ee02133fd0d73eb3cb6e434214c499c94c9a770f91d35aa38520c5f2af613baa",
+    "statute_sha256": "ee02133fd0d73eb3cb6e434214c499c94c9a770f91d35aa38520c5f2af613baa",
+    "sha256": "33695d36d0b5f6a1afc5f5bd70209b2c7415d78118088a0f0c712e371bc52959",
+    "files_sha256": {
+      "README.md": "c0d18610d6fec84b83f3250314885643f8beaa8604de62b8829a56d1e2e2654e",
+      "第001条.md": "437e702a6138c358ef01bc0ae8a6791f90a90da0d791c850c4fe3b2360604f91",
+      "第002条.md": "5dae94cc526831b14b5f401804d3e7c302de32fadb26107c02a876a383da19f4",
+      "第003条.md": "8d555a2ff40a9d1ab5cdb8311d6c341e17eb16b0231b597b165f1dae19aa329c",
+      "第004条.md": "e9fe001af002d2f869ca9fae9656e917e0d36705358fdcf46f7da02d6c81c70d",
+      "第005条.md": "1481c65c451e0681d68b73bc229734234ae5b7596119f83de6d96520db0777be",
+      "第006条.md": "66baa7b2bda6abedbd03d75e6f9a32080772a5425b3f164f408f5d3725111957",
+      "第007条.md": "d9024473d08053be1c741be7d5e484eef45124003b0a00ac7ca7230a685f0516",
+      "第008条.md": "82600096be3b8105240b9d0330007014458e7b57e91f747790c444c3fc3ea304",
+      "第009条.md": "56204d86cbb36619b179128b3214aee0207ab5b0e3ba8a08e1b231e637c048fb",
+      "第010条.md": "1580de6c9a9be443bdb3381a967ac6cd8c54164ce1daf33d7de1b1c519ed0870"
+    }
+  }
+]

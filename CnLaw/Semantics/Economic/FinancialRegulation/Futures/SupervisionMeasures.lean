@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.Interpretation
 import CnLaw.Semantics.Shared.ActionVocabulary
@@ -36,7 +37,7 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.Shared.ActionVocabulary
 /-! ## 第 68 条：禁止违规为股东、实际控制人及其关联人融资担保 -/
 
 @[legal_source] def art68 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 68, "1"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 68, "1"⟩
   quotation := "期货经营机构不得违反规定为其股东、实际控制人或者股东、实际控制人的关联人提供融资或者担保，不得违反规定对外担保。"
 
 /-- 两个禁止分支并列；任一分支的违规事实成立即构成本条禁止的行为。
@@ -59,15 +60,15 @@ theorem art68Violation_iff (f g : FactStatus) :
 /-! ## 第 69 条：从业人员条件、私下受托禁止与机构责任 -/
 
 @[legal_source] def art69p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 69, "1"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 69, "1"⟩
   quotation := "期货经营机构从事期货业务的人员应当正直诚实、品行良好，具备从事期货业务所需的专业能力。"
 
 @[legal_source] def art69p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 69, "2"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 69, "2"⟩
   quotation := "期货经营机构从事期货业务的人员不得私下接受客户委托从事期货交易。"
 
 @[legal_source] def art69p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 69, "3"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 69, "3"⟩
   quotation := "期货经营机构从事期货业务的人员在从事期货业务活动中，执行所属的期货经营机构的指令或者利用职务违反期货交易规则的，由所属的期货经营机构承担全部责任。"
 
 /-- 三款共享同一人员范围：第一款的三项条件与第二款的禁止私下受托合取，
@@ -136,7 +137,7 @@ theorem art69Examples :
    .complianceManagement, .riskIndicators, .relatedPartyTransactions]
 
 @[legal_source] def art70 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 70, "1"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 70, "1"⟩
   quotation := "国务院期货监督管理机构应当制定期货经营机构持续性经营规则，对期货经营机构及其分支机构的经营条件、风险管理、内部控制、保证金存管、合规管理、风险监管指标、关联交易等方面作出规定。期货经营机构应当符合持续性经营规则。"
 
 /-- 监管规则至少覆盖七项明列事项；covered 返回逐项是否已作规定。
@@ -187,11 +188,11 @@ theorem ruleCoverage_missing :
 /-! ## 第 71 条：信息资料报送与真实准确完整 -/
 
 @[legal_source] def art71p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 71, "1"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 71, "1"⟩
   quotation := "期货经营机构应当按照规定向国务院期货监督管理机构报送业务、财务等经营管理信息和资料。国务院期货监督管理机构有权要求期货经营机构及其主要股东、实际控制人、其他关联人在指定的期限内提供有关信息、资料。"
 
 @[legal_source] def art71p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 71, "2"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 71, "2"⟩
   quotation := "期货经营机构及其主要股东、实际控制人或者其他关联人向国务院期货监督管理机构报送或者提供的信息、资料，应当真实、准确、完整。"
 
 /-- required 指按规定应报送，submitted 指已报送；requested 指监管机构已要求，
@@ -242,11 +243,11 @@ theorem art71Examples :
 /-! ## 第 72 条：重大事件五日书面报告与控股股东、实际控制人配合 -/
 
 @[legal_source] def art72p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 72, "1"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 72, "1"⟩
   quotation := "期货经营机构涉及重大诉讼、仲裁，股权被冻结或者用于担保，以及发生其他重大事件时，应当自该事件发生之日起五日内向国务院期货监督管理机构提交书面报告。"
 
 @[legal_source] def art72p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 72, "2"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 72, "2"⟩
   quotation := "期货经营机构的控股股东或者实际控制人应当配合期货经营机构履行前款规定的义务。"
 
 /-- dayOffset 为事件发生日之后的第几个自然日，0 表示事件发生当日；本模型将
@@ -307,15 +308,15 @@ theorem art72Report_independent_of_cooperation (e r c : FactStatus) (d : Nat) :
 /-! ## 第 73 条：持续性监管措施、整改解除与许可撤销 -/
 
 @[legal_source] def art73p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 73, "1"⟩
-  quotation := "期货经营机构不符合持续性经营规则或者出现经营风险的，国务院期货监督管理机构应当责令其限期改正；期货经营机构逾期未改正的，或者其行为严重危及该期货经营机构的稳健运行、损害交易者合法权益的，或者涉嫌严重违法违规正在被国务院期货监督管理机构调查的，国务院期货监督管理机构可以区别情形，对其采取下列措施：（一）限制或者暂停部分业务；（二）停止核准新增业务；（三）限制分配红利，限制向董事、监事、高级管理人员支付报酬、提供福利；（四）限制转让财产或者在财产上设定其他权利；（五）责令更换董事、监事、高级管理人员或者有关业务部门、分支机构的负责人员，或者限制其权利；（六）限制期货经营机构自有资金或者风险准备金的调拨和使用；（七）认定负有责任的董事、监事、高级管理人员为不适当人选；（八）责令负有责任的股东转让股权，限制负有责任的股东行使股东权利。"
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 73, "1"⟩
+  quotation := "期货经营机构不符合持续性经营规则或者出现经营风险的，国务院期货监督管理机构应当责令其限期改正；期货经营机构逾期未改正的，或者其行为严重危及该期货经营机构的稳健运行、损害交易者合法权益的，或者涉嫌严重违法违规正在被国务院期货监督管理机构调查的，国务院期货监督管理机构可以区别情形，对其采取下列措施：\n（一）限制或者暂停部分业务；\n（二）停止核准新增业务；\n（三）限制分配红利，限制向董事、监事、高级管理人员支付报酬、提供福利；\n（四）限制转让财产或者在财产上设定其他权利；\n（五）责令更换董事、监事、高级管理人员或者有关业务部门、分支机构的负责人员，或者限制其权利；\n（六）限制期货经营机构自有资金或者风险准备金的调拨和使用；\n（七）认定负有责任的董事、监事、高级管理人员为不适当人选；\n（八）责令负有责任的股东转让股权，限制负有责任的股东行使股东权利。"
 
 @[legal_source] def art73p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 73, "2"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 73, "2"⟩
   quotation := "对经过整改符合有关法律、行政法规规定以及持续性经营规则要求的期货经营机构，国务院期货监督管理机构应当自验收完毕之日起三日内解除对其采取的有关措施。"
 
 @[legal_source] def art73p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 73, "3"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 73, "3"⟩
   quotation := "对经过整改仍未达到持续性经营规则要求，严重影响正常经营的期货经营机构，国务院期货监督管理机构有权撤销其部分或者全部期货业务许可、关闭其部分或者全部分支机构。"
 
 /-- 第 73 条第 1 款明列的八项监管措施。类型只表示措施种类，不表示可以
@@ -640,12 +641,12 @@ theorem article73Examples :
 /-! ## 第 74 条：停业整顿、托管接管与责任人员措施 -/
 
 @[legal_source] def art74p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 74, "1"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 74, "1"⟩
   quotation := "期货经营机构违法经营或者出现重大风险，严重危害期货市场秩序、损害交易者利益的，国务院期货监督管理机构可以对该期货经营机构采取责令停业整顿、指定其他机构托管或者接管等监督管理措施。"
 
 @[legal_source] def art74p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 74, "2"⟩
-  quotation := "期货经营机构有前款所列情形，经国务院期货监督管理机构批准，可以对该期货经营机构直接负责的董事、监事、高级管理人员和其他直接责任人员采取以下措施：（一）决定并通知出境入境管理机关依法阻止其出境；（二）申请司法机关禁止其转移、转让或者以其他方式处分财产，或者在财产上设定其他权利。"
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 74, "2"⟩
+  quotation := "期货经营机构有前款所列情形，经国务院期货监督管理机构批准，可以对该期货经营机构直接负责的董事、监事、高级管理人员和其他直接责任人员采取以下措施：\n（一）决定并通知出境入境管理机关依法阻止其出境；\n（二）申请司法机关禁止其转移、转让或者以其他方式处分财产，或者在财产上设定其他权利。"
 
 /-- 第 1 款前提：违法经营或者出现重大风险，并且严重危害期货市场秩序、
 损害交易者利益。两个后果按原文并列合取；不把“或者”扩张到后果部分。 -/
@@ -720,11 +721,11 @@ theorem personnelMeasures_require_approval (t p e f : FactStatus) :
 /-! ## 第 75 条：股东虚假出资、抽逃出资的改正、股权转让与权利限制 -/
 
 @[legal_source] def art75p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 75, "1"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 75, "1"⟩
   quotation := "期货经营机构的股东有虚假出资、抽逃出资行为的，国务院期货监督管理机构应当责令其限期改正，并可责令其转让所持期货经营机构的股权。"
 
 @[legal_source] def art75p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 75, "2"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 75, "2"⟩
   quotation := "在股东依照前款规定的要求改正违法行为、转让所持期货经营机构的股权前，国务院期货监督管理机构可以限制其股东权利。"
 
 /-- 虚假出资与抽逃出资并列，任一成立即应责令限期改正。 -/
@@ -796,11 +797,11 @@ theorem shareholderRestriction_window :
 /-! ## 第 76 条：业务许可证注销情形与注销前结清、返还义务 -/
 
 @[legal_source] def art76p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 76, "1"⟩
-  quotation := "期货经营机构有下列情形之一的，国务院期货监督管理机构应当依法办理相关业务许可证注销手续：（一）营业执照被依法吊销；（二）成立后无正当理由超过三个月未开始营业，或者开业后无正当理由停业连续三个月以上；（三）主动提出注销申请；（四）《中华人民共和国行政许可法》和国务院期货监督管理机构规定应当注销行政许可的其他情形。"
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 76, "1"⟩
+  quotation := "期货经营机构有下列情形之一的，国务院期货监督管理机构应当依法办理相关业务许可证注销手续：\n（一）营业执照被依法吊销；\n（二）成立后无正当理由超过三个月未开始营业，或者开业后无正当理由停业连续三个月以上；\n（三）主动提出注销申请；\n（四）《中华人民共和国行政许可法》和国务院期货监督管理机构规定应当注销行政许可的其他情形。"
 
 @[legal_source] def art76p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 76, "2"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 76, "2"⟩
   quotation := "期货经营机构在注销相关业务许可证前，应当结清相关期货业务，并依法返还交易者的保证金和其他资产。"
 
 /-- 成立后无正当理由超过三个月未开始营业；“超过三个月”以下一个月为单位按
@@ -890,7 +891,7 @@ theorem cancellationMonthBoundaries :
 /-! ## 第 77 条：委托期货服务机构审计或评估 -/
 
 @[legal_source] def art77 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 77, "1"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 77, "1"⟩
   quotation := "国务院期货监督管理机构认为必要时，可以委托期货服务机构对期货经营机构的财务状况、内部控制状况、资产价值进行审计或者评估。具体办法由国务院期货监督管理机构会同有关主管部门制定。"
 
 /-- necessary 表示监管机构认为必要；methodSelected 表示已选择审计或者评估；
@@ -928,11 +929,11 @@ theorem mayEntrustAudit_requires_method (n f i a : FactStatus) :
 /-! ## 第 112 条：承诺中止调查、终止调查与恢复调查 -/
 
 @[legal_source] def art112p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 112, "1"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 112, "1"⟩
   quotation := "国务院期货监督管理机构对涉嫌期货违法的单位或者个人进行调查期间，被调查的当事人书面申请，承诺在国务院期货监督管理机构认可的期限内纠正涉嫌违法行为，赔偿有关交易者损失，消除损害或者不良影响的，国务院期货监督管理机构可以决定中止调查。被调查的当事人履行承诺的，国务院期货监督管理机构可以决定终止调查；被调查的当事人未履行承诺或者有国务院规定的其他情形的，应当恢复调查。具体办法由国务院规定。"
 
 @[legal_source] def art112p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_023", "2022-08-01", ArticleId.ordinary 112, "2"⟩
+  provision := ⟨.registered "cn_03_023", "2022-04-20", ArticleId.ordinary 112, "2"⟩
   quotation := "国务院期货监督管理机构中止或者终止调查的，应当按照规定公开相关信息。"
 
 /-- 中止调查的列明条件：调查期间、书面申请、承诺在认可期限内纠正、赔偿损失、
@@ -1015,5 +1016,562 @@ theorem disclosure_iff (s t : FactStatus) :
 theorem resume_on_unperformed (o : FactStatus) :
     resumeDuty .established .established o = .established := by
   cases o <;> decide
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 68、69、70、71、72、73、74、75、76、77、112 条） -/
+
+/-- 第 68、69、70、71、72、73、74、75、76、77、112 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive FuturesNormClause where
+  | art68p1r0
+  | art69p1r0
+  | art69p2r0
+  | art69p3r0
+  | art70p1r0
+  | art70p1r1
+  | art71p1r0
+  | art71p1r1
+  | art71p2r0
+  | art72p1r0
+  | art72p2r0
+  | art73p1r0
+  | art73p1r1
+  | art73p2r0
+  | art73p3r0
+  | art73p1i1TruncItem
+  | art73p1i2TruncItem
+  | art73p1i3TruncItem
+  | art73p1i4TruncItem
+  | art73p1i5TruncItem
+  | art73p1i6TruncItem
+  | art73p1i7TruncItem
+  | art73p1i8TruncItem
+  | art74p1r0
+  | art74p2r0
+  | art74p2i1TruncItem
+  | art74p2i2TruncItem
+  | art75p1r0
+  | art75p2r0
+  | art76p1r0
+  | art76p2r0
+  | art76p1i1TruncItem
+  | art76p1i2TruncItem
+  | art76p1i3TruncItem
+  | art76p1i4TruncItem
+  | art77p1r0
+  | art77p1TruncSeg1
+  | art112p1r0
+  | art112p1r1
+  | art112p1r2
+  | art112p1r3
+  | art112p2r0
+  | art112p1TruncSeg0
+  deriving DecidableEq
+
+-- 第 68 条
+@[legal_model] def nvart68p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 68 "1" "期货经营机构不得违反规定为其股东、实际控制人或者股东、实际控制人的关联人提供融资或者担保，不得违反规定对外担保。").literalModel
+    "第 68 条第 1 款/项规范（记录 0）。"
+    "仅核对第 68 条第 1 款/项对应规范。"
+    [.art68p1r0]
+
+@[legal_model] def nvart68p1r0Mapping : LegalModel.EnumerationMapping nvart68p1r0Model :=
+  nvart68p1r0Model.mapSingleExplicit "期货经营机构不得违反规定为其股东、实际控制人或者股东、实际控制人的关联人提供融资或者担保，不得违反规定对外担保" [.art68p1r0]
+
+@[norm_projection] def nvart68p1r0Projection : LegalModel.EnumerationProjection nvart68p1r0Model :=
+  nvart68p1r0Mapping.statement .prohibition "期货经营机构"
+    (decode := nvart68p1r0Mapping.decodeExact "不得违反规定为其股东、实际控制人或者股东、实际控制人的关联人提供融资或者担保，不得违反规定对外担保" "期货经营机构不得违反规定为其股东、实际控制人或者股东、实际控制人的关联人提供融资或者担保，不得违反规定对外担保")
+
+-- 第 69 条
+@[legal_model] def nvart69p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 69 "1" "期货经营机构从事期货业务的人员应当正直诚实、品行良好，具备从事期货业务所需的专业能力。").literalModel
+    "第 69 条第 1 款/项规范（记录 0）。"
+    "仅核对第 69 条第 1 款/项对应规范。"
+    [.art69p1r0]
+
+@[legal_model] def nvart69p1r0Mapping : LegalModel.EnumerationMapping nvart69p1r0Model :=
+  nvart69p1r0Model.mapSingleExplicit "期货经营机构从事期货业务的人员应当正直诚实、品行良好，具备从事期货业务所需的专业能力" [.art69p1r0]
+
+@[norm_projection] def nvart69p1r0Projection : LegalModel.EnumerationProjection nvart69p1r0Model :=
+  nvart69p1r0Mapping.statement .duty "期货经营机构从事期货业务的人员"
+    (decode := nvart69p1r0Mapping.decodeExact "应当正直诚实、品行良好，具备从事期货业务所需的专业能力" "期货经营机构从事期货业务的人员应当正直诚实、品行良好，具备从事期货业务所需的专业能力")
+
+@[legal_model] def nvart69p2r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 69 "2" "期货经营机构从事期货业务的人员不得私下接受客户委托从事期货交易。").literalModel
+    "第 69 条第 2 款/项规范（记录 0）。"
+    "仅核对第 69 条第 2 款/项对应规范。"
+    [.art69p2r0]
+
+@[legal_model] def nvart69p2r0Mapping : LegalModel.EnumerationMapping nvart69p2r0Model :=
+  nvart69p2r0Model.mapSingleExplicit "期货经营机构从事期货业务的人员不得私下接受客户委托从事期货交易" [.art69p2r0]
+
+@[norm_projection] def nvart69p2r0Projection : LegalModel.EnumerationProjection nvart69p2r0Model :=
+  nvart69p2r0Mapping.statement .prohibition "期货经营机构从事期货业务的人员"
+    (decode := nvart69p2r0Mapping.decodeExact "不得私下接受客户委托从事期货交易" "期货经营机构从事期货业务的人员不得私下接受客户委托从事期货交易")
+
+@[legal_model] def nvart69p3r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 69 "3" "期货经营机构从事期货业务的人员在从事期货业务活动中，执行所属的期货经营机构的指令或者利用职务违反期货交易规则的，由所属的期货经营机构承担全部责任。").literalModel
+    "第 69 条第 3 款/项规范（记录 0）。"
+    "仅核对第 69 条第 3 款/项对应规范。"
+    [.art69p3r0]
+
+@[legal_model] def nvart69p3r0Mapping : LegalModel.EnumerationMapping nvart69p3r0Model :=
+  nvart69p3r0Model.mapSingleExplicit "期货经营机构从事期货业务的人员在从事期货业务活动中，执行所属的期货经营机构的指令或者利用职务违反期货交易规则的，由所属的期货经营机构承担全部责任"
+  [.art69p3r0]
+
+@[norm_projection] def nvart69p3r0Projection : LegalModel.EnumerationProjection nvart69p3r0Model :=
+  nvart69p3r0Mapping.statement .other "所属的期货经营机构"
+    (decode := nvart69p3r0Mapping.decodeExact "承担全部责任" "期货经营机构从事期货业务的人员在从事期货业务活动中，执行所属的期货经营机构的指令或者利用职务违反期货交易规则的，由所属的期货经营机构承担全部责任")
+    (prerequisites := ["期货经营机构从事期货业务的人员在从事期货业务活动中，执行所属的期货经营机构的指令或者利用职务违反期货交易规则"])
+
+-- 第 70 条
+@[legal_model] def nvart70p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 70 "1" "国务院期货监督管理机构应当制定期货经营机构持续性经营规则，对期货经营机构及其分支机构的经营条件、风险管理、内部控制、保证金存管、合规管理、风险监管指标、关联交易等方面作出规定。").literalModel
+    "第 70 条第 1 款/项规范（记录 0）。"
+    "仅核对第 70 条第 1 款/项对应规范。"
+    [.art70p1r0]
+
+@[legal_model] def nvart70p1r0Mapping : LegalModel.EnumerationMapping nvart70p1r0Model :=
+  nvart70p1r0Model.mapSingleExplicit "国务院期货监督管理机构应当制定期货经营机构持续性经营规则，对期货经营机构及其分支机构的经营条件、风险管理、内部控制、保证金存管、合规管理、风险监管指标、关联交易等方面作出规定"
+  [.art70p1r0]
+
+@[norm_projection] def nvart70p1r0Projection : LegalModel.EnumerationProjection nvart70p1r0Model :=
+  nvart70p1r0Mapping.statement .duty "国务院期货监督管理机构"
+    (decode := nvart70p1r0Mapping.decodeExact "应当制定期货经营机构持续性经营规则，对期货经营机构及其分支机构的经营条件、风险管理、内部控制、保证金存管、合规管理、风险监管指标、关联交易等方面作出规定" "国务院期货监督管理机构应当制定期货经营机构持续性经营规则，对期货经营机构及其分支机构的经营条件、风险管理、内部控制、保证金存管、合规管理、风险监管指标、关联交易等方面作出规定")
+
+@[legal_model] def nvart70p1r1Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 70 "1" "期货经营机构应当符合持续性经营规则。").literalModel
+    "第 70 条第 1 款/项规范（记录 1）。"
+    "仅核对第 70 条第 1 款/项对应规范。"
+    [.art70p1r1]
+
+@[legal_model] def nvart70p1r1Mapping : LegalModel.EnumerationMapping nvart70p1r1Model :=
+  nvart70p1r1Model.mapSingleExplicit "期货经营机构应当符合持续性经营规则" [.art70p1r1]
+
+@[norm_projection] def nvart70p1r1Projection : LegalModel.EnumerationProjection nvart70p1r1Model :=
+  nvart70p1r1Mapping.statement .duty "期货经营机构"
+    (decode := nvart70p1r1Mapping.decodeExact "应当符合持续性经营规则" "期货经营机构应当符合持续性经营规则")
+
+-- 第 71 条
+@[legal_model] def nvart71p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 71 "1" "期货经营机构应当按照规定向国务院期货监督管理机构报送业务、财务等经营管理信息和资料。").literalModel
+    "第 71 条第 1 款/项规范（记录 0）。"
+    "仅核对第 71 条第 1 款/项对应规范。"
+    [.art71p1r0]
+
+@[legal_model] def nvart71p1r0Mapping : LegalModel.EnumerationMapping nvart71p1r0Model :=
+  nvart71p1r0Model.mapSingleExplicit "期货经营机构应当按照规定向国务院期货监督管理机构报送业务、财务等经营管理信息和资料" [.art71p1r0]
+
+@[norm_projection] def nvart71p1r0Projection : LegalModel.EnumerationProjection nvart71p1r0Model :=
+  nvart71p1r0Mapping.statement .duty "期货经营机构"
+    (decode := nvart71p1r0Mapping.decodeExact "应当按照规定向国务院期货监督管理机构报送业务、财务等经营管理信息和资料" "期货经营机构应当按照规定向国务院期货监督管理机构报送业务、财务等经营管理信息和资料")
+
+@[legal_model] def nvart71p1r1Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 71 "1" "国务院期货监督管理机构有权要求期货经营机构及其主要股东、实际控制人、其他关联人在指定的期限内提供有关信息、资料。").literalModel
+    "第 71 条第 1 款/项规范（记录 1）。"
+    "仅核对第 71 条第 1 款/项对应规范。"
+    [.art71p1r1]
+
+@[legal_model] def nvart71p1r1Mapping : LegalModel.EnumerationMapping nvart71p1r1Model :=
+  nvart71p1r1Model.mapSingleExplicit "国务院期货监督管理机构有权要求期货经营机构及其主要股东、实际控制人、其他关联人在指定的期限内提供有关信息、资料" [.art71p1r1]
+
+@[norm_projection] def nvart71p1r1Projection : LegalModel.EnumerationProjection nvart71p1r1Model :=
+  nvart71p1r1Mapping.statement .authority "国务院期货监督管理机构"
+    (decode := nvart71p1r1Mapping.decodeExact "有权要求期货经营机构及其主要股东、实际控制人、其他关联人在指定的期限内提供有关信息、资料" "国务院期货监督管理机构有权要求期货经营机构及其主要股东、实际控制人、其他关联人在指定的期限内提供有关信息、资料")
+    (proceduralTiming := some "指定的期限内")
+
+@[legal_model] def nvart71p2r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 71 "2" "期货经营机构及其主要股东、实际控制人或者其他关联人向国务院期货监督管理机构报送或者提供的信息、资料，应当真实、准确、完整。").literalModel
+    "第 71 条第 2 款/项规范（记录 0）。"
+    "仅核对第 71 条第 2 款/项对应规范。"
+    [.art71p2r0]
+
+@[legal_model] def nvart71p2r0Mapping : LegalModel.EnumerationMapping nvart71p2r0Model :=
+  nvart71p2r0Model.mapSingleExplicit "期货经营机构及其主要股东、实际控制人或者其他关联人向国务院期货监督管理机构报送或者提供的信息、资料，应当真实、准确、完整" [.art71p2r0]
+
+@[norm_projection] def nvart71p2r0Projection : LegalModel.EnumerationProjection nvart71p2r0Model :=
+  nvart71p2r0Mapping.statement .duty "期货经营机构及其主要股东、实际控制人或者其他关联人"
+    (decode := nvart71p2r0Mapping.decodeExact "向国务院期货监督管理机构报送或者提供的信息、资料，应当真实、准确、完整" "期货经营机构及其主要股东、实际控制人或者其他关联人向国务院期货监督管理机构报送或者提供的信息、资料，应当真实、准确、完整")
+
+-- 第 72 条
+@[legal_model] def nvart72p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 72 "1" "期货经营机构涉及重大诉讼、仲裁，股权被冻结或者用于担保，以及发生其他重大事件时，应当自该事件发生之日起五日内向国务院期货监督管理机构提交书面报告。").literalModel
+    "第 72 条第 1 款/项规范（记录 0）。"
+    "仅核对第 72 条第 1 款/项对应规范。"
+    [.art72p1r0]
+
+@[legal_model] def nvart72p1r0Mapping : LegalModel.EnumerationMapping nvart72p1r0Model :=
+  nvart72p1r0Model.mapSingleExplicit "期货经营机构涉及重大诉讼、仲裁，股权被冻结或者用于担保，以及发生其他重大事件时，应当自该事件发生之日起五日内向国务院期货监督管理机构提交书面报告"
+  [.art72p1r0]
+
+@[norm_projection] def nvart72p1r0Projection : LegalModel.EnumerationProjection nvart72p1r0Model :=
+  nvart72p1r0Mapping.statement .duty "期货经营机构"
+    (decode := nvart72p1r0Mapping.decodeExact "应当自该事件发生之日起五日内向国务院期货监督管理机构提交书面报告" "期货经营机构涉及重大诉讼、仲裁，股权被冻结或者用于担保，以及发生其他重大事件时，应当自该事件发生之日起五日内向国务院期货监督管理机构提交书面报告")
+    (prerequisites := ["涉及重大诉讼、仲裁，股权被冻结或者用于担保，以及发生其他重大事件"])
+    (proceduralTiming := some "自该事件发生之日起五日内")
+    (quantityConstraint := some "五日")
+
+@[legal_model] def nvart72p2r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 72 "2" "期货经营机构的控股股东或者实际控制人应当配合期货经营机构履行前款规定的义务。").literalModel
+    "第 72 条第 2 款/项规范（记录 0）。"
+    "仅核对第 72 条第 2 款/项对应规范。"
+    [.art72p2r0]
+
+@[legal_model] def nvart72p2r0Mapping : LegalModel.EnumerationMapping nvart72p2r0Model :=
+  nvart72p2r0Model.mapSingleExplicit "期货经营机构的控股股东或者实际控制人应当配合期货经营机构履行前款规定的义务" [.art72p2r0]
+
+@[norm_projection] def nvart72p2r0Projection : LegalModel.EnumerationProjection nvart72p2r0Model :=
+  nvart72p2r0Mapping.statement .duty "期货经营机构的控股股东或者实际控制人"
+    (decode := nvart72p2r0Mapping.decodeExact "应当配合期货经营机构履行前款规定的义务" "期货经营机构的控股股东或者实际控制人应当配合期货经营机构履行前款规定的义务")
+
+-- 第 73 条
+@[legal_model] def nvart73p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1" "期货经营机构不符合持续性经营规则或者出现经营风险的，国务院期货监督管理机构应当责令其限期改正；").literalModel
+    "第 73 条第 1 款/项规范（记录 0）。"
+    "仅核对第 73 条第 1 款/项对应规范。"
+    [.art73p1r0]
+
+@[legal_model] def nvart73p1r0Mapping : LegalModel.EnumerationMapping nvart73p1r0Model :=
+  nvart73p1r0Model.mapSingleExplicit "期货经营机构不符合持续性经营规则或者出现经营风险的，国务院期货监督管理机构应当责令其限期改正" [.art73p1r0]
+
+@[norm_projection] def nvart73p1r0Projection : LegalModel.EnumerationProjection nvart73p1r0Model :=
+  nvart73p1r0Mapping.statement .duty "国务院期货监督管理机构"
+    (decode := nvart73p1r0Mapping.decodeExact "责令期货经营机构限期改正" "期货经营机构不符合持续性经营规则或者出现经营风险的，国务院期货监督管理机构应当责令其限期改正")
+    (prerequisites := ["期货经营机构不符合持续性经营规则或者出现经营风险"])
+
+@[legal_model] def nvart73p1r1Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1" "期货经营机构逾期未改正的，或者其行为严重危及该期货经营机构的稳健运行、损害交易者合法权益的，或者涉嫌严重违法违规正在被国务院期货监督管理机构调查的，国务院期货监督管理机构可以区别情形，对其采取下列措施：").literalModel
+    "第 73 条第 1 款/项规范（记录 1）。"
+    "仅核对第 73 条第 1 款/项对应规范。"
+    [.art73p1r1]
+
+@[legal_model] def nvart73p1r1Mapping : LegalModel.EnumerationMapping nvart73p1r1Model :=
+  nvart73p1r1Model.mapSingleExplicit "期货经营机构逾期未改正的，或者其行为严重危及该期货经营机构的稳健运行、损害交易者合法权益的，或者涉嫌严重违法违规正在被国务院期货监督管理机构调查的，国务院期货监督管理机构可以区别情形，对其采取下列措施"
+  [.art73p1r1]
+
+@[norm_projection] def nvart73p1r1Projection : LegalModel.EnumerationProjection nvart73p1r1Model :=
+  nvart73p1r1Mapping.statement .authority "国务院期货监督管理机构"
+    (decode := nvart73p1r1Mapping.decodeExact "区别情形采取限制业务、停止核准新增业务、限制分配红利、限制转让财产、责令更换人员、限制资金调拨、认定不适当人选、责令转让股权等措施" "期货经营机构逾期未改正的，或者其行为严重危及该期货经营机构的稳健运行、损害交易者合法权益的，或者涉嫌严重违法违规正在被国务院期货监督管理机构调查的，国务院期货监督管理机构可以区别情形，对其采取下列措施")
+    (prerequisites := ["期货经营机构逾期未改正", "行为严重危及稳健运行、损害交易者合法权益", "涉嫌严重违法违规正在被调查"])
+
+@[legal_model] def nvart73p2r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "2" "对经过整改符合有关法律、行政法规规定以及持续性经营规则要求的期货经营机构，国务院期货监督管理机构应当自验收完毕之日起三日内解除对其采取的有关措施。").literalModel
+    "第 73 条第 2 款/项规范（记录 0）。"
+    "仅核对第 73 条第 2 款/项对应规范。"
+    [.art73p2r0]
+
+@[legal_model] def nvart73p2r0Mapping : LegalModel.EnumerationMapping nvart73p2r0Model :=
+  nvart73p2r0Model.mapSingleExplicit "对经过整改符合有关法律、行政法规规定以及持续性经营规则要求的期货经营机构，国务院期货监督管理机构应当自验收完毕之日起三日内解除对其采取的有关措施"
+  [.art73p2r0]
+
+@[norm_projection] def nvart73p2r0Projection : LegalModel.EnumerationProjection nvart73p2r0Model :=
+  nvart73p2r0Mapping.statement .duty "国务院期货监督管理机构"
+    (decode := nvart73p2r0Mapping.decodeExact "解除对期货经营机构采取的有关措施" "对经过整改符合有关法律、行政法规规定以及持续性经营规则要求的期货经营机构，国务院期货监督管理机构应当自验收完毕之日起三日内解除对其采取的有关措施")
+    (prerequisites := ["期货经营机构经过整改符合有关法律、行政法规规定以及持续性经营规则要求"])
+    (proceduralTiming := some "自验收完毕之日起三日内")
+    (quantityConstraint := some "三日")
+
+@[legal_model] def nvart73p3r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "3" "对经过整改仍未达到持续性经营规则要求，严重影响正常经营的期货经营机构，国务院期货监督管理机构有权撤销其部分或者全部期货业务许可、关闭其部分或者全部分支机构。").literalModel
+    "第 73 条第 3 款/项规范（记录 0）。"
+    "仅核对第 73 条第 3 款/项对应规范。"
+    [.art73p3r0]
+
+@[legal_model] def nvart73p3r0Mapping : LegalModel.EnumerationMapping nvart73p3r0Model :=
+  nvart73p3r0Model.mapSingleExplicit "对经过整改仍未达到持续性经营规则要求，严重影响正常经营的期货经营机构，国务院期货监督管理机构有权撤销其部分或者全部期货业务许可、关闭其部分或者全部分支机构"
+  [.art73p3r0]
+
+@[norm_projection] def nvart73p3r0Projection : LegalModel.EnumerationProjection nvart73p3r0Model :=
+  nvart73p3r0Mapping.statement .authority "国务院期货监督管理机构"
+    (decode := nvart73p3r0Mapping.decodeExact "撤销部分或者全部期货业务许可、关闭部分或者全部分支机构" "对经过整改仍未达到持续性经营规则要求，严重影响正常经营的期货经营机构，国务院期货监督管理机构有权撤销其部分或者全部期货业务许可、关闭其部分或者全部分支机构")
+    (prerequisites := ["期货经营机构经过整改仍未达到持续性经营规则要求，严重影响正常经营"])
+
+@[legal_model] def nvart73p1i1TruncItemModel : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1.1" "（一）限制或者暂停部分业务；").literalModel
+    "第 73 条第 1.1 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 73 条第 1.1 项上游抽取截断正文。"
+    [.art73p1i1TruncItem]
+
+@[legal_model] def nvart73p1i1TruncItemMapping : LegalModel.EnumerationMapping nvart73p1i1TruncItemModel :=
+  nvart73p1i1TruncItemModel.mapSingleExplicit "限制或者暂停部分业务" [.art73p1i1TruncItem]
+
+@[legal_model] def nvart73p1i2TruncItemModel : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1.2" "（二）停止核准新增业务；").literalModel
+    "第 73 条第 1.2 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 73 条第 1.2 项上游抽取截断正文。"
+    [.art73p1i2TruncItem]
+
+@[legal_model] def nvart73p1i2TruncItemMapping : LegalModel.EnumerationMapping nvart73p1i2TruncItemModel :=
+  nvart73p1i2TruncItemModel.mapSingleExplicit "停止核准新增业务" [.art73p1i2TruncItem]
+
+@[legal_model] def nvart73p1i3TruncItemModel : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1.3" "（三）限制分配红利，限制向董事、监事、高级管理人员支付报酬、提供福利；").literalModel
+    "第 73 条第 1.3 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 73 条第 1.3 项上游抽取截断正文。"
+    [.art73p1i3TruncItem]
+
+@[legal_model] def nvart73p1i3TruncItemMapping : LegalModel.EnumerationMapping nvart73p1i3TruncItemModel :=
+  nvart73p1i3TruncItemModel.mapSingleExplicit "限制分配红利，限制向董事、监事、高级管理人员支付报酬、提供福利" [.art73p1i3TruncItem]
+
+@[legal_model] def nvart73p1i4TruncItemModel : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1.4" "（四）限制转让财产或者在财产上设定其他权利；").literalModel
+    "第 73 条第 1.4 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 73 条第 1.4 项上游抽取截断正文。"
+    [.art73p1i4TruncItem]
+
+@[legal_model] def nvart73p1i4TruncItemMapping : LegalModel.EnumerationMapping nvart73p1i4TruncItemModel :=
+  nvart73p1i4TruncItemModel.mapSingleExplicit "限制转让财产或者在财产上设定其他权利" [.art73p1i4TruncItem]
+
+@[legal_model] def nvart73p1i5TruncItemModel : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1.5" "（五）责令更换董事、监事、高级管理人员或者有关业务部门、分支机构的负责人员，或者限制其权利；").literalModel
+    "第 73 条第 1.5 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 73 条第 1.5 项上游抽取截断正文。"
+    [.art73p1i5TruncItem]
+
+@[legal_model] def nvart73p1i5TruncItemMapping : LegalModel.EnumerationMapping nvart73p1i5TruncItemModel :=
+  nvart73p1i5TruncItemModel.mapSingleExplicit "责令更换董事、监事、高级管理人员或者有关业务部门、分支机构的负责人员，或者限制其权利" [.art73p1i5TruncItem]
+
+@[legal_model] def nvart73p1i6TruncItemModel : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1.6" "（六）限制期货经营机构自有资金或者风险准备金的调拨和使用；").literalModel
+    "第 73 条第 1.6 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 73 条第 1.6 项上游抽取截断正文。"
+    [.art73p1i6TruncItem]
+
+@[legal_model] def nvart73p1i6TruncItemMapping : LegalModel.EnumerationMapping nvart73p1i6TruncItemModel :=
+  nvart73p1i6TruncItemModel.mapSingleExplicit "限制期货经营机构自有资金或者风险准备金的调拨和使用" [.art73p1i6TruncItem]
+
+@[legal_model] def nvart73p1i7TruncItemModel : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1.7" "（七）认定负有责任的董事、监事、高级管理人员为不适当人选；").literalModel
+    "第 73 条第 1.7 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 73 条第 1.7 项上游抽取截断正文。"
+    [.art73p1i7TruncItem]
+
+@[legal_model] def nvart73p1i7TruncItemMapping : LegalModel.EnumerationMapping nvart73p1i7TruncItemModel :=
+  nvart73p1i7TruncItemModel.mapSingleExplicit "认定负有责任的董事、监事、高级管理人员为不适当人选" [.art73p1i7TruncItem]
+
+@[legal_model] def nvart73p1i8TruncItemModel : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 73 "1.8" "（八）责令负有责任的股东转让股权，限制负有责任的股东行使股东权利。").literalModel
+    "第 73 条第 1.8 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 73 条第 1.8 项上游抽取截断正文。"
+    [.art73p1i8TruncItem]
+
+@[legal_model] def nvart73p1i8TruncItemMapping : LegalModel.EnumerationMapping nvart73p1i8TruncItemModel :=
+  nvart73p1i8TruncItemModel.mapSingleExplicit "责令负有责任的股东转让股权，限制负有责任的股东行使股东权利" [.art73p1i8TruncItem]
+
+-- 第 74 条
+@[legal_model] def nvart74p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 74 "1" "期货经营机构违法经营或者出现重大风险，严重危害期货市场秩序、损害交易者利益的，国务院期货监督管理机构可以对该期货经营机构采取责令停业整顿、指定其他机构托管或者接管等监督管理措施。").literalModel
+    "第 74 条第 1 款/项规范（记录 0）。"
+    "仅核对第 74 条第 1 款/项对应规范。"
+    [.art74p1r0]
+
+@[legal_model] def nvart74p1r0Mapping : LegalModel.EnumerationMapping nvart74p1r0Model :=
+  nvart74p1r0Model.mapSingleExplicit "期货经营机构违法经营或者出现重大风险，严重危害期货市场秩序、损害交易者利益的，国务院期货监督管理机构可以对该期货经营机构采取责令停业整顿、指定其他机构托管或者接管等监督管理措施"
+  [.art74p1r0]
+
+@[norm_projection] def nvart74p1r0Projection : LegalModel.EnumerationProjection nvart74p1r0Model :=
+  nvart74p1r0Mapping.statement .authority "国务院期货监督管理机构"
+    (decode := nvart74p1r0Mapping.decodeExact "对期货经营机构采取责令停业整顿、指定其他机构托管或者接管等监督管理措施" "期货经营机构违法经营或者出现重大风险，严重危害期货市场秩序、损害交易者利益的，国务院期货监督管理机构可以对该期货经营机构采取责令停业整顿、指定其他机构托管或者接管等监督管理措施")
+    (prerequisites := ["期货经营机构违法经营或者出现重大风险，严重危害期货市场秩序、损害交易者利益"])
+
+@[legal_model] def nvart74p2r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 74 "2" "期货经营机构有前款所列情形，经国务院期货监督管理机构批准，可以对该期货经营机构直接负责的董事、监事、高级管理人员和其他直接责任人员采取以下措施：").literalModel
+    "第 74 条第 2 款/项规范（记录 0）。"
+    "仅核对第 74 条第 2 款/项对应规范。"
+    [.art74p2r0]
+
+@[legal_model] def nvart74p2r0Mapping : LegalModel.EnumerationMapping nvart74p2r0Model :=
+  nvart74p2r0Model.mapSingleExplicit "期货经营机构有前款所列情形，经国务院期货监督管理机构批准，可以对该期货经营机构直接负责的董事、监事、高级管理人员和其他直接责任人员采取以下措施"
+  [.art74p2r0]
+
+@[norm_projection] def nvart74p2r0Projection : LegalModel.EnumerationProjection nvart74p2r0Model :=
+  nvart74p2r0Mapping.statement .authority "国务院期货监督管理机构"
+    (decode := nvart74p2r0Mapping.decodeExact "对直接负责的董事、监事、高级管理人员和其他直接责任人员采取决定并通知出境入境管理机关依法阻止其出境、申请司法机关禁止其转移、转让或者以其他方式处分财产，或者在财产上设定其他权利的措施" "期货经营机构有前款所列情形，经国务院期货监督管理机构批准，可以对该期货经营机构直接负责的董事、监事、高级管理人员和其他直接责任人员采取以下措施")
+    (prerequisites := ["期货经营机构有前款所列情形", "经国务院期货监督管理机构批准"])
+
+@[legal_model] def nvart74p2ItemsModel : LegalModel (List FuturesNormClause) :=
+  art74p2.literalModel
+    "第 74 条第 2 款列明对直接责任人员可采取的两项措施。"
+    "逐项覆盖第 74 条第 2 款第 1 项至第 2 项上游抽取截断正文。"
+    [.art74p2i1TruncItem, .art74p2i2TruncItem]
+
+@[legal_model] def nvart74p2ItemsMapping : LegalModel.EnumerationMapping nvart74p2ItemsModel :=
+  nvart74p2ItemsModel.mapAtoms [
+    ("决定并通知出境入境管理机关依法阻止其出境", .art74p2i1TruncItem),
+    ("申请司法机关禁止其转移、转让或者以其他方式处分财产，或者在财产上设定其他权利", .art74p2i2TruncItem)]
+
+-- 第 75 条
+@[legal_model] def nvart75p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 75 "1" "期货经营机构的股东有虚假出资、抽逃出资行为的，国务院期货监督管理机构应当责令其限期改正，并可责令其转让所持期货经营机构的股权。").literalModel
+    "第 75 条第 1 款/项规范（记录 0）。"
+    "仅核对第 75 条第 1 款/项对应规范。"
+    [.art75p1r0]
+
+@[legal_model] def nvart75p1r0Mapping : LegalModel.EnumerationMapping nvart75p1r0Model :=
+  nvart75p1r0Model.mapSingleExplicit "期货经营机构的股东有虚假出资、抽逃出资行为的，国务院期货监督管理机构应当责令其限期改正，并可责令其转让所持期货经营机构的股权" [.art75p1r0]
+
+@[norm_projection] def nvart75p1r0Projection : LegalModel.EnumerationProjection nvart75p1r0Model :=
+  nvart75p1r0Mapping.statement .duty "国务院期货监督管理机构"
+    (decode := nvart75p1r0Mapping.decodeExact "责令股东限期改正，并可责令其转让所持期货经营机构的股权" "期货经营机构的股东有虚假出资、抽逃出资行为的，国务院期货监督管理机构应当责令其限期改正，并可责令其转让所持期货经营机构的股权")
+    (prerequisites := ["期货经营机构的股东有虚假出资、抽逃出资行为"])
+
+@[legal_model] def nvart75p2r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 75 "2" "在股东依照前款规定的要求改正违法行为、转让所持期货经营机构的股权前，国务院期货监督管理机构可以限制其股东权利。").literalModel
+    "第 75 条第 2 款/项规范（记录 0）。"
+    "仅核对第 75 条第 2 款/项对应规范。"
+    [.art75p2r0]
+
+@[legal_model] def nvart75p2r0Mapping : LegalModel.EnumerationMapping nvart75p2r0Model :=
+  nvart75p2r0Model.mapSingleExplicit "在股东依照前款规定的要求改正违法行为、转让所持期货经营机构的股权前，国务院期货监督管理机构可以限制其股东权利" [.art75p2r0]
+
+@[norm_projection] def nvart75p2r0Projection : LegalModel.EnumerationProjection nvart75p2r0Model :=
+  nvart75p2r0Mapping.statement .authority "国务院期货监督管理机构"
+    (decode := nvart75p2r0Mapping.decodeExact "限制股东权利" "在股东依照前款规定的要求改正违法行为、转让所持期货经营机构的股权前，国务院期货监督管理机构可以限制其股东权利")
+    (prerequisites := ["在股东依照前款规定的要求改正违法行为、转让所持期货经营机构的股权前"])
+
+-- 第 76 条
+@[legal_model] def nvart76p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 76 "1" "期货经营机构有下列情形之一的，国务院期货监督管理机构应当依法办理相关业务许可证注销手续：").literalModel
+    "第 76 条第 1 款/项规范（记录 0）。"
+    "仅核对第 76 条第 1 款/项对应规范。"
+    [.art76p1r0]
+
+@[legal_model] def nvart76p1r0Mapping : LegalModel.EnumerationMapping nvart76p1r0Model :=
+  nvart76p1r0Model.mapSingleExplicit "期货经营机构有下列情形之一的，国务院期货监督管理机构应当依法办理相关业务许可证注销手续" [.art76p1r0]
+
+@[norm_projection] def nvart76p1r0Projection : LegalModel.EnumerationProjection nvart76p1r0Model :=
+  nvart76p1r0Mapping.statement .duty "国务院期货监督管理机构"
+    (decode := nvart76p1r0Mapping.decodeExact "依法办理相关业务许可证注销手续" "期货经营机构有下列情形之一的，国务院期货监督管理机构应当依法办理相关业务许可证注销手续")
+    (prerequisites := ["期货经营机构有下列情形之一：营业执照被依法吊销；成立后无正当理由超过三个月未开始营业，或者开业后无正当理由停业连续三个月以上；主动提出注销申请；《中华人民共和国行政许可法》和国务院期货监督管理机构规定应当注销行政许可的其他情形"])
+
+@[legal_model] def nvart76p2r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 76 "2" "期货经营机构在注销相关业务许可证前，应当结清相关期货业务，并依法返还交易者的保证金和其他资产。").literalModel
+    "第 76 条第 2 款/项规范（记录 0）。"
+    "仅核对第 76 条第 2 款/项对应规范。"
+    [.art76p2r0]
+
+@[legal_model] def nvart76p2r0Mapping : LegalModel.EnumerationMapping nvart76p2r0Model :=
+  nvart76p2r0Model.mapSingleExplicit "期货经营机构在注销相关业务许可证前，应当结清相关期货业务，并依法返还交易者的保证金和其他资产" [.art76p2r0]
+
+@[norm_projection] def nvart76p2r0Projection : LegalModel.EnumerationProjection nvart76p2r0Model :=
+  nvart76p2r0Mapping.statement .duty "期货经营机构"
+    (decode := nvart76p2r0Mapping.decodeExact "结清相关期货业务，并依法返还交易者的保证金和其他资产" "期货经营机构在注销相关业务许可证前，应当结清相关期货业务，并依法返还交易者的保证金和其他资产")
+    (prerequisites := ["在注销相关业务许可证前"])
+
+@[legal_model] def nvart76p1ItemsModel : LegalModel (List FuturesNormClause) :=
+  art76p1.literalModel
+    "第 76 条第 1 款列明办理相关业务许可证注销手续的四项情形。"
+    "逐项覆盖第 76 条第 1 款第 1 项至第 4 项上游抽取截断正文。"
+    [.art76p1i1TruncItem, .art76p1i2TruncItem, .art76p1i3TruncItem, .art76p1i4TruncItem]
+
+@[legal_model] def nvart76p1ItemsMapping : LegalModel.EnumerationMapping nvart76p1ItemsModel :=
+  nvart76p1ItemsModel.mapAtoms [
+    ("营业执照被依法吊销", .art76p1i1TruncItem),
+    ("成立后无正当理由超过三个月未开始营业，或者开业后无正当理由停业连续三个月以上", .art76p1i2TruncItem),
+    ("主动提出注销申请", .art76p1i3TruncItem),
+    ("《中华人民共和国行政许可法》和国务院期货监督管理机构规定应当注销行政许可的其他情形", .art76p1i4TruncItem)]
+
+-- 第 77 条
+@[legal_model] def nvart77p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 77 "1" "国务院期货监督管理机构认为必要时，可以委托期货服务机构对期货经营机构的财务状况、内部控制状况、资产价值进行审计或者评估。").literalModel
+    "第 77 条第 1 款/项规范（记录 0）。"
+    "仅核对第 77 条第 1 款/项对应规范。"
+    [.art77p1r0]
+
+@[legal_model] def nvart77p1r0Mapping : LegalModel.EnumerationMapping nvart77p1r0Model :=
+  nvart77p1r0Model.mapSingleExplicit "国务院期货监督管理机构认为必要时，可以委托期货服务机构对期货经营机构的财务状况、内部控制状况、资产价值进行审计或者评估" [.art77p1r0]
+
+@[norm_projection] def nvart77p1r0Projection : LegalModel.EnumerationProjection nvart77p1r0Model :=
+  nvart77p1r0Mapping.statement .authority "国务院期货监督管理机构"
+    (decode := nvart77p1r0Mapping.decodeExact "委托期货服务机构对期货经营机构的财务状况、内部控制状况、资产价值进行审计或者评估" "国务院期货监督管理机构认为必要时，可以委托期货服务机构对期货经营机构的财务状况、内部控制状况、资产价值进行审计或者评估")
+    (prerequisites := ["认为必要时"])
+
+@[legal_model] def nvart77p1TruncSeg1Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 77 "1" "具体办法由国务院期货监督管理机构会同有关主管部门制定。").literalModel
+    "第 77 条第 1 款上游抽取截断片段的本地完整映射。"
+    "仅核对第 77 条第 1 款上游抽取截断正文。"
+    [.art77p1TruncSeg1]
+
+@[legal_model] def nvart77p1TruncSeg1Mapping : LegalModel.EnumerationMapping nvart77p1TruncSeg1Model :=
+  nvart77p1TruncSeg1Model.mapSingleExplicit "具体办法由国务院期货监督管理机构会同有关主管部门制定" [.art77p1TruncSeg1]
+
+-- 第 112 条
+@[legal_model] def nvart112p1r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 112 "1" "国务院期货监督管理机构可以决定中止调查。").literalModel
+    "第 112 条第 1 款/项规范（记录 0）。"
+    "仅核对第 112 条第 1 款/项对应规范。"
+    [.art112p1r0]
+
+@[legal_model] def nvart112p1r0Mapping : LegalModel.EnumerationMapping nvart112p1r0Model :=
+  nvart112p1r0Model.mapSingleExplicit "国务院期货监督管理机构可以决定中止调查" [.art112p1r0]
+
+@[norm_projection] def nvart112p1r0Projection : LegalModel.EnumerationProjection nvart112p1r0Model :=
+  nvart112p1r0Mapping.statement .authority "国务院期货监督管理机构"
+    (decode := nvart112p1r0Mapping.decodeExact "决定中止调查" "国务院期货监督管理机构可以决定中止调查")
+    (prerequisites := ["对涉嫌期货违法的单位或者个人进行调查期间", "被调查的当事人书面申请", "承诺在认可的期限内纠正涉嫌违法行为、赔偿有关交易者损失、消除损害或者不良影响"])
+
+@[legal_model] def nvart112p1r1Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 112 "1" "被调查的当事人履行承诺的，国务院期货监督管理机构可以决定终止调查；").literalModel
+    "第 112 条第 1 款/项规范（记录 1）。"
+    "仅核对第 112 条第 1 款/项对应规范。"
+    [.art112p1r1]
+
+@[legal_model] def nvart112p1r1Mapping : LegalModel.EnumerationMapping nvart112p1r1Model :=
+  nvart112p1r1Model.mapSingleExplicit "被调查的当事人履行承诺的，国务院期货监督管理机构可以决定终止调查" [.art112p1r1]
+
+@[norm_projection] def nvart112p1r1Projection : LegalModel.EnumerationProjection nvart112p1r1Model :=
+  nvart112p1r1Mapping.statement .authority "国务院期货监督管理机构"
+    (decode := nvart112p1r1Mapping.decodeExact "决定终止调查" "被调查的当事人履行承诺的，国务院期货监督管理机构可以决定终止调查")
+    (prerequisites := ["被调查的当事人履行承诺"])
+
+@[legal_model] def nvart112p1r2Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 112 "1" "被调查的当事人未履行承诺或者有国务院规定的其他情形的，应当恢复调查。").literalModel
+    "第 112 条第 1 款/项规范（记录 2）。"
+    "仅核对第 112 条第 1 款/项对应规范。"
+    [.art112p1r2]
+
+@[legal_model] def nvart112p1r2Mapping : LegalModel.EnumerationMapping nvart112p1r2Model :=
+  nvart112p1r2Model.mapSingleExplicit "被调查的当事人未履行承诺或者有国务院规定的其他情形的，应当恢复调查" [.art112p1r2]
+
+@[norm_projection] def nvart112p1r2Projection : LegalModel.EnumerationProjection nvart112p1r2Model :=
+  nvart112p1r2Mapping.statement .duty "国务院期货监督管理机构"
+    (decode := nvart112p1r2Mapping.decodeExact "恢复调查" "被调查的当事人未履行承诺或者有国务院规定的其他情形的，应当恢复调查")
+    (prerequisites := ["被调查的当事人未履行承诺或者有国务院规定的其他情形"])
+
+@[legal_model] def nvart112p1r3Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 112 "1" "具体办法由国务院规定。").literalModel
+    "第 112 条第 1 款/项规范（记录 3）。"
+    "仅核对第 112 条第 1 款/项对应规范。"
+    [.art112p1r3]
+
+@[legal_model] def nvart112p1r3Mapping : LegalModel.EnumerationMapping nvart112p1r3Model :=
+  nvart112p1r3Model.mapSingleExplicit "具体办法由国务院规定" [.art112p1r3]
+
+@[norm_projection] def nvart112p1r3Projection : LegalModel.EnumerationProjection nvart112p1r3Model :=
+  nvart112p1r3Mapping.statement .other "国务院"
+    (decode := nvart112p1r3Mapping.decodeExact "规定具体办法" "具体办法由国务院规定")
+
+@[legal_model] def nvart112p2r0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 112 "2" "国务院期货监督管理机构中止或者终止调查的，应当按照规定公开相关信息。").literalModel
+    "第 112 条第 2 款/项规范（记录 0）。"
+    "仅核对第 112 条第 2 款/项对应规范。"
+    [.art112p2r0]
+
+@[legal_model] def nvart112p2r0Mapping : LegalModel.EnumerationMapping nvart112p2r0Model :=
+  nvart112p2r0Model.mapSingleExplicit "国务院期货监督管理机构中止或者终止调查的，应当按照规定公开相关信息" [.art112p2r0]
+
+@[norm_projection] def nvart112p2r0Projection : LegalModel.EnumerationProjection nvart112p2r0Model :=
+  nvart112p2r0Mapping.statement .duty "国务院期货监督管理机构"
+    (decode := nvart112p2r0Mapping.decodeExact "按照规定公开相关信息" "国务院期货监督管理机构中止或者终止调查的，应当按照规定公开相关信息")
+    (prerequisites := ["中止或者终止调查"])
+
+@[legal_model] def nvart112p1TruncSeg0Model : LegalModel (List FuturesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_023", "2022-04-20"⟩ 112 "1" "国务院期货监督管理机构对涉嫌期货违法的单位或者个人进行调查期间，被调查的当事人书面申请，承诺在国务院期货监督管理机构认可的期限内纠正涉嫌违法行为，赔偿有关交易者损失，消除损害或者不良影响的，").literalModel
+    "第 112 条第 1 款上游抽取截断片段的本地完整映射。"
+    "仅核对第 112 条第 1 款上游抽取截断正文。"
+    [.art112p1TruncSeg0]
+
+@[legal_model] def nvart112p1TruncSeg0Mapping : LegalModel.EnumerationMapping nvart112p1TruncSeg0Model :=
+  nvart112p1TruncSeg0Model.mapSingleExplicit "国务院期货监督管理机构对涉嫌期货违法的单位或者个人进行调查期间，被调查的当事人书面申请，承诺在国务院期货监督管理机构认可的期限内纠正涉嫌违法行为，赔偿有关交易者损失，消除损害或者不良影响的"
+  [.art112p1TruncSeg0]
 
 end CnLaw.Semantics.FuturesSupervision

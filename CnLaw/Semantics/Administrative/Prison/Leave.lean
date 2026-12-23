@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -12,6 +13,7 @@ import CnLaw.Kernel.Organization
 namespace CnLaw.Semantics.Administrative.Prison.Leave
 open CnLaw CnLaw.Organization
 
+@[legal_auxiliary "三值析取的真值表等价，供离监条件刻画证明复用"]
 private theorem or_established (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
   cases a <;> cases b <;> decide
@@ -19,7 +21,7 @@ private theorem or_established (a b : FactStatus) :
 /-! ## 第85条第一款 -/
 
 @[legal_source] def art85p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_022", "2026-04-30", ⟨85, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_022", "2026-04-30", 85, "1"⟩
   quotation := "被判处有期徒刑和被减为有期徒刑的罪犯，执行有期徒刑二分之一以上，在服刑期间一贯表现好，离开监狱没有再犯罪危险的，经本人书面承诺和亲属担保，监狱可以准其离监探亲。"
 
 /-- 分别记录判处有期徒刑与减为有期徒刑的事实状态。 -/
@@ -77,11 +79,11 @@ theorem visit_iff (v : Visit) :
 /-! ## 第85条第二款与第86条 -/
 
 @[legal_source] def art85p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_022", "2026-04-30", ⟨85, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_022", "2026-04-30", 85, "2"⟩
   quotation := "监狱应当根据情况合理设定罪犯离监探亲的次数和时间。监狱准许罪犯离监探亲的，应当将有关情况及时通知探亲地公安机关，罪犯应当及时向探亲地公安机关报到，主动接受公安机关监督。"
 
 @[legal_source] def art86p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_022", "2026-04-30", ⟨86, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_022", "2026-04-30", 86, "1"⟩
   quotation := "被判处有期徒刑和被减为有期徒刑的罪犯，其配偶、直系亲属或者监护人病危、死亡的，或者家中发生重大变故，确需本人离监处理的，经本人书面申请，监狱可以根据情况特许其离监探望或者处理，由监狱人民警察押解。"
 
 /-- 亲属关系与病危或死亡须指向同一人。家庭变故单列，不能用一般变故替代重大变故。 -/
@@ -120,7 +122,7 @@ theorem special_iff (c : Special) :
   simp [specialBasis, FactStatus.all, FactStatus.and_eq_established_iff, or_established]
 
 /-- 每项只问相应离监途径是否触发该义务，不推论其他法源下没有义务。 -/
-@[legal_model] inductive Duty where
+@[legal_model, legal_non_action] inductive Duty where
   | prisonNotifyPolice | prisonerReport | prisonerAcceptSupervision | prisonPoliceEscort
   deriving DecidableEq
 
@@ -144,7 +146,7 @@ theorem duties_iff (v s : FactStatus) (d : Duty) :
 /-! ## 第111条 -/
 
 @[legal_source] def art111p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_022", "2026-04-30", ⟨111, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_022", "2026-04-30", 111, "1"⟩
   quotation := "未成年犯的通信、会见、离监探亲和特许离监，条件可以比照成年犯适当放宽。"
 
 /-- baseline 取相应成年犯条件判断。relaxed 是已核定适当放宽且放宽后满足条件的事实状态。 -/
@@ -196,5 +198,133 @@ example :
 example : withRelaxation .negated .established .undetermined = .undetermined ∧
     withRelaxation .negated .established .established = .established ∧
     withRelaxation .negated .negated .established = .negated := by decide
+
+/-! ## 义务明列映射与逐条原文—规则机器核验投影（第85、86、111条） -/
+
+@[legal_model] def visitDuties : LegalModel (List Duty) :=
+  art85p2.literalModel
+    "准许离监探亲触发监狱通知探亲地公安机关、罪犯及时报到与主动接受监督三项义务。"
+    "仅列第85条第2款明列的三项离监探亲后续义务。"
+    [.prisonNotifyPolice, .prisonerReport, .prisonerAcceptSupervision]
+
+@[legal_model] def visitDutiesMapping : LegalModel.EnumerationMapping visitDuties :=
+  visitDuties.mapAtoms [
+    ("将有关情况及时通知探亲地公安机关", .prisonNotifyPolice),
+    ("及时向探亲地公安机关报到", .prisonerReport),
+    ("主动接受公安机关监督", .prisonerAcceptSupervision)
+  ]
+
+@[legal_model] def escortDuties : LegalModel (List Duty) :=
+  art86p1.literalModel
+    "特许离监探望或者处理由监狱人民警察押解。"
+    "仅列第86条明列的押解义务。"
+    [.prisonPoliceEscort]
+
+@[legal_model] def escortDutiesMapping : LegalModel.EnumerationMapping escortDuties :=
+  escortDuties.mapSingleExplicit "由监狱人民警察押解" [.prisonPoliceEscort]
+
+/-- 第85、86、111条各款分句的规范核验标识。 -/
+@[legal_model, legal_non_action] inductive LeaveClause where
+  | art85Para1HomeLeavePermission
+  | art85Para2SetFrequencyAndDuration
+  | art85Para2NotifyLocalPolice
+  | art85Para2ReportAndSupervision
+  | art86Para1SpecialLeavePermission
+  | art111Para1JuvenileRelaxation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art85Para1ClauseModel : LegalModel (List LeaveClause) :=
+  art85p1.literalModel
+    "满足有期徒刑、执行过半、一贯表现好、无再犯罪危险及书面承诺亲属担保的，监狱可准其离监探亲。"
+    "仅核对第85条第1款全文。"
+    [.art85Para1HomeLeavePermission]
+@[legal_model] def art85Para1ClauseMap : LegalModel.EnumerationMapping art85Para1ClauseModel :=
+  art85Para1ClauseModel.mapSingleExplicit
+    "被判处有期徒刑和被减为有期徒刑的罪犯，执行有期徒刑二分之一以上，在服刑期间一贯表现好，离开监狱没有再犯罪危险的，经本人书面承诺和亲属担保，监狱可以准其离监探亲"
+    [.art85Para1HomeLeavePermission]
+@[norm_projection] def art85Para1Projection : LegalModel.EnumerationProjection art85Para1ClauseModel :=
+  art85Para1ClauseMap.statement .permission "监狱"
+    (decode := art85Para1ClauseMap.decodeExact
+      "准其离监探亲"
+      "被判处有期徒刑和被减为有期徒刑的罪犯，执行有期徒刑二分之一以上，在服刑期间一贯表现好，离开监狱没有再犯罪危险的，经本人书面承诺和亲属担保，监狱可以准其离监探亲")
+    (prerequisites := ["被判处有期徒刑和被减为有期徒刑的罪犯", "执行有期徒刑二分之一以上",
+      "在服刑期间一贯表现好", "离开监狱没有再犯罪危险", "经本人书面承诺和亲属担保"])
+
+@[legal_model] def art85Para2Rec1Model : LegalModel (List LeaveClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 85 "2"
+    "监狱应当根据情况合理设定罪犯离监探亲的次数和时间。").literalModel
+    "监狱应当根据情况合理设定罪犯离监探亲的次数和时间。"
+    "仅核对第85条第2款第1句。"
+    [.art85Para2SetFrequencyAndDuration]
+@[legal_model] def art85Para2Rec1Map : LegalModel.EnumerationMapping art85Para2Rec1Model :=
+  art85Para2Rec1Model.mapSingleExplicit "监狱应当根据情况合理设定罪犯离监探亲的次数和时间" [.art85Para2SetFrequencyAndDuration]
+@[norm_projection] def art85Para2Rec1Projection : LegalModel.EnumerationProjection art85Para2Rec1Model :=
+  art85Para2Rec1Map.statement .duty "监狱"
+    (decode := art85Para2Rec1Map.decodeExact
+      "根据情况合理设定罪犯离监探亲的次数和时间"
+      "监狱应当根据情况合理设定罪犯离监探亲的次数和时间")
+
+@[legal_model] def art85Para2Rec2Model : LegalModel (List LeaveClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 85 "2"
+    "监狱准许罪犯离监探亲的，应当将有关情况及时通知探亲地公安机关，").literalModel
+    "监狱准许罪犯离监探亲的应当将有关情况及时通知探亲地公安机关。"
+    "仅核对第85条第2款第2分句。"
+    [.art85Para2NotifyLocalPolice]
+@[legal_model] def art85Para2Rec2Map : LegalModel.EnumerationMapping art85Para2Rec2Model :=
+  art85Para2Rec2Model.mapSingleExplicit "监狱准许罪犯离监探亲的，应当将有关情况及时通知探亲地公安机关" [.art85Para2NotifyLocalPolice]
+@[norm_projection] def art85Para2Rec2Projection : LegalModel.EnumerationProjection art85Para2Rec2Model :=
+  art85Para2Rec2Map.statement .duty "监狱"
+    (decode := art85Para2Rec2Map.decodeExact
+      "将有关情况及时通知探亲地公安机关"
+      "监狱准许罪犯离监探亲的，应当将有关情况及时通知探亲地公安机关")
+    (prerequisites := ["监狱准许罪犯离监探亲"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def art85Para2Rec3Model : LegalModel (List LeaveClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_022", "2026-04-30"⟩ 85 "2"
+    "罪犯应当及时向探亲地公安机关报到，主动接受公安机关监督。").literalModel
+    "罪犯应当及时向探亲地公安机关报到并主动接受公安机关监督。"
+    "仅核对第85条第2款第3分句。"
+    [.art85Para2ReportAndSupervision]
+@[legal_model] def art85Para2Rec3Map : LegalModel.EnumerationMapping art85Para2Rec3Model :=
+  art85Para2Rec3Model.mapSingleExplicit "罪犯应当及时向探亲地公安机关报到，主动接受公安机关监督" [.art85Para2ReportAndSupervision]
+@[norm_projection] def art85Para2Rec3Projection : LegalModel.EnumerationProjection art85Para2Rec3Model :=
+  art85Para2Rec3Map.statement .duty "罪犯"
+    (decode := art85Para2Rec3Map.decodeExact
+      "及时向探亲地公安机关报到，主动接受公安机关监督"
+      "罪犯应当及时向探亲地公安机关报到，主动接受公安机关监督")
+    (prerequisites := ["监狱准许罪犯离监探亲"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def art86ClauseModel : LegalModel (List LeaveClause) :=
+  art86p1.literalModel
+    "亲属监护人病危死亡或家中重大变故确需本人离监处理，经书面申请，监狱可特许离监并由监狱人民警察押解。"
+    "仅核对第86条全文。"
+    [.art86Para1SpecialLeavePermission]
+@[legal_model] def art86ClauseMap : LegalModel.EnumerationMapping art86ClauseModel :=
+  art86ClauseModel.mapSingleExplicit
+    "被判处有期徒刑和被减为有期徒刑的罪犯，其配偶、直系亲属或者监护人病危、死亡的，或者家中发生重大变故，确需本人离监处理的，经本人书面申请，监狱可以根据情况特许其离监探望或者处理，由监狱人民警察押解"
+    [.art86Para1SpecialLeavePermission]
+@[norm_projection] def art86Projection : LegalModel.EnumerationProjection art86ClauseModel :=
+  art86ClauseMap.statement .permission "监狱"
+    (decode := art86ClauseMap.decodeExact
+      "特许其离监探望或者处理"
+      "被判处有期徒刑和被减为有期徒刑的罪犯，其配偶、直系亲属或者监护人病危、死亡的，或者家中发生重大变故，确需本人离监处理的，经本人书面申请，监狱可以根据情况特许其离监探望或者处理，由监狱人民警察押解")
+    (prerequisites := ["被判处有期徒刑和被减为有期徒刑的罪犯",
+      "其配偶、直系亲属或者监护人病危、死亡的，或者家中发生重大变故，确需本人离监处理的",
+      "经本人书面申请"])
+
+@[legal_model] def art111ClauseModel : LegalModel (List LeaveClause) :=
+  art111p1.literalModel
+    "未成年犯的通信、会见、离监探亲和特许离监条件可以比照成年犯适当放宽。"
+    "仅核对第111条全文。"
+    [.art111Para1JuvenileRelaxation]
+@[legal_model] def art111ClauseMap : LegalModel.EnumerationMapping art111ClauseModel :=
+  art111ClauseModel.mapSingleExplicit "未成年犯的通信、会见、离监探亲和特许离监，条件可以比照成年犯适当放宽" [.art111Para1JuvenileRelaxation]
+@[norm_projection] def art111Projection : LegalModel.EnumerationProjection art111ClauseModel :=
+  art111ClauseMap.statement .permission "未成年犯"
+    (decode := art111ClauseMap.decodeExact
+      "通信、会见、离监探亲和特许离监的条件可以比照成年犯适当放宽"
+      "未成年犯的通信、会见、离监探亲和特许离监，条件可以比照成年犯适当放宽")
 
 end CnLaw.Semantics.Administrative.Prison.Leave

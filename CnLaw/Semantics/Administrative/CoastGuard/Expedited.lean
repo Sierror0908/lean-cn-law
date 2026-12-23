@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -16,7 +17,7 @@ namespace CnLaw.Semantics.Administrative.CoastGuard.Expedited
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art31 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_073", "2021-02-01", 31, "1"⟩
+  provision := ⟨.registered "cn_04_073", "2021-01-22", 31, "1"⟩
   quotation := "海上行政案件有下列情形之一，不适用快速办理：\n（一）依法应当适用听证程序的；\n（二）可能作出十日以上行政拘留处罚的；\n（三）有重大社会影响的；\n（四）可能涉嫌犯罪的；\n（五）其他不宜快速办理的。"
 
 /-- 依次为法定听证、可能拘留达到门槛、重大社会影响、可能涉嫌犯罪和兜底事由。 -/
@@ -91,7 +92,7 @@ theorem detention_boundary (d : Option Nat) :
         FactStatus.ofBool, FactStatus.not, FactStatus.and]
 
 @[legal_source] def art30p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_073", "2021-02-01", 30, "1"⟩
+  provision := ⟨.registered "cn_04_073", "2021-01-22", 30, "1"⟩
   quotation := "对不适用当场处罚，但事实清楚，当事人自愿认错认罚，且对违法事实和法律适用没有异议的海上行政案件，海警机构征得当事人书面同意后，可以通过简化取证方式和审核审批等措施快速办理。"
 
 /-- 当场处罚的可适用性、事实清楚、自愿认错认罚、两类异议、书面同意各自核定。 -/
@@ -142,7 +143,7 @@ example :
     eligible.expected {c with legalObjection := .established} = .negated := by decide
 
 @[legal_source] def art30p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_073", "2021-02-01", 30, "4"⟩
+  provision := ⟨.registered "cn_04_073", "2021-01-22", 30, "4"⟩
   quotation := "对快速办理的海上行政案件，海警机构应当在当事人到案后四十八小时内作出处理决定。"
 
 /-- 已快速办理且已有处理决定的案件。输入为依法计入期间的秒数，未核定时不判断迟延。 -/
@@ -172,5 +173,223 @@ theorem timing_unknown_iff (elapsed : Option Nat) :
 example : timely.expected (some 172799) = .established ∧
     timely.expected (some 172800) = .established ∧
     timely.expected (some 172801) = .negated := by decide
+
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第30、31条） -/
+
+/-- 第31条第1.1款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt31p1_1Item1Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt31p1_1Item1Scope : LegalModel (List NvArt31p1_1Item1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 31) "1.1"
+    "（一）依法应当适用听证程序的；").literalModel
+    "对应第31条第1.1款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt31p1_1Item1Mapping : LegalModel.EnumerationMapping nvArt31p1_1Item1Scope :=
+  nvArt31p1_1Item1Scope.mapSingle "（一）依法应当适用听证程序的；"
+
+/-- 第31条第1.2款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt31p1_2Item2Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt31p1_2Item2Scope : LegalModel (List NvArt31p1_2Item2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 31) "1.2"
+    "（二）可能作出十日以上行政拘留处罚的；").literalModel
+    "对应第31条第1.2款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt31p1_2Item2Mapping : LegalModel.EnumerationMapping nvArt31p1_2Item2Scope :=
+  nvArt31p1_2Item2Scope.mapSingle "（二）可能作出十日以上行政拘留处罚的；"
+
+/-- 第31条第1.3款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt31p1_3Item3Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt31p1_3Item3Scope : LegalModel (List NvArt31p1_3Item3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 31) "1.3"
+    "（三）有重大社会影响的；").literalModel
+    "对应第31条第1.3款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt31p1_3Item3Mapping : LegalModel.EnumerationMapping nvArt31p1_3Item3Scope :=
+  nvArt31p1_3Item3Scope.mapSingle "（三）有重大社会影响的；"
+
+/-- 第31条第1.4款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt31p1_4Item4Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt31p1_4Item4Scope : LegalModel (List NvArt31p1_4Item4Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 31) "1.4"
+    "（四）可能涉嫌犯罪的；").literalModel
+    "对应第31条第1.4款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt31p1_4Item4Mapping : LegalModel.EnumerationMapping nvArt31p1_4Item4Scope :=
+  nvArt31p1_4Item4Scope.mapSingle "（四）可能涉嫌犯罪的；"
+
+/-- 第31条第1.5款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt31p1_5Item5Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt31p1_5Item5Scope : LegalModel (List NvArt31p1_5Item5Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 31) "1.5"
+    "（五）其他不宜快速办理的。").literalModel
+    "对应第31条第1.5款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt31p1_5Item5Mapping : LegalModel.EnumerationMapping nvArt31p1_5Item5Scope :=
+  nvArt31p1_5Item5Scope.mapSingle "（五）其他不宜快速办理的。"
+
+/-- 第30条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt30p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p1Scope : LegalModel (List NvArt30p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 30) "1"
+    "对不适用当场处罚，但事实清楚，当事人自愿认错认罚，且对违法事实和法律适用没有异议的海上行政案件，海警机构征得当事人书面同意后，可以通过简化取证方式和审核审批等措施快速办理。").literalModel
+    "对应第30条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p1Mapping : LegalModel.EnumerationMapping nvArt30p1Scope :=
+  nvArt30p1Scope.mapSingle "对不适用当场处罚，但事实清楚，当事人自愿认错认罚，且对违法事实和法律适用没有异议的海上行政案件，海警机构征得当事人书面同意后，可以通过简化取证方式和审核审批等措施快速办理。"
+
+@[norm_projection] def nvArt30p1Projection :
+    LegalModel.EnumerationProjection nvArt30p1Scope :=
+  nvArt30p1Mapping.statement .permission "海警机构"
+    (decode := nvArt30p1Mapping.decodeExact
+      "通过简化取证方式和审核审批等措施快速办理海上行政案件"
+      "对不适用当场处罚，但事实清楚，当事人自愿认错认罚，且对违法事实和法律适用没有异议的海上行政案件，海警机构征得当事人书面同意后，可以通过简化取证方式和审核审批等措施快速办理。")
+    (prerequisites := ["不适用当场处罚，但事实清楚，当事人自愿认错认罚，且对违法事实和法律适用没有异议", "征得当事人书面同意"])
+
+/-- 第30条第2款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt30p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p2Scope : LegalModel (List NvArt30p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 30) "2"
+    "对符合快速办理条件的海上行政案件，当事人在自行书写材料或者询问笔录中承认违法事实、认错认罚，并有视听资料、电子数据、检查笔录等关键证据能够相互印证的，海警机构可以不再开展其他调查取证工作。").literalModel
+    "对应第30条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p2Mapping : LegalModel.EnumerationMapping nvArt30p2Scope :=
+  nvArt30p2Scope.mapSingle "对符合快速办理条件的海上行政案件，当事人在自行书写材料或者询问笔录中承认违法事实、认错认罚，并有视听资料、电子数据、检查笔录等关键证据能够相互印证的，海警机构可以不再开展其他调查取证工作。"
+
+@[norm_projection] def nvArt30p2Projection :
+    LegalModel.EnumerationProjection nvArt30p2Scope :=
+  nvArt30p2Mapping.statement .permission "海警机构"
+    (decode := nvArt30p2Mapping.decodeExact
+      "不再开展其他调查取证工作"
+      "对符合快速办理条件的海上行政案件，当事人在自行书写材料或者询问笔录中承认违法事实、认错认罚，并有视听资料、电子数据、检查笔录等关键证据能够相互印证的，海警机构可以不再开展其他调查取证工作。")
+    (prerequisites := ["符合快速办理条件的海上行政案件", "当事人在自行书写材料或者询问笔录中承认违法事实、认错认罚", "有视听资料、电子数据、检查笔录等关键证据能够相互印证"])
+
+/-- 第30条第3款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt30p3aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p3aScope : LegalModel (List NvArt30p3aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 30) "3"
+    "使用执法记录仪等设备对询问过程录音录像的，可以替代书面询问笔录。").literalModel
+    "对应第30条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p3aMapping : LegalModel.EnumerationMapping nvArt30p3aScope :=
+  nvArt30p3aScope.mapSingle "使用执法记录仪等设备对询问过程录音录像的，可以替代书面询问笔录。"
+
+@[norm_projection] def nvArt30p3aProjection :
+    LegalModel.EnumerationProjection nvArt30p3aScope :=
+  nvArt30p3aMapping.statement .permission "海警机构"
+    (decode := nvArt30p3aMapping.decodeExact
+      "使用执法记录仪等设备对询问过程录音录像替代书面询问笔录"
+      "使用执法记录仪等设备对询问过程录音录像的，可以替代书面询问笔录。")
+    (prerequisites := ["使用执法记录仪等设备对询问过程录音录像"])
+
+/-- 第30条第3款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt30p3bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p3bScope : LegalModel (List NvArt30p3bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 30) "3"
+    "必要时，对视听资料的关键内容和相应时间段等作文字说明。").literalModel
+    "对应第30条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p3bMapping : LegalModel.EnumerationMapping nvArt30p3bScope :=
+  nvArt30p3bScope.mapSingle "必要时，对视听资料的关键内容和相应时间段等作文字说明。"
+
+@[norm_projection] def nvArt30p3bProjection :
+    LegalModel.EnumerationProjection nvArt30p3bScope :=
+  nvArt30p3bMapping.statement .permission "海警机构"
+    (decode := nvArt30p3bMapping.decodeExact
+      "对视听资料的关键内容和相应时间段等作文字说明"
+      "必要时，对视听资料的关键内容和相应时间段等作文字说明。")
+    (prerequisites := ["必要时"])
+
+/-- 第30条第4款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt30p4Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p4Scope : LegalModel (List NvArt30p4Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 30) "4"
+    "对快速办理的海上行政案件，海警机构应当在当事人到案后四十八小时内作出处理决定。").literalModel
+    "对应第30条第4款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p4Mapping : LegalModel.EnumerationMapping nvArt30p4Scope :=
+  nvArt30p4Scope.mapSingle "对快速办理的海上行政案件，海警机构应当在当事人到案后四十八小时内作出处理决定。"
+
+@[norm_projection] def nvArt30p4Projection :
+    LegalModel.EnumerationProjection nvArt30p4Scope :=
+  nvArt30p4Mapping.statement .duty "海警机构"
+    (decode := nvArt30p4Mapping.decodeExact
+      "在当事人到案后四十八小时内作出处理决定"
+      "对快速办理的海上行政案件，海警机构应当在当事人到案后四十八小时内作出处理决定。")
+    (prerequisites := ["对快速办理的海上行政案件"])
+    (proceduralTiming := some "当事人到案后四十八小时内")
+    (quantityConstraint := some "四十八小时")
+
+/-- 第31条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt31p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt31p1Scope : LegalModel (List NvArt31p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_073", "2021-01-22"⟩ (.ordinary 31) "1"
+    "海上行政案件有下列情形之一，不适用快速办理").literalModel
+    "对应第31条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt31p1Mapping : LegalModel.EnumerationMapping nvArt31p1Scope :=
+  nvArt31p1Scope.mapSingle "海上行政案件有下列情形之一，不适用快速办理"
+
+@[norm_projection] def nvArt31p1Projection :
+    LegalModel.EnumerationProjection nvArt31p1Scope :=
+  nvArt31p1Mapping.statement .exemption "海警机构"
+    (decode := nvArt31p1Mapping.decodeExact
+      "不适用快速办理"
+      "海上行政案件有下列情形之一，不适用快速办理")
+    (prerequisites := ["海上行政案件有下列情形之一：依法应当适用听证程序的；可能作出十日以上行政拘留处罚的；有重大社会影响的；可能涉嫌犯罪的；其他不宜快速办理的"])
 
 end CnLaw.Semantics.Administrative.CoastGuard.Expedited

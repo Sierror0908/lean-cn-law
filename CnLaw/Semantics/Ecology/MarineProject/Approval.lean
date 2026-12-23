@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 
@@ -23,14 +24,14 @@ open CnLaw.Semantics.Constitution.LocalOrgans
   deriving DecidableEq
 
 @[legal_model] def documents : LegalModel (List Document) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_013", "2002-01-01", 16, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_07_013", "2001-10-27", 16, "2"⟩,
         "申请使用海域的，申请人应当提交下列书面材料："⟩
      methods := [.literal]
      supporting := [
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 16, "2.1"⟩, "（一）海域使用申请书；"⟩, .relatedProvision, "申请书。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 16, "2.2"⟩, "（二）海域使用论证材料；"⟩, .relatedProvision, "用海论证。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 16, "2.3"⟩, "（三）相关的资信证明材料；"⟩, .relatedProvision, "资信证明。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 16, "2.4"⟩, "（四）法律、法规规定的其他书面材料。"⟩, .relatedProvision, "其他要求须有依据。"⟩]
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 16, "2.1"⟩, "（一）海域使用申请书；"⟩, .relatedProvision, "申请书。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 16, "2.2"⟩, "（二）海域使用论证材料；"⟩, .relatedProvision, "用海论证。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 16, "2.3"⟩, "（三）相关的资信证明材料；"⟩, .relatedProvision, "资信证明。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 16, "2.4"⟩, "（四）法律、法规规定的其他书面材料。"⟩, .relatedProvision, "其他要求须有依据。"⟩]
      conclusion := "各类材料累积要求，其他材料限法律、法规规定。"
      scopeNote := "只核申请材料，不判断受理或批准。" },
     [.application, .assessment, .credit, .additional]⟩
@@ -378,5 +379,228 @@ example :
 
 example : approverRefs.referent .council = some (.organization stateCouncilOrgId) ∧
     approverRefs.referent .local = some (.organizationType localGovernmentType) := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第16、17、18、19、21条） -/
+
+/-- 第16条第1款：单位和个人申请使用海域许可。 -/
+@[legal_model, legal_non_action] inductive Art16p1Perm where
+  | applyToMarineDepartment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16p1Scope : LegalModel (List Art16p1Perm) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 16) "1"
+    "单位和个人可以向县级以上人民政府海洋行政主管部门申请使用海域。").literalModel
+    "单位和个人可以向县级以上人民政府海洋行政主管部门申请使用海域。"
+    "对应第16条第1款。"
+    [.applyToMarineDepartment]
+
+@[legal_model] def art16p1Mapping : LegalModel.EnumerationMapping art16p1Scope :=
+  art16p1Scope.mapSingle "单位和个人可以向县级以上人民政府海洋行政主管部门申请使用海域"
+
+@[norm_projection] def art16p1Projection : LegalModel.EnumerationProjection art16p1Scope :=
+  art16p1Mapping.statement .permission "单位和个人"
+    (decode := art16p1Mapping.decodeWrapped "单位和个人可以")
+
+/-- 第16条第2款：申请使用海域提交四类书面材料义务。 -/
+@[legal_model, legal_non_action] inductive Art16p2Duty where
+  | submitWrittenMaterials
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16p2Scope : LegalModel (List Art16p2Duty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 16) "2"
+    "申请使用海域的，申请人应当提交下列书面材料：\n（一）海域使用申请书；\n（二）海域使用论证材料；\n（三）相关的资信证明材料；\n（四）法律、法规规定的其他书面材料。").literalModel
+    "申请使用海域的申请人应当提交申请书、论证材料、资信证明及其他法定书面材料。"
+    "对应第16条第2款全文与全部四项列举。"
+    [.submitWrittenMaterials]
+
+@[legal_model] def art16p2Mapping : LegalModel.EnumerationMapping art16p2Scope :=
+  art16p2Scope.mapSingle "申请使用海域的，申请人应当提交下列书面材料：\n（一）海域使用申请书；\n（二）海域使用论证材料；\n（三）相关的资信证明材料；\n（四）法律、法规规定的其他书面材料"
+
+@[norm_projection] def art16p2Projection : LegalModel.EnumerationProjection art16p2Scope :=
+  art16p2Mapping.statement .duty "申请人"
+    (decode := art16p2Mapping.decodeExact
+      "提交书面材料：海域使用申请书、海域使用论证材料、相关的资信证明材料、法律、法规规定的其他书面材料"
+      "申请使用海域的，申请人应当提交下列书面材料：\n（一）海域使用申请书；\n（二）海域使用论证材料；\n（三）相关的资信证明材料；\n（四）法律、法规规定的其他书面材料")
+    (prerequisites := ["申请使用海域"])
+    (joinPrintedLines := true)
+
+/-- 第17条第1款：海洋行政主管部门依区划审核并报批职权。 -/
+@[legal_model, legal_non_action] inductive Art17p1Power where
+  | reviewAndReportForApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art17p1Scope : LegalModel (List Art17p1Power) :=
+  ⟨review.reading, [.reviewAndReportForApproval]⟩
+
+@[legal_model] def art17p1Mapping : LegalModel.EnumerationMapping art17p1Scope :=
+  art17p1Scope.mapSingle "县级以上人民政府海洋行政主管部门依据海洋功能区划，对海域使用申请进行审核，并依照本法和省、自治区、直辖市人民政府的规定，报有批准权的人民政府批准"
+
+@[norm_projection] def art17p1Projection : LegalModel.EnumerationProjection art17p1Scope :=
+  art17p1Mapping.statement .authority "县级以上人民政府海洋行政主管部门"
+    (decode := art17p1Mapping.decodeExact
+      "依据海洋功能区划对海域使用申请进行审核，并依照本法和省、自治区、直辖市人民政府的规定，报有批准权的人民政府批准"
+      "县级以上人民政府海洋行政主管部门依据海洋功能区划，对海域使用申请进行审核，并依照本法和省、自治区、直辖市人民政府的规定，报有批准权的人民政府批准")
+
+/-- 第17条第2款：海洋行政主管部门审核时征求同级有关部门意见义务。 -/
+@[legal_model, legal_non_action] inductive Art17p2Duty where
+  | consultPeerDepartments
+  deriving DecidableEq, Repr
+
+@[legal_model] def art17p2Scope : LegalModel (List Art17p2Duty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 17) "2"
+    "海洋行政主管部门审核海域使用申请，应当征求同级有关部门的意见。").literalModel
+    "海洋行政主管部门审核海域使用申请应当征求同级有关部门意见。"
+    "对应第17条第2款。"
+    [.consultPeerDepartments]
+
+@[legal_model] def art17p2Mapping : LegalModel.EnumerationMapping art17p2Scope :=
+  art17p2Scope.mapSingle "海洋行政主管部门审核海域使用申请，应当征求同级有关部门的意见"
+
+@[norm_projection] def art17p2Projection : LegalModel.EnumerationProjection art17p2Scope :=
+  art17p2Mapping.statement .duty "海洋行政主管部门"
+    (decode := art17p2Mapping.decodeWrapped "海洋行政主管部门审核海域使用申请，应当")
+    (prerequisites := ["审核海域使用申请"])
+
+/-- 第18条第1款：五类项目用海报国务院审批程序。 -/
+@[legal_model, legal_non_action] inductive Art18p1Proc where
+  | reportToStateCouncilApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art18p1Scope : LegalModel (List Art18p1Proc) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 18) "1"
+    "下列项目用海，应当报国务院审批：\n（一）填海五十公顷以上的项目用海；\n（二）围海一百公顷以上的项目用海；\n（三）不改变海域自然属性的用海七百公顷以上的项目用海；\n（四）国家重大建设项目用海；\n（五）国务院规定的其他项目用海。").literalModel
+    "五类项目用海应当报国务院审批。"
+    "对应第18条第1款全文与全部五项列举。"
+    [.reportToStateCouncilApproval]
+
+@[legal_model] def art18p1Mapping : LegalModel.EnumerationMapping art18p1Scope :=
+  art18p1Scope.mapSingle "下列项目用海，应当报国务院审批：\n（一）填海五十公顷以上的项目用海；\n（二）围海一百公顷以上的项目用海；\n（三）不改变海域自然属性的用海七百公顷以上的项目用海；\n（四）国家重大建设项目用海；\n（五）国务院规定的其他项目用海"
+
+@[norm_projection] def art18p1Projection : LegalModel.EnumerationProjection art18p1Scope :=
+  art18p1Mapping.statement .procedure "国务院"
+    (decode := art18p1Mapping.decodeExact
+      "审批下列项目用海：填海五十公顷以上的项目用海；围海一百公顷以上的项目用海；不改变海域自然属性的用海七百公顷以上的项目用海；国家重大建设项目用海；国务院规定的其他项目用海"
+      "下列项目用海，应当报国务院审批：\n（一）填海五十公顷以上的项目用海；\n（二）围海一百公顷以上的项目用海；\n（三）不改变海域自然属性的用海七百公顷以上的项目用海；\n（四）国家重大建设项目用海；\n（五）国务院规定的其他项目用海")
+    (prerequisites := ["项目用海属于所列情形之一"])
+    (quantityConstraint := some "填海五十公顷以上；围海一百公顷以上；不改变海域自然属性的用海七百公顷以上")
+    (joinPrintedLines := true)
+
+/-- 第18条第2款：国务院授权省级政府规定其余项目用海审批权限。 -/
+@[legal_model, legal_non_action] inductive Art18p2Power where
+  | authorizeProvincialApprovalRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art18p2Scope : LegalModel (List Art18p2Power) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 18) "2"
+    "前款规定以外的项目用海的审批权限，由国务院授权省、自治区、直辖市人民政府规定。").literalModel
+    "前款规定以外项目用海的审批权限由国务院授权省级人民政府规定。"
+    "对应第18条第2款。"
+    [.authorizeProvincialApprovalRules]
+
+@[legal_model] def art18p2Mapping : LegalModel.EnumerationMapping art18p2Scope :=
+  art18p2Scope.mapSingle "前款规定以外的项目用海的审批权限，由国务院授权省、自治区、直辖市人民政府规定"
+
+@[norm_projection] def art18p2Projection : LegalModel.EnumerationProjection art18p2Scope :=
+  art18p2Mapping.statement .authority "国务院"
+    (decode := art18p2Mapping.decodeExact
+      "授权省、自治区、直辖市人民政府规定前款规定以外的项目用海的审批权限"
+      "前款规定以外的项目用海的审批权限，由国务院授权省、自治区、直辖市人民政府规定")
+
+/-- 第19条第1句：依法批准后登记造册并颁发海域使用权证书程序。 -/
+@[legal_model, legal_non_action] inductive Art19Register where
+  | registerAndIssueCertificate
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19RegisterScope : LegalModel (List Art19Register) :=
+  ⟨approvers.reading, [.registerAndIssueCertificate]⟩
+
+@[legal_model] def art19RegisterMapping : LegalModel.EnumerationMapping art19RegisterScope :=
+  art19RegisterScope.mapSingle "海域使用申请经依法批准后，国务院批准用海的，由国务院海洋行政主管部门登记造册，向海域使用申请人颁发海域使用权证书；地方人民政府批准用海的，由地方人民政府登记造册，向海域使用申请人颁发海域使用权证书"
+
+@[norm_projection] def art19RegisterProjection : LegalModel.EnumerationProjection art19RegisterScope :=
+  art19RegisterMapping.statement .procedure "国务院海洋行政主管部门或地方人民政府"
+    (decode := art19RegisterMapping.decodeExact
+      "登记造册，向海域使用申请人颁发海域使用权证书"
+      "海域使用申请经依法批准后，国务院批准用海的，由国务院海洋行政主管部门登记造册，向海域使用申请人颁发海域使用权证书；地方人民政府批准用海的，由地方人民政府登记造册，向海域使用申请人颁发海域使用权证书")
+    (prerequisites := ["海域使用申请经依法批准"])
+
+/-- 第19条第2句：海域使用申请人自领取证书之日起取得海域使用权。 -/
+@[legal_model, legal_non_action] inductive Art19Acquire where
+  | acquireSeaUseRightUponReceipt
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19AcquireScope : LegalModel (List Art19Acquire) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 19) "1"
+    "海域使用申请人自领取海域使用权证书之日起，取得海域使用权。").literalModel
+    "海域使用申请人自领取海域使用权证书之日起取得海域使用权。"
+    "对应第19条第2句。"
+    [.acquireSeaUseRightUponReceipt]
+
+@[legal_model] def art19AcquireMapping : LegalModel.EnumerationMapping art19AcquireScope :=
+  art19AcquireScope.mapSingle "海域使用申请人自领取海域使用权证书之日起，取得海域使用权"
+
+@[norm_projection] def art19AcquireProjection : LegalModel.EnumerationProjection art19AcquireScope :=
+  art19AcquireMapping.statement .right "海域使用申请人"
+    (decode := art19AcquireMapping.decodeWrapped "海域使用申请人自领取海域使用权证书之日起，")
+    (prerequisites := ["自领取海域使用权证书之日起"])
+    (proceduralTiming := some "自领取海域使用权证书之日起")
+
+/-- 第21条第1款：颁发海域使用权证书应当向社会公告。 -/
+@[legal_model, legal_non_action] inductive Art21p1Notice where
+  | announceCertificateIssuance
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p1Scope : LegalModel (List Art21p1Notice) :=
+  ⟨issueBreaches.reading, [.announceCertificateIssuance]⟩
+
+@[legal_model] def art21p1Mapping : LegalModel.EnumerationMapping art21p1Scope :=
+  art21p1Scope.mapSingle "颁发海域使用权证书，应当向社会公告"
+
+@[norm_projection] def art21p1Projection : LegalModel.EnumerationProjection art21p1Scope :=
+  art21p1Mapping.statement .duty "颁发海域使用权证书的机关"
+    (decode := art21p1Mapping.decodeWrapped "颁发海域使用权证书，应当")
+    (prerequisites := ["颁发海域使用权证书"])
+
+/-- 第21条第2款：除依法收取海域使用金外不得收取其他费用。 -/
+@[legal_model, legal_non_action] inductive Art21p2Ban where
+  | forbidOtherCertificateFees
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p2Scope : LegalModel (List Art21p2Ban) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 21) "2"
+    "颁发海域使用权证书，除依法收取海域使用金外，不得收取其他费用。").literalModel
+    "颁发海域使用权证书除依法收取海域使用金外不得收取其他费用。"
+    "对应第21条第2款。"
+    [.forbidOtherCertificateFees]
+
+@[legal_model] def art21p2Mapping : LegalModel.EnumerationMapping art21p2Scope :=
+  art21p2Scope.mapSingle "颁发海域使用权证书，除依法收取海域使用金外，不得收取其他费用"
+
+@[norm_projection] def art21p2Projection : LegalModel.EnumerationProjection art21p2Scope :=
+  art21p2Mapping.statement .prohibition "颁发海域使用权证书的机关"
+    (decode := art21p2Mapping.decodeWrapped "颁发海域使用权证书，除依法收取海域使用金外，不得")
+    (prerequisites := ["除依法收取海域使用金外"])
+    (exceptions := ["依法收取海域使用金"])
+
+/-- 第21条第3款：国务院规定海域使用权证书发放和管理办法。 -/
+@[legal_model, legal_non_action] inductive Art21p3Power where
+  | prescribeCertificateRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p3Scope : LegalModel (List Art21p3Power) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 21) "3"
+    "海域使用权证书的发放和管理办法，由国务院规定。").literalModel
+    "海域使用权证书的发放和管理办法由国务院规定。"
+    "对应第21条第3款。"
+    [.prescribeCertificateRules]
+
+@[legal_model] def art21p3Mapping : LegalModel.EnumerationMapping art21p3Scope :=
+  art21p3Scope.mapSingle "海域使用权证书的发放和管理办法，由国务院规定"
+
+@[norm_projection] def art21p3Projection : LegalModel.EnumerationProjection art21p3Scope :=
+  art21p3Mapping.statement .authority "国务院"
+    (decode := art21p3Mapping.decodeExact
+      "规定海域使用权证书的发放和管理办法"
+      "海域使用权证书的发放和管理办法，由国务院规定")
 
 end CnLaw.Semantics.MarineProject.Approval

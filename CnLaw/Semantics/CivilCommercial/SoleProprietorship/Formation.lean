@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.CivilCommercial.SoleProprietorship.Liquidation
 
@@ -26,19 +27,19 @@ open CnLaw CnLaw.Organization
   deriving DecidableEq, Repr
 
 @[legal_model] def requirements : LegalModel (List Requirement) :=
-  ⟨{ source := ⟨⟨.registered "cn_03_014", "2000-01-01", 8, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_03_014", "1999-08-30", 8, "1"⟩,
         "设立个人独资企业应当具备下列条件："⟩
      methods := [.literal]
      supporting := [
-       ⟨⟨⟨.registered "cn_03_014", "2000-01-01", 8, "1.1"⟩, "（一）投资人为一个自然人；"⟩,
+       ⟨⟨⟨.registered "cn_03_014", "1999-08-30", 8, "1.1"⟩, "（一）投资人为一个自然人；"⟩,
          .relatedProvision, "人数与自然人身份须同时符合。"⟩,
-       ⟨⟨⟨.registered "cn_03_014", "2000-01-01", 8, "1.2"⟩, "（二）有合法的企业名称；"⟩,
+       ⟨⟨⟨.registered "cn_03_014", "1999-08-30", 8, "1.2"⟩, "（二）有合法的企业名称；"⟩,
          .relatedProvision, "包括第11条的符合性要求。"⟩,
-       ⟨⟨⟨.registered "cn_03_014", "2000-01-01", 8, "1.3"⟩, "（三）有投资人申报的出资；"⟩,
+       ⟨⟨⟨.registered "cn_03_014", "1999-08-30", 8, "1.3"⟩, "（三）有投资人申报的出资；"⟩,
          .relatedProvision, "不另设最低出资额。"⟩,
-       ⟨⟨⟨.registered "cn_03_014", "2000-01-01", 8, "1.4"⟩,
+       ⟨⟨⟨.registered "cn_03_014", "1999-08-30", 8, "1.4"⟩,
          "（四）有固定的生产经营场所和必要的生产经营条件；"⟩, .relatedProvision, "两部分并列。"⟩,
-       ⟨⟨⟨.registered "cn_03_014", "2000-01-01", 8, "1.5"⟩, "（五）有必要的从业人员。"⟩,
+       ⟨⟨⟨.registered "cn_03_014", "1999-08-30", 8, "1.5"⟩, "（五）有必要的从业人员。"⟩,
          .relatedProvision, "人员必要性另核。"⟩]
      conclusion := "应当具备的五项按合取处理。"
      scopeNote := "只列第8条，投资人禁限另查。" },
@@ -267,5 +268,127 @@ example :
     requirements.reading.supporting.map
        (fun s => (s.source.provision.article, s.source.provision.paragraph)) =
        [(8, "1.1"), (8, "1.2"), (8, "1.3"), (8, "1.4"), (8, "1.5")] := by decide
+
+/-! ## NormVerify 逐条核验投影（第 2、8、11、12、16、18 条） -/
+
+/-- 第2条个人独资企业法定定义。 -/
+@[legal_model, legal_non_action] inductive Art2Definition where
+  | statutoryDefinition
+  deriving DecidableEq, Repr
+
+@[legal_model] def art2Scope : LegalModel (List Art2Definition) :=
+  personalBasis.withExpected [.statutoryDefinition]
+
+@[legal_model] def art2Mapping : LegalModel.EnumerationMapping art2Scope :=
+  art2Scope.mapSingle "本法所称个人独资企业，是指依照本法在中国境内设立，由一个自然人投资，财产为投资人个人所有，投资人以其个人财产对企业债务承担无限责任的经营实体"
+
+@[norm_projection] def art2Projection : LegalModel.EnumerationProjection art2Scope :=
+  art2Mapping.statement .composition "个人独资企业"
+    (decode := art2Mapping.decodeWrapped "本法所称个人独资企业，")
+
+/-- 第8条设立条件统领句与五项明列条件投影。 -/
+@[legal_model, legal_non_action] inductive Art8LeadClause where
+  | mustMeetConditions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art8LeadScope : LegalModel (List Art8LeadClause) :=
+  requirements.withExpected [.mustMeetConditions]
+
+@[legal_model] def art8LeadMapping : LegalModel.EnumerationMapping art8LeadScope :=
+  art8LeadScope.mapSingle "设立个人独资企业应当具备下列条件"
+
+@[norm_projection] def art8LeadProjection : LegalModel.EnumerationProjection art8LeadScope :=
+  art8LeadMapping.statement .duty "设立个人独资企业的申请人"
+    (decode := art8LeadMapping.decodeExact
+      "应当具备下列条件：投资人为一个自然人；有合法的企业名称；有投资人申报的出资；有固定的生产经营场所和必要的生产经营条件；有必要的从业人员"
+      "设立个人独资企业应当具备下列条件")
+    (prerequisites := ["设立个人独资企业"])
+
+@[norm_projection] def art8ItemsProjection : LegalModel.EnumerationProjection requirements :=
+  requirementTerms.statement .duty "设立个人独资企业的申请人"
+    (decode := requirementTerms.decodeStrippedSplit "；" (dropPre := "应当具备下列条件："))
+    (prerequisites := ["设立个人独资企业"])
+
+/-- 第8条全文五项设立条件完整法源词项映射（覆盖完整官方条文）。 -/
+@[legal_model] def art8FullItemsScope : LegalModel (List Requirement) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_014", "1999-08-30"⟩ 8 "1"
+    "设立个人独资企业应当具备下列条件：\n（一）投资人为一个自然人；\n（二）有合法的企业名称；\n（三）有投资人申报的出资；\n（四）有固定的生产经营场所和必要的生产经营条件；\n（五）有必要的从业人员。").literalModel
+    "设立个人独资企业应当具备五项法定条件。"
+    "对应第8条完整官方正文（五项明列条件）。"
+    [.soleNaturalPerson, .lawfulName, .declaredContribution, .premisesAndConditions, .personnel]
+
+@[legal_model] def art8FullItemsMapping : LegalModel.EnumerationMapping art8FullItemsScope :=
+  art8FullItemsScope.mapAtoms
+    [("投资人为一个自然人", .soleNaturalPerson),
+     ("有合法的企业名称", .lawfulName),
+     ("有投资人申报的出资", .declaredContribution),
+     ("有固定的生产经营场所和必要的生产经营条件", .premisesAndConditions),
+     ("有必要的从业人员", .personnel)]
+
+/-- 第11条企业名称符合性义务。 -/
+@[legal_model, legal_non_action] inductive Art11NameDuty where
+  | matchFormAndBusiness
+  deriving DecidableEq, Repr
+
+@[legal_model] def art11Scope : LegalModel (List Art11NameDuty) :=
+  nameFit.withExpected [.matchFormAndBusiness]
+
+@[legal_model] def art11Mapping : LegalModel.EnumerationMapping art11Scope :=
+  art11Scope.mapSingle "个人独资企业的名称应当与其责任形式及从事的营业相符合"
+
+@[norm_projection] def art11Projection : LegalModel.EnumerationProjection art11Scope :=
+  art11Mapping.statement .duty "个人独资企业"
+    (decode := art11Mapping.decodeWrapped "个人独资企业的")
+
+/-- 第12条登记机关十五日审查登记或书面说明理由不予登记程序。 -/
+@[legal_model, legal_non_action] inductive Art12RegistrationProcedure where
+  | registerOrRefuseWithinFifteenDays
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12Scope : LegalModel (List Art12RegistrationProcedure) :=
+  decision.withExpected [.registerOrRefuseWithinFifteenDays]
+
+@[legal_model] def art12Mapping : LegalModel.EnumerationMapping art12Scope :=
+  art12Scope.mapSingle "登记机关应当在收到设立申请文件之日起十五日内，对符合本法规定条件的，予以登记，发给营业执照；对不符合本法规定条件的，不予登记，并应当给予书面答复，说明理由"
+
+@[norm_projection] def art12Projection : LegalModel.EnumerationProjection art12Scope :=
+  art12Mapping.statement .procedure "登记机关"
+    (decode := art12Mapping.decodeExact
+      "在收到设立申请文件之日起十五日内，对符合本法规定条件的予以登记并发给营业执照；对不符合本法规定条件的不予登记，并应当给予书面答复，说明理由"
+      "登记机关应当在收到设立申请文件之日起十五日内，对符合本法规定条件的，予以登记，发给营业执照；对不符合本法规定条件的，不予登记，并应当给予书面答复，说明理由")
+    (prerequisites := ["收到设立申请文件"])
+    (proceduralTiming := some "收到设立申请文件之日起十五日内")
+    (quantityConstraint := some "十五日")
+
+/-- 第16条禁止从事营利性活动人员不得申请设立个人独资企业。 -/
+@[legal_model, legal_non_action] inductive Art16EligibilityBar where
+  | barredFromApplying
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16Scope : LegalModel (List Art16EligibilityBar) :=
+  barred.withExpected [.barredFromApplying]
+
+@[legal_model] def art16Mapping : LegalModel.EnumerationMapping art16Scope :=
+  art16Scope.mapSingle "法律、行政法规禁止从事营利性活动的人，不得作为投资人申请设立个人独资企业"
+
+@[norm_projection] def art16Projection : LegalModel.EnumerationProjection art16Scope :=
+  art16Mapping.statement .prohibition "法律、行政法规禁止从事营利性活动的人"
+    (decode := art16Mapping.decodeWrapped "法律、行政法规禁止从事营利性活动的人，")
+
+/-- 第18条明示以家庭共有财产出资的无限责任。 -/
+@[legal_model, legal_non_action] inductive Art18FamilyLiability where
+  | unlimitedFamilyPropertyLiability
+  deriving DecidableEq, Repr
+
+@[legal_model] def art18Scope : LegalModel (List Art18FamilyLiability) :=
+  familyBasis.withExpected [.unlimitedFamilyPropertyLiability]
+
+@[legal_model] def art18Mapping : LegalModel.EnumerationMapping art18Scope :=
+  art18Scope.mapSingle "个人独资企业投资人在申请企业设立登记时明确以其家庭共有财产作为个人出资的，应当依法以家庭共有财产对企业债务承担无限责任"
+
+@[norm_projection] def art18Projection : LegalModel.EnumerationProjection art18Scope :=
+  art18Mapping.statement .duty "个人独资企业投资人"
+    (decode := art18Mapping.decodeWrapped "个人独资企业投资人在申请企业设立登记时明确以其家庭共有财产作为个人出资的，应当")
+    (prerequisites := ["在申请企业设立登记时明确以其家庭共有财产作为个人出资"])
 
 end CnLaw.Semantics.SoleProprietorship.Formation

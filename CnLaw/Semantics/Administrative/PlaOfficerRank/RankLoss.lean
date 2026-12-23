@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -13,15 +14,15 @@ namespace CnLaw.Semantics.PlaOfficerRank
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art27p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_012", "1994-05-12", ⟨27, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_012", "1994-05-12", 27, "1"⟩
   quotation := "对撤销军官职务并取消军官身份的人员，取消其军官军衔。取消军官军衔的批准权限与首次批准授予该级军衔的权限相同。"
 
 @[legal_source] def art27p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_012", "1994-05-12", ⟨27, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_012", "1994-05-12", 27, "2"⟩
   quotation := "军官被开除军籍的，取消其军衔。取消军衔的批准权限与批准开除军籍的权限相同。"
 
 /-- 取消军衔所参照的批准权限，不指定具体机关。 -/
-@[legal_model] inductive ApprovalBasis where
+@[legal_model, legal_non_action] inductive ApprovalBasis where
   /-- 首次批准授予该级军衔。 -/
   | firstGrant
   /-- 批准开除军籍。 -/
@@ -65,15 +66,15 @@ theorem both_bases_iff (r s e : FactStatus) :
     · exact k.mpr he
 
 @[legal_source] def art28p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_012", "1994-05-12", ⟨28, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_012", "1994-05-12", 28, "1"⟩
   quotation := "军官犯罪，被依法判处剥夺政治权利或者三年以上有期徒刑的，由法院判决剥夺其军衔。"
 
 @[legal_source] def art28p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_012", "1994-05-12", ⟨28, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_012", "1994-05-12", 28, "2"⟩
   quotation := "退役军官犯罪的，依照前款规定剥夺其军衔。"
 
 /-- 就本条军衔核定的主体身份；预备役军衔另依其法。 -/
-@[legal_model] inductive Officer where
+@[legal_model, legal_non_action] inductive Officer where
   /-- 现役军官。 -/
   | active
   /-- 第二款转引的退役军官。 -/
@@ -81,7 +82,7 @@ theorem both_bases_iff (r s e : FactStatus) :
   deriving DecidableEq
 
 /-- 依法判处的有期徒刑，按宣告刑折算整月，不用实服期间。 -/
-@[legal_model] inductive PrisonTerm where
+@[legal_model, legal_non_action] inductive PrisonTerm where
   /-- 已核定未判有期徒刑。 -/
   | absent
   /-- 已核定的有期徒刑月数。 -/
@@ -89,6 +90,9 @@ theorem both_bases_iff (r s e : FactStatus) :
   /-- 未核定判处情况或刑期。 -/
   | unknown
   deriving DecidableEq
+
+attribute [legal_auxiliary "已核定未判有期徒刑的对照状态，不在条文明列刑罚门槛内"] PrisonTerm.absent
+attribute [legal_auxiliary "未核定判处情况或刑期的三值待定状态"] PrisonTerm.unknown
 
 /-- 只检查三年门槛，不校验所报刑期本身是否合法。 -/
 @[legal_model] def reachesThreeYears : PrisonTerm → FactStatus
@@ -115,6 +119,7 @@ theorem both_bases_iff (r s e : FactStatus) :
      externalFacts := ["同一案件的军官身份、犯罪事实、依法判处剥夺政治权利及有期徒刑情况。"] },
    deprivation⟩
 
+@[legal_auxiliary "三值析取的确证条件"]
 private theorem either_established (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
   cases a <;> cases b <;> decide
@@ -134,6 +139,7 @@ theorem deprivation_iff (o : Option Officer) (c p : FactStatus) (t : PrisonTerm)
   | some k =>
     cases k <;> simp [deprivation, FactStatus.and_eq_established_iff, either_established, ht]
 
+@[legal_auxiliary "三值合取的否定条件"]
 private theorem conjunction_negated (a b : FactStatus) :
     a.and b = .negated ↔ a = .negated ∨ b = .negated := by
   cases a <;> cases b <;> decide
@@ -166,7 +172,7 @@ theorem unknown_term (o : Officer) (p : FactStatus) :
   cases o <;> cases p <;> decide
 
 @[legal_source] def art28p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_012", "1994-05-12", ⟨28, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_04_012", "1994-05-12", 28, "3"⟩
   quotation := "军官犯罪被剥夺军衔，在服刑期满后，需要在军队中服役并授予军官军衔的，依照本条例第十六条的规定办理。"
 
 /-- 实际因犯罪被剥夺军衔、刑满后、需要服役和需要授衔四项事实。 -/
@@ -208,5 +214,121 @@ theorem court_cases :
     referToArt16 .established .negated .established .established = .negated ∧
     referToArt16 .established .established .established .established = .established ∧
     referToArt16 .undetermined .established .established .established = .undetermined := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第 27、28 条） -/
+
+/-- 第 27、28 条各规范分句的法定处理类别。 -/
+@[legal_model, legal_non_action] inductive RankLossNormClause where
+  | cancelOnRemovalAndStatusLoss
+  | cancelOnExpulsion
+  | referPostSentenceGrantToArt16
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27p1CancelClause : LegalModel (List RankLossNormClause) :=
+  (art27p1.atPosition 27 "1" "对撤销军官职务并取消军官身份的人员，取消其军官军衔。").literalModel
+    "撤销军官职务并取消军官身份时取消军官军衔。"
+    "仅核对第 27 条第 1 款前句的取消军衔规范。"
+    [.cancelOnRemovalAndStatusLoss]
+
+@[legal_model] def art27p1CancelMapping : LegalModel.EnumerationMapping art27p1CancelClause :=
+  art27p1CancelClause.mapSingleExplicit "对撤销军官职务并取消军官身份的人员，取消其军官军衔" [.cancelOnRemovalAndStatusLoss]
+
+@[norm_projection] def art27p1CancelProjection : LegalModel.EnumerationProjection art27p1CancelClause :=
+  art27p1CancelMapping.statement .duty "有权取消军官军衔的机关"
+    (decode := art27p1CancelMapping.decodeExact "取消其军官军衔"
+      "对撤销军官职务并取消军官身份的人员，取消其军官军衔")
+    (prerequisites := ["对撤销军官职务并取消军官身份的人员"])
+
+@[legal_model] def art27p1ApprovalBasis : LegalModel (List ApprovalBasis) :=
+  (art27p1.atPosition 27 "1" "取消军官军衔的批准权限与首次批准授予该级军衔的权限相同。").literalModel
+    "第 27 条第 1 款取消军官军衔的批准权限参照首次批准授予该级军衔的权限。"
+    "仅核对第 27 条第 1 款后句的权限转致。"
+    [.firstGrant]
+
+@[legal_model] def art27p1ApprovalBasisMapping : LegalModel.EnumerationMapping art27p1ApprovalBasis :=
+  art27p1ApprovalBasis.mapSingleExplicit "取消军官军衔的批准权限与首次批准授予该级军衔的权限相同" [.firstGrant]
+
+@[norm_projection] def art27p1ApprovalBasisProjection : LegalModel.EnumerationProjection art27p1ApprovalBasis :=
+  art27p1ApprovalBasisMapping.statement .procedure "取消军官军衔的批准机关"
+    (decode := art27p1ApprovalBasisMapping.decodeExact "批准权限与首次批准授予该级军衔的权限相同"
+      "取消军官军衔的批准权限与首次批准授予该级军衔的权限相同")
+    (prerequisites := ["取消军官军衔"])
+
+@[legal_model] def art27p2CancelClause : LegalModel (List RankLossNormClause) :=
+  (art27p2.atPosition 27 "2" "军官被开除军籍的，取消其军衔。").literalModel
+    "军官被开除军籍时取消其军衔。"
+    "仅核对第 27 条第 2 款前句的取消军衔规范。"
+    [.cancelOnExpulsion]
+
+@[legal_model] def art27p2CancelMapping : LegalModel.EnumerationMapping art27p2CancelClause :=
+  art27p2CancelClause.mapSingleExplicit "军官被开除军籍的，取消其军衔" [.cancelOnExpulsion]
+
+@[norm_projection] def art27p2CancelProjection : LegalModel.EnumerationProjection art27p2CancelClause :=
+  art27p2CancelMapping.statement .duty "有权取消军衔的机关"
+    (decode := art27p2CancelMapping.decodeExact "取消其军衔" "军官被开除军籍的，取消其军衔")
+    (prerequisites := ["军官被开除军籍"])
+
+@[legal_model] def art27p2ApprovalBasis : LegalModel (List ApprovalBasis) :=
+  (art27p2.atPosition 27 "2" "取消军衔的批准权限与批准开除军籍的权限相同。").literalModel
+    "第 27 条第 2 款取消军衔的批准权限参照批准开除军籍的权限。"
+    "仅核对第 27 条第 2 款后句的权限转致。"
+    [.expulsion]
+
+@[legal_model] def art27p2ApprovalBasisMapping : LegalModel.EnumerationMapping art27p2ApprovalBasis :=
+  art27p2ApprovalBasis.mapSingleExplicit "取消军衔的批准权限与批准开除军籍的权限相同" [.expulsion]
+
+@[norm_projection] def art27p2ApprovalBasisProjection : LegalModel.EnumerationProjection art27p2ApprovalBasis :=
+  art27p2ApprovalBasisMapping.statement .procedure "取消军衔的批准机关"
+    (decode := art27p2ApprovalBasisMapping.decodeExact "批准权限与批准开除军籍的权限相同"
+      "取消军衔的批准权限与批准开除军籍的权限相同")
+    (prerequisites := ["取消军衔"])
+
+@[legal_model] def art28p1DeprivationTerms : LegalModel (List (Officer × PrisonTerm)) :=
+  art28p1.literalModel
+    "现役军官犯罪被依法判处剥夺政治权利或者三年（36 个月）以上有期徒刑的，由法院判决剥夺其军衔。"
+    "仅核对第 28 条第 1 款的主体、三年门槛与判决剥夺规范。"
+    [(.active, .months 36)]
+
+@[legal_model] def art28p1DeprivationMapping : LegalModel.EnumerationMapping art28p1DeprivationTerms :=
+  art28p1DeprivationTerms.mapSingleExplicit "军官犯罪，被依法判处剥夺政治权利或者三年以上有期徒刑的，由法院判决剥夺其军衔" [(.active, .months 36)]
+
+@[norm_projection] def art28p1DeprivationProjection : LegalModel.EnumerationProjection art28p1DeprivationTerms :=
+  art28p1DeprivationMapping.statement .penalty "法院"
+    (decode := art28p1DeprivationMapping.decodeExact "判决剥夺其军衔"
+      "军官犯罪，被依法判处剥夺政治权利或者三年以上有期徒刑的，由法院判决剥夺其军衔")
+    (prerequisites := ["军官犯罪", "被依法判处剥夺政治权利或者三年以上有期徒刑"])
+    (quantityConstraint := some "三年以上有期徒刑")
+
+@[legal_model] def art28p2RetiredOfficer : LegalModel (List Officer) :=
+  art28p2.literalModel
+    "退役军官犯罪的，依照第 28 条第 1 款规定剥夺其军衔。"
+    "仅核对第 28 条第 2 款的退役军官准用规范。"
+    [.retired]
+
+@[legal_model] def art28p2RetiredOfficerMapping : LegalModel.EnumerationMapping art28p2RetiredOfficer :=
+  art28p2RetiredOfficer.mapSingleExplicit "退役军官犯罪的，依照前款规定剥夺其军衔" [.retired]
+
+@[norm_projection] def art28p2RetiredOfficerProjection : LegalModel.EnumerationProjection art28p2RetiredOfficer :=
+  art28p2RetiredOfficerMapping.statement .penalty "法院"
+    (decode := art28p2RetiredOfficerMapping.decodeExact "依照前款规定剥夺其军衔"
+      "退役军官犯罪的，依照前款规定剥夺其军衔")
+    (prerequisites := ["退役军官犯罪"])
+
+@[legal_model] def art28p3ReferralClause : LegalModel (List RankLossNormClause) :=
+  art28p3.literalModel
+    "军官犯罪被剥夺军衔，服刑期满后需在军队服役并授予军官军衔的，依照本条例第 16 条办理。"
+    "仅核对第 28 条第 3 款的刑满后转致规范。"
+    [.referPostSentenceGrantToArt16]
+
+@[legal_model] def art28p3ReferralMapping : LegalModel.EnumerationMapping art28p3ReferralClause :=
+  art28p3ReferralClause.mapSingleExplicit "军官犯罪被剥夺军衔，在服刑期满后，需要在军队中服役并授予军官军衔的，依照本条例第十六条的规定办理"
+  [.referPostSentenceGrantToArt16]
+
+@[norm_projection] def art28p3ReferralProjection : LegalModel.EnumerationProjection art28p3ReferralClause :=
+  art28p3ReferralMapping.statement .procedure "军官犯罪被剥夺军衔后需在军队中服役并授予军官军衔的人员"
+    (decode := art28p3ReferralMapping.decodeExact "依照本条例第十六条的规定办理"
+      "军官犯罪被剥夺军衔，在服刑期满后，需要在军队中服役并授予军官军衔的，依照本条例第十六条的规定办理")
+    (prerequisites := ["军官犯罪被剥夺军衔", "在服刑期满后", "需要在军队中服役并授予军官军衔"])
+    (proceduralTiming := some "服刑期满后")
 
 end CnLaw.Semantics.PlaOfficerRank

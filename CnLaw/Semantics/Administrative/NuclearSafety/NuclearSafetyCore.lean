@@ -1,6 +1,7 @@
 import Init
 
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 /-!
 # CnLaw.Semantics.NuclearSafetyCore — 《中华人民共和国核安全法》核心条文语义建模
 
@@ -138,7 +139,6 @@ theorem art28_patched_not_before_issuance (x : Nat) :
   omega
 
 /-- 寿期至少 72 个月时，补丁截止月与现行口径截止月一致（不改变长寿期情形）。 -/
-@[legal_auxiliary "修法候选口径的桥接性质证明，非现行法结论"]
 theorem art28_patched_agrees_long_life (x : Nat) (h : 72 ≤ x) :
     patchedRenewalDeadlineMonth x = renewalDeadlineMonth x := by
   unfold patchedRenewalDeadlineMonth renewalDeadlineMonth
@@ -405,27 +405,27 @@ def demoOutput : IO Unit := do
 如第 75 条第 1 款第（三）项记作 `"1（三）"`，所引项文保留官方项号与句末标点。 -/
 
 @[legal_source] def art27p3 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 27, "3"⟩, "核设施运行许可证的有效期为设计寿期。在有效期内，国务院核安全监督管理部门可以根据法律、行政法规和新的核安全标准的要求，对许可证规定的事项作出合理调整。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "3"⟩, "核设施运行许可证的有效期为设计寿期。在有效期内，国务院核安全监督管理部门可以根据法律、行政法规和新的核安全标准的要求，对许可证规定的事项作出合理调整。"⟩
 @[legal_source] def art28p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 28, "1"⟩, "核设施运行许可证有效期届满需要继续运行的，核设施营运单位应当于有效期届满前五年，向国务院核安全监督管理部门提出延期申请，并对其是否符合核安全标准进行论证、验证，经审查批准后，方可继续运行。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 28, "1"⟩, "核设施运行许可证有效期届满需要继续运行的，核设施营运单位应当于有效期届满前五年，向国务院核安全监督管理部门提出延期申请，并对其是否符合核安全标准进行论证、验证，经审查批准后，方可继续运行。"⟩
 @[legal_source] def art93p4 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 93, "4"⟩, "核设施营运单位，是指在中华人民共和国境内，申请或者持有核设施安全许可证，可以经营和运行核设施的单位。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 93, "4"⟩, "核设施营运单位，是指在中华人民共和国境内，申请或者持有核设施安全许可证，可以经营和运行核设施的单位。"⟩
 @[legal_source] def art79p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 79, "1"⟩, "违反本法规定，核设施营运单位有下列情形之一的，由国务院核安全监督管理部门责令改正，处一百万元以上五百万元以下的罚款；拒不改正的，责令停止建设或者停产整顿；有违法所得的，没收违法所得；造成环境污染的，责令限期采取治理措施消除污染，逾期不采取措施的，指定有能力的单位代为履行，所需费用由污染者承担；对直接负责的主管人员和其他直接责任人员，处五万元以上二十万元以下的罚款："⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 79, "1"⟩, "违反本法规定，核设施营运单位有下列情形之一的，由国务院核安全监督管理部门责令改正，处一百万元以上五百万元以下的罚款；拒不改正的，责令停止建设或者停产整顿；有违法所得的，没收违法所得；造成环境污染的，责令限期采取治理措施消除污染，逾期不采取措施的，指定有能力的单位代为履行，所需费用由污染者承担；对直接负责的主管人员和其他直接责任人员，处五万元以上二十万元以下的罚款：\n（一）未经许可，从事核设施建造、运行或者退役等活动的；\n（二）未经许可，变更许可文件规定条件的；\n（三）核设施运行许可证有效期届满，未经审查批准，继续运行核设施的；\n（四）未经审查批准，进口核设施的。"⟩
 @[legal_source] def art85p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 85, "1"⟩, "违反本法规定，未经许可持有核材料的，由国务院核工业主管部门没收非法持有的核材料，并处十万元以上五十万元以下的罚款；有违法所得的，没收违法所得。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 85, "1"⟩, "违反本法规定，未经许可持有核材料的，由国务院核工业主管部门没收非法持有的核材料，并处十万元以上五十万元以下的罚款；有违法所得的，没收违法所得。"⟩
 @[legal_source] def art66p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 66, "1"⟩, "核设施营运单位应当就涉及公众利益的重大核安全事项通过问卷调查、听证会、论证会、座谈会，或者采取其他形式征求利益相关方的意见，并以适当形式反馈。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 66, "1"⟩, "核设施营运单位应当就涉及公众利益的重大核安全事项通过问卷调查、听证会、论证会、座谈会，或者采取其他形式征求利益相关方的意见，并以适当形式反馈。"⟩
 @[legal_source] def art66p2 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 66, "2"⟩, "核设施所在地省、自治区、直辖市人民政府应当就影响公众利益的重大核安全事项举行听证会、论证会、座谈会，或者采取其他形式征求利益相关方的意见，并以适当形式反馈。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 66, "2"⟩, "核设施所在地省、自治区、直辖市人民政府应当就影响公众利益的重大核安全事项举行听证会、论证会、座谈会，或者采取其他形式征求利益相关方的意见，并以适当形式反馈。"⟩
 @[legal_source] def art75p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 75, "1"⟩, "违反本法规定，有下列情形之一的，对直接负责的主管人员和其他直接责任人员依法给予处分："⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 75, "1"⟩, "违反本法规定，有下列情形之一的，对直接负责的主管人员和其他直接责任人员依法给予处分：\n（一）国务院核安全监督管理部门或者其他有关部门未依法对许可申请进行审批的；\n（二）国务院有关部门或者核设施所在地省、自治区、直辖市人民政府指定的部门未依法公开核安全相关信息的；\n（三）核设施所在地省、自治区、直辖市人民政府未就影响公众利益的重大核安全事项征求利益相关方意见的；\n（四）国务院核安全监督管理部门或者其他有关部门未将监督检查情况形成报告，或者未建立档案的；\n（五）核安全监督检查人员执行监督检查任务，未出示有效证件，或者对获知的国家秘密、商业秘密、个人信息未依法予以保密的；\n（六）国务院核安全监督管理部门或者其他有关部门，省、自治区、直辖市人民政府有关部门有其他滥用职权、玩忽职守、徇私舞弊行为的。"⟩
 @[legal_source] def art75p3 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 75, "1（三）"⟩, "（三）核设施所在地省、自治区、直辖市人民政府未就影响公众利益的重大核安全事项征求利益相关方意见的；"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 75, "1.3"⟩, "（三）核设施所在地省、自治区、直辖市人民政府未就影响公众利益的重大核安全事项征求利益相关方意见的；"⟩
 @[legal_source] def art77p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 77, "1"⟩, "违反本法规定，有下列情形之一的，由国务院核安全监督管理部门或者其他有关部门责令改正，给予警告；情节严重的，处二十万元以上一百万元以下的罚款；拒不改正的，责令停止建设或者停产整顿："⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 77, "1"⟩, "违反本法规定，有下列情形之一的，由国务院核安全监督管理部门或者其他有关部门责令改正，给予警告；情节严重的，处二十万元以上一百万元以下的罚款；拒不改正的，责令停止建设或者停产整顿：\n（一）核设施营运单位未设置核设施纵深防御体系的；\n（二）核设施营运单位或者为其提供设备、工程以及服务等的单位未建立或者未实施质量保证体系的；\n（三）核设施营运单位未按照要求控制辐射照射剂量的；\n（四）核设施营运单位未建立核安全经验反馈体系的；\n（五）核设施营运单位未就涉及公众利益的重大核安全事项征求利益相关方意见的。"⟩
 @[legal_source] def art77p5 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 77, "1（五）"⟩, "（五）核设施营运单位未就涉及公众利益的重大核安全事项征求利益相关方意见的。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 77, "1.5"⟩, "（五）核设施营运单位未就涉及公众利益的重大核安全事项征求利益相关方意见的。"⟩
 
 @[legal_model] def modelArt27p3 : LegalModel (Nat → Int) := LegalModel.mk
   { source := art27p3
@@ -536,5 +536,241 @@ def demoOutput : IO Unit := do
     distinctTerms := by decide
     distinctValues := by decide
     complete := by decide }
+
+/-! ### 第 27、28、66 条全量官方条款单元映射与 NormVerify 结构化对照 -/
+
+/-- 第 27、28、66 条各官方款项规范单元标识（本模块主责条文；第 75、77、79、85、93 条由对应专题模块主责投影）。 -/
+@[legal_model, legal_non_action]
+inductive CoreNormUnit where
+  | art27p1Intro
+  | art27p1Item1
+  | art27p1Item2
+  | art27p1Item3
+  | art27p1Item4
+  | art27p1Item5
+  | art27p2
+  | art27p3
+  | art27p4Intro
+  | art27p4Item1
+  | art27p4Item2
+  | art27p4Item3
+  | art28p1
+  | art66p1
+  | art66p2
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27p1IntroModel : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "1"⟩,
+     "核设施首次装投料前，核设施营运单位应当向国务院核安全监督管理部门提出运行申请，并提交下列材料："⟩
+    "核设施首次装投料前，营运单位应当向国务院核安全监督管理部门提出运行申请并提交法定材料。"
+    "仅核对第27条第1款导语及其与骨架抽取记录的对照；五项具体材料另按子项逐一映射。"
+    [.art27p1Intro]
+
+@[legal_model] def art27p1IntroMapping : EnumerationMapping art27p1IntroModel :=
+  art27p1IntroModel.mapSingleExplicit
+    "核设施首次装投料前，核设施营运单位应当向国务院核安全监督管理部门提出运行申请，并提交下列材料："
+    [.art27p1Intro]
+
+@[norm_projection] def art27p1IntroProjection : EnumerationProjection art27p1IntroModel :=
+  art27p1IntroMapping.statement .duty "核设施营运单位"
+    (decode := art27p1IntroMapping.decodeExact
+      "向国务院核安全监督管理部门提出运行申请并提交法定材料"
+      "核设施首次装投料前，核设施营运单位应当向国务院核安全监督管理部门提出运行申请，并提交下列材料：")
+    (prerequisites := ["核设施首次装投料前"])
+    (proceduralTiming := some "首次装投料前")
+
+@[legal_model] def art27p1Item1Model : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "1.1"⟩, "（一）核设施运行申请书；"⟩
+    "第27条第1款第（一）项列明运行申请材料之一为核设施运行申请书。"
+    "仅映射第27条第1款第（一）项官方子项。"
+    [.art27p1Item1]
+
+@[legal_model] def art27p1Item1Mapping : EnumerationMapping art27p1Item1Model :=
+  art27p1Item1Model.mapSingleExplicit "（一）核设施运行申请书；" [.art27p1Item1]
+
+@[legal_model] def art27p1Item2Model : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "1.2"⟩, "（二）最终安全分析报告；"⟩
+    "第27条第1款第（二）项列明运行申请材料之一为最终安全分析报告。"
+    "仅映射第27条第1款第（二）项官方子项。"
+    [.art27p1Item2]
+
+@[legal_model] def art27p1Item2Mapping : EnumerationMapping art27p1Item2Model :=
+  art27p1Item2Model.mapSingleExplicit "（二）最终安全分析报告；" [.art27p1Item2]
+
+@[legal_model] def art27p1Item3Model : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "1.3"⟩, "（三）质量保证文件；"⟩
+    "第27条第1款第（三）项列明运行申请材料之一为质量保证文件。"
+    "仅映射第27条第1款第（三）项官方子项。"
+    [.art27p1Item3]
+
+@[legal_model] def art27p1Item3Mapping : EnumerationMapping art27p1Item3Model :=
+  art27p1Item3Model.mapSingleExplicit "（三）质量保证文件；" [.art27p1Item3]
+
+@[legal_model] def art27p1Item4Model : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "1.4"⟩, "（四）应急预案；"⟩
+    "第27条第1款第（四）项列明运行申请材料之一为应急预案。"
+    "仅映射第27条第1款第（四）项官方子项。"
+    [.art27p1Item4]
+
+@[legal_model] def art27p1Item4Mapping : EnumerationMapping art27p1Item4Model :=
+  art27p1Item4Model.mapSingleExplicit "（四）应急预案；" [.art27p1Item4]
+
+@[legal_model] def art27p1Item5Model : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "1.5"⟩, "（五）法律、行政法规规定的其他材料。"⟩
+    "第27条第1款第（五）项列明法律、行政法规规定的其他运行申请材料。"
+    "仅映射第27条第1款第（五）项官方子项。"
+    [.art27p1Item5]
+
+@[legal_model] def art27p1Item5Mapping : EnumerationMapping art27p1Item5Model :=
+  art27p1Item5Model.mapSingleExplicit "（五）法律、行政法规规定的其他材料。" [.art27p1Item5]
+
+@[legal_model] def art27p2Model : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "2"⟩,
+     "核设施营运单位取得核设施运行许可证后，应当按照许可证的规定运行。"⟩
+    "核设施营运单位取得运行许可证后应当按照许可证的规定运行。"
+    "仅核对第27条第2款运行合规义务。"
+    [.art27p2]
+
+@[legal_model] def art27p2Mapping : EnumerationMapping art27p2Model :=
+  art27p2Model.mapSingleExplicit "核设施营运单位取得核设施运行许可证后，应当按照许可证的规定运行。" [.art27p2]
+
+@[norm_projection] def art27p2Projection : EnumerationProjection art27p2Model :=
+  art27p2Mapping.statement .duty "核设施营运单位"
+    (decode := art27p2Mapping.decodeWrapped "核设施营运单位取得核设施运行许可证后，应当" "。")
+    (prerequisites := ["取得核设施运行许可证后"])
+
+@[legal_model] def art27p3UnitModel : LegalModel (List CoreNormUnit) :=
+  art27p3.literalModel
+    "核设施运行许可证有效期为设计寿期，有效期内国务院核安全监督管理部门可依法作出合理调整。"
+    "仅核对第27条第3款全文与抽取记录对照。"
+    [.art27p3]
+
+@[legal_model] def art27p3UnitMapping : EnumerationMapping art27p3UnitModel :=
+  art27p3UnitModel.mapSingleExplicit
+    "核设施运行许可证的有效期为设计寿期。在有效期内，国务院核安全监督管理部门可以根据法律、行政法规和新的核安全标准的要求，对许可证规定的事项作出合理调整。"
+    [.art27p3]
+
+@[norm_projection] def art27p3UnitProjection : EnumerationProjection art27p3UnitModel :=
+  art27p3UnitMapping.statement .authority "国务院核安全监督管理部门"
+    (decode := art27p3UnitMapping.decodeWrapped
+      "核设施运行许可证的有效期为设计寿期。在有效期内，国务院核安全监督管理部门可以根据法律、行政法规和新的核安全标准的要求，" "。")
+    (prerequisites := ["在核设施运行许可证有效期内", "根据法律、行政法规和新的核安全标准的要求"])
+    (proceduralTiming := some "有效期内")
+    (quantityConstraint := some "有效期为设计寿期")
+
+@[legal_model] def art27p4IntroModel : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "4"⟩,
+     "核设施营运单位调整下列事项的，应当报国务院核安全监督管理部门批准："⟩
+    "核设施营运单位调整法定重大事项的，应当报国务院核安全监督管理部门批准。"
+    "仅核对第27条第4款导语及抽取记录对照；三项调整事项另按子项逐一映射。"
+    [.art27p4Intro]
+
+@[legal_model] def art27p4IntroMapping : EnumerationMapping art27p4IntroModel :=
+  art27p4IntroModel.mapSingleExplicit
+    "核设施营运单位调整下列事项的，应当报国务院核安全监督管理部门批准："
+    [.art27p4Intro]
+
+@[norm_projection] def art27p4IntroProjection : EnumerationProjection art27p4IntroModel :=
+  art27p4IntroMapping.statement .duty "核设施营运单位"
+    (decode := art27p4IntroMapping.decodeExact
+      "报国务院核安全监督管理部门批准调整事项"
+      "核设施营运单位调整下列事项的，应当报国务院核安全监督管理部门批准：")
+    (prerequisites := [
+      "调整作为颁发运行许可证依据的重要构筑物、系统和设备",
+      "调整运行限值和条件",
+      "调整国务院核安全监督管理部门批准的与核安全有关的程序和其他文件"
+    ])
+
+@[legal_model] def art27p4Item1Model : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "4.1"⟩,
+     "（一）作为颁发运行许可证依据的重要构筑物、系统和设备；"⟩
+    "第27条第4款第（一）项列明作为颁发运行许可证依据的重要构筑物、系统和设备。"
+    "仅映射第27条第4款第（一）项官方子项。"
+    [.art27p4Item1]
+
+@[legal_model] def art27p4Item1Mapping : EnumerationMapping art27p4Item1Model :=
+  art27p4Item1Model.mapSingleExplicit "（一）作为颁发运行许可证依据的重要构筑物、系统和设备；" [.art27p4Item1]
+
+@[legal_model] def art27p4Item2Model : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "4.2"⟩, "（二）运行限值和条件；"⟩
+    "第27条第4款第（二）项列明运行限值和条件。"
+    "仅映射第27条第4款第（二）项官方子项。"
+    [.art27p4Item2]
+
+@[legal_model] def art27p4Item2Mapping : EnumerationMapping art27p4Item2Model :=
+  art27p4Item2Model.mapSingleExplicit "（二）运行限值和条件；" [.art27p4Item2]
+
+@[legal_model] def art27p4Item3Model : LegalModel (List CoreNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 27, "4.3"⟩,
+     "（三）国务院核安全监督管理部门批准的与核安全有关的程序和其他文件。"⟩
+    "第27条第4款第（三）项列明国务院核安全监督管理部门批准的与核安全有关的程序和其他文件。"
+    "仅映射第27条第4款第（三）项官方子项。"
+    [.art27p4Item3]
+
+@[legal_model] def art27p4Item3Mapping : EnumerationMapping art27p4Item3Model :=
+  art27p4Item3Model.mapSingleExplicit "（三）国务院核安全监督管理部门批准的与核安全有关的程序和其他文件。" [.art27p4Item3]
+
+@[legal_model] def art28p1UnitModel : LegalModel (List CoreNormUnit) :=
+  art28p1.literalModel
+    "核设施运行许可证有效期届满需要继续运行的，营运单位应于届满前五年提出延期申请并经论证验证和审查批准。"
+    "仅核对第28条第1款全文与抽取记录对照。"
+    [.art28p1]
+
+@[legal_model] def art28p1UnitMapping : EnumerationMapping art28p1UnitModel :=
+  art28p1UnitModel.mapSingleExplicit
+    "核设施运行许可证有效期届满需要继续运行的，核设施营运单位应当于有效期届满前五年，向国务院核安全监督管理部门提出延期申请，并对其是否符合核安全标准进行论证、验证，经审查批准后，方可继续运行。"
+    [.art28p1]
+
+@[norm_projection] def art28p1UnitProjection : EnumerationProjection art28p1UnitModel :=
+  art28p1UnitMapping.statement .duty "核设施营运单位"
+    (decode := art28p1UnitMapping.decodeExact
+      "于有效期届满前五年提出延期申请，并论证、验证是否符合核安全标准，经审查批准后继续运行"
+      "核设施运行许可证有效期届满需要继续运行的，核设施营运单位应当于有效期届满前五年，向国务院核安全监督管理部门提出延期申请，并对其是否符合核安全标准进行论证、验证，经审查批准后，方可继续运行。")
+    (prerequisites := ["核设施运行许可证有效期届满需要继续运行"])
+    (proceduralTiming := some "有效期届满前五年")
+    (quantityConstraint := some "五年")
+
+@[legal_model] def art66p1UnitModel : LegalModel (List CoreNormUnit) :=
+  art66p1.literalModel
+    "核设施营运单位应当就涉及公众利益的重大核安全事项征求利益相关方意见并以适当形式反馈。"
+    "仅核对第66条第1款全文与抽取记录对照。"
+    [.art66p1]
+
+@[legal_model] def art66p1UnitMapping : EnumerationMapping art66p1UnitModel :=
+  art66p1UnitModel.mapSingleExplicit
+    "核设施营运单位应当就涉及公众利益的重大核安全事项通过问卷调查、听证会、论证会、座谈会，或者采取其他形式征求利益相关方的意见，并以适当形式反馈。"
+    [.art66p1]
+
+@[norm_projection] def art66p1UnitProjection : EnumerationProjection art66p1UnitModel :=
+  art66p1UnitMapping.statement .duty "核设施营运单位"
+    (decode := art66p1UnitMapping.decodeWrapped "核设施营运单位应当" "。")
+    (prerequisites := ["涉及公众利益的重大核安全事项"])
+
+@[legal_model] def art66p2UnitModel : LegalModel (List CoreNormUnit) :=
+  art66p2.literalModel
+    "核设施所在地省级人民政府应当就影响公众利益的重大核安全事项征求利益相关方意见并以适当形式反馈。"
+    "仅核对第66条第2款全文与抽取记录对照。"
+    [.art66p2]
+
+@[legal_model] def art66p2UnitMapping : EnumerationMapping art66p2UnitModel :=
+  art66p2UnitModel.mapSingleExplicit
+    "核设施所在地省、自治区、直辖市人民政府应当就影响公众利益的重大核安全事项举行听证会、论证会、座谈会，或者采取其他形式征求利益相关方的意见，并以适当形式反馈。"
+    [.art66p2]
+
+@[norm_projection] def art66p2UnitProjection : EnumerationProjection art66p2UnitModel :=
+  art66p2UnitMapping.statement .duty "核设施所在地省、自治区、直辖市人民政府"
+    (decode := art66p2UnitMapping.decodeWrapped "核设施所在地省、自治区、直辖市人民政府应当" "。")
+    (prerequisites := ["影响公众利益的重大核安全事项"])
 
 end CnLaw.Semantics.NuclearSafetyCore

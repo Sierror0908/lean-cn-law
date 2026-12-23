@@ -1,0 +1,19 @@
+## Civil Code Arts. 177–178: several liability and joint liability
+
+The [Civil Code of the PRC](https://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml) (adopted 2020-05-28, effective 2021-01-01, `cn_03_001`), Articles 177–178: allocation rules for several liability according to responsibility size or equally; statutory or agreed basis for joint liability, the creditor's right to request part or all joint debtors to perform, determination of shares, equal shares where size is hard to determine, and recourse after paying more than one's share.
+
+Module `CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilJointSeveralLiability` · namespace `CnLaw.Semantics.CivilCommercial.CivilJointSeveralLiability`.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 177 (several liability) | Where two or more persons bear several liability according to law, they bear corresponding liability where responsibility size can be determined and equal shares where it cannot; the two allocation rules are complementary when several liability is established. | `art177_several_allocation_exact`, `art177_proportional_rule_iff`, `art177_proportional_rule_negated_iff`, `art177_equal_rule_iff`, `art177_equal_rule_negated_iff`, `art177_rules_complementary`, `art177_edges` |
+| Article 178(3) (basis of joint liability) | Joint liability arises from law or parties' agreement and requires two or more persons; where either legal provision or agreement holds and there are two or more persons, joint liability is established. | `art178_joint_basis_exact`, `art178_joint_basis_iff`, `art178_joint_basis_negated_iff`, `art178_joint_basis_edges` |
+| Article 178(1)–(2) (claim, shares and recourse) | Where joint liability is established, the creditor may request part or all joint debtors to perform; shares are set by responsibility size where determinable and equally where not; a debtor who pays more than its share may seek recourse against the other joint debtors. | `art178_joint_effects_exact`, `art178_claim_part_or_all_iff`, `art178_claim_part_or_all_negated_iff`, `art178_share_by_size_iff`, `art178_equal_share_iff`, `art178_recourse_iff`, `art178_recourse_negated_iff`, `art178_edges` |
+
+**Outside this module.** Concrete grounds and scope of several or joint liability, calculation of responsibility size, share proportions, actual payment amounts, scope of recourse, internal relations and interaction with external creditors, suretyship or other liabilities are external norms or adjudicator findings.
+
+**Scope note.** Article 177 separates the corresponding-liability rule where responsibility size is determinable from the equal-share rule where it is not, proving they are complementary when several liability is established; Article 178 combines statutory or agreed basis with the two-or-more-persons premise and separately models the claim for part or all, share by responsibility size, equal shares and recourse for excess payment. None of these are stated as legislative defects.
+
+**Verification.** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilJointSeveralLiability`; `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module. `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilJointSeveralLiability.lean --max-mutants-per-module 0 --check-downstream` The uncapped local run generated 47 candidates (0 invalid, 47 valid), killed 47 and left 0 survivors. `#print axioms` for its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/civil_code_general.md`; national coverage entries are in [`data/semantic_coverage/civil-joint-several-liability.json`](../../../../data/semantic_coverage/civil-joint-several-liability.json).

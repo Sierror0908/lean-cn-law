@@ -33,7 +33,7 @@ from typing import Any
 
 import practice_portal
 from law_departments import DEPARTMENT_NAMES
-from topic_base import TopicBaseError, read_base_file as _git_show_optional
+from topic_base import TopicBaseError, topic_merge_base, read_base_file as _git_show_optional
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -45,6 +45,8 @@ PORTAL_PROGRESS_START = "<!-- portal-progress:start -->"
 PORTAL_PROGRESS_END = "<!-- portal-progress:end -->"
 MAPPING_SHARDS_START = "<!-- mapping-shards:start -->"
 MAPPING_SHARDS_END = "<!-- mapping-shards:end -->"
+TOPIC_NOTES_START = "<!-- topic-notes:start -->"
+TOPIC_NOTES_END = "<!-- topic-notes:end -->"
 SHARD_PART_RE = re.compile(r"^Part\d{3}\.lean$")
 
 # Single source of truth aligned with scripts/law_departments.py (official PRC taxonomy:
@@ -118,13 +120,13 @@ _LEAN_IDENT_PART = r"(?:«[^»\n]+»|[^\s:({\[⦃.]+)"
 _LEAN_IDENT_PATH = rf"{_LEAN_IDENT_PART}(?:\.{_LEAN_IDENT_PART})*"
 AUDIT_DIRECTIVE_RE = re.compile(rf"^\s*#print\s+axioms\s+({_LEAN_IDENT_PATH})\s*$")
 _LEAN_SCAN_RE = re.compile(
-    r"(?:^|\n)[ \t]*(?:"
+    r"\n[ \t]*(?:"
     rf"(?P<ns>namespace)[ \t]+(?P<ns_name>{_LEAN_IDENT_PATH})"
     rf"|(?P<sec>section)(?:[ \t]+(?P<sec_name>{_LEAN_IDENT_PATH}))?(?=[ \t]*(?:\n|$))"
     r"|(?P<mut>mutual)(?=[ \t]*(?:\n|$))"
     rf"|(?P<end>end)(?:[ \t]+(?P<end_name>{_LEAN_IDENT_PATH}))?(?=[ \t]*(?:\n|$))"
     r"|(?:(?:open|set_option|attribute|variable|universe)\b[^\n]*?\bin[ \t]+)*"
-    r"(?P<thm>(?:@\[[^\]]*\]\s*|(?:private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
+    r"(?P<thm>(?:@\[[^\]]*\]\s*|(?:private|protected|public|noncomputable|unsafe|partial)\s+)*theorem)\s+"
     rf"(?P<thm_name>{_LEAN_IDENT_PATH})"
     r")"
 )
@@ -294,89 +296,78 @@ def validate_semantics_reachability(
     return expected_mods
 
 
+# Search spans in C. Delimiters are interpreted only in the current lexical
+# state, so e.g. a quote in a comment never consumes a later declaration.
+# A character literal such as '"' must not open a string either, or the rest
+# of the file is lexed as string content and every later token disappears.
+_LEAN_CHAR_LITERAL = re.compile(
+    r"'(?:\\u\{[0-9A-Fa-f]+\}|\\x[0-9A-Fa-f]{2}|\\u[0-9A-Fa-f]{4}|\\.|[^\\'\n])'"
+)
+_LEAN_OPEN = re.compile(rf'--[^\n]*|/-|"|{_LEAN_CHAR_LITERAL.pattern}')
+_LEAN_BLOCK = re.compile(r'/-|-/')
+_LEAN_STRING = re.compile(r'\\.|"', re.DOTALL)
+
+
 def strip_lean_comments_and_strings(
     text: str, *, continued_lines: dict[int, int | None] | None = None,
+    preserve_escaped_newlines: bool = True,
 ) -> str:
     """Strip comments and strings, optionally mapping continued lines to where source resumes.
 
     Keys are 1-based lines that start inside a block comment or string. Values
     are zero-based columns after its closing delimiter, or None if it stays open.
+    The purity scan historically consumes escaped newlines inside strings.
     """
     out: list[str] = []
-    n = len(text)
-    i = 0
-    block_depth = 0
-    in_line_comment = False
-    in_string = False
-    line_no = 1
-    line_start = 0
-
-    while i < n:
-        ch = text[i]
-        nxt = text[i + 1] if i + 1 < n else ""
-        if continued_lines is not None and (ch == "\n" or (in_string and ch == "\\" and nxt == "\n")):
-            line_no += 1
-            line_start = i + (1 if ch == "\n" else 2)
-            if in_string or block_depth > 0:
-                continued_lines[line_no] = None
-
-        if in_line_comment:
-            if ch == "\n":
-                in_line_comment = False
-                out.append("\n")
-            i += 1
+    pos = 0
+    line = 1
+    while opener := _LEAN_OPEN.search(text, pos):
+        out.append(text[pos:opener.start()])
+        if continued_lines is not None:
+            line += text.count("\n", pos, opener.start())
+        pos = opener.end()
+        if text[opener.start()] == "-":
+            continue  # The trailing newline belongs to the next code span.
+        if text[opener.start()] == "'":
+            out.append(" ")  # A character literal is code, not a string opener.
             continue
 
-        if block_depth > 0:
-            if ch == "/" and nxt == "-":
-                block_depth += 1
-                i += 2
-            elif ch == "-" and nxt == "/":
-                block_depth -= 1
-                i += 2
-                if block_depth == 0 and continued_lines is not None and continued_lines.get(line_no, 0) is None:
-                    continued_lines[line_no] = i - line_start
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-            continue
-
-        if in_string:
-            if ch == "\\" and i + 1 < n:
-                if nxt == "\n":
-                    out.append("\n")
-                i += 2
-            elif ch == '"':
-                in_string = False
-                out.append('"')
-                i += 1
-                if continued_lines is not None and continued_lines.get(line_no, 0) is None:
-                    continued_lines[line_no] = i - line_start
-            else:
-                if ch == "\n":
-                    out.append("\n")
-                i += 1
-            continue
-
-        if ch == "-" and nxt == "-":
-            in_line_comment = True
-            i += 2
-            continue
-        if ch == "/" and nxt == "-":
-            out.append(" ")  # A block comment separates adjacent Lean tokens.
-            block_depth = 1
-            i += 2
-            continue
-        if ch == '"':
-            in_string = True
+        start = pos
+        closed = False
+        escaped = 0
+        string = opener[0] == '"'
+        if string:
             out.append('"')
-            i += 1
-            continue
-
-        out.append(ch)
-        i += 1
-
+            for token in _LEAN_STRING.finditer(text, start):
+                if token[0] == '"':
+                    pos = token.end()
+                    closed = True
+                    break
+                if not preserve_escaped_newlines and token[0] == "\\\n":
+                    escaped += 1
+        else:
+            out.append(" ")  # Block comments separate adjacent Lean tokens.
+            depth = 1
+            for token in _LEAN_BLOCK.finditer(text, start):
+                depth += 1 if token[0] == "/-" else -1
+                if not depth:
+                    pos = token.end()
+                    closed = True
+                    break
+        if not closed:
+            pos = len(text)
+        breaks = text.count("\n", start, pos)
+        if breaks:
+            out.append("\n" * (breaks - escaped))
+            if continued_lines is not None:
+                for number in range(line + 1, line + breaks + 1):
+                    continued_lines[number] = None
+                line += breaks
+                if closed:
+                    continued_lines[line] = pos - text.rindex("\n", start, pos) - 1
+        if string and closed:
+            out.append('"')
+    out.append(text[pos:])
     return "".join(out)
 
 
@@ -431,6 +422,10 @@ def scan_public_theorems_in_source(
     source: str, *, lines: dict[str, int] | None = None, continued_lines: dict[int, int | None] | None = None,
 ) -> list[str]:
     """Extract canonical names of explicit non-private `theorem` declarations from Lean source."""
+    # Tokens are separated by whitespace or quotes when comments and strings
+    # are removed. No explicit theorem can appear without this literal.
+    if continued_lines is None and "theorem" not in source:
+        return []
     cache = _theorem_cache.get() if lines is None and continued_lines is None else None
     if cache is not None and source in cache:
         return list(cache[source])
@@ -439,6 +434,11 @@ def scan_public_theorems_in_source(
     ns_parts: list[str] = []
     out: list[str] = []
 
+    # A literal newline prefix lets the regex skip straight to the next
+    # candidate line, including the first one. Ignore the prefix in offsets.
+    cleaned = "\n" + cleaned
+    line_start = 1
+    line_number = 1
     for m in _LEAN_SCAN_RE.finditer(cleaned):
         if m.group("ns"):
             parts = _split_lean_name_parts(m.group("ns_name"))
@@ -485,7 +485,10 @@ def scan_public_theorems_in_source(
             name = _canonicalize_lean_name(full_parts)
             out.append(name)
             if lines is not None:
-                lines[name] = 1 + cleaned.count("\n", 0, m.start("thm_name"))
+                offset = m.start("thm_name")
+                line_number += cleaned.count("\n", line_start, offset)
+                line_start = offset
+                lines[name] = line_number
 
     if cache is not None:
         cache[source] = tuple(out)
@@ -692,6 +695,50 @@ def render_legal_mapping(root: Path = ROOT, *, lang: str) -> str:
     return replace_mapping_shards_block(base, assembled, rel)
 
 
+def render_topic_notes_block(root: Path = ROOT, *, lang: str) -> str:
+    """Collect and deterministically render per-department topic notes under docs/{,en/}topics/."""
+    topics_dir = root / ("docs/topics" if lang == "zh" else "docs/en/topics")
+    if not topics_dir.is_dir():
+        return ""
+
+    labels = {slug: (zh, en) for slug, zh, en in MAPPING_DEPARTMENTS}
+    known_slugs = [slug for slug, _, _ in MAPPING_DEPARTMENTS]
+    extra_slugs = sorted(
+        p.name for p in topics_dir.iterdir() if p.is_dir() and p.name not in labels
+    )
+
+    lines: list[str] = []
+    for slug in known_slugs + extra_slugs:
+        sub_dir = topics_dir / slug
+        if not sub_dir.is_dir():
+            continue
+        files = sorted(
+            p for p in sub_dir.glob("*.md") if p.is_file() and p.name != "README.md"
+        )
+        if not files:
+            continue
+        zh_label, en_label = labels.get(slug, (slug, slug))
+        if lang == "zh":
+            links = "、".join(f"[`{p.name}`](topics/{slug}/{p.name})" for p in files)
+            lines.append(f"- **{zh_label}专题**（`docs/topics/{slug}/`）：{links}")
+        else:
+            links = ", ".join(f"[`{p.name}`](topics/{slug}/{p.name})" for p in files)
+            lines.append(f"- **{en_label}** (`docs/en/topics/{slug}/`): {links}")
+    return "\n".join(lines)
+
+
+def render_docs_readme(root: Path = ROOT, *, lang: str) -> str:
+    """Render docs/{,en/}README.md with auto-synced per-department topic notes."""
+    rel = "docs/README.md" if lang == "zh" else "docs/en/README.md"
+    path = root / rel
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    block = render_topic_notes_block(root, lang=lang)
+    if TOPIC_NOTES_START in text or TOPIC_NOTES_END in text:
+        return replace_marker_block(text, TOPIC_NOTES_START, TOPIC_NOTES_END, block, rel)
+    base = text.rstrip("\n") + f"\n{TOPIC_NOTES_START}\n{TOPIC_NOTES_END}\n"
+    return replace_marker_block(base, TOPIC_NOTES_START, TOPIC_NOTES_END, block, rel)
+
+
 _STATUTE_PART_SUFFIX_RE = re.compile(r"（(?:第[^）]*(?:编|部分|条)[^）]*|附则)）$")
 
 
@@ -748,7 +795,9 @@ def normverify_article_detail(metrics: dict, lang: str) -> str:
 
 def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     """Read authoritative counts from manifest, audit reports, results, and Lean source tree."""
-    manifest = json.loads((root / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+    from corpus_manifest import load_corpus_manifest
+
+    manifest = load_corpus_manifest(root)
     audit = json.loads((root / "reports" / "skeleton_audit.json").read_text(encoding="utf-8"))
     summary = json.loads((root / "results" / "summary.json").read_text(encoding="utf-8"))
 
@@ -937,6 +986,12 @@ def render_progress_bar(ratio: float, width: int = 10) -> str:
     return "█" * filled + "░" * (width - filled)
 
 
+def _dismissed_progress(count: int, lang: str) -> str:
+    if not count:
+        return ""
+    return f" · 排除误报 {count} 项" if lang == "zh" else f" · {count} dismissed as false positives"
+
+
 def render_status_table_zh(m: dict[str, Any]) -> str:
     unnum = f" + {m['unnumbered_sections']} 处无条号正文节点" if m["unnumbered_sections"] else ""
     distinct_total = int(m.get("distinct_total_statutes", 0))
@@ -1008,7 +1063,7 @@ def render_status_table_zh(m: dict[str, Any]) -> str:
     if dl:
         ds = dl.get("summary", {})
         lines.append(
-            f"| 跨来源去重后的疑似问题复核总清单 | **去重总计 {int(ds.get('total_deduplicated', 0))} 项：已人工复核确认 {int(ds.get('confirmed_total', 0))} 项 · 机器筛出待人工复核 {int(ds.get('candidate_to_review_total', 0))} 项（其中 {int(ds.get('candidate_with_lean_proof', 0))} 项已附 Lean 4 证明，专题建模新暴露 {int(ds.get('deep_semantics_exposed_new_unique', 0))} 项）** | [复核总清单 JSON](../results/unified_defects_ledger.json) |"
+            f"| 跨来源去重后的疑似问题复核总清单 | **去重总计 {int(ds.get('total_deduplicated', 0))} 项：已人工复核确认 {int(ds.get('confirmed_total', 0))} 项{_dismissed_progress(int(ds.get('resolved_false_positive_total', 0)), 'zh')} · 机器筛出待人工复核 {int(ds.get('candidate_to_review_total', 0))} 项（其中 {int(ds.get('candidate_with_lean_proof', 0))} 项已附 Lean 4 证明，专题建模新暴露 {int(ds.get('deep_semantics_exposed_new_unique', 0))} 项）** | [复核总清单 JSON](../results/unified_defects_ledger.json) |"
         )
     return "\n".join(lines)
 
@@ -1084,7 +1139,7 @@ def render_status_table_en(m: dict[str, Any]) -> str:
     if dl:
         ds = dl.get("summary", {})
         lines.append(
-            f"| Deduplicated review ledger across all sources | **{int(ds.get('total_deduplicated', 0))} deduplicated entries: {int(ds.get('confirmed_total', 0))} confirmed by human review · {int(ds.get('candidate_to_review_total', 0))} machine-screened candidates awaiting review ({int(ds.get('candidate_with_lean_proof', 0))} Lean-4-proved, {int(ds.get('deep_semantics_exposed_new_unique', 0))} newly surfaced during modeling)** | [Review ledger JSON](../../results/unified_defects_ledger.json) |"
+            f"| Deduplicated review ledger across all sources | **{int(ds.get('total_deduplicated', 0))} deduplicated entries: {int(ds.get('confirmed_total', 0))} confirmed by human review{_dismissed_progress(int(ds.get('resolved_false_positive_total', 0)), 'en')} · {int(ds.get('candidate_to_review_total', 0))} machine-screened candidates awaiting review ({int(ds.get('candidate_with_lean_proof', 0))} Lean-4-proved, {int(ds.get('deep_semantics_exposed_new_unique', 0))} newly surfaced during modeling)** | [Review ledger JSON](../../results/unified_defects_ledger.json) |"
         )
     return "\n".join(lines)
 
@@ -1143,16 +1198,18 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
     if dl and isinstance(dl.get("summary"), dict):
         ds = dl["summary"]
         ledger_confirmed = int(ds.get("confirmed_total", m["confirmed_findings"]))
+        ledger_resolved_fp = int(ds.get("resolved_false_positive_total", 0))
         ledger_candidates = int(ds.get("candidate_to_review_total", 0))
         ledger_candidates_proved = int(ds.get("candidate_with_lean_proof", 0))
-        ledger_total = int(ds.get("total_deduplicated", ledger_confirmed + ledger_candidates))
+        ledger_total = int(ds.get("total_deduplicated", ledger_confirmed + ledger_resolved_fp + ledger_candidates))
     else:
         ledger_confirmed = int(m["confirmed_findings"])
+        ledger_resolved_fp = 0
         ledger_candidates = int(m["under_review_findings"]) + survived
         ledger_candidates_proved = national_proved + z3_proved_clauses
         ledger_total = ledger_confirmed + ledger_candidates
 
-    review_ratio = ledger_confirmed / max(1, ledger_total)
+    review_ratio = (ledger_confirmed + ledger_resolved_fp) / max(1, ledger_total)
     review_pct = round(review_ratio * 100.0, 1)
 
     return {
@@ -1188,6 +1245,7 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
         "core_reviewed_ratio": core_reviewed_ratio,
         "core_reviewed_pct": core_reviewed_pct,
         "ledger_confirmed": ledger_confirmed,
+        "ledger_resolved_fp": ledger_resolved_fp,
         "ledger_candidates": ledger_candidates,
         "ledger_candidates_proved": ledger_candidates_proved,
         "ledger_total": ledger_total,
@@ -1244,7 +1302,7 @@ def render_readme_summary_zh(m: dict[str, Any]) -> str:
 
     review_bar = f"`{render_progress_bar(p['review_ratio'])}` **{p['review_pct']:.1f}%**"
     review_detail = (
-        f"已人工复核确认 **{p['ledger_confirmed']} 项** · 机器筛出待复核 **{p['ledger_candidates']} 项**"
+        f"已人工复核确认 **{p['ledger_confirmed']} 项**{_dismissed_progress(p['ledger_resolved_fp'], 'zh')} · 机器筛出待复核 **{p['ledger_candidates']} 项**"
         f"（其中 **{p['ledger_candidates_proved']} 项**已附 Lean 4 证明）"
     )
 
@@ -1286,7 +1344,7 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
 
     review_bar = f"`{render_progress_bar(p['review_ratio'])}` **{p['review_pct']:.1f}%**"
     review_detail = (
-        f"**{p['ledger_confirmed']}** confirmed by legal review · **{p['ledger_candidates']}** machine-screened "
+        f"**{p['ledger_confirmed']}** confirmed by legal review{_dismissed_progress(p['ledger_resolved_fp'], 'en')} · **{p['ledger_candidates']}** machine-screened "
         f"candidates awaiting review (**{p['ledger_candidates_proved']}** backed by Lean 4 proofs)"
     )
 
@@ -1352,7 +1410,7 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                 f"{p['review_pct']:.1f}%",
                 review_width,
                 "is-crimson",
-                f"已人工复核确认 {p['ledger_confirmed']} 项 · 机器筛出待复核 {p['ledger_candidates']} 项"
+                f"已人工复核确认 {p['ledger_confirmed']} 项{_dismissed_progress(p['ledger_resolved_fp'], 'zh')} · 机器筛出待复核 {p['ledger_candidates']} 项"
                 f"（其中 {p['ledger_candidates_proved']} 项已附 Lean 4 证明）——"
                 '<a href="docs/dashboard.html">详细进度仪表盘 →</a> · '
                 '<a href="defects/index.html">疑似漏洞复核中心 →</a>',
@@ -1403,7 +1461,7 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                 f"{p['review_pct']:.1f}%",
                 review_width,
                 "is-crimson",
-                f"{p['ledger_confirmed']} confirmed by legal review · {p['ledger_candidates']} machine-screened "
+                f"{p['ledger_confirmed']} confirmed by legal review{_dismissed_progress(p['ledger_resolved_fp'], 'en')} · {p['ledger_candidates']} machine-screened "
                 f"candidates awaiting review ({p['ledger_candidates_proved']} backed by Lean 4 proofs) — "
                 '<a href="docs/dashboard.html">Progress Dashboard →</a> · '
                 '<a href="defects/index.html">Defect Review Center →</a>',
@@ -1532,6 +1590,13 @@ def _mapping_block(text: str, rel: str) -> str | None:
     return split_block(text, MAPPING_SHARDS_START, MAPPING_SHARDS_END, rel)[1]
 
 
+def _topic_notes_block(text: str, rel: str) -> str | None:
+    """Legacy docs README may predate both markers. A single marker is always invalid."""
+    if TOPIC_NOTES_START not in text and TOPIC_NOTES_END not in text:
+        return None
+    return split_block(text, TOPIC_NOTES_START, TOPIC_NOTES_END, rel)[1]
+
+
 def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
     """Verify generated registries, AxiomAudit, sharded mappings, and dashboard snapshots in isolation.
 
@@ -1540,6 +1605,11 @@ def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
     each global generated file/block must either stay unchanged from base or match a complete fresh
     regeneration.
     """
+    if base and (root / ".git").exists():
+        try:
+            base = topic_merge_base(root, base)
+        except TopicBaseError as exc:
+            raise TopicBaseError(f"Cannot check CnLaw.lean and registry snapshots: {exc}") from exc
     validate_semantics_reachability(root)
     expected_imports = render_cnlaw_root(root)
     if render_cnlaw_root(root) != expected_imports:
@@ -1573,6 +1643,31 @@ def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
             if cur_block != prev_block:
                 raise ValueError(
                     f"Restore base mapping-shards block in {rel} or regenerate with --sync-mapping"
+                )
+
+    for rel, lang in (("docs/README.md", "zh"), ("docs/en/README.md", "en")):
+        readme_path = root / rel
+        if not readme_path.exists():
+            if base is not None and (root / ".git").exists() and _git_show_optional(root, base, rel) is not None:
+                raise FileNotFoundError(f"Missing generated target: {rel}")
+            continue
+        cur_text = readme_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+        expected_readme = render_docs_readme(root, lang=lang)
+        if replace_marker_block(
+            expected_readme,
+            TOPIC_NOTES_START,
+            TOPIC_NOTES_END,
+            render_topic_notes_block(root, lang=lang),
+            rel,
+        ) != expected_readme:
+            raise ValueError(f"Non-deterministic topic-notes index assembly for {rel}")
+        cur_block = _topic_notes_block(cur_text, rel)
+        prev_text = _git_show_optional(root, base, rel) if base is not None else None
+        if base is not None and cur_block != _topic_notes_block(expected_readme, rel):
+            prev_block = _topic_notes_block((prev_text or "").replace("\r\n", "\n"), rel)
+            if cur_block != prev_block:
+                raise ValueError(
+                    f"Restore base topic-notes block in {rel} or regenerate with --sync-mapping"
                 )
 
     metrics = collect_live_metrics(root)
@@ -1620,6 +1715,9 @@ def run_sync(
     if sync_mapping:
         for rel, lang in (("docs/legal-mapping.md", "zh"), ("docs/en/legal-mapping.md", "en")):
             ok &= sync_file(root / rel, render_legal_mapping(root, lang=lang), check=check)
+        for rel, lang in (("docs/README.md", "zh"), ("docs/en/README.md", "en")):
+            if (root / rel).exists():
+                ok &= sync_file(root / rel, render_docs_readme(root, lang=lang), check=check)
 
     if sync_status:
         for rel, text in render_snapshots(root, collect_live_metrics(root)).items():

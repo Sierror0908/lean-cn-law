@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -192,5 +193,123 @@ theorem protection_iff (reported ruledOut : FactStatus) :
 example : protection.expected .established .undetermined = .undetermined ∧
     protection.expected .established .established = .established ∧
     protection.expected .negated .established = .negated := by decide
+
+/-! ### 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive ReportingClause where
+  | art30Para1ReportingSystem
+  | art30Para1ReportingSpec
+  | art30Para2MedicalReport
+  | art30Para3TestingReport
+  | art30Para4UnitImmediateResponse
+  | art31Para1GeneralReport
+  | art32Para1GoodFaithExemption
+  deriving DecidableEq
+
+@[legal_model] def art30Para1SysModel : LegalModel (List ReportingClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_081", "2025-09-12"⟩ 30 "1"
+    "国家建立健全突发公共卫生事件报告制度。").literalModel
+    "国家建立健全突发公共卫生事件报告制度。"
+    "仅核对第 30 条第 1 款第 1 句。"
+    [.art30Para1ReportingSystem]
+@[legal_model] def art30Para1SysMap : LegalModel.EnumerationMapping art30Para1SysModel :=
+  art30Para1SysModel.mapSingleExplicit "国家建立健全突发公共卫生事件报告制度" [.art30Para1ReportingSystem]
+
+@[legal_model] def art30Para1SpecModel : LegalModel (List ReportingClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_081", "2025-09-12"⟩ 30 "1"
+    "国务院卫生健康主管部门会同国务院疾病预防控制部门制定突发公共卫生事件报告规范。").literalModel
+    "国务院卫生健康主管部门会同国务院疾病预防控制部门制定突发公共卫生事件报告规范。"
+    "仅核对第 30 条第 1 款第 2 句。"
+    [.art30Para1ReportingSpec]
+@[legal_model] def art30Para1SpecMap : LegalModel.EnumerationMapping art30Para1SpecModel :=
+  art30Para1SpecModel.mapSingleExplicit "国务院卫生健康主管部门会同国务院疾病预防控制部门制定突发公共卫生事件报告规范" [.art30Para1ReportingSpec]
+@[norm_projection] def art30Para1SpecProjection : LegalModel.EnumerationProjection art30Para1SpecModel :=
+  art30Para1SpecMap.statement .duty "国务院卫生健康主管部门会同国务院疾病预防控制部门"
+    (decode := art30Para1SpecMap.decodeExact
+      "制定突发公共卫生事件报告规范"
+      "国务院卫生健康主管部门会同国务院疾病预防控制部门制定突发公共卫生事件报告规范")
+
+@[legal_model] def art30Para2Model : LegalModel (List ReportingClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_081", "2025-09-12"⟩ 30 "2"
+    "医疗卫生机构及其执行职务的人员发现突发公共卫生事件报告规范规定应当报告的有关情形，以及发现发生或者可能发生突发公共卫生事件时，应当于两小时内通过网络直报系统进行报告；不具备网络直报条件的，应当通过电话、传真等方式向所在地疾病预防控制机构报告。").literalModel
+    "医疗卫生机构及其执行职务人员须于两小时内通过网络直报或备选方式报告。"
+    "仅核对第 30 条第 2 款。"
+    [.art30Para2MedicalReport]
+@[legal_model] def art30Para2Map : LegalModel.EnumerationMapping art30Para2Model :=
+  art30Para2Model.mapSingleExplicit
+    "医疗卫生机构及其执行职务的人员发现突发公共卫生事件报告规范规定应当报告的有关情形，以及发现发生或者可能发生突发公共卫生事件时，应当于两小时内通过网络直报系统进行报告；不具备网络直报条件的，应当通过电话、传真等方式向所在地疾病预防控制机构报告"
+    [.art30Para2MedicalReport]
+@[norm_projection] def art30Para2Projection : LegalModel.EnumerationProjection art30Para2Model :=
+  art30Para2Map.statement .duty "医疗卫生机构及其执行职务的人员"
+    (decode := art30Para2Map.decodeExact
+      "于两小时内通过网络直报系统进行报告；不具备网络直报条件的，应当通过电话、传真等方式向所在地疾病预防控制机构报告"
+      "医疗卫生机构及其执行职务的人员发现突发公共卫生事件报告规范规定应当报告的有关情形，以及发现发生或者可能发生突发公共卫生事件时，应当于两小时内通过网络直报系统进行报告；不具备网络直报条件的，应当通过电话、传真等方式向所在地疾病预防控制机构报告")
+    (prerequisites := ["发现突发公共卫生事件报告规范规定应当报告的有关情形，以及发现发生或者可能发生突发公共卫生事件时"])
+    (proceduralTiming := some "两小时内")
+
+@[legal_model] def art30Para3Model : LegalModel (List ReportingClause) :=
+  testingSource.literalModel
+    "检验检测机构发现规定情形或突发公共卫生事件须于两小时内向所在地疾控机构报告。"
+    "仅核对第 30 条第 3 款。"
+    [.art30Para3TestingReport]
+@[legal_model] def art30Para3Map : LegalModel.EnumerationMapping art30Para3Model :=
+  art30Para3Model.mapSingleExplicit
+    "检验检测机构发现突发公共卫生事件报告规范规定应当报告的有关情形，以及发现发生或者可能发生突发公共卫生事件时，应当于两小时内向所在地疾病预防控制机构报告"
+    [.art30Para3TestingReport]
+@[norm_projection] def art30Para3Projection : LegalModel.EnumerationProjection art30Para3Model :=
+  art30Para3Map.statement .duty "检验检测机构"
+    (decode := art30Para3Map.decodeExact
+      "于两小时内向所在地疾病预防控制机构报告"
+      "检验检测机构发现突发公共卫生事件报告规范规定应当报告的有关情形，以及发现发生或者可能发生突发公共卫生事件时，应当于两小时内向所在地疾病预防控制机构报告")
+    (prerequisites := ["发现突发公共卫生事件报告规范规定应当报告的有关情形，以及发现发生或者可能发生突发公共卫生事件时"])
+    (proceduralTiming := some "两小时内")
+
+@[legal_model] def art30Para4Model : LegalModel (List ReportingClause) :=
+  unitSource.literalModel
+    "有关单位发现本单位事件或风险须立即防扩并向所在地疾控机构和行业主管部门报告。"
+    "仅核对第 30 条第 4 款。"
+    [.art30Para4UnitImmediateResponse]
+@[legal_model] def art30Para4Map : LegalModel.EnumerationMapping art30Para4Model :=
+  art30Para4Model.mapSingleExplicit
+    "有关单位发现本单位发生或者可能发生突发公共卫生事件时，应当立即采取措施防止危害扩大，并立即向所在地疾病预防控制机构和有关行业主管部门报告"
+    [.art30Para4UnitImmediateResponse]
+@[norm_projection] def art30Para4Projection : LegalModel.EnumerationProjection art30Para4Model :=
+  art30Para4Map.statement .duty "有关单位"
+    (decode := art30Para4Map.decodeExact
+      "立即采取措施防止危害扩大，并立即向所在地疾病预防控制机构和有关行业主管部门报告"
+      "有关单位发现本单位发生或者可能发生突发公共卫生事件时，应当立即采取措施防止危害扩大，并立即向所在地疾病预防控制机构和有关行业主管部门报告")
+    (prerequisites := ["发现本单位发生或者可能发生突发公共卫生事件时"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def art31Para1Model : LegalModel (List ReportingClause) :=
+  generalSource.literalModel
+    "任何单位和个人发现突发公共卫生事件或风险须立即通过热线电话等渠道向列明对象报告。"
+    "仅核对第 31 条第 1 款。"
+    [.art31Para1GeneralReport]
+@[legal_model] def art31Para1Map : LegalModel.EnumerationMapping art31Para1Model :=
+  art31Para1Model.mapSingleExplicit
+    "任何单位和个人发现发生或者可能发生突发公共卫生事件时，应当立即通过热线电话等渠道向所在地人民政府、有关主管部门或者疾病预防控制机构报告"
+    [.art31Para1GeneralReport]
+@[norm_projection] def art31Para1Projection : LegalModel.EnumerationProjection art31Para1Model :=
+  art31Para1Map.statement .duty "任何单位和个人"
+    (decode := art31Para1Map.decodeExact
+      "立即通过热线电话等渠道向所在地人民政府、有关主管部门或者疾病预防控制机构报告"
+      "任何单位和个人发现发生或者可能发生突发公共卫生事件时，应当立即通过热线电话等渠道向所在地人民政府、有关主管部门或者疾病预防控制机构报告")
+    (prerequisites := ["发现发生或者可能发生突发公共卫生事件时"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def art32Para1Model : LegalModel (List ReportingClause) :=
+  exclusionSource.literalModel
+    "经调查不属于突发公共卫生事件的，报告的单位和个人不承担法律责任。"
+    "仅核对第 32 条第 1 款。"
+    [.art32Para1GoodFaithExemption]
+@[legal_model] def art32Para1Map : LegalModel.EnumerationMapping art32Para1Model :=
+  art32Para1Model.mapSingleExplicit "对单位和个人的报告，经调查不属于突发公共卫生事件的，报告的单位和个人不承担法律责任" [.art32Para1GoodFaithExemption]
+@[norm_projection] def art32Para1Projection : LegalModel.EnumerationProjection art32Para1Model :=
+  art32Para1Map.statement .exemption "报告的单位和个人"
+    (decode := art32Para1Map.decodeExact
+      "不承担法律责任"
+      "对单位和个人的报告，经调查不属于突发公共卫生事件的，报告的单位和个人不承担法律责任")
+    (prerequisites := ["对单位和个人的报告，经调查不属于突发公共卫生事件的"])
 
 end CnLaw.Semantics.PublicHealthEmergency.Reporting

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -183,5 +184,239 @@ theorem textbook_missing_responsibility (i : Incident)
   cases ((discipline.expected i.breach i.educated i.expelledForBreach).2.or
       i.otherUnlawfulExpulsion) <;>
     cases ((inclusion.expected i.pupil).2.1.or i.tracking) <;> rfl
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第12、19、27、57条） -/
+
+/-- 第12条第1款第1句：适龄儿童、少年免试入学权利。 -/
+@[legal_model, legal_non_action] inductive Art12p1Right where
+  | examFreeEnrollment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12p1RightScope : LegalModel (List Art12p1Right) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_008", "2018-12-29"⟩ (.ordinary 12) "1"
+    "适龄儿童、少年免试入学。").literalModel
+    "适龄儿童、少年享有免试入学权利。"
+    "对应第12条第1款第1句。"
+    [.examFreeEnrollment]
+
+@[legal_model] def art12p1RightMapping : LegalModel.EnumerationMapping art12p1RightScope :=
+  art12p1RightScope.mapSingle "适龄儿童、少年免试入学"
+
+@[norm_projection] def art12p1RightProjection : LegalModel.EnumerationProjection art12p1RightScope :=
+  art12p1RightMapping.statement .right "适龄儿童、少年"
+    (decode := art12p1RightMapping.decodeWrapped "适龄儿童、少年")
+
+/-- 第12条第1款第2句：地方各级人民政府保障户籍地就近入学义务。 -/
+@[legal_model, legal_non_action] inductive Art12p1Duty where
+  | guaranteeNearbyEnrollment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12p1DutyScope : LegalModel (List Art12p1Duty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_008", "2018-12-29"⟩ (.ordinary 12) "1"
+    "地方各级人民政府应当保障适龄儿童、少年在户籍所在地学校就近入学。").literalModel
+    "地方各级人民政府应当保障适龄儿童、少年在户籍所在地学校就近入学。"
+    "对应第12条第1款第2句。"
+    [.guaranteeNearbyEnrollment]
+
+@[legal_model] def art12p1DutyMapping : LegalModel.EnumerationMapping art12p1DutyScope :=
+  art12p1DutyScope.mapSingle "地方各级人民政府应当保障适龄儿童、少年在户籍所在地学校就近入学"
+
+@[norm_projection] def art12p1DutyProjection : LegalModel.EnumerationProjection art12p1DutyScope :=
+  art12p1DutyMapping.statement .duty "地方各级人民政府"
+    (decode := art12p1DutyMapping.decodeWrapped "地方各级人民政府应当")
+
+/-- 第12条第2款第1句：当地人民政府提供平等接受义务教育条件义务。 -/
+@[legal_model, legal_non_action] inductive Art12p2Equal where
+  | provideEqualEducationConditions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12p2EqualScope : LegalModel (List Art12p2Equal) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_008", "2018-12-29"⟩ (.ordinary 12) "2"
+    "父母或者其他法定监护人在非户籍所在地工作或者居住的适龄儿童、少年，在其父母或者其他法定监护人工作或者居住地接受义务教育的，当地人民政府应当为其提供平等接受义务教育的条件。").literalModel
+    "当地人民政府应当为在非户籍地随监护人就学的适龄儿童、少年提供平等条件。"
+    "对应第12条第2款第1句。"
+    [.provideEqualEducationConditions]
+
+@[legal_model] def art12p2EqualMapping : LegalModel.EnumerationMapping art12p2EqualScope :=
+  art12p2EqualScope.mapSingle "父母或者其他法定监护人在非户籍所在地工作或者居住的适龄儿童、少年，在其父母或者其他法定监护人工作或者居住地接受义务教育的，当地人民政府应当为其提供平等接受义务教育的条件"
+
+@[norm_projection] def art12p2EqualProjection : LegalModel.EnumerationProjection art12p2EqualScope :=
+  art12p2EqualMapping.statement .duty "当地人民政府"
+    (decode := art12p2EqualMapping.decodeExact
+      "为在其父母或者其他法定监护人工作或者居住地接受义务教育的适龄儿童、少年提供平等接受义务教育的条件"
+      "父母或者其他法定监护人在非户籍所在地工作或者居住的适龄儿童、少年，在其父母或者其他法定监护人工作或者居住地接受义务教育的，当地人民政府应当为其提供平等接受义务教育的条件")
+    (prerequisites :=
+      ["父母或者其他法定监护人在非户籍所在地工作或者居住",
+       "适龄儿童、少年在其父母或者其他法定监护人工作或者居住地接受义务教育"])
+
+/-- 第12条第2款第2句：省、自治区、直辖市规定具体办法。 -/
+@[legal_model, legal_non_action] inductive Art12p2Rules where
+  | formulateProvincialRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12p2RulesScope : LegalModel (List Art12p2Rules) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_008", "2018-12-29"⟩ (.ordinary 12) "2"
+    "具体办法由省、自治区、直辖市规定。").literalModel
+    "具体办法由省、自治区、直辖市规定。"
+    "对应第12条第2款第2句。"
+    [.formulateProvincialRules]
+
+@[legal_model] def art12p2RulesMapping : LegalModel.EnumerationMapping art12p2RulesScope :=
+  art12p2RulesScope.mapSingle "具体办法由省、自治区、直辖市规定"
+
+@[norm_projection] def art12p2RulesProjection : LegalModel.EnumerationProjection art12p2RulesScope :=
+  art12p2RulesMapping.statement .procedure "省、自治区、直辖市"
+    (decode := art12p2RulesMapping.decodeExact
+      "规定具体办法"
+      "具体办法由省、自治区、直辖市规定")
+
+/-- 第12条第3款：县级人民政府教育行政部门保障军人子女接受义务教育。 -/
+@[legal_model, legal_non_action] inductive Art12p3Military where
+  | guaranteeMilitaryChildrenEducation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12p3Scope : LegalModel (List Art12p3Military) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_008", "2018-12-29"⟩ (.ordinary 12) "3"
+    "县级人民政府教育行政部门对本行政区域内的军人子女接受义务教育予以保障。").literalModel
+    "县级人民政府教育行政部门对本行政区域内军人子女接受义务教育予以保障。"
+    "对应第12条第3款。"
+    [.guaranteeMilitaryChildrenEducation]
+
+@[legal_model] def art12p3Mapping : LegalModel.EnumerationMapping art12p3Scope :=
+  art12p3Scope.mapSingle "县级人民政府教育行政部门对本行政区域内的军人子女接受义务教育予以保障"
+
+@[norm_projection] def art12p3Projection : LegalModel.EnumerationProjection art12p3Scope :=
+  art12p3Mapping.statement .duty "县级人民政府教育行政部门"
+    (decode := art12p3Mapping.decodeWrapped "县级人民政府教育行政部门")
+
+/-- 第19条第1款第1句：县级以上地方人民政府设置特殊教育学校（班）义务。 -/
+@[legal_model, legal_non_action] inductive Art19p1Setup where
+  | establishSpecialEducationSchools
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19p1SetupScope : LegalModel (List Art19p1Setup) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_008", "2018-12-29"⟩ (.ordinary 19) "1"
+    "县级以上地方人民政府根据需要设置相应的实施特殊教育的学校（班），对视力残疾、听力语言残疾和智力残疾的适龄儿童、少年实施义务教育。").literalModel
+    "县级以上地方人民政府根据需要设置特殊教育学校（班）实施义务教育。"
+    "对应第19条第1款第1句。"
+    [.establishSpecialEducationSchools]
+
+@[legal_model] def art19p1SetupMapping : LegalModel.EnumerationMapping art19p1SetupScope :=
+  art19p1SetupScope.mapSingle "县级以上地方人民政府根据需要设置相应的实施特殊教育的学校（班），对视力残疾、听力语言残疾和智力残疾的适龄儿童、少年实施义务教育"
+
+@[norm_projection] def art19p1SetupProjection : LegalModel.EnumerationProjection art19p1SetupScope :=
+  art19p1SetupMapping.statement .duty "县级以上地方人民政府"
+    (decode := art19p1SetupMapping.decodeWrapped "县级以上地方人民政府")
+    (prerequisites := ["根据需要"])
+
+/-- 第19条第1款第2句：特殊教育学校（班）场所和设施配置义务。 -/
+@[legal_model, legal_non_action] inductive Art19p1Facility where
+  | equipAdaptedPremisesAndFacilities
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19p1FacilityScope : LegalModel (List Art19p1Facility) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_008", "2018-12-29"⟩ (.ordinary 19) "1"
+    "特殊教育学校（班）应当具备适应残疾儿童、少年学习、康复、生活特点的场所和设施。").literalModel
+    "特殊教育学校（班）应当具备适应残疾儿童、少年学习康复生活特点的场所设施。"
+    "对应第19条第1款第2句。"
+    [.equipAdaptedPremisesAndFacilities]
+
+@[legal_model] def art19p1FacilityMapping : LegalModel.EnumerationMapping art19p1FacilityScope :=
+  art19p1FacilityScope.mapSingle "特殊教育学校（班）应当具备适应残疾儿童、少年学习、康复、生活特点的场所和设施"
+
+@[norm_projection] def art19p1FacilityProjection : LegalModel.EnumerationProjection art19p1FacilityScope :=
+  art19p1FacilityMapping.statement .duty "特殊教育学校（班）"
+    (decode := art19p1FacilityMapping.decodeWrapped "特殊教育学校（班）")
+
+/-- 第19条第2款：普通学校接收随班就读并提供学习康复帮助义务。 -/
+@[legal_model, legal_non_action] inductive Art19p2Duty where
+  | admitAndAssistDisabledStudents
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19p2Scope : LegalModel (List Art19p2Duty) :=
+  ⟨inclusion.reading, [.admitAndAssistDisabledStudents]⟩
+
+@[legal_model] def art19p2Mapping : LegalModel.EnumerationMapping art19p2Scope :=
+  art19p2Scope.mapSingle "普通学校应当接收具有接受普通教育能力的残疾适龄儿童、少年随班就读，并为其学习、康复提供帮助"
+
+@[norm_projection] def art19p2Projection : LegalModel.EnumerationProjection art19p2Scope :=
+  art19p2Mapping.statement .duty "普通学校"
+    (decode := art19p2Mapping.decodeWrapped "普通学校")
+    (prerequisites := ["残疾适龄儿童、少年具有接受普通教育能力"])
+
+/-- 第27条前段：学校对违反管理制度学生予以批评教育（上游抽取省略末句不得开除）。 -/
+@[legal_model, legal_non_action] inductive Art27Criticism where
+  | educateBreachingStudent
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27CriticismScope : LegalModel (List Art27Criticism) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_008", "2018-12-29"⟩ (.ordinary 27) "1"
+    "对违反学校管理制度的学生，学校应当予以批评教育").literalModel
+    "对违反学校管理制度的学生，学校应当予以批评教育。"
+    "对应第27条前段；受上游抽取省略末句限制保留部分覆盖边界。"
+    [.educateBreachingStudent]
+
+@[legal_model] def art27CriticismMapping : LegalModel.EnumerationMapping art27CriticismScope :=
+  art27CriticismScope.mapSingle "对违反学校管理制度的学生，学校应当予以批评教育"
+
+@[norm_projection] def art27CriticismProjection : LegalModel.EnumerationProjection art27CriticismScope :=
+  art27CriticismMapping.statement .duty "学校"
+    (decode := art27CriticismMapping.decodeExact
+      "对违反学校管理制度的学生予以批评教育"
+      "对违反学校管理制度的学生，学校应当予以批评教育")
+    (prerequisites := ["学生违反学校管理制度"])
+
+/-- 第27条末段词项映射：补全上游抽取省略“不得开除”之完整原文映射。 -/
+@[legal_model, legal_non_action] inductive Art27ExpelBan where
+  | forbidExpulsion
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27ExpelScope : LegalModel (List Art27ExpelBan) :=
+  ⟨discipline.reading, [.forbidExpulsion]⟩
+
+@[legal_model] def art27ExpelMapping : LegalModel.EnumerationMapping art27ExpelScope :=
+  art27ExpelScope.mapSingle "不得开除"
+
+/-- 第57条：学校四类违法情形之责令限期改正及处分责任（含上游抽取省略子项引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art57Penalty where
+  | orderCorrectionAndSanction
+  deriving DecidableEq, Repr
+
+@[legal_model] def art57Scope : LegalModel (List Art57Penalty) :=
+  ⟨response.reading, [.orderCorrectionAndSanction]⟩
+
+@[legal_model] def art57Mapping : LegalModel.EnumerationMapping art57Scope :=
+  art57Scope.mapSingle "学校有下列情形之一的，由县级人民政府教育行政部门责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分"
+
+@[norm_projection] def art57Projection : LegalModel.EnumerationProjection art57Scope :=
+  art57Mapping.statement .penalty "学校"
+    (decode := art57Mapping.decodeWrapped "学校有下列情形之一的，")
+    (prerequisites :=
+      ["拒绝接收具有接受普通教育能力的残疾适龄儿童、少年随班就读的",
+       "分设重点班和非重点班的",
+       "违反本法规定开除学生的",
+       "选用未经审定的教科书的"])
+
+/-- 第57条四项违法情形词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art57Item where
+  | refuseInclusion
+  | divideKeyClasses
+  | unlawfulExpulsion
+  | unapprovedTextbook
+  deriving DecidableEq, Repr
+
+@[legal_model] def art57ItemsScope : LegalModel (List Art57Item) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_008", "2018-12-29"⟩ (.ordinary 57) "1"
+    "学校有下列情形之一的，由县级人民政府教育行政部门责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分：\n（一）拒绝接收具有接受普通教育能力的残疾适龄儿童、少年随班就读的；\n（二）分设重点班和非重点班的；\n（三）违反本法规定开除学生的；\n（四）选用未经审定的教科书的。").literalModel
+    "明列第57条四项学校违法情形。"
+    "与统领句投影共同覆盖第57条全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.refuseInclusion, .divideKeyClasses, .unlawfulExpulsion, .unapprovedTextbook]
+
+@[legal_model] def art57ItemsMapping : LegalModel.EnumerationMapping art57ItemsScope :=
+  art57ItemsScope.mapAtoms
+    [("拒绝接收具有接受普通教育能力的残疾适龄儿童、少年随班就读的", .refuseInclusion),
+     ("分设重点班和非重点班的", .divideKeyClasses),
+     ("违反本法规定开除学生的", .unlawfulExpulsion),
+     ("选用未经审定的教科书的", .unapprovedTextbook)]
 
 end CnLaw.Semantics.CompulsoryEducation.SchoolAccess

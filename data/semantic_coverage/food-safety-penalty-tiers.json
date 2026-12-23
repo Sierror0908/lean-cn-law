@@ -1,0 +1,884 @@
+[
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Fine_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Fine_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Fine_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Joint_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Joint_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Joint_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph1_trigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph1_trigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Fine_trigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Fine_trigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Joint_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Joint_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph1_confiscation_cases"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article122Paragraph2Joint_help_swap_cases"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "122",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.value_tier_threshold_continuity"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1Detention_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1Detention_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1Detention_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Fine_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Fine_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Fine_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Joint_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Joint_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Joint_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph3_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph3_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph3_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1Detention_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph1Detention_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Fine_trigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Fine_trigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Joint_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph2Joint_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph3_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "123",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article123Paragraph3_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph2_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph3_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph3_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph3_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph2_trigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph2_trigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph3_trigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "124",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article124Paragraph3_trigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph2_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph2_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph2_trigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "125",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article125Paragraph2_trigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article126Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article126Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article126Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article126Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article126Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article126Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "126",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article126Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article128_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article128_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article128_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article128_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article128_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article128_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article128_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article128_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "128",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article128_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article130Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article130Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article130Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article130Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article130Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article130Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article130Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article130Paragraph1_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "130",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article130Paragraph1_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article131Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article131Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article131Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article131Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article131Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article131Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article131Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article131Paragraph1_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "131",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article131Paragraph1_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article133Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article133Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article133Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article133Paragraph1_firstTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article133Paragraph1_firstTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article133Paragraph1_secondTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article133Paragraph1_secondTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article133Paragraph1_thirdTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "133",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article133Paragraph1_thirdTrigger_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "134",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article134_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "134",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article134_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "134",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article134_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "134",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article134_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "134",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article134_never_undetermined"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph1_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph2_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph2_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph3_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph3_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph3_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph1_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph1_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph2_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph3_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "135",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article135Paragraph3_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Exemption_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Exemption_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Exemption_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Compensation_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Compensation_gates"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Compensation_characterization"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Exemption_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Exemption_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Compensation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "136",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.FoodSafety.PenaltyTiers.article136Compensation_undetermined_iff"
+  }
+]

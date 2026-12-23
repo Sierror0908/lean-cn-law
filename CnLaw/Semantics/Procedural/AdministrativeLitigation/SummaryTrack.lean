@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -23,7 +24,7 @@ private theorem not_pos (x : FactStatus) :
     x.not = .established ↔ x = .negated := by cases x <;> decide
 
 @[legal_source] def amount : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_002", "2017-07-01", 82, "1.2"⟩
+  provision := ⟨.registered "cn_09_002", "2017-06-27", 82, "1.2"⟩
   quotation := "（二）案件涉及款额二千元以下的；"
 
 /-- 是否涉及款额与数额的证据分开，未涉款不能按零元纳入。 -/
@@ -54,11 +55,11 @@ theorem cent_boundary :
       smallAmount.expected .negated none = .negated := by decide
 
 @[legal_source] def onSite : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_002", "2017-07-01", 82, "1.1"⟩
+  provision := ⟨.registered "cn_09_002", "2017-06-27", 82, "1.1"⟩
   quotation := "（一）被诉行政行为是依法当场作出的；"
 
 @[legal_source] def disclosure : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_002", "2017-07-01", 82, "1.3"⟩
+  provision := ⟨.registered "cn_09_002", "2017-06-27", 82, "1.3"⟩
   quotation := "（三）属于政府信息公开案件的。"
 
 @[legal_source] def clarity : LawSource.SourceText where
@@ -78,7 +79,7 @@ theorem cent_boundary :
   noSubstantiveDisagreement : FactStatus
 
 @[legal_model] def listed : LegalModel (Merits → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_002", "2017-07-01", 82, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_002", "2017-06-27", 82, "1"⟩,
        "人民法院审理下列第一审行政案件，认为事实清楚、权利义务关系明确、争议不大的，可以适用简易程序："⟩
      methods := [.literal, .systematic]
      supporting := [⟨onSite, .relatedProvision, "依法当场作出。"⟩,
@@ -110,7 +111,7 @@ theorem disclosure_and_investigation :
       listed.expected {m with informationDisclosure := .negated} = .negated := by decide
 
 @[legal_source] def consent : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_002", "2017-07-01", 82, "2"⟩
+  provision := ⟨.registered "cn_09_002", "2017-06-27", 82, "2"⟩
   quotation := "除前款规定以外的第一审行政案件，当事人各方同意适用简易程序的，可以适用简易程序。"
 
 @[legal_source] def consultation : LawSource.SourceText where
@@ -165,7 +166,7 @@ theorem silence_requires_expiry :
   outsideFirstParagraph : FactStatus
 
 @[legal_model] def access : LegalModel (Stage → Merits → Consultation → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_002", "2017-07-01", 82, "3"⟩, "发回重审、按照审判监督程序再审的案件不适用简易程序。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_09_002", "2017-06-27", 82, "3"⟩, "发回重审、按照审判监督程序再审的案件不适用简易程序。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨consent, .relatedProvision, "仅前款以外案件适用协商途径。"⟩,
        ⟨noReturn, .relatedProvision, "已经转普不得转回。"⟩]
@@ -192,7 +193,7 @@ theorem exclusions_override (s : Stage) (m : Merits) (c : Consultation) :
     simp [access, FactStatus.not, FactStatus.and]
 
 @[legal_model] def completion : LegalModel (Nat → FactStatus → Option Nat → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_002", "2017-07-01", 83, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_002", "2017-06-27", 83, "1"⟩,
        "适用简易程序审理的行政案件，由审判员一人独任审理，并应当在立案之日起四十五日内审结。"⟩
      methods := [.literal]
      conclusion := "适用简易程序审结须一名审判员独任，立案起不超过四十五日。"
@@ -235,7 +236,7 @@ theorem time_and_seats :
   writtenPanelNoticeToBoth : FactStatus
 
 @[legal_model] def transfer : LegalModel (Conversion → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_002", "2017-07-01", 84, "1"⟩, "人民法院在审理过程中，发现案件不宜适用简易程序的，裁定转为普通程序。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_09_002", "2017-06-27", 84, "1"⟩, "人民法院在审理过程中，发现案件不宜适用简易程序的，裁定转为普通程序。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨complexity, .relatedProvision, "案情复杂需转普时须及时裁定及书面通知双方。"⟩]
      conclusion := "第一项查应当裁定转普，第二项仅查因案情复杂需转普时及时裁定及书面告知是否均已履行。"
@@ -266,5 +267,171 @@ theorem ruling_alone :
       (.established, .established) ∧
     transfer.expected {f with complexityRequiresTransfer := .negated} =
       (.established, .negated) := by decide
+
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第82、83、84条） -/
+
+/-- 第82条第1.1款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt82p1_1Item1Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt82p1_1Item1Scope : LegalModel (List NvArt82p1_1Item1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_002", "2017-06-27"⟩ (.ordinary 82) "1.1"
+    "（一）被诉行政行为是依法当场作出的；").literalModel
+    "对应第82条第1.1款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt82p1_1Item1Mapping : LegalModel.EnumerationMapping nvArt82p1_1Item1Scope :=
+  nvArt82p1_1Item1Scope.mapSingle "（一）被诉行政行为是依法当场作出的；"
+
+/-- 第82条第1.2款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt82p1_2Item2Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt82p1_2Item2Scope : LegalModel (List NvArt82p1_2Item2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_002", "2017-06-27"⟩ (.ordinary 82) "1.2"
+    "（二）案件涉及款额二千元以下的；").literalModel
+    "对应第82条第1.2款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt82p1_2Item2Mapping : LegalModel.EnumerationMapping nvArt82p1_2Item2Scope :=
+  nvArt82p1_2Item2Scope.mapSingle "（二）案件涉及款额二千元以下的；"
+
+/-- 第82条第1.3款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt82p1_3Item3Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt82p1_3Item3Scope : LegalModel (List NvArt82p1_3Item3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_002", "2017-06-27"⟩ (.ordinary 82) "1.3"
+    "（三）属于政府信息公开案件的。").literalModel
+    "对应第82条第1.3款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt82p1_3Item3Mapping : LegalModel.EnumerationMapping nvArt82p1_3Item3Scope :=
+  nvArt82p1_3Item3Scope.mapSingle "（三）属于政府信息公开案件的。"
+
+/-- 第82条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt82p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt82p1Scope : LegalModel (List NvArt82p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_002", "2017-06-27"⟩ (.ordinary 82) "1"
+    "人民法院审理下列第一审行政案件，认为事实清楚、权利义务关系明确、争议不大的，可以适用简易程序：").literalModel
+    "对应第82条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt82p1Mapping : LegalModel.EnumerationMapping nvArt82p1Scope :=
+  nvArt82p1Scope.mapSingle "人民法院审理下列第一审行政案件，认为事实清楚、权利义务关系明确、争议不大的，可以适用简易程序："
+
+@[norm_projection] def nvArt82p1Projection :
+    LegalModel.EnumerationProjection nvArt82p1Scope :=
+  nvArt82p1Mapping.statement .permission "人民法院"
+    (decode := nvArt82p1Mapping.decodeExact
+      "可以适用简易程序"
+      "人民法院审理下列第一审行政案件，认为事实清楚、权利义务关系明确、争议不大的，可以适用简易程序：")
+    (prerequisites := ["审理第一审行政案件", "认为事实清楚、权利义务关系明确、争议不大", "被诉行政行为是依法当场作出的", "案件涉及款额二千元以下的", "属于政府信息公开案件的"])
+    (quantityConstraint := some "二千元以下")
+
+/-- 第82条第2款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt82p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt82p2Scope : LegalModel (List NvArt82p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_002", "2017-06-27"⟩ (.ordinary 82) "2"
+    "除前款规定以外的第一审行政案件，当事人各方同意适用简易程序的，可以适用简易程序。").literalModel
+    "对应第82条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt82p2Mapping : LegalModel.EnumerationMapping nvArt82p2Scope :=
+  nvArt82p2Scope.mapSingle "除前款规定以外的第一审行政案件，当事人各方同意适用简易程序的，可以适用简易程序。"
+
+@[norm_projection] def nvArt82p2Projection :
+    LegalModel.EnumerationProjection nvArt82p2Scope :=
+  nvArt82p2Mapping.statement .permission "人民法院"
+    (decode := nvArt82p2Mapping.decodeExact
+      "可以适用简易程序"
+      "除前款规定以外的第一审行政案件，当事人各方同意适用简易程序的，可以适用简易程序。")
+    (prerequisites := ["除前款规定以外的第一审行政案件", "当事人各方同意适用简易程序的"])
+
+/-- 第82条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt82p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt82p3Scope : LegalModel (List NvArt82p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_002", "2017-06-27"⟩ (.ordinary 82) "3"
+    "发回重审、按照审判监督程序再审的案件不适用简易程序。").literalModel
+    "对应第82条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt82p3Mapping : LegalModel.EnumerationMapping nvArt82p3Scope :=
+  nvArt82p3Scope.mapSingle "发回重审、按照审判监督程序再审的案件不适用简易程序。"
+
+@[norm_projection] def nvArt82p3Projection :
+    LegalModel.EnumerationProjection nvArt82p3Scope :=
+  nvArt82p3Mapping.statement .prohibition "人民法院"
+    (decode := nvArt82p3Mapping.decodeExact
+      "不适用简易程序"
+      "发回重审、按照审判监督程序再审的案件不适用简易程序。")
+    (prerequisites := ["发回重审、按照审判监督程序再审的案件"])
+
+/-- 第83条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt83p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt83p1Scope : LegalModel (List NvArt83p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_002", "2017-06-27"⟩ (.ordinary 83) "1"
+    "适用简易程序审理的行政案件，由审判员一人独任审理，并应当在立案之日起四十五日内审结。").literalModel
+    "对应第83条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt83p1Mapping : LegalModel.EnumerationMapping nvArt83p1Scope :=
+  nvArt83p1Scope.mapSingle "适用简易程序审理的行政案件，由审判员一人独任审理，并应当在立案之日起四十五日内审结。"
+
+@[norm_projection] def nvArt83p1Projection :
+    LegalModel.EnumerationProjection nvArt83p1Scope :=
+  nvArt83p1Mapping.statement .procedure "人民法院"
+    (decode := nvArt83p1Mapping.decodeExact
+      "由审判员一人独任审理，并应当在立案之日起四十五日内审结"
+      "适用简易程序审理的行政案件，由审判员一人独任审理，并应当在立案之日起四十五日内审结。")
+    (prerequisites := ["适用简易程序审理的行政案件"])
+    (proceduralTiming := some "立案之日起四十五日内")
+    (quantityConstraint := some "四十五日")
+
+/-- 第84条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt84p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt84p1Scope : LegalModel (List NvArt84p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_002", "2017-06-27"⟩ (.ordinary 84) "1"
+    "人民法院在审理过程中，发现案件不宜适用简易程序的，裁定转为普通程序。").literalModel
+    "对应第84条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt84p1Mapping : LegalModel.EnumerationMapping nvArt84p1Scope :=
+  nvArt84p1Scope.mapSingle "人民法院在审理过程中，发现案件不宜适用简易程序的，裁定转为普通程序。"
+
+@[norm_projection] def nvArt84p1Projection :
+    LegalModel.EnumerationProjection nvArt84p1Scope :=
+  nvArt84p1Mapping.statement .procedure "人民法院"
+    (decode := nvArt84p1Mapping.decodeExact
+      "裁定转为普通程序"
+      "人民法院在审理过程中，发现案件不宜适用简易程序的，裁定转为普通程序。")
+    (prerequisites := ["在审理过程中发现案件不宜适用简易程序的"])
 
 end CnLaw.Semantics.AdministrativeLitigation.SummaryTrack

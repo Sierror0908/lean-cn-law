@@ -79,7 +79,7 @@ class ProtocolInventoryTests(unittest.TestCase):
         # by the endpoint. No Python code from either Git endpoint is executed.
         unrelated = {"scripts/build_review.py": {"build", "render_outputs"},
                      "scripts/review_ledger.py": {"main"},
-                     "scripts/build_skeleton.py": {"main"},
+                     "scripts/build_skeleton.py": {"main", "build_all_outputs"},
                      "scripts/build_national_skeleton.py": {"build_all"}}
         pending, seen = ["scripts/sync_registry.py", "scripts/build_review.py"], set()
         while pending:
@@ -301,6 +301,7 @@ class RecomputeIntegrityTests(unittest.TestCase):
         incomplete = dict(name="review-followup-incomplete-42-2", path=str(fallback))
         self.replace("report.json", {**self.report, "artifact_key": key})
         self.assertEqual(select("failure"), incomplete)
+        self.assertFalse((self.root / "inbox.json").exists())
         self.assertEqual(select("success", requested="2" * 32), incomplete)
         for missing in ("checksums.json", "bundle/questions.jsonl"):
             with self.subTest(missing=missing):
@@ -316,6 +317,9 @@ class RecomputeIntegrityTests(unittest.TestCase):
         self.assertEqual(select("success"), dict(name="review-followup-" + key, path=str(self.root)))
         self.assertEqual(followup.recompute(self.root), self.report["compare"])
         self.assertEqual((self.root / "toolchain-setup-cost.json").read_bytes(), appendix.read_bytes())
+        index = json.loads((self.root / "inbox.json").read_bytes())
+        self.assertEqual(list(index["tasks"]), ["main"])
+        self.assertEqual(index["source"], "bundle/questions.jsonl")
 
     def test_checksum_manifest_requires_every_public_file_and_digest(self):
         sums = json.loads(self.original["checksums.json"])

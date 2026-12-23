@@ -73,7 +73,9 @@ def indexed_excerpts(article, raw, lines, offsets):
 
 class CorpusIndex:
     def __init__(self, root=ROOT):
-        manifest = json.loads((root / "corpus/manifest.json").read_text(encoding="utf-8"))
+        from corpus_manifest import load_corpus_manifest
+
+        manifest = load_corpus_manifest(root)
         events = json.loads((root / "corpus/edition_events.json").read_text(encoding="utf-8"))
         current = manifest["corpora"]
         entries = current + manifest.get("historical_editions", [])

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Constitution.StateInstitutions.StateCouncil.Organization
 import CnLaw.Semantics.Constitutional.PublicOffice.Assembly
@@ -422,5 +423,226 @@ example :
        .organizationType CnLaw.Semantics.Constitution.StateCouncil.councilDepartmentType,
        .organization nationalSupervisionCommissionIdentity.expected, .organization supremeCourtIdentity.expected,
        .organization supremeProcuratorateIdentity.expected] := by decide
+
+/-! ## 法条原文规范抽取对照投影（第 6、7、9、18、39、44、46、47、48 条） -/
+
+@[legal_model, legal_non_action] inductive ProceedingsNormClause where
+  | art6p1Schedule | art6p2Date | art6p3Convene
+  | art7p1Quorum | art7p2Video
+  | art9p1Notice
+  | art18p1Council | art18p2Institutions | art18p3Members
+  | art39p1Interpellation
+  | art44p1Limits | art44p1Extend | art44p2Record | art44p2BriefingFormat
+  | art46p1AmendmentFirst
+  | art47p1PersonnelBallot
+  | art48p1Device | art48p1Press | art48p1Fallback | art48p2VideoVote
+  deriving DecidableEq, Repr
+
+@[legal_model] def art6p1ScheduleScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 6 "1" "全国人民代表大会常务委员会会议一般每两个月举行一次，必要时可以加开会议；有特殊需要的时候，可以临时召集会议。")
+    "常委会会议一般每两个月举行一次，必要时可加开，特殊需要可临时召集。" "限第6条第1款。" [.art6p1Schedule]
+@[legal_model] def art6p1ScheduleMapping :=
+  art6p1ScheduleScope.mapSingleExplicit "全国人民代表大会常务委员会会议一般每两个月举行一次，必要时可以加开会议；有特殊需要的时候，可以临时召集会议。" [.art6p1Schedule]
+@[norm_projection] def art6p1ScheduleProjection :=
+  art6p1ScheduleMapping.statement .procedure "全国人民代表大会常务委员会"
+    (decode := art6p1ScheduleMapping.decodeExact "会议一般每两个月举行一次，必要时可以加开会议；有特殊需要的时候，可以临时召集会议" "全国人民代表大会常务委员会会议一般每两个月举行一次，必要时可以加开会议；有特殊需要的时候，可以临时召集会议。") (proceduralTiming := some "一般每两个月")
+
+@[legal_model] def art6p2DateScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 6 "2" "常务委员会会议召开的日期由委员长会议决定。")
+    "常委会会议召开日期由委员长会议决定。" "限第6条第2款。" [.art6p2Date]
+@[legal_model] def art6p2DateMapping :=
+  art6p2DateScope.mapSingleExplicit "常务委员会会议召开的日期由委员长会议决定。" [.art6p2Date]
+@[norm_projection] def art6p2DateProjection :=
+  art6p2DateMapping.statement .authority "委员长会议"
+    (decode := art6p2DateMapping.decodeExact "决定常务委员会会议召开的日期" "常务委员会会议召开的日期由委员长会议决定。")
+
+@[legal_model] def art6p3ConveneScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 6 "3" "常务委员会会议由委员长召集并主持。委员长可以委托副委员长主持会议。")
+    "常委会会议由委员长召集并主持，可委托副委员长主持。" "限第6条第3款。" [.art6p3Convene]
+@[legal_model] def art6p3ConveneMapping :=
+  art6p3ConveneScope.mapSingleExplicit "常务委员会会议由委员长召集并主持。委员长可以委托副委员长主持会议。" [.art6p3Convene]
+@[norm_projection] def art6p3ConveneProjection :=
+  art6p3ConveneMapping.statement .procedure "委员长"
+    (decode := art6p3ConveneMapping.decodeExact "召集并主持常务委员会会议；可以委托副委员长主持会议"
+      "常务委员会会议由委员长召集并主持。委员长可以委托副委员长主持会议。")
+
+@[legal_model] def art7p1QuorumScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 7 "1" "常务委员会会议有常务委员会全体组成人员的过半数出席，始得举行。")
+    "常委会会议须全体组成人员过半数出席始得举行。" "限第7条第1款。" [.art7p1Quorum]
+@[legal_model] def art7p1QuorumMapping :=
+  art7p1QuorumScope.mapSingleExplicit "常务委员会会议有常务委员会全体组成人员的过半数出席，始得举行。" [.art7p1Quorum]
+@[norm_projection] def art7p1QuorumProjection :=
+  art7p1QuorumMapping.statement .procedure "常务委员会会议"
+    (decode := art7p1QuorumMapping.decodeExact "有全体组成人员过半数出席始得举行"
+      "常务委员会会议有常务委员会全体组成人员的过半数出席，始得举行。")
+    (prerequisites := ["全体组成人员过半数出席"]) (quantityConstraint := some "过半数")
+
+@[legal_model] def art7p2VideoScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 7 "2" "遇有特殊情况，经委员长会议决定，常务委员会组成人员可以通过网络视频方式出席会议。")
+    "特殊情况经委员长会议决定可视频出席。" "限第7条第2款。" [.art7p2Video]
+@[legal_model] def art7p2VideoMapping :=
+  art7p2VideoScope.mapSingleExplicit "遇有特殊情况，经委员长会议决定，常务委员会组成人员可以通过网络视频方式出席会议。" [.art7p2Video]
+@[norm_projection] def art7p2VideoProjection :=
+  art7p2VideoMapping.statement .permission "常务委员会组成人员"
+    (decode := art7p2VideoMapping.decodeExact "可以通过网络视频方式出席会议" "遇有特殊情况，经委员长会议决定，常务委员会组成人员可以通过网络视频方式出席会议。")
+    (prerequisites := ["遇有特殊情况", "经委员长会议决定"])
+
+@[legal_model] def art9p1NoticeScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 9 "1" "常务委员会举行会议，应当在会议举行七日以前，将开会日期、建议会议讨论的主要事项，通知常务委员会组成人员和列席会议的人员；临时召集的会议，可以临时通知。")
+    "举行会议应于七日以前通知，临时召集的可以临时通知。" "限第9条第1款。" [.art9p1Notice]
+@[legal_model] def art9p1NoticeMapping :=
+  art9p1NoticeScope.mapSingleExplicit "常务委员会举行会议，应当在会议举行七日以前，将开会日期、建议会议讨论的主要事项，通知常务委员会组成人员和列席会议的人员；临时召集的会议，可以临时通知。"
+  [.art9p1Notice]
+@[norm_projection] def art9p1NoticeProjection :=
+  art9p1NoticeMapping.statement .procedure "常务委员会"
+    (decode := art9p1NoticeMapping.decodeExact "在会议举行七日以前，将开会日期、建议会议讨论的主要事项，通知常务委员会组成人员和列席会议的人员；临时召集的会议，可以临时通知" "常务委员会举行会议，应当在会议举行七日以前，将开会日期、建议会议讨论的主要事项，通知常务委员会组成人员和列席会议的人员；临时召集的会议，可以临时通知。")
+    (exceptions := ["临时召集的会议，可以临时通知"])
+    (proceduralTiming := some "会议举行七日以前") (quantityConstraint := some "七日")
+
+@[legal_model] def art18p1CouncilScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 18 "1" "委员长会议可以向常务委员会提出属于常务委员会职权范围内的议案，由常务委员会会议审议。")
+    "委员长会议可向常委会提出职权范围内议案并由常委会审议。" "限第18条第1款。" [.art18p1Council]
+@[legal_model] def art18p1CouncilMapping :=
+  art18p1CouncilScope.mapSingleExplicit "委员长会议可以向常务委员会提出属于常务委员会职权范围内的议案，由常务委员会会议审议。" [.art18p1Council]
+@[norm_projection] def art18p1CouncilProjection :=
+  art18p1CouncilMapping.statement .authority "委员长会议"
+    (decode := art18p1CouncilMapping.decodeExact "向常务委员会提出属于常务委员会职权范围内的议案，由常务委员会会议审议" "委员长会议可以向常务委员会提出属于常务委员会职权范围内的议案，由常务委员会会议审议。") (prerequisites := ["属于常务委员会职权范围内"])
+
+@[legal_model] def art18p2InstitutionsScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 18 "2" "国务院，中央军事委员会，国家监察委员会，最高人民法院，最高人民检察院，全国人民代表大会各专门委员会，可以向常务委员会提出属于常务委员会职权范围内的议案，由委员长会议决定列入常务委员会会议议程，或者先交有关的专门委员会审议、提出报告，再决定列入常务委员会会议议程。")
+    "法定国家机关与专门委员会可向常委会提出职权范围内议案。" "限第18条第2款。" [.art18p2Institutions]
+@[legal_model] def art18p2InstitutionsMapping :=
+  art18p2InstitutionsScope.mapSingleExplicit "国务院，中央军事委员会，国家监察委员会，最高人民法院，最高人民检察院，全国人民代表大会各专门委员会，可以向常务委员会提出属于常务委员会职权范围内的议案，由委员长会议决定列入常务委员会会议议程，或者先交有关的专门委员会审议、提出报告，再决定列入常务委员会会议议程。"
+  [.art18p2Institutions]
+@[norm_projection] def art18p2InstitutionsProjection :=
+  art18p2InstitutionsMapping.statement .authority
+    "国务院，中央军事委员会，国家监察委员会，最高人民法院，最高人民检察院，全国人民代表大会各专门委员会"
+    (decode := art18p2InstitutionsMapping.decodeExact
+      "向常务委员会提出属于常务委员会职权范围内的议案，由委员长会议决定列入议程或先交专门委员会审议"
+      "国务院，中央军事委员会，国家监察委员会，最高人民法院，最高人民检察院，全国人民代表大会各专门委员会，可以向常务委员会提出属于常务委员会职权范围内的议案，由委员长会议决定列入常务委员会会议议程，或者先交有关的专门委员会审议、提出报告，再决定列入常务委员会会议议程。")
+    (prerequisites := ["属于常务委员会职权范围内"])
+
+@[legal_model] def art18p3MembersScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 18 "3" "常务委员会组成人员十人以上联名，可以向常务委员会提出属于常务委员会职权范围内的议案，由委员长会议决定是否列入常务委员会会议议程，或者先交有关的专门委员会审议、提出是否列入会议议程的意见，再决定是否列入常务委员会会议议程；不列入常务委员会会议议程的，应当向常务委员会会议报告或者向提案人说明。")
+    "常委会组成人员十人以上联名可提出职权范围内议案，不列入的须报告或说明。" "限第18条第3款。" [.art18p3Members]
+@[legal_model] def art18p3MembersMapping :=
+  art18p3MembersScope.mapSingleExplicit "常务委员会组成人员十人以上联名，可以向常务委员会提出属于常务委员会职权范围内的议案，由委员长会议决定是否列入常务委员会会议议程，或者先交有关的专门委员会审议、提出是否列入会议议程的意见，再决定是否列入常务委员会会议议程；不列入常务委员会会议议程的，应当向常务委员会会议报告或者向提案人说明。"
+  [.art18p3Members]
+@[norm_projection] def art18p3MembersProjection :=
+  art18p3MembersMapping.statement .authority "常务委员会组成人员十人以上联名"
+    (decode := art18p3MembersMapping.decodeExact
+      "向常务委员会提出属于常务委员会职权范围内的议案，由委员长会议决定是否列入议程；不列入的应当报告或说明"
+      "常务委员会组成人员十人以上联名，可以向常务委员会提出属于常务委员会职权范围内的议案，由委员长会议决定是否列入常务委员会会议议程，或者先交有关的专门委员会审议、提出是否列入会议议程的意见，再决定是否列入常务委员会会议议程；不列入常务委员会会议议程的，应当向常务委员会会议报告或者向提案人说明。")
+    (prerequisites := ["十人以上联名", "属于常务委员会职权范围内"])
+    (quantityConstraint := some "十人以上")
+
+@[legal_model] def art39p1InterpellationScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 39 "1" "在常务委员会会议期间，常务委员会组成人员十人以上联名，可以向常务委员会书面提出对国务院及国务院各部门和国家监察委员会、最高人民法院、最高人民检察院的质询案。")
+    "会议期间常委会组成人员十人以上联名可书面提出质询案。" "限第39条第1款。" [.art39p1Interpellation]
+@[legal_model] def art39p1InterpellationMapping :=
+  art39p1InterpellationScope.mapSingleExplicit "在常务委员会会议期间，常务委员会组成人员十人以上联名，可以向常务委员会书面提出对国务院及国务院各部门和国家监察委员会、最高人民法院、最高人民检察院的质询案。"
+  [.art39p1Interpellation]
+@[norm_projection] def art39p1InterpellationProjection :=
+  art39p1InterpellationMapping.statement .permission "常务委员会组成人员十人以上联名"
+    (decode := art39p1InterpellationMapping.decodeExact "向常务委员会书面提出对国务院及国务院各部门和国家监察委员会、最高人民法院、最高人民检察院的质询案" "在常务委员会会议期间，常务委员会组成人员十人以上联名，可以向常务委员会书面提出对国务院及国务院各部门和国家监察委员会、最高人民法院、最高人民检察院的质询案。")
+    (prerequisites := ["在常务委员会会议期间"]) (quantityConstraint := some "十人以上")
+
+@[legal_model] def art44p1LimitsScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 44 "1" "在全体会议和联组会议上的发言，不超过十分钟；在分组会议上，第一次发言不超过十五分钟，第二次对同一问题的发言不超过十分钟。")
+    "明确全体、联组及分组会议常规发言时长上限。" "限第44条第1款首句。" [.art44p1Limits]
+@[legal_model] def art44p1LimitsMapping :=
+  art44p1LimitsScope.mapSingleExplicit "在全体会议和联组会议上的发言，不超过十分钟；在分组会议上，第一次发言不超过十五分钟，第二次对同一问题的发言不超过十分钟。" [.art44p1Limits]
+@[norm_projection] def art44p1LimitsProjection :=
+  art44p1LimitsMapping.statement .procedure "常务委员会组成人员"
+    (decode := art44p1LimitsMapping.decodeExact
+      "在全体会议和联组会议上的发言不超过十分钟；在分组会议上，第一次发言不超过十五分钟，第二次对同一问题的发言不超过十分钟"
+      "在全体会议和联组会议上的发言，不超过十分钟；在分组会议上，第一次发言不超过十五分钟，第二次对同一问题的发言不超过十分钟。")
+    (quantityConstraint := some "十分钟；十五分钟；十分钟")
+
+@[legal_model] def art44p1ExtendScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 44 "1" "事先提出要求，经会议主持人同意的，可以延长发言时间。")
+    "事先请求并经会议主持人同意可延长发言时间。" "限第44条第1款末句。" [.art44p1Extend]
+@[legal_model] def art44p1ExtendMapping :=
+  art44p1ExtendScope.mapSingleExplicit "事先提出要求，经会议主持人同意的，可以延长发言时间。" [.art44p1Extend]
+@[norm_projection] def art44p1ExtendProjection :=
+  art44p1ExtendMapping.statement .permission "常务委员会组成人员"
+    (decode := art44p1ExtendMapping.decodeExact "延长发言时间" "事先提出要求，经会议主持人同意的，可以延长发言时间。")
+    (prerequisites := ["事先提出要求，经会议主持人同意"])
+
+@[legal_model] def art44p2RecordScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 44 "2" "在常务委员会会议上的发言，由常务委员会办事机构工作人员记录，经发言人核对签字后，编印会议简报和存档。")
+    "常委会办事机构工作人员记录发言并经核对签字后编印简报和存档。" "限第44条第2款首句。" [.art44p2Record]
+@[legal_model] def art44p2RecordMapping :=
+  art44p2RecordScope.mapSingleExplicit "在常务委员会会议上的发言，由常务委员会办事机构工作人员记录，经发言人核对签字后，编印会议简报和存档。" [.art44p2Record]
+@[norm_projection] def art44p2RecordProjection :=
+  art44p2RecordMapping.statement .procedure "常务委员会办事机构工作人员"
+    (decode := art44p2RecordMapping.decodeExact "记录发言，经发言人核对签字后，编印会议简报和存档"
+      "在常务委员会会议上的发言，由常务委员会办事机构工作人员记录，经发言人核对签字后，编印会议简报和存档。")
+    (prerequisites := ["在常务委员会会议上的发言"])
+
+@[legal_model] def art44p2BriefingFormatScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 44 "2" "会议简报可以为纸质版，也可以为电子版。")
+    "会议简报形式可为纸质版或电子版。" "限第44条第2款末句。" [.art44p2BriefingFormat]
+@[legal_model] def art44p2BriefingFormatMapping :=
+  art44p2BriefingFormatScope.mapSingleExplicit "会议简报可以为纸质版，也可以为电子版。" [.art44p2BriefingFormat]
+@[norm_projection] def art44p2BriefingFormatProjection :=
+  art44p2BriefingFormatMapping.statement .other "会议简报"
+    (decode := art44p2BriefingFormatMapping.decodeExact "可以为纸质版，也可以为电子版" "会议简报可以为纸质版，也可以为电子版。")
+
+@[legal_model] def art46p1AmendmentFirstScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 46 "1" "交付表决的议案，有修正案的，先表决修正案。")
+    "交付表决的议案有修正案时先表决修正案。" "限第46条第1款。" [.art46p1AmendmentFirst]
+@[legal_model] def art46p1AmendmentFirstMapping :=
+  art46p1AmendmentFirstScope.mapSingleExplicit "交付表决的议案，有修正案的，先表决修正案。" [.art46p1AmendmentFirst]
+@[norm_projection] def art46p1AmendmentFirstProjection :=
+  art46p1AmendmentFirstMapping.statement .procedure "常务委员会"
+    (decode := art46p1AmendmentFirstMapping.decodeExact "先表决修正案" "交付表决的议案，有修正案的，先表决修正案。") (prerequisites := ["交付表决的议案有修正案"])
+
+@[legal_model] def art47p1PersonnelBallotScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 47 "1" "任免案、撤职案逐人表决，根据情况也可以合并表决。")
+    "任免案、撤职案逐人表决，根据情况也可合并表决。" "限第47条第1款。" [.art47p1PersonnelBallot]
+@[legal_model] def art47p1PersonnelBallotMapping :=
+  art47p1PersonnelBallotScope.mapSingleExplicit "任免案、撤职案逐人表决，根据情况也可以合并表决。" [.art47p1PersonnelBallot]
+@[norm_projection] def art47p1PersonnelBallotProjection :=
+  art47p1PersonnelBallotMapping.statement .procedure "常务委员会"
+    (decode := art47p1PersonnelBallotMapping.decodeExact "任免案、撤职案逐人表决，根据情况也可以合并表决" "任免案、撤职案逐人表决，根据情况也可以合并表决。")
+
+@[legal_model] def art48p1DeviceScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 48 "1" "常务委员会表决议案，采用无记名按表决器方式。")
+    "常委会表决议案采用无记名按表决器方式。" "限第48条第1款首句。" [.art48p1Device]
+@[legal_model] def art48p1DeviceMapping :=
+  art48p1DeviceScope.mapSingleExplicit "常务委员会表决议案，采用无记名按表决器方式。" [.art48p1Device]
+@[norm_projection] def art48p1DeviceProjection :=
+  art48p1DeviceMapping.statement .procedure "常务委员会"
+    (decode := art48p1DeviceMapping.decodeExact "采用无记名按表决器方式表决议案" "常务委员会表决议案，采用无记名按表决器方式。")
+
+@[legal_model] def art48p1PressScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 48 "1" "常务委员会组成人员应当按表决器。")
+    "常委会组成人员应当按表决器。" "限第48条第1款次句。" [.art48p1Press]
+@[legal_model] def art48p1PressMapping :=
+  art48p1PressScope.mapSingleExplicit "常务委员会组成人员应当按表决器。" [.art48p1Press]
+@[norm_projection] def art48p1PressProjection :=
+  art48p1PressMapping.statement .duty "常务委员会组成人员"
+    (decode := art48p1PressMapping.decodeExact "按表决器" "常务委员会组成人员应当按表决器。")
+
+@[legal_model] def art48p1FallbackScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 48 "1" "如表决器系统在使用中发生故障，采用举手方式或者其他方式。")
+    "表决器系统故障时改用举手或其他方式表决。" "限第48条第1款末句。" [.art48p1Fallback]
+@[legal_model] def art48p1FallbackMapping :=
+  art48p1FallbackScope.mapSingleExplicit "如表决器系统在使用中发生故障，采用举手方式或者其他方式。" [.art48p1Fallback]
+@[norm_projection] def art48p1FallbackProjection :=
+  art48p1FallbackMapping.statement .procedure "常务委员会"
+    (decode := art48p1FallbackMapping.decodeExact "采用举手方式或者其他方式表决" "如表决器系统在使用中发生故障，采用举手方式或者其他方式。")
+    (prerequisites := ["表决器系统在使用中发生故障"])
+
+@[legal_model] def art48p2VideoVoteScope : LegalModel (List ProceedingsNormClause) :=
+  LegalModel.literal (family.source .amended2022 48 "2" "常务委员会组成人员通过网络视频方式出席会议的，采用举手方式或者其他方式表决。")
+    "视频出席组成人员采用举手或其他方式表决。" "限第48条第2款。" [.art48p2VideoVote]
+@[legal_model] def art48p2VideoVoteMapping :=
+  art48p2VideoVoteScope.mapSingleExplicit "常务委员会组成人员通过网络视频方式出席会议的，采用举手方式或者其他方式表决。" [.art48p2VideoVote]
+@[norm_projection] def art48p2VideoVoteProjection :=
+  art48p2VideoVoteMapping.statement .procedure "常务委员会组成人员"
+    (decode := art48p2VideoVoteMapping.decodeExact "采用举手方式或者其他方式表决" "常务委员会组成人员通过网络视频方式出席会议的，采用举手方式或者其他方式表决。")
+    (prerequisites := ["通过网络视频方式出席会议"])
 
 end CnLaw.Semantics.NpcscRules

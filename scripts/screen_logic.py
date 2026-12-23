@@ -40,7 +40,9 @@ Corpus = dict[str, Source | list[Source]]
 
 
 def load_corpus_texts(root: Path = ROOT) -> Corpus:
-    manifest = json.loads((root / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+    from corpus_manifest import load_corpus_manifest
+
+    manifest = load_corpus_manifest(root)
     out: Corpus = {}
     for entry in manifest.get("corpora", []):
         cid = entry["id"]

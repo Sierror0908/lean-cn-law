@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.FixedFine
 
@@ -258,5 +259,173 @@ example :
     fineFits .established (some 10000001) 50000006 = .negated ∧
     fineFits .undetermined (some 1) 5000000 = .undetermined ∧
     fineFits .negated (some 1) 5000000 = .negated := by decide
+
+
+/-! ## 补齐第22条第2款、第25条第1款实体规则及第22、25、49条 NormVerify 逐条对照投影 -/
+
+/-- 第22条第2款：港口行政管理部门实施港口经营许可须同时遵循公开、公正、公平三项原则。 -/
+@[legal_model] def permitPrinciples : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_05_034", "2018-12-29"⟩ 22 "2"
+        "港口行政管理部门实施港口经营许可，应当遵循公开、公正、公平的原则。"
+     methods := [.literal]
+     conclusion := "港口行政管理部门实施经营许可须同时符合公开、公正、公平三项原则。"
+     scopeNote := "仅核实施许可时的法定三原则，不替代实体准入条件。"
+     externalFacts := ["许可程序是否公开、审查是否公正、对待申请人是否公平。"] },
+   fun openProc impartial fair => openProc.and (impartial.and fair)⟩
+
+theorem permitPrinciples_iff (o i f : FactStatus) :
+    permitPrinciples.expected o i f = .established ↔
+      o = .established ∧ i = .established ∧ f = .established := by
+  simp only [permitPrinciples, FactStatus.and_eq_established_iff]
+
+/-- 第25条第1款：国务院交通主管部门应当制定港口理货服务标准和规范。 -/
+@[legal_model] def tallyStandardAuthority : LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_05_034", "2018-12-29"⟩ 25 "1"
+        "国务院交通主管部门应当制定港口理货服务标准和规范。"
+     methods := [.literal]
+     conclusion := "制定港口理货服务标准和规范属于国务院交通主管部门的法定职责。"
+     scopeNote := "仅核制定主体与规范对象归属，不判断具体技术标准内容。"
+     externalFacts := ["主体是否为国务院交通主管部门、制定对象是否为港口理货服务标准和规范。"] },
+   fun ministryOfTransport coversTallyStandards => ministryOfTransport.and coversTallyStandards⟩
+
+theorem tallyStandardAuthority_iff (m c : FactStatus) :
+    tallyStandardAuthority.expected m c = .established ↔ m = .established ∧ c = .established :=
+  FactStatus.and_eq_established_iff m c
+
+/-- 港口法第22、25、49条逐句规范条目分类。 -/
+@[legal_model, legal_non_action] inductive PortOperationClause where
+  | art22PermitApplication
+  | art22LicensingPrinciples
+  | art25StandardDuty
+  | art25TallyFilingDuty
+  | art22BusinessScope
+  | art25TallyFairAccurateDuty
+  | art25TallyBan
+  | art49IllegalOpPenalty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p1Clause : LegalModel (List PortOperationClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_034", "2018-12-29"⟩ 22 "1"
+      "从事港口经营，应当向港口行政管理部门书面申请取得港口经营许可，并依法办理工商登记。")
+    "第22条第1款：从事港口经营须书面申请取得许可并依法办理工商登记。"
+    "对照第22条第1款全文，实体判断见 permitModel。"
+    [.art22PermitApplication]
+
+@[legal_model] def art22p1Mapping : LegalModel.EnumerationMapping art22p1Clause :=
+  art22p1Clause.mapSingleExplicit "从事港口经营，应当向港口行政管理部门书面申请取得港口经营许可，并依法办理工商登记" [.art22PermitApplication]
+
+@[norm_projection] def art22p1Projection : LegalModel.EnumerationProjection art22p1Clause :=
+  art22p1Mapping.statement .duty "从事港口经营的单位或个人"
+    (decode := art22p1Mapping.decodeWrapped "从事港口经营，应当")
+    (prerequisites := ["从事港口经营"])
+
+@[legal_model] def art22p2Clause : LegalModel (List PortOperationClause) :=
+  permitPrinciples.withExpected [.art22LicensingPrinciples]
+    (conclusion := "第22条第2款：港口行政管理部门实施港口经营许可应当遵循公开、公正、公平原则。")
+    (scopeNote := "对照第22条第2款全文，实体判断见 permitPrinciples。")
+
+@[legal_model] def art22p2Mapping : LegalModel.EnumerationMapping art22p2Clause :=
+  art22p2Clause.mapSingleExplicit "港口行政管理部门实施港口经营许可，应当遵循公开、公正、公平的原则" [.art22LicensingPrinciples]
+
+@[norm_projection] def art22p2Projection : LegalModel.EnumerationProjection art22p2Clause :=
+  art22p2Mapping.statement .duty "港口行政管理部门"
+    (decode := art22p2Mapping.decodeExact
+      "实施港口经营许可应当遵循公开、公正、公平的原则"
+      "港口行政管理部门实施港口经营许可，应当遵循公开、公正、公平的原则")
+
+@[legal_model] def art22p3Clause : LegalModel (List PortOperationClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_034", "2018-12-29"⟩ 22 "3"
+      "港口经营包括码头和其他港口设施的经营，港口旅客运输服务经营，在港区内从事货物的装卸、驳运、仓储的经营和港口拖轮经营等。")
+    "第22条第3款：明列六类港口经营业务及“等”开放范围。"
+    "复用 Business 业务类别集合，与 listedBusinesses 一致。"
+    [.art22BusinessScope]
+
+@[legal_model] def art22p3Mapping : LegalModel.EnumerationMapping art22p3Clause :=
+  art22p3Clause.mapSingleExplicit "港口经营包括码头和其他港口设施的经营，港口旅客运输服务经营，在港区内从事货物的装卸、驳运、仓储的经营和港口拖轮经营等" [.art22BusinessScope]
+
+@[norm_projection] def art22p3Projection : LegalModel.EnumerationProjection art22p3Clause :=
+  art22p3Mapping.statement .composition "港口经营"
+    (decode := art22p3Mapping.decodeWrapped "港口经营")
+
+@[legal_model] def art25p1Clause : LegalModel (List PortOperationClause) :=
+  tallyStandardAuthority.withExpected [.art25StandardDuty]
+    (conclusion := "第25条第1款：国务院交通主管部门应当制定港口理货服务标准和规范。")
+    (scopeNote := "对照第25条第1款全文，实体判断见 tallyStandardAuthority。")
+
+@[legal_model] def art25p1Mapping : LegalModel.EnumerationMapping art25p1Clause :=
+  art25p1Clause.mapSingleExplicit "国务院交通主管部门应当制定港口理货服务标准和规范" [.art25StandardDuty]
+
+@[norm_projection] def art25p1Projection : LegalModel.EnumerationProjection art25p1Clause :=
+  art25p1Mapping.statement .duty "国务院交通主管部门"
+    (decode := art25p1Mapping.decodeWrapped "国务院交通主管部门应当")
+
+@[legal_model] def art25p2Clause : LegalModel (List PortOperationClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_034", "2018-12-29"⟩ 25 "2"
+      "经营港口理货业务，应当按照规定报港口行政管理部门备案。")
+    "第25条第2款：经营港口理货业务应当按规定报港口行政管理部门备案。"
+    "对照第25条第2款全文，实体判断见 tallyModel。"
+    [.art25TallyFilingDuty]
+
+@[legal_model] def art25p2Mapping : LegalModel.EnumerationMapping art25p2Clause :=
+  art25p2Clause.mapSingleExplicit "经营港口理货业务，应当按照规定报港口行政管理部门备案" [.art25TallyFilingDuty]
+
+@[norm_projection] def art25p2Projection : LegalModel.EnumerationProjection art25p2Clause :=
+  art25p2Mapping.statement .duty "经营港口理货业务者"
+    (decode := art25p2Mapping.decodeWrapped "经营港口理货业务，应当")
+    (prerequisites := ["经营港口理货业务"])
+
+@[legal_model] def art25p3DutyClause : LegalModel (List PortOperationClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_034", "2018-12-29"⟩ 25 "3"
+      "港口理货业务经营人应当公正、准确地办理理货业务；")
+    "第25条第3款前句：港口理货业务经营人应当公正、准确地办理理货业务。"
+    "对照第25条第3款前句执业原则。"
+    [.art25TallyFairAccurateDuty]
+
+@[legal_model] def art25p3DutyMapping : LegalModel.EnumerationMapping art25p3DutyClause :=
+  art25p3DutyClause.mapSingleExplicit "港口理货业务经营人应当公正、准确地办理理货业务" [.art25TallyFairAccurateDuty]
+
+@[norm_projection] def art25p3DutyProjection : LegalModel.EnumerationProjection art25p3DutyClause :=
+  art25p3DutyMapping.statement .duty "港口理货业务经营人"
+    (decode := art25p3DutyMapping.decodeWrapped "港口理货业务经营人应当")
+
+@[legal_model] def art25p3BanClause : LegalModel (List PortOperationClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_034", "2018-12-29"⟩ 25 "3"
+      "不得兼营本法第二十二条第三款规定的货物装卸经营业务和仓储经营业务。")
+    "第25条第3款后句：港口理货业务经营人不得兼营货物装卸和仓储经营业务。"
+    "直接复用 prohibitedBusinesses 两类禁营业务集合。"
+    [.art25TallyBan]
+
+@[legal_model] def art25p3BanMapping : LegalModel.EnumerationMapping art25p3BanClause :=
+  art25p3BanClause.mapSingleExplicit "不得兼营本法第二十二条第三款规定的货物装卸经营业务和仓储经营业务" [.art25TallyBan]
+
+@[norm_projection] def art25p3BanProjection : LegalModel.EnumerationProjection art25p3BanClause :=
+  art25p3BanMapping.statement .prohibition "港口理货业务经营人"
+    (decode := art25p3BanMapping.decodeWrapped "不得")
+
+@[legal_model] def art49Clause : LegalModel (List PortOperationClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_034", "2018-12-29"⟩ 49 "1"
+      "未依法取得港口经营许可证从事港口经营，或者港口理货业务经营人兼营货物装卸经营业务、仓储经营业务的，由港口行政管理部门责令停止违法经营，没收违法所得；违法所得十万元以上的，并处违法所得二倍以上五倍以下罚款；违法所得不足十万元的，处五万元以上二十万元以下罚款。")
+    "第49条：无证经营或理货违法兼营的，责令停业、没收违法所得并按违法所得分档处以罚款。"
+    "直接复用 Ground 两种触发条件集合，具体分档罚款计算见 fineModel。"
+    [.art49IllegalOpPenalty]
+
+@[legal_model] def art49Mapping : LegalModel.EnumerationMapping art49Clause :=
+  art49Clause.mapSingleExplicit
+    "未依法取得港口经营许可证从事港口经营，或者港口理货业务经营人兼营货物装卸经营业务、仓储经营业务的，由港口行政管理部门责令停止违法经营，没收违法所得；违法所得十万元以上的，并处违法所得二倍以上五倍以下罚款；违法所得不足十万元的，处五万元以上二十万元以下罚款"
+    [.art49IllegalOpPenalty]
+
+@[norm_projection] def art49Projection : LegalModel.EnumerationProjection art49Clause :=
+  art49Mapping.statement .penalty "港口行政管理部门"
+    (decode := art49Mapping.decodeExact
+      "责令停止违法经营，没收违法所得；并处罚款"
+      "未依法取得港口经营许可证从事港口经营，或者港口理货业务经营人兼营货物装卸经营业务、仓储经营业务的，由港口行政管理部门责令停止违法经营，没收违法所得；违法所得十万元以上的，并处违法所得二倍以上五倍以下罚款；违法所得不足十万元的，处五万元以上二十万元以下罚款")
+    (prerequisites := ["未依法取得港口经营许可证从事港口经营，或者港口理货业务经营人兼营货物装卸经营业务、仓储经营业务"])
+    (quantityConstraint := some "违法所得十万元以上的，并处违法所得二倍以上五倍以下罚款；违法所得不足十万元的，处五万元以上二十万元以下罚款")
 
 end CnLaw.Semantics.Ports.Operation

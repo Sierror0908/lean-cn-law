@@ -27,7 +27,9 @@ DEFINITION_LEAD = re.compile(
 
 def definition_report(root: Path = ROOT) -> dict[str, Any]:
     """Return a deterministic index of explicit leads and their corpus locations."""
-    manifest = json.loads((root / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+    from corpus_manifest import load_corpus_manifest
+
+    manifest = load_corpus_manifest(root)
     definitions = []
     by_term: dict[str, list[tuple[str, str]]] = defaultdict(list)
     skipped_unnumbered = []

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -26,7 +27,7 @@ open CnLaw CnLaw.Organization
   related : FactStatus
 
 @[legal_source] def art42 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_059", "2018-04-27", ⟨42, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_059", "2018-04-27", 42, "1"⟩
   quotation := "禁止对依照本法第三十条第二款规定实施住院治疗的精神障碍患者实施以治疗精神障碍为目的的外科手术。"
 
 /-- admission 指实际依第30条第2款住院治疗，不能仅凭诊断替代。 -/
@@ -47,7 +48,7 @@ theorem surgeryBan_iff (m : Measure) (a : FactStatus) :
   simp [surgeryRule, surgeryBan, FactStatus.all_eq_established_iff]
 
 @[legal_source] def art43p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_059", "2018-04-27", ⟨43, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_059", "2018-04-27", 43, "1"⟩
   quotation := "医疗机构对精神障碍患者实施下列治疗措施，应当向患者或者其监护人告知医疗风险、替代医疗方案等情况，并取得患者的书面同意；无法取得患者意见的，应当取得其监护人的书面同意，并经本医疗机构伦理委员会批准：\n（一）导致人体器官丧失功能的外科手术；\n（二）与精神障碍治疗有关的实验性临床医疗。"
 
 /-- 第43条第1款两项任一成立即进入程序审查。 -/
@@ -91,6 +92,7 @@ theorem surgeryBan_iff (m : Measure) (a : FactStatus) :
 @[legal_model] def ordinaryParts :=
   LegalModel.mk ordinaryRule.reading (listed, consent)
 
+@[legal_auxiliary "将三值析取的成立条件展开为命题析取"]
 private theorem either_iff (x y : FactStatus) :
     x.or y = .established ↔ x = .established ∨ y = .established := by
   cases x <;> cases y <;> decide
@@ -115,7 +117,7 @@ theorem ordinary_iff (m : Measure) (r : Record) :
       either_iff, FactStatus.and_eq_established_iff]
 
 @[legal_source] def art43p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_059", "2018-04-27", ⟨43, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_059", "2018-04-27", 43, "2"⟩
   quotation := "实施前款第一项治疗措施，因情况紧急查找不到监护人的，应当取得本医疗机构负责人和伦理委员会批准。"
 
 /-- missingDueToUrgency 是含因果联系的完整事实，单纯失联不足。 -/
@@ -152,7 +154,7 @@ theorem urgent_iff (m : Measure) (u : FactStatus) (r : Record) :
   simp [urgentRule, urgent, FactStatus.all_eq_established_iff]
 
 @[legal_source] def art43p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_059", "2018-04-27", ⟨43, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_04_059", "2018-04-27", 43, "3"⟩
   quotation := "禁止对精神障碍患者实施与治疗其精神障碍无关的实验性临床医疗。"
 
 @[legal_model] def experimentBan (m : Measure) : FactStatus :=
@@ -196,5 +198,97 @@ theorem consent_boundaries :
     experimentBan m = .negated ∧
     experimentBan { m with related := .negated } = .established ∧
     experimentBan { m with related := .undetermined } = .undetermined := by decide
+
+/-! ## 逐条原文机器对照投影（NormVerify） -/
+
+/-- 第42条与第43条的结构化规范条款类型。 -/
+@[legal_model, legal_non_action] inductive TreatmentNormClause where
+  | art42p1SurgeryBan
+  | art43p1DutyIntro
+  | art43p1Item1OrganLossSurgery
+  | art43p1Item2RelatedExperiment
+  | art43p2EmergencyApproval
+  | art43p3UnrelatedExperimentBan
+  deriving DecidableEq
+
+@[legal_model] def art42p1Model : LegalModel (List TreatmentNormClause) :=
+  art42.literalModel
+    "禁止对依第30条第2款住院治疗的精神障碍患者实施以治疗精神障碍为目的的外科手术。"
+    "仅核对第42条第1款。"
+    [.art42p1SurgeryBan]
+
+@[legal_model] def art42p1Mapping : LegalModel.EnumerationMapping art42p1Model :=
+  art42p1Model.mapSingleExplicit "禁止对依照本法第三十条第二款规定实施住院治疗的精神障碍患者实施以治疗精神障碍为目的的外科手术" [.art42p1SurgeryBan]
+
+@[norm_projection] def art42p1Projection : LegalModel.EnumerationProjection art42p1Model :=
+  art42p1Mapping.statement .prohibition "任何组织和个人"
+    (decode := art42p1Mapping.decodeExact
+      "对依照本法第三十条第二款规定实施住院治疗的精神障碍患者实施以治疗精神障碍为目的的外科手术"
+      "禁止对依照本法第三十条第二款规定实施住院治疗的精神障碍患者实施以治疗精神障碍为目的的外科手术")
+    (prerequisites := ["患者系依照本法第三十条第二款规定实施住院治疗的精神障碍患者"])
+
+@[legal_model] def art43p1IntroModel : LegalModel (List TreatmentNormClause) :=
+  (art43p1.atPosition 43 "1"
+    "医疗机构对精神障碍患者实施下列治疗措施，应当向患者或者其监护人告知医疗风险、替代医疗方案等情况，并取得患者的书面同意；无法取得患者意见的，应当取得其监护人的书面同意，并经本医疗机构伦理委员会批准：").literalModel
+    "医疗机构实施第43条第1款所列治疗措施应当履行告知、书面同意及必要时伦理委员会批准程序。"
+    "仅核对第43条第1款统领句。"
+    [.art43p1DutyIntro]
+
+@[legal_model] def art43p1IntroMapping : LegalModel.EnumerationMapping art43p1IntroModel :=
+  art43p1IntroModel.mapSingleExplicit "医疗机构对精神障碍患者实施下列治疗措施，应当向患者或者其监护人告知医疗风险、替代医疗方案等情况，并取得患者的书面同意；无法取得患者意见的，应当取得其监护人的书面同意，并经本医疗机构伦理委员会批准"
+  [.art43p1DutyIntro]
+
+@[norm_projection] def art43p1IntroProjection : LegalModel.EnumerationProjection art43p1IntroModel :=
+  art43p1IntroMapping.statement .duty "医疗机构"
+    (decode := art43p1IntroMapping.decodeExact
+      "向患者或者其监护人告知医疗风险、替代医疗方案等情况，并取得患者的书面同意；无法取得患者意见的，应当取得其监护人的书面同意，并经本医疗机构伦理委员会批准"
+      "医疗机构对精神障碍患者实施下列治疗措施，应当向患者或者其监护人告知医疗风险、替代医疗方案等情况，并取得患者的书面同意；无法取得患者意见的，应当取得其监护人的书面同意，并经本医疗机构伦理委员会批准")
+    (prerequisites := ["对精神障碍患者实施导致人体器官丧失功能的外科手术或与精神障碍治疗有关的实验性临床医疗"])
+
+@[legal_model] def art43p1ItemsModel : LegalModel (List TreatmentNormClause) :=
+  LegalModel.literal art43p1
+    "第43条第1款列明两类适用严格告知同意与批准程序的特殊治疗措施。"
+    "逐项覆盖第43条第1款第1项至第2项全部实质原文。"
+    [.art43p1Item1OrganLossSurgery, .art43p1Item2RelatedExperiment]
+    (supporting := [
+      .related (art43p1.atPosition 43 "1.1" "（一）导致人体器官丧失功能的外科手术；") "第43条第1款第1项",
+      .related (art43p1.atPosition 43 "1.2" "（二）与精神障碍治疗有关的实验性临床医疗。") "第43条第1款第2项"])
+
+@[legal_model] def art43p1ItemsMapping : LegalModel.EnumerationMapping art43p1ItemsModel :=
+  art43p1ItemsModel.mapAtoms [
+    ("导致人体器官丧失功能的外科手术", .art43p1Item1OrganLossSurgery),
+    ("与精神障碍治疗有关的实验性临床医疗", .art43p1Item2RelatedExperiment)]
+
+@[legal_model] def art43p2Model : LegalModel (List TreatmentNormClause) :=
+  art43p2.literalModel
+    "实施第43条第1款第1项手术因情况紧急查找不到监护人的，应当取得本医疗机构负责人和伦理委员会批准。"
+    "仅核对第43条第2款。"
+    [.art43p2EmergencyApproval]
+
+@[legal_model] def art43p2Mapping : LegalModel.EnumerationMapping art43p2Model :=
+  art43p2Model.mapSingleExplicit "实施前款第一项治疗措施，因情况紧急查找不到监护人的，应当取得本医疗机构负责人和伦理委员会批准" [.art43p2EmergencyApproval]
+
+@[norm_projection] def art43p2Projection : LegalModel.EnumerationProjection art43p2Model :=
+  art43p2Mapping.statement .duty "医疗机构"
+    (decode := art43p2Mapping.decodeExact
+      "取得本医疗机构负责人和伦理委员会批准"
+      "实施前款第一项治疗措施，因情况紧急查找不到监护人的，应当取得本医疗机构负责人和伦理委员会批准")
+    (prerequisites := ["实施导致人体器官丧失功能的外科手术", "因情况紧急查找不到监护人"])
+    (proceduralTiming := some "情况紧急")
+
+@[legal_model] def art43p3Model : LegalModel (List TreatmentNormClause) :=
+  art43p3.literalModel
+    "禁止对精神障碍患者实施与治疗其精神障碍无关的实验性临床医疗。"
+    "仅核对第43条第3款。"
+    [.art43p3UnrelatedExperimentBan]
+
+@[legal_model] def art43p3Mapping : LegalModel.EnumerationMapping art43p3Model :=
+  art43p3Model.mapSingleExplicit "禁止对精神障碍患者实施与治疗其精神障碍无关的实验性临床医疗" [.art43p3UnrelatedExperimentBan]
+
+@[norm_projection] def art43p3Projection : LegalModel.EnumerationProjection art43p3Model :=
+  art43p3Mapping.statement .prohibition "任何组织和个人"
+    (decode := art43p3Mapping.decodeExact
+      "对精神障碍患者实施与治疗其精神障碍无关的实验性临床医疗"
+      "禁止对精神障碍患者实施与治疗其精神障碍无关的实验性临床医疗")
 
 end CnLaw.Semantics.MentalHealth.Treatment

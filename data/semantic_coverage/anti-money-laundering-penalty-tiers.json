@@ -1,0 +1,248 @@
+[
+  {
+    "law_id": "cn_05_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article52_correction_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article52_correction_eq"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article52_heavier_tier"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article52_severe_tier"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article52_severe_or_overdue_independent"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article52_degree_conflict_overdue_independent"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article52_fineRange_complete"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article52_undetermined_or_absent_none"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article52_no_tier_no_fine"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article53_correction_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article53_correction_eq"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article53_base_tier"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article53_severe_tier"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article53_severe_or_overdue_independent"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article53_undetermined_or_absent_none"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article53_undetermined_disjunction_none"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article53_fineRange_complete"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article54_correction_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article54_correction_eq"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article54_tiers"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article54_undetermined_or_absent_none"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article54_fineRange_complete"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article55_correction_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article55_correction_eq"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article55_below_threshold"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article55_at_or_above_threshold"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article55_threshold_boundary"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article55_invalid_amount_none"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article55_undetermined_or_absent_none"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article55_range_ordered"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph1_fine_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph1_exemption_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph1_undetermined"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph1_complete"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph1_discretionary_and_untriggered_none"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph2_fine_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph2_exemption_iff"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph2_undetermined"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph2_complete"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56Paragraph2_discretionary_and_untriggered_none"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.AntiMoneyLaundering.PenaltyTiers.article56_tiers_meet_at_twenty_wan"
+  }
+]

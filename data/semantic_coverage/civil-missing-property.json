@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art40_absence_application_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art40_absence_application_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art41_absence_start_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art41_absence_start_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art42_court_custodian_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art42_court_custodian_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art43_custody_payment_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art43_custody_payment_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art43_custody_loss_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art43_custody_loss_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art44_interested_replacement_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art44_interested_replacement_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art44_custodian_replacement_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art44_custodian_replacement_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art44_successor_account_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art44_successor_account_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art45_revoke_absence_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art45_revoke_absence_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art45_return_account_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.MissingPersonCustody",
+    "theorem": "CnLaw.Semantics.CivilCommercial.MissingPersonCustody.art45_return_account_negated_iff"
+  }
+]

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
@@ -172,5 +173,125 @@ example :
     fines.expected v 500000001 5000000 = .negated ∧
     fines.expected v 50000000 4999999 = .negated ∧
     fines.expected v 50000000 10000001 = .negated := by decide
+
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第26、88条） -/
+
+/-- 第88条第1.1款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt88p1_1Item1Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt88p1_1Item1Scope : LegalModel (List NvArt88p1_1Item1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_019", "2020-12-26"⟩ (.ordinary 88) "1.1"
+    "（一）在长江干支流岸线一公里范围内新建、扩建化工园区和化工项目的；").literalModel
+    "对应第88条第1.1款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt88p1_1Item1Mapping : LegalModel.EnumerationMapping nvArt88p1_1Item1Scope :=
+  nvArt88p1_1Item1Scope.mapSingle "（一）在长江干支流岸线一公里范围内新建、扩建化工园区和化工项目的；"
+
+/-- 第88条第1.2款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt88p1_2Item2Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt88p1_2Item2Scope : LegalModel (List NvArt88p1_2Item2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_019", "2020-12-26"⟩ (.ordinary 88) "1.2"
+    "（二）在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库的；").literalModel
+    "对应第88条第1.2款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt88p1_2Item2Mapping : LegalModel.EnumerationMapping nvArt88p1_2Item2Scope :=
+  nvArt88p1_2Item2Scope.mapSingle "（二）在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库的；"
+
+/-- 第88条第1.3款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt88p1_3Item3Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt88p1_3Item3Scope : LegalModel (List NvArt88p1_3Item3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_019", "2020-12-26"⟩ (.ordinary 88) "1.3"
+    "（三）违反生态环境准入清单的规定进行生产建设活动的。").literalModel
+    "对应第88条第1.3款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt88p1_3Item3Mapping : LegalModel.EnumerationMapping nvArt88p1_3Item3Scope :=
+  nvArt88p1_3Item3Scope.mapSingle "（三）违反生态环境准入清单的规定进行生产建设活动的。"
+
+/-- 第88条第1款全文引文（`art88`）三项列举字符映射。 -/
+@[legal_model, legal_non_action] inductive NvArt88p1ItemsClause where
+  | item1 | item2 | item3
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt88p1ItemsScope : LegalModel (List NvArt88p1ItemsClause) :=
+  ⟨{ source := art88
+     methods := [.literal]
+     conclusion := "对应第88条第1款第（一）至（三）项列举情形。"
+     scopeNote := "补齐既有全文引文 `art88` 中三项列举的字符映射。" },
+   [.item1, .item2, .item3]⟩
+
+@[legal_model] def nvArt88p1ItemsMapping : LegalModel.EnumerationMapping nvArt88p1ItemsScope where
+  entries := [
+    ("（一）在长江干支流岸线一公里范围内新建、扩建化工园区和化工项目的", [.item1]),
+    ("（二）在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库的", [.item2]),
+    ("（三）违反生态环境准入清单的规定进行生产建设活动的", [.item3])
+  ]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+/-- 第26条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt26p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt26p3Scope : LegalModel (List NvArt26p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_019", "2020-12-26"⟩ (.ordinary 26) "3"
+    "禁止在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库；但是以提升安全、生态环境保护水平为目的的改建除外。").literalModel
+    "对应第26条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt26p3Mapping : LegalModel.EnumerationMapping nvArt26p3Scope :=
+  nvArt26p3Scope.mapSingle "禁止在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库；但是以提升安全、生态环境保护水平为目的的改建除外。"
+
+@[norm_projection] def nvArt26p3Projection :
+    LegalModel.EnumerationProjection nvArt26p3Scope :=
+  nvArt26p3Mapping.statement .prohibition "任何单位或个人"
+    (decode := nvArt26p3Mapping.decodeExact
+      "禁止在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库"
+      "禁止在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库；但是以提升安全、生态环境保护水平为目的的改建除外。")
+    (exceptions := ["以提升安全、生态环境保护水平为目的的改建"])
+    (territorialScope := some "长江干流岸线、重要支流岸线")
+    (quantityConstraint := some "干流岸线三公里范围内；重要支流岸线一公里范围内")
+
+/-- 第88条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt88p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt88p1Scope : LegalModel (List NvArt88p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_019", "2020-12-26"⟩ (.ordinary 88) "1"
+    "违反本法规定，有下列行为之一的，由县级以上人民政府生态环境、自然资源等主管部门按照职责分工，责令停止违法行为，限期拆除并恢复原状，所需费用由违法者承担，没收违法所得，并处五十万元以上五百万元以下罚款，对直接负责的主管人员和其他直接责任人员处五万元以上十万元以下罚款；情节严重的，报经有批准权的人民政府批准，责令关闭：").literalModel
+    "对应第88条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt88p1Mapping : LegalModel.EnumerationMapping nvArt88p1Scope :=
+  nvArt88p1Scope.mapSingle "违反本法规定，有下列行为之一的，由县级以上人民政府生态环境、自然资源等主管部门按照职责分工，责令停止违法行为，限期拆除并恢复原状，所需费用由违法者承担，没收违法所得，并处五十万元以上五百万元以下罚款，对直接负责的主管人员和其他直接责任人员处五万元以上十万元以下罚款；情节严重的，报经有批准权的人民政府批准，责令关闭："
+
+@[norm_projection] def nvArt88p1Projection :
+    LegalModel.EnumerationProjection nvArt88p1Scope :=
+  nvArt88p1Mapping.statement .penalty "县级以上人民政府生态环境、自然资源等主管部门"
+    (decode := nvArt88p1Mapping.decodeExact
+      "按照职责分工，责令停止违法行为，限期拆除并恢复原状，所需费用由违法者承担，没收违法所得，并处五十万元以上五百万元以下罚款，对直接负责的主管人员和其他直接责任人员处五万元以上十万元以下罚款；情节严重的，报经有批准权的人民政府批准，责令关闭"
+      "违反本法规定，有下列行为之一的，由县级以上人民政府生态环境、自然资源等主管部门按照职责分工，责令停止违法行为，限期拆除并恢复原状，所需费用由违法者承担，没收违法所得，并处五十万元以上五百万元以下罚款，对直接负责的主管人员和其他直接责任人员处五万元以上十万元以下罚款；情节严重的，报经有批准权的人民政府批准，责令关闭：")
+    (prerequisites := ["违反本法规定，有下列行为之一：在长江干支流岸线一公里范围内新建、扩建化工园区和化工项目；在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库；违反生态环境准入清单的规定进行生产建设活动"])
+    (quantityConstraint := some "五十万元以上五百万元以下；五万元以上十万元以下")
 
 end CnLaw.Semantics.YangtzeRiver.Tailings

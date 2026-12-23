@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 
@@ -22,7 +23,7 @@ open CnLaw.Semantics.Constitution.LocalOrgans CnLaw.Semantics.OrganizationAuthor
   deriving DecidableEq, Repr
 
 @[legal_model] def reporters : LegalModel (List Role) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 14, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 14, "1"⟩,
         "学校、幼儿园、医疗机构、居民委员会、村民委员会、社会工作服务机构、救助管理机构、福利机构"⟩
      methods := [.literal]
      conclusion := "列出报案单位。工作人员按所属单位核对。"
@@ -47,7 +48,7 @@ open CnLaw.Semantics.Constitution.LocalOrgans CnLaw.Semantics.OrganizationAuthor
     | _ => none⟩
 
 @[legal_model] def petitioners : LegalModel (List Role) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 21, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 21, "1"⟩,
         "被监护人的近亲属、居民委员会、村民委员会、县级人民政府民政部门"⟩
      methods := [.literal]
      conclusion := "仅列撤销监护资格的明示申请人。等字所及另核。"
@@ -68,7 +69,7 @@ open CnLaw.Semantics.Constitution.LocalOrgans CnLaw.Semantics.OrganizationAuthor
     | _ => none⟩
 
 @[legal_model] def proxies : LegalModel (List Role) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 23, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 23, "2"⟩,
         "近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构"⟩
      methods := [.literal]
      conclusion := "仅列本款代请主体。司法解释另有受理路径。"
@@ -99,7 +100,7 @@ private theorem eitherYes (x y : FactStatus) :
 /-- 第14条。单位或其工作人员在工作中发现，能力范围与受害或疑似受害分别核定。 -/
 @[legal_model] def report :
     LegalModel (Option Role → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 14, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 14, "1"⟩,
         "学校、幼儿园、医疗机构、居民委员会、村民委员会、社会工作服务机构、救助管理机构、福利机构及其工作人员在工作中发现无民事行为能力人、限制民事行为能力人遭受或者疑似遭受家庭暴力的，应当及时向公安机关报案。公安机关应当对报案人的信息予以保密。"⟩
      methods := [.literal]
      conclusion := "明列单位及其工作人员在工作中发现无或限制民事行为能力人疑似受害即须及时向公安机关报案。"
@@ -130,7 +131,7 @@ theorem missing_unit (w c v s : FactStatus) :
   otherDanger : FactStatus
 
 @[legal_model] def destinations : LegalModel (List Role) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 15, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 15, "2"⟩,
         "临时庇护场所、救助管理机构或者福利机构"⟩
      methods := [.literal]
      conclusion := "三类去处择一即可。"
@@ -143,7 +144,7 @@ theorem missing_unit (w c v s : FactStatus) :
 /-- 第一项为公安机关通知并协助安置的义务，第二项为该义务触发且两步均履行。 -/
 @[legal_model] def placement :
     LegalModel (FactStatus → Risk → FactStatus → FactStatus → Option Role → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 15, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 15, "2"⟩,
         "无民事行为能力人、限制民事行为能力人因家庭暴力身体受到严重伤害、面临人身安全威胁或者处于无人照料等危险状态的，公安机关应当通知并协助民政部门将其安置到临时庇护场所、救助管理机构或者福利机构。"⟩
      methods := [.literal]
      conclusion := "无或限制民事行为能力且有任一法定危险，公安机关应通知并协助民政部门安置。"
@@ -192,7 +193,7 @@ theorem notice_alone (other : FactStatus) :
 /-- 第21条与民法典第36条第2款。只取后者明列的三个补充身份作交叉核验。 -/
 @[legal_model] def removal :
     LegalModel (Option Role → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 21, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 21, "1"⟩,
         "监护人实施家庭暴力严重侵害被监护人合法权益的，人民法院可以根据被监护人的近亲属、居民委员会、村民委员会、县级人民政府民政部门等有关人员或者单位的申请，依法撤销其监护人资格，另行指定监护人。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨⟨⟨.registered "cn_03_001", "2020-05-28", 36, "2"⟩,
@@ -225,7 +226,7 @@ theorem open_petition (x a v s : FactStatus) :
 
 /-- 第2款另查已撤销事实，不能拿申请或条件具备代替裁判。 -/
 @[legal_model] def continuingSupport : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 21, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 21, "2"⟩,
         "被撤销监护人资格的加害人，应当继续负担相应的赡养、扶养、抚养费用。"⟩
      methods := [.literal]
      conclusion := "加害人资格已被撤销时仍应负担原有的相应费用。"
@@ -242,7 +243,7 @@ theorem application_not_removal (owed : FactStatus) :
 /-- 第23条第2款。能力类别本身成支，强制、威吓及其他原因须导致无法申请。 -/
 @[legal_model] def proxy :
     LegalModel (Option Role → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 23, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 23, "2"⟩,
         "当事人是无民事行为能力人、限制民事行为能力人，或者因受到强制、威吓等原因无法申请人身安全保护令的，其近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构可以代为申请。"⟩
      methods := [.literal]
      conclusion := "明列主体可为无或限制民事行为能力人代请，或因强制、威吓等致无法申请而代请。"
@@ -274,7 +275,7 @@ example : proxy.expected (some .relative) negated negated negated undetermined =
 
 /-- 第30条。以自作出日起完整日历月数及是否尚有正余期表示原定期限，不截尾。 -/
 @[legal_model] def duration : LegalModel (Option Nat → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 30, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 30, "1"⟩,
         "人身安全保护令的有效期不超过六个月，自作出之日起生效。人身安全保护令失效前，人民法院可以根据申请人的申请撤销、变更或者延长。"⟩
      methods := [.literal]
      conclusion := "不超过包含六个月整。满六个月另有正余期即超限。"
@@ -358,5 +359,239 @@ example :
 
 example : removal.reading.supporting.map (fun s => s.source.provision) =
     [additionalApplicants.reading.source.provision] := rfl
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 14、15、21、23、30 条） -/
+
+/-- 第 14、15、21、23、30 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive FamilyViolenceProtectionNormClause where
+  | art14p1r0
+  | art14p1r1
+  | art15p1r0
+  | art15p2r0
+  | art21p1r0
+  | art21p2r0
+  | art23p1r0
+  | art23p2r0
+  | art30p1r0
+  | civilCode36p1Intro
+  | civilCode36p1Item1
+  | civilCode36p1Item2
+  | civilCode36p1Item3
+  | civilCode36p2Full
+  | civilCode36p3CivilAffairs
+  deriving DecidableEq
+
+-- 第 14 条
+@[legal_model] def nvart14p1r0Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 14 "1" "学校、幼儿园、医疗机构、居民委员会、村民委员会、社会工作服务机构、救助管理机构、福利机构及其工作人员在工作中发现无民事行为能力人、限制民事行为能力人遭受或者疑似遭受家庭暴力的，应当及时向公安机关报案。").literalModel
+    "第 14 条第 1 款/项规范（记录 0）。"
+    "仅核对第 14 条第 1 款/项对应规范。"
+    [.art14p1r0]
+
+@[legal_model] def nvart14p1r0Mapping : LegalModel.EnumerationMapping nvart14p1r0Model :=
+  nvart14p1r0Model.mapSingleExplicit "学校、幼儿园、医疗机构、居民委员会、村民委员会、社会工作服务机构、救助管理机构、福利机构及其工作人员在工作中发现无民事行为能力人、限制民事行为能力人遭受或者疑似遭受家庭暴力的，应当及时向公安机关报案"
+  [.art14p1r0]
+
+@[norm_projection] def nvart14p1r0Projection : LegalModel.EnumerationProjection nvart14p1r0Model :=
+  nvart14p1r0Mapping.statement .duty "学校、幼儿园、医疗机构、居民委员会、村民委员会、社会工作服务机构、救助管理机构、福利机构及其工作人员"
+    (decode := nvart14p1r0Mapping.decodeExact "及时向公安机关报案" "学校、幼儿园、医疗机构、居民委员会、村民委员会、社会工作服务机构、救助管理机构、福利机构及其工作人员在工作中发现无民事行为能力人、限制民事行为能力人遭受或者疑似遭受家庭暴力的，应当及时向公安机关报案")
+    (prerequisites := ["在工作中发现无民事行为能力人、限制民事行为能力人遭受或者疑似遭受家庭暴力"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def nvart14p1r1Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 14 "1" "公安机关应当对报案人的信息予以保密。").literalModel
+    "第 14 条第 1 款/项规范（记录 1）。"
+    "仅核对第 14 条第 1 款/项对应规范。"
+    [.art14p1r1]
+
+@[legal_model] def nvart14p1r1Mapping : LegalModel.EnumerationMapping nvart14p1r1Model :=
+  nvart14p1r1Model.mapSingleExplicit "公安机关应当对报案人的信息予以保密" [.art14p1r1]
+
+@[norm_projection] def nvart14p1r1Projection : LegalModel.EnumerationProjection nvart14p1r1Model :=
+  nvart14p1r1Mapping.statement .duty "公安机关"
+    (decode := nvart14p1r1Mapping.decodeExact "对报案人的信息予以保密" "公安机关应当对报案人的信息予以保密")
+
+-- 第 15 条
+@[legal_model] def nvart15p1r0Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 15 "1" "公安机关接到家庭暴力报案后应当及时出警，制止家庭暴力，按照有关规定调查取证，协助受害人就医、鉴定伤情。").literalModel
+    "第 15 条第 1 款/项规范（记录 0）。"
+    "仅核对第 15 条第 1 款/项对应规范。"
+    [.art15p1r0]
+
+@[legal_model] def nvart15p1r0Mapping : LegalModel.EnumerationMapping nvart15p1r0Model :=
+  nvart15p1r0Model.mapSingleExplicit "公安机关接到家庭暴力报案后应当及时出警，制止家庭暴力，按照有关规定调查取证，协助受害人就医、鉴定伤情" [.art15p1r0]
+
+@[norm_projection] def nvart15p1r0Projection : LegalModel.EnumerationProjection nvart15p1r0Model :=
+  nvart15p1r0Mapping.statement .duty "公安机关"
+    (decode := nvart15p1r0Mapping.decodeExact "及时出警，制止家庭暴力，按照有关规定调查取证，协助受害人就医、鉴定伤情" "公安机关接到家庭暴力报案后应当及时出警，制止家庭暴力，按照有关规定调查取证，协助受害人就医、鉴定伤情")
+    (prerequisites := ["接到家庭暴力报案"])
+    (proceduralTiming := some "接到报案后及时")
+
+@[legal_model] def nvart15p2r0Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 15 "2" "无民事行为能力人、限制民事行为能力人因家庭暴力身体受到严重伤害、面临人身安全威胁或者处于无人照料等危险状态的，公安机关应当通知并协助民政部门将其安置到临时庇护场所、救助管理机构或者福利机构。").literalModel
+    "第 15 条第 2 款/项规范（记录 0）。"
+    "仅核对第 15 条第 2 款/项对应规范。"
+    [.art15p2r0]
+
+@[legal_model] def nvart15p2r0Mapping : LegalModel.EnumerationMapping nvart15p2r0Model :=
+  nvart15p2r0Model.mapSingleExplicit "无民事行为能力人、限制民事行为能力人因家庭暴力身体受到严重伤害、面临人身安全威胁或者处于无人照料等危险状态的，公安机关应当通知并协助民政部门将其安置到临时庇护场所、救助管理机构或者福利机构"
+  [.art15p2r0]
+
+@[norm_projection] def nvart15p2r0Projection : LegalModel.EnumerationProjection nvart15p2r0Model :=
+  nvart15p2r0Mapping.statement .duty "公安机关"
+    (decode := nvart15p2r0Mapping.decodeExact "通知并协助民政部门将受害人安置到临时庇护场所、救助管理机构或者福利机构" "无民事行为能力人、限制民事行为能力人因家庭暴力身体受到严重伤害、面临人身安全威胁或者处于无人照料等危险状态的，公安机关应当通知并协助民政部门将其安置到临时庇护场所、救助管理机构或者福利机构")
+    (prerequisites := ["无民事行为能力人、限制民事行为能力人因家庭暴力身体受到严重伤害、面临人身安全威胁或者处于无人照料等危险状态"])
+
+-- 第 21 条
+@[legal_model] def nvart21p1r0Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 21 "1" "监护人实施家庭暴力严重侵害被监护人合法权益的，人民法院可以根据被监护人的近亲属、居民委员会、村民委员会、县级人民政府民政部门等有关人员或者单位的申请，依法撤销其监护人资格，另行指定监护人。").literalModel
+    "第 21 条第 1 款/项规范（记录 0）。"
+    "仅核对第 21 条第 1 款/项对应规范。"
+    [.art21p1r0]
+
+@[legal_model] def nvart21p1r0Mapping : LegalModel.EnumerationMapping nvart21p1r0Model :=
+  nvart21p1r0Model.mapSingleExplicit "监护人实施家庭暴力严重侵害被监护人合法权益的，人民法院可以根据被监护人的近亲属、居民委员会、村民委员会、县级人民政府民政部门等有关人员或者单位的申请，依法撤销其监护人资格，另行指定监护人"
+  [.art21p1r0]
+
+@[norm_projection] def nvart21p1r0Projection : LegalModel.EnumerationProjection nvart21p1r0Model :=
+  nvart21p1r0Mapping.statement .authority "人民法院"
+    (decode := nvart21p1r0Mapping.decodeExact "依法撤销监护人资格，另行指定监护人" "监护人实施家庭暴力严重侵害被监护人合法权益的，人民法院可以根据被监护人的近亲属、居民委员会、村民委员会、县级人民政府民政部门等有关人员或者单位的申请，依法撤销其监护人资格，另行指定监护人")
+    (prerequisites := ["监护人实施家庭暴力严重侵害被监护人合法权益", "根据被监护人的近亲属、居民委员会、村民委员会、县级人民政府民政部门等有关人员或者单位的申请"])
+
+@[legal_model] def nvart21p2r0Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 21 "2" "被撤销监护人资格的加害人，应当继续负担相应的赡养、扶养、抚养费用。").literalModel
+    "第 21 条第 2 款/项规范（记录 0）。"
+    "仅核对第 21 条第 2 款/项对应规范。"
+    [.art21p2r0]
+
+@[legal_model] def nvart21p2r0Mapping : LegalModel.EnumerationMapping nvart21p2r0Model :=
+  nvart21p2r0Model.mapSingleExplicit "被撤销监护人资格的加害人，应当继续负担相应的赡养、扶养、抚养费用" [.art21p2r0]
+
+@[norm_projection] def nvart21p2r0Projection : LegalModel.EnumerationProjection nvart21p2r0Model :=
+  nvart21p2r0Mapping.statement .duty "被撤销监护人资格的加害人"
+    (decode := nvart21p2r0Mapping.decodeExact "继续负担相应的赡养、扶养、抚养费用" "被撤销监护人资格的加害人，应当继续负担相应的赡养、扶养、抚养费用")
+
+-- 第 23 条
+@[legal_model] def nvart23p1r0Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 23 "1" "当事人因遭受家庭暴力或者面临家庭暴力的现实危险，向人民法院申请人身安全保护令的，人民法院应当受理。").literalModel
+    "第 23 条第 1 款/项规范（记录 0）。"
+    "仅核对第 23 条第 1 款/项对应规范。"
+    [.art23p1r0]
+
+@[legal_model] def nvart23p1r0Mapping : LegalModel.EnumerationMapping nvart23p1r0Model :=
+  nvart23p1r0Model.mapSingleExplicit "当事人因遭受家庭暴力或者面临家庭暴力的现实危险，向人民法院申请人身安全保护令的，人民法院应当受理" [.art23p1r0]
+
+@[norm_projection] def nvart23p1r0Projection : LegalModel.EnumerationProjection nvart23p1r0Model :=
+  nvart23p1r0Mapping.statement .duty "人民法院"
+    (decode := nvart23p1r0Mapping.decodeExact "受理人身安全保护令申请" "当事人因遭受家庭暴力或者面临家庭暴力的现实危险，向人民法院申请人身安全保护令的，人民法院应当受理")
+    (prerequisites := ["当事人因遭受家庭暴力或者面临家庭暴力的现实危险向人民法院申请人身安全保护令"])
+
+@[legal_model] def nvart23p2r0Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 23 "2" "当事人是无民事行为能力人、限制民事行为能力人，或者因受到强制、威吓等原因无法申请人身安全保护令的，其近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构可以代为申请。").literalModel
+    "第 23 条第 2 款/项规范（记录 0）。"
+    "仅核对第 23 条第 2 款/项对应规范。"
+    [.art23p2r0]
+
+@[legal_model] def nvart23p2r0Mapping : LegalModel.EnumerationMapping nvart23p2r0Model :=
+  nvart23p2r0Model.mapSingleExplicit "当事人是无民事行为能力人、限制民事行为能力人，或者因受到强制、威吓等原因无法申请人身安全保护令的，其近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构可以代为申请"
+  [.art23p2r0]
+
+@[norm_projection] def nvart23p2r0Projection : LegalModel.EnumerationProjection nvart23p2r0Model :=
+  nvart23p2r0Mapping.statement .permission "近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构"
+    (decode := nvart23p2r0Mapping.decodeExact "代为申请人身安全保护令" "当事人是无民事行为能力人、限制民事行为能力人，或者因受到强制、威吓等原因无法申请人身安全保护令的，其近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构可以代为申请")
+    (prerequisites := ["当事人是无民事行为能力人、限制民事行为能力人，或者因受到强制、威吓等原因无法申请人身安全保护令"])
+
+-- 第 30 条
+@[legal_model] def nvart30p1r0Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 30 "1" "人身安全保护令的有效期不超过六个月，自作出之日起生效。人身安全保护令失效前，人民法院可以根据申请人的申请撤销、变更或者延长。").literalModel
+    "第 30 条第 1 款/项规范（记录 0）。"
+    "仅核对第 30 条第 1 款/项对应规范。"
+    [.art30p1r0]
+
+@[legal_model] def nvart30p1r0Mapping : LegalModel.EnumerationMapping nvart30p1r0Model :=
+  nvart30p1r0Model.mapSingleExplicit "人身安全保护令的有效期不超过六个月，自作出之日起生效。人身安全保护令失效前，人民法院可以根据申请人的申请撤销、变更或者延长" [.art30p1r0]
+
+@[norm_projection] def nvart30p1r0Projection : LegalModel.EnumerationProjection nvart30p1r0Model :=
+  nvart30p1r0Mapping.statement .effect "人民法院"
+    (decode := nvart30p1r0Mapping.decodeExact "人身安全保护令有效期不超过六个月，自作出之日起生效；失效前可依申请撤销、变更或者延长" "人身安全保护令的有效期不超过六个月，自作出之日起生效。人身安全保护令失效前，人民法院可以根据申请人的申请撤销、变更或者延长")
+    (prerequisites := ["申请人的申请"])
+    (territorialScope := some "人身安全保护令")
+    (proceduralTiming := some "自作出之日起生效；有效期不超过六个月")
+    (quantityConstraint := some "六个月")
+
+-- 民法典第 36 条（本模块 `additionalApplicants` 跨法衔接条文的本地完整映射，不新增跨法投影）
+@[legal_model] def nvCivilCode36p1IntroModel : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_001", "2020-05-28"⟩ 36 "1"
+    "监护人有下列情形之一的，人民法院根据有关个人或者组织的申请，撤销其监护人资格，安排必要的临时监护措施，并按照最有利于被监护人的原则依法指定监护人：").literalModel
+    "民法典第 36 条第 1 款统领句规定撤销监护人资格与另行指定监护人。"
+    "仅作本模块跨法衔接条文的本地完整映射。"
+    [.civilCode36p1Intro]
+
+@[legal_model] def nvCivilCode36p1IntroMapping :
+    LegalModel.EnumerationMapping nvCivilCode36p1IntroModel :=
+  nvCivilCode36p1IntroModel.mapSingleExplicit
+    "监护人有下列情形之一的，人民法院根据有关个人或者组织的申请，撤销其监护人资格，安排必要的临时监护措施，并按照最有利于被监护人的原则依法指定监护人"
+    [.civilCode36p1Intro]
+
+@[legal_model] def nvCivilCode36p1Item1Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_001", "2020-05-28"⟩ 36 "1.1"
+    "（一）实施严重损害被监护人身心健康的行为；").literalModel
+    "民法典第 36 条第 1 款第 1 项。"
+    "仅作跨法衔接条文第 1 项本地映射。"
+    [.civilCode36p1Item1]
+
+@[legal_model] def nvCivilCode36p1Item1Mapping :
+    LegalModel.EnumerationMapping nvCivilCode36p1Item1Model :=
+  nvCivilCode36p1Item1Model.mapSingleExplicit "实施严重损害被监护人身心健康的行为" [.civilCode36p1Item1]
+
+@[legal_model] def nvCivilCode36p1Item2Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_001", "2020-05-28"⟩ 36 "1.2"
+    "（二）怠于履行监护职责，或者无法履行监护职责且拒绝将监护职责部分或者全部委托给他人，导致被监护人处于危困状态；").literalModel
+    "民法典第 36 条第 1 款第 2 项。"
+    "仅作跨法衔接条文第 2 项本地映射。"
+    [.civilCode36p1Item2]
+
+@[legal_model] def nvCivilCode36p1Item2Mapping :
+    LegalModel.EnumerationMapping nvCivilCode36p1Item2Model :=
+  nvCivilCode36p1Item2Model.mapSingleExplicit "怠于履行监护职责，或者无法履行监护职责且拒绝将监护职责部分或者全部委托给他人，导致被监护人处于危困状态"
+  [.civilCode36p1Item2]
+
+@[legal_model] def nvCivilCode36p1Item3Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_001", "2020-05-28"⟩ 36 "1.3"
+    "（三）实施严重侵害被监护人合法权益的其他行为。").literalModel
+    "民法典第 36 条第 1 款第 3 项。"
+    "仅作跨法衔接条文第 3 项本地映射。"
+    [.civilCode36p1Item3]
+
+@[legal_model] def nvCivilCode36p1Item3Mapping :
+    LegalModel.EnumerationMapping nvCivilCode36p1Item3Model :=
+  nvCivilCode36p1Item3Model.mapSingleExplicit "实施严重侵害被监护人合法权益的其他行为" [.civilCode36p1Item3]
+
+@[legal_model] def nvCivilCode36p2FullModel : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_001", "2020-05-28"⟩ 36 "2"
+    "本条规定的有关个人、组织包括：其他依法具有监护资格的人，居民委员会、村民委员会、学校、医疗机构、妇女联合会、残疾人联合会、未成年人保护组织、依法设立的老年人组织、民政部门等。").literalModel
+    "民法典第 36 条第 2 款完整界定有权申请撤销监护人资格的个人与组织。"
+    "仅作本模块跨法衔接条文的本地完整映射。"
+    [.civilCode36p2Full]
+
+@[legal_model] def nvCivilCode36p2FullMapping :
+    LegalModel.EnumerationMapping nvCivilCode36p2FullModel :=
+  nvCivilCode36p2FullModel.mapSingleExplicit
+    "本条规定的有关个人、组织包括：其他依法具有监护资格的人，居民委员会、村民委员会、学校、医疗机构、妇女联合会、残疾人联合会、未成年人保护组织、依法设立的老年人组织、民政部门等"
+    [.civilCode36p2Full]
+
+@[legal_model] def nvCivilCode36p3Model : LegalModel (List FamilyViolenceProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_001", "2020-05-28"⟩ 36 "3"
+    "前款规定的个人和民政部门以外的组织未及时向人民法院申请撤销监护人资格的，民政部门应当向人民法院申请。").literalModel
+    "民法典第 36 条第 3 款规定民政部门的兜底申请义务。"
+    "仅作本模块跨法衔接条文的本地完整映射。"
+    [.civilCode36p3CivilAffairs]
+
+@[legal_model] def nvCivilCode36p3Mapping :
+    LegalModel.EnumerationMapping nvCivilCode36p3Model :=
+  nvCivilCode36p3Model.mapSingleExplicit
+    "前款规定的个人和民政部门以外的组织未及时向人民法院申请撤销监护人资格的，民政部门应当向人民法院申请"
+    [.civilCode36p3CivilAffairs]
 
 end CnLaw.Semantics.Social.FamilyViolence.Protection

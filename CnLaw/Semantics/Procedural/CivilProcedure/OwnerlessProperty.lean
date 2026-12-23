@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -32,11 +33,11 @@ private theorem not_iff (a : FactStatus) :
   grounds : FactStatus
 
 @[legal_source] def particulars : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_003", "2024-01-01", 202, "2"⟩
+  provision := ⟨.registered "cn_09_003", "2023-09-01", 202, "2"⟩
   quotation := "申请书应当写明财产的种类、数量以及要求认定财产无主的根据。"
 
 @[legal_model] def filing : LegalModel (Application → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_003", "2024-01-01", 202, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_003", "2023-09-01", 202, "1"⟩,
        "申请认定财产无主，由公民、法人或者其他组织向财产所在地基层人民法院提出。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨particulars, .relatedProvision, "申请书中三项记载累积核对。"⟩]
@@ -62,11 +63,11 @@ theorem local_court_and_contents :
       .established, .undetermined, .established⟩ = .undetermined := by decide
 
 @[legal_source] def notice : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_003", "2024-01-01", 203, "1"⟩
+  provision := ⟨.registered "cn_09_003", "2023-09-01", 203, "1"⟩
   quotation := "人民法院受理申请后，经审查核实，应当发出财产认领公告。公告满一年无人认领的，判决认定财产无主，收归国家或者集体所有。"
 
 @[legal_source] def dispute : LawSource.SourceText where
-  provision := ⟨.registered "cn_09_003", "2024-01-01", 186, "1"⟩
+  provision := ⟨.registered "cn_09_003", "2023-09-01", 186, "1"⟩
   quotation := "人民法院在依照本章程序审理案件的过程中，发现本案属于民事权益争议的，应当裁定终结特别程序，并告知利害关系人可以另行起诉。"
 
 @[legal_source] def claim : LawSource.SourceText where
@@ -184,7 +185,7 @@ theorem request_blocks (d : Nat) :
   judiciallyConfirmed : FactStatus
 
 @[legal_model] def reversal : LegalModel (Reappearance → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_003", "2024-01-01", 204, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_003", "2023-09-01", 204, "1"⟩,
        "判决认定财产无主后，原财产所有人或者继承人出现，在民法典规定的诉讼时效期间可以对财产提出请求，人民法院审查属实后，应当作出新判决，撤销原判决。"⟩
      methods := [.literal]
      conclusion := "判后原所有人或继承人出现且在法定时效期间可请求；实际请求并经审查属实才触发另作新判决撤销原判决的义务。"
@@ -216,5 +217,98 @@ theorem heir_awaits_review :
       .established⟩ = (.established, .established) ∧
     reversal.expected ⟨.established, .established, .negated, .negated, .established,
       .established⟩ = (.negated, .negated) := by decide
+
+
+/-! ## NormVerify 逐条结构化对照投影 -/
+
+/-- 本模块已建模条款的逐条结构化规范分句索引（供 NormVerify 机器对照核验）。 -/
+@[legal_model, legal_non_action] inductive OwnerlessPropertyNormClause where
+  | art186_r0
+  | art202_r0
+  | art202_r1
+  | art203_r0
+  | art204_r0
+  deriving DecidableEq
+
+@[legal_model] def cpopArt186R0Model : LegalModel (List OwnerlessPropertyNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 186 "1"
+    "人民法院在依照本章程序审理案件的过程中，发现本案属于民事权益争议的，应当裁定终结特别程序，并告知利害关系人可以另行起诉。").literalModel
+    "第186条第1款规定：人民法院——裁定终结特别程序，并告知利害关系人可以另行起诉。"
+    "仅核对第186条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art186_r0]
+
+@[legal_model] def cpopArt186R0Mapping : LegalModel.EnumerationMapping cpopArt186R0Model :=
+  cpopArt186R0Model.mapSingleExplicit "人民法院在依照本章程序审理案件的过程中，发现本案属于民事权益争议的，应当裁定终结特别程序，并告知利害关系人可以另行起诉" [.art186_r0]
+
+@[norm_projection] def cpopArt186R0Projection : LegalModel.EnumerationProjection cpopArt186R0Model :=
+  cpopArt186R0Mapping.statement .duty "人民法院"
+    (decode := cpopArt186R0Mapping.decodeExact "裁定终结特别程序，并告知利害关系人可以另行起诉"
+      "人民法院在依照本章程序审理案件的过程中，发现本案属于民事权益争议的，应当裁定终结特别程序，并告知利害关系人可以另行起诉")
+    (prerequisites := ["在依照本章程序审理案件的过程中发现本案属于民事权益争议"])
+
+@[legal_model] def cpopArt202R0Model : LegalModel (List OwnerlessPropertyNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 202 "1"
+    "申请认定财产无主，由公民、法人或者其他组织向财产所在地基层人民法院提出。").literalModel
+    "第202条第1款规定：公民、法人或者其他组织——向财产所在地基层人民法院提出申请认定财产无主。"
+    "仅核对第202条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art202_r0]
+
+@[legal_model] def cpopArt202R0Mapping : LegalModel.EnumerationMapping cpopArt202R0Model :=
+  cpopArt202R0Model.mapSingleExplicit "申请认定财产无主，由公民、法人或者其他组织向财产所在地基层人民法院提出" [.art202_r0]
+
+@[norm_projection] def cpopArt202R0Projection : LegalModel.EnumerationProjection cpopArt202R0Model :=
+  cpopArt202R0Mapping.statement .procedure "公民、法人或者其他组织"
+    (decode := cpopArt202R0Mapping.decodeExact "向财产所在地基层人民法院提出申请认定财产无主"
+      "申请认定财产无主，由公民、法人或者其他组织向财产所在地基层人民法院提出")
+
+@[legal_model] def cpopArt202R1Model : LegalModel (List OwnerlessPropertyNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 202 "2"
+    "申请书应当写明财产的种类、数量以及要求认定财产无主的根据。").literalModel
+    "第202条第2款规定：申请人——在申请书中写明财产的种类、数量以及要求认定财产无主的根据。"
+    "仅核对第202条第2款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art202_r1]
+
+@[legal_model] def cpopArt202R1Mapping : LegalModel.EnumerationMapping cpopArt202R1Model :=
+  cpopArt202R1Model.mapSingleExplicit "申请书应当写明财产的种类、数量以及要求认定财产无主的根据" [.art202_r1]
+
+@[norm_projection] def cpopArt202R1Projection : LegalModel.EnumerationProjection cpopArt202R1Model :=
+  cpopArt202R1Mapping.statement .duty "申请人"
+    (decode := cpopArt202R1Mapping.decodeExact "在申请书中写明财产的种类、数量以及要求认定财产无主的根据"
+      "申请书应当写明财产的种类、数量以及要求认定财产无主的根据")
+
+@[legal_model] def cpopArt203R0Model : LegalModel (List OwnerlessPropertyNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 203 "1"
+    "人民法院受理申请后，经审查核实，应当发出财产认领公告。公告满一年无人认领的，判决认定财产无主，收归国家或者集体所有。").literalModel
+    "第203条第1款规定：人民法院——经审查核实，应当发出财产认领公告；公告满一年无人认领的，判决认定财产无主，收归国家或者集体所有。"
+    "仅核对第203条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art203_r0]
+
+@[legal_model] def cpopArt203R0Mapping : LegalModel.EnumerationMapping cpopArt203R0Model :=
+  cpopArt203R0Model.mapSingleExplicit "人民法院受理申请后，经审查核实，应当发出财产认领公告。公告满一年无人认领的，判决认定财产无主，收归国家或者集体所有" [.art203_r0]
+
+@[norm_projection] def cpopArt203R0Projection : LegalModel.EnumerationProjection cpopArt203R0Model :=
+  cpopArt203R0Mapping.statement .procedure "人民法院"
+    (decode := cpopArt203R0Mapping.decodeExact "经审查核实，应当发出财产认领公告；公告满一年无人认领的，判决认定财产无主，收归国家或者集体所有"
+      "人民法院受理申请后，经审查核实，应当发出财产认领公告。公告满一年无人认领的，判决认定财产无主，收归国家或者集体所有")
+    (prerequisites := ["受理申请后"])
+    (proceduralTiming := some "公告满一年")
+
+@[legal_model] def cpopArt204R0Model : LegalModel (List OwnerlessPropertyNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_003", "2023-09-01"⟩ 204 "1"
+    "判决认定财产无主后，原财产所有人或者继承人出现，在民法典规定的诉讼时效期间可以对财产提出请求，人民法院审查属实后，应当作出新判决，撤销原判决。").literalModel
+    "第204条第1款规定：人民法院——审查属实后，应当作出新判决，撤销原判决。"
+    "仅核对第204条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art204_r0]
+
+@[legal_model] def cpopArt204R0Mapping : LegalModel.EnumerationMapping cpopArt204R0Model :=
+  cpopArt204R0Model.mapSingleExplicit "判决认定财产无主后，原财产所有人或者继承人出现，在民法典规定的诉讼时效期间可以对财产提出请求，人民法院审查属实后，应当作出新判决，撤销原判决"
+  [.art204_r0]
+
+@[norm_projection] def cpopArt204R0Projection : LegalModel.EnumerationProjection cpopArt204R0Model :=
+  cpopArt204R0Mapping.statement .duty "人民法院"
+    (decode := cpopArt204R0Mapping.decodeExact "审查属实后，应当作出新判决，撤销原判决"
+      "判决认定财产无主后，原财产所有人或者继承人出现，在民法典规定的诉讼时效期间可以对财产提出请求，人民法院审查属实后，应当作出新判决，撤销原判决")
+    (prerequisites := ["判决认定财产无主后", "原财产所有人或者继承人出现", "在民法典规定的诉讼时效期间可以对财产提出请求"])
+    (proceduralTiming := some "在民法典规定的诉讼时效期间")
 
 end CnLaw.Semantics.CivilProcedure.OwnerlessProperty

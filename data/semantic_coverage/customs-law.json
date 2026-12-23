@@ -1,0 +1,662 @@
+[
+  {
+    "law_id": "cn_04_010",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art1_legislativePurpose_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art2_customsMandate_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art3_verticalSystem_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art3_verticalIndependence_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art4_antiSmugglingPolice_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art4_branchTransfer_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art5_seizedSmugglingTransfer_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art6_directorApproval_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art6_routineDetention_requires_violation"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art6_materialDetention_requires_implication"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art6p2_citizenResidence_absolutely_barred"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art6p2_outsideZone_higher_threshold_asymmetry"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art6p3_financialInquiry_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art6p3_hotPursuit_and_otherPowers"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art7_nonInterference_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art8_portEntry_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art9_goods_vs_articles_entrustment_asymmetry"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art10_agency_differentiation"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art11_filing_required_when_declaring"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art12_cooperation_and_assist_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art12_violentResistance_triggers_assist"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GeneralPowers.art13_confidentiality_independent_of_reward"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances.art14_portMovement_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances.art15_route_subsidiarity"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances.art16_priorNotice_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances.art17_loadingAndPersonnel_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances.art18_smuggling_escalation_boundary"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances.art19_transferBar_requires_both"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances.art20_domesticTransport_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances.art21_restrictedVesselProhibition_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.Conveyances.art22_forceMajeureReport_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art23_goodsSupervisionSpan_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art24p1_restricted_without_license_barred"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art25_declarationForm_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art26_immutability_boundary"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art28p2_exemption_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art28p2_exemption_orthogonal_to_classification_and_audit"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art29_release_requires_tax_guarantee_or_special"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art30p2_extension_clamping_divergence"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art30p3p4_perishable_and_abandoned_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art32_bondedOperations_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art33_domesticSale_restricted_requires_license"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art34_specialZone_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art35_transit_clearance_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art36_transitGoods_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art37p2p3_seal_and_disposal_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art38p3_forceMajeure_exempts_liability"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art39_rulemaking_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art40_unauthorized_rule_rejected"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art41_origin_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art42_labResult_requires_customs_certification"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art43_advanceRuling_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art44_ipDeclaration_requires_both"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.GoodsSupervision.art45_ordinary_leapYear_boundary"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art46_personalArticleLimit_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art47_articleDeclaration_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art48_mailbag_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art49_postalDelivery_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art50_tempArticle_and_transitBar_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art51_postal_returnable_not_disposed"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art52_diplomaticPrivilege_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art53_tariffLevy_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art54_taxpayer_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art55_import_vs_export_dutiable_value"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art56_postReleaseDamage_excluded"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art57_diversion_requires_approval_and_backPayment"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art58_adHocExemption_requires_stateCouncil"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art59_tempDeferral_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art60_threeMonth_anchor_divergence"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art61_vs_art60_immediate_conversion_asymmetry"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art62_dual_anchor_divergence"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art63_post_year_discovery_divergence"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art64_double_gate_bars_direct_suit"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art65_proxyTax_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.ArticlesAndTariffs.art70_guaranteeRules_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art71_enforcementPrinciple_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art72_staffProhibition_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art73_failedExam_bars_duty"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art74_directorAssessment_hierarchy"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art75_externalOversight_separation"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art76_auditSupervision_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art77_modifyOrRevoke_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art78_internalSupervision_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art79_incompatible_posts_require_separation"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art80_complaint_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art81_recusal_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art82_smugglingLiability_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art83p2_dutiable_articles_omission"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art84_vs_art82_mandatory_fine_inversion"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art85_excessSelfUse_no_confiscation"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art86_regulatoryViolation_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art86p2_vs_art16_prior_notice_omission"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art86p7_vs_art14p3_diversion_asymmetry"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art87_enterpriseSanction_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art88_unfiledBrokerage_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art89_illegalAgency_enterprise_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art89_art90_entity_vs_individual_ban_asymmetry"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art90_bribery_enterprise_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art91_ipInfringement_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art92_vs_tax_sale_divergence"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art93_remedy_blocks_enforcement"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "94",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art94_inspectionDamage_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art95_unlawfulDetention_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art96_staffAccountability_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art97_fiscalViolation_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art98_confidentialityBreach_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art99_recusalFailure_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art100_throughCargo_partition"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art101_specialZoneBoundary_iff"
+  },
+  {
+    "law_id": "cn_04_010",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art102_historicalCommencement_boundary"
+  }
+]

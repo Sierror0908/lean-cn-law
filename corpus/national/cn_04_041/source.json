@@ -1,0 +1,41 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_04_041",
+    "title_zh": "中华人民共和国海关关衔条例",
+    "edition": "2003-02-28",
+    "effective": "2003-02-28",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/海关关衔条例",
+    "body_sha256": "865ae4eb541670be06408215fb13b0273876a8d0b73c52ec46327fd09f33d7ab",
+    "statute_sha256": "865ae4eb541670be06408215fb13b0273876a8d0b73c52ec46327fd09f33d7ab",
+    "sha256": "a9bc7d5ab7f4e0283e48babecb922945017feed251250bf33cfcc187b4bd9c93",
+    "files_sha256": {
+      "第001条.md": "95ffa6f4aa88979c33a2e57d201707ce463234a95bf18eb5dbec277764164a6c",
+      "第002条.md": "981f49cf3256e4dfa3f7e09a23893c6dc36ce1a7062cda4327ae288a23c548c5",
+      "第003条.md": "05b8242acb1da1fe43ffc57ee90891d2cb3c69f3971746b7ea8f9a7acf2ee534",
+      "第004条.md": "7b414f5a22b6e11d384273f7c3cde88c14a2e6de7fca9b65348c4a5b371bdb64",
+      "第005条.md": "b4a685a84d722b9b24b0789b95e5e73e217e9514dbed0a82b4fed897c0a60c57",
+      "第006条.md": "72361d173e4de3a464f36ba97429f80d98443a2cc552e2332f4470c4c110693a",
+      "第007条.md": "49378b952092051b7092c2056278c9e2ae8fccba92d30d7acf6e68b96c738972",
+      "第008条.md": "fdbd6eecc14f1764fa01fe4389080f5de7d6ab156868b9ace11d64af1765c3f0",
+      "第009条.md": "72a8ce17047b99ac6643e00af6435e12d55af971342627491b7d1c4c7546cd69",
+      "第010条.md": "1f6bf1c6ca790de271cb5f928e7a15ca1f66089627c1671c933165558dc092ee",
+      "第011条.md": "7d66cd025cb49de0e65a1ab83574383861a11e3940d02da0a9d865a8abeb2046",
+      "第012条.md": "0c3e0065efb01f0918c5532ed3a0fb007de733ea2ac0475ea5070fa9cc59682f",
+      "第013条.md": "02cd94038c07d021de2fcb5c36b1cfa1e484560f6d5e47dfaf01dec14c34f57b",
+      "第014条.md": "4dee9ca02b508e0cc54d803dffec7caa8abbf30358179054a4fe8005aa707fff",
+      "第015条.md": "c55804fe8df59a9c7e4ea3ed898762958644892245c83b86c741cdd997c68c70",
+      "第016条.md": "3c2fe12ab96e7ccabf3a634e3c2b7a7a03292d7755e679238221625dc68e4f34",
+      "第017条.md": "226d48ab9eed433b8e05fcc9481971cfd243b0f359d22d2d9ff2abfdbfb9bf1f",
+      "第018条.md": "338d9cbfb91b3fd33bcaaa7b14901ece047c706d6d234cc600facd9c091d2274",
+      "第019条.md": "0fe4c2a4ef80cff0c73d39703cc7ee0795bdb78c4a658cb1bbeb55c8471d0d30",
+      "第020条.md": "4480a4fed3528c6d1bb2998447518b3738eaa68df8b866c5d37ba03f6a247f4f",
+      "第021条.md": "3084b5a33c38c00dbd4f25d15e1ba613f2376502cfc7f75ac5794f510bdf72e8",
+      "第022条.md": "54643efa7e57856c96194e339d93339a6917e24de291d16de5d9f150cf563043",
+      "第023条.md": "08afb38f73829e149b346916a49e3d85ba38ecbf1a80dba823316fbcaf964506"
+    }
+  }
+]

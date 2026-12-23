@@ -1,0 +1,542 @@
+[
+  {
+    "law_id": "cn_04_023",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art1_purpose_alignment_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art3_public_support_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art3_reject_supervision_negates"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art4_conduct_standard_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art5_lawful_protection_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art5_unlawful_negates_protection"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art6_duty_count"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art6_catchall_requires_external_statute"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art7_admin_enforcement_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art8_measures_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art10_weapon_use_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art10_vs_art11_nonviolent_asymmetry"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art11_equipment_use_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art12_investigation_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art14_two_tier_custody_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art15_requires_county_plus_organ"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art16_tech_recon_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art17_dual_approval_and_disobedience_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art15_vs_art17_approval_asymmetry"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art18_referral_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.GeneralAndPowers.art18_five_other_branches"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art20_ethics_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art21_duties_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art22_violation_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art22_prohibition_count"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art23_uniform_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art24_org_setup_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art25_rank_system_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art29_training_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art30_tenure_and_age_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art31_reward_and_order_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art34_assistance_relief_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art35_obstruction_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art36_full_sanction_fields_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art36p3_zero_gain_fine_cap_zero"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art36p3_detention_day_bounds"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art36_credentials_manufacture_disagree"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art37_funding_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art38_planning_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art39_modernization_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art40_salary_benefits_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.DutiesOrgAndGuarantees.art41_military_parity_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art42_supervision_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art43_correction_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art44_transparency_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art45_case_track_bifurcation"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art46_handling_requires_notification"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art47_inspectorate_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art49_misuse_bifurcation_and_tristate"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art50_state_comp_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art51_armed_police_iff"
+  },
+  {
+    "law_id": "cn_04_023",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.PeoplePolice.SupervisionAndLiability.art52_effective_and_repeal_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art2_mission_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art3_leadership_division"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art4_principles_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art6_staff_ethics_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art7_duties_and_boundaries_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art7_vs_art29_secret_scope_tension"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art7_vs_art23_ordinary_citizen_protection_asymmetry"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art7_art23_subject_causation_and_target_matrix"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art8_legality_rights_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art9_reward_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art10_operations_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art11_collection_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art12_cooperation_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art13_foreign_exchange_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art14_request_assist_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art20_protection_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art21_institutional_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art22_capability_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art26_internal_review_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art27_reporting_three_paras_iff"
+  },
+  {
+    "law_id": "cn_04_065",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties",
+    "theorem": "CnLaw.Semantics.Administrative.NationalIntelligence.GovernanceAndDuties.art32_calendar_partition_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art2_system_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art3_nature_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art4_post_rank_band_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art5_hierarchy_asymmetric_and_override"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art6_mps_authority_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art10_grant_band_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art11_grant_criteria_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art12_intake_grant_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art13_local_vs_mps_hq_divergence"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art18_early_promotion_escalates_local_si_and_yuan"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art18_cross_tier_early_promotion_disagree"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art23_three_tracks_and_para4_exclusion"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art24_insignia_rule_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art25_impl_measure_iff"
+  },
+  {
+    "law_id": "cn_04_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval",
+    "theorem": "CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval.art26_calendar_partition_iff"
+  }
+]

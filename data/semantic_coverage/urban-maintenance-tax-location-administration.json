@@ -1,0 +1,170 @@
+[
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.baseMethod_determinationGap_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.baseMethod_filingGap_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.baseMethod_determinationGap_negated_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.baseMethod_determinationGap_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.baseMethod_filingGap_negated_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.baseMethod_filingGap_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.baseMethod_gaps_not_both_established"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.baseMethod_undetermined_propagation"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.baseMethod_complete"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.taxpayerLocation_established_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.taxpayerLocation_negated_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.taxpayerLocation_undetermined"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_formula"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_is_statutory_tier"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_bounds"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_invalid_config_none"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_missing_or_unlocated_none"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_nonestablished_location_none"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_configured_but_unlocated_none"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_years_may_differ"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_locations_may_differ"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.applicableRate_same_config_recurrence"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.collectionAdministration_established_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.collectionAdministration_negated_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.collectionAdministration_undetermined"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.liabilityTrigger_established_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.liabilityTrigger_negated_iff"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.MaintenanceTaxLocationAndAdministration.liabilityTrigger_independent_subjects"
+  }
+]

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -101,7 +102,7 @@ theorem demonstrationChain_iff (f : ClimateProjectFacts) :
 
 @[legal_source] def art38Intro : LawSource.SourceText where
   provision := ⟨.registered "cn_04_037", "2016-11-07", ArticleId.ordinary 38, "1"⟩
-  quotation := "违反本法规定，有下列行为之一的，由有关气象主管机构按照权限责令改正，给予警告，可以并处五万元以下的罚款："
+  quotation := "违反本法规定，有下列行为之一的，由有关气象主管机构按照权限责令改正，给予警告，可以并处五万元以下的罚款：\n（一）非法向社会发布公众气象预报、灾害性天气警报的；\n（二）广播、电视、报纸、电信等媒体向社会传播公众气象预报、灾害性天气警报，不使用气象主管机构所属的气象台站提供的适时气象信息的；\n（三）从事大气环境影响评价的单位进行工程建设项目大气环境影响评价时，使用的气象资料不符合国家气象技术标准的。"
 
 @[legal_source] def art38p3 : LawSource.SourceText where
   provision := ⟨.registered "cn_04_037", "2016-11-07", ArticleId.ordinary 38, "1.3"⟩
@@ -374,5 +375,111 @@ theorem readingCandidates_pending :
   simp [eiaCandidatesModel, eiaCandidates, formalQualificationCandidate, capabilitySubstituteCandidate,
     literalPenaltyCandidate, linkedPenaltyCandidate,
     Interpretation.Candidate.isCurrent, Interpretation.CandidateStatus.inCurrentRuleSet]
+
+section NormVerifyProjections
+
+@[legal_model, legal_non_action] inductive AssessmentSubjectsNormClause where
+  | nvArt34P1R1
+  | nvArt34P2R1
+  | nvArt38P1R1
+  | nvArt38P1R2
+  | nvArt38P1R3
+  | nvArt38P1R4
+  | nvArt38P1FullItem1
+  | nvArt38P1FullItem2
+  | nvArt38P1FullItem3
+  deriving DecidableEq
+
+@[legal_model] def nvArt34P1R1Model : LegalModel (List AssessmentSubjectsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_037", "2016-11-07"⟩ 34 "1"
+    "各级气象主管机构应当组织对城市规划、国家重点建设工程、重大区域性经济开发项目和大型太阳能、风能等气候资源开发利用项目进行气候可行性论证。").literalModel
+    "第34条（1）条文规范语义映射。"
+    "仅承接第34条（1）对应条文原文。"
+    [.nvArt34P1R1]
+@[legal_model] def nvArt34P1R1Map : LegalModel.EnumerationMapping nvArt34P1R1Model :=
+  nvArt34P1R1Model.mapSingleExplicit "各级气象主管机构应当组织对城市规划、国家重点建设工程、重大区域性经济开发项目和大型太阳能、风能等气候资源开发利用项目进行气候可行性论证"
+  [.nvArt34P1R1]
+@[norm_projection] def nvArt34P1R1Projection : LegalModel.EnumerationProjection nvArt34P1R1Model :=
+  nvArt34P1R1Map.statement .duty "各级气象主管机构"
+    (decode := nvArt34P1R1Map.decodeExact "应当组织对城市规划、国家重点建设工程、重大区域性经济开发项目和大型太阳能、风能等气候资源开发利用项目进行气候可行性论证" "各级气象主管机构应当组织对城市规划、国家重点建设工程、重大区域性经济开发项目和大型太阳能、风能等气候资源开发利用项目进行气候可行性论证")
+
+@[legal_model] def nvArt34P2R1Model : LegalModel (List AssessmentSubjectsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_037", "2016-11-07"⟩ 34 "2"
+    "具有大气环境影响评价资质的单位进行工程建设项目大气环境影响评价时，应当使用符合国家气象技术标准的气象资料。").literalModel
+    "第34条（2）条文规范语义映射。"
+    "仅承接第34条（2）对应条文原文。"
+    [.nvArt34P2R1]
+@[legal_model] def nvArt34P2R1Map : LegalModel.EnumerationMapping nvArt34P2R1Model :=
+  nvArt34P2R1Model.mapSingleExplicit "具有大气环境影响评价资质的单位进行工程建设项目大气环境影响评价时，应当使用符合国家气象技术标准的气象资料" [.nvArt34P2R1]
+@[norm_projection] def nvArt34P2R1Projection : LegalModel.EnumerationProjection nvArt34P2R1Model :=
+  nvArt34P2R1Map.statement .duty "具有大气环境影响评价资质的单位"
+    (decode := nvArt34P2R1Map.decodeExact "进行工程建设项目大气环境影响评价时，应当使用符合国家气象技术标准的气象资料" "具有大气环境影响评价资质的单位进行工程建设项目大气环境影响评价时，应当使用符合国家气象技术标准的气象资料")
+    (prerequisites := ["进行工程建设项目大气环境影响评价"])
+
+@[legal_model] def nvArt38P1R1Model : LegalModel (List AssessmentSubjectsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_037", "2016-11-07"⟩ 38 "1"
+    "违反本法规定，有下列行为之一的，由有关气象主管机构按照权限责令改正，给予警告，可以并处五万元以下的罚款：").literalModel
+    "第38条（1）条文规范语义映射。"
+    "仅承接第38条（1）对应条文原文。"
+    [.nvArt38P1R1]
+@[legal_model] def nvArt38P1R1Map : LegalModel.EnumerationMapping nvArt38P1R1Model :=
+  nvArt38P1R1Model.mapSingleExplicit "违反本法规定，有下列行为之一的，由有关气象主管机构按照权限责令改正，给予警告，可以并处五万元以下的罚款" [.nvArt38P1R1]
+@[norm_projection] def nvArt38P1R1Projection : LegalModel.EnumerationProjection nvArt38P1R1Model :=
+  nvArt38P1R1Map.statement .penalty "有关气象主管机构"
+    (decode := nvArt38P1R1Map.decodeExact "按照权限责令改正，给予警告，可以并处五万元以下的罚款" "违反本法规定，有下列行为之一的，由有关气象主管机构按照权限责令改正，给予警告，可以并处五万元以下的罚款")
+    (prerequisites := ["违反本法规定", "有本条所列行为之一"])
+    (quantityConstraint := some "五万元以下")
+
+@[legal_model] def nvArt38P1R2Model : LegalModel (List AssessmentSubjectsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_037", "2016-11-07"⟩ 38 "1.1"
+    "（一）非法向社会发布公众气象预报、灾害性天气警报的；").literalModel
+    "第38条（1.1）条文规范语义映射。"
+    "仅承接第38条（1.1）对应条文原文。"
+    [.nvArt38P1R2]
+@[legal_model] def nvArt38P1R2Map : LegalModel.EnumerationMapping nvArt38P1R2Model :=
+  nvArt38P1R2Model.mapSingleExplicit "非法向社会发布公众气象预报、灾害性天气警报的" [.nvArt38P1R2]
+@[norm_projection] def nvArt38P1R2Projection : LegalModel.EnumerationProjection nvArt38P1R2Model :=
+  nvArt38P1R2Map.statement .prohibition "任何单位或个人"
+    (decode := nvArt38P1R2Map.decodeExact "不得非法向社会发布公众气象预报、灾害性天气警报" "非法向社会发布公众气象预报、灾害性天气警报的")
+
+@[legal_model] def nvArt38P1R3Model : LegalModel (List AssessmentSubjectsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_037", "2016-11-07"⟩ 38 "1.2"
+    "（二）广播、电视、报纸、电信等媒体向社会传播公众气象预报、灾害性天气警报，不使用气象主管机构所属的气象台站提供的适时气象信息的；").literalModel
+    "第38条（1.2）条文规范语义映射。"
+    "仅承接第38条（1.2）对应条文原文。"
+    [.nvArt38P1R3]
+@[legal_model] def nvArt38P1R3Map : LegalModel.EnumerationMapping nvArt38P1R3Model :=
+  nvArt38P1R3Model.mapSingleExplicit "广播、电视、报纸、电信等媒体向社会传播公众气象预报、灾害性天气警报，不使用气象主管机构所属的气象台站提供的适时气象信息的" [.nvArt38P1R3]
+@[norm_projection] def nvArt38P1R3Projection : LegalModel.EnumerationProjection nvArt38P1R3Model :=
+  nvArt38P1R3Map.statement .duty "广播、电视、报纸、电信等媒体"
+    (decode := nvArt38P1R3Map.decodeExact "向社会传播公众气象预报、灾害性天气警报时，应当使用气象主管机构所属的气象台站提供的适时气象信息" "广播、电视、报纸、电信等媒体向社会传播公众气象预报、灾害性天气警报，不使用气象主管机构所属的气象台站提供的适时气象信息的")
+    (prerequisites := ["向社会传播公众气象预报、灾害性天气警报"])
+
+@[legal_model] def nvArt38P1R4Model : LegalModel (List AssessmentSubjectsNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_037", "2016-11-07"⟩ 38 "1.3"
+    "（三）从事大气环境影响评价的单位进行工程建设项目大气环境影响评价时，使用的气象资料不符合国家气象技术标准的。").literalModel
+    "第38条（1.3）条文规范语义映射。"
+    "仅承接第38条（1.3）对应条文原文。"
+    [.nvArt38P1R4]
+@[legal_model] def nvArt38P1R4Map : LegalModel.EnumerationMapping nvArt38P1R4Model :=
+  nvArt38P1R4Model.mapSingleExplicit "从事大气环境影响评价的单位进行工程建设项目大气环境影响评价时，使用的气象资料不符合国家气象技术标准的" [.nvArt38P1R4]
+@[norm_projection] def nvArt38P1R4Projection : LegalModel.EnumerationProjection nvArt38P1R4Model :=
+  nvArt38P1R4Map.statement .duty "从事大气环境影响评价的单位"
+    (decode := nvArt38P1R4Map.decodeExact "进行工程建设项目大气环境影响评价时，使用的气象资料应当符合国家气象技术标准" "从事大气环境影响评价的单位进行工程建设项目大气环境影响评价时，使用的气象资料不符合国家气象技术标准的")
+    (prerequisites := ["进行工程建设项目大气环境影响评价"])
+
+@[legal_model] def nvArt38P1FullItemsModel : LegalModel (List AssessmentSubjectsNormClause) :=
+  art38Intro.literalModel
+    "第38条第1款三项列举违法行为完整映射。"
+    "仅承接第38条第1款全段三项列举原文映射。"
+    [.nvArt38P1FullItem1, .nvArt38P1FullItem2, .nvArt38P1FullItem3]
+@[legal_model] def nvArt38P1FullItemsMap : LegalModel.EnumerationMapping nvArt38P1FullItemsModel :=
+  nvArt38P1FullItemsModel.mapAtoms [
+    ("（一）非法向社会发布公众气象预报、灾害性天气警报的", .nvArt38P1FullItem1),
+    ("（二）广播、电视、报纸、电信等媒体向社会传播公众气象预报、灾害性天气警报，不使用气象主管机构所属的气象台站提供的适时气象信息的", .nvArt38P1FullItem2),
+    ("（三）从事大气环境影响评价的单位进行工程建设项目大气环境影响评价时，使用的气象资料不符合国家气象技术标准的", .nvArt38P1FullItem3)
+  ]
+
+end NormVerifyProjections
 
 end CnLaw.Semantics.Meteorology.AssessmentSubjects

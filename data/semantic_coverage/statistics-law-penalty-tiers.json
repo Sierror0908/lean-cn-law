@@ -1,0 +1,410 @@
+[
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph1_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph1_both_consequences"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph1_undetermined"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph2_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph2_items1_2_excluded"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph2_each_item_independent"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article43_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article43_each_secret_independent"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph1_correction_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph1_discipline_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph1_non_public_official"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph2_tiers"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph2_subject_gate"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph2_tiers_meet"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph3_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph3_fine"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44_individual_ceiling_below_enterprise"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph1_correction_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph1_each_trigger_independent"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph1_discipline_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph2_fine_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph2_undetermined_none"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph3_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph3_no_records_alone_excluded"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45_individual_asymmetry"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_routes"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_undetermined_route_some_route"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_some_route_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_not_believed_no_route"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_decision_and_notice_states"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article47_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article47_each_act_independent"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article48_consequences_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article48_consequences_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article48_consequences_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article48_each_benefit_independent"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article48_liability_preserved_without_benefit"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph1_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph1_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article41Paragraph2_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article43_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article43_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph1_correction_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph1_correction_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph1_discipline_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph1_discipline_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph2_fine_complete"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph3_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph3_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article44Paragraph3_fine_complete"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph1_correction_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph1_correction_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph1_discipline_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph1_discipline_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph2_fine_complete"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph3_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph3_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph3_fine_complete"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article45Paragraph3_fine_record_irrelevant"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_proposal_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_proposal_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_supervisory_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_supervisory_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_some_route_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article46_some_route_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article47_negated_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Economic.Statistics.PenaltyTiers.article47_undetermined_iff"
+  }
+]

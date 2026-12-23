@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_018",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundLimitsSupplement",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.FundLimitsSupplement.art72_excludes_unlisted"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "130",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.FundLimitsSupplement",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.FundLimitsSupplement.art73_item6_route_is_fund_law_130"
+  }
+]

@@ -1,0 +1,494 @@
+[
+  {
+    "law_id": "cn_04_018",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article51_tiers_adjoin"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article51_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article51_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article51_additional_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article51_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article51_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article52_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article52_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article52_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article52_ceiling_relation"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article53_established"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article53_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article53_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article53_tier_relation"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article54_established"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article54_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article54_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article54_additional_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article54_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article54_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph1_tiers_adjoin"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph1_additional_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph1_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph1_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph2_tiers_adjoin"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph2_additional_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph2_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article55Paragraph2_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article56_tiers_adjoin"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article56_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article56_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article56_additional_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article56_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article56_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article56_each_conduct_serious_undetermined"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article57Paragraph1_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article57Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article57Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article57Paragraph1_ceiling_relation"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article58_tiers_adjoin"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article58_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article58_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article58_additional_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article58_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article58_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article59_tiers_adjoin"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article59_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article59_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article59_additional_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article59_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article59_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Investor_tiers_adjoin"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Investor_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Investor_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Investor_ceiling_relation"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Unit_established"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Unit_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Unit_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Unit_additional_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Unit_additional_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article60Unit_additional_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article61_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article61_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article61_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article61_ceiling_relation"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article62_each_conduct_independent"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article62_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article62_established_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article62_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article62_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_established"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_gates"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_serious_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_compensation_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_serious_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_serious_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_compensation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Administrative.SurveyingMapping.PenaltyTiers.article63_compensation_undetermined_iff"
+  }
+]

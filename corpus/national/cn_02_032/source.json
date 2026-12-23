@@ -1,0 +1,34 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_032",
+    "title_zh": "中华人民共和国专属经济区和大陆架法",
+    "edition": "1998-06-26",
+    "effective": "1998-06-26",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/专属经济区和大陆架法",
+    "body_sha256": "17001d4d97f6779ff4a43b94d21e938288fcec61ffa1ee5498b6a7ed624e4308",
+    "statute_sha256": "17001d4d97f6779ff4a43b94d21e938288fcec61ffa1ee5498b6a7ed624e4308",
+    "sha256": "f8885fb83680b383c818bbf849d87f81656595e5da1a22cee1216ce9fd75b38e",
+    "files_sha256": {
+      "第001条.md": "66950d70fdf2e803be5c345b944077ed406b91059129840dc7016b7cf2892d57",
+      "第002条.md": "84d56a6d732d26a0f64f74992d28abe89328420cad6dd05e67802c486f8cf38a",
+      "第003条.md": "99c4fdbc311537131da3c16a10344ea70065d3462f5bd875ade649e433d3fdb0",
+      "第004条.md": "4164efa13b5e87d2a4371c6d186a6267f95300c88c7746e8719e38105c3a9b28",
+      "第005条.md": "ebd0cc8e38a3b7ff997722513b4ed24deaf623305d2da28760fce21d3d09eeab",
+      "第006条.md": "7948ac50d1f9dbc24ff4a52af61fd91b97e1351f53ec925adabb7ef328371fec",
+      "第007条.md": "419328800c1bb259fcc1eb6938cbd558373359587401e7b96d32765bd5bfee64",
+      "第008条.md": "2acb1ec99e5d12f677336aee1467e3a7da8a8bfc509880e9f09808ca9da8eb3e",
+      "第009条.md": "cc7449b543df5534db623584b308d182d650eaddd7f187472c0ec49714028fd8",
+      "第010条.md": "f2ade3497bfa97f17acd24c8b7cf05766f6f74ae0eec733f10de4eac4bf2db6c",
+      "第011条.md": "61902a3cb3e10d17c3eb026489978ba77012e40441bf1ce0ce18fe5e9304a479",
+      "第012条.md": "a5831e57a58fa98bb12bd651e3fcdd2312ab6cfda171dd826b8806031bfa4635",
+      "第013条.md": "0a15057ae2c208460f6771bf4b4e78101c8292cfe2cf3d300973fd0d1c297021",
+      "第014条.md": "1ff8ef69b724fc3d83c224c26522863092482c4a0c6600c7e4bf5629fe0a57f8",
+      "第015条.md": "4a6e0cc778a5e688a5c19f65c9f6f02b59aa974acbc8aa5841e7c17cc30970f5",
+      "第016条.md": "08c66a53b6132e71485323a85b67197bd388d0431dccfdbdc66405f6e6e8207b"
+    }
+  }
+]

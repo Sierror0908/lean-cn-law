@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_05_050",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.leafKinds_count"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxpayer_iff"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxpayer_negated_of_any_negated"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxpayer_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxDue_zero"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxDue_twenty_percent"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxDue_mono"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.taxDue_additive"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.competentAuthority_of_place"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.competentAuthority_empty_none"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.competentAuthority_none_iff"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.competentAuthority_same_authority_allowed"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.Taxation.TobaccoLeafTax",
+    "theorem": "CnLaw.Semantics.TobaccoLeafTax.obligationDay_eq_acquisition"
+  }
+]

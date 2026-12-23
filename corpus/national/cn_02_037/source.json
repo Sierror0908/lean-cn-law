@@ -1,0 +1,28 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_037",
+    "title_zh": "反分裂国家法",
+    "edition": "2005-03-14",
+    "effective": "2005-03-14",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/反分裂国家法",
+    "body_sha256": "2cf2c3bfae2435ca4451a75d8af63cf2970a95a374c178cccaf7100bcc6d4705",
+    "statute_sha256": "2cf2c3bfae2435ca4451a75d8af63cf2970a95a374c178cccaf7100bcc6d4705",
+    "sha256": "3a1ee6295dec70cc4c943517269c58bdf89225c2b123e5b1e8e4979d50901168",
+    "files_sha256": {
+      "第001条.md": "d1fa03dc34409d7d468ef78583aeb45789ab7ed87ce2ca2fe421700d15110608",
+      "第002条.md": "bcf38a34b14f4af736b163cdd0d6f35b0970443b60f0c4d3f73f6f92e646f8d2",
+      "第003条.md": "272cb1c11cec1612567d31a94a70774cd54dcd9aae12df361455a8309650f48b",
+      "第004条.md": "146735341c615e6ee4c5ac545fba08e04f08a670cb06a049149ff8c6bef5bb83",
+      "第005条.md": "77c81c1356708e2b9de85f8ad29974abf440628e087df87e3e42e996db81a72e",
+      "第006条.md": "ecf954a2a0f7fbb4730175ee6198b4290f15f2312f7597e0a6728092d2fce042",
+      "第007条.md": "ada76c8e522133984d39dcea0980d56416fb682aa4df05adb2ce67960f84e8f7",
+      "第008条.md": "04f13099bb28fa90a13f4eaa6e440a17eb80204dca3eaa18f7e977b54bf06865",
+      "第009条.md": "448a8168adedb6d22a21d0aacd2afa658c6848446f86502e6d86126b8a7ad89f",
+      "第010条.md": "30b585bec92ee1bf85f665f2f0f43dfe49d9e598b4bf0ab0bff7b648895c09a9"
+    }
+  }
+]

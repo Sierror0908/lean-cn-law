@@ -1,0 +1,722 @@
+[
+  {
+    "law_id": "cn_07_022",
+    "article": "1",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art1_legislative_purpose_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art2_scope_and_fallback_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art3_guiding_principles_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art4_coordination_mechanism_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art5_central_and_basin_agencies_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art6_local_gov_and_river_lake_chiefs_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art7_standard_system_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art8_rigid_water_constraint_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art9_water_saving_society_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art10_flood_defense_system_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art11_baseline_surveys_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art12_monitoring_and_risk_warning_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art14_expert_consultation_and_third_party_eval_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art15_smart_info_sharing_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art16_scitech_support_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art17_culture_principle_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art18_publicity_and_media_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.GeneralAndGovernance.art19_participation_and_awards_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PlanningAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PlanningAndControl.art20_planning_hierarchy_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PlanningAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PlanningAndControl.art21_basin_development_plan_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PlanningAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PlanningAndControl.art22_territorial_spatial_plan_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PlanningAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PlanningAndControl.art23_water_and_eco_plans_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PlanningAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PlanningAndControl.art24_missing_demo_or_constraint_bars_approval"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PlanningAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PlanningAndControl.art24_plan_water_demonstration_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PlanningAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PlanningAndControl.art25_spatial_use_control_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PlanningAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PlanningAndControl.art27_hydropower_and_small_hydro_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PlanningAndControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PlanningAndControl.art28_controlling_water_project_dispatch_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art29_integrated_eco_restoration_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art30_water_source_conservation_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art31_forest_wetland_and_desertification_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art32_slope_ban_exact_disagreement_domain"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art32_steep_slope_reclamation_ban_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art32_twenty_five_degree_and_provincial_boundaries"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art33_fragile_erosion_and_gully_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art34_check_dam_protection_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art35_exception_exact_disagreement_domain"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art35_fragile_zone_construction_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art36_estuary_and_standby_channel_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art37_eco_flow_and_daily_dispatch_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art37_major_lake_not_bound_by_p3_and_p1_p2_separated"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art38_protected_areas_and_flood_compat_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art39_endangered_rescue_and_biodiversity_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art40_aquatic_biological_integrity_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art41_germplasm_and_alien_species_ban_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art42_aquatic_habitats_and_fishing_bans_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art42_destructive_fishing_banned_outside_closed_season"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art43_groundwater_over_exploitation_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.EcologicalProtection",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.EcologicalProtection.art44_land_reclamation_and_mine_restoration_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art45_water_allocation_priority_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art47_unified_water_dispatch_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art48_groundwater_control_indicators_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art2_art52_art53_external_water_supply_zone_asymmetry"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art52_local_quota_independent_of_national_consultation"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art52_mandatory_water_quota_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art52_quota_exact_edges"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art53_quota_verification_and_online_metering_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art53_scale_threshold_exact_edges"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art56_water_pricing_and_efficiency_label_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art57_drinking_water_sources_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art58_inter_basin_water_transfer_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.WaterConservation",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.WaterConservation.art59_unconventional_and_reclaimed_water_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art60_sediment_and_flood_system_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art61_backbone_reservoirs_and_dikes_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "62",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art62_unified_water_sediment_dispatch_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art63_flood_defense_and_dispatch_plans_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art64_ice_flood_defense_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "65",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art65_flood_control_headquarters_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "66",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art66_floodplain_control_and_compensation_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "66",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art66_production_dike_dual_demolition_and_compensation_separation"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "67",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art67_river_lake_management_and_crossings_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "68",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art68_channel_governance_and_green_corridor_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "69",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art69_river_sand_mining_permit_and_ban_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art70_backbone_reservoir_and_aquaculture_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art70_seven_vs_five_reservoir_aquaculture_asymmetry"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SedimentAndFloodControl",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SedimentAndFloodControl.art71_urban_flood_and_drainage_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art72_integrated_pollution_control_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "73",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art73_water_env_quality_standards_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "74",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art74_local_discharge_standards_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "75",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art75_total_pollutant_control_and_infra_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "76",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art76_discharge_outlets_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "76",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art76_livelihood_exception_does_not_waive_p1_approval_and_water_consultation"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "77",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art77_groundwater_key_pollution_sources_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art78_groundwater_key_zones_and_unconventional_gas_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art79_soil_and_solid_waste_control_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art80_toxic_chemicals_and_emerging_pollutants_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PollutionPrevention",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.PollutionPrevention.art81_agricultural_pollution_control_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "82",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art82_green_transition_premise_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "83",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art83_regional_strategy_synergy_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "84",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art84_urban_boundaries_and_dev_zones_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "85",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art85_eco_livable_rural_development_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "86",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art86_industrial_layout_and_cleaner_production_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "87",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art87_infra_and_carbon_neutrality_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "88",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art88_modern_agriculture_and_food_security_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "89",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art89_scitech_commercialization_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "90",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art90_green_low_carbon_lifestyle_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "91",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art91_yellow_river_culture_plan_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "92",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art92_culture_history_research_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "93",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art93_cultural_resource_database_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "94",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art94_tangible_and_intangible_heritage_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "95",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art95_red_culture_heritage_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "96",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art96_national_cultural_park_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "97",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art97_public_culture_services_and_infra_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "98",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art98_culture_tourism_and_flood_eco_bounds_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "99",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.QualityDevelopmentAndCulture",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.QualityDevelopmentAndCulture.art99_art_creation_and_intl_exchange_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "100",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art100_fiscal_investment_and_fund_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "101",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art101_tax_finance_and_restrictive_pricing_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "102",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art102_ecological_compensation_and_water_rights_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "103",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art103_responsibility_and_assessment_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "104",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art104_supervision_disclosure_and_public_right_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "105",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art105_joint_enforcement_and_judicial_collab_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "106",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art106_supervisory_interview_and_disclosure_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "107",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art107_periodic_legislative_reporting_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "108",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art108_official_misconduct_liability_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "108",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art108_resignation_exact_disagreement_domain"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "119",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art119_private_tort_and_public_eco_damage_separation"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "119",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art119_tort_and_ecological_damage_liability_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "120",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art120_criminal_liability_referral_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "121",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art121_statutory_definitions_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "122",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art122_effective_date_exact_boundaries"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "122",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.SafeguardsLiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiverProtectionDisjoint.SafeguardsLiabilityAndSupplementary.art122_effective_date_iff"
+  }
+]

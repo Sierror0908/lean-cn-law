@@ -16,6 +16,7 @@ from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_review
 import build_site
+from verification import ci_scope
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ORDER = ["index.html", "docs/about-lean.html", "public/index.html", "research/index.html",
@@ -66,6 +67,41 @@ class ReaderNavigationTests(unittest.TestCase):
             self.assertIn('class="dashboard-facts"', facts)
             self.assertIn('class="progress-ledger"', details)
             self.assertIn('href="../defects/index.html?bucket=candidate_to_review"', page)
+
+    def test_dismissed_is_reviewed_but_not_confirmed(self):
+        from unittest.mock import patch
+        import sync_registry
+
+        metrics = sync_registry.collect_live_metrics()
+        ledger = metrics["defect_ledger"]
+        ledger["summary"].update(
+            total_deduplicated=5, confirmed_total=3, resolved_false_positive_total=1,
+            adjudicated_total=4, candidate_to_review_total=1, candidate_with_lean_proof=1,
+            candidate_doctrinal_only=0, confirmed_by_taxonomy={"legislativeDefect": 3},
+        )
+        dept = ledger["by_department"][0]
+        dept.update(total=5, confirmed=3, resolved_false_positive=1,
+                    candidate_to_review=1, candidate_with_lean_proof=1)
+        ledger["by_department"] = [dept]
+        metrics["defect_ledger"] = None
+        with (patch.object(sync_registry, "collect_live_metrics", return_value=metrics),
+              patch("build_defect_ledger.build_ledger", return_value=ledger)):
+            data = build_site._load_dashboard_data()
+        for lang, equation, dismissal in (
+            ("zh", "已复核 4 + 待人工复核 1 = 5", "排除误报 1"),
+            ("en", "4 reviewed + 1 awaiting review = 5", "1 dismissed"),
+        ):
+            with self.subTest(lang=lang):
+                page = build_site.render_dashboard_page(lang, data=data)
+                center = build_site.render_defects_center_page(lang, data=data)
+                self.assertIn(equation, page)
+                self.assertIn(dismissal, page)
+                self.assertIn(dismissal, center)
+                self.assertIn("80.0% (4 / 5)", center)
+                self.assertIn('id="tabCountConfirmed">3<', center)
+                self.assertIn('data-bucket="resolved_false_positive"', center)
+                self.assertIn('id="tabCountDismissed">1<', center)
+                self.assertIn(dismissal, sync_registry.render_portal_progress_html(data["metrics"], lang=lang))
 
     def test_dashboard_comparisons_and_mobile_labels(self):
         for root in (SITE, SITE / "en"):
@@ -118,6 +154,8 @@ class ReaderNavigationTests(unittest.TestCase):
 
     def test_responsive_navigation_in_browser(self):
         """Exercise the shared assets with real headers, including the frozen report links."""
+        if ci_scope.browser_tests_skipped():
+            self.skipTest("statute-only change: headless browser probes skipped")
         browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
         if not browser:
             self.skipTest("Chrome or Chromium not on PATH")
@@ -187,9 +225,11 @@ class ReaderNavigationTests(unittest.TestCase):
             path = Path(tmp, "navigation.html")
             path.write_text('<!doctype html><meta charset="utf-8">' + "".join(frames) +
                             f"<script>{probe}</script>", encoding="utf-8")
+            # A sibling headless probe stalled 41.4 s on a shared runner (#2680);
+            # keep a bounded failure with room for cold starts.
             result = subprocess.run([browser, "--headless", "--disable-background-networking",
                                      f"--user-data-dir={tmp}/profile", "--dump-dom", path.as_uri()],
-                                    check=True, capture_output=True, timeout=45)
+                                    check=True, capture_output=True, timeout=120)
             self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
 
     def test_agent_prompt_copy_button(self):
@@ -206,6 +246,8 @@ class ReaderNavigationTests(unittest.TestCase):
             self.assertIn('class="prompt-copy-status" role="status" aria-live="polite"', block)
 
     def test_agent_prompt_copy_button_in_browser(self):
+        if ci_scope.browser_tests_skipped():
+            self.skipTest("statute-only change: headless browser probes skipped")
         browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
         if not browser:
             self.skipTest("Chrome or Chromium not on PATH")
@@ -274,10 +316,12 @@ class ReaderNavigationTests(unittest.TestCase):
                     path = Path(tmp, "prompt-copy.html")
                     path.write_text('<!doctype html><meta charset="utf-8">' + fixture
                                     + f"<script>{probe}</script>", encoding="utf-8")
+                    # A sibling headless probe stalled 41.4 s on a shared runner (#2680);
+                    # keep a bounded failure with room for cold starts.
                     result = subprocess.run([browser, "--headless", "--disable-background-networking",
                                              f"--user-data-dir={tmp}/profile",
                                              "--virtual-time-budget=1000", "--dump-dom", path.as_uri()],
-                                            check=True, capture_output=True, timeout=45)
+                                            check=True, capture_output=True, timeout=120)
                     self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
 
     def test_home_and_participation_guide(self):

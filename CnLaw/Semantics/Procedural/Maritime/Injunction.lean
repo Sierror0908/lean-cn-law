@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -23,7 +24,7 @@ private theorem not_pos (x : FactStatus) :
 
 /-- 限海事请求人为保护合法权益向海事法院申请，方向由请求内容核实。 -/
 @[legal_model] def direction : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 51, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 51, "1"⟩,
        "海事强制令是指海事法院根据海事请求人的申请，为使其合法权益免受侵害，责令被请求人作为或者不作为的强制措施。"⟩
      methods := [.literal]
      conclusion := "可以要求被请求人作为，也可以要求其不作为。"
@@ -35,7 +36,7 @@ theorem direction_iff (a r : FactStatus) :
     direction.expected a r = .established ↔ a = .established ∨ r = .established :=
   or_pos a r
 
-@[legal_source] def venue : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 52, "1"⟩,
+@[legal_source] def venue : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 52, "1"⟩,
        "当事人在起诉前申请海事强制令，应当向海事纠纷发生地海事法院提出。"⟩
 
 /-- 起诉及仲裁前，记录海事纠纷发生地连接点和两种协议的存在情况。 -/
@@ -45,7 +46,7 @@ theorem direction_iff (a r : FactStatus) :
   arbitrationClause : FactStatus
 
 @[legal_model] def preActionVenue : LegalModel (VenueFacts → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 53, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 53, "1"⟩,
        "海事强制令不受当事人之间关于该海事请求的诉讼管辖协议或者仲裁协议的约束。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨venue, .relatedProvision, "诉前向海事纠纷发生地海事法院提出。"⟩]
@@ -65,7 +66,7 @@ theorem wrong_place :
 
 @[legal_model] def application :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 54, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 54, "1"⟩,
        "海事请求人申请海事强制令，应当向海事法院提交书面申请。申请书应当载明申请理由，并附有关证据。"⟩
      methods := [.literal]
      conclusion := "书面申请、载明理由和附有关证据须齐备。"
@@ -78,13 +79,13 @@ theorem application_iff (w r e : FactStatus) :
       w = .established ∧ r = .established ∧ e = .established := by
   simp only [application, FactStatus.and_eq_established_iff]
 
-@[legal_source] def concrete : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 56, "1.1"⟩,
+@[legal_source] def concrete : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 56, "1.1"⟩,
        "（一）请求人有具体的海事请求；"⟩
 
-@[legal_source] def correction : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 56, "1.2"⟩,
+@[legal_source] def correction : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 56, "1.2"⟩,
        "（二）需要纠正被请求人违反法律规定或者合同约定的行为；"⟩
 
-@[legal_source] def emergency : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 56, "1.3"⟩,
+@[legal_source] def emergency : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 56, "1.3"⟩,
        "（三）情况紧急，不立即作出海事强制令将造成损害或者使损害扩大。"⟩
 
 /-- 违法、违约两项各自包含需要纠正。损害和扩大均指不立即作出强制令将导致的后果。 -/
@@ -97,7 +98,7 @@ theorem application_iff (w r e : FactStatus) :
   aggravated : FactStatus
 
 @[legal_model] def qualifies : LegalModel (Grounds → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 56, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 56, "1"⟩,
        "作出海事强制令，应当具备下列条件："⟩
      methods := [.literal]
      supporting := [⟨concrete, .relatedProvision, "具体请求。"⟩,
@@ -123,7 +124,7 @@ theorem breach_and_worsening :
       .negated := by decide
 
 @[legal_model] def securityFailure : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 55, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 55, "1"⟩,
        "海事法院受理海事强制令申请，可以责令海事请求人提供担保。海事请求人不提供的，驳回其申请。"⟩
      methods := [.literal]
      conclusion := "受理后法院可责令提供担保，已责令且未按要求提供才触发本条驳回。"
@@ -140,7 +141,7 @@ theorem discretionary_security :
     securityFailure.expected .established .undetermined = .undetermined ∧
     securityFailure.expected .established .negated = .established := by decide
 
-@[legal_source] def order : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 57, "1"⟩,
+@[legal_source] def order : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 57, "1"⟩,
        "海事法院接受申请后，应当在四十八小时内作出裁定。裁定作出海事强制令的，应当立即执行；对不符合海事强制令条件的，裁定驳回其申请。"⟩
 
 @[legal_model] def reject :
@@ -176,7 +177,7 @@ theorem minute_boundary :
     rulingTime.expected 2879 = true ∧ rulingTime.expected 2880 = true ∧
     rulingTime.expected 2881 = false := by decide
 
-@[legal_source] def reconsideration : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 58, "1"⟩,
+@[legal_source] def reconsideration : LawSource.SourceText := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 58, "1"⟩,
        "当事人对裁定不服的，可以在收到裁定书之日起五日内申请复议一次。海事法院应当在收到复议申请之日起五日内作出复议决定。复议期间不停止裁定的执行。"⟩
 
 /-- 当事人不服裁定。两段用时分别从收到裁定书、法院收到复议申请起算。 -/
@@ -213,7 +214,7 @@ theorem no_stay (i p s : FactStatus) :
   simp only [stayViolation, FactStatus.and_eq_established_iff]
 
 @[legal_model] def revoke : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 58, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 58, "2"⟩,
        "利害关系人对海事强制令提出异议，海事法院经审查，认为理由成立的，应当裁定撤销海事强制令。"⟩
      methods := [.literal]
      conclusion := "利害关系人提出异议，且法院经审查认为理由成立，应裁定撤销。"
@@ -228,7 +229,7 @@ theorem objection_not_enough :
 
 @[legal_model] def compensate :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", .ordinary 60, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 60, "1"⟩,
        "海事请求人申请海事强制令错误的，应当赔偿被请求人或者利害关系人因此所遭受的损失。"⟩
      methods := [.literal]
      conclusion := "对每一受损者，核实申请错误、法定身份及因此遭受的损失。"
@@ -245,5 +246,194 @@ theorem revocation_distinct :
     revoke.expected .established .established = .established ∧
     compensate.expected .undetermined .negated .established .established = .undetermined ∧
     compensate.expected .established .negated .established .negated = .negated := by decide
+
+/-! ## NormVerify 逐条逐款结构化对照投影（第 51–58、60 条） -/
+
+/-- 第 56 条统领句及三项法定条件枚举。 -/
+@[legal_model, legal_non_action] inductive InjunctionConditionClause where
+  | intro | concreteClaim | correctionNeeded | emergencyHarm
+  deriving DecidableEq
+
+@[legal_model] def art56FullConditions : LegalModel (List InjunctionConditionClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_005", "1999-12-25", .ordinary 56, "1"⟩,
+     "作出海事强制令，应当具备下列条件：\n（一）请求人有具体的海事请求；\n（二）需要纠正被请求人违反法律规定或者合同约定的行为；\n（三）情况紧急，不立即作出海事强制令将造成损害或者使损害扩大。"⟩
+    "第 56 条完整列举作出海事强制令应当具备的三项法定条件。"
+    "完整覆盖第 56 条统领句及全部三项，实体判断见 qualifies。"
+    [.intro, .concreteClaim, .correctionNeeded, .emergencyHarm]
+
+@[legal_model] def art56FullMapping : LegalModel.EnumerationMapping art56FullConditions :=
+  art56FullConditions.mapAtoms [
+    ("作出海事强制令，应当具备下列条件", .intro),
+    ("请求人有具体的海事请求", .concreteClaim),
+    ("需要纠正被请求人违反法律规定或者合同约定的行为", .correctionNeeded),
+    ("情况紧急，不立即作出海事强制令将造成损害或者使损害扩大", .emergencyHarm)
+  ]
+
+theorem art56FullMapping_decode_pinned :
+    art56FullMapping.decode "作出海事强制令，应当具备下列条件" = some [.intro] ∧
+    art56FullMapping.decode "请求人有具体的海事请求" = some [.concreteClaim] ∧
+    art56FullMapping.decode "需要纠正被请求人违反法律规定或者合同约定的行为" = some [.correctionNeeded] ∧
+    art56FullMapping.decode "情况紧急，不立即作出海事强制令将造成损害或者使损害扩大" = some [.emergencyHarm] := by
+  decide
+
+
+@[norm_projection] def art56FullProjection : LegalModel.EnumerationProjection art56FullConditions :=
+  art56FullMapping.statement .procedure "海事法院"
+    (decode := fun text =>
+      if text == "作出海事强制令，应当具备下列条件：（一）请求人有具体的海事请求；（二）需要纠正被请求人违反法律规定或者合同约定的行为；（三）情况紧急，不立即作出海事强制令将造成损害或者使损害扩大" then
+        some [.intro, .concreteClaim, .correctionNeeded, .emergencyHarm]
+      else
+        none)
+    (prerequisites := [
+      "请求人有具体的海事请求",
+      "需要纠正被请求人违反法律规定或者合同约定的行为",
+      "情况紧急，不立即作出海事强制令将造成损害或者使损害扩大"
+    ])
+    (joinPrintedLines := true)
+
+/-- 《海事诉讼特别程序法》海事强制令专题逐款对照条款标记。 -/
+@[legal_model, legal_non_action] inductive InjunctionNormClause where
+  | art51Def
+  | art52Venue
+  | art53NoAgreementBar
+  | art54Application
+  | art55Security
+  | art57Order
+  | art58p1Reconsideration
+  | art58p2Objection
+  | art60Compensation
+  deriving DecidableEq
+
+@[legal_model] def art51Clause : LegalModel (List InjunctionNormClause) :=
+  direction.withExpected [.art51Def]
+    (conclusion := "第 51 条：界定海事强制令为海事法院依申请责令作为或不作为的强制措施。")
+    (scopeNote := "对照第 51 条全文，实体判断见 direction。")
+
+@[legal_model] def art51Mapping : LegalModel.EnumerationMapping art51Clause :=
+  art51Clause.mapSingleExplicit
+    "海事强制令是指海事法院根据海事请求人的申请，为使其合法权益免受侵害，责令被请求人作为或者不作为的强制措施"
+    [.art51Def]
+
+@[norm_projection] def art51Projection : LegalModel.EnumerationProjection art51Clause :=
+  art51Mapping.statement .composition "海事法院"
+
+@[legal_model] def art52Clause : LegalModel (List InjunctionNormClause) :=
+  LegalModel.literal venue
+    "第 52 条：起诉前申请海事强制令应当向海事纠纷发生地海事法院提出。"
+    "对照第 52 条全文，实体判断见 preActionVenue。"
+    [.art52Venue]
+
+@[legal_model] def art52Mapping : LegalModel.EnumerationMapping art52Clause :=
+  art52Clause.mapSingleExplicit "当事人在起诉前申请海事强制令，应当向海事纠纷发生地海事法院提出" [.art52Venue]
+
+@[norm_projection] def art52Projection : LegalModel.EnumerationProjection art52Clause :=
+  art52Mapping.statement .procedure "当事人"
+    (decode := art52Mapping.decodeWrapped "当事人在")
+    (prerequisites := ["起诉前申请海事强制令"])
+    (proceduralTiming := some "起诉前")
+
+@[legal_model] def art53Clause : LegalModel (List InjunctionNormClause) :=
+  preActionVenue.withExpected [.art53NoAgreementBar]
+    (conclusion := "第 53 条：海事强制令不受诉讼管辖协议或仲裁协议约束。")
+    (scopeNote := "对照第 53 条全文，实体判断见 preActionVenue。")
+
+@[legal_model] def art53Mapping : LegalModel.EnumerationMapping art53Clause :=
+  art53Clause.mapSingleExplicit "海事强制令不受当事人之间关于该海事请求的诉讼管辖协议或者仲裁协议的约束" [.art53NoAgreementBar]
+
+@[norm_projection] def art53Projection : LegalModel.EnumerationProjection art53Clause :=
+  art53Mapping.statement .effect "海事强制令"
+    (decode := art53Mapping.decodeWrapped "海事强制令")
+
+@[legal_model] def art54Clause : LegalModel (List InjunctionNormClause) :=
+  application.withExpected [.art54Application]
+    (conclusion := "第 54 条：海事请求人申请海事强制令应提交载明理由并附证据的书面申请。")
+    (scopeNote := "对照第 54 条全文，实体判断见 application。")
+
+@[legal_model] def art54Mapping : LegalModel.EnumerationMapping art54Clause :=
+  art54Clause.mapSingleExplicit
+    "海事请求人申请海事强制令，应当向海事法院提交书面申请。申请书应当载明申请理由，并附有关证据"
+    [.art54Application]
+
+@[norm_projection] def art54Projection : LegalModel.EnumerationProjection art54Clause :=
+  art54Mapping.statement .duty "海事请求人"
+    (decode := art54Mapping.decodeWrapped "海事请求人")
+    (prerequisites := ["申请海事强制令"])
+
+@[legal_model] def art55Clause : LegalModel (List InjunctionNormClause) :=
+  securityFailure.withExpected [.art55Security]
+    (conclusion := "第 55 条：海事法院可责令提供担保，不提供的驳回申请。")
+    (scopeNote := "对照第 55 条全文，实体判断见 securityFailure。")
+
+@[legal_model] def art55Mapping : LegalModel.EnumerationMapping art55Clause :=
+  art55Clause.mapSingleExplicit
+    "海事法院受理海事强制令申请，可以责令海事请求人提供担保。海事请求人不提供的，驳回其申请"
+    [.art55Security]
+
+@[norm_projection] def art55Projection : LegalModel.EnumerationProjection art55Clause :=
+  art55Mapping.statement .authority "海事法院"
+    (decode := art55Mapping.decodeWrapped "海事法院")
+    (prerequisites := ["受理海事强制令申请"])
+
+@[legal_model] def art57Clause : LegalModel (List InjunctionNormClause) :=
+  reject.withExpected [.art57Order]
+    (conclusion := "第 57 条：接受申请后 48 小时内作出裁定，作出强制令立即执行，不符条件驳回申请。")
+    (scopeNote := "对照第 57 条全文，实体判断见 reject 与 rulingTime。")
+
+@[legal_model] def art57Mapping : LegalModel.EnumerationMapping art57Clause :=
+  art57Clause.mapSingleExplicit
+    "海事法院接受申请后，应当在四十八小时内作出裁定。裁定作出海事强制令的，应当立即执行；对不符合海事强制令条件的，裁定驳回其申请"
+    [.art57Order]
+
+@[norm_projection] def art57Projection : LegalModel.EnumerationProjection art57Clause :=
+  art57Mapping.statement .procedure "海事法院"
+    (decode := art57Mapping.decodeWrapped "海事法院")
+    (prerequisites := ["接受申请"])
+    (proceduralTiming := some "四十八小时内")
+
+@[legal_model] def art58p1Clause : LegalModel (List InjunctionNormClause) :=
+  review.withExpected [.art58p1Reconsideration]
+    (conclusion := "第 58 条第 1 款：五日内复议一次、五日内决定、复议期间不停止执行。")
+    (scopeNote := "对照第 58 条第 1 款全文，实体判断见 review 与 stayViolation。")
+
+@[legal_model] def art58p1Mapping : LegalModel.EnumerationMapping art58p1Clause :=
+  art58p1Clause.mapSingleExplicit
+    "当事人对裁定不服的，可以在收到裁定书之日起五日内申请复议一次。海事法院应当在收到复议申请之日起五日内作出复议决定。复议期间不停止裁定的执行"
+    [.art58p1Reconsideration]
+
+@[norm_projection] def art58p1Projection : LegalModel.EnumerationProjection art58p1Clause :=
+  art58p1Mapping.statement .right "当事人"
+    (decode := art58p1Mapping.decodeWrapped "当事人")
+    (prerequisites := ["对裁定不服"])
+    (proceduralTiming := some "收到裁定书之日起五日内")
+
+@[legal_model] def art58p2Clause : LegalModel (List InjunctionNormClause) :=
+  revoke.withExpected [.art58p2Objection]
+    (conclusion := "第 58 条第 2 款：利害关系人异议经审查理由成立的应当裁定撤销海事强制令。")
+    (scopeNote := "对照第 58 条第 2 款全文，实体判断见 revoke。")
+
+@[legal_model] def art58p2Mapping : LegalModel.EnumerationMapping art58p2Clause :=
+  art58p2Clause.mapSingleExplicit
+    "利害关系人对海事强制令提出异议，海事法院经审查，认为理由成立的，应当裁定撤销海事强制令"
+    [.art58p2Objection]
+
+@[norm_projection] def art58p2Projection : LegalModel.EnumerationProjection art58p2Clause :=
+  art58p2Mapping.statement .procedure "海事法院"
+    (prerequisites := ["利害关系人对海事强制令提出异议", "海事法院经审查认为理由成立"])
+
+@[legal_model] def art60Clause : LegalModel (List InjunctionNormClause) :=
+  compensate.withExpected [.art60Compensation]
+    (conclusion := "第 60 条：申请海事强制令错误的应当赔偿被请求人或利害关系人损失。")
+    (scopeNote := "对照第 60 条全文，实体判断见 compensate。")
+
+@[legal_model] def art60Mapping : LegalModel.EnumerationMapping art60Clause :=
+  art60Clause.mapSingleExplicit
+    "海事请求人申请海事强制令错误的，应当赔偿被请求人或者利害关系人因此所遭受的损失"
+    [.art60Compensation]
+
+@[norm_projection] def art60Projection : LegalModel.EnumerationProjection art60Clause :=
+  art60Mapping.statement .duty "海事请求人"
+    (decode := art60Mapping.decodeWrapped "海事请求人")
+    (prerequisites := ["申请海事强制令错误"])
 
 end CnLaw.Semantics.Maritime.Injunction

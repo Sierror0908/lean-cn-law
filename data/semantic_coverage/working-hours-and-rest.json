@@ -1,0 +1,332 @@
+[
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_spec_none"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_spec_both"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_spec_daily_only"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_spec_weekly_only"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_over_daily"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_within_daily"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_over_weekly"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_within_weekly"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_within_both"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_over_daily_both"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art36_over_weekly_both"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art37_duty_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art37_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art37_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art37_violation_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art37_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art37_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art37_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art37_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art38_none"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art38_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art38_spec_none"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art38_spec_some"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art38_rest_met"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art38_rest_short"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art39_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art39_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art39_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art39_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art39_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art40_duty_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art40_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art40_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art40_violation_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art40_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art40_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art40_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art40_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art42_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art42_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art42_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art42_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art42_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art43_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art43_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art43_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art43_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art43_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art45_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art45_negated_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art45_undetermined_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art45_boundaries"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "45",
+    "module": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.WorkingHoursAndRest.art45_unknown_boundaries"
+  }
+]

@@ -1,0 +1,926 @@
+[
+  {
+    "law_id": "cn_07_001",
+    "article": "1",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art1_purpose_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "2",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art2_definition_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art3_territorial_scope_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "3",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art3_art55_extraterritorial_alignment"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "4",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art4_guiding_framework_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "5",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art5_basic_policy_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "6",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art6_principles_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "7",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art7_universal_duty_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "8",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art8_government_responsibility_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "9",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art9_operator_duties_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "10",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art10_citizen_duty_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "11",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art11_scitech_ai_safety_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "12",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art12_publicity_education_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "13",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art13_commendation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "14",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art14_intl_cooperation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "15",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art15_national_ecology_day_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "16",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art16_county_above_coordination_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "17",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art17_supervision_regime_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art18_responsibility_list_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "19",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art19_chief_systems_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "20",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art20_local_coordination_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "21",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art21_cross_region_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "22",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art22_eco_security_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "23",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GeneralAndGovernance.art23_info_sharing_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "24",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art24_precision_supervision_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "25",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art25_supervision_capacity_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art26_policy_consideration_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "27",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art27_target_evaluation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "28",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art28_eco_inspection_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "29",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art29_inspection_rectification_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art30_congress_reporting_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "31",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art31_judicial_guarantee_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "32",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art32_damage_public_interest_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "33",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art33_inter_organ_coord_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "34",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art34_departure_audit_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "35",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art35_integrated_restoration_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art36_functional_zones_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "37",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art37_resource_total_mgmt_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "38",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art38_resource_property_rights_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "39",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsA.art39_eco_product_value_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "40",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art40_resource_development_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "41",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art41_water_constraint_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "42",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art42_biodiversity_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art43_protected_areas_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art44_barriers_basins_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art45_key_sea_governance_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "46",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art46_agriculture_rural_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "47",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art47_urban_rural_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "48",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art48_ecology_health_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art49_phaseout_enforcement_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art49_transfer_ban_dual_disagreement_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art49_transfer_ban_dual_eval_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "49",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art49_transfer_ban_nontautological_witnesses"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "50",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art50_joint_cross_enforcement_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "51",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art51_onsite_inspection_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "52",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art52_seizure_detention_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art53_dispatched_authority_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "54",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art54_credit_supervision_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.SupervisionSystemsB.art55_extraterritorial_measures_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "56",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art56_national_plan_system_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "57",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art57_dev_plan_inclusion_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art58_spatial_use_permit_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "59",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art59_spatial_planning_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art60_ecological_redline_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "61",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art61_eco_protection_plan_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "62",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art62_attainment_plan_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "63",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art63_departmental_planning_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "64",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art64_regional_planning_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "65",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art65_plan_consultation_eval_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "66",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art66_filing_before_publication_order_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "66",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art66_zoning_control_plan_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "67",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.PlanningAndZoning.art67_access_list_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "68",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art68_standard_system_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "69",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art69_local_quality_standard_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "69",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art69_strictness_boundary_witnesses"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "70",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art70_sectoral_standards_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art71_standard_principles_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art72_standard_procedure_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "73",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art73_standard_free_publication_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "74",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art74_standard_lifecycle_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "75",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art75_eco_criteria_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "76",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art76_monitoring_system_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "77",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art77_sites_equipment_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art78_data_quality_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "79",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art79_monitoring_agency_qual_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "80",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art80_anti_tampering_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.StandardsAndMonitoring.art81_survey_carrying_capacity_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "82",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art82_eia_definition_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "83",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art83_mandatory_eia_gate_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "84",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art84_eia_principles_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "84",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art84_para1_independent_of_para2"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "85",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art85_eia_infrastructure_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "86",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art86_comprehensive_plan_eia_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "87",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art87_guiding_plan_track_exclusivity"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "87",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art87_special_plan_track_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "88",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art88_scope_county_rule_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "89",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art89_report_contents_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "90",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art90_public_consultation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "91",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art91_report_attachment_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "92",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art92_review_panel_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "93",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art93_basis_independent_of_adoption"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "93",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art93_non_adoption_dual_disagreement_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "93",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art93_non_adoption_nontautological_witnesses"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "93",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art93_review_adoption_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "94",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentGeneralAndPlan.art94_tracking_evaluation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "95",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art95_art101_consultation_tier_asymmetry"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "95",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art95_classified_eia_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "96",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art96_report_book_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "97",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art97_anti_duplication_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "98",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art98_preparation_modes_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "99",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art99_technical_unit_qual_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "100",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art100_liability_anti_designation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "101",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art101_project_consultation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "103",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art103_dept_disclosure_order_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "104",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art104_approval_jurisdiction_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "105",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art105_mandatory_disapproval_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "108",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art108_impl_measures_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "109",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art109_post_evaluation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.ImpactAssessmentProjects.art110_post_commission_tracking_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "111",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art111_compensation_eligibility_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art112_stable_funding_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "113",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art113_vertical_compensation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "114",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art114_horizontal_compensation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art115_market_compensation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "116",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art116_comp_tech_support_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "117",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art117_emergency_lifecycle_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "118",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art118_emergency_grading_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "119",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art119_emergency_resp_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "120",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art120_inter_dept_linkage_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "121",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art121_operator_emergency_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "122",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art122_secondary_eco_harm_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "123",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art123_emergency_plans_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "124",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art124_monitoring_warning_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "125",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art125_cross_region_notice_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "126",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.CompensationAndEmergency.art126_post_assessment_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "127",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art127_guarantee_policies_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "128",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art128_fiscal_budget_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "129",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art129_tax_incentives_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "130",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art130_differentiated_pricing_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "131",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art131_green_procurement_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "132",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art132_green_finance_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "133",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art133_eco_industry_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "134",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art134_factor_market_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "135",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art135_advanced_tech_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "136",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art136_transition_support_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "137",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art137_public_rights_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "138",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art138_official_disclosure_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "139",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art139_disclosure_consistency_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "140",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art140_enterprise_disclosure_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "141",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art141_public_participation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "142",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art142_green_consumption_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "143",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art143_rulemaking_participation_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "144",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art144_public_supervision_full_spec"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "145",
+    "module": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation",
+    "theorem": "CnLaw.Semantics.Ecology.EcologyCodeBook1.GuaranteesAndPublicParticipation.art145_reporting_rights_full_spec"
+  }
+]

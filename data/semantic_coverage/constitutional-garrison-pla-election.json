@@ -1,0 +1,590 @@
+[
+  {
+    "law_id": "cn_02_037",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty.art1_basis_aligned_iff"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty.art2_secession_prohibited_invariant_to_name_and_method"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty.art2_secession_prohibited_iff"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty.art3_foreign_interference_barred_iff"
+  },
+  {
+    "law_id": "cn_02_037",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty",
+    "theorem": "CnLaw.Semantics.Constitutional.AntiSecession.PrinciplesAndSovereignty.art2_art4_taiwan_compatriots_equal_duty"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art1_purpose_satisfied_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art2_all_three_branches_covered"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art3_command_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art4_regular_expense_central_only"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art5_defense_duties_complete"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art6_war_branch_sufficient_with_cpg_order"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art6_requires_cpg_national_law_decision"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art8_stop_obstruction_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art9_local_affair_without_art14_prohibited"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art10_involving_garrison_requires_consultation"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art11_prior_notice_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art12_entry_permitted_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art12_zone_requires_both_delineation_and_announcement"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art13_public_use_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art4_vs_art13_cost_bearer_contrast"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art14_dispatch_authorized_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art14_full_operation_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art15_liaison_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art16_all_duties_fulfilled_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art17_membership_prohibited_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art18_personnel_broader_than_unit_for_nonprofit_incompatible"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art19_dual_track_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art28_judicial_assistance_iff"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art29_only_npcsc_has_interpretation_power"
+  },
+  {
+    "law_id": "cn_02_030",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongGarrison.DutiesAndRelations.art30_effective_date_boundaries"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art1_purpose_satisfied_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art2_structure_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art3_non_interference_and_request_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art4_dual_law_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art5_regular_expense_central_only"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art6_defense_duties_complete"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art7_requires_cpg_order_and_trigger"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art8_exemption_boundaries"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art9_stop_obstruction_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art10_admin_regulation_involving_garrison_requires_consultation"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art11_prior_notice_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art12_guard_may_stop_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art13_public_use_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art5_vs_art13_cost_bearer_contrast"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art14_disproportionate_power_rejected"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art14_full_operation_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art15_liaison_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art16_all_duties_fulfilled_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art17_membership_prohibited_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art18_personnel_broader_than_unit"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art19_dual_track_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art28_judicial_assistance_iff"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art29_only_npcsc_has_interpretation_power"
+  },
+  {
+    "law_id": "cn_02_034",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoGarrison.DutiesAndRelations.art30_effective_date_boundaries"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art1_basis_aligned_iff"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art2_township_excluded"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art3_pla_and_regiment_committees_exact"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art4_grassroots_servicemens_committee_exact"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art5_dependent_requires_all_three_conditions"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art6_both_categories_permitted"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art7_age_boundary_17_vs_18"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art7_mental_illness_without_committee_confirmation_does_not_exclude"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art8_approval_and_termination_distinct"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art9_members_forced_positive_range"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art10_duties_complete"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art11_office_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art12_npc_quota_decided_by_npcsc"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art13_npc_quota_allocation_and_cmc_direct_agency"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art14_local_consultation_iff"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art15_district_seats_exact_bounds"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art16_indirect_levels_exact"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.OrgAndFranchise.art17_brigade_always_assembly_and_servicemens_committee_cannot_convene_congress"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art18_joint_nomination_boundary_9_vs_10"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art18_untruthful_profile_triggers_notification"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art20_deadline_candidates_disagree_at_exact_boundary"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art20_deadline_candidates_exact_disagreement_iff"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art20_indirect_one_seat_never_direct_ballot"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art20_deliberation_days_boundary"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art21_non_deputy_eligible"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art22_must_stop_on_election_day"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art23_mobile_box_requires_statutory_condition"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art24_proxy_writing_requires_inability_and_trust"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art25_proxy_cap_3_vs_4"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art26_all_four_choices_lawful"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art27_close_relative_disqualified"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art28_exact_validity_boundaries"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art29_direct_vs_indirect_divergence_and_tie_deadlock"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art30_runoff_one_seat_and_threshold_asymmetry"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art31_result_valid_and_announced_iff"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection.art32_recall_standing_iff"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection.art33_petitioner_threshold_9_vs_10"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection.art34_indirect_recall_requires_session"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection.art35_secret_ballot_required"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection.art29_vs_art36_county_election_vs_recall_asymmetry"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection.art37_emergency_bypass_excludes_county_level"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection.art38_equal_candidate_and_local_transfer_rules"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection.art39_funding_source_iff"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection",
+    "theorem": "CnLaw.Semantics.Constitutional.PlaElection.SupervisionRecallAndByElection.art40_pap_covered_for_county_and_above"
+  }
+]

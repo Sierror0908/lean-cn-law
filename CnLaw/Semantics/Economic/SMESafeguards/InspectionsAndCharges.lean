@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 
 /-!
@@ -16,7 +17,7 @@ open CnLaw CnLaw.Organization
 open CnLaw.Semantics.Constitution.LocalOrgans (localGovernmentType)
 
 @[legal_model] def governments : LegalModel (List OrgType) :=
-  ⟨{ source := .inEdition ⟨"cn_05_033", "2018-01-01"⟩ 52 "1"
+  ⟨{ source := .inEdition ⟨"cn_05_033", "2017-09-01"⟩ 52 "1"
         "地方各级人民政府应当依法实施行政许可，依法开展管理工作，不得实施没有法律、法规依据的检查，不得强制或者变相强制中小企业参加考核、评比、表彰、培训等活动。"
      methods := [.literal]
      conclusion := "地方各级均在内，不把后文查处部门的县级起点移到行为主体上。"
@@ -279,5 +280,221 @@ example : [localViolations.reading.source, refusal.reading.source, feeBreach.rea
 
 example : governmentRefs.referent localGovernmentType =
     some (.organizationType localGovernmentType) := by rfl
+
+/-! ## 逐条机器核验投影（第52、54、55、56、60条） -/
+
+@[legal_model, legal_non_action] inductive SafeguardNormClause where
+  | art52p1LicenseAndAdmin
+  | art52p1NoUnlawfulInspectionOrCoercion
+  | art54p1NoIllegalExaction
+  | art54p1RightToRefuseAndReport
+  | art55p1CatalogueSystem
+  | art55p2NoExtraCatalogueOrRateHike
+  | art55p2NoForcedSponsorshipOrServices
+  | art55p2NoTradeAssocAbuse
+  | art56p1LawfulInspectionAndRandomCheck
+  | art56p1SameDeptMerge
+  | art56p1CrossDeptJointCheck
+  | art60p1InvestigateAndDiscipline
+  deriving DecidableEq, Repr
+
+@[legal_model] def art52p1DutyModel : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 52 "1"
+    "地方各级人民政府应当依法实施行政许可，依法开展管理工作").literalModel
+    "地方各级人民政府应当依法实施行政许可并依法开展管理工作。"
+    "仅核对第52条第1款前段依法许可与管理义务。"
+    [.art52p1LicenseAndAdmin]
+
+@[legal_model] def art52p1DutyMapping : LegalModel.EnumerationMapping art52p1DutyModel :=
+  art52p1DutyModel.mapSingleExplicit "地方各级人民政府应当依法实施行政许可，依法开展管理工作" [.art52p1LicenseAndAdmin]
+
+@[norm_projection] def art52p1DutyProjection : LegalModel.EnumerationProjection art52p1DutyModel :=
+  art52p1DutyMapping.statement .duty "地方各级人民政府"
+    (decode := art52p1DutyMapping.decodeExact
+      "依法实施行政许可，依法开展管理工作"
+      "地方各级人民政府应当依法实施行政许可，依法开展管理工作")
+
+@[legal_model] def art52p1BanModel : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 52 "1"
+    "不得实施没有法律、法规依据的检查，不得强制或者变相强制中小企业参加考核、评比、表彰、培训等活动。").literalModel
+    "地方各级人民政府不得实施无依据检查，不得强制或变相强制中小企业参加考核、评比、表彰、培训等活动。"
+    "仅核对第52条第1款后段禁止性规范。"
+    [.art52p1NoUnlawfulInspectionOrCoercion]
+
+@[legal_model] def art52p1BanMapping : LegalModel.EnumerationMapping art52p1BanModel :=
+  art52p1BanModel.mapSingleExplicit "不得实施没有法律、法规依据的检查，不得强制或者变相强制中小企业参加考核、评比、表彰、培训等活动"
+  [.art52p1NoUnlawfulInspectionOrCoercion]
+
+@[norm_projection] def art52p1BanProjection : LegalModel.EnumerationProjection art52p1BanModel :=
+  art52p1BanMapping.statement .prohibition "地方各级人民政府"
+    (decode := art52p1BanMapping.decodeExact
+      "实施没有法律、法规依据的检查，强制或者变相强制中小企业参加考核、评比、表彰、培训等活动"
+      "不得实施没有法律、法规依据的检查，不得强制或者变相强制中小企业参加考核、评比、表彰、培训等活动")
+
+@[legal_model] def art54p1BanModel : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 54 "1"
+    "任何单位不得违反法律、法规向中小企业收取费用，不得实施没有法律、法规依据的罚款，不得向中小企业摊派财物。").literalModel
+    "任何单位不得违法向中小企业收费、实施无依据罚款或摊派财物。"
+    "仅核对第54条第1款前句禁止规范。"
+    [.art54p1NoIllegalExaction]
+
+@[legal_model] def art54p1BanMapping : LegalModel.EnumerationMapping art54p1BanModel :=
+  art54p1BanModel.mapSingleExplicit "任何单位不得违反法律、法规向中小企业收取费用，不得实施没有法律、法规依据的罚款，不得向中小企业摊派财物" [.art54p1NoIllegalExaction]
+
+@[norm_projection] def art54p1BanProjection : LegalModel.EnumerationProjection art54p1BanModel :=
+  art54p1BanMapping.statement .prohibition "任何单位"
+    (decode := art54p1BanMapping.decodeExact
+      "违反法律、法规向中小企业收取费用，实施没有法律、法规依据的罚款，向中小企业摊派财物"
+      "任何单位不得违反法律、法规向中小企业收取费用，不得实施没有法律、法规依据的罚款，不得向中小企业摊派财物")
+
+@[legal_model] def art54p1RightModel : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 54 "1"
+    "中小企业对违反上述规定的行为有权拒绝和举报、控告。").literalModel
+    "中小企业对违反前句禁止规定的行为有权拒绝、举报与控告。"
+    "仅核对第54条第1款后句权利规范。"
+    [.art54p1RightToRefuseAndReport]
+
+@[legal_model] def art54p1RightMapping : LegalModel.EnumerationMapping art54p1RightModel :=
+  art54p1RightModel.mapSingleExplicit "中小企业对违反上述规定的行为有权拒绝和举报、控告" [.art54p1RightToRefuseAndReport]
+
+@[norm_projection] def art54p1RightProjection : LegalModel.EnumerationProjection art54p1RightModel :=
+  art54p1RightMapping.statement .right "中小企业"
+    (decode := art54p1RightMapping.decodeExact
+      "对违反上述规定的行为拒绝和举报、控告"
+      "中小企业对违反上述规定的行为有权拒绝和举报、控告")
+
+@[legal_model] def art55p1Model : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 55 "1"
+    "国家建立和实施涉企行政事业性收费目录清单制度，收费目录清单及其实施情况向社会公开，接受社会监督。").literalModel
+    "国家建立并公开实施涉企行政事业性收费目录清单制度并接受社会监督。"
+    "仅核对第55条第1款。"
+    [.art55p1CatalogueSystem]
+
+@[legal_model] def art55p1Mapping : LegalModel.EnumerationMapping art55p1Model :=
+  art55p1Model.mapSingleExplicit "国家建立和实施涉企行政事业性收费目录清单制度，收费目录清单及其实施情况向社会公开，接受社会监督" [.art55p1CatalogueSystem]
+
+@[norm_projection] def art55p1Projection : LegalModel.EnumerationProjection art55p1Model :=
+  art55p1Mapping.statement .duty "国家"
+    (decode := art55p1Mapping.decodeExact
+      "建立和实施涉企行政事业性收费目录清单制度，收费目录清单及其实施情况向社会公开，接受社会监督"
+      "国家建立和实施涉企行政事业性收费目录清单制度，收费目录清单及其实施情况向社会公开，接受社会监督")
+
+@[legal_model] def art55p2Clause1Model : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 55 "2"
+    "任何单位不得对中小企业执行目录清单之外的行政事业性收费，不得对中小企业擅自提高收费标准、扩大收费范围").literalModel
+    "任何单位不得对中小企业执行目录外行政事业性收费或擅自提标、扩围。"
+    "仅核对第55条第2款第一分句。"
+    [.art55p2NoExtraCatalogueOrRateHike]
+
+@[legal_model] def art55p2Clause1Mapping : LegalModel.EnumerationMapping art55p2Clause1Model :=
+  art55p2Clause1Model.mapSingleExplicit "任何单位不得对中小企业执行目录清单之外的行政事业性收费，不得对中小企业擅自提高收费标准、扩大收费范围"
+  [.art55p2NoExtraCatalogueOrRateHike]
+
+@[norm_projection] def art55p2Clause1Projection : LegalModel.EnumerationProjection art55p2Clause1Model :=
+  art55p2Clause1Mapping.statement .prohibition "任何单位"
+    (decode := art55p2Clause1Mapping.decodeExact
+      "对中小企业执行目录清单之外的行政事业性收费，对中小企业擅自提高收费标准、扩大收费范围"
+      "任何单位不得对中小企业执行目录清单之外的行政事业性收费，不得对中小企业擅自提高收费标准、扩大收费范围")
+
+@[legal_model] def art55p2Clause2Model : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 55 "2"
+    "严禁以各种方式强制中小企业赞助捐赠、订购报刊、加入社团、接受指定服务").literalModel
+    "严禁任何单位以各种方式强制中小企业赞助捐赠、订购报刊、加入社团或接受指定服务。"
+    "仅核对第55条第2款第二分句。"
+    [.art55p2NoForcedSponsorshipOrServices]
+
+@[legal_model] def art55p2Clause2Mapping : LegalModel.EnumerationMapping art55p2Clause2Model :=
+  art55p2Clause2Model.mapSingleExplicit "严禁以各种方式强制中小企业赞助捐赠、订购报刊、加入社团、接受指定服务" [.art55p2NoForcedSponsorshipOrServices]
+
+@[norm_projection] def art55p2Clause2Projection : LegalModel.EnumerationProjection art55p2Clause2Model :=
+  art55p2Clause2Mapping.statement .prohibition "任何单位"
+    (decode := art55p2Clause2Mapping.decodeExact
+      "以各种方式强制中小企业赞助捐赠、订购报刊、加入社团、接受指定服务"
+      "严禁以各种方式强制中小企业赞助捐赠、订购报刊、加入社团、接受指定服务")
+
+@[legal_model] def art55p2Clause3Model : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 55 "2"
+    "严禁行业组织依靠代行政府职能或者利用行政资源擅自设立收费项目、提高收费标准。").literalModel
+    "严禁行业组织依靠代行政府职能或利用行政资源擅自设立收费项目、提高收费标准。"
+    "仅核对第55条第2款第三分句。"
+    [.art55p2NoTradeAssocAbuse]
+
+@[legal_model] def art55p2Clause3Mapping : LegalModel.EnumerationMapping art55p2Clause3Model :=
+  art55p2Clause3Model.mapSingleExplicit "严禁行业组织依靠代行政府职能或者利用行政资源擅自设立收费项目、提高收费标准" [.art55p2NoTradeAssocAbuse]
+
+@[norm_projection] def art55p2Clause3Projection : LegalModel.EnumerationProjection art55p2Clause3Model :=
+  art55p2Clause3Mapping.statement .prohibition "行业组织"
+    (decode := art55p2Clause3Mapping.decodeExact
+      "依靠代行政府职能或者利用行政资源擅自设立收费项目、提高收费标准"
+      "严禁行业组织依靠代行政府职能或者利用行政资源擅自设立收费项目、提高收费标准")
+
+@[legal_model] def art56p1Clause1Model : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 56 "1"
+    "县级以上地方各级人民政府有关部门对中小企业实施监督检查应当依法进行，建立随机抽查机制。").literalModel
+    "县级以上地方政府有关部门对中小企业实施监督检查应当依法进行并建立随机抽查机制。"
+    "仅核对第56条第1款第一句。"
+    [.art56p1LawfulInspectionAndRandomCheck]
+
+@[legal_model] def art56p1Clause1Mapping : LegalModel.EnumerationMapping art56p1Clause1Model :=
+  art56p1Clause1Model.mapSingleExplicit "县级以上地方各级人民政府有关部门对中小企业实施监督检查应当依法进行，建立随机抽查机制"
+  [.art56p1LawfulInspectionAndRandomCheck]
+
+@[norm_projection] def art56p1Clause1Projection : LegalModel.EnumerationProjection art56p1Clause1Model :=
+  art56p1Clause1Mapping.statement .duty "县级以上地方各级人民政府有关部门"
+    (decode := art56p1Clause1Mapping.decodeExact
+      "依法进行监督检查，建立随机抽查机制"
+      "县级以上地方各级人民政府有关部门对中小企业实施监督检查应当依法进行，建立随机抽查机制")
+
+@[legal_model] def art56p1Clause2Model : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 56 "1"
+    "同一部门对中小企业实施的多项监督检查能够合并进行的，应当合并进行").literalModel
+    "同一部门对中小企业实施的多项监督检查能够合并进行的应当合并进行。"
+    "仅核对第56条第1款第二句前分句。"
+    [.art56p1SameDeptMerge]
+
+@[legal_model] def art56p1Clause2Mapping : LegalModel.EnumerationMapping art56p1Clause2Model :=
+  art56p1Clause2Model.mapSingleExplicit "同一部门对中小企业实施的多项监督检查能够合并进行的，应当合并进行" [.art56p1SameDeptMerge]
+
+@[norm_projection] def art56p1Clause2Projection : LegalModel.EnumerationProjection art56p1Clause2Model :=
+  art56p1Clause2Mapping.statement .procedure "同一部门"
+    (decode := art56p1Clause2Mapping.decodeExact
+      "对中小企业实施的多项监督检查能够合并进行的，应当合并进行"
+      "同一部门对中小企业实施的多项监督检查能够合并进行的，应当合并进行")
+    (prerequisites := ["多项监督检查能够合并进行"])
+
+@[legal_model] def art56p1Clause3Model : LegalModel (List SafeguardNormClause) :=
+  (governments.reading.source.atPosition 56 "1"
+    "不同部门对中小企业实施的多项监督检查能够合并完成的，由本级人民政府组织有关部门实施合并或者联合检查。").literalModel
+    "不同部门对中小企业实施的多项监督检查能够合并完成的，由本级人民政府组织实施合并或联合检查。"
+    "仅核对第56条第1款第二句后分句。"
+    [.art56p1CrossDeptJointCheck]
+
+@[legal_model] def art56p1Clause3Mapping : LegalModel.EnumerationMapping art56p1Clause3Model :=
+  art56p1Clause3Model.mapSingleExplicit "不同部门对中小企业实施的多项监督检查能够合并完成的，由本级人民政府组织有关部门实施合并或者联合检查"
+  [.art56p1CrossDeptJointCheck]
+
+@[norm_projection] def art56p1Clause3Projection : LegalModel.EnumerationProjection art56p1Clause3Model :=
+  art56p1Clause3Mapping.statement .procedure "不同部门"
+    (decode := art56p1Clause3Mapping.decodeExact
+      "对中小企业实施的多项监督检查能够合并完成的，由本级人民政府组织有关部门实施合并或者联合检查"
+      "不同部门对中小企业实施的多项监督检查能够合并完成的，由本级人民政府组织有关部门实施合并或者联合检查")
+    (prerequisites := ["多项监督检查能够合并完成"])
+
+@[legal_model] def art60p1Model : LegalModel (List SafeguardNormClause) :=
+  enforcement.reading.source.literalModel
+    "县级以上地方政府有关部门在职责范围内对强制参加活动、违法收费罚款摊派等侵权行为查处并依法处分直接责任人员。"
+    "仅核对第60条第1款。"
+    [.art60p1InvestigateAndDiscipline]
+
+@[legal_model] def art60p1Mapping : LegalModel.EnumerationMapping art60p1Model :=
+  art60p1Model.mapSingleExplicit "县级以上地方各级人民政府有关部门在各自职责范围内，对强制或者变相强制中小企业参加考核、评比、表彰、培训等活动的行为，违法向中小企业收费、罚款、摊派财物的行为，以及其他侵犯中小企业合法权益的行为进行查处，并对直接负责的主管人员和其他直接责任人员依法给予处分"
+  [.art60p1InvestigateAndDiscipline]
+
+@[norm_projection] def art60p1Projection : LegalModel.EnumerationProjection art60p1Model :=
+  art60p1Mapping.statement .penalty "县级以上地方各级人民政府有关部门"
+    (decode := art60p1Mapping.decodeExact
+      "对强制或者变相强制中小企业参加考核、评比、表彰、培训等活动的行为，违法向中小企业收费、罚款、摊派财物的行为，以及其他侵犯中小企业合法权益的行为进行查处，并对直接负责的主管人员和其他直接责任人员依法给予处分"
+      "县级以上地方各级人民政府有关部门在各自职责范围内，对强制或者变相强制中小企业参加考核、评比、表彰、培训等活动的行为，违法向中小企业收费、罚款、摊派财物的行为，以及其他侵犯中小企业合法权益的行为进行查处，并对直接负责的主管人员和其他直接责任人员依法给予处分")
+    (prerequisites := ["存在强制或者变相强制参加活动、违法收费罚款摊派、其他侵犯合法权益的行为"])
 
 end CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges

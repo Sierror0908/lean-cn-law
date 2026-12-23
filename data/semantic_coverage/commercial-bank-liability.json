@@ -1,0 +1,170 @@
+[
+  {
+    "law_id": "cn_03_008",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_fraud_conduct"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_liability_core_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_fraud_prosecution"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_fraud_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_fraud_admin"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_fraud_joint"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_fraud_no_range"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_fraud_fine"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_fraud_pending"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_sanction_range"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_benefit_basis"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_benefit_routes"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_benefit_criminal_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_benefit_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_benefit_damage"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_benefit_loss_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_funds_discipline"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_funds_conflict"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_funds_criminal_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_funds_discipline_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_neglect_discipline"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_neglect_criminal_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_neglect_discipline_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_favor_damage"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_favor_loss_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_secret_discipline"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_secret_criminal_status"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.CommercialBank.Liability",
+    "theorem": "CnLaw.Semantics.CommercialBank.Liability.bank_secret_discipline_status"
+  }
+]

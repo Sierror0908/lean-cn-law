@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1173",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions.art1173_mitigation_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1174",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions.art1174_victim_intent_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1175",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions.art1175_third_party_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1178",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions.art1178_exemption_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1178",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.MitigationAndExemptions.art1178_mitigation_iff"
+  }
+]

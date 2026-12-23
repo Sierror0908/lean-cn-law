@@ -1,5 +1,7 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
+import CnLaw.Semantics.Economic.Tourism.ScenicEntry
 
 /-!
 # 《中华人民共和国旅游法》旅游者行为与旅行社解除
@@ -11,21 +13,21 @@ https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e
 namespace CnLaw.Semantics.Tourism.AgencyTermination
 open CnLaw CnLaw.Organization
 
-@[legal_source] def conductText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_045", "2018-10-26", 14, "1"⟩
-  quotation := "旅游者在旅游活动中或者在解决纠纷时，不得损害当地居民的合法权益，不得干扰他人的旅游活动，不得损害旅游经营者和旅游从业人员的合法权益。"
+@[legal_source] def conductText : LawSource.SourceText :=
+  ScenicEntry.family.source .v2018 14 "1"
+    "旅游者在旅游活动中或者在解决纠纷时，不得损害当地居民的合法权益，不得干扰他人的旅游活动，不得损害旅游经营者和旅游从业人员的合法权益。"
 
-@[legal_source] def groundsText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_045", "2018-10-26", 66, "1"⟩
-  quotation := "旅游者有下列情形之一的，旅行社可以解除合同：\n（一）患有传染病等疾病，可能危害其他旅游者健康和安全的；\n（二）携带危害公共安全的物品且不同意交有关部门处理的；\n（三）从事违法或者违反社会公德的活动的；\n（四）从事严重影响其他旅游者权益的活动，且不听劝阻、不能制止的；\n（五）法律规定的其他情形。"
+@[legal_source] def groundsText : LawSource.SourceText :=
+  ScenicEntry.family.source .v2018 66 "1"
+    "旅游者有下列情形之一的，旅行社可以解除合同：\n（一）患有传染病等疾病，可能危害其他旅游者健康和安全的；\n（二）携带危害公共安全的物品且不同意交有关部门处理的；\n（三）从事违法或者违反社会公德的活动的；\n（四）从事严重影响其他旅游者权益的活动，且不听劝阻、不能制止的；\n（五）法律规定的其他情形。"
 
-@[legal_source] def settlementText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_045", "2018-10-26", 66, "2"⟩
-  quotation := "因前款规定情形解除合同的，组团社应当在扣除必要的费用后，将余款退还旅游者；给旅行社造成损失的，旅游者应当依法承担赔偿责任。"
+@[legal_source] def settlementText : LawSource.SourceText :=
+  ScenicEntry.family.source .v2018 66 "2"
+    "因前款规定情形解除合同的，组团社应当在扣除必要的费用后，将余款退还旅游者；给旅行社造成损失的，旅游者应当依法承担赔偿责任。"
 
-@[legal_source] def harmText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_045", "2018-10-26", 72, "1"⟩
-  quotation := "旅游者在旅游活动中或者在解决纠纷时，损害旅行社、履行辅助人、旅游从业人员或者其他旅游者的合法权益的，依法承担赔偿责任。"
+@[legal_source] def harmText : LawSource.SourceText :=
+  ScenicEntry.family.source .v2018 72 "1"
+    "旅游者在旅游活动中或者在解决纠纷时，损害旅行社、履行辅助人、旅游从业人员或者其他旅游者的合法权益的，依法承担赔偿责任。"
 
 /-- 第14条中干扰他人旅游活动的分支。 -/
 @[legal_model] def interference : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
@@ -206,5 +208,117 @@ example :
       (.established, some 1, .established) ∧
     settlement.expected g .established (some 10000) (some 10001) .negated =
       (.established, some 0, .negated) := by decide
+
+/-! ## NormVerify 逐条逐款结构化对照投影（第 14、66、72 条） -/
+
+/-- 第 66 条第 1 款五项旅行社解除合同法定事由枚举。 -/
+@[legal_model, legal_non_action] inductive TerminationGroundItem where
+  | infectiousDisease | dangerousItem | unlawfulOrImmoral | severeImpactUnstopped | otherStatutory
+  deriving DecidableEq
+
+@[legal_model] def art66p1Grounds : LegalModel (List TerminationGroundItem) :=
+  LegalModel.literal groundsText
+    "第 66 条第 1 款完整列举旅行社可以解除包价旅游合同的五项法定事由。"
+    "完整覆盖第 66 条第 1 款统领句及全部五项，实体判断见 mayEnd。"
+    [.infectiousDisease, .dangerousItem, .unlawfulOrImmoral, .severeImpactUnstopped, .otherStatutory]
+
+@[legal_model] def art66p1GroundsMapping : LegalModel.EnumerationMapping art66p1Grounds :=
+  art66p1Grounds.mapAtoms [
+    ("患有传染病等疾病，可能危害其他旅游者健康和安全的", .infectiousDisease),
+    ("携带危害公共安全的物品且不同意交有关部门处理的", .dangerousItem),
+    ("从事违法或者违反社会公德的活动的", .unlawfulOrImmoral),
+    ("从事严重影响其他旅游者权益的活动，且不听劝阻、不能制止的", .severeImpactUnstopped),
+    ("法律规定的其他情形", .otherStatutory)
+  ]
+
+/-- 《旅游法》旅游者行为与旅行社解除专题逐款对照条款标记。 -/
+@[legal_model, legal_non_action] inductive AgencyTerminationNormClause where
+  | art14ConductBan
+  | art66p1Intro
+  | art66p2Refund
+  | art66p2Compensation
+  | art72HarmLiability
+  deriving DecidableEq
+
+@[legal_model] def art14Clause : LegalModel (List AgencyTerminationNormClause) :=
+  interference.withExpected [.art14ConductBan]
+    (conclusion := "第 14 条：旅游者在旅游活动中或解决纠纷时不得损害当地居民、经营者、从业人员权益或干扰他人。")
+    (scopeNote := "对照第 14 条全文，干扰他人分支见 interference。")
+
+@[legal_model] def art14Mapping : LegalModel.EnumerationMapping art14Clause :=
+  art14Clause.mapSingleExplicit
+    "旅游者在旅游活动中或者在解决纠纷时，不得损害当地居民的合法权益，不得干扰他人的旅游活动，不得损害旅游经营者和旅游从业人员的合法权益"
+    [.art14ConductBan]
+
+@[norm_projection] def art14Projection : LegalModel.EnumerationProjection art14Clause :=
+  art14Mapping.statement .prohibition "旅游者"
+    (decode := art14Mapping.decodeWrapped "旅游者在旅游活动中或者在解决纠纷时，")
+    (prerequisites := ["在旅游活动中或者在解决纠纷时"])
+
+@[legal_model] def art66p1IntroClause : LegalModel (List AgencyTerminationNormClause) :=
+  LegalModel.literal
+    (ScenicEntry.family.source .v2018 66 "1" "旅游者有下列情形之一的，旅行社可以解除合同：")
+    "第 66 条第 1 款统领句：旅游者具有所列五项情形之一的，旅行社可以解除合同。"
+    "对照第 66 条第 1 款统领句，五项明细见 art66p1GroundsMapping。"
+    [.art66p1Intro]
+
+@[legal_model] def art66p1IntroMapping : LegalModel.EnumerationMapping art66p1IntroClause :=
+  art66p1IntroClause.mapSingleExplicit "旅游者有下列情形之一的，旅行社可以解除合同" [.art66p1Intro]
+
+@[norm_projection] def art66p1IntroProjection : LegalModel.EnumerationProjection art66p1IntroClause :=
+  art66p1IntroMapping.statement .permission "旅行社"
+    (decode := art66p1IntroMapping.decodeWrapped "旅游者有下列情形之一的，旅行社可以")
+    (prerequisites := [
+      "旅游者有下列情形之一：（一）患有传染病等疾病，可能危害其他旅游者健康和安全的；（二）携带危害公共安全的物品且不同意交有关部门处理的；（三）从事违法或者违反社会公德的活动的；（四）从事严重影响其他旅游者权益的活动，且不听劝阻、不能制止的；（五）法律规定的其他情形"
+    ])
+
+@[legal_model] def art66p2RefundClause : LegalModel (List AgencyTerminationNormClause) :=
+  LegalModel.literal
+    (ScenicEntry.family.source .v2018 66 "2"
+      "因前款规定情形解除合同的，组团社应当在扣除必要的费用后，将余款退还旅游者")
+    "第 66 条第 2 款前分句：因前款情形解除合同的，组团社应当扣除必要费用后退还余款。"
+    "对照第 66 条第 2 款前分句，实体判断见 settlement。"
+    [.art66p2Refund]
+
+@[legal_model] def art66p2RefundMapping : LegalModel.EnumerationMapping art66p2RefundClause :=
+  art66p2RefundClause.mapSingleExplicit "因前款规定情形解除合同的，组团社应当在扣除必要的费用后，将余款退还旅游者" [.art66p2Refund]
+
+@[norm_projection] def art66p2RefundProjection : LegalModel.EnumerationProjection art66p2RefundClause :=
+  art66p2RefundMapping.statement .duty "组团社"
+    (decode := art66p2RefundMapping.decodeWrapped "因前款规定情形解除合同的，组团社应当")
+    (prerequisites := ["因前款规定情形解除合同"])
+    (quantityConstraint := some "扣除必要费用后的余款")
+
+@[legal_model] def art66p2CompClause : LegalModel (List AgencyTerminationNormClause) :=
+  LegalModel.literal
+    (ScenicEntry.family.source .v2018 66 "2"
+      "给旅行社造成损失的，旅游者应当依法承担赔偿责任。")
+    "第 66 条第 2 款后分句：给旅行社造成损失的，旅游者应当依法承担赔偿责任。"
+    "对照第 66 条第 2 款后分句，实体判断见 settlement。"
+    [.art66p2Compensation]
+
+@[legal_model] def art66p2CompMapping : LegalModel.EnumerationMapping art66p2CompClause :=
+  art66p2CompClause.mapSingleExplicit "给旅行社造成损失的，旅游者应当依法承担赔偿责任" [.art66p2Compensation]
+
+@[norm_projection] def art66p2CompProjection : LegalModel.EnumerationProjection art66p2CompClause :=
+  art66p2CompMapping.statement .duty "旅游者"
+    (decode := art66p2CompMapping.decodeWrapped "给旅行社造成损失的，旅游者应当")
+    (prerequisites := ["给旅行社造成损失"])
+
+@[legal_model] def art72Clause : LegalModel (List AgencyTerminationNormClause) :=
+  compensation.withExpected [.art72HarmLiability]
+    (conclusion := "第 72 条：旅游者在旅游活动中或解决纠纷时损害四类主体合法权益的依法担责。")
+    (scopeNote := "对照第 72 条全文，实体判断见 compensation。")
+
+@[legal_model] def art72Mapping : LegalModel.EnumerationMapping art72Clause :=
+  art72Clause.mapSingleExplicit
+    "旅游者在旅游活动中或者在解决纠纷时，损害旅行社、履行辅助人、旅游从业人员或者其他旅游者的合法权益的，依法承担赔偿责任"
+    [.art72HarmLiability]
+
+@[norm_projection] def art72Projection : LegalModel.EnumerationProjection art72Clause :=
+  art72Mapping.statement .duty "旅游者"
+    (decode := art72Mapping.decodeWrapped
+      "旅游者在旅游活动中或者在解决纠纷时，损害旅行社、履行辅助人、旅游从业人员或者其他旅游者的合法权益的，")
+    (prerequisites := ["在旅游活动中或者在解决纠纷时，损害旅行社、履行辅助人、旅游从业人员或者其他旅游者的合法权益"])
 
 end CnLaw.Semantics.Tourism.AgencyTermination

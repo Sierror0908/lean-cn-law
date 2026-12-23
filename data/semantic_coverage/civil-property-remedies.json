@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "233",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art233_resolution_route_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "233",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art233_resolution_route_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "234",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art234_confirmation_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "234",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art234_confirmation_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "235",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art235_recovery_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "235",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art235_recovery_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "236",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art236_interference_relief_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "236",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art236_interference_relief_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "237",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art237_physical_restoration_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "237",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art237_physical_restoration_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "238",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art238_property_damages_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "238",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art238_property_damages_negated_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "239",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art239_concurrent_relief_established_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "239",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.RealRightRemedies",
+    "theorem": "CnLaw.Semantics.CivilCommercial.RealRightRemedies.art239_concurrent_relief_negated_iff"
+  }
+]

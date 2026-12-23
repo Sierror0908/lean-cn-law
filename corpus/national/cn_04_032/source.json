@@ -1,0 +1,42 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_04_032",
+    "title_zh": "中华人民共和国献血法",
+    "edition": "1997-12-29",
+    "effective": "1998-10-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/献血法",
+    "body_sha256": "dc00742a28fe51aca05c322835b18de84896d882a8a84c924e70c7d77ef27d23",
+    "statute_sha256": "dc00742a28fe51aca05c322835b18de84896d882a8a84c924e70c7d77ef27d23",
+    "sha256": "86801a9ab2a5e614b7f00ed634ea6b3d04d58f4a3eaa3a359b44a59bdb7ec343",
+    "files_sha256": {
+      "第001条.md": "e13637fd0af290f8d72c2f376f0c2ebbe673c1f6123ee7467480098fe6fb0d1c",
+      "第002条.md": "c5f5035c342e99f91f84bb064b51fe41bf9d0bac941fab32e663c6bc2aadf3b3",
+      "第003条.md": "625f6225de0ad73e7cf1efc7ac7e0446b2ed1d6cf43596702993a31f1c5d1bc0",
+      "第004条.md": "3ce33b15fde30e8e9a02247e53548ddbb349912dfbe0b191e637f57e7df9f7f0",
+      "第005条.md": "b002d35c312dda30037d0852f38e7626a078b360da7b9c91d2d3088398ef1908",
+      "第006条.md": "4cecea167646f868725fbe379fbf5f656ab49d1edfc1766db58cca19504ae475",
+      "第007条.md": "a83bd5522f5d22775ace9dbe2042ccbbaa7585a56b7a23232f501926a2ee2c7a",
+      "第008条.md": "ab7cb47c043e7364008e65936bbb065c7d32082899234496e77b305c25a140bd",
+      "第009条.md": "8789862b8b75a8978f3cb638a679981bd0019ba6639ce0929dd43ef5e45eaec8",
+      "第010条.md": "9e1e9ed752460cb7d732c1d9143cde6738ff3ae0f7888bdeb727c93799447018",
+      "第011条.md": "04f779942a11c1f8927a63b49c277324e433260313cd81a77b883c51c7ee9ec3",
+      "第012条.md": "bb6feda335b26f2f7d4447d397a4092a0a0b7e453527c3149c313e32c9143dfb",
+      "第013条.md": "c47388eecceb55f4bc165910c7f29e5138cedc3e1ddfb98d07ee1c611444005f",
+      "第014条.md": "155a3c0ae8211b4f0b22949254295859737029beddc731acc232b937bbae73f6",
+      "第015条.md": "6bb0c5a8b86f70e0e3a4241766c434d4affdd0f3e76bb066354da0fc3c0e0493",
+      "第016条.md": "0371588fb57a8ce8b986e8088922e06682356912b6c8ec77a2f544a0ab52639d",
+      "第017条.md": "09d6b70239cee3434d6ade679b7cc17fa3f870607bafa3e459a67679ea046968",
+      "第018条.md": "bfb45f623a33b651fd639ab6dcddb0cb1ae03d0f706af6850dafb353a8e7aefb",
+      "第019条.md": "60af83a9ce70da8030e3b3aede316818502b97e8929fa2247099cc1c0eb22653",
+      "第020条.md": "f5b21e0547bba4a16a1e6e87b3c71765cde648b11c21a5ec193f2993224c4736",
+      "第021条.md": "3fb71d81a5e0d0d92e83797cc09e8bf0e46ecb2f8feee3f9dada16733e74dd3c",
+      "第022条.md": "7566a4fff29e5e18e7b206558356de1a6227a9d073d73c73d5c8eceebe960deb",
+      "第023条.md": "ee61a2159136ed3335606ad3fb34f85e3905a8b22a2a50e2b6876233ca34a7ae",
+      "第024条.md": "a29c99fbd66d9c25032a38a6a0e886768fc26f1435e67b6d9747bcb3896e3c67"
+    }
+  }
+]

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -13,7 +14,7 @@ namespace CnLaw.Semantics.Cryptography.AdditionalFines
 open CnLaw CnLaw.Organization
 
 /-- 每条的固定档上限也是转入倍数档的起点。 -/
-@[legal_model] inductive Schedule where
+@[legal_model, legal_non_action] inductive Schedule where
   | testingOrEGov
   | productOrService
   deriving DecidableEq, Repr
@@ -48,6 +49,7 @@ theorem missing_gain (s : Schedule) (a : FactStatus) (f : Nat) :
     check s a none (some f) = (if a = .negated then .negated else .undetermined) := by
   cases a <;> rfl
 
+@[legal_auxiliary "布尔判定嵌入三值事实的确证等价式"]
 private theorem of_decide (P : Prop) [Decidable P] :
     FactStatus.ofBool (decide P) = .established ↔ P := by
   by_cases h : P <;> simp [h, FactStatus.ofBool]
@@ -86,15 +88,15 @@ theorem crossing (s : Schedule) (f : Nat) :
 
 /-! ## 第35条　开展检测认证的机构 -/
 @[legal_source] def art25p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_070", "2020-01-01", ⟨25, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_070", "2019-10-26", .ordinary 25, "2"⟩
   quotation := "商用密码检测、认证机构应当依法取得相关资质，并依照法律、行政法规的规定和商用密码检测认证技术规范、规则开展商用密码检测认证。"
 
 @[legal_source] def art25p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_070", "2020-01-01", ⟨25, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_04_070", "2019-10-26", .ordinary 25, "3"⟩
   quotation := "商用密码检测、认证机构应当对其在商用密码检测认证中所知悉的国家秘密和商业秘密承担保密义务。"
 
 @[legal_source] def art35p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_070", "2020-01-01", ⟨35, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_070", "2019-10-26", .ordinary 35, "1"⟩
   quotation := "商用密码检测、认证机构违反本法第二十五条第二款、第三款规定开展商用密码检测认证的，由市场监督管理部门会同密码管理部门责令改正或者停止违法行为，给予警告，没收违法所得；违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款；情节严重的，依法吊销相关资质。"
 
 /-- 按违反任一款义务处理。事实须对应同一机构的检测认证活动。 -/
@@ -121,21 +123,22 @@ theorem art35_iff (a p q : FactStatus) (g f : Nat) :
 
 /-! ## 第36条　产品和服务分别审查 -/
 @[legal_source] def art26p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_070", "2020-01-01", ⟨26, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_070", "2019-10-26", .ordinary 26, "1"⟩
   quotation := "涉及国家安全、国计民生、社会公共利益的商用密码产品，应当依法列入网络关键设备和网络安全专用产品目录，由具备资格的机构检测认证合格后，方可销售或者提供。商用密码产品检测认证适用《中华人民共和国网络安全法》的有关规定，避免重复检测认证。"
 
 @[legal_source] def art26p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_070", "2020-01-01", ⟨26, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_070", "2019-10-26", .ordinary 26, "2"⟩
   quotation := "商用密码服务使用网络关键设备和网络安全专用产品的，应当经商用密码认证机构对该商用密码服务认证合格。"
 
 @[legal_source] def art36p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_070", "2020-01-01", ⟨36, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_070", "2019-10-26", .ordinary 36, "1"⟩
   quotation := "违反本法第二十六条规定，销售或者提供未经检测认证或者检测认证不合格的商用密码产品，或者提供未经认证或者认证不合格的商用密码服务的，由市场监督管理部门会同密码管理部门责令改正或者停止违法行为，给予警告，没收违法产品和违法所得；违法所得十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足十万元的，可以并处三万元以上十万元以下罚款。"
 
 /-- 每次就一个对象核验。产品为销售或提供，服务为提供。范围与行为须分别成立。 -/
-@[legal_model] inductive Supply where
+@[legal_model, legal_non_action] inductive Supply where
   | product (withinP1 sold provided : FactStatus)
   | service (withinP2 provided : FactStatus)
+  deriving DecidableEq
 
 @[legal_model] def supplied : Supply → FactStatus
   | .product scope sold provided => scope.and (sold.or provided)
@@ -164,11 +167,11 @@ theorem art36_iff (item : Supply) (m r : FactStatus) (g f : Nat) :
 
 /-! ## 第39条　电子政务电子认证服务 -/
 @[legal_source] def art29p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_070", "2020-01-01", ⟨29, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_070", "2019-10-26", .ordinary 29, "1"⟩
   quotation := "国家密码管理部门对采用商用密码技术从事电子政务电子认证服务的机构进行认定，会同有关部门负责政务活动中使用电子签名、数据电文的管理。"
 
 @[legal_source] def art39p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_070", "2020-01-01", ⟨39, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_070", "2019-10-26", .ordinary 39, "1"⟩
   quotation := "违反本法第二十九条规定，未经认定从事电子政务电子认证服务的，由密码管理部门责令改正或者停止违法行为，给予警告，没收违法产品和违法所得；违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款。"
 
 @[legal_model] def art39 (eGovService recognized : FactStatus) :=
@@ -223,5 +226,91 @@ theorem recognition_cases :
     art39 .established .established (some 30000000) (some 30000000) = .negated ∧
     art39 .established .undetermined (some 30000000) (some 30000000) = .undetermined ∧
     art39 .established .negated none (some 30000000) = .undetermined := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第 35、36、39 条） -/
+
+/-- 第 35、36、39 条行政处罚与可选并罚规范。 -/
+@[legal_model, legal_non_action] inductive AdditionalFineClause where
+  | art35Para1AgencyPenalty
+  | art36Para1ProductServicePenalty
+  | art39Para1EGovPenalty
+  deriving DecidableEq, Repr
+
+@[legal_model] def scheduleTestingModel : LegalModel (List Schedule) :=
+  art35p1.literalModel
+    "第 35 条检测认证机构及第 39 条电子政务电子认证服务的三十万元分档。"
+    "绑定 Schedule.testingOrEGov 至第 35 条原文。"
+    [.testingOrEGov]
+@[legal_model] def scheduleTestingMap : LegalModel.EnumerationMapping scheduleTestingModel :=
+  scheduleTestingModel.mapSingleExplicit "没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款" [.testingOrEGov]
+
+@[legal_model] def scheduleProductModel : LegalModel (List Schedule) :=
+  art36p1.literalModel
+    "第 36 条商用密码产品及服务的十万元分档。"
+    "绑定 Schedule.productOrService 至第 36 条原文。"
+    [.productOrService]
+@[legal_model] def scheduleProductMap : LegalModel.EnumerationMapping scheduleProductModel :=
+  scheduleProductModel.mapSingleExplicit "没有违法所得或者违法所得不足十万元的，可以并处三万元以上十万元以下罚款" [.productOrService]
+
+@[legal_model] def supplyScopeModel : LegalModel (List Supply) :=
+  art36p1.literalModel
+    "第 36 条商用密码产品与商用密码服务两类受规制供给对象。"
+    "绑定 Supply 法定构造子至第 36 条原文。"
+    [.product .established .established .negated, .service .established .established]
+@[legal_model] def supplyScopeMap : LegalModel.EnumerationMapping supplyScopeModel :=
+  supplyScopeModel.mapAtoms [
+    ("销售或者提供未经检测认证或者检测认证不合格的商用密码产品", .product .established .established .negated),
+    ("提供未经认证或者认证不合格的商用密码服务", .service .established .established)
+  ]
+
+@[legal_model] def art35Para1Model : LegalModel (List AdditionalFineClause) :=
+  art35p1.literalModel
+    "第 35 条第 1 款分三层后果：（1）基础处罚：商用密码检测、认证机构违反第 25 条第 2 款、第 3 款规定开展检测认证的，责令改正或者停止违法行为，给予警告，没收违法所得；（2）可选分级并罚：违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款（两档均为“可以并处”，可决定不并罚）；（3）严重情节独立后果：仅在情节严重时，依法吊销相关资质；情节严重独立于违法所得档次，吊销资质不是罚款的可选替代。"
+    "仅核对第 35 条第 1 款。投影中 quantityConstraint 逐字保留上游锁定提取字段的“并处”措辞，仅用于比对决定选处罚款后的法定数额区间，不得据此导出必须并罚；在无违法所得、不足三十万元及三十万元以上各档均保留不并罚裁量（见 omission 与 art35_iff），且不得仅凭违法所得达到三十万元推定吊销资质。"
+    [.art35Para1AgencyPenalty]
+@[legal_model] def art35Para1Map : LegalModel.EnumerationMapping art35Para1Model :=
+  art35Para1Model.mapSingleExplicit "商用密码检测、认证机构违反本法第二十五条第二款、第三款规定开展商用密码检测认证的，由市场监督管理部门会同密码管理部门责令改正或者停止违法行为，给予警告，没收违法所得；违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款；情节严重的，依法吊销相关资质"
+  [.art35Para1AgencyPenalty]
+@[norm_projection] def art35Para1Projection : LegalModel.EnumerationProjection art35Para1Model :=
+  art35Para1Map.statement .penalty "违反本法第二十五条第二款、第三款规定开展商用密码检测认证的商用密码检测、认证机构"
+    (decode := art35Para1Map.decodeExact
+      "由市场监督管理部门会同密码管理部门责令改正或者停止违法行为，给予警告，没收违法所得；违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款；情节严重的，依法吊销相关资质"
+      "商用密码检测、认证机构违反本法第二十五条第二款、第三款规定开展商用密码检测认证的，由市场监督管理部门会同密码管理部门责令改正或者停止违法行为，给予警告，没收违法所得；违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款；情节严重的，依法吊销相关资质")
+    (prerequisites := ["违反本法第二十五条第二款、第三款规定开展商用密码检测认证"])
+    -- 逐字对齐上游锁定提取字段；仅约束选处罚款时的数额区间，原文两档均为“可以并处”而非必须并罚。
+    (quantityConstraint := some "违法所得三十万元以上的，并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，并处十万元以上三十万元以下罚款")
+
+@[legal_model] def art36Para1Model : LegalModel (List AdditionalFineClause) :=
+  art36p1.literalModel
+    "第 36 条第 1 款分两层后果：（1）基础处罚：违反第 26 条规定销售或者提供未经检测认证或者检测认证不合格的商用密码产品，或者提供未经认证或者认证不合格的商用密码服务的，责令改正或者停止违法行为，给予警告，没收违法产品和违法所得；（2）可选分级并罚：违法所得十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足十万元的，可以并处三万元以上十万元以下罚款（两档均为“可以并处”，可决定不并罚）。"
+    "仅核对第 36 条第 1 款。投影中 quantityConstraint 逐字保留上游锁定提取字段的“并处”措辞，仅用于比对决定选处罚款后的法定数额区间，不得据此导出必须并罚；在无违法所得、不足十万元及十万元以上各档均保留不并罚裁量（见 omission 与 art36_iff）。"
+    [.art36Para1ProductServicePenalty]
+@[legal_model] def art36Para1Map : LegalModel.EnumerationMapping art36Para1Model :=
+  art36Para1Model.mapSingleExplicit "违反本法第二十六条规定，销售或者提供未经检测认证或者检测认证不合格的商用密码产品，或者提供未经认证或者认证不合格的商用密码服务的，由市场监督管理部门会同密码管理部门责令改正或者停止违法行为，给予警告，没收违法产品和违法所得；违法所得十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足十万元的，可以并处三万元以上十万元以下罚款"
+  [.art36Para1ProductServicePenalty]
+@[norm_projection] def art36Para1Projection : LegalModel.EnumerationProjection art36Para1Model :=
+  art36Para1Map.statement .penalty "违反本法第二十六条规定，销售或者提供未经检测认证或者检测认证不合格的商用密码产品，或者提供未经认证或者认证不合格的商用密码服务的单位或个人"
+    (decode := art36Para1Map.decodeExact
+      "由市场监督管理部门会同密码管理部门责令改正或者停止违法行为，给予警告，没收违法产品和违法所得；违法所得十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足十万元的，可以并处三万元以上十万元以下罚款"
+      "违反本法第二十六条规定，销售或者提供未经检测认证或者检测认证不合格的商用密码产品，或者提供未经认证或者认证不合格的商用密码服务的，由市场监督管理部门会同密码管理部门责令改正或者停止违法行为，给予警告，没收违法产品和违法所得；违法所得十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足十万元的，可以并处三万元以上十万元以下罚款")
+    (prerequisites := ["违反本法第二十六条规定，销售或者提供未经检测认证或者检测认证不合格的商用密码产品，或者提供未经认证或者认证不合格的商用密码服务"])
+    -- 逐字对齐上游锁定提取字段；仅约束选处罚款时的数额区间，原文两档均为“可以并处”而非必须并罚。
+    (quantityConstraint := some "违法所得十万元以上的，并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足十万元的，并处三万元以上十万元以下罚款")
+
+@[legal_model] def art39Para1Model : LegalModel (List AdditionalFineClause) :=
+  art39p1.literalModel
+    "未经认定从事电子政务电子认证服务的由密码管理部门责令改正或停止、警告、没收产品及所得并可分级罚款。"
+    "仅核对第 39 条第 1 款。"
+    [.art39Para1EGovPenalty]
+@[legal_model] def art39Para1Map : LegalModel.EnumerationMapping art39Para1Model :=
+  art39Para1Model.mapSingleExplicit "违反本法第二十九条规定，未经认定从事电子政务电子认证服务的，由密码管理部门责令改正或者停止违法行为，给予警告，没收违法产品和违法所得；违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款"
+  [.art39Para1EGovPenalty]
+@[norm_projection] def art39Para1Projection : LegalModel.EnumerationProjection art39Para1Model :=
+  art39Para1Map.statement .penalty "未经认定从事电子政务电子认证服务的当事人"
+    (decode := art39Para1Map.decodeExact
+      "由密码管理部门责令改正或者停止违法行为，给予警告，没收违法产品和违法所得；违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款"
+      "违反本法第二十九条规定，未经认定从事电子政务电子认证服务的，由密码管理部门责令改正或者停止违法行为，给予警告，没收违法产品和违法所得；违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款")
+    (prerequisites := ["违反本法第二十九条规定，未经认定从事电子政务电子认证服务"])
+    (quantityConstraint := some "违法所得三十万元以上的，可以并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三十万元的，可以并处十万元以上三十万元以下罚款")
 
 end CnLaw.Semantics.Cryptography.AdditionalFines

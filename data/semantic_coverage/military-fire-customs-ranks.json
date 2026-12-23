@@ -1,0 +1,488 @@
+[
+  {
+    "law_id": "cn_04_012",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art1_legal_basis_conjunction"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art2_purpose_conjunction"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art3_rank_nature_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art4_active_chapters_partition"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art5_duty_override_and_equal_rank_silence"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art6_reserve_and_retired_prefixes"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art7_ten_ranks_bijection_and_tiers"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art8_technical_officer_excludes_shangjiang_only"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art9_post_establishment_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art10_cmc_chairman_no_rank_others_shangjiang"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art11_band_properties"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerGradesAndPosts.art12_tech_band_triple_overlap_and_no_shangjiang"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art13_division_full_band_boundary"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art14_five_bases_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art15_associate_only_upward_discretion"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art15_wartime_soldier_requires_wartime"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art16_initial_grant_authority_partition"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art17_calendar_leap_day_and_selection_boundary"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art18_step_promotion_exact"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art19_delay_or_retire_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art20_floor_promotion_boundaries"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art21_merit_disjunction_and_top_bound"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art22_cmc_vice_and_member_only"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art23_vs_art16_authority_downgrade"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art24_prior_authority_disagreement"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art24_corps_full_same_ceiling_no_reduction"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art25_shaowei_exempt_and_authority_disagreement"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art26_reset_and_shortening_conjunction"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art29_cmc_promulgation_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art30_insignia_must_match_held_rank"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art31_reserve_separate_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art32_soldier_joint_rulemaking_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art33_pap_joint_rulemaking_iff"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art34_implementing_requires_cmc_approval"
+  },
+  {
+    "law_id": "cn_04_012",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.PlaOfficerRank.PlaOfficerLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.PlaOfficerLifecycle.art35_effective_date_boundary"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art1_purpose_conjunction"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art2_scope_three_elements_iff"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art3_nature_four_elements_iff"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art4_superiority_override_and_silence"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art5_competent_authority_iff"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art6_track_counts"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art7_eleven_commander_ranks_bijection"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art8_technical_excludes_commissioner_tier"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art10_commander_post_rank_bijection"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art11_unique_triple_overlap_sanji_zhihuizhang"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueGradesAndPosts",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueGradesAndPosts.art12_two_year_boundary_disagreement_and_calendar_exact"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art13_five_bases_iff"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art14_doctorate_skips_erji_zhihuiyuan"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art15_channels_boundary"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art15_retired_soldier_post_discharge_gap_invariant"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art16_initial_no_detachment_and_forest_split"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art18_training_and_conduct_gate_iff"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art19_college_time_counts_for_rank_never_seniority"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art20_vs_art16_five_ranks_shift"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art22_merit_requires_both"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art23_only_retirement_retains"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art24_erji_zhihuizhang_authority_disagreement"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art26_cancellation_active_and_retired"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art27_state_council_rulemaking_iff"
+  },
+  {
+    "law_id": "cn_04_068",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.FireRescueRank.FireRescueLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.FireRescueLifecycle.art28_effective_date_boundary"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art1_purpose_conjunction"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art2_anti_smuggling_police_excluded"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art3_nature_conjunction"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art4_post_establishment_iff"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art5_duty_override_and_equal_silence"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art6_competent_authority_iff"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art9_four_bases_iff"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art10_post_determination_required"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art11_complete_under_inclusive_and_disagreement_at_yiji_duban"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art12_calendar_step_and_leap_day_boundary"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art12_and_art14_exact_partition_of_promotable_ranks"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art13_appraisal_and_early_promotion_cases"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art13_interval_undetermined_stays_undetermined_regression"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art14_selection_promotion_iff"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art16_three_boundaries_and_top_tier_asymmetry"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art17_promotion_equals_art11_initial"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art18_retired_retains_rank_but_cannot_wear_insignia"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art20_exemption_original_authority_and_reset"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art21_automatic_cancellation_no_approval_procedure"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art22_state_council_rulemaking_iff"
+  },
+  {
+    "law_id": "cn_04_041",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.CustomsRank.CustomsRankLifecycle",
+    "theorem": "CnLaw.Semantics.Administrative.MilitaryFireCustomsRanks.CustomsRankLifecycle.art23_effective_date_boundary"
+  }
+]

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -23,7 +24,7 @@ private theorem eitherEstablished (a b : FactStatus) :
 
 @[legal_model] def filing :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FilingCheck) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 24, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 24, "1"⟩,
         "申请人身安全保护令应当以书面方式提出；书面申请确有困难的，可以口头申请，由人民法院记入笔录。"⟩
      methods := [.literal]
      conclusion := "书面为一般方式。确有书面困难且口头申请时，法院须记入笔录。漏记不改写申请人的行为。"
@@ -48,7 +49,7 @@ theorem written_suffices (o d r : FactStatus) :
 
 @[legal_model] def venue :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 25, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 25, "1"⟩,
         "人身安全保护令案件由申请人或者被申请人居住地、家庭暴力发生地的基层人民法院管辖。"⟩
      methods := [.literal]
      conclusion := "同一基层法院与申请人居住地、被申请人居住地或事件发生地有一个法定连接点即可。"
@@ -68,7 +69,7 @@ theorem occurrence_alone (b a r : FactStatus) :
 
 /-- 已受理且已作出决定的案件。按法定口径核准经过时间，精确到秒，不能截去不足一小时部分。 -/
 @[legal_model] def decisionTime : LegalModel (FactStatus → Nat → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 28, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 28, "1"⟩,
         "人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出。"⟩
      methods := [.literal]
      conclusion := "受理后无论作出保护令或驳回，普通七十二小时，紧急二十四小时，两者均含端点。"
@@ -105,7 +106,7 @@ theorem urgency_matters (s : Nat) :
   · split <;> simp_all [FactStatus.not]
 
 @[legal_model] def orderProcedure : LegalModel (FactStatus → Nat → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 26, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 26, "1"⟩,
         "人身安全保护令由人民法院以裁定形式作出。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨decisionTime.reading.source, .relatedProvision, "受理后的决定时限。"⟩]
@@ -139,7 +140,7 @@ example : decisionTime.expected .established 86400 = .established ∧
   withinFiveDaysOfEffect : FactStatus
 
 @[legal_model] def reconsider : LegalModel (ReviewFacts → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_023", "2016-03-01", 31, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_023", "2015-12-27", 31, "1"⟩,
         "申请人对驳回申请不服或者被申请人对人身安全保护令不服的，可以自裁定生效之日起五日内向作出裁定的人民法院申请复议一次。人民法院依法作出人身安全保护令的，复议期间不停止人身安全保护令的执行。"⟩
      methods := [.literal]
      conclusion := "申请人不服驳回或被申请人不服保护令，可在裁定生效日起五日内向原法院申请一次复议。"
@@ -189,5 +190,116 @@ theorem review_and_execution (p : FactStatus) :
       .established, .established, .established⟩ = .established ∧
     nonSuspension.expected .established p = p := by
   cases p <;> exact ⟨rfl, rfl⟩
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 24、25、26、28、31 条） -/
+
+/-- 第 24、25、26、28、31 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive ProtectionOrdersFilingNormClause where
+  | art24p1r0
+  | art25p1r0
+  | art26p1r0
+  | art28p1r0
+  | art31p1r0
+  | art31p1r1
+  deriving DecidableEq
+
+-- 第 24 条
+@[legal_model] def nvart24p1r0Model : LegalModel (List ProtectionOrdersFilingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 24 "1" "申请人身安全保护令应当以书面方式提出；书面申请确有困难的，可以口头申请，由人民法院记入笔录。").literalModel
+    "第 24 条第 1 款/项规范（记录 0）。"
+    "仅核对第 24 条第 1 款/项对应规范。"
+    [.art24p1r0]
+
+@[legal_model] def nvart24p1r0Mapping : LegalModel.EnumerationMapping nvart24p1r0Model :=
+  nvart24p1r0Model.mapSingleExplicit "申请人身安全保护令应当以书面方式提出；书面申请确有困难的，可以口头申请，由人民法院记入笔录" [.art24p1r0]
+
+@[norm_projection] def nvart24p1r0Projection : LegalModel.EnumerationProjection nvart24p1r0Model :=
+  nvart24p1r0Mapping.statement .procedure "申请人"
+    (decode := nvart24p1r0Mapping.decodeExact "以书面方式提出人身安全保护令申请；书面申请确有困难的，可以口头申请，由人民法院记入笔录" "申请人身安全保护令应当以书面方式提出；书面申请确有困难的，可以口头申请，由人民法院记入笔录")
+    (exceptions := ["书面申请确有困难"])
+
+-- 第 25 条
+@[legal_model] def nvart25p1r0Model : LegalModel (List ProtectionOrdersFilingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 25 "1" "人身安全保护令案件由申请人或者被申请人居住地、家庭暴力发生地的基层人民法院管辖。").literalModel
+    "第 25 条第 1 款/项规范（记录 0）。"
+    "仅核对第 25 条第 1 款/项对应规范。"
+    [.art25p1r0]
+
+@[legal_model] def nvart25p1r0Mapping : LegalModel.EnumerationMapping nvart25p1r0Model :=
+  nvart25p1r0Model.mapSingleExplicit "人身安全保护令案件由申请人或者被申请人居住地、家庭暴力发生地的基层人民法院管辖" [.art25p1r0]
+
+@[norm_projection] def nvart25p1r0Projection : LegalModel.EnumerationProjection nvart25p1r0Model :=
+  nvart25p1r0Mapping.statement .procedure "基层人民法院"
+    (decode := nvart25p1r0Mapping.decodeExact "管辖人身安全保护令案件" "人身安全保护令案件由申请人或者被申请人居住地、家庭暴力发生地的基层人民法院管辖")
+    (prerequisites := ["申请人或者被申请人居住地、家庭暴力发生地在辖区内"])
+    (territorialScope := some "人身安全保护令案件")
+
+-- 第 26 条
+@[legal_model] def nvart26p1r0Model : LegalModel (List ProtectionOrdersFilingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 26 "1" "人身安全保护令由人民法院以裁定形式作出。").literalModel
+    "第 26 条第 1 款/项规范（记录 0）。"
+    "仅核对第 26 条第 1 款/项对应规范。"
+    [.art26p1r0]
+
+@[legal_model] def nvart26p1r0Mapping : LegalModel.EnumerationMapping nvart26p1r0Model :=
+  nvart26p1r0Model.mapSingleExplicit "人身安全保护令由人民法院以裁定形式作出" [.art26p1r0]
+
+@[norm_projection] def nvart26p1r0Projection : LegalModel.EnumerationProjection nvart26p1r0Model :=
+  nvart26p1r0Mapping.statement .procedure "人民法院"
+    (decode := nvart26p1r0Mapping.decodeExact "以裁定形式作出人身安全保护令" "人身安全保护令由人民法院以裁定形式作出")
+    (territorialScope := some "人身安全保护令")
+
+-- 第 28 条
+@[legal_model] def nvart28p1r0Model : LegalModel (List ProtectionOrdersFilingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 28 "1" "人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出。").literalModel
+    "第 28 条第 1 款/项规范（记录 0）。"
+    "仅核对第 28 条第 1 款/项对应规范。"
+    [.art28p1r0]
+
+@[legal_model] def nvart28p1r0Mapping : LegalModel.EnumerationMapping nvart28p1r0Model :=
+  nvart28p1r0Model.mapSingleExplicit "人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出" [.art28p1r0]
+
+@[norm_projection] def nvart28p1r0Projection : LegalModel.EnumerationProjection nvart28p1r0Model :=
+  nvart28p1r0Mapping.statement .procedure "人民法院"
+    (decode := nvart28p1r0Mapping.decodeExact "受理申请后作出人身安全保护令或者驳回申请" "人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出")
+    (prerequisites := ["受理申请"])
+    (territorialScope := some "人身安全保护令")
+    (proceduralTiming := some "七十二小时内；情况紧急的，二十四小时内")
+    (quantityConstraint := some "七十二小时；二十四小时")
+
+-- 第 31 条
+@[legal_model] def nvart31p1r0Model : LegalModel (List ProtectionOrdersFilingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 31 "1" "申请人对驳回申请不服或者被申请人对人身安全保护令不服的，可以自裁定生效之日起五日内向作出裁定的人民法院申请复议一次。").literalModel
+    "第 31 条第 1 款/项规范（记录 0）。"
+    "仅核对第 31 条第 1 款/项对应规范。"
+    [.art31p1r0]
+
+@[legal_model] def nvart31p1r0Mapping : LegalModel.EnumerationMapping nvart31p1r0Model :=
+  nvart31p1r0Model.mapSingleExplicit "申请人对驳回申请不服或者被申请人对人身安全保护令不服的，可以自裁定生效之日起五日内向作出裁定的人民法院申请复议一次" [.art31p1r0]
+
+@[norm_projection] def nvart31p1r0Projection : LegalModel.EnumerationProjection nvart31p1r0Model :=
+  nvart31p1r0Mapping.statement .right "申请人、被申请人"
+    (decode := nvart31p1r0Mapping.decodeExact "对驳回申请或人身安全保护令不服的，可以申请复议一次" "申请人对驳回申请不服或者被申请人对人身安全保护令不服的，可以自裁定生效之日起五日内向作出裁定的人民法院申请复议一次")
+    (prerequisites := ["对驳回申请不服或者对人身安全保护令不服"])
+    (territorialScope := some "复议")
+    (proceduralTiming := some "自裁定生效之日起五日内")
+    (quantityConstraint := some "五日")
+
+@[legal_model] def nvart31p1r1Model : LegalModel (List ProtectionOrdersFilingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_023", "2015-12-27"⟩ 31 "1" "人民法院依法作出人身安全保护令的，复议期间不停止人身安全保护令的执行。").literalModel
+    "第 31 条第 1 款/项规范（记录 1）。"
+    "仅核对第 31 条第 1 款/项对应规范。"
+    [.art31p1r1]
+
+@[legal_model] def nvart31p1r1Mapping : LegalModel.EnumerationMapping nvart31p1r1Model :=
+  nvart31p1r1Model.mapSingleExplicit "人民法院依法作出人身安全保护令的，复议期间不停止人身安全保护令的执行" [.art31p1r1]
+
+@[norm_projection] def nvart31p1r1Projection : LegalModel.EnumerationProjection nvart31p1r1Model :=
+  nvart31p1r1Mapping.statement .procedure "人民法院"
+    (decode := nvart31p1r1Mapping.decodeExact "复议期间不停止人身安全保护令的执行" "人民法院依法作出人身安全保护令的，复议期间不停止人身安全保护令的执行")
+    (prerequisites := ["人民法院依法作出人身安全保护令", "复议期间"])
+    (territorialScope := some "人身安全保护令执行")
+    (proceduralTiming := some "复议期间")
 
 end CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview

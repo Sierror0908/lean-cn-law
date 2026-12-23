@@ -1,0 +1,284 @@
+[
+  {
+    "law_id": "cn_05_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.debtHeadroom_formula"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.debtHeadroom_at_limit_zero"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.debtHeadroom_over_limit_none"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.debtHeadroom_boundary_fen"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.debtHeadroom_invalid_or_unapproved_none"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.debtHeadroom_unapproved_missing_or_invalid_none"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.debtHeadroom_configured_but_unapproved_none"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.debtHeadroom_years_may_differ"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.debtHeadroom_monotone_balance"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.fundPurpose_working_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.fundPurpose_stabilization_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.fundPurpose_working_negated_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.fundPurpose_stabilization_negated_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.fundPurpose_working_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.fundPurpose_stabilization_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.fundPurpose_purposes_distinct"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.fundPurpose_setups_independent"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.fundPurpose_undetermined"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.carryoverToSurplus_established_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.carryoverToSurplus_negated_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.carryoverToSurplus_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.carryoverToSurplus_boundary"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.carryoverToSurplus_undetermined"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.reserveUseProcedure_established_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.reserveUseProcedure_negated_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.reserveUseProcedure_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.reserveUseProcedure_undetermined"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.workingCapitalCustody_established_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.workingCapitalCustody_negated_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.workingCapitalCustody_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.workingCapitalCustody_diversion_negates"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.newPolicyArrangement_established_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.newPolicyArrangement_negated_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.newPolicyArrangement_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.newPolicyArrangement_independent_types"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.newPolicyArrangement_undetermined"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_permitted_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_permitted_negated_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_permitted_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_correction_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_correction_negated_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_unapproved_not_permitted"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_undetermined"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_no_correction_when_gate_met"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_strictExecution_eq"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_correction_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment",
+    "theorem": "CnLaw.Semantics.Economic.Budget.DebtFundsAndAdjustment.budgetAdjustment_approved_strict_and_negated_gate_correction"
+  }
+]

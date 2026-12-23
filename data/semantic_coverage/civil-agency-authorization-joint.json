@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyAuthorizationJoint",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyAuthorizationJoint.art165_written_form_triggered_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyAuthorizationJoint",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyAuthorizationJoint.art165_written_compliance_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "166",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyAuthorizationJoint",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyAuthorizationJoint.art166_joint_requirement_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "167",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyAuthorizationJoint",
+    "theorem": "CnLaw.Semantics.CivilCommercial.AgencyAuthorizationJoint.art167_joint_liability_iff"
+  }
+]

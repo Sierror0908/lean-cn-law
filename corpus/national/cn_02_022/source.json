@@ -1,0 +1,35 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_022",
+    "title_zh": "中华人民共和国领海及毗连区法",
+    "edition": "1992-02-25",
+    "effective": "1992-02-25",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/领海及毗连区法",
+    "body_sha256": "1672eba421da6516dae70c1e3a0e73fa250a1cd568ac67f3cfacbe09d5fb8894",
+    "statute_sha256": "1672eba421da6516dae70c1e3a0e73fa250a1cd568ac67f3cfacbe09d5fb8894",
+    "sha256": "485f47cf2a37826543f4954868450b75fc3a529a9f367dcfee2e39816b16df5c",
+    "files_sha256": {
+      "第001条.md": "f5cf1e0fad905c8fa79dd816cebcdda014e50d2a7e61beb9c384f81a101e164b",
+      "第002条.md": "cda9d0d3faf40a02437143b53b4c742ea507f7592943aaae98454d8390963180",
+      "第003条.md": "bd0a0d6abc3fd76371531ace9d9ff0cdd52e545a93fb502560166e7a30528c46",
+      "第004条.md": "16e3b377a9cf485d4f061a3b5d9badf30a4803a742b225eb8d5def537bb37f1c",
+      "第005条.md": "1620300855da19cec31c183f6f7ae13299abc53645ff3107e1f9f64956c6402f",
+      "第006条.md": "0e7050ac3896bcd2886696e33822ca3a2d2a6151c620b79262005a4ce42063bf",
+      "第007条.md": "c07561a12ae01342a3ff11ce904df1613b85fb27217ed1bdffcaa420753037db",
+      "第008条.md": "dfef98124991d28cdca5cab3b4bff8a4a488e393ec7224d8d93debc6dcdf6a9a",
+      "第009条.md": "76c62af69076ff547dc454aec124401cd743fa6e1ec68f8ab0cec02d7326838e",
+      "第010条.md": "ed87ee19bc6405a3cf740309cc900734dfe0cb715b765fa9a32c67a76dd26c65",
+      "第011条.md": "f1cc601cc8c13597f8b164c824908129754ff943d932ffee626fbba10b0ed62a",
+      "第012条.md": "685d972109055b7e594c449d1d1e6954ff3126fd34b5677858f165d5c44ddafd",
+      "第013条.md": "561f279956d4d653dfa3d0ff6f34b3a1face1f3e08e356080ccbb4400558054d",
+      "第014条.md": "fff096d9ffc2e3a2504eb7aa8b688a5e21cf2ab21826985cf6e404ce96ef8758",
+      "第015条.md": "4033f865e63bd602254db698325e283b276c9ed9f9945aec203eb7005c44f7b4",
+      "第016条.md": "63ce39c72d0d93b5ce3cef4bf4e3660ed35636d4e7b0297a1ac8ab7a2094cefa",
+      "第017条.md": "08d250a14d72dbdea6bae55d0a4be0a6503af73c21b4d9ad1639c83664161515"
+    }
+  }
+]

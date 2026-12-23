@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
@@ -479,7 +480,7 @@ theorem art82Fine_threshold_jump :
 
 @[legal_source] def art31 : LawSource.SourceText where
   provision := ⟨.registered "cn_05_037", "2022-10-30", 31, "1"⟩
-  quotation := "销售种畜禽，不得有下列行为：（一）以其他畜禽品种、配套系冒充所销售的种畜禽品种、配套系；（二）以低代别种畜禽冒充高代别种畜禽；（三）以不符合种用标准的畜禽冒充种畜禽；（四）销售未经批准进口的种畜禽；（五）销售未附具本法第三十条规定的种畜禽合格证明、检疫证明的种畜禽或者未附具家畜系谱的种畜；（六）销售未经审定或者鉴定的种畜禽品种、配套系。"
+  quotation := "销售种畜禽，不得有下列行为：\n（一）以其他畜禽品种、配套系冒充所销售的种畜禽品种、配套系；\n（二）以低代别种畜禽冒充高代别种畜禽；\n（三）以不符合种用标准的畜禽冒充种畜禽；\n（四）销售未经批准进口的种畜禽；\n（五）销售未附具本法第三十条规定的种畜禽合格证明、检疫证明的种畜禽或者未附具家畜系谱的种畜；\n（六）销售未经审定或者鉴定的种畜禽品种、配套系。"
 
 @[legal_source] def art85 : LawSource.SourceText where
   provision := ⟨.registered "cn_05_037", "2022-10-30", 85, "1"⟩
@@ -681,5 +682,281 @@ example :
     art85FineWithin 5000000 5000000 = true ∧
     art85FineWithin 5000000 25000000 = true ∧
     art85FineWithin 5000000 25000001 = false := by decide
+
+/-! ## 六、NormVerify 逐条核验投影（第 24、26、27、28、31、82、85 条） -/
+
+/-- 第24条种畜禽生产经营许可义务及六项申请条件。 -/
+@[legal_model, legal_non_action] inductive Art24LicenseRule where
+  | obtainBreedingLicense
+  | applicationSixConditions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art24p1Scope : LegalModel (List Art24LicenseRule) :=
+  licenseRequiredRule.withExpected [.obtainBreedingLicense]
+@[legal_model] def art24p1Mapping : LegalModel.EnumerationMapping art24p1Scope :=
+  art24p1Scope.mapSingleExplicit "从事种畜禽生产经营或者生产经营商品代仔畜、雏禽的单位、个人，应当取得种畜禽生产经营许可证" [.obtainBreedingLicense]
+@[norm_projection] def art24p1Projection : LegalModel.EnumerationProjection art24p1Scope :=
+  art24p1Mapping.statement .duty "从事种畜禽生产经营或者生产经营商品代仔畜、雏禽的单位、个人"
+    (decode := art24p1Mapping.decodeWrapped "从事种畜禽生产经营或者生产经营商品代仔畜、雏禽的单位、个人，")
+    (prerequisites := ["从事种畜禽生产经营或者生产经营商品代仔畜、雏禽"])
+
+@[legal_model] def art24p2Scope : LegalModel (List Art24LicenseRule) :=
+  (art24p1.atPosition 24 "2"
+    "申请取得种畜禽生产经营许可证，应当具备下列条件：\n（一）生产经营的种畜禽是通过国家畜禽遗传资源委员会审定或者鉴定的品种、配套系，或者是经批准引进的境外品种、配套系；\n（二）有与生产经营规模相适应的畜牧兽医技术人员；\n（三）有与生产经营规模相适应的繁育设施设备；\n（四）具备法律、行政法规和国务院农业农村主管部门规定的种畜禽防疫条件；\n（五）有完善的质量管理和育种记录制度；\n（六）法律、行政法规规定的其他条件。").literalModel
+    "申请种畜禽生产经营许可证应当具备六项法定条件。" "对应第24条第2款（上游 N 合并行引文）。" [.applicationSixConditions]
+@[legal_model] def art24p2Mapping : LegalModel.EnumerationMapping art24p2Scope :=
+  art24p2Scope.mapSingleExplicit "申请取得种畜禽生产经营许可证，应当具备下列条件：\n（一）生产经营的种畜禽是通过国家畜禽遗传资源委员会审定或者鉴定的品种、配套系，或者是经批准引进的境外品种、配套系；\n（二）有与生产经营规模相适应的畜牧兽医技术人员；\n（三）有与生产经营规模相适应的繁育设施设备；\n（四）具备法律、行政法规和国务院农业农村主管部门规定的种畜禽防疫条件；\n（五）有完善的质量管理和育种记录制度；\n（六）法律、行政法规规定的其他条件。"
+  [.applicationSixConditions]
+@[norm_projection] def art24p2Projection : LegalModel.EnumerationProjection art24p2Scope :=
+  art24p2Mapping.statement .procedure "申请取得种畜禽生产经营许可证的单位、个人"
+    (decode := art24p2Mapping.decodeExact
+      "应当具备下列条件：（一）生产经营的种畜禽是通过国家畜禽遗传资源委员会审定或者鉴定的品种、配套系，或者是经批准引进的境外品种、配套系；（二）有与生产经营规模相适应的畜牧兽医技术人员；（三）有与生产经营规模相适应的繁育设施设备；（四）具备法律、行政法规和国务院农业农村主管部门规定的种畜禽防疫条件；（五）有完善的质量管理和育种记录制度；（六）法律、行政法规规定的其他条件。"
+      "申请取得种畜禽生产经营许可证，应当具备下列条件：\n（一）生产经营的种畜禽是通过国家畜禽遗传资源委员会审定或者鉴定的品种、配套系，或者是经批准引进的境外品种、配套系；\n（二）有与生产经营规模相适应的畜牧兽医技术人员；\n（三）有与生产经营规模相适应的繁育设施设备；\n（四）具备法律、行政法规和国务院农业农村主管部门规定的种畜禽防疫条件；\n（五）有完善的质量管理和育种记录制度；\n（六）法律、行政法规规定的其他条件。")
+    (prerequisites := ["申请取得种畜禽生产经营许可证"])
+    (joinPrintedLines := true)
+
+/-- 第26条三级管理（上游 N 遗漏第1款前句与第3款后两句引文，三项记录全覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art26IssuingRule where
+  | geneticMaterialSixtyWorkdays
+  | otherBreedingStockLocalIssue
+  | unifiedPlatformManagement
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p1Scope : LegalModel (List Art26IssuingRule) :=
+  (art26p1.atPosition 26 "1"
+    "受理申请的农业农村主管部门应当自收到申请之日起六十个工作日内依法决定是否发放生产经营许可证。").literalModel
+    "受理部门应当自收到申请之日起六十个工作日内依法决定是否发放许可证。" "对应第26条第1款后句。" [.geneticMaterialSixtyWorkdays]
+@[legal_model] def art26p1Mapping : LegalModel.EnumerationMapping art26p1Scope :=
+  art26p1Scope.mapSingleExplicit "受理申请的农业农村主管部门应当自收到申请之日起六十个工作日内依法决定是否发放生产经营许可证" [.geneticMaterialSixtyWorkdays]
+@[norm_projection] def art26p1Projection : LegalModel.EnumerationProjection art26p1Scope :=
+  art26p1Mapping.statement .procedure "申请人和省、自治区、直辖市人民政府农业农村主管部门"
+    (decode := art26p1Mapping.decodeExact
+      "申请应向省级农业农村主管部门提出；受理部门应自收到申请之日起六十个工作日内依法决定是否发放许可证"
+      "受理申请的农业农村主管部门应当自收到申请之日起六十个工作日内依法决定是否发放生产经营许可证")
+    (prerequisites := ["申请取得生产家畜卵子、精液、胚胎等遗传材料的生产经营许可证"])
+    (proceduralTiming := some "自收到申请之日起六十个工作日内")
+    (quantityConstraint := some "六十个工作日")
+
+@[legal_model] def art26p2Scope : LegalModel (List Art26IssuingRule) :=
+  (art26p2.atPosition 26 "2" art26p2.quotation).literalModel
+    "其他种畜禽生产经营许可证由县级以上地方农业农村主管部门审核发放。" "对应第26条第2款。" [.otherBreedingStockLocalIssue]
+@[legal_model] def art26p2Mapping : LegalModel.EnumerationMapping art26p2Scope :=
+  art26p2Scope.mapSingleExplicit "其他种畜禽的生产经营许可证由县级以上地方人民政府农业农村主管部门审核发放" [.otherBreedingStockLocalIssue]
+@[norm_projection] def art26p2Projection : LegalModel.EnumerationProjection art26p2Scope :=
+  art26p2Mapping.statement .authority "县级以上地方人民政府农业农村主管部门"
+    (decode := art26p2Mapping.decodeExact
+      "审核发放其他种畜禽的生产经营许可证"
+      "其他种畜禽的生产经营许可证由县级以上地方人民政府农业农村主管部门审核发放")
+    (prerequisites := ["其他种畜禽的生产经营许可证申请"])
+
+@[legal_model] def art26p3Scope : LegalModel (List Art26IssuingRule) :=
+  (art26p1.atPosition 26 "3"
+    "国家对种畜禽生产经营许可证实行统一管理、分级负责，在统一的信息平台办理。").literalModel
+    "国家对种畜禽生产经营许可证实行统一管理、分级负责，在统一信息平台办理。" "对应第26条第3款首句。" [.unifiedPlatformManagement]
+@[legal_model] def art26p3Mapping : LegalModel.EnumerationMapping art26p3Scope :=
+  art26p3Scope.mapSingleExplicit "国家对种畜禽生产经营许可证实行统一管理、分级负责，在统一的信息平台办理" [.unifiedPlatformManagement]
+@[norm_projection] def art26p3Projection : LegalModel.EnumerationProjection art26p3Scope :=
+  art26p3Mapping.statement .procedure "国家对种畜禽生产经营许可证的管理"
+    (decode := art26p3Mapping.decodeExact
+      "实行统一管理、分级负责，在统一的信息平台办理；审批和发放信息依法向社会公开；具体办法和许可证样式由国务院农业农村主管部门制定"
+      "国家对种畜禽生产经营许可证实行统一管理、分级负责，在统一的信息平台办理")
+
+/-- 第26条第1款前句申请受理与第3款公开及制定办法完整法源词项映射。 -/
+@[legal_model, legal_non_action] inductive Art26FullClause where
+  | geneticMaterialApplyToProvince
+  | publicDisclosureOfLicenseInfo
+  | ministryMeasuresAndTemplate
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p1FullScope : LegalModel (List Art26FullClause) :=
+  art26p1.literalModel
+    "申请生产家畜遗传材料许可证应当向省级农业农村主管部门提出申请。"
+    "对应第26条第1款第1句。"
+    [.geneticMaterialApplyToProvince]
+
+@[legal_model] def art26p1FullMapping : LegalModel.EnumerationMapping art26p1FullScope :=
+  art26p1FullScope.mapSingleExplicit "申请取得生产家畜卵子、精液、胚胎等遗传材料的生产经营许可证，应当向省、自治区、直辖市人民政府农业农村主管部门提出申请"
+  [.geneticMaterialApplyToProvince]
+
+@[legal_model] def art26p3FullScope : LegalModel (List Art26FullClause) :=
+  (art26p1.atPosition 26 "3"
+    "国家对种畜禽生产经营许可证实行统一管理、分级负责，在统一的信息平台办理。种畜禽生产经营许可证的审批和发放信息应当依法向社会公开。具体办法和许可证样式由国务院农业农村主管部门制定。").literalModel
+    "审批发放信息依法向社会公开，具体办法和许可证样式由国务院农业农村主管部门制定。"
+    "对应第26条第3款第2、3句。"
+    [.publicDisclosureOfLicenseInfo, .ministryMeasuresAndTemplate]
+
+@[legal_model] def art26p3FullMapping : LegalModel.EnumerationMapping art26p3FullScope :=
+  art26p3FullScope.mapAtoms
+    [("种畜禽生产经营许可证的审批和发放信息应当依法向社会公开", .publicDisclosureOfLicenseInfo),
+     ("具体办法和许可证样式由国务院农业农村主管部门制定", .ministryMeasuresAndTemplate)]
+
+/-- 第27条许可证载明事项与六类违法禁止行为。 -/
+@[legal_model, legal_non_action] inductive Art27LicenseDetailsRule where
+  | licenseRequiredEntries
+  | prohibitedLicenseConduct
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27p1Scope : LegalModel (List Art27LicenseDetailsRule) :=
+  (art27p2.atPosition 27 "1"
+    "种畜禽生产经营许可证应当注明生产经营者名称、场（厂）址、生产经营范围及许可证有效期的起止日期等。").literalModel
+    "许可证应当注明生产经营者名称、场（厂）址、生产经营范围及有效期起止日期等。" "对应第27条第1款。" [.licenseRequiredEntries]
+@[legal_model] def art27p1Mapping : LegalModel.EnumerationMapping art27p1Scope :=
+  art27p1Scope.mapSingleExplicit "种畜禽生产经营许可证应当注明生产经营者名称、场（厂）址、生产经营范围及许可证有效期的起止日期等" [.licenseRequiredEntries]
+@[norm_projection] def art27p1Projection : LegalModel.EnumerationProjection art27p1Scope :=
+  art27p1Mapping.statement .duty "种畜禽生产经营许可证持证人"
+    (decode := art27p1Mapping.decodeWrapped "种畜禽生产经营")
+    (prerequisites := ["持有种畜禽生产经营许可证"])
+
+@[legal_model] def art27p2Scope : LegalModel (List Art27LicenseDetailsRule) :=
+  (art27p2.atPosition 27 "2" art27p2.quotation).literalModel
+    "禁止无证或违证生产经营以及伪造、变造、转让、租借许可证。" "对应第27条第2款。" [.prohibitedLicenseConduct]
+@[legal_model] def art27p2Mapping : LegalModel.EnumerationMapping art27p2Scope :=
+  art27p2Scope.mapSingleExplicit "禁止无种畜禽生产经营许可证或者违反种畜禽生产经营许可证的规定生产经营种畜禽或者商品代仔畜、雏禽。禁止伪造、变造、转让、租借种畜禽生产经营许可证"
+  [.prohibitedLicenseConduct]
+@[norm_projection] def art27p2Projection : LegalModel.EnumerationProjection art27p2Scope :=
+  art27p2Mapping.statement .prohibition "任何单位和个人"
+    (decode := art27p2Mapping.decodeExact
+      "禁止无证或违反许可证规定生产经营种畜禽或商品代仔畜、雏禽；禁止伪造、变造、转让、租借许可证"
+      "禁止无种畜禽生产经营许可证或者违反种畜禽生产经营许可证的规定生产经营种畜禽或者商品代仔畜、雏禽。禁止伪造、变造、转让、租借种畜禽生产经营许可证")
+
+/-- 第28条农户两项免证情形。 -/
+@[legal_model, legal_non_action] inductive Art28FarmerExemptionRule where
+  | exemptRuralHousehold
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28Scope : LegalModel (List Art28FarmerExemptionRule) :=
+  farmerExemptRule.withExpected [.exemptRuralHousehold]
+@[legal_model] def art28Mapping : LegalModel.EnumerationMapping art28Scope :=
+  art28Scope.mapSingle "农户饲养的种畜禽用于自繁自养和有少量剩余仔畜、雏禽出售的，农户饲养种公畜进行互助配种的，不需要办理种畜禽生产经营许可证"
+@[norm_projection] def art28Projection : LegalModel.EnumerationProjection art28Scope :=
+  art28Mapping.statement .exemption "农户"
+    (decode := art28Mapping.decodeWrapped "农户饲养的种畜禽用于自繁自养和有少量剩余仔畜、雏禽出售的，农户饲养种公畜进行互助配种的，")
+    (prerequisites := ["饲养的种畜禽用于自繁自养和有少量剩余仔畜、雏禽出售", "饲养种公畜进行互助配种"])
+
+/-- 第31条销售种畜禽六项禁止行为（上游 N 合并行引文）。 -/
+@[legal_model, legal_non_action] inductive Art31ProhibitedSaleRule where
+  | sixProhibitedSaleActs
+  deriving DecidableEq, Repr
+
+@[legal_model] def art31Scope : LegalModel (List Art31ProhibitedSaleRule) :=
+  (art31.atPosition 31 "1" art31.quotation).literalModel
+    "销售种畜禽不得实施六项明列禁止行为。" "对应第31条全文。" [.sixProhibitedSaleActs]
+@[legal_model] def art31Mapping : LegalModel.EnumerationMapping art31Scope :=
+  art31Scope.mapSingle "销售种畜禽，不得有下列行为：\n（一）以其他畜禽品种、配套系冒充所销售的种畜禽品种、配套系；\n（二）以低代别种畜禽冒充高代别种畜禽；\n（三）以不符合种用标准的畜禽冒充种畜禽；\n（四）销售未经批准进口的种畜禽；\n（五）销售未附具本法第三十条规定的种畜禽合格证明、检疫证明的种畜禽或者未附具家畜系谱的种畜；\n（六）销售未经审定或者鉴定的种畜禽品种、配套系。"
+@[norm_projection] def art31Projection : LegalModel.EnumerationProjection art31Scope :=
+  art31Mapping.statement .prohibition "销售种畜禽的单位和个人"
+    (decode := art31Mapping.decodeExact
+      "不得以其他品种冒充、以低代别冒充高代别、以不符合种用标准冒充、销售未经批准进口的、销售未附具合格证明和检疫证明或未附具家畜系谱的、销售未经审定或鉴定的种畜禽品种、配套系"
+      "销售种畜禽，不得有下列行为：\n（一）以其他畜禽品种、配套系冒充所销售的种畜禽品种、配套系；\n（二）以低代别种畜禽冒充高代别种畜禽；\n（三）以不符合种用标准的畜禽冒充种畜禽；\n（四）销售未经批准进口的种畜禽；\n（五）销售未附具本法第三十条规定的种畜禽合格证明、检疫证明的种畜禽或者未附具家畜系谱的种畜；\n（六）销售未经审定或者鉴定的种畜禽品种、配套系。")
+    (prerequisites := ["销售种畜禽"])
+    (joinPrintedLines := true)
+
+/-- 第82条基础行政处罚（首句：六类许可证违法行为的停违、收缴、没收与三万元双档罚款，不含尾句吊证）。
+上游锁定抽取快照 `CnLawNational.N.Economic.S037.i_130` 既在 220 字处截断引文，又将尾句“情节严重的，并处吊销种畜禽生产经营许可证”
+直接并入含伪造、变造、无证在内的六类行为宽条件记录下，缺失尾句对“违反许可证规定生产经营、转让、租借”三类行为的专门限定。
+因此此处不声明将宽条件记录记为通过的 `@[norm_projection]`，而是将首句基础处罚与尾句限缩吊证拆分保留完整原文映射，
+并将吊证行为范围要件明确标为“条件待核”，防止把六类共用处罚标签算作吊证要件对齐。 -/
+@[legal_model, legal_non_action] inductive Art82BaseSanctionRule where
+  | sixActBaseSanctions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art82BasePenaltyScope : LegalModel (List Art82BaseSanctionRule) :=
+  (art82.atPosition 82 "1"
+    "违反本法规定，无种畜禽生产经营许可证或者违反种畜禽生产经营许可证规定生产经营，或者伪造、变造、转让、租借种畜禽生产经营许可证的，由县级以上地方人民政府农业农村主管部门责令停止违法行为，收缴伪造、变造的种畜禽生产经营许可证，没收种畜禽、商品代仔畜、雏禽和违法所得；违法所得在三万元以上的，并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三万元的，并处三千元以上三万元以下罚款。").literalModel
+    "许可证六类违法行为触发责令停止违法行为、收缴伪造或变造许可证、没收种畜禽与商品代仔畜雏禽及违法所得、以及以三万元为界的两档罚款；本句不含吊销许可证。"
+    "对应第82条首句完整原文映射。因上游锁定抽取记录 i_130 将尾句吊证合并于六类宽前提且引文截断于220字，本条不以宽条件记录作 `@[norm_projection]` 通过证据，诚实保持 partial。"
+    [.sixActBaseSanctions]
+
+@[legal_model] def art82BasePenaltyMapping : LegalModel.EnumerationMapping art82BasePenaltyScope :=
+  art82BasePenaltyScope.mapSingle "违反本法规定，无种畜禽生产经营许可证或者违反种畜禽生产经营许可证规定生产经营，或者伪造、变造、转让、租借种畜禽生产经营许可证的，由县级以上地方人民政府农业农村主管部门责令停止违法行为，收缴伪造、变造的种畜禽生产经营许可证，没收种畜禽、商品代仔畜、雏禽和违法所得；违法所得在三万元以上的，并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三万元的，并处三千元以上三万元以下罚款"
+
+/-- 第82条尾句情节严重吊销许可证完整法源词项映射（仅限违证生产经营、转让、租借三类行为，不适用于无证、伪造或变造；
+因上游抽取 `i_130` 将吊证置于六类宽前提下未拆出三类行为限定，本分量在结构化抽取核验层明确列为“条件待核”）。 -/
+@[legal_model] def art82RevokeFullScope : LegalModel (List LicenseSanction) :=
+  art82.literalModel
+    "仅限违反种畜禽生产经营许可证规定生产经营或者转让、租借许可证且情节严重的，方并处吊销种畜禽生产经营许可证；伪造、变造、无证经营不凭本句触发吊证。"
+    "对应第82条完整尾句原文映射。上游快照 i_130 缺失三类行为限定且将吊证归入六类宽前提，故本分量在结构化抽取层明确列为条件待核（无 `@[norm_projection]`）；业务分流由 `art82MeasuresRule` 与 `art82_revoke_iff` 独立证成。"
+    [.revokeLicense]
+
+@[legal_model] def art82RevokeFullMapping : LegalModel.EnumerationMapping art82RevokeFullScope :=
+  art82RevokeFullScope.mapSingleExplicit "违反种畜禽生产经营许可证的规定生产经营或者转让、租借种畜禽生产经营许可证，情节严重的，并处吊销种畜禽生产经营许可证" [.revokeLicense]
+
+/-- 第82条尾句吊证法定限定前提原文（仅限违证生产经营、转让或租借三类行为）。 -/
+@[legal_auxiliary "第82条尾句吊证法定三类限定前提原文常量，供抽取范围校核引用"]
+def art82RevokeExpectedCond : String :=
+  "违反种畜禽生产经营许可证的规定生产经营或者转让、租借种畜禽生产经营许可证"
+
+/-- 第82条尾句吊证法定后果原文（须叠加情节严重）。 -/
+@[legal_auxiliary "第82条尾句情节严重吊证后果原文常量，供抽取范围校核引用"]
+def art82RevokeExpectedAction : String :=
+  "情节严重的，并处吊销种畜禽生产经营许可证"
+
+/-- 第82条尾句吊证要件的抽取范围校核（fail-closed）：只有当抽取记录的前提精确限定于违证生产经营、
+转让或租借三类行为（绝不接受包含无证、伪造、变造在内的六类宽条件），且行为后果明确包含“情节严重”与吊销许可证时，
+方解码为 `[.revokeLicense]`；其余（含上游宽条件记录 `i_130`）均返回 `none`（条件待核）。 -/
+@[legal_auxiliary "仅用于核验第82条吊证尾句抽取前提是否保留三类行为限定，拒绝把六类宽条件记录当作吊证通过证据"]
+def art82RevokeExtractionDecode (prerequisites : List String) (actionText : String) :
+    Option (List LicenseSanction) :=
+  if prerequisites = [art82RevokeExpectedCond] ∧ actionText = art82RevokeExpectedAction then
+    some art82RevokeFullScope.expected
+  else none
+
+/-- 验证第82条尾句吊证的三组业务对照输入：
+1. 转让许可证 + 行为成立 + 情节严重 → 并处吊证；
+2. 伪造许可证 + 行为成立 + 情节严重 → 触发收缴、停违、没收与罚款，但不凭尾句触发吊证；
+3. 转让许可证 + 行为成立 + 情节不严重 → 触发停违、没收与罚款，但不触发吊证。 -/
+theorem art82_revocation_three_cases (e : FactStatus) :
+    (art82MeasuresRule.expected .transferLicense .established e .established).revokeLicense = .established ∧
+    (art82MeasuresRule.expected .forgeLicense .established e .established).seizeForgedAltered = .established ∧
+    (art82MeasuresRule.expected .forgeLicense .established e .established).orderStop = .established ∧
+    (art82MeasuresRule.expected .forgeLicense .established e .established).confiscateStockAndProceeds = .established ∧
+    (art82MeasuresRule.expected .forgeLicense .established e .established).fineDue = .established ∧
+    (art82MeasuresRule.expected .forgeLicense .established e .established).revokeLicense = .negated ∧
+    (art82MeasuresRule.expected .transferLicense .established e .negated).orderStop = .established ∧
+    (art82MeasuresRule.expected .transferLicense .established e .negated).confiscateStockAndProceeds = .established ∧
+    (art82MeasuresRule.expected .transferLicense .established e .negated).fineDue = .established ∧
+    (art82MeasuresRule.expected .transferLicense .established e .negated).revokeLicense = .negated := by
+  cases e <;> decide
+
+/-- 验证宽条件抽取记录（含伪造等六类前提）不得作为第82条吊证尾句的通过证据，
+仅明确限定三类行为且含情节严重要件的记录方可通过吊证解码。 -/
+theorem art82_broad_condition_rejected_for_revocation :
+    art82RevokeExtractionDecode
+      ["违反本法规定，无种畜禽生产经营许可证或者违反种畜禽生产经营许可证规定生产经营，或者伪造、变造、转让、租借种畜禽生产经营许可证"]
+      "责令停止违法行为，收缴伪造、变造的种畜禽生产经营许可证，没收种畜禽、商品代仔畜、雏禽和违法所得；违法所得在三万元以上的，并处违法所得一倍以上三倍以下罚款；没有违法所得或者违法所得不足三万元的，并处三千元以上三万元以下罚款；情节严重的，并处吊销种畜禽生产经营许可证" = none ∧
+    art82RevokeExtractionDecode
+      [art82RevokeExpectedCond]
+      art82RevokeExpectedAction = some [.revokeLicense] ∧
+    art82RevokeExtractionDecode
+      [art82RevokeExpectedCond]
+      "并处吊销种畜禽生产经营许可证" = none := by
+  refine ⟨?_, ?_, ?_⟩
+  · have hne :
+        "违反本法规定，无种畜禽生产经营许可证或者违反种畜禽生产经营许可证规定生产经营，或者伪造、变造、转让、租借种畜禽生产经营许可证" ≠
+          art82RevokeExpectedCond := by
+      simp [art82RevokeExpectedCond]
+    simp [art82RevokeExtractionDecode, hne]
+  · simp [art82RevokeExtractionDecode, art82RevokeFullScope, LawSource.SourceText.literalModel,
+      LegalModel.literal]
+  · have hne : "并处吊销种畜禽生产经营许可证" ≠ art82RevokeExpectedAction := by
+      simp [art82RevokeExpectedAction]
+    simp [art82RevokeExtractionDecode, hne]
+
+/-- 第85条销售种畜禽第一至四项违法双档处罚。 -/
+@[legal_model, legal_non_action] inductive Art85SalePenaltyRule where
+  | saleViolationSanction
+  deriving DecidableEq, Repr
+
+@[legal_model] def art85Scope : LegalModel (List Art85SalePenaltyRule) :=
+  art85MeasuresRule.withExpected [.saleViolationSanction]
+@[legal_model] def art85Mapping : LegalModel.EnumerationMapping art85Scope :=
+  art85Scope.mapSingle "销售种畜禽有本法第三十一条第一项至第四项违法行为之一的，由县级以上地方人民政府农业农村主管部门和市场监督管理部门按照职责分工责令停止销售，没收违法销售的（种）畜禽和违法所得；违法所得在五万元以上的，并处违法所得一倍以上五倍以下罚款；没有违法所得或者违法所得不足五万元的，并处五千元以上五万元以下罚款；情节严重的，并处吊销种畜禽生产经营许可证或者营业执照"
+@[norm_projection] def art85Projection : LegalModel.EnumerationProjection art85Scope :=
+  art85Mapping.statement .penalty "县级以上地方人民政府农业农村主管部门和市场监督管理部门"
+    (decode := art85Mapping.decodeExact
+      "按照职责分工责令停止销售，没收违法销售的（种）畜禽和违法所得，并处罚款；情节严重的，并处吊销种畜禽生产经营许可证或者营业执照"
+      "销售种畜禽有本法第三十一条第一项至第四项违法行为之一的，由县级以上地方人民政府农业农村主管部门和市场监督管理部门按照职责分工责令停止销售，没收违法销售的（种）畜禽和违法所得；违法所得在五万元以上的，并处违法所得一倍以上五倍以下罚款；没有违法所得或者违法所得不足五万元的，并处五千元以上五万元以下罚款；情节严重的，并处吊销种畜禽生产经营许可证或者营业执照")
+    (prerequisites := ["销售种畜禽有本法第三十一条第一项至第四项违法行为之一"])
+    (quantityConstraint := some "违法所得五万元以上的，并处违法所得一倍以上五倍以下罚款；没有违法所得或者违法所得不足五万元的，并处五千元以上五万元以下罚款")
 
 end CnLaw.Semantics.AnimalHusbandry.BreedingLicense

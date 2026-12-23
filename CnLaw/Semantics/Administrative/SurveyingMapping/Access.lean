@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.GeneralPrinciples.AdministrativeDivisions
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
@@ -32,7 +33,7 @@ private theorem either (a b : FactStatus) :
   militaryParticipation : FactStatus
 
 @[legal_model] def approval : LegalModel (ForeignWork → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 8 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 8 "1"
        "外国的组织或者个人在中华人民共和国领域和中华人民共和国管辖的其他海域从事测绘活动，应当经国务院测绘地理信息主管部门会同军队测绘部门批准，并遵守中华人民共和国有关法律、行政法规的规定。"
      methods := [.literal]
      conclusion := "两类地域都须由国务院测绘地理信息主管部门会同军队测绘部门批准。"
@@ -45,7 +46,7 @@ private theorem either (a b : FactStatus) :
 /-- 第2款单独评价境内合作及两项禁令。 -/
 @[legal_model] def cooperation :
     LegalModel (ForeignWork → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 8 "2"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 8 "2"
        "外国的组织或者个人在中华人民共和国领域从事测绘活动，应当与中华人民共和国有关部门或者单位合作进行，并不得涉及国家秘密和危害国家安全。"
      methods := [.literal]
      conclusion := "领域内须与中方有关部门或单位合作，不得涉密，也不得危害国家安全。"
@@ -82,16 +83,16 @@ theorem inconsistent_location (a m p s h : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def requirements : LegalModel (List Requirement) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 27 "2"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 27 "2"
        "从事测绘活动的单位应当具备下列条件，并依法取得相应等级的测绘资质证书，方可从事测绘活动："
      supporting := [
-       ⟨.inEdition ⟨"cn_04_018", "2017-07-01"⟩ 27 "2.1"
+       ⟨.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 27 "2.1"
        "（一）有法人资格；", .relatedProvision, "法人资格。"⟩,
-       ⟨.inEdition ⟨"cn_04_018", "2017-07-01"⟩ 27 "2.2"
+       ⟨.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 27 "2.2"
        "（二）有与从事的测绘活动相适应的专业技术人员；", .relatedProvision, "人员须与活动相适应。"⟩,
-       ⟨.inEdition ⟨"cn_04_018", "2017-07-01"⟩ 27 "2.3"
+       ⟨.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 27 "2.3"
        "（三）有与从事的测绘活动相适应的技术装备和设施；", .relatedProvision, "装备与设施均须适应。"⟩,
-       ⟨.inEdition ⟨"cn_04_018", "2017-07-01"⟩ 27 "2.4"
+       ⟨.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 27 "2.4"
        "（四）有健全的技术和质量保证体系、安全保障措施、信息安全保密管理制度以及测绘成果和资料档案管理制度。", .relatedProvision, "体系、措施及两项制度均须健全。"⟩]
      methods := [.literal]
      conclusion := "四项累积，另需依法取得相应等级资质证书。"
@@ -124,7 +125,7 @@ theorem qualification_iff (cert : FactStatus) (f : Requirement → FactStatus) :
 /-- 第29条第1款。后两项分别是借用其他测绘单位名义和允许其他单位使用本单位名义。 -/
 @[legal_model] def prohibited :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 29 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 29 "1"
        "测绘单位不得超越资质等级许可的范围从事测绘活动，不得以其他测绘单位的名义从事测绘活动，不得允许其他单位以本单位的名义从事测绘活动。"
      methods := [.literal]
      conclusion := "超范围、借名、出借名义各自足以触及禁令，可同时成立。"
@@ -146,7 +147,7 @@ example : qualified.expected .established .established (fun _ => .established) =
 
 /-- 第34条第3款。分开输出保密规范的适用与涉密成果对外审批的触发。 -/
 @[legal_model] def secrecy : LegalModel (FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 34 "3"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 34 "3"
        "测绘成果属于国家秘密的，适用保密法律、行政法规的规定；需要对外提供的，按照国务院和中央军事委员会规定的审批程序执行。"
      methods := [.literal, .systematic]
      supporting := [⟨⟨⟨.pending "moj-168" "中华人民共和国测绘成果管理条例", "2006-09-01", 18, "1"⟩,
@@ -168,7 +169,7 @@ theorem external_review (s e : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def purposes : LegalModel (List Purpose) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 36 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 36 "1"
        "用于政府决策、国防建设和公共服务的"
      methods := [.literal]
      conclusion := "所列用途满足任一项即可。"
@@ -182,7 +183,7 @@ theorem external_review (s e : FactStatus) :
 
 @[legal_model] def supply :
     LegalModel (FactStatus → FactStatus → (Purpose → FactStatus) → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 36 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 36 "1"
        "基础测绘成果和国家投资完成的其他测绘成果，用于政府决策、国防建设和公共服务的，应当无偿提供。"
      methods := [.literal]
      conclusion := "两类成果之一用于列明用途之一，应当无偿提供。"
@@ -202,7 +203,7 @@ theorem supply_iff (b o : FactStatus) (u : Purpose → FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def users : LegalModel (List UserGroup) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 36 "2"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 36 "2"
        "各级人民政府及有关部门和军队"
      methods := [.literal]
      conclusion := "任一类使用主体均须另查公共利益需要。"
@@ -225,7 +226,7 @@ theorem supply_iff (b o : FactStatus) (u : Purpose → FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def needs : LegalModel (List Need) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 36 "2"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 36 "2"
        "因防灾减灾、应对突发事件、维护国家安全等公共利益的需要"
      methods := [.literal]
      conclusion := "保留其他经核定的公共利益需要。"
@@ -245,7 +246,7 @@ theorem supply_iff (b o : FactStatus) (u : Purpose → FactStatus) :
 
 /-- 输入第一款判断。依次返回第二款的无偿使用许可和剩余有偿路径。 -/
 @[legal_model] def residual : LegalModel (FactStatus → UseFacts → FactStatus × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 36 "2"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 36 "2"
        "除前款规定情形外，测绘成果依法实行有偿使用制度。但是，各级人民政府及有关部门和军队因防灾减灾、应对突发事件、维护国家安全等公共利益的需要，可以无偿使用。"
      supporting := [⟨supply.reading.source, .relatedProvision, "先排除应当无偿提供的情形。"⟩]
      methods := [.literal]
@@ -316,7 +317,7 @@ theorem defence_comparison (u : Purpose → FactStatus) (h : u .defence = .estab
   deriving DecidableEq
 
 @[legal_model] def publishers : LegalModel (List Publisher) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 37 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 37 "1"
        "由国务院或者国务院授权的部门公布。"
      methods := [.literal]
      conclusion := "国务院可自行公布，也可以授权部门公布。"
@@ -343,7 +344,7 @@ theorem defence_comparison (u : Purpose → FactStatus) (h : u .defence = .estab
   issuedAfterApproval : Publisher → FactStatus
 
 @[legal_model] def publication : LegalModel (Release → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 37 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 37 "1"
        "中华人民共和国领域和中华人民共和国管辖的其他海域的位置、高程、深度、面积、长度等重要地理信息数据，由国务院测绘地理信息主管部门审核，并与国务院其他有关部门、军队测绘部门会商后，报国务院批准，由国务院或者国务院授权的部门公布。"
      methods := [.literal]
      conclusion := "报批前须经国务院测绘地理信息主管部门审核并与两方会商，报国务院批准后由法定主体公布。"
@@ -376,7 +377,7 @@ theorem consultation_matters (m : FactStatus) :
 
 /-- 仅判断审批触发。未触发不能反推免除避让义务。 -/
 @[legal_model] def trigger : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-07-01"⟩ 43 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_018", "2017-04-27"⟩ 43 "1"
        "进行工程建设，应当避开永久性测量标志；确实无法避开，需要拆迁永久性测量标志或者使永久性测量标志失去使用效能的，应当经省、自治区、直辖市人民政府测绘地理信息主管部门批准；涉及军用控制点的，应当征得军队测绘部门的同意。所需迁建费用由工程建设单位承担。"
      methods := [.literal]
      conclusion := "确实无法避开且需拆迁或致使失效时须省级主管部门批准，涉及军用控制点另需军队测绘部门同意。"
@@ -447,5 +448,322 @@ example : userRefs.referent .central = some (.organization stateCouncilOrgId) �
       some (.organizationType CnLaw.Semantics.Constitution.LocalOrgans.localGovernmentType) ∧
     publisherRefs.referent .council = some (.organization stateCouncilOrgId) :=
   ⟨rfl, rfl, rfl⟩
+
+/-! ### 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive AccessClause where
+  | art8Para1ForeignApproval
+  | art8Para2ForeignCooperation
+  | art27Para1QualificationSystem
+  | art27Para2QualificationStem
+  | art27Item1LegalPerson
+  | art27Item2TechStaff
+  | art27Item3EquipFacilities
+  | art27Item4QualitySecurityArchives
+  | art29Para1ProhibitedConduct
+  | art29Para2BiddingRequirement
+  | art29Para3NoProjectTransfer
+  | art34Para1PublicEdition
+  | art34Para2CustodyAndAccess
+  | art34Para3StateSecretApproval
+  | art34Para4SecretClassification
+  | art36Para1FreeSupplyDuty
+  | art36Para2PaidUseRule
+  | art36Para2PublicInterestFreeUse
+  | art36Para3MeasuresByStateCouncil
+  | art37Para1ImportantDataScope
+  | art37Para1PublicationProcedure
+  | art43Para1PermanentMarkerAvoidance
+  deriving DecidableEq
+
+@[legal_model] def art8Para1Model : LegalModel (List AccessClause) :=
+  approval.reading.source.literalModel
+    "外国组织或个人在领域及其他管辖海域从事测绘须经国务院测绘主管部门会同军队测绘部门批准并守法。"
+    "仅核对第 8 条第 1 款。"
+    [.art8Para1ForeignApproval]
+@[legal_model] def art8Para1Map : LegalModel.EnumerationMapping art8Para1Model :=
+  art8Para1Model.mapSingleExplicit
+    "外国的组织或者个人在中华人民共和国领域和中华人民共和国管辖的其他海域从事测绘活动，应当经国务院测绘地理信息主管部门会同军队测绘部门批准，并遵守中华人民共和国有关法律、行政法规的规定"
+    [.art8Para1ForeignApproval]
+@[norm_projection] def art8Para1Projection : LegalModel.EnumerationProjection art8Para1Model :=
+  art8Para1Map.statement .permission "外国的组织或者个人"
+    (decode := art8Para1Map.decodeExact
+      "经国务院测绘地理信息主管部门会同军队测绘部门批准后，可以在中华人民共和国领域和中华人民共和国管辖的其他海域从事测绘活动，并遵守中华人民共和国有关法律、行政法规的规定"
+      "外国的组织或者个人在中华人民共和国领域和中华人民共和国管辖的其他海域从事测绘活动，应当经国务院测绘地理信息主管部门会同军队测绘部门批准，并遵守中华人民共和国有关法律、行政法规的规定")
+    (prerequisites := ["在中华人民共和国领域和中华人民共和国管辖的其他海域从事测绘活动"])
+    (territorialScope := some "中华人民共和国领域和中华人民共和国管辖的其他海域")
+
+@[legal_model] def art8Para2Model : LegalModel (List AccessClause) :=
+  cooperation.reading.source.literalModel
+    "外国组织或个人在中华人民共和国领域从事测绘须与中方合作并不得涉密或危害国家安全。"
+    "仅核对第 8 条第 2 款。"
+    [.art8Para2ForeignCooperation]
+@[legal_model] def art8Para2Map : LegalModel.EnumerationMapping art8Para2Model :=
+  art8Para2Model.mapSingleExplicit
+    "外国的组织或者个人在中华人民共和国领域从事测绘活动，应当与中华人民共和国有关部门或者单位合作进行，并不得涉及国家秘密和危害国家安全"
+    [.art8Para2ForeignCooperation]
+@[norm_projection] def art8Para2Projection : LegalModel.EnumerationProjection art8Para2Model :=
+  art8Para2Map.statement .duty "外国的组织或者个人"
+    (decode := art8Para2Map.decodeExact
+      "与中华人民共和国有关部门或者单位合作进行，并不得涉及国家秘密和危害国家安全"
+      "外国的组织或者个人在中华人民共和国领域从事测绘活动，应当与中华人民共和国有关部门或者单位合作进行，并不得涉及国家秘密和危害国家安全")
+    (prerequisites := ["在中华人民共和国领域从事测绘活动"])
+    (territorialScope := some "中华人民共和国领域")
+
+@[legal_model] def art27Para1Model : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 27 "1"
+    "国家对从事测绘活动的单位实行测绘资质管理制度。").literalModel
+    "国家对从事测绘活动的单位实行测绘资质管理制度。"
+    "仅核对第 27 条第 1 款。"
+    [.art27Para1QualificationSystem]
+@[legal_model] def art27Para1Map : LegalModel.EnumerationMapping art27Para1Model :=
+  art27Para1Model.mapSingleExplicit "国家对从事测绘活动的单位实行测绘资质管理制度" [.art27Para1QualificationSystem]
+@[norm_projection] def art27Para1Projection : LegalModel.EnumerationProjection art27Para1Model :=
+  art27Para1Map.statement .other "国家"
+    (decode := art27Para1Map.decodeExact
+      "对从事测绘活动的单位实行测绘资质管理制度"
+      "国家对从事测绘活动的单位实行测绘资质管理制度")
+
+@[legal_model] def art27Para2StemModel : LegalModel (List AccessClause) :=
+  requirements.reading.source.literalModel
+    "从事测绘活动的单位须具备法定条件并依法取得相应等级测绘资质证书。"
+    "仅核对第 27 条第 2 款统领句。"
+    [.art27Para2QualificationStem]
+@[legal_model] def art27Para2StemMap : LegalModel.EnumerationMapping art27Para2StemModel :=
+  art27Para2StemModel.mapSingleExplicit
+    "从事测绘活动的单位应当具备下列条件，并依法取得相应等级的测绘资质证书，方可从事测绘活动"
+    [.art27Para2QualificationStem]
+@[norm_projection] def art27Para2StemProjection : LegalModel.EnumerationProjection art27Para2StemModel :=
+  art27Para2StemMap.statement .duty "从事测绘活动的单位"
+    (decode := art27Para2StemMap.decodeExact
+      "具备法定条件，并依法取得相应等级的测绘资质证书，方可从事测绘活动"
+      "从事测绘活动的单位应当具备下列条件，并依法取得相应等级的测绘资质证书，方可从事测绘活动")
+    (prerequisites := ["从事测绘活动"])
+
+@[legal_model] def art27Para2ItemsModel : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 27 "2"
+    "从事测绘活动的单位应当具备下列条件，并依法取得相应等级的测绘资质证书，方可从事测绘活动：\n（一）有法人资格；\n（二）有与从事的测绘活动相适应的专业技术人员；\n（三）有与从事的测绘活动相适应的技术装备和设施；\n（四）有健全的技术和质量保证体系、安全保障措施、信息安全保密管理制度以及测绘成果和资料档案管理制度。").literalModel
+    "第 27 条第 2 款四项列明从事测绘活动单位的法定条件。"
+    "核对第 27 条第 2 款全部四项全文。"
+    [.art27Item1LegalPerson, .art27Item2TechStaff,
+     .art27Item3EquipFacilities, .art27Item4QualitySecurityArchives]
+@[legal_model] def art27Para2ItemsMap : LegalModel.EnumerationMapping art27Para2ItemsModel :=
+  art27Para2ItemsModel.mapAtoms [
+    ("（一）有法人资格", .art27Item1LegalPerson),
+    ("（二）有与从事的测绘活动相适应的专业技术人员", .art27Item2TechStaff),
+    ("（三）有与从事的测绘活动相适应的技术装备和设施", .art27Item3EquipFacilities),
+    ("（四）有健全的技术和质量保证体系、安全保障措施、信息安全保密管理制度以及测绘成果和资料档案管理制度", .art27Item4QualitySecurityArchives)
+  ]
+
+@[legal_model] def art29Para1Model : LegalModel (List AccessClause) :=
+  prohibited.reading.source.literalModel
+    "测绘单位不得超越资质范围、借名或出借名义从事测绘活动。"
+    "仅核对第 29 条第 1 款。"
+    [.art29Para1ProhibitedConduct]
+@[legal_model] def art29Para1Map : LegalModel.EnumerationMapping art29Para1Model :=
+  art29Para1Model.mapSingleExplicit
+    "测绘单位不得超越资质等级许可的范围从事测绘活动，不得以其他测绘单位的名义从事测绘活动，不得允许其他单位以本单位的名义从事测绘活动"
+    [.art29Para1ProhibitedConduct]
+@[norm_projection] def art29Para1Projection : LegalModel.EnumerationProjection art29Para1Model :=
+  art29Para1Map.statement .prohibition "测绘单位"
+    (decode := art29Para1Map.decodeExact
+      "不得超越资质等级许可的范围从事测绘活动，不得以其他测绘单位的名义从事测绘活动，不得允许其他单位以本单位的名义从事测绘活动"
+      "测绘单位不得超越资质等级许可的范围从事测绘活动，不得以其他测绘单位的名义从事测绘活动，不得允许其他单位以本单位的名义从事测绘活动")
+
+@[legal_model] def art29Para2Model : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 29 "2"
+    "测绘项目实行招投标的，测绘项目的招标单位应当依法在招标公告或者投标邀请书中对测绘单位资质等级作出要求，不得让不具有相应测绘资质等级的单位中标，不得让测绘单位低于测绘成本中标。").literalModel
+    "测绘项目招标单位须在公告或邀请书中明确资质要求且不得违法授标。"
+    "仅核对第 29 条第 2 款。"
+    [.art29Para2BiddingRequirement]
+@[legal_model] def art29Para2Map : LegalModel.EnumerationMapping art29Para2Model :=
+  art29Para2Model.mapSingleExplicit
+    "测绘项目实行招投标的，测绘项目的招标单位应当依法在招标公告或者投标邀请书中对测绘单位资质等级作出要求，不得让不具有相应测绘资质等级的单位中标，不得让测绘单位低于测绘成本中标"
+    [.art29Para2BiddingRequirement]
+@[norm_projection] def art29Para2Projection : LegalModel.EnumerationProjection art29Para2Model :=
+  art29Para2Map.statement .duty "测绘项目的招标单位"
+    (decode := art29Para2Map.decodeExact
+      "依法在招标公告或者投标邀请书中对测绘单位资质等级作出要求，不得让不具有相应测绘资质等级的单位中标，不得让测绘单位低于测绘成本中标"
+      "测绘项目实行招投标的，测绘项目的招标单位应当依法在招标公告或者投标邀请书中对测绘单位资质等级作出要求，不得让不具有相应测绘资质等级的单位中标，不得让测绘单位低于测绘成本中标")
+    (prerequisites := ["测绘项目实行招投标"])
+
+@[legal_model] def art29Para3Model : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 29 "3"
+    "中标的测绘单位不得向他人转让测绘项目。").literalModel
+    "中标的测绘单位不得向他人转让测绘项目。"
+    "仅核对第 29 条第 3 款。"
+    [.art29Para3NoProjectTransfer]
+@[legal_model] def art29Para3Map : LegalModel.EnumerationMapping art29Para3Model :=
+  art29Para3Model.mapSingleExplicit "中标的测绘单位不得向他人转让测绘项目" [.art29Para3NoProjectTransfer]
+@[norm_projection] def art29Para3Projection : LegalModel.EnumerationProjection art29Para3Model :=
+  art29Para3Map.statement .prohibition "中标的测绘单位"
+    (decode := art29Para3Map.decodeExact
+      "不得向他人转让测绘项目"
+      "中标的测绘单位不得向他人转让测绘项目")
+
+@[legal_model] def art34Para1Model : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 34 "1"
+    "县级以上人民政府测绘地理信息主管部门应当积极推进公众版测绘成果的加工和编制工作，通过提供公众版测绘成果、保密技术处理等方式，促进测绘成果的社会化应用。").literalModel
+    "县级以上主管部门推进公众版测绘成果加工编制并促进社会化应用。"
+    "仅核对第 34 条第 1 款。"
+    [.art34Para1PublicEdition]
+@[legal_model] def art34Para1Map : LegalModel.EnumerationMapping art34Para1Model :=
+  art34Para1Model.mapSingleExplicit
+    "县级以上人民政府测绘地理信息主管部门应当积极推进公众版测绘成果的加工和编制工作，通过提供公众版测绘成果、保密技术处理等方式，促进测绘成果的社会化应用"
+    [.art34Para1PublicEdition]
+@[norm_projection] def art34Para1Projection : LegalModel.EnumerationProjection art34Para1Model :=
+  art34Para1Map.statement .duty "县级以上人民政府测绘地理信息主管部门"
+    (decode := art34Para1Map.decodeExact
+      "积极推进公众版测绘成果的加工和编制工作，通过提供公众版测绘成果、保密技术处理等方式，促进测绘成果的社会化应用"
+      "县级以上人民政府测绘地理信息主管部门应当积极推进公众版测绘成果的加工和编制工作，通过提供公众版测绘成果、保密技术处理等方式，促进测绘成果的社会化应用")
+
+@[legal_model] def art34Para2Model : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 34 "2"
+    "测绘成果保管单位应当采取措施保障测绘成果的完整和安全，并按照国家有关规定向社会公开和提供利用。").literalModel
+    "测绘成果保管单位保障成果完整安全并依规向社会公开和提供利用。"
+    "仅核对第 34 条第 2 款。"
+    [.art34Para2CustodyAndAccess]
+@[legal_model] def art34Para2Map : LegalModel.EnumerationMapping art34Para2Model :=
+  art34Para2Model.mapSingleExplicit
+    "测绘成果保管单位应当采取措施保障测绘成果的完整和安全，并按照国家有关规定向社会公开和提供利用"
+    [.art34Para2CustodyAndAccess]
+@[norm_projection] def art34Para2Projection : LegalModel.EnumerationProjection art34Para2Model :=
+  art34Para2Map.statement .duty "测绘成果保管单位"
+    (decode := art34Para2Map.decodeExact
+      "采取措施保障测绘成果的完整和安全，并按照国家有关规定向社会公开和提供利用"
+      "测绘成果保管单位应当采取措施保障测绘成果的完整和安全，并按照国家有关规定向社会公开和提供利用")
+
+@[legal_model] def art34Para3Model : LegalModel (List AccessClause) :=
+  secrecy.reading.source.literalModel
+    "涉密测绘成果适用保密法并按国务院和中央军委规定审批后方可对外提供。"
+    "仅核对第 34 条第 3 款。"
+    [.art34Para3StateSecretApproval]
+@[legal_model] def art34Para3Map : LegalModel.EnumerationMapping art34Para3Model :=
+  art34Para3Model.mapSingleExplicit
+    "测绘成果属于国家秘密的，适用保密法律、行政法规的规定；需要对外提供的，按照国务院和中央军事委员会规定的审批程序执行"
+    [.art34Para3StateSecretApproval]
+@[norm_projection] def art34Para3Projection : LegalModel.EnumerationProjection art34Para3Model :=
+  art34Para3Map.statement .other "测绘成果保管单位等"
+    (decode := art34Para3Map.decodeExact
+      "测绘成果属于国家秘密的，适用保密法律、行政法规的规定；需要对外提供的，按照国务院和中央军事委员会规定的审批程序执行"
+      "测绘成果属于国家秘密的，适用保密法律、行政法规的规定；需要对外提供的，按照国务院和中央军事委员会规定的审批程序执行")
+    (prerequisites := ["测绘成果属于国家秘密", "需要对外提供"])
+
+@[legal_model] def art34Para4Model : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 34 "4"
+    "测绘成果的秘密范围和秘密等级，应当依照保密法律、行政法规的规定，按照保障国家秘密安全、促进地理信息共享和应用的原则确定并及时调整、公布。").literalModel
+    "测绘成果的秘密范围和秘密等级依法确定并及时调整公布。"
+    "仅核对第 34 条第 4 款。"
+    [.art34Para4SecretClassification]
+@[legal_model] def art34Para4Map : LegalModel.EnumerationMapping art34Para4Model :=
+  art34Para4Model.mapSingleExplicit
+    "测绘成果的秘密范围和秘密等级，应当依照保密法律、行政法规的规定，按照保障国家秘密安全、促进地理信息共享和应用的原则确定并及时调整、公布"
+    [.art34Para4SecretClassification]
+@[norm_projection] def art34Para4Projection : LegalModel.EnumerationProjection art34Para4Model :=
+  art34Para4Map.statement .duty "国家保密行政管理部门等"
+    (decode := art34Para4Map.decodeExact
+      "依照保密法律、行政法规的规定，按照保障国家秘密安全、促进地理信息共享和应用的原则确定并及时调整、公布测绘成果的秘密范围和秘密等级"
+      "测绘成果的秘密范围和秘密等级，应当依照保密法律、行政法规的规定，按照保障国家秘密安全、促进地理信息共享和应用的原则确定并及时调整、公布")
+
+@[legal_model] def art36Para1Model : LegalModel (List AccessClause) :=
+  supply.reading.source.literalModel
+    "基础测绘成果和国家投资完成的其他测绘成果用于法定三类用途的应当无偿提供。"
+    "仅核对第 36 条第 1 款。"
+    [.art36Para1FreeSupplyDuty]
+@[legal_model] def art36Para1Map : LegalModel.EnumerationMapping art36Para1Model :=
+  art36Para1Model.mapSingleExplicit
+    "基础测绘成果和国家投资完成的其他测绘成果，用于政府决策、国防建设和公共服务的，应当无偿提供"
+    [.art36Para1FreeSupplyDuty]
+@[norm_projection] def art36Para1Projection : LegalModel.EnumerationProjection art36Para1Model :=
+  art36Para1Map.statement .duty "测绘成果提供单位"
+    (decode := art36Para1Map.decodeExact
+      "无偿提供基础测绘成果和国家投资完成的其他测绘成果"
+      "基础测绘成果和国家投资完成的其他测绘成果，用于政府决策、国防建设和公共服务的，应当无偿提供")
+    (prerequisites := ["用于政府决策、国防建设和公共服务"])
+
+@[legal_model] def art36Para2PaidModel : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 36 "2"
+    "除前款规定情形外，测绘成果依法实行有偿使用制度。").literalModel
+    "除第 36 条第 1 款情形外测绘成果依法实行有偿使用制度。"
+    "仅核对第 36 条第 2 款第 1 句。"
+    [.art36Para2PaidUseRule]
+@[legal_model] def art36Para2PaidMap : LegalModel.EnumerationMapping art36Para2PaidModel :=
+  art36Para2PaidModel.mapSingleExplicit "除前款规定情形外，测绘成果依法实行有偿使用制度" [.art36Para2PaidUseRule]
+
+@[legal_model] def art36Para2FreeModel : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 36 "2"
+    "但是，各级人民政府及有关部门和军队因防灾减灾、应对突发事件、维护国家安全等公共利益的需要，可以无偿使用。").literalModel
+    "各级人民政府及有关部门和军队因列明公共利益需要可以无偿使用测绘成果。"
+    "仅核对第 36 条第 2 款第 2 句。"
+    [.art36Para2PublicInterestFreeUse]
+@[legal_model] def art36Para2FreeMap : LegalModel.EnumerationMapping art36Para2FreeModel :=
+  art36Para2FreeModel.mapSingleExplicit
+    "但是，各级人民政府及有关部门和军队因防灾减灾、应对突发事件、维护国家安全等公共利益的需要，可以无偿使用"
+    [.art36Para2PublicInterestFreeUse]
+@[norm_projection] def art36Para2FreeProjection : LegalModel.EnumerationProjection art36Para2FreeModel :=
+  art36Para2FreeMap.statement .permission "各级人民政府及有关部门和军队"
+    (decode := art36Para2FreeMap.decodeExact
+      "可以无偿使用测绘成果"
+      "但是，各级人民政府及有关部门和军队因防灾减灾、应对突发事件、维护国家安全等公共利益的需要，可以无偿使用")
+    (prerequisites := ["因防灾减灾、应对突发事件、维护国家安全等公共利益的需要"])
+    (exceptions := ["前款规定情形除外"])
+
+@[legal_model] def art36Para3Model : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 36 "3"
+    "测绘成果使用的具体办法由国务院规定。").literalModel
+    "测绘成果使用的具体办法由国务院规定。"
+    "仅核对第 36 条第 3 款。"
+    [.art36Para3MeasuresByStateCouncil]
+@[legal_model] def art36Para3Map : LegalModel.EnumerationMapping art36Para3Model :=
+  art36Para3Model.mapSingleExplicit "测绘成果使用的具体办法由国务院规定" [.art36Para3MeasuresByStateCouncil]
+@[norm_projection] def art36Para3Projection : LegalModel.EnumerationProjection art36Para3Model :=
+  art36Para3Map.statement .other "国务院"
+    (decode := art36Para3Map.decodeExact
+      "规定测绘成果使用的具体办法"
+      "测绘成果使用的具体办法由国务院规定")
+
+@[legal_model] def art37Para1ScopeModel : LegalModel (List AccessClause) :=
+  publication.reading.source.literalModel
+    "第 37 条规范中华人民共和国领域和管辖其他海域的重要地理信息数据。"
+    "仅核对第 37 条第 1 款数据范围前段。"
+    [.art37Para1ImportantDataScope]
+@[legal_model] def art37Para1ScopeMap : LegalModel.EnumerationMapping art37Para1ScopeModel :=
+  art37Para1ScopeModel.mapSingleExplicit
+    "中华人民共和国领域和中华人民共和国管辖的其他海域的位置、高程、深度、面积、长度等重要地理信息数据"
+    [.art37Para1ImportantDataScope]
+
+@[legal_model] def art37Para1ProcModel : LegalModel (List AccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 37 "1"
+    "由国务院测绘地理信息主管部门审核，并与国务院其他有关部门、军队测绘部门会商后，报国务院批准，由国务院或者国务院授权的部门公布。").literalModel
+    "重要地理信息数据经审核会商后报国务院批准并由国务院或其授权部门公布。"
+    "仅核对第 37 条第 1 款审核批准公布程序段。"
+    [.art37Para1PublicationProcedure]
+@[legal_model] def art37Para1ProcMap : LegalModel.EnumerationMapping art37Para1ProcModel :=
+  art37Para1ProcModel.mapSingleExplicit
+    "由国务院测绘地理信息主管部门审核，并与国务院其他有关部门、军队测绘部门会商后，报国务院批准，由国务院或者国务院授权的部门公布"
+    [.art37Para1PublicationProcedure]
+@[norm_projection] def art37Para1ProcProjection : LegalModel.EnumerationProjection art37Para1ProcModel :=
+  art37Para1ProcMap.statement .procedure "国务院测绘地理信息主管部门"
+    (decode := art37Para1ProcMap.decodeExact
+      "审核重要地理信息数据，并与国务院其他有关部门、军队测绘部门会商后，报国务院批准，由国务院或者国务院授权的部门公布"
+      "由国务院测绘地理信息主管部门审核，并与国务院其他有关部门、军队测绘部门会商后，报国务院批准，由国务院或者国务院授权的部门公布")
+    (prerequisites := ["涉及中华人民共和国领域和中华人民共和国管辖的其他海域的位置、高程、深度、面积、长度等重要地理信息数据"])
+
+@[legal_model] def art43Para1Model : LegalModel (List AccessClause) :=
+  trigger.reading.source.literalModel
+    "工程建设应当避开永久性测量标志，确无法避开须经审批、涉军用控制点须征得军方同意并承担迁建费用。"
+    "仅核对第 43 条第 1 款。"
+    [.art43Para1PermanentMarkerAvoidance]
+@[legal_model] def art43Para1Map : LegalModel.EnumerationMapping art43Para1Model :=
+  art43Para1Model.mapSingleExplicit
+    "进行工程建设，应当避开永久性测量标志；确实无法避开，需要拆迁永久性测量标志或者使永久性测量标志失去使用效能的，应当经省、自治区、直辖市人民政府测绘地理信息主管部门批准；涉及军用控制点的，应当征得军队测绘部门的同意。所需迁建费用由工程建设单位承担"
+    [.art43Para1PermanentMarkerAvoidance]
+@[norm_projection] def art43Para1Projection : LegalModel.EnumerationProjection art43Para1Model :=
+  art43Para1Map.statement .duty "工程建设单位"
+    (decode := art43Para1Map.decodeExact
+      "进行工程建设应当避开永久性测量标志；确实无法避开，需要拆迁永久性测量标志或者使永久性测量标志失去使用效能的，应当经省、自治区、直辖市人民政府测绘地理信息主管部门批准；涉及军用控制点的，应当征得军队测绘部门的同意。所需迁建费用由工程建设单位承担"
+      "进行工程建设，应当避开永久性测量标志；确实无法避开，需要拆迁永久性测量标志或者使永久性测量标志失去使用效能的，应当经省、自治区、直辖市人民政府测绘地理信息主管部门批准；涉及军用控制点的，应当征得军队测绘部门的同意。所需迁建费用由工程建设单位承担")
+    (prerequisites := ["进行工程建设"])
+    (exceptions := ["确实无法避开"])
 
 end CnLaw.Semantics.SurveyingMapping.Access

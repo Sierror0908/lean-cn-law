@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Administrative.FixedFines.Administrative
 
@@ -14,7 +15,7 @@ namespace CnLaw.Semantics.InfectiousDisease.Construction
 open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
 
 @[legal_source] def projectText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_015", "2025-09-01", 37, "1"⟩
+  provision := ⟨.registered "cn_04_015", "2025-04-30", 37, "1"⟩
   quotation := "在国家确认的自然疫源地计划兴建水利、交通、旅游、能源等大型建设项目的，应当事先由省级以上疾病预防控制机构对施工环境进行卫生调查。建设单位应当根据疾病预防控制机构的意见，采取必要的传染病预防、控制措施。施工期间，建设单位应当设专人负责工地上的卫生防疫工作。施工期间和工程竣工后，疾病预防控制机构应当对可能发生的传染病进行监测。"
 
 /-- 对同一计划兴建的项目，分别查询前置调查、按意见防控、现场专人和监测。
@@ -96,7 +97,7 @@ theorem surveyor_iff (i : FactStatus) (l : Level) :
   cases i <;> cases l <;> decide
 
 @[legal_source] def enforcementText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_015", "2025-09-01", 109, "1"⟩
+  provision := ⟨.registered "cn_04_015", "2025-04-30", 109, "1"⟩
   quotation := "违反本法规定，在国家确认的自然疫源地兴建水利、交通、旅游、能源等大型建设项目，未经卫生调查进行施工，或者未按照疾病预防控制机构的意见采取必要的传染病预防、控制措施的，由县级以上人民政府疾病预防控制部门责令限期改正，给予警告，并处十万元以上五十万元以下罚款；逾期不改正的，处五十万元以上一百万元以下罚款，提请有关人民政府依据职责权限责令停建、拆除，对直接负责的主管人员和其他直接责任人员依法给予处分。"
 
 @[legal_model] def enforcer (isDepartment : FactStatus) : Level → FactStatus
@@ -255,5 +256,96 @@ example :
     inspect band 2000001 = .above ∧
     inspect (implementingRoute false true true true) 200000 = .within ∧
     ConstructionHealth.route false true true false false = .outside := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第37、109条） -/
+
+/-- 第37、109条各款分句的规范核验标识。 -/
+@[legal_model, legal_non_action] inductive ConstructionClause where
+  | art37Para1PriorHealthSurvey
+  | art37Para1ImplementControls
+  | art37Para1SiteHealthOfficer
+  | art37Para1DiseaseMonitoring
+  | art109Para1ConstructionPenalty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art37Para1Rec1Model : LegalModel (List ConstructionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_015", "2025-04-30"⟩ 37 "1"
+    "在国家确认的自然疫源地计划兴建水利、交通、旅游、能源等大型建设项目的，应当事先由省级以上疾病预防控制机构对施工环境进行卫生调查。").literalModel
+    "在国家确认的自然疫源地计划兴建大型建设项目的，应当事先由省级以上疾病预防控制机构对施工环境进行卫生调查。"
+    "仅核对第37条第1款第1句。"
+    [.art37Para1PriorHealthSurvey]
+@[legal_model] def art37Para1Rec1Map : LegalModel.EnumerationMapping art37Para1Rec1Model :=
+  art37Para1Rec1Model.mapSingleExplicit
+    "在国家确认的自然疫源地计划兴建水利、交通、旅游、能源等大型建设项目的，应当事先由省级以上疾病预防控制机构对施工环境进行卫生调查"
+    [.art37Para1PriorHealthSurvey]
+@[norm_projection] def art37Para1Rec1Projection : LegalModel.EnumerationProjection art37Para1Rec1Model :=
+  art37Para1Rec1Map.statement .duty "建设单位"
+    (decode := art37Para1Rec1Map.decodeExact
+      "事先由省级以上疾病预防控制机构对施工环境进行卫生调查"
+      "在国家确认的自然疫源地计划兴建水利、交通、旅游、能源等大型建设项目的，应当事先由省级以上疾病预防控制机构对施工环境进行卫生调查")
+    (prerequisites := ["在国家确认的自然疫源地计划兴建水利、交通、旅游、能源等大型建设项目"])
+    (proceduralTiming := some "事先")
+
+@[legal_model] def art37Para1Rec2Model : LegalModel (List ConstructionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_015", "2025-04-30"⟩ 37 "1"
+    "建设单位应当根据疾病预防控制机构的意见，采取必要的传染病预防、控制措施。").literalModel
+    "建设单位应当根据疾病预防控制机构的意见采取必要的传染病预防、控制措施。"
+    "仅核对第37条第1款第2句。"
+    [.art37Para1ImplementControls]
+@[legal_model] def art37Para1Rec2Map : LegalModel.EnumerationMapping art37Para1Rec2Model :=
+  art37Para1Rec2Model.mapSingleExplicit "建设单位应当根据疾病预防控制机构的意见，采取必要的传染病预防、控制措施" [.art37Para1ImplementControls]
+@[norm_projection] def art37Para1Rec2Projection : LegalModel.EnumerationProjection art37Para1Rec2Model :=
+  art37Para1Rec2Map.statement .duty "建设单位"
+    (decode := art37Para1Rec2Map.decodeExact
+      "根据疾病预防控制机构的意见，采取必要的传染病预防、控制措施"
+      "建设单位应当根据疾病预防控制机构的意见，采取必要的传染病预防、控制措施")
+
+@[legal_model] def art37Para1Rec3Model : LegalModel (List ConstructionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_015", "2025-04-30"⟩ 37 "1"
+    "施工期间，建设单位应当设专人负责工地上的卫生防疫工作。").literalModel
+    "施工期间建设单位应当设专人负责工地上的卫生防疫工作。"
+    "仅核对第37条第1款第3句。"
+    [.art37Para1SiteHealthOfficer]
+@[legal_model] def art37Para1Rec3Map : LegalModel.EnumerationMapping art37Para1Rec3Model :=
+  art37Para1Rec3Model.mapSingleExplicit "施工期间，建设单位应当设专人负责工地上的卫生防疫工作" [.art37Para1SiteHealthOfficer]
+@[norm_projection] def art37Para1Rec3Projection : LegalModel.EnumerationProjection art37Para1Rec3Model :=
+  art37Para1Rec3Map.statement .duty "建设单位"
+    (decode := art37Para1Rec3Map.decodeExact
+      "设专人负责工地上的卫生防疫工作"
+      "施工期间，建设单位应当设专人负责工地上的卫生防疫工作")
+    (proceduralTiming := some "施工期间")
+
+@[legal_model] def art37Para1Rec4Model : LegalModel (List ConstructionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_015", "2025-04-30"⟩ 37 "1"
+    "施工期间和工程竣工后，疾病预防控制机构应当对可能发生的传染病进行监测。").literalModel
+    "施工期间和工程竣工后疾病预防控制机构应当对可能发生的传染病进行监测。"
+    "仅核对第37条第1款第4句。"
+    [.art37Para1DiseaseMonitoring]
+@[legal_model] def art37Para1Rec4Map : LegalModel.EnumerationMapping art37Para1Rec4Model :=
+  art37Para1Rec4Model.mapSingleExplicit "施工期间和工程竣工后，疾病预防控制机构应当对可能发生的传染病进行监测" [.art37Para1DiseaseMonitoring]
+@[norm_projection] def art37Para1Rec4Projection : LegalModel.EnumerationProjection art37Para1Rec4Model :=
+  art37Para1Rec4Map.statement .duty "疾病预防控制机构"
+    (decode := art37Para1Rec4Map.decodeExact
+      "对可能发生的传染病进行监测"
+      "施工期间和工程竣工后，疾病预防控制机构应当对可能发生的传染病进行监测")
+    (proceduralTiming := some "施工期间和工程竣工后")
+
+@[legal_model] def art109ClauseModel : LegalModel (List ConstructionClause) :=
+  enforcementText.literalModel
+    "自然疫源地大型项目未经卫生调查施工或未按意见防控的，由县级以上疾控部门责令限期改正、警告并罚款，逾期不改正加罚并提请停建拆除、处分责任人员。"
+    "仅核对第109条全文。"
+    [.art109Para1ConstructionPenalty]
+@[legal_model] def art109ClauseMap : LegalModel.EnumerationMapping art109ClauseModel :=
+  art109ClauseModel.mapSingleExplicit
+    "违反本法规定，在国家确认的自然疫源地兴建水利、交通、旅游、能源等大型建设项目，未经卫生调查进行施工，或者未按照疾病预防控制机构的意见采取必要的传染病预防、控制措施的，由县级以上人民政府疾病预防控制部门责令限期改正，给予警告，并处十万元以上五十万元以下罚款；逾期不改正的，处五十万元以上一百万元以下罚款，提请有关人民政府依据职责权限责令停建、拆除，对直接负责的主管人员和其他直接责任人员依法给予处分"
+    [.art109Para1ConstructionPenalty]
+@[norm_projection] def art109Projection : LegalModel.EnumerationProjection art109ClauseModel :=
+  art109ClauseMap.statement .penalty "县级以上人民政府疾病预防控制部门"
+    (decode := art109ClauseMap.decodeExact
+      "责令限期改正，给予警告，并处十万元以上五十万元以下罚款；逾期不改正的，处五十万元以上一百万元以下罚款，提请有关人民政府依据职责权限责令停建、拆除，对直接负责的主管人员和其他直接责任人员依法给予处分"
+      "违反本法规定，在国家确认的自然疫源地兴建水利、交通、旅游、能源等大型建设项目，未经卫生调查进行施工，或者未按照疾病预防控制机构的意见采取必要的传染病预防、控制措施的，由县级以上人民政府疾病预防控制部门责令限期改正，给予警告，并处十万元以上五十万元以下罚款；逾期不改正的，处五十万元以上一百万元以下罚款，提请有关人民政府依据职责权限责令停建、拆除，对直接负责的主管人员和其他直接责任人员依法给予处分")
+    (prerequisites := ["在国家确认的自然疫源地兴建水利、交通、旅游、能源等大型建设项目，未经卫生调查进行施工，或者未按照疾病预防控制机构的意见采取必要的传染病预防、控制措施"])
+    (proceduralTiming := some "逾期不改正的")
+    (quantityConstraint := some "十万元以上五十万元以下罚款；逾期不改正的，五十万元以上一百万元以下罚款")
 
 end CnLaw.Semantics.InfectiousDisease.Construction

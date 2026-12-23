@@ -1,0 +1,16 @@
+[
+  {
+    "file": "cn_02_010.md",
+    "format": "single_md",
+    "parser": "unnumbered_decision",
+    "law_id": "cn_02_010",
+    "title_zh": "全国人民代表大会常务委员会关于在沿海港口城市设立海事法院的决定",
+    "edition": "1984-11-14",
+    "effective": "1984-11-14",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "决定/1984/全国人民代表大会常务委员会关于在沿海港口城市设立海事法院的决定.md",
+    "body_sha256": "40cc4eb1151d70955f1347a3e1f6da45f0b8a91c3f2f068413b512c8843d4db4",
+    "statute_sha256": "613911c84f84f75c2ee24c88935c7404d63d9eb938d14f2e049f0059cc732f0c"
+  }
+]

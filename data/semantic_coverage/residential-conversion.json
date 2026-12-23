@@ -1,0 +1,8 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "279",
+    "module": "CnLaw.Semantics.CivilCommercial.Property.ResidentialConversion",
+    "theorem": "CnLaw.Semantics.ResidentialConversion.conditions_iff"
+  }
+]

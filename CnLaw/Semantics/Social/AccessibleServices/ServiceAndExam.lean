@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -32,10 +33,10 @@ private theorem absent (a : FactStatus) :
 
 @[legal_model] def venue :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → VenueCheck) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 39, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 39, "1"⟩,
         "公共服务场所应当配备必要的无障碍设备和辅助器具，标注指引无障碍设施，为残疾人、老年人提供无障碍服务。"⟩
      methods := [.literal]
-     supporting := [⟨⟨⟨.registered "cn_06_029", "2023-09-01", 39, "2"⟩,
+     supporting := [⟨⟨⟨.registered "cn_06_029", "2023-06-28", 39, "2"⟩,
         "公共服务场所涉及医疗健康、社会保障、金融业务、生活缴费等服务事项的，应当保留现场指导、人工办理等传统服务方式。"⟩, .relatedProvision, "列举事项等还要求保留传统服务方式。"⟩]
      conclusion := "配备、指引和提供服务并列，第二款范围内不保留传统方式的缺口另计。"
      scopeNote := "限已认定的公共服务场所。未落入第二款的事项仍核第一款。"
@@ -61,7 +62,7 @@ theorem digital_only (c : FactStatus) :
 
 @[legal_model] def counter :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 40, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 40, "1"⟩,
         "行政服务机构、社区服务机构以及供水、供电、供气、供热等公共服务机构，应当设置低位服务台或者无障碍服务窗口，配备电子信息显示屏、手写板、语音提示等设备，为残疾人、老年人提供无障碍服务。"⟩
      methods := [.literal]
      conclusion := "低位服务台和无障碍窗口可以择一，另须满足设备与服务要求。"
@@ -85,10 +86,10 @@ theorem equipment_still_needed (l w s : FactStatus) :
 /-- 只核法定主体在特定活动中的强制服务义务。鼓励性条款另列，兼具不同身份时分别评价。 -/
 @[legal_model] def legalDuty :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 41, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 41, "1"⟩,
         "司法机关、仲裁机构、法律援助机构应当依法为残疾人、老年人参加诉讼、仲裁活动和获得法律援助提供无障碍服务。"⟩
      methods := [.literal, .systematic]
-     supporting := [⟨⟨⟨.registered "cn_06_029", "2023-09-01", 41, "2"⟩,
+     supporting := [⟨⟨⟨.registered "cn_06_029", "2023-06-28", 41, "2"⟩,
         "国家鼓励律师事务所、公证机构、司法鉴定机构、基层法律服务所等法律服务机构，结合所提供的服务内容提供无障碍服务。"⟩, .relatedProvision, "其他法律服务机构的鼓励性规定。"⟩]
      conclusion := "第一款主体在相应活动中对残疾人或老年人负有法定无障碍服务义务。"
      scopeNote := "第一款主体与诉讼、仲裁或获得法律援助的活动须相匹配。不从第二款单独推出第一款义务。"
@@ -115,7 +116,7 @@ theorem encouragement_alone (m d o : FactStatus) :
   disabledCandidate : FactStatus
 
 @[legal_model] def accommodation : LegalModel (Exam → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 43, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 43, "2"⟩,
         "国家举办的教育考试、职业资格考试、技术技能考试、招录招聘考试以及各类学校组织的统一考试，应当为有残疾的考生提供便利服务。"⟩
      methods := [.literal]
      conclusion := "国家举办的列举考试或者学校组织的统一考试对有残疾考生负便利服务义务。"
@@ -152,7 +153,7 @@ theorem listed_exam (s u d : FactStatus) :
 
 @[legal_model] def publicResponse :
     LegalModel (FactStatus → FactStatus → FollowUp → Response) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 68, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 68, "1"⟩,
         "负有公共服务职责的部门和单位未依法提供无障碍社会服务的，由本级人民政府或者上级主管部门责令限期改正；逾期未改正的，对直接负责的主管人员和其他直接责任人员依法给予处分。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨venue.reading.source, .relatedProvision, "公共服务场所。"⟩,
@@ -189,7 +190,7 @@ theorem order_outstanding (a : FactStatus) :
 
 @[legal_model] def examResponse :
     LegalModel (Exam → FactStatus → FactStatus → FollowUp → Response) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 69, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 69, "1"⟩,
         "考试举办者、组织者未依法向有残疾的考生提供便利服务的，由本级人民政府或者上级主管部门予以批评并责令改正；拒不改正的，对直接负责的主管人员和其他直接责任人员依法给予处分。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨accommodation.reading.source, .relatedProvision, "第43条第二款列明的考试路径。"⟩]
@@ -222,5 +223,114 @@ theorem refusal_independent_of_time (t : FactStatus) :
     (examResponse.expected ⟨.established, .negated, .negated, .established⟩
       .established .negated ⟨.established, t, .established, .established⟩).discipline =
         .established := rfl
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第39、40、41、43、68、69条） -/
+
+@[legal_model, legal_non_action] inductive AccessServiceRuleClause where
+  | art39p1VenueAccessibleEquipAndService
+  | art39p2RetainTraditionalService
+  | art40LowCounterAndDevices
+  | art41p1JudicialArbitrationLegalAid
+  | art41p2EncourageOtherLegalServices
+  | art43p1EducationVenueAccessibility
+  | art43p2DisabledExamineeConvenience
+  | art68PublicServiceOmissionSanction
+  | art69ExamConvenienceOmissionSanction
+  deriving DecidableEq, Repr
+
+@[legal_model] def art39p1Scope : LegalModel (List AccessServiceRuleClause) :=
+  ⟨venue.reading, [.art39p1VenueAccessibleEquipAndService]⟩
+@[legal_model] def art39p1Map : LegalModel.EnumerationMapping art39p1Scope :=
+  art39p1Scope.mapSingleExplicit "公共服务场所应当配备必要的无障碍设备和辅助器具，标注指引无障碍设施，为残疾人、老年人提供无障碍服务"
+  [.art39p1VenueAccessibleEquipAndService]
+@[norm_projection] def art39p1Proj : LegalModel.EnumerationProjection art39p1Scope :=
+  art39p1Map.statement .duty "公共服务场所"
+    (decode := art39p1Map.decodeWrapped "公共服务场所应当")
+
+@[legal_model] def art39p2Scope : LegalModel (List AccessServiceRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 39) "2"
+    "公共服务场所涉及医疗健康、社会保障、金融业务、生活缴费等服务事项的，应当保留现场指导、人工办理等传统服务方式。").literalModel
+    "特定公共服务事项保留现场指导、人工办理等传统服务方式义务。" "对应第39条第2款。" [.art39p2RetainTraditionalService]
+@[legal_model] def art39p2Map : LegalModel.EnumerationMapping art39p2Scope :=
+  art39p2Scope.mapSingleExplicit "公共服务场所涉及医疗健康、社会保障、金融业务、生活缴费等服务事项的，应当保留现场指导、人工办理等传统服务方式"
+  [.art39p2RetainTraditionalService]
+@[norm_projection] def art39p2Proj : LegalModel.EnumerationProjection art39p2Scope :=
+  art39p2Map.statement .duty "公共服务场所"
+    (decode := art39p2Map.decodeWrapped "公共服务场所涉及医疗健康、社会保障、金融业务、生活缴费等服务事项的，应当")
+    (prerequisites := ["涉及医疗健康、社会保障、金融业务、生活缴费等服务事项"])
+
+@[legal_model] def art40Scope : LegalModel (List AccessServiceRuleClause) :=
+  ⟨counter.reading, [.art40LowCounterAndDevices]⟩
+@[legal_model] def art40Map : LegalModel.EnumerationMapping art40Scope :=
+  art40Scope.mapSingleExplicit
+    "行政服务机构、社区服务机构以及供水、供电、供气、供热等公共服务机构，应当设置低位服务台或者无障碍服务窗口，配备电子信息显示屏、手写板、语音提示等设备，为残疾人、老年人提供无障碍服务"
+    [.art40LowCounterAndDevices]
+@[norm_projection] def art40Proj : LegalModel.EnumerationProjection art40Scope :=
+  art40Map.statement .duty "行政服务机构、社区服务机构以及供水、供电、供气、供热等公共服务机构"
+    (decode := art40Map.decodeWrapped "行政服务机构、社区服务机构以及供水、供电、供气、供热等公共服务机构，应当")
+
+@[legal_model] def art41p1Scope : LegalModel (List AccessServiceRuleClause) :=
+  ⟨legalDuty.reading, [.art41p1JudicialArbitrationLegalAid]⟩
+@[legal_model] def art41p1Map : LegalModel.EnumerationMapping art41p1Scope :=
+  art41p1Scope.mapSingleExplicit "司法机关、仲裁机构、法律援助机构应当依法为残疾人、老年人参加诉讼、仲裁活动和获得法律援助提供无障碍服务"
+  [.art41p1JudicialArbitrationLegalAid]
+@[norm_projection] def art41p1Proj : LegalModel.EnumerationProjection art41p1Scope :=
+  art41p1Map.statement .duty "司法机关、仲裁机构、法律援助机构"
+    (decode := art41p1Map.decodeWrapped "司法机关、仲裁机构、法律援助机构应当")
+
+@[legal_model] def art41p2Scope : LegalModel (List AccessServiceRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 41) "2"
+    "国家鼓励律师事务所、公证机构、司法鉴定机构、基层法律服务所等法律服务机构，结合所提供的服务内容提供无障碍服务。").literalModel
+    "国家鼓励其他法律服务机构提供无障碍服务。" "对应第41条第2款。" [.art41p2EncourageOtherLegalServices]
+@[legal_model] def art41p2Map : LegalModel.EnumerationMapping art41p2Scope :=
+  art41p2Scope.mapSingleExplicit "国家鼓励律师事务所、公证机构、司法鉴定机构、基层法律服务所等法律服务机构，结合所提供的服务内容提供无障碍服务"
+  [.art41p2EncourageOtherLegalServices]
+@[norm_projection] def art41p2Proj : LegalModel.EnumerationProjection art41p2Scope :=
+  art41p2Map.statement .permission "国家"
+    (decode := art41p2Map.decodeExact
+      "鼓励法律服务机构结合所提供的服务内容提供无障碍服务"
+      "国家鼓励律师事务所、公证机构、司法鉴定机构、基层法律服务所等法律服务机构，结合所提供的服务内容提供无障碍服务")
+
+@[legal_model] def art43p1Scope : LegalModel (List AccessServiceRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 43) "1"
+    "教育行政部门和教育机构应当加强教育场所的无障碍环境建设，为有残疾的师生、员工提供无障碍服务。").literalModel
+    "教育行政部门和教育机构加强教育场所无障碍建设义务。" "对应第43条第1款。" [.art43p1EducationVenueAccessibility]
+@[legal_model] def art43p1Map : LegalModel.EnumerationMapping art43p1Scope :=
+  art43p1Scope.mapSingleExplicit "教育行政部门和教育机构应当加强教育场所的无障碍环境建设，为有残疾的师生、员工提供无障碍服务" [.art43p1EducationVenueAccessibility]
+@[norm_projection] def art43p1Proj : LegalModel.EnumerationProjection art43p1Scope :=
+  art43p1Map.statement .duty "教育行政部门和教育机构"
+    (decode := art43p1Map.decodeWrapped "教育行政部门和教育机构应当")
+
+@[legal_model] def art43p2Scope : LegalModel (List AccessServiceRuleClause) :=
+  ⟨accommodation.reading, [.art43p2DisabledExamineeConvenience]⟩
+@[legal_model] def art43p2Map : LegalModel.EnumerationMapping art43p2Scope :=
+  art43p2Scope.mapSingleExplicit "国家举办的教育考试、职业资格考试、技术技能考试、招录招聘考试以及各类学校组织的统一考试，应当为有残疾的考生提供便利服务"
+  [.art43p2DisabledExamineeConvenience]
+@[norm_projection] def art43p2Proj : LegalModel.EnumerationProjection art43p2Scope :=
+  art43p2Map.statement .duty "国家举办的教育考试、职业资格考试、技术技能考试、招录招聘考试以及各类学校组织的统一考试的组织者"
+    (decode := art43p2Map.decodeWrapped "国家举办的教育考试、职业资格考试、技术技能考试、招录招聘考试以及各类学校组织的统一考试，应当")
+
+@[legal_model] def art68Scope : LegalModel (List AccessServiceRuleClause) :=
+  ⟨publicResponse.reading, [.art68PublicServiceOmissionSanction]⟩
+@[legal_model] def art68Map : LegalModel.EnumerationMapping art68Scope :=
+  art68Scope.mapSingleExplicit
+    "负有公共服务职责的部门和单位未依法提供无障碍社会服务的，由本级人民政府或者上级主管部门责令限期改正；逾期未改正的，对直接负责的主管人员和其他直接责任人员依法给予处分"
+    [.art68PublicServiceOmissionSanction]
+@[norm_projection] def art68Proj : LegalModel.EnumerationProjection art68Scope :=
+  art68Map.statement .penalty "本级人民政府或者上级主管部门"
+    (decode := art68Map.decodeWrapped "负有公共服务职责的部门和单位未依法提供无障碍社会服务的，由本级人民政府或者上级主管部门")
+    (prerequisites := ["负有公共服务职责的部门和单位未依法提供无障碍社会服务"])
+    (proceduralTiming := some "限期")
+
+@[legal_model] def art69Scope : LegalModel (List AccessServiceRuleClause) :=
+  ⟨examResponse.reading, [.art69ExamConvenienceOmissionSanction]⟩
+@[legal_model] def art69Map : LegalModel.EnumerationMapping art69Scope :=
+  art69Scope.mapSingleExplicit
+    "考试举办者、组织者未依法向有残疾的考生提供便利服务的，由本级人民政府或者上级主管部门予以批评并责令改正；拒不改正的，对直接负责的主管人员和其他直接责任人员依法给予处分"
+    [.art69ExamConvenienceOmissionSanction]
+@[norm_projection] def art69Proj : LegalModel.EnumerationProjection art69Scope :=
+  art69Map.statement .penalty "本级人民政府或者上级主管部门"
+    (decode := art69Map.decodeWrapped "考试举办者、组织者未依法向有残疾的考生提供便利服务的，由本级人民政府或者上级主管部门")
+    (prerequisites := ["考试举办者、组织者未依法向有残疾的考生提供便利服务"])
 
 end CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam

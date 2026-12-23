@@ -33,6 +33,51 @@ class JudgmentReplayTests(unittest.TestCase):
         self.assertEqual([p.name for p in verify.judgment_replays()],
                          ["first.lean", "second's case.lean", "third.lean"])
 
+    def test_property_replay_is_run_but_synthetic_proof_sources_are_not(self):
+        replay = self.root / "Tests/Judgments/PropertyOvercharge.lean"
+        fixture = self.root / "tests/fixtures/review-proof/CnLaw/Fixture.lean"
+        # A checkout may create tests/ for fixtures before Tests/Judgments/.
+        for path in (fixture, replay):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        self.assertEqual([p.as_posix() for p in verify.judgment_replays()], [replay.as_posix()])
+
+    def test_property_replay_alias_uses_the_stored_directory_spelling(self):
+        # Simulate both lookups succeeding on case-sensitive CI, too.
+        for rel in verify.PROPERTY_REPLAY_PATHS:
+            with self.subTest(rel=rel), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                for candidate in verify.PROPERTY_REPLAY_PATHS:
+                    (root / candidate).parent.parent.mkdir(exist_ok=True)
+                replay = root / rel
+                replay.parent.mkdir()
+                replay.touch()
+                with patch.object(verify, "ROOT", root), patch.object(Path, "is_file", return_value=True), \
+                        patch.object(Path, "samefile", return_value=True):
+                    paths = verify.judgment_replays()
+                self.assertEqual([p.relative_to(root).as_posix() for p in paths], [rel])
+
+    def test_distinct_property_replay_files_are_rejected(self):
+        # Use different names so even a case-insensitive volume can hold both.
+        paths = ("tests/current/PropertyOvercharge.lean", "Tests/legacy/PropertyOvercharge.lean")
+        for rel in paths:
+            replay = self.root / rel
+            replay.parent.mkdir(parents=True)
+            replay.touch()
+        with patch.object(verify, "PROPERTY_REPLAY_PATHS", paths):
+            with self.assertRaisesRegex(RuntimeError, "Duplicate PropertyOvercharge"):
+                verify.judgment_replays()
+
+    def test_migrated_property_replay_is_executed_exactly_once(self):
+        rel = "tests/judgments/PropertyOvercharge.lean"
+        replay = self.root / rel
+        replay.parent.mkdir(parents=True)
+        replay.touch()
+        (replay.parent / "Unregistered.lean").touch()
+        with patch.object(verify, "run_cmd") as run:
+            verify.run_judgment_replays(verify.judgment_replays())
+        run.assert_called_once_with(verify.lean_cmd(f"lake env lean --run {rel}"), cwd=self.root)
+
     def test_replays_are_scanned_for_forbidden_proofs(self):
         (self.root / "CnLaw.lean").touch()
         (self.root / "Main.lean").touch()

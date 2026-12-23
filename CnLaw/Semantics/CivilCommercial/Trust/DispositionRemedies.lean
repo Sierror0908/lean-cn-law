@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -28,7 +29,7 @@ open CnLaw CnLaw.Organization
   againstRecipient : FactStatus
 
 @[legal_source] def misconduct : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_016", "2001-10-01", 22, "1"⟩
+  provision := ⟨.registered "cn_03_016", "2001-04-28", 22, "1"⟩
   quotation := "受托人违反信托目的处分信托财产或者因违背管理职责、处理信托事务不当致使信托财产受到损失的，委托人有权申请人民法院撤销该处分行为，并有权要求受托人恢复信托财产的原状或者予以赔偿；该信托财产的受让人明知是违反信托目的而接受该财产的，应当予以返还或者予以赔偿。"
 
 @[legal_model] def grounds : LegalModel (Incident → FactStatus → FactStatus → Grounds) :=
@@ -85,7 +86,7 @@ inductive Notice where
   | verified (lastDay : Nat)
 
 @[legal_model] def extinguished : LegalModel (Notice → Notice → Nat → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_03_016", "2001-10-01", 22, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_03_016", "2001-04-28", 22, "2"⟩,
         "前款规定的申请权，自委托人知道或者应当知道撤销原因之日起一年内不行使的，归于消灭。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨misconduct, .relatedProvision, "只审查委托人已具备的撤销申请权。"⟩]
@@ -122,7 +123,7 @@ theorem timely_exercise (x y : Notice) (d : Nat) :
   simp only [extinguished, FactStatus.not, right]
 
 @[legal_model] def removal : LegalModel (Incident → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_03_016", "2001-10-01", 23, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_03_016", "2001-04-28", 23, "1"⟩,
         "受托人违反信托目的处分信托财产或者管理运用、处分信托财产有重大过失的，委托人有权依照信托文件的规定解任受托人，或者申请人民法院解任受托人。"⟩
      methods := [.literal]
      conclusion := "违反目的处分或管理运用、处分信托财产有重大过失，均构成解任事由。"
@@ -151,7 +152,7 @@ theorem ordinary_loss_without_removal (p a k : FactStatus) :
   exact ⟨rfl, rfl⟩
 
 @[legal_model] def commonEffect : LegalModel (Incident → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_03_016", "2001-10-01", 49, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_03_016", "2001-04-28", 49, "2"⟩,
         "受托人有本法第二十二条第一款所列行为，共同受益人之一申请人民法院撤销该处分行为的，人民法院所作出的撤销裁定，对全体共同受益人有效。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨misconduct, .relatedProvision, "对应第22条第1款所列行为及其处分，不涉及受让人明知与否。"⟩]
@@ -182,5 +183,135 @@ example : extinguished.expected .unverified (.verified 70) 71 .undetermined = .u
 
 example : grounds.expected ⟨.established, .established, .negated, .negated, .negated⟩
     .established .undetermined = ⟨.established, .established, .undetermined⟩ := rfl
+
+/-! ## 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive DispositionRemediesClause where
+  | art22p1SettlorRevokeClaim
+  | art22p1RecipientReturn
+  | art22p2OneYearExtinguish
+  | art23p1RemoveTrustee
+  | art49p1BeneficiaryRights
+  | art49p1CourtRuling
+  | art49p2LeadCondition
+  | art49p2CommonEffect
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p1S1Model : LegalModel (List DispositionRemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_016", "2001-04-28"⟩ 22 "1"
+    "受托人违反信托目的处分信托财产或者因违背管理职责、处理信托事务不当致使信托财产受到损失的，委托人有权申请人民法院撤销该处分行为，并有权要求受托人恢复信托财产的原状或者予以赔偿；").literalModel
+    "受托人违反信托目的处分信托财产或因管理失当致损的，委托人有权申请撤销并要求恢复原状或赔偿。"
+    "仅核对第 22 条第 1 款前段。"
+    [.art22p1SettlorRevokeClaim]
+@[legal_model] def art22p1S1Map : LegalModel.EnumerationMapping art22p1S1Model :=
+  art22p1S1Model.mapSingleExplicit "受托人违反信托目的处分信托财产或者因违背管理职责、处理信托事务不当致使信托财产受到损失的，委托人有权申请人民法院撤销该处分行为，并有权要求受托人恢复信托财产的原状或者予以赔偿"
+  [.art22p1SettlorRevokeClaim]
+@[norm_projection] def art22p1S1Projection : LegalModel.EnumerationProjection art22p1S1Model :=
+  art22p1S1Map.statement .right "委托人"
+    (decode := art22p1S1Map.decodeExact
+      "有权申请人民法院撤销该处分行为，并有权要求受托人恢复信托财产的原状或者予以赔偿"
+      "受托人违反信托目的处分信托财产或者因违背管理职责、处理信托事务不当致使信托财产受到损失的，委托人有权申请人民法院撤销该处分行为，并有权要求受托人恢复信托财产的原状或者予以赔偿")
+    (prerequisites := ["受托人违反信托目的处分信托财产或者因违背管理职责、处理信托事务不当致使信托财产受到损失"])
+
+@[legal_model] def art22p1S2Model : LegalModel (List DispositionRemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_016", "2001-04-28"⟩ 22 "1"
+    "该信托财产的受让人明知是违反信托目的而接受该财产的，应当予以返还或者予以赔偿。").literalModel
+    "受让人明知是违反信托目的而接受该财产的，应当予以返还或者予以赔偿。"
+    "仅核对第 22 条第 1 款后段。"
+    [.art22p1RecipientReturn]
+@[legal_model] def art22p1S2Map : LegalModel.EnumerationMapping art22p1S2Model :=
+  art22p1S2Model.mapSingleExplicit "该信托财产的受让人明知是违反信托目的而接受该财产的，应当予以返还或者予以赔偿" [.art22p1RecipientReturn]
+@[norm_projection] def art22p1S2Projection : LegalModel.EnumerationProjection art22p1S2Model :=
+  art22p1S2Map.statement .duty "信托财产的受让人"
+    (decode := art22p1S2Map.decodeExact
+      "应当予以返还或者予以赔偿"
+      "该信托财产的受让人明知是违反信托目的而接受该财产的，应当予以返还或者予以赔偿")
+    (prerequisites := ["受让人明知是违反信托目的而接受该财产"])
+
+@[legal_model] def art22p2Model : LegalModel (List DispositionRemediesClause) :=
+  extinguished.reading.source.literalModel
+    "撤销申请权自委托人知道或者应当知道撤销原因之日起一年内不行使的，归于消灭。"
+    "仅核对第 22 条第 2 款。"
+    [.art22p2OneYearExtinguish]
+@[legal_model] def art22p2Map : LegalModel.EnumerationMapping art22p2Model :=
+  art22p2Model.mapSingleExplicit "前款规定的申请权，自委托人知道或者应当知道撤销原因之日起一年内不行使的，归于消灭" [.art22p2OneYearExtinguish]
+@[norm_projection] def art22p2Projection : LegalModel.EnumerationProjection art22p2Model :=
+  art22p2Map.statement .effect "委托人"
+    (decode := art22p2Map.decodeExact
+      "申请权归于消灭"
+      "前款规定的申请权，自委托人知道或者应当知道撤销原因之日起一年内不行使的，归于消灭")
+    (prerequisites := ["自委托人知道或者应当知道撤销原因之日起一年内不行使"])
+    (proceduralTiming := some "一年内")
+
+@[legal_model] def art23p1Model : LegalModel (List DispositionRemediesClause) :=
+  removal.reading.source.literalModel
+    "受托人违反信托目的处分信托财产或有重大过失的，委托人有权依照信托文件解任或申请法院解任。"
+    "仅核对第 23 条第 1 款。"
+    [.art23p1RemoveTrustee]
+@[legal_model] def art23p1Map : LegalModel.EnumerationMapping art23p1Model :=
+  art23p1Model.mapSingleExplicit "受托人违反信托目的处分信托财产或者管理运用、处分信托财产有重大过失的，委托人有权依照信托文件的规定解任受托人，或者申请人民法院解任受托人"
+  [.art23p1RemoveTrustee]
+@[norm_projection] def art23p1Projection : LegalModel.EnumerationProjection art23p1Model :=
+  art23p1Map.statement .right "委托人"
+    (decode := art23p1Map.decodeExact
+      "有权依照信托文件的规定解任受托人，或者申请人民法院解任受托人"
+      "受托人违反信托目的处分信托财产或者管理运用、处分信托财产有重大过失的，委托人有权依照信托文件的规定解任受托人，或者申请人民法院解任受托人")
+    (prerequisites := ["受托人违反信托目的处分信托财产或者管理运用、处分信托财产有重大过失"])
+
+@[legal_model] def art49p1S1Model : LegalModel (List DispositionRemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_016", "2001-04-28"⟩ 49 "1"
+    "受益人可以行使本法第二十条至第二十三条规定的委托人享有的权利。").literalModel
+    "受益人可以行使本法第二十条至第二十三条规定的委托人享有的权利。"
+    "仅核对第 49 条第 1 款第 1 句。"
+    [.art49p1BeneficiaryRights]
+@[legal_model] def art49p1S1Map : LegalModel.EnumerationMapping art49p1S1Model :=
+  art49p1S1Model.mapSingleExplicit "受益人可以行使本法第二十条至第二十三条规定的委托人享有的权利" [.art49p1BeneficiaryRights]
+@[norm_projection] def art49p1S1Projection : LegalModel.EnumerationProjection art49p1S1Model :=
+  art49p1S1Map.statement .permission "受益人"
+    (decode := art49p1S1Map.decodeExact
+      "行使本法第二十条至第二十三条规定的委托人享有的权利"
+      "受益人可以行使本法第二十条至第二十三条规定的委托人享有的权利")
+
+@[legal_model] def art49p1S2Model : LegalModel (List DispositionRemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_016", "2001-04-28"⟩ 49 "1"
+    "受益人行使上述权利，与委托人意见不一致时，可以申请人民法院作出裁定。").literalModel
+    "受益人行使上述权利与委托人意见不一致时，可以申请人民法院作出裁定。"
+    "仅核对第 49 条第 1 款第 2 句。"
+    [.art49p1CourtRuling]
+@[legal_model] def art49p1S2Map : LegalModel.EnumerationMapping art49p1S2Model :=
+  art49p1S2Model.mapSingleExplicit "受益人行使上述权利，与委托人意见不一致时，可以申请人民法院作出裁定" [.art49p1CourtRuling]
+@[norm_projection] def art49p1S2Projection : LegalModel.EnumerationProjection art49p1S2Model :=
+  art49p1S2Map.statement .procedure "受益人"
+    (decode := art49p1S2Map.decodeExact
+      "申请人民法院作出裁定"
+      "受益人行使上述权利，与委托人意见不一致时，可以申请人民法院作出裁定")
+    (prerequisites := ["受益人行使上述权利，与委托人意见不一致时"])
+
+@[legal_model] def art49p2LeadModel : LegalModel (List DispositionRemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_016", "2001-04-28"⟩ 49 "2"
+    "受托人有本法第二十二条第一款所列行为，共同受益人之一申请人民法院撤销该处分行为的，").literalModel
+    "第 49 条第 2 款共同受益人之一申请撤销的前提条件。"
+    "补齐上游抽取记录截断的前提分句原文。"
+    [.art49p2LeadCondition]
+@[legal_model] def art49p2LeadMap : LegalModel.EnumerationMapping art49p2LeadModel :=
+  art49p2LeadModel.mapSingleExplicit "受托人有本法第二十二条第一款所列行为，共同受益人之一申请人民法院撤销该处分行为的" [.art49p2LeadCondition]
+
+@[legal_model] def art49p2Model : LegalModel (List DispositionRemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_03_016", "2001-04-28"⟩ 49 "2"
+    "人民法院所作出的撤销裁定，对全体共同受益人有效。").literalModel
+    "人民法院所作出的撤销裁定，对全体共同受益人有效。"
+    "仅核对第 49 条第 2 款效力分句。"
+    [.art49p2CommonEffect]
+@[legal_model] def art49p2Map : LegalModel.EnumerationMapping art49p2Model :=
+  art49p2Model.mapSingleExplicit "人民法院所作出的撤销裁定，对全体共同受益人有效" [.art49p2CommonEffect]
+@[norm_projection] def art49p2Projection : LegalModel.EnumerationProjection art49p2Model :=
+  art49p2Map.statement .effect "人民法院"
+    (decode := art49p2Map.decodeExact
+      "撤销裁定对全体共同受益人有效"
+      "人民法院所作出的撤销裁定，对全体共同受益人有效")
+    (prerequisites := [
+      "受托人有本法第二十二条第一款所列行为",
+      "共同受益人之一申请人民法院撤销该处分行为"])
+    (territorialScope := some "全体共同受益人")
 
 end CnLaw.Semantics.Trust.DispositionRemedies

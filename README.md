@@ -11,16 +11,16 @@
 [![GitHub Stars](https://img.shields.io/github/stars/lean-cn-law/lean-cn-law?style=flat&label=Stars&labelColor=181830&color=B49060&logo=github&logoColor=DFBD7E)](https://github.com/lean-cn-law/lean-cn-law/stargazers)
 
 <p>
-  <a href="https://www.gigalean.org"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/gigalean-zh-dark.svg"><img alt="MIT 全球 Lean 趋势榜：全球第 3 · 增长第 2，仅次于 Google 与 DeepMind" src="site/assets/badges/gigalean-zh-light.svg" height="70"></picture></a>
-  <a href="https://github.com/lexifina/awesome-formal-law"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/awesome-formal-law-zh-dark.svg"><img alt="国际法律形式化目录：中国第 1 · 全球第 4，覆盖 282 个项目" src="site/assets/badges/awesome-formal-law-zh-light.svg" height="70"></picture></a>
-  <a href="https://lszoszk.github.io/lean-law-map/#china-lean-cn-law"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/momentum-zh-dark.svg"><img alt="全球 Lean 法律社区：贡献者与 Fork 全球第 1 · 超 1,200 份合并 PR · 1.4 万+ 定理" src="site/assets/badges/momentum-zh-light.svg" height="70"></picture></a>
+  <a href="https://www.gigalean.org"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/gigalean-zh-dark.svg"><img alt="MIT 全球 Lean 趋势榜：24 小时增长全球第 1 · 综合第 3，单日增长超越 OpenAI 与 Meta" src="site/assets/badges/gigalean-zh-light.svg" height="70"></picture></a>
+  <a href="https://github.com/lexifina/awesome-formal-law"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/awesome-formal-law-zh-dark.svg"><img alt="国际法律形式化目录：亚太第 1 · 全球第 2 · 中国第 1，覆盖 300+ 法域项目" src="site/assets/badges/awesome-formal-law-zh-light.svg" height="70"></picture></a>
+  <a href="https://lszoszk.github.io/lean-law-map/#china-lean-cn-law"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/momentum-zh-dark.svg"><img alt="全球 Lean 法律社区：贡献者与 Fork 全球第 1 · 90+ 贡献者 · 2.5 万+ 公开证明" src="site/assets/badges/momentum-zh-light.svg" height="70"></picture></a>
 </p>
 
 LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，把现行法律、行政法规与司法解释中的硬性规则转化为计算机可严格推演的数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并提前检验修法草案的完备性。
 
-> 开源不到 61 小时破百星、首周合并 **1,247** 份 PR、产出超 **14,000** 条公开定理，全国 300 部现行法律全部完成基础形式化，超 **80%** 已开展深度建模。
+> 汇聚 **90+ 位贡献者**，累计收到 **2,500+ 份 PR**，完成 **2.5 万+ 项公开 Lean 数学证明**；全国 **300 部**现行法律全部完成基础形式化并覆盖绝大多数法律的专题深度建模，同步完成国务院 **584 部**行政法规与两高现行司法解释核查。
 >
-> 在 [MIT 全球 Lean 趋势榜（GigaLean）](https://www.gigalean.org) 中位列 **24 小时增长第 2、综合趋势第 3**（仅次于 Google 与 Google DeepMind，领先于 Lean 4 官方仓库），在综合趋势、Star 增长与证明活动三榜同时位列全球前十，并均为法律与政策类**全球第 1**；在全球单一法域 Lean 法律形式化项目中，**贡献者人数全球第 1**、**Fork 数全球第 1**、**合并 PR 数全球第 1**。[查看国际榜单与学术引用 →](#国际榜单学术引用与权威收录)
+> 在 [MIT 全球 Lean 趋势榜（GigaLean）](https://www.gigalean.org) 中曾登顶 **24 小时 Star 增长全球第 1**（单日增长超越 OpenAI、Meta、Google 与 Lean 4）及**综合趋势全球第 3**，在综合趋势、Star 增长与证明活动三榜同时位列全球前十，并均为法律与政策类**全球第 1**；在国际法律形式化目录 [Awesome Formal Law](https://github.com/lexifina/awesome-formal-law) 位列**亚太第 1、全球第 2**；在 GitHub 计算法学（`computational-law`）与中国法律（`china-law`）话题均居 **Star 全球第 1**、**Fork 全球第 1**；在全球单一法域 Lean 法律形式化项目中，**贡献者人数全球第 1**、**Fork 数全球第 1**、**合并 PR 数全球第 1**、**Star 数全球第 2**。[查看国际榜单与学术引用 →](#国际榜单学术引用与权威收录)
 
 当前进展一览（明细见[进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)与[疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)）：
 
@@ -28,9 +28,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 | 核心维度 | 当前进度 | 说明 |
 |---|---|---|
 | **全国 300 部法律基础形式化** | `██████████` **100%** | 全部 **300 / 300 部**现行全国性法律完成结构化建模与全网排查（覆盖 **23,256 条**法条、**48,546 条**规则），同步完成 **584 部**国务院行政法规排查 |
-| **专题深度建模（Lean 4）** | `████████░░` **82.3%** | **247 / 300** 部全国性法律已有至少一个专题的规则模型与数学证明（每部法律只计一次），另覆盖 36 件司法解释、17 部行政法规与 38 件部门规章与地方细则，累计 14,659 项公开 Lean 证明。 |
-| **逐条机器对齐核验** | `█░░░░░░░░░` **0.35%** | 已完成 **82 / 23,249** 条现行法条的逐条原文对照与规则核验（已检视 104 组条文；仅计完整通过项，不含部分通过或待确认条文）。 |
-| **疑似漏洞发现与人工复核** | `█░░░░░░░░░` **2.2%** | 已人工复核确认 **16 项** · 机器筛出待复核 **711 项**（其中 **501 项**已附 Lean 4 证明） |
+| **专题深度建模（Lean 4）** | `██████████` **99.7%** | **299 / 300** 部全国性法律已有至少一个专题的规则模型与数学证明（每部法律只计一次），另覆盖 36 件司法解释、19 部行政法规与 42 件部门规章与地方细则，累计 40,220 项公开 Lean 证明。 |
+| **逐条机器对齐核验** | `█░░░░░░░░░` **5.55%** | 已完成 **1,291 / 23,249** 条现行法条的逐条原文对照与规则核验（已检视 1,847 组条文；仅计完整通过项，不含部分通过或待确认条文）。 |
+| **疑似漏洞发现与人工复核** | `█░░░░░░░░░` **2.1%** | 已人工复核确认 **16 项** · 机器筛出待复核 **754 项**（其中 **544 项**已附 Lean 4 证明） |
 <!-- status-summary:end -->
 
 ---
@@ -128,9 +128,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 **MIT 全球 Lean 趋势榜（[GigaLean](https://www.gigalean.org)）**
 
-- **综合趋势全球第 3、24 小时增长全球第 2**：仅次于 Google 与 Google DeepMind，领先于 Lean 4 官方仓库；曾连续 10 期位居全球前四，多次与 OpenAI、Anthropic、Google DeepMind、Google 同列榜单前列。
-- **三榜同时位列全球前十**：在全网 1,800 余个 Lean 项目中，综合趋势、Star 增长与证明活动三个榜单同时跻身全球前十。
-- **法律与政策分类三榜均为全球第 1**：在综合趋势、Star 增长与证明活动三项榜单的法律与政策分类中均居第 1（综合趋势与证明活动前 25 名中唯一上榜的法律项目）。
+- **24 小时 Star 增长全球第 1、综合趋势全球第 3**：在全网约 2,000 个 Lean 项目中曾登顶 24 小时 Star 增长榜全球第 1（单日增长超越 OpenAI `openai/math`、Meta `code-proof`、`google/anneal` 与 `leanprover/lean4`）；综合趋势最高位列全球第 3，曾连续 10 期稳居全球前四，并在 2,400 余个项目的榜单中持续位列综合趋势全球前八，领先 Anthropic `FlashProve`、Meta 与 Google DeepMind 同类项目。
+- **三榜同时位列全球前十**：在全网 2,000 余个 Lean 项目中，综合趋势、Star 增长与证明活动三个榜单同时跻身全球前十。
+- **法律与政策分类三榜均为全球第 1**：在综合趋势、Star 增长与证明活动三项榜单的法律与政策分类中均居全球第 1。
 
 **全球法律形式化社区与 GitHub 排名**
 
@@ -138,24 +138,29 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   - **贡献者人数全球第 1**
   - **Fork 数全球第 1**
   - **合并 PR 数全球第 1**（开源不到 5 天合并破千，首周合并 1,247 份）
-- **GitHub 全球与分话题 Fork 排名**：
-  - **2026 年 12 月全球新建 Lean 仓库 Fork 数第 2**（9,200 余个仓库中仅次于 Google DeepMind）
-  - **开源首周全球新建 Lean 仓库 Fork 数第 1**
+  - **Star 数全球第 2**（亚太第 1，仅次于美国同类项目）
+- **国际法律形式化目录（[Awesome Formal Law](https://github.com/lexifina/awesome-formal-law)）**：在收录全球 300 余个法域项目的目录中按 Star 数位列**中国第 1**、**亚太第 1**、**并列全球第 2**（同组织仓库 [`lean4terms`](https://github.com/lean-cn-law/lean4terms) 亦入选框架与模板栏目）。
+- **GitHub 全球与分话题排名**：
+  - **2026 年 12 月全球新建超 12,000 个 Lean 仓库中 Fork 数全球第 2**（仅次于 Google DeepMind）、**Star 数全球第 5**
+  - **开源首周全球新建 Lean 仓库 Fork 数全球第 1**
+  - **计算法学（`computational-law`）话题 Star 数全球第 1**
   - **计算法学（`computational-law`）话题 Fork 数全球第 1**
+  - **中国法律（`china-law`）话题 Star 数全球第 1**
   - **中国法律（`china-law`）话题 Fork 数全球第 1**
   - **法律科技（`legal-tech`）Lean 仓库 Fork 数全球第 1**
-- **国际权威目录中国代表**：在收录 282 个各国项目的 [Awesome Formal Law](https://github.com/lexifina/awesome-formal-law) 中位列**中国第 1、全球第 4**；在覆盖 64 国的 [World Laws in Lean](https://github.com/kaminskypavel/lean-world-laws) 中列为中国最大代表项目；获 [Legalese](https://github.com/legalese/legal-formalization-resources)、[Silent Stars](https://github.com/capuz/silentstars) 与 [Ssalmukstar](https://git.ssalmukstar.com/en/c/learn/) 收录。
+- **Open Math Index 全球数学软件增长榜**：在收录超 10 万个数学与形式化项目的 [Open Math Index](https://github.com/FelixJiashengFu/open-math-index) 周增长榜中位列**全榜第 9**、**Lean 语言项目第 2**、**逻辑与形式化分类第 2**（同期增长领先于 Google Anneal、Meta Code Proof、Lean 4、Mathlib 与 Manim）。
+- **国际权威目录中国代表**：在覆盖 64 国的 [World Laws in Lean](https://github.com/kaminskypavel/lean-world-laws) 中列为中国最大代表项目；获 [Legalese](https://github.com/legalese/legal-formalization-resources)、[Silent Stars](https://github.com/capuz/silentstars) 与 [Ssalmukstar](https://git.ssalmukstar.com/en/c/learn/) 收录。
 
 **跨法域借鉴、学术引用与基准收录**
 
-- **跨法域借鉴与参考**：美国移民法形式化项目 [lean-us-immigration](https://github.com/TingRubato/lean-us-immigration) 在其 `NOTICE` 中正式声明借鉴本项目的证明规范与语料复核流程；菲律宾法律合规项目 [ph-compliance-lean](https://github.com/raphaelmans/ph-compliance-lean)（用于 `balaod.ph` 实验性合规验证）亦将本项目列为中国法律形式化代表参考。
+- **跨法域借鉴与架构参考**：海外金融监管 Lean 4 框架 [esploro-group/lexcore](https://github.com/esploro-group/lexcore) 在架构决策记录中将本项目与美国 `lean-us-law` 并称为全球最大的两个 Lean 法律形式化项目，并参考本项目的纯核心零依赖设计；美国移民法形式化项目 [lean-us-immigration](https://github.com/TingRubato/lean-us-immigration) 在其 `NOTICE` 中正式声明借鉴本项目的证明规范与语料复核流程；菲律宾法律合规项目 [ph-compliance-lean](https://github.com/raphaelmans/ph-compliance-lean)（用于 `balaod.ph` 实验性合规验证）将本项目列为中国法律形式化代表参考。
 - **学术引用**：研究论文 [StatuteCert-CN](https://github.com/ctf714/lean-china-law) 正式引用本项目，评价我们**开创**（*pioneered*）了中国法 Lean 4 形式化探索；[LawDiff](https://github.com/hhr2449/LawDiff) 与 [Policy-Comparison](https://github.com/sgly2004/Policy-Comparison) 亦直接引用我们的案例与方法。
-- **语料与基准收录**：入选 [vjeux/slean](https://github.com/vjeux/slean) Lean 4.36 法律测试集与麻省理工学院 [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus)（收录 1,939 份形式化文件），官方 Agent Skills 套件已获 [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot) 收录。
+- **语料与基准收录**：入选 [vjeux/slean](https://github.com/vjeux/slean) 与 [vjeux/lean-bench](https://github.com/vjeux/lean-bench) Lean 4.36 法律测试与性能基准集、麻省理工学院 [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus)（收录 2,800+ 份形式化文件），官方 Agent Skills 套件已获 [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot) 与 [LLM Digest](https://www.llm-digest.com/skills/lean-cn-law-lean-cn-law) 收录。
 
 ### 与美国同类项目 `lexifina/lean-us-law` 的直接对比
 
 - **[`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)** 侧重对美国联邦法典做大规模自动化浅层结构翻译，整体不深入逐条可执行规则建模，也缺少成体系的法学复核闭环。
-- **LEAN-CHINA-LAW** 走**广度与深度并重、机器证明与法学复核闭环**的路线：在完成全部 300 部现行全国性法律与 584 部行政法规基础排查的基础上，深入开展超 14,000 项 Lean 4 数学证明与修法草案事前压力测试（如《企业破产法》2026 年修订草案二审稿），并配套面向法学界的零代码在线复核中心与公众/研究报告。
+- **LEAN-CHINA-LAW** 走**广度与深度并重、机器证明与法学复核闭环**的路线：在完成全部 300 部现行全国性法律、584 部行政法规与两高现行司法解释排查的基础上，深入开展超 2.5 万项 Lean 4 数学证明与修法草案事前压力测试（如《企业破产法》2026 年修订草案二审稿），并配套面向法学界的零代码在线复核中心与公众/研究报告。
 
 ### 中文及大中华区形式化法学开源生态
 
@@ -227,74 +232,117 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 <!-- contributors:start -->
 <p>
   <a href="https://github.com/1152405245hwc-coder" title="@1152405245hwc-coder"><img src="https://avatars.githubusercontent.com/u/279400421?v=4&amp;s=96" width="52" height="52" alt="@1152405245hwc-coder" /></a>
+  <a href="https://github.com/2334602112-collab" title="@2334602112-collab"><img src="https://avatars.githubusercontent.com/u/306141445?v=4&amp;s=96" width="52" height="52" alt="@2334602112-collab" /></a>
+  <a href="https://github.com/394112866-spec" title="@394112866-spec"><img src="https://avatars.githubusercontent.com/u/246461481?u=6a74395546173f1dc11e649a5e15eeb2dddf13bd&amp;v=4&amp;s=96" width="52" height="52" alt="@394112866-spec" /></a>
+  <a href="https://github.com/940919261" title="@940919261"><img src="https://avatars.githubusercontent.com/u/353994453?v=4&amp;s=96" width="52" height="52" alt="@940919261" /></a>
+  <a href="https://github.com/a764506248" title="@a764506248"><img src="https://avatars.githubusercontent.com/u/23287112?v=4&amp;s=96" width="52" height="52" alt="@a764506248" /></a>
   <a href="https://github.com/Acfufu" title="@Acfufu"><img src="https://avatars.githubusercontent.com/u/73582072?v=4&amp;s=96" width="52" height="52" alt="@Acfufu" /></a>
   <a href="https://github.com/alan-yahya" title="@alan-yahya"><img src="https://avatars.githubusercontent.com/u/67372285?v=4&amp;s=96" width="52" height="52" alt="@alan-yahya" /></a>
   <a href="https://github.com/alexfanzong" title="@alexfanzong"><img src="https://avatars.githubusercontent.com/u/252719942?v=4&amp;s=96" width="52" height="52" alt="@alexfanzong" /></a>
   <a href="https://github.com/asecond001" title="@asecond001"><img src="https://avatars.githubusercontent.com/u/45568874?v=4&amp;s=96" width="52" height="52" alt="@asecond001" /></a>
   <a href="https://github.com/Athanasy-uni" title="@Athanasy-uni"><img src="https://avatars.githubusercontent.com/u/72398914?v=4&amp;s=96" width="52" height="52" alt="@Athanasy-uni" /></a>
   <a href="https://github.com/baiyu-bit" title="@baiyu-bit"><img src="https://avatars.githubusercontent.com/u/369393859?v=4&amp;s=96" width="52" height="52" alt="@baiyu-bit" /></a>
+  <a href="https://github.com/blgbin413-cmyk" title="@blgbin413-cmyk"><img src="https://avatars.githubusercontent.com/u/288025846?v=4&amp;s=96" width="52" height="52" alt="@blgbin413-cmyk" /></a>
   <a href="https://github.com/byronwangby-rgb" title="@byronwangby-rgb"><img src="https://avatars.githubusercontent.com/u/289594356?v=4&amp;s=96" width="52" height="52" alt="@byronwangby-rgb" /></a>
   <a href="https://github.com/Charlie-Wang-03" title="@Charlie-Wang-03"><img src="https://avatars.githubusercontent.com/u/133667618?v=4&amp;s=96" width="52" height="52" alt="@Charlie-Wang-03" /></a>
   <a href="https://github.com/ChenfaZheng" title="@ChenfaZheng"><img src="https://avatars.githubusercontent.com/u/80394200?v=4&amp;s=96" width="52" height="52" alt="@ChenfaZheng" /></a>
+  <a href="https://github.com/cjlmwcy" title="@cjlmwcy"><img src="https://avatars.githubusercontent.com/u/20314787?v=4&amp;s=96" width="52" height="52" alt="@cjlmwcy" /></a>
   <a href="https://github.com/congwen-dotcom" title="@congwen-dotcom"><img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="52" height="52" alt="@congwen-dotcom" /></a>
   <a href="https://github.com/crazywoola" title="@crazywoola"><img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="52" height="52" alt="@crazywoola" /></a>
   <a href="https://github.com/cuplerGan" title="@cuplerGan"><img src="https://avatars.githubusercontent.com/u/270274574?v=4&amp;s=96" width="52" height="52" alt="@cuplerGan" /></a>
-  <a href="https://github.com/Furinaaa-Cancan" title="@Furinaaa-Cancan"><img src="https://avatars.githubusercontent.com/u/178565715?u=a7babda47b0d2841a5d1d2285c9cd7897790834d&amp;v=4&amp;s=96" width="52" height="52" alt="@Furinaaa-Cancan" /></a>
+  <a href="https://github.com/cydjohn" title="@cydjohn"><img src="https://avatars.githubusercontent.com/u/3670895?v=4&amp;s=96" width="52" height="52" alt="@cydjohn" /></a>
+  <a href="https://github.com/Egbertjing" title="@Egbertjing"><img src="https://avatars.githubusercontent.com/u/91329273?v=4&amp;s=96" width="52" height="52" alt="@Egbertjing" /></a>
+  <a href="https://github.com/Foamfish01" title="@Foamfish01"><img src="https://avatars.githubusercontent.com/u/198755113?v=4&amp;s=96" width="52" height="52" alt="@Foamfish01" /></a>
+  <a href="https://github.com/Furinaaa-Cancan" title="@Furinaaa-Cancan"><img src="https://avatars.githubusercontent.com/u/178565715?v=4&amp;s=96" width="52" height="52" alt="@Furinaaa-Cancan" /></a>
+  <a href="https://github.com/Fzufixer" title="@Fzufixer"><img src="https://avatars.githubusercontent.com/u/147059765?v=4&amp;s=96" width="52" height="52" alt="@Fzufixer" /></a>
   <a href="https://github.com/GarrisonDivision" title="@GarrisonDivision"><img src="https://avatars.githubusercontent.com/u/143795476?v=4&amp;s=96" width="52" height="52" alt="@GarrisonDivision" /></a>
+  <a href="https://github.com/gugu1031" title="@gugu1031"><img src="https://avatars.githubusercontent.com/u/286720428?v=4&amp;s=96" width="52" height="52" alt="@gugu1031" /></a>
+  <a href="https://github.com/HammudLee" title="@HammudLee"><img src="https://avatars.githubusercontent.com/u/317372354?v=4&amp;s=96" width="52" height="52" alt="@HammudLee" /></a>
+  <a href="https://github.com/haotw" title="@haotw"><img src="https://avatars.githubusercontent.com/u/192416240?v=4&amp;s=96" width="52" height="52" alt="@haotw" /></a>
   <a href="https://github.com/HDH666" title="@HDH666"><img src="https://avatars.githubusercontent.com/u/64251988?v=4&amp;s=96" width="52" height="52" alt="@HDH666" /></a>
+  <a href="https://github.com/hello2020-01-01" title="@hello2020-01-01"><img src="https://avatars.githubusercontent.com/u/59402871?v=4&amp;s=96" width="52" height="52" alt="@hello2020-01-01" /></a>
+  <a href="https://github.com/howtoenter" title="@howtoenter"><img src="https://avatars.githubusercontent.com/u/89368772?v=4&amp;s=96" width="52" height="52" alt="@howtoenter" /></a>
+  <a href="https://github.com/jianhaoling0610-dot" title="@jianhaoling0610-dot"><img src="https://avatars.githubusercontent.com/u/287115844?v=4&amp;s=96" width="52" height="52" alt="@jianhaoling0610-dot" /></a>
   <a href="https://github.com/jiashenggu" title="@jiashenggu"><img src="https://avatars.githubusercontent.com/u/32376856?v=4&amp;s=96" width="52" height="52" alt="@jiashenggu" /></a>
+  <a href="https://github.com/Juwan-Hwang" title="@Juwan-Hwang"><img src="https://avatars.githubusercontent.com/u/180104975?v=4&amp;s=96" width="52" height="52" alt="@Juwan-Hwang" /></a>
   <a href="https://github.com/King-ty" title="@King-ty"><img src="https://avatars.githubusercontent.com/u/56447783?v=4&amp;s=96" width="52" height="52" alt="@King-ty" /></a>
+  <a href="https://github.com/kmm135" title="@kmm135"><img src="https://avatars.githubusercontent.com/u/81271085?v=4&amp;s=96" width="52" height="52" alt="@kmm135" /></a>
+  <a href="https://github.com/KoshiBebop" title="@KoshiBebop"><img src="https://avatars.githubusercontent.com/u/95186835?v=4&amp;s=96" width="52" height="52" alt="@KoshiBebop" /></a>
+  <a href="https://github.com/Kuwernv" title="@Kuwernv"><img src="https://avatars.githubusercontent.com/u/33003789?v=4&amp;s=96" width="52" height="52" alt="@Kuwernv" /></a>
   <a href="https://github.com/laazy" title="@laazy"><img src="https://avatars.githubusercontent.com/u/27678339?v=4&amp;s=96" width="52" height="52" alt="@laazy" /></a>
   <a href="https://github.com/LaDeFire" title="@LaDeFire"><img src="https://avatars.githubusercontent.com/u/302746471?v=4&amp;s=96" width="52" height="52" alt="@LaDeFire" /></a>
   <a href="https://github.com/LaugHan" title="@LaugHan"><img src="https://avatars.githubusercontent.com/u/41116918?v=4&amp;s=96" width="52" height="52" alt="@LaugHan" /></a>
+  <a href="https://github.com/lawyerding" title="@lawyerding"><img src="https://avatars.githubusercontent.com/u/370571359?u=69d7adeea469af6ee673e088cba23dc7d2da224e&amp;v=4&amp;s=96" width="52" height="52" alt="@lawyerding" /></a>
   <a href="https://github.com/LianghongMo" title="@LianghongMo"><img src="https://avatars.githubusercontent.com/u/119024240?v=4&amp;s=96" width="52" height="52" alt="@LianghongMo" /></a>
   <a href="https://github.com/linbing110" title="@linbing110"><img src="https://avatars.githubusercontent.com/u/202642616?v=4&amp;s=96" width="52" height="52" alt="@linbing110" /></a>
+  <a href="https://github.com/LuckVd" title="@LuckVd"><img src="https://avatars.githubusercontent.com/u/37114923?v=4&amp;s=96" width="52" height="52" alt="@LuckVd" /></a>
   <a href="https://github.com/Luminous50" title="@Luminous50"><img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="52" height="52" alt="@Luminous50" /></a>
+  <a href="https://github.com/luwenkai1997" title="@luwenkai1997"><img src="https://avatars.githubusercontent.com/u/36141363?v=4&amp;s=96" width="52" height="52" alt="@luwenkai1997" /></a>
   <a href="https://github.com/maix00" title="@maix00"><img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="52" height="52" alt="@maix00" /></a>
   <a href="https://github.com/mengmengjiang1999" title="@mengmengjiang1999"><img src="https://avatars.githubusercontent.com/u/37472162?v=4&amp;s=96" width="52" height="52" alt="@mengmengjiang1999" /></a>
   <a href="https://github.com/messyqokee" title="@messyqokee"><img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="52" height="52" alt="@messyqokee" /></a>
+  <a href="https://github.com/Mikkalis2" title="@Mikkalis2"><img src="https://avatars.githubusercontent.com/u/348165494?v=4&amp;s=96" width="52" height="52" alt="@Mikkalis2" /></a>
+  <a href="https://github.com/Mu-scorpio" title="@Mu-scorpio"><img src="https://avatars.githubusercontent.com/u/110591757?v=4&amp;s=96" width="52" height="52" alt="@Mu-scorpio" /></a>
+  <a href="https://github.com/myYangyunfan" title="@myYangyunfan"><img src="https://avatars.githubusercontent.com/u/285261534?v=4&amp;s=96" width="52" height="52" alt="@myYangyunfan" /></a>
+  <a href="https://github.com/new-master" title="@new-master"><img src="https://avatars.githubusercontent.com/u/23660492?u=8a2d29631417bc633a76cb1bd56fc33f1918238f&amp;v=4&amp;s=96" width="52" height="52" alt="@new-master" /></a>
   <a href="https://github.com/Nimm0ny" title="@Nimm0ny"><img src="https://avatars.githubusercontent.com/u/256015767?v=4&amp;s=96" width="52" height="52" alt="@Nimm0ny" /></a>
+  <a href="https://github.com/Ningqifeng2026" title="@Ningqifeng2026"><img src="https://avatars.githubusercontent.com/u/318164941?v=4&amp;s=96" width="52" height="52" alt="@Ningqifeng2026" /></a>
+  <a href="https://github.com/nintendomustdie" title="@nintendomustdie"><img src="https://avatars.githubusercontent.com/u/207826285?v=4&amp;s=96" width="52" height="52" alt="@nintendomustdie" /></a>
+  <a href="https://github.com/panh99" title="@panh99"><img src="https://avatars.githubusercontent.com/u/134433891?v=4&amp;s=96" width="52" height="52" alt="@panh99" /></a>
   <a href="https://github.com/Penryn-wu" title="@Penryn-wu"><img src="https://avatars.githubusercontent.com/u/317384188?v=4&amp;s=96" width="52" height="52" alt="@Penryn-wu" /></a>
   <a href="https://github.com/picasso250" title="@picasso250"><img src="https://avatars.githubusercontent.com/u/1884104?v=4&amp;s=96" width="52" height="52" alt="@picasso250" /></a>
+  <a href="https://github.com/Practicalladder" title="@Practicalladder"><img src="https://avatars.githubusercontent.com/u/93530685?v=4&amp;s=96" width="52" height="52" alt="@Practicalladder" /></a>
+  <a href="https://github.com/PrayerFang" title="@PrayerFang"><img src="https://avatars.githubusercontent.com/u/5929855?v=4&amp;s=96" width="52" height="52" alt="@PrayerFang" /></a>
   <a href="https://github.com/randomcat4" title="@randomcat4"><img src="https://avatars.githubusercontent.com/u/273058269?v=4&amp;s=96" width="52" height="52" alt="@randomcat4" /></a>
   <a href="https://github.com/RichardHuang0001" title="@RichardHuang0001"><img src="https://avatars.githubusercontent.com/u/92980576?v=4&amp;s=96" width="52" height="52" alt="@RichardHuang0001" /></a>
   <a href="https://github.com/ripple-zhu" title="@ripple-zhu"><img src="https://avatars.githubusercontent.com/u/367739163?v=4&amp;s=96" width="52" height="52" alt="@ripple-zhu" /></a>
+  <a href="https://github.com/ruwoxichen11" title="@ruwoxichen11"><img src="https://avatars.githubusercontent.com/u/204110052?v=4&amp;s=96" width="52" height="52" alt="@ruwoxichen11" /></a>
   <a href="https://github.com/SamirXueFCIPS" title="@SamirXueFCIPS"><img src="https://avatars.githubusercontent.com/u/369047295?v=4&amp;s=96" width="52" height="52" alt="@SamirXueFCIPS" /></a>
   <a href="https://github.com/SCP-2048" title="@SCP-2048"><img src="https://avatars.githubusercontent.com/u/64072482?v=4&amp;s=96" width="52" height="52" alt="@SCP-2048" /></a>
   <a href="https://github.com/scruple2026" title="@scruple2026"><img src="https://avatars.githubusercontent.com/u/281195729?v=4&amp;s=96" width="52" height="52" alt="@scruple2026" /></a>
+  <a href="https://github.com/SDFSCSFDSD" title="@SDFSCSFDSD"><img src="https://avatars.githubusercontent.com/u/221499281?v=4&amp;s=96" width="52" height="52" alt="@SDFSCSFDSD" /></a>
   <a href="https://github.com/shay42z" title="@shay42z"><img src="https://avatars.githubusercontent.com/u/340015957?v=4&amp;s=96" width="52" height="52" alt="@shay42z" /></a>
-  <a href="https://github.com/Shinyeiceblue" title="@Shinyeiceblue"><img src="https://avatars.githubusercontent.com/u/90507671?u=4b30a832167bec3d869cc998933cad8d91843d0d&amp;v=4&amp;s=96" width="52" height="52" alt="@Shinyeiceblue" /></a>
+  <a href="https://github.com/Shinyeiceblue" title="@Shinyeiceblue"><img src="https://avatars.githubusercontent.com/u/90507671?v=4&amp;s=96" width="52" height="52" alt="@Shinyeiceblue" /></a>
   <a href="https://github.com/Sierror0908" title="@Sierror0908"><img src="https://avatars.githubusercontent.com/u/168181687?v=4&amp;s=96" width="52" height="52" alt="@Sierror0908" /></a>
-  <a href="https://github.com/Sorenyou" title="@Sorenyou"><img src="https://avatars.githubusercontent.com/u/102862945?u=7ff438c2cf75a66038ae4fdbb0d0343a553e5a7a&amp;v=4&amp;s=96" width="52" height="52" alt="@Sorenyou" /></a>
-  <a href="https://github.com/sunyufeilaw" title="@sunyufeilaw"><img src="https://avatars.githubusercontent.com/u/135318101?v=4&amp;s=96" width="52" height="52" alt="@sunyufeilaw" /></a>
+  <a href="https://github.com/Sorenyou" title="@Sorenyou"><img src="https://avatars.githubusercontent.com/u/102862945?v=4&amp;s=96" width="52" height="52" alt="@Sorenyou" /></a>
+  <a href="https://github.com/Sunburst07" title="@Sunburst07"><img src="https://avatars.githubusercontent.com/u/304531735?u=18fbc1923acc4d1ae71fe6718e896fd0ac24136c&amp;v=4&amp;s=96" width="52" height="52" alt="@Sunburst07" /></a>
+  <a href="https://github.com/sunyufeilaw" title="@sunyufeilaw"><img src="https://avatars.githubusercontent.com/u/135318101?u=08e89bc5e983d72be967b103494b2be217d9f3c6&amp;v=4&amp;s=96" width="52" height="52" alt="@sunyufeilaw" /></a>
   <a href="https://github.com/SZULIN02" title="@SZULIN02"><img src="https://avatars.githubusercontent.com/u/360780132?v=4&amp;s=96" width="52" height="52" alt="@SZULIN02" /></a>
   <a href="https://github.com/taohuang1998th-droid" title="@taohuang1998th-droid"><img src="https://avatars.githubusercontent.com/u/269095561?v=4&amp;s=96" width="52" height="52" alt="@taohuang1998th-droid" /></a>
-  <a href="https://github.com/TingRubato" title="@TingRubato"><img src="https://avatars.githubusercontent.com/u/29974463?u=90e21a077d5b1efdfafeeaac39060291cc8ec705&amp;v=4&amp;s=96" width="52" height="52" alt="@TingRubato" /></a>
+  <a href="https://github.com/TingRubato" title="@TingRubato"><img src="https://avatars.githubusercontent.com/u/29974463?v=4&amp;s=96" width="52" height="52" alt="@TingRubato" /></a>
   <a href="https://github.com/tongkeliu" title="@tongkeliu"><img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="52" height="52" alt="@tongkeliu" /></a>
+  <a href="https://github.com/topologic007" title="@topologic007"><img src="https://avatars.githubusercontent.com/u/166348729?v=4&amp;s=96" width="52" height="52" alt="@topologic007" /></a>
   <a href="https://github.com/Trut2110" title="@Trut2110"><img src="https://avatars.githubusercontent.com/u/178450668?v=4&amp;s=96" width="52" height="52" alt="@Trut2110" /></a>
   <a href="https://github.com/vexpaer" title="@vexpaer"><img src="https://avatars.githubusercontent.com/u/57309907?u=d3853c894a65da5f03e6b0f3231fe89f401f0f98&amp;v=4&amp;s=96" width="52" height="52" alt="@vexpaer" /></a>
   <a href="https://github.com/viceversah90-commits" title="@viceversah90-commits"><img src="https://avatars.githubusercontent.com/u/293065612?v=4&amp;s=96" width="52" height="52" alt="@viceversah90-commits" /></a>
+  <a href="https://github.com/Vierblatt" title="@Vierblatt"><img src="https://avatars.githubusercontent.com/u/185149007?v=4&amp;s=96" width="52" height="52" alt="@Vierblatt" /></a>
   <a href="https://github.com/visail" title="@visail"><img src="https://avatars.githubusercontent.com/u/16912179?v=4&amp;s=96" width="52" height="52" alt="@visail" /></a>
   <a href="https://github.com/w1ndz321" title="@w1ndz321"><img src="https://avatars.githubusercontent.com/u/106135010?v=4&amp;s=96" width="52" height="52" alt="@w1ndz321" /></a>
   <a href="https://github.com/weartem13" title="@weartem13"><img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="52" height="52" alt="@weartem13" /></a>
   <a href="https://github.com/WenjieChenfromChina" title="@WenjieChenfromChina"><img src="https://avatars.githubusercontent.com/u/159882841?v=4&amp;s=96" width="52" height="52" alt="@WenjieChenfromChina" /></a>
   <a href="https://github.com/xueli142" title="@xueli142"><img src="https://avatars.githubusercontent.com/u/186011366?v=4&amp;s=96" width="52" height="52" alt="@xueli142" /></a>
-  <a href="https://github.com/Xukye" title="@Xukye"><img src="https://avatars.githubusercontent.com/u/258487684?u=630446981025a9324e079a81cf844061a086b3ae&amp;v=4&amp;s=96" width="52" height="52" alt="@Xukye" /></a>
+  <a href="https://github.com/Xukye" title="@Xukye"><img src="https://avatars.githubusercontent.com/u/258487684?v=4&amp;s=96" width="52" height="52" alt="@Xukye" /></a>
+  <a href="https://github.com/yiningchen1996" title="@yiningchen1996"><img src="https://avatars.githubusercontent.com/u/252845515?v=4&amp;s=96" width="52" height="52" alt="@yiningchen1996" /></a>
   <a href="https://github.com/YinkaiYu" title="@YinkaiYu"><img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="52" height="52" alt="@YinkaiYu" /></a>
   <a href="https://github.com/youwei16" title="@youwei16"><img src="https://avatars.githubusercontent.com/u/40784982?v=4&amp;s=96" width="52" height="52" alt="@youwei16" /></a>
   <a href="https://github.com/yuhaodi11-maker" title="@yuhaodi11-maker"><img src="https://avatars.githubusercontent.com/u/297318140?v=4&amp;s=96" width="52" height="52" alt="@yuhaodi11-maker" /></a>
   <a href="https://github.com/zaenzhang" title="@zaenzhang"><img src="https://avatars.githubusercontent.com/u/23573175?v=4&amp;s=96" width="52" height="52" alt="@zaenzhang" /></a>
+  <a href="https://github.com/ZeYyX711" title="@ZeYyX711"><img src="https://avatars.githubusercontent.com/u/110070843?u=f4f7c468f87e8d2b97fcb56207a477661c8db539&amp;v=4&amp;s=96" width="52" height="52" alt="@ZeYyX711" /></a>
   <a href="https://github.com/Zhen1999" title="@Zhen1999"><img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="52" height="52" alt="@Zhen1999" /></a>
   <a href="https://github.com/zhoukirk" title="@zhoukirk"><img src="https://avatars.githubusercontent.com/u/197412012?v=4&amp;s=96" width="52" height="52" alt="@zhoukirk" /></a>
+  <a href="https://github.com/ziwangprincex" title="@ziwangprincex"><img src="https://avatars.githubusercontent.com/u/148463879?v=4&amp;s=96" width="52" height="52" alt="@ziwangprincex" /></a>
+  <a href="https://github.com/ztygemini-tech" title="@ztygemini-tech"><img src="https://avatars.githubusercontent.com/u/262260210?v=4&amp;s=96" width="52" height="52" alt="@ztygemini-tech" /></a>
+  <a href="https://github.com/zzr20060225-design" title="@zzr20060225-design"><img src="https://avatars.githubusercontent.com/u/370580185?v=4&amp;s=96" width="52" height="52" alt="@zzr20060225-design" /></a>
 </p>
 <details>
-  <summary>按字母查看全部 60 位贡献者名单</summary>
-  <p><a href="https://github.com/1152405245hwc-coder">@1152405245hwc-coder</a> · <a href="https://github.com/Acfufu">@Acfufu</a> · <a href="https://github.com/alan-yahya">@alan-yahya</a> · <a href="https://github.com/alexfanzong">@alexfanzong</a> · <a href="https://github.com/asecond001">@asecond001</a> · <a href="https://github.com/Athanasy-uni">@Athanasy-uni</a> · <a href="https://github.com/baiyu-bit">@baiyu-bit</a> · <a href="https://github.com/byronwangby-rgb">@byronwangby-rgb</a> · <a href="https://github.com/Charlie-Wang-03">@Charlie-Wang-03</a> · <a href="https://github.com/ChenfaZheng">@ChenfaZheng</a> · <a href="https://github.com/congwen-dotcom">@congwen-dotcom</a> · <a href="https://github.com/crazywoola">@crazywoola</a> · <a href="https://github.com/cuplerGan">@cuplerGan</a> · <a href="https://github.com/Furinaaa-Cancan">@Furinaaa-Cancan</a> · <a href="https://github.com/GarrisonDivision">@GarrisonDivision</a> · <a href="https://github.com/HDH666">@HDH666</a> · <a href="https://github.com/jiashenggu">@jiashenggu</a> · <a href="https://github.com/King-ty">@King-ty</a> · <a href="https://github.com/laazy">@laazy</a> · <a href="https://github.com/LaDeFire">@LaDeFire</a> · <a href="https://github.com/LaugHan">@LaugHan</a> · <a href="https://github.com/LianghongMo">@LianghongMo</a> · <a href="https://github.com/linbing110">@linbing110</a> · <a href="https://github.com/Luminous50">@Luminous50</a> · <a href="https://github.com/maix00">@maix00</a> · <a href="https://github.com/mengmengjiang1999">@mengmengjiang1999</a> · <a href="https://github.com/messyqokee">@messyqokee</a> · <a href="https://github.com/Nimm0ny">@Nimm0ny</a> · <a href="https://github.com/Penryn-wu">@Penryn-wu</a> · <a href="https://github.com/picasso250">@picasso250</a> · <a href="https://github.com/randomcat4">@randomcat4</a> · <a href="https://github.com/RichardHuang0001">@RichardHuang0001</a> · <a href="https://github.com/ripple-zhu">@ripple-zhu</a> · <a href="https://github.com/SamirXueFCIPS">@SamirXueFCIPS</a> · <a href="https://github.com/SCP-2048">@SCP-2048</a> · <a href="https://github.com/scruple2026">@scruple2026</a> · <a href="https://github.com/shay42z">@shay42z</a> · <a href="https://github.com/Shinyeiceblue">@Shinyeiceblue</a> · <a href="https://github.com/Sierror0908">@Sierror0908</a> · <a href="https://github.com/Sorenyou">@Sorenyou</a> · <a href="https://github.com/sunyufeilaw">@sunyufeilaw</a> · <a href="https://github.com/SZULIN02">@SZULIN02</a> · <a href="https://github.com/taohuang1998th-droid">@taohuang1998th-droid</a> · <a href="https://github.com/TingRubato">@TingRubato</a> · <a href="https://github.com/tongkeliu">@tongkeliu</a> · <a href="https://github.com/Trut2110">@Trut2110</a> · <a href="https://github.com/vexpaer">@vexpaer</a> · <a href="https://github.com/viceversah90-commits">@viceversah90-commits</a> · <a href="https://github.com/visail">@visail</a> · <a href="https://github.com/w1ndz321">@w1ndz321</a> · <a href="https://github.com/weartem13">@weartem13</a> · <a href="https://github.com/WenjieChenfromChina">@WenjieChenfromChina</a> · <a href="https://github.com/xueli142">@xueli142</a> · <a href="https://github.com/Xukye">@Xukye</a> · <a href="https://github.com/YinkaiYu">@YinkaiYu</a> · <a href="https://github.com/youwei16">@youwei16</a> · <a href="https://github.com/yuhaodi11-maker">@yuhaodi11-maker</a> · <a href="https://github.com/zaenzhang">@zaenzhang</a> · <a href="https://github.com/Zhen1999">@Zhen1999</a> · <a href="https://github.com/zhoukirk">@zhoukirk</a></p>
+  <summary>按字母查看全部 102 位贡献者名单</summary>
+  <p><a href="https://github.com/1152405245hwc-coder">@1152405245hwc-coder</a> · <a href="https://github.com/2334602112-collab">@2334602112-collab</a> · <a href="https://github.com/394112866-spec">@394112866-spec</a> · <a href="https://github.com/940919261">@940919261</a> · <a href="https://github.com/a764506248">@a764506248</a> · <a href="https://github.com/Acfufu">@Acfufu</a> · <a href="https://github.com/alan-yahya">@alan-yahya</a> · <a href="https://github.com/alexfanzong">@alexfanzong</a> · <a href="https://github.com/asecond001">@asecond001</a> · <a href="https://github.com/Athanasy-uni">@Athanasy-uni</a> · <a href="https://github.com/baiyu-bit">@baiyu-bit</a> · <a href="https://github.com/blgbin413-cmyk">@blgbin413-cmyk</a> · <a href="https://github.com/byronwangby-rgb">@byronwangby-rgb</a> · <a href="https://github.com/Charlie-Wang-03">@Charlie-Wang-03</a> · <a href="https://github.com/ChenfaZheng">@ChenfaZheng</a> · <a href="https://github.com/cjlmwcy">@cjlmwcy</a> · <a href="https://github.com/congwen-dotcom">@congwen-dotcom</a> · <a href="https://github.com/crazywoola">@crazywoola</a> · <a href="https://github.com/cuplerGan">@cuplerGan</a> · <a href="https://github.com/cydjohn">@cydjohn</a> · <a href="https://github.com/Egbertjing">@Egbertjing</a> · <a href="https://github.com/Foamfish01">@Foamfish01</a> · <a href="https://github.com/Furinaaa-Cancan">@Furinaaa-Cancan</a> · <a href="https://github.com/Fzufixer">@Fzufixer</a> · <a href="https://github.com/GarrisonDivision">@GarrisonDivision</a> · <a href="https://github.com/gugu1031">@gugu1031</a> · <a href="https://github.com/HammudLee">@HammudLee</a> · <a href="https://github.com/haotw">@haotw</a> · <a href="https://github.com/HDH666">@HDH666</a> · <a href="https://github.com/hello2020-01-01">@hello2020-01-01</a> · <a href="https://github.com/howtoenter">@howtoenter</a> · <a href="https://github.com/jianhaoling0610-dot">@jianhaoling0610-dot</a> · <a href="https://github.com/jiashenggu">@jiashenggu</a> · <a href="https://github.com/Juwan-Hwang">@Juwan-Hwang</a> · <a href="https://github.com/King-ty">@King-ty</a> · <a href="https://github.com/kmm135">@kmm135</a> · <a href="https://github.com/KoshiBebop">@KoshiBebop</a> · <a href="https://github.com/Kuwernv">@Kuwernv</a> · <a href="https://github.com/laazy">@laazy</a> · <a href="https://github.com/LaDeFire">@LaDeFire</a> · <a href="https://github.com/LaugHan">@LaugHan</a> · <a href="https://github.com/lawyerding">@lawyerding</a> · <a href="https://github.com/LianghongMo">@LianghongMo</a> · <a href="https://github.com/linbing110">@linbing110</a> · <a href="https://github.com/LuckVd">@LuckVd</a> · <a href="https://github.com/Luminous50">@Luminous50</a> · <a href="https://github.com/luwenkai1997">@luwenkai1997</a> · <a href="https://github.com/maix00">@maix00</a> · <a href="https://github.com/mengmengjiang1999">@mengmengjiang1999</a> · <a href="https://github.com/messyqokee">@messyqokee</a> · <a href="https://github.com/Mikkalis2">@Mikkalis2</a> · <a href="https://github.com/Mu-scorpio">@Mu-scorpio</a> · <a href="https://github.com/myYangyunfan">@myYangyunfan</a> · <a href="https://github.com/new-master">@new-master</a> · <a href="https://github.com/Nimm0ny">@Nimm0ny</a> · <a href="https://github.com/Ningqifeng2026">@Ningqifeng2026</a> · <a href="https://github.com/nintendomustdie">@nintendomustdie</a> · <a href="https://github.com/panh99">@panh99</a> · <a href="https://github.com/Penryn-wu">@Penryn-wu</a> · <a href="https://github.com/picasso250">@picasso250</a> · <a href="https://github.com/Practicalladder">@Practicalladder</a> · <a href="https://github.com/PrayerFang">@PrayerFang</a> · <a href="https://github.com/randomcat4">@randomcat4</a> · <a href="https://github.com/RichardHuang0001">@RichardHuang0001</a> · <a href="https://github.com/ripple-zhu">@ripple-zhu</a> · <a href="https://github.com/ruwoxichen11">@ruwoxichen11</a> · <a href="https://github.com/SamirXueFCIPS">@SamirXueFCIPS</a> · <a href="https://github.com/SCP-2048">@SCP-2048</a> · <a href="https://github.com/scruple2026">@scruple2026</a> · <a href="https://github.com/SDFSCSFDSD">@SDFSCSFDSD</a> · <a href="https://github.com/shay42z">@shay42z</a> · <a href="https://github.com/Shinyeiceblue">@Shinyeiceblue</a> · <a href="https://github.com/Sierror0908">@Sierror0908</a> · <a href="https://github.com/Sorenyou">@Sorenyou</a> · <a href="https://github.com/Sunburst07">@Sunburst07</a> · <a href="https://github.com/sunyufeilaw">@sunyufeilaw</a> · <a href="https://github.com/SZULIN02">@SZULIN02</a> · <a href="https://github.com/taohuang1998th-droid">@taohuang1998th-droid</a> · <a href="https://github.com/TingRubato">@TingRubato</a> · <a href="https://github.com/tongkeliu">@tongkeliu</a> · <a href="https://github.com/topologic007">@topologic007</a> · <a href="https://github.com/Trut2110">@Trut2110</a> · <a href="https://github.com/vexpaer">@vexpaer</a> · <a href="https://github.com/viceversah90-commits">@viceversah90-commits</a> · <a href="https://github.com/Vierblatt">@Vierblatt</a> · <a href="https://github.com/visail">@visail</a> · <a href="https://github.com/w1ndz321">@w1ndz321</a> · <a href="https://github.com/weartem13">@weartem13</a> · <a href="https://github.com/WenjieChenfromChina">@WenjieChenfromChina</a> · <a href="https://github.com/xueli142">@xueli142</a> · <a href="https://github.com/Xukye">@Xukye</a> · <a href="https://github.com/yiningchen1996">@yiningchen1996</a> · <a href="https://github.com/YinkaiYu">@YinkaiYu</a> · <a href="https://github.com/youwei16">@youwei16</a> · <a href="https://github.com/yuhaodi11-maker">@yuhaodi11-maker</a> · <a href="https://github.com/zaenzhang">@zaenzhang</a> · <a href="https://github.com/ZeYyX711">@ZeYyX711</a> · <a href="https://github.com/Zhen1999">@Zhen1999</a> · <a href="https://github.com/zhoukirk">@zhoukirk</a> · <a href="https://github.com/ziwangprincex">@ziwangprincex</a> · <a href="https://github.com/ztygemini-tech">@ztygemini-tech</a> · <a href="https://github.com/zzr20060225-design">@zzr20060225-design</a></p>
 </details>
 <!-- contributors:end -->
 
 - **开源协议**：本项目代码、验证模型与研究文档采用 **Apache License 2.0**（详见 [`LICENSE`](LICENSE)）；`corpus/` 目录内收录的中国法律法规与司法解释原文依据《中华人民共和国著作权法》第五条第（一）项属于公有领域文件（详见 [`NOTICE`](NOTICE)）。
 - **免责声明**：本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，**不构成任何具体案件、劳动争议、遗产分配或税务申报的正式法律意见、律师建议、税务筹划方案或司法裁判依据**。现实个案请结合全部证据材料、最新有效规定与专业律师、税务师意见处理。
+- **外号说明**：「谕示裁定枢机」是社区给项目起的外号（含官网部分视觉彩蛋），系致敬游戏《原神》；本项目为独立开源社区项目，与《原神》官方无关。
 
 ## 八、学术引用
 
@@ -326,6 +374,6 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 ## 九、Star History
 
-开源不到 61 小时破百星、首周合并 1,247 份 PR；在 2026 年 12 月全球新建 Lean 仓库中 Fork 数位列第 2（仅次于 Google DeepMind），曾在 MIT 全球 Lean 趋势榜连续 10 期位居前四，并在综合趋势、Star 增长与证明活动三榜同时位列全球前十、均为法律类第 1。
+开源不到 61 小时破百星、首周合并 1,247 份 PR；在 2026 年 12 月全球新建超 10,000 个 Lean 仓库中 Fork 数位列第 2（仅次于 Google DeepMind）、Star 数第 5，计算法学话题 Star 与 Fork 均居全球第 1；曾在 MIT 全球 Lean 趋势榜连续 10 期位居前四，并在综合趋势、Star 增长与证明活动三榜同时位列全球前十、均为法律类第 1。
 
 [![GitHub Star 数量随时间的变化](https://api.star-history.com/svg?repos=lean-cn-law/lean-cn-law&type=Date)](https://www.star-history.com/#lean-cn-law/lean-cn-law&Date)

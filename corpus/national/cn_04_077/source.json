@@ -1,0 +1,16 @@
+[
+  {
+    "file": "cn_04_077.md",
+    "format": "single_md",
+    "parser": "unnumbered_decision",
+    "law_id": "cn_04_077",
+    "title_zh": "全国人民代表大会常务委员会关于中国人民解放军现役士兵衔级制度的决定",
+    "edition": "2022-02-28",
+    "effective": "2022-03-31",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "决定/2022/全国人民代表大会常务委员会关于中国人民解放军现役士兵衔级制度的决定.md",
+    "body_sha256": "e9b0d0468a06e56b455518f24e333c6508db268f8eeb8038368f196bc63bb460",
+    "statute_sha256": "f0bda949e292bcd502b8245d3ab5f93b3dd48f8f881fb1b122813c9082f2c11e"
+  }
+]

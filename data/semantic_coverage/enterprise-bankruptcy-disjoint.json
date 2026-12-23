@@ -1,0 +1,866 @@
+[
+  {
+    "law_id": "cn_03_020",
+    "article": "1",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art1_legislative_purpose_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "3",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art3_territorial_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art4_civil_procedure_supplement_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "5",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art5_cross_border_insolvency_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art6_employee_and_manager_duties_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art8_petition_materials_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art9_withdraw_petition_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art13_appoint_administrator_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art14_notice_and_announcement_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art14_twenty_five_day_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art15_relevant_personnel_duties_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art16_individual_repayment_void_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art17_obligor_payment_to_admin_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art18_executory_contract_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art18_two_month_and_thirty_day_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art19_lift_preservation_stay_execution_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art20_pending_litigation_stay_and_resume_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.GeneralAndAcceptance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.GeneralAndAcceptance.art21_centralized_jurisdiction_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art22_administrator_appointment_replacement_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art23_administrator_supervision_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art24_administrator_qualification_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art25_administrator_duties_precedence_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art26_pre_meeting_court_permission_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art27_fiduciary_duty_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art28_staff_and_remuneration_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art29_administrator_resignation_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art30_debtor_estate_scope_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art31_leap_year_one_year_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art31_one_year_avoidance_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art32_preferential_repayment_avoidance_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art32_six_month_and_benefit_proviso_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art34_recovery_of_avoided_or_void_property_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art37_collateral_redemption_cap_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art37_market_value_cap_one_fen_witness"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art38_general_retrieval_right_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art39_stoppage_in_transit_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art40_bankruptcy_setoff_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art40_one_year_cause_exception_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art41_bankruptcy_expense_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art42_common_interest_debt_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art43_expenses_and_termination_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.AdministratorAndEstate",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.AdministratorAndEstate.art43_one_fen_and_fifteen_day_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art44_creditor_exercise_under_law_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art45_claim_filing_period_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art45_start_day_candidates_non_tautological_witness"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art45_start_day_disagreement_domain_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art45_thirty_day_and_three_month_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "46",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art46_acceleration_and_interest_stop_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art47_special_claims_filable_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art48_filing_and_employee_claim_remedy_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art49_written_claim_filing_requirements_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art50_joint_creditors_filing_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art51_guarantor_recourse_filing_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art52_multiple_joint_debtors_full_filing_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art53_rescission_damages_filing_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art54_entrustment_agent_claim_filing_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art55_bill_drawee_claim_filing_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art56_supplementary_filing_and_bar_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art57_claim_roster_and_inspection_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art58_claim_verification_and_lawsuit_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art59_meeting_membership_and_voting_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art60_meeting_chair_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art61_meeting_powers_and_minutes_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art62_fifteen_day_and_quarter_one_fen_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art62_meeting_convening_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art63_fifteen_day_advance_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art63_fifteen_day_advance_notice_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.ClaimsAndCreditorsMeeting",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.ClaimsAndCreditorsMeeting.art69_major_act_reporting_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art71_reorganization_ruling_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art73_debtor_self_management_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art74_admin_appoint_debtor_managers_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art76_reorganization_retrieval_condition_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "77",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art77_dividend_and_equity_transfer_ban_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "78",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art78_terminate_reorganization_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "79",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art79_plan_submission_deadline_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "79",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art79_six_and_nine_month_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "80",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art80_plan_drafter_allocation_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "81",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art81_plan_contents_complete_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art82_voting_classes_and_small_claim_subgroup_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art83_social_insurance_protection_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art84_class_double_majority_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art84_double_majority_and_thirty_day_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art85_equity_holder_class_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art86_plan_adoption_and_approval_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art86_ten_and_thirty_day_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art87_best_interest_one_fen_and_thirty_day_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art87_cram_down_approval_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "88",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art88_failed_plan_termination_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "89",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art89_plan_execution_and_handover_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art90_supervision_period_duties_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "91",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art91_supervision_report_and_extension_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art92_plan_binding_effect_and_unfiled_claims_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Reorganization",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Reorganization.art94_reorganization_discharge_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art97_composition_resolution_threshold_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art97_double_majority_one_fen_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art98_composition_recognition_and_handover_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art99_failed_composition_termination_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "100",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art100_composition_binding_and_unfiled_claims_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art101_guarantor_rights_unaffected_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art102_debtor_composition_payment_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art103_void_composition_and_equal_ratio_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art104_catchup_ratio_one_fen_witness"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art104_composition_termination_and_catchup_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art105_unanimous_private_settlement_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.Composition",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.Composition.art106_composition_discharge_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art107_bankruptcy_declaration_and_service_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art107_five_and_ten_day_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art108_pre_declaration_termination_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "109",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art109_secured_priority_right_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "110",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art110_deficiency_and_waiver_to_ordinary_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "111",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art111_realization_plan_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "112",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art112_auction_and_state_restriction_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "113",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art113_waterfall_priority_and_conservation"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "114",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art114_currency_distribution_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art115_distribution_plan_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "116",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art116_distribution_execution_and_announcement_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "117",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art117_conditional_claim_deposit_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "118",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art118_two_month_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "118",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art118_unclaimed_deposit_two_months_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "119",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art119_pending_litigation_deposit_two_years_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "119",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art119_two_year_leap_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "120",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art120_termination_request_and_fifteen_days_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art121_deregistration_ten_days_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art121_ten_day_deregistration_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art122_admin_duty_termination_next_day_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art122_next_day_and_pending_litigation_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art123_additional_distribution_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art123_cost_threshold_disagreement_domain_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art123_cost_threshold_non_tautological_witness"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "124",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiquidationAndTermination",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiquidationAndTermination.art124_guarantor_continued_liability_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "125",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art125_executive_liability_and_three_year_ban_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "125",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art125_three_year_ban_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "126",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art126_meeting_attendance_and_statement_sanction_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "127",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art127_document_obstruction_fine_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "128",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art128_fraudulent_act_compensation_liability_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "129",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art129_unauthorized_departure_sanction_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "130",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art130_administrator_breach_liability_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "131",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art131_criminal_liability_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "132",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art132_historical_employee_super_priority_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "132",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art132_promulgation_and_effective_date_boundaries"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "133",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art133_policy_soe_bankruptcy_exception_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "134",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art134_financial_institution_bankruptcy_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "135",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art135_non_enterprise_org_reference_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "136",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.LiabilityAndSupplementary",
+    "theorem": "CnLaw.Semantics.CivilCommercial.EnterpriseBankruptcyDisjoint.LiabilityAndSupplementary.art136_effective_date_and_repeal_iff"
+  }
+]

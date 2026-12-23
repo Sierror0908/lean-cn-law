@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -22,16 +23,16 @@ private theorem not_pos (x : FactStatus) :
     x.not = .established ↔ x = .negated := by
   cases x <;> decide
 
-@[legal_source] def directInterest : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 20, "1.1"⟩,
+@[legal_source] def directInterest : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 20, "1.1"⟩,
        "（一）申请人与纠纷有直接的利害关系；"⟩
 
-@[legal_source] def respondent : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 20, "1.2"⟩,
+@[legal_source] def respondent : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 20, "1.2"⟩,
        "（二）有明确的被申请人；"⟩
 
-@[legal_source] def specific : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 20, "1.3"⟩,
+@[legal_source] def specific : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 20, "1.3"⟩,
        "（三）有具体的仲裁请求和事实、理由；"⟩
 
-@[legal_source] def jurisdiction : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 20, "1.4"⟩,
+@[legal_source] def jurisdiction : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 20, "1.4"⟩,
        "（四）属于农村土地承包仲裁委员会的受理范围。"⟩
 
 /-- 四个判断均须核实。申请人与纠纷的直接利害关系不同于第三人的利害关系。 -/
@@ -42,7 +43,7 @@ private theorem not_pos (x : FactStatus) :
   inScope : FactStatus
 
 @[legal_model] def qualifies : LegalModel (Application → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 20, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 20, "1"⟩,
        "申请农村土地承包经营纠纷仲裁应当符合下列条件："⟩
      methods := [.literal]
      supporting := [⟨directInterest, .relatedProvision, "申请人资格。"⟩,
@@ -74,7 +75,7 @@ theorem uncertain_scope :
   fingerprinted : FactStatus
 
 @[legal_model] def oralFiling : LegalModel (Oral → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 21, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 21, "2"⟩,
        "书面申请确有困难的，可以口头申请，由农村土地承包仲裁委员会记入笔录，经申请人核实后由其签名、盖章或者按指印。"⟩
      methods := [.literal]
      conclusion := "分别判断能否采用口头途径、该途径的笔录核实与确认手续是否齐备。"
@@ -94,16 +95,16 @@ theorem fingerprint_after_check :
     oralFiling.expected ⟨.established, .established, .negated, .negated, .negated, .negated⟩ =
       (.established, .negated) := by decide
 
-@[legal_source] def ineligible : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 22, "1.1"⟩,
+@[legal_source] def ineligible : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 22, "1.1"⟩,
        "（一）不符合申请条件；"⟩
 
-@[legal_source] def court : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 22, "1.2"⟩,
+@[legal_source] def court : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 22, "1.2"⟩,
        "（二）人民法院已受理该纠纷；"⟩
 
-@[legal_source] def elsewhere : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 22, "1.3"⟩,
+@[legal_source] def elsewhere : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 22, "1.3"⟩,
        "（三）法律规定该纠纷应当由其他机构处理；"⟩
 
-@[legal_source] def disposed : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 22, "1.4"⟩,
+@[legal_source] def disposed : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 22, "1.4"⟩,
        "（四）对该纠纷已有生效的判决、裁定、仲裁裁决、行政处理决定等。"⟩
 
 /-- 第22条的另外三项排除事实。已受理指法院受理同一纠纷，仅起诉不能代替。 -/
@@ -115,7 +116,7 @@ theorem fingerprint_after_check :
 /-- 三个输出依次是应受理、应不予受理、应终止。仅限第22条的原因。 -/
 @[legal_model] def review :
     LegalModel (Application → Bars → Bool → FactStatus × FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 22, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 22, "1"⟩,
        "农村土地承包仲裁委员会应当对仲裁申请予以审查，认为符合本法第二十条规定的，应当受理。有下列情形之一的，不予受理；已受理的，终止仲裁程序："⟩
      methods := [.literal, .systematic]
      supporting := [⟨ineligible, .relatedProvision, "回接第20条。"⟩,
@@ -157,7 +158,7 @@ theorem pending_court_record :
     review.expected ⟨.established, .established, .established, .established⟩
       ⟨.undetermined, .negated, .negated⟩ false = (.undetermined, .undetermined, .negated) := by decide
 
-@[legal_source] def notice : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 23, "1"⟩,
+@[legal_source] def notice : LawSource.SourceText := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 23, "1"⟩,
        "农村土地承包仲裁委员会决定受理的，应当自收到仲裁申请之日起五个工作日内，将受理通知书、仲裁规则和仲裁员名册送达申请人；决定不予受理或者终止仲裁程序的，应当自收到仲裁申请或者发现终止仲裁程序情形之日起五个工作日内书面通知申请人，并说明理由。"⟩
 
 @[legal_source] def periods : LawSource.SourceText :=
@@ -212,7 +213,7 @@ theorem adverse_boundaries :
 /-- 比较同一批次送达。lag 是收件至受理，after 是受理至送达，两个连续区间的工作日数。
 第一项是申请人按法第23条，第二、三项是被申请人按法第24条和规则第16条的时限。 -/
 @[legal_model] def service : LegalModel (Nat → Nat → Bool × Bool × Bool) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_008", "2010-01-01", .ordinary 24, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_008", "2009-06-27", .ordinary 24, "1"⟩,
        "农村土地承包仲裁委员会应当自受理仲裁申请之日起五个工作日内，将受理通知书、仲裁申请书副本、仲裁规则和仲裁员名册送达被申请人。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨notice, .relatedProvision, "申请人从收到申请起算。"⟩,
@@ -241,5 +242,139 @@ theorem respondent_endpoints :
     service.expected 1 4 = (true, true, true) ∧
     service.expected 1 5 = (false, true, false) ∧
     service.expected 1 6 = (false, false, false) := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第 20–24 条） -/
+
+/-- 第 20–24 条规范分句与申请、不予受理条件列举项。 -/
+@[legal_model, legal_non_action] inductive AdmissionServiceClause where
+  | art20Para1QualifyStem
+  | art20Para1Item1DirectInterest
+  | art20Para1Item2Respondent
+  | art20Para1Item3ClaimFacts
+  | art20Para1Item4InScope
+  | art21Para1WrittenApplication
+  | art21Para2OralApplication
+  | art22Para1ReviewStem
+  | art22Para1Item1Ineligible
+  | art22Para1Item2CourtAccepted
+  | art22Para1Item3AssignedElsewhere
+  | art22Para1Item4EffectiveDisposition
+  | art23Para1ApplicantNotice
+  | art24Para1RespondentService
+  deriving DecidableEq, Repr
+
+@[legal_model] def art20Para1StemModel : LegalModel (List AdmissionServiceClause) :=
+  qualifies.reading.source.literalModel
+    "申请农村土地承包经营纠纷仲裁应当符合四项法定条件。"
+    "仅核对第 20 条第 1 款统领句。"
+    [.art20Para1QualifyStem]
+@[legal_model] def art20Para1StemMap : LegalModel.EnumerationMapping art20Para1StemModel :=
+  art20Para1StemModel.mapSingleExplicit "申请农村土地承包经营纠纷仲裁应当符合下列条件" [.art20Para1QualifyStem]
+@[norm_projection] def art20Para1StemProjection : LegalModel.EnumerationProjection art20Para1StemModel :=
+  art20Para1StemMap.statement .procedure "申请人"
+    (decode := art20Para1StemMap.decodeExact
+      "申请农村土地承包经营纠纷仲裁应当符合下列条件：申请人与纠纷有直接的利害关系；有明确的被申请人；有具体的仲裁请求和事实、理由；属于农村土地承包仲裁委员会的受理范围"
+      "申请农村土地承包经营纠纷仲裁应当符合下列条件")
+
+@[legal_model] def art20Para1ItemsModel : LegalModel (List AdmissionServiceClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_008", "2009-06-27"⟩ (.ordinary 20) "1"
+    "申请农村土地承包经营纠纷仲裁应当符合下列条件：\n（一）申请人与纠纷有直接的利害关系；\n（二）有明确的被申请人；\n（三）有具体的仲裁请求和事实、理由；\n（四）属于农村土地承包仲裁委员会的受理范围。").literalModel
+    "第 20 条第 1 款四项仲裁申请条件全文。"
+    "核对第 20 条第 1 款四项条件全文。"
+    [.art20Para1Item1DirectInterest, .art20Para1Item2Respondent, .art20Para1Item3ClaimFacts, .art20Para1Item4InScope]
+@[legal_model] def art20Para1ItemsMap : LegalModel.EnumerationMapping art20Para1ItemsModel :=
+  art20Para1ItemsModel.mapAtoms [
+    ("（一）申请人与纠纷有直接的利害关系", .art20Para1Item1DirectInterest),
+    ("（二）有明确的被申请人", .art20Para1Item2Respondent),
+    ("（三）有具体的仲裁请求和事实、理由", .art20Para1Item3ClaimFacts),
+    ("（四）属于农村土地承包仲裁委员会的受理范围", .art20Para1Item4InScope)
+  ]
+
+@[legal_model] def art21Para1Model : LegalModel (List AdmissionServiceClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_008", "2009-06-27"⟩ (.ordinary 21) "1"
+    "当事人申请仲裁，应当向纠纷涉及的土地所在地的农村土地承包仲裁委员会递交仲裁申请书。仲裁申请书可以邮寄或者委托他人代交。仲裁申请书应当载明申请人和被申请人的基本情况，仲裁请求和所根据的事实、理由，并提供相应的证据和证据来源。").literalModel
+    "当事人申请仲裁应当递交载明法定事项的仲裁申请书，可邮寄或委托代交。"
+    "仅核对第 21 条第 1 款。"
+    [.art21Para1WrittenApplication]
+@[legal_model] def art21Para1Map : LegalModel.EnumerationMapping art21Para1Model :=
+  art21Para1Model.mapSingleExplicit "当事人申请仲裁，应当向纠纷涉及的土地所在地的农村土地承包仲裁委员会递交仲裁申请书。仲裁申请书可以邮寄或者委托他人代交。仲裁申请书应当载明申请人和被申请人的基本情况，仲裁请求和所根据的事实、理由，并提供相应的证据和证据来源"
+  [.art21Para1WrittenApplication]
+@[norm_projection] def art21Para1Projection : LegalModel.EnumerationProjection art21Para1Model :=
+  art21Para1Map.statement .procedure "当事人"
+    (decode := art21Para1Map.decodeExact
+      "向纠纷涉及的土地所在地的农村土地承包仲裁委员会递交仲裁申请书。仲裁申请书可以邮寄或者委托他人代交。仲裁申请书应当载明申请人和被申请人的基本情况，仲裁请求和所根据的事实、理由，并提供相应的证据和证据来源"
+      "当事人申请仲裁，应当向纠纷涉及的土地所在地的农村土地承包仲裁委员会递交仲裁申请书。仲裁申请书可以邮寄或者委托他人代交。仲裁申请书应当载明申请人和被申请人的基本情况，仲裁请求和所根据的事实、理由，并提供相应的证据和证据来源")
+
+@[legal_model] def art21Para2Model : LegalModel (List AdmissionServiceClause) :=
+  oralFiling.reading.source.literalModel
+    "书面申请确有困难的可以口头申请，记入笔录经申请人核实后签名、盖章或按指印。"
+    "仅核对第 21 条第 2 款。"
+    [.art21Para2OralApplication]
+@[legal_model] def art21Para2Map : LegalModel.EnumerationMapping art21Para2Model :=
+  art21Para2Model.mapSingleExplicit "书面申请确有困难的，可以口头申请，由农村土地承包仲裁委员会记入笔录，经申请人核实后由其签名、盖章或者按指印"
+  [.art21Para2OralApplication]
+@[norm_projection] def art21Para2Projection : LegalModel.EnumerationProjection art21Para2Model :=
+  art21Para2Map.statement .procedure "申请人"
+    (prerequisites := ["书面申请确有困难"])
+
+@[legal_model] def art22Para1StemModel : LegalModel (List AdmissionServiceClause) :=
+  review.reading.source.literalModel
+    "仲裁委员会审查申请符合条件应当受理；有列举四类情形的不予受理或终止程序。"
+    "仅核对第 22 条第 1 款统领句。"
+    [.art22Para1ReviewStem]
+@[legal_model] def art22Para1StemMap : LegalModel.EnumerationMapping art22Para1StemModel :=
+  art22Para1StemModel.mapSingleExplicit "农村土地承包仲裁委员会应当对仲裁申请予以审查，认为符合本法第二十条规定的，应当受理。有下列情形之一的，不予受理；已受理的，终止仲裁程序"
+  [.art22Para1ReviewStem]
+@[norm_projection] def art22Para1StemProjection : LegalModel.EnumerationProjection art22Para1StemModel :=
+  art22Para1StemMap.statement .procedure "农村土地承包仲裁委员会"
+    (decode := art22Para1StemMap.decodeExact
+      "对仲裁申请予以审查，认为符合本法第二十条规定的，应当受理。有下列情形之一的，不予受理；已受理的，终止仲裁程序：不符合申请条件；人民法院已受理该纠纷；法律规定该纠纷应当由其他机构处理；对该纠纷已有生效的判决、裁定、仲裁裁决、行政处理决定等"
+      "农村土地承包仲裁委员会应当对仲裁申请予以审查，认为符合本法第二十条规定的，应当受理。有下列情形之一的，不予受理；已受理的，终止仲裁程序")
+
+@[legal_model] def art22Para1ItemsModel : LegalModel (List AdmissionServiceClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_09_008", "2009-06-27"⟩ (.ordinary 22) "1"
+    "农村土地承包仲裁委员会应当对仲裁申请予以审查，认为符合本法第二十条规定的，应当受理。有下列情形之一的，不予受理；已受理的，终止仲裁程序：\n（一）不符合申请条件；\n（二）人民法院已受理该纠纷；\n（三）法律规定该纠纷应当由其他机构处理；\n（四）对该纠纷已有生效的判决、裁定、仲裁裁决、行政处理决定等。").literalModel
+    "第 22 条第 1 款四项不予受理及终止仲裁程序情形全文。"
+    "核对第 22 条第 1 款四项情形全文。"
+    [.art22Para1Item1Ineligible, .art22Para1Item2CourtAccepted, .art22Para1Item3AssignedElsewhere, .art22Para1Item4EffectiveDisposition]
+@[legal_model] def art22Para1ItemsMap : LegalModel.EnumerationMapping art22Para1ItemsModel :=
+  art22Para1ItemsModel.mapAtoms [
+    ("（一）不符合申请条件", .art22Para1Item1Ineligible),
+    ("（二）人民法院已受理该纠纷", .art22Para1Item2CourtAccepted),
+    ("（三）法律规定该纠纷应当由其他机构处理", .art22Para1Item3AssignedElsewhere),
+    ("（四）对该纠纷已有生效的判决、裁定、仲裁裁决、行政处理决定等", .art22Para1Item4EffectiveDisposition)
+  ]
+
+@[legal_model] def art23Para1Model : LegalModel (List AdmissionServiceClause) :=
+  notice.literalModel
+    "决定受理的五个工作日内送达申请人相关文书，决定不予受理或终止的五个工作日内书面通知并说明理由。"
+    "仅核对第 23 条第 1 款。"
+    [.art23Para1ApplicantNotice]
+@[legal_model] def art23Para1Map : LegalModel.EnumerationMapping art23Para1Model :=
+  art23Para1Model.mapSingleExplicit "农村土地承包仲裁委员会决定受理的，应当自收到仲裁申请之日起五个工作日内，将受理通知书、仲裁规则和仲裁员名册送达申请人；决定不予受理或者终止仲裁程序的，应当自收到仲裁申请或者发现终止仲裁程序情形之日起五个工作日内书面通知申请人，并说明理由"
+  [.art23Para1ApplicantNotice]
+@[norm_projection] def art23Para1Projection : LegalModel.EnumerationProjection art23Para1Model :=
+  art23Para1Map.statement .procedure "农村土地承包仲裁委员会"
+    (decode := art23Para1Map.decodeExact
+      "决定受理的，应当自收到仲裁申请之日起五个工作日内，将受理通知书、仲裁规则和仲裁员名册送达申请人；决定不予受理或者终止仲裁程序的，应当自收到仲裁申请或者发现终止仲裁程序情形之日起五个工作日内书面通知申请人，并说明理由"
+      "农村土地承包仲裁委员会决定受理的，应当自收到仲裁申请之日起五个工作日内，将受理通知书、仲裁规则和仲裁员名册送达申请人；决定不予受理或者终止仲裁程序的，应当自收到仲裁申请或者发现终止仲裁程序情形之日起五个工作日内书面通知申请人，并说明理由")
+    (proceduralTiming := some "自收到仲裁申请之日起五个工作日内；自收到仲裁申请或者发现终止仲裁程序情形之日起五个工作日内")
+    (quantityConstraint := some "五个工作日")
+
+@[legal_model] def art24Para1Model : LegalModel (List AdmissionServiceClause) :=
+  service.reading.source.literalModel
+    "仲裁委员会应当自受理仲裁申请之日起五个工作日内向被申请人送达法定文书。"
+    "仅核对第 24 条第 1 款。"
+    [.art24Para1RespondentService]
+@[legal_model] def art24Para1Map : LegalModel.EnumerationMapping art24Para1Model :=
+  art24Para1Model.mapSingleExplicit "农村土地承包仲裁委员会应当自受理仲裁申请之日起五个工作日内，将受理通知书、仲裁申请书副本、仲裁规则和仲裁员名册送达被申请人"
+  [.art24Para1RespondentService]
+@[norm_projection] def art24Para1Projection : LegalModel.EnumerationProjection art24Para1Model :=
+  art24Para1Map.statement .procedure "农村土地承包仲裁委员会"
+    (decode := art24Para1Map.decodeExact
+      "应当自受理仲裁申请之日起五个工作日内，将受理通知书、仲裁申请书副本、仲裁规则和仲裁员名册送达被申请人"
+      "农村土地承包仲裁委员会应当自受理仲裁申请之日起五个工作日内，将受理通知书、仲裁申请书副本、仲裁规则和仲裁员名册送达被申请人")
+    (proceduralTiming := some "自受理仲裁申请之日起五个工作日内")
+    (quantityConstraint := some "五个工作日")
 
 end CnLaw.Semantics.RuralLandArbitration.AdmissionService

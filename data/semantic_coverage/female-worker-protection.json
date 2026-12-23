@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_010",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.general_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "59",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.review_exact"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "60",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.menstrual_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.pregnancy_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.seventh_month"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.leave_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.special_leave_meets_floor"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.singleton_gap_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.nursing_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.single_infant_agreement"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection",
+    "theorem": "CnLaw.Semantics.Social.WorkingHours.FemaleWorkerProtection.nursing_records"
+  }
+]

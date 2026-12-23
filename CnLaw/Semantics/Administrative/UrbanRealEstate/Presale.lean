@@ -1,4 +1,5 @@
 import CnLaw.Semantics.Shared.ActionVocabulary
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -14,7 +15,7 @@ namespace CnLaw.Semantics.Administrative.UrbanRealEstate.Presale
 open CnLaw CnLaw.Organization
 
 @[legal_source] def conditionsText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_021", "2020-01-01", 45, "1"⟩
+  provision := ⟨.registered "cn_04_021", "2019-08-26", 45, "1"⟩
   quotation := "商品房预售，应当符合下列条件：\n（一）已交付全部土地使用权出让金，取得土地使用权证书；\n（二）持有建设工程规划许可证；\n（三）按提供预售的商品房计算，投入开发建设的资金达到工程建设总投资的百分之二十五以上，并已经确定施工进度和竣工交付日期；\n（四）向县级以上人民政府房产管理部门办理预售登记，取得商品房预售许可证明。"
 
 /-- 第三项。两数须按同一预售范围核定。分母为零时比例无定义。 -/
@@ -108,11 +109,11 @@ theorem eligible_iff (f : Facts) :
 /-! ## 合同备案与款项用途，按各自义务已发生的场景核对。 -/
 
 @[legal_source] def filingText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_021", "2020-01-01", 45, "2"⟩
+  provision := ⟨.registered "cn_04_021", "2019-08-26", 45, "2"⟩
   quotation := "商品房预售人应当按照国家有关规定将预售合同报县级以上人民政府房产管理部门和土地管理部门登记备案。"
 
 @[legal_source] def proceedsText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_021", "2020-01-01", 45, "3"⟩
+  provision := ⟨.registered "cn_04_021", "2019-08-26", 45, "3"⟩
   quotation := "商品房预售所得款项，必须用于有关的工程建设。"
 
 /-- 分别返回合同备案、所得款项用途的核对结果。 -/
@@ -150,7 +151,7 @@ theorem filing_iff (h l u : FactStatus) :
 /-! ## 第68条仅转致第45条第1款。 -/
 
 @[legal_source] def liabilityText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_021", "2020-01-01", 68, "1"⟩
+  provision := ⟨.registered "cn_04_021", "2019-08-26", 68, "1"⟩
   quotation := "违反本法第四十五条第一款的规定预售商品房的，由县级以上人民政府房产管理部门责令停止预售活动，没收违法所得，可以并处罚款。"
 
 /-- 各字段表示相应义务或裁量权限的触发状态，均由县级以上人民政府房产管理部门行使。 -/
@@ -238,5 +239,131 @@ example :
     enforcement .established (sample 0 0 .established) = ⟨.undetermined, .undetermined, .undetermined⟩ ∧
     enforcement .established (sample 24 100 .undetermined) = ⟨.established, .established, .established⟩ := by
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-! ## NormVerify 法条对照投影（第45、68条） -/
+
+@[legal_model, legal_non_action] inductive PresaleNormClause where
+  | art45p1IntroPresaleConditions
+  | art45p1Item1LandPremiumAndCertificate
+  | art45p1Item2PlanningPermit
+  | art45p1Item3InvestmentAndSchedule
+  | art45p1Item4PresaleRegistrationAndPermit
+  | art45p2ContractFilingDuty
+  | art45p3ProceedsConstructionUseDuty
+  | art68p1UnlawfulPresalePenalty
+  deriving DecidableEq
+
+@[legal_model] def art45p1IntroModel : LegalModel (List PresaleNormClause) :=
+  (conditionsText.atPosition 45 "1"
+    "商品房预售，应当符合下列条件：").literalModel
+    "商品房预售应当符合第45条第1款所列条件。"
+    "仅核对第45条第1款主干句。"
+    [.art45p1IntroPresaleConditions]
+
+@[legal_model] def art45p1IntroMapping : LegalModel.EnumerationMapping art45p1IntroModel :=
+  art45p1IntroModel.mapSingleExplicit "商品房预售，应当符合下列条件：" [.art45p1IntroPresaleConditions]
+
+@[norm_projection] def art45p1IntroProjection : LegalModel.EnumerationProjection art45p1IntroModel :=
+  art45p1IntroMapping.statement .duty "商品房预售人"
+    (decode := art45p1IntroMapping.decodeExact
+      "应当符合法定条件"
+      "商品房预售，应当符合下列条件：")
+    (prerequisites := ["商品房预售"])
+    (territorialScope := some "条件包括：已交付全部土地使用权出让金并取得土地使用权证书；持有建设工程规划许可证；按提供预售的商品房计算投入开发建设的资金达到工程建设总投资的百分之二十五以上并已经确定施工进度和竣工交付日期；向县级以上人民政府房产管理部门办理预售登记取得商")
+    (proceduralTiming := some "预售时")
+    (quantityConstraint := some "投入开发建设的资金达到工程建设总投资的百分之二十五以上")
+
+@[legal_model] def art45p1Item1Model : LegalModel (List PresaleNormClause) :=
+  (conditionsText.atPosition 45 "1.1"
+    "（一）已交付全部土地使用权出让金，取得土地使用权证书；").literalModel
+    "第45条第1款第1项要求已交付全部土地使用权出让金并取得土地使用权证书。"
+    "逐项覆盖第45条第1款第1项原文。"
+    [.art45p1Item1LandPremiumAndCertificate]
+
+@[legal_model] def art45p1Item1Mapping : LegalModel.EnumerationMapping art45p1Item1Model :=
+  art45p1Item1Model.mapSingleExplicit "（一）已交付全部土地使用权出让金，取得土地使用权证书；" [.art45p1Item1LandPremiumAndCertificate]
+
+@[legal_model] def art45p1Item2Model : LegalModel (List PresaleNormClause) :=
+  (conditionsText.atPosition 45 "1.2"
+    "（二）持有建设工程规划许可证；").literalModel
+    "第45条第1款第2项要求持有建设工程规划许可证。"
+    "逐项覆盖第45条第1款第2项原文。"
+    [.art45p1Item2PlanningPermit]
+
+@[legal_model] def art45p1Item2Mapping : LegalModel.EnumerationMapping art45p1Item2Model :=
+  art45p1Item2Model.mapSingleExplicit "（二）持有建设工程规划许可证；" [.art45p1Item2PlanningPermit]
+
+@[legal_model] def art45p1Item3Model : LegalModel (List PresaleNormClause) :=
+  (conditionsText.atPosition 45 "1.3"
+    "（三）按提供预售的商品房计算，投入开发建设的资金达到工程建设总投资的百分之二十五以上，并已经确定施工进度和竣工交付日期；").literalModel
+    "第45条第1款第3项要求投入开发建设资金达总投资百分之二十五以上并确定施工进度和竣工交付日期。"
+    "逐项覆盖第45条第1款第3项原文。"
+    [.art45p1Item3InvestmentAndSchedule]
+
+@[legal_model] def art45p1Item3Mapping : LegalModel.EnumerationMapping art45p1Item3Model :=
+  art45p1Item3Model.mapSingleExplicit "（三）按提供预售的商品房计算，投入开发建设的资金达到工程建设总投资的百分之二十五以上，并已经确定施工进度和竣工交付日期；"
+  [.art45p1Item3InvestmentAndSchedule]
+
+@[legal_model] def art45p1Item4Model : LegalModel (List PresaleNormClause) :=
+  (conditionsText.atPosition 45 "1.4"
+    "（四）向县级以上人民政府房产管理部门办理预售登记，取得商品房预售许可证明。").literalModel
+    "第45条第1款第4项要求向县级以上人民政府房产管理部门办理预售登记并取得预售许可证明。"
+    "逐项覆盖第45条第1款第4项原文。"
+    [.art45p1Item4PresaleRegistrationAndPermit]
+
+@[legal_model] def art45p1Item4Mapping : LegalModel.EnumerationMapping art45p1Item4Model :=
+  art45p1Item4Model.mapSingleExplicit "（四）向县级以上人民政府房产管理部门办理预售登记，取得商品房预售许可证明。"
+  [.art45p1Item4PresaleRegistrationAndPermit]
+
+@[legal_model] def art45p2Model : LegalModel (List PresaleNormClause) :=
+  filingText.literalModel
+    "商品房预售人应当按规定将预售合同报县级以上人民政府房产管理部门和土地管理部门登记备案。"
+    "仅核对第45条第2款。"
+    [.art45p2ContractFilingDuty]
+
+@[legal_model] def art45p2Mapping : LegalModel.EnumerationMapping art45p2Model :=
+  art45p2Model.mapSingleExplicit "商品房预售人应当按照国家有关规定将预售合同报县级以上人民政府房产管理部门和土地管理部门登记备案" [.art45p2ContractFilingDuty]
+
+@[norm_projection] def art45p2Projection : LegalModel.EnumerationProjection art45p2Model :=
+  art45p2Mapping.statement .duty "商品房预售人"
+    (decode := art45p2Mapping.decodeExact
+      "应当按照国家有关规定将预售合同报县级以上人民政府房产管理部门和土地管理部门登记备案"
+      "商品房预售人应当按照国家有关规定将预售合同报县级以上人民政府房产管理部门和土地管理部门登记备案")
+    (prerequisites := ["商品房预售"])
+    (proceduralTiming := some "预售合同签订后")
+
+@[legal_model] def art45p3Model : LegalModel (List PresaleNormClause) :=
+  proceedsText.literalModel
+    "商品房预售所得款项必须用于有关的工程建设。"
+    "仅核对第45条第3款。"
+    [.art45p3ProceedsConstructionUseDuty]
+
+@[legal_model] def art45p3Mapping : LegalModel.EnumerationMapping art45p3Model :=
+  art45p3Model.mapSingleExplicit "商品房预售所得款项，必须用于有关的工程建设" [.art45p3ProceedsConstructionUseDuty]
+
+@[norm_projection] def art45p3Projection : LegalModel.EnumerationProjection art45p3Model :=
+  art45p3Mapping.statement .duty "商品房预售人"
+    (decode := art45p3Mapping.decodeExact
+      "预售所得款项必须用于有关的工程建设"
+      "商品房预售所得款项，必须用于有关的工程建设")
+    (prerequisites := ["商品房预售所得款项"])
+
+@[legal_model] def art68p1Model : LegalModel (List PresaleNormClause) :=
+  (liabilityText.atPosition 68 "1"
+    "违反本法第四十五条第一款的规定预售商品房的，由县级以上人民政府房产管理部门责令停止预售活动，没收违法所得，可以并处罚款").literalModel
+    "违反第45条第1款预售商品房的由房产管理部门责令停止预售、没收违法所得并可并处罚款。"
+    "仅核对第68条第1款。"
+    [.art68p1UnlawfulPresalePenalty]
+
+@[legal_model] def art68p1Mapping : LegalModel.EnumerationMapping art68p1Model :=
+  art68p1Model.mapSingleExplicit "违反本法第四十五条第一款的规定预售商品房的，由县级以上人民政府房产管理部门责令停止预售活动，没收违法所得，可以并处罚款"
+  [.art68p1UnlawfulPresalePenalty]
+
+@[norm_projection] def art68p1Projection : LegalModel.EnumerationProjection art68p1Model :=
+  art68p1Mapping.statement .penalty "违反本法第四十五条第一款的规定预售商品房的单位或个人"
+    (decode := art68p1Mapping.decodeExact
+      "由县级以上人民政府房产管理部门责令停止预售活动，没收违法所得，可以并处罚款"
+      "违反本法第四十五条第一款的规定预售商品房的，由县级以上人民政府房产管理部门责令停止预售活动，没收违法所得，可以并处罚款")
+    (prerequisites := ["违反本法第四十五条第一款的规定预售商品房"])
 
 end CnLaw.Semantics.Administrative.UrbanRealEstate.Presale

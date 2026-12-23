@@ -1,0 +1,332 @@
+[
+  {
+    "law_id": "cn_05_036",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art1_undetermined_beneficiary_preserves_undetermined"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art2_machinery_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art2_mechanization_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art2_non_farming_and_ecology_boundary"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art3_duty_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art3_township_outside_and_principle_decisive"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art5_capacity_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art5_missing_info_service"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art6_coordination_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art6_local_extraterritorial_rejected"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art7_provincial_org_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art3_vs_art7_tier_separation"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art8_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art8_missing_promotion_link_only_affects_integration"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art9_producer_upgrade_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art9_price_reasonableness_external_and_decisive"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art10_openness_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch.art10_import_without_utilization_rejected"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art11_mandatory_spec_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art11_env_protection_alone_triggers_mandatory"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art12_para1_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art12_para2_iff_and_disagreement_domain"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art12_para2_undetermined_preserved"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art12_para2_single_dimension_and_unpublished_boundary"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art12_readings_disagree_on_need_without_complaints"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art12_readings_disagree_on_single_dimension"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art12_survey_candidates_holds_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art12_non_statutory_authority_fails_both"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art13_duties_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art13_seller_asymmetry_and_chinese_warning"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art17_demo_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art19_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art19_coerced_standardization_triggers_prohibition"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art22_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art23_free_service_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art23_zero_vs_one_fen_boundary"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_repair_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art24_unqualified_no_harm_and_one_fen_violation"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art25_assoc_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art25_involuntary_formation_rejected"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art26_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art29_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.StandardsAndServices.art29_tier_asymmetry_and_free_boundary"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art30_liability_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art30_scrapped_assembly_alone_triggers"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art30_undetermined_preserved"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art31_liability_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art31_non_operator_and_undetermined_crime"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art31_undetermined_operation_preserved"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art33_liability_iff"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art33_disguised_coercion_and_organ_boundary"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art33_undetermined_illegality_preserved"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art35_commencement_and_amendment_boundaries"
+  },
+  {
+    "law_id": "cn_05_036",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement",
+    "theorem": "CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement.art35_amendment_implies_original_and_invalid_fails_closed"
+  }
+]

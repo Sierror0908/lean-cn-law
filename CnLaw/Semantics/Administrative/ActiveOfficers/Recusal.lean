@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -10,24 +11,30 @@ import CnLaw.Kernel.Organization
 namespace CnLaw.Semantics.Administrative.ActiveOfficers.Recusal
 open CnLaw CnLaw.Organization
 
+@[legal_auxiliary "三值析取成立的逻辑等价引理。"]
 private theorem either (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
   cases a <;> cases b <;> decide
 
+@[legal_auxiliary "三值否定成立的逻辑等价引理。"]
 private theorem excluded (a : FactStatus) : a.not = .established ↔ a = .negated := by
   cases a <;> decide
 
 /-! ## 第30条：亲属范围与职务关系分别判断 -/
 
 @[legal_source] def art30 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_014", "2000-12-28", ⟨30, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_014", "2000-12-28", 30, "1"⟩
   quotation := "军官之间有夫妻关系、直系血亲关系、三代以内旁系血亲关系以及近姻亲关系的，不得担任有直接上下级或者间隔一级领导关系的职务，不得在同一单位担任双方直接隶属于同一首长的职务，也不得在担任领导职务一方的机关任职。"
 
 /-- 已核实旁系血亲的代数由外部提供。无此关系与事实未定分开。 -/
-@[legal_model] inductive Collateral where
+@[legal_model, legal_non_action] inductive Collateral where
   | absent
   | counted (generation : Nat)
   | unknown
+  deriving DecidableEq, Repr
+
+attribute [legal_auxiliary "已核定无旁系血亲关系的输入状态，非原文明列亲属词项。"] Collateral.absent
+attribute [legal_auxiliary "旁系血亲事实尚未核定的输入状态，非原文明列亲属词项。"] Collateral.unknown
 
 @[legal_model] def withinThree : Collateral → FactStatus
   | .absent => .negated
@@ -89,13 +96,17 @@ theorem pairBan_iff (b : FactStatus) (k : Kin) (p : Posts) :
 /-! ## 第31条：原籍主官禁任，工作特别需要除外 -/
 
 @[legal_source] def art31 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_014", "2000-12-28", ⟨31, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_014", "2000-12-28", 31, "1"⟩
   quotation := "军官不得在其原籍所在地的军分区（师级警备区）和县、市、市辖区的人民武装部担任主官职务，但是工作特别需要的除外。"
 
-@[legal_model] inductive UnitKind where
+@[legal_model, legal_non_action] inductive UnitKind where
   | militarySubdistrict | divisionGarrison
   | countyArmedForces | cityArmedForces | districtArmedForces
   | other | unknown
+  deriving DecidableEq, Repr
+
+attribute [legal_auxiliary "已核定不属于第31条明列五类单位的范围外标记。"] UnitKind.other
+attribute [legal_auxiliary "单位类别尚未核定的输入状态，非原文明列单位类别。"] UnitKind.unknown
 
 @[legal_model] def coveredUnit : UnitKind → FactStatus
   | .militarySubdistrict | .divisionGarrison | .countyArmedForces
@@ -129,7 +140,7 @@ theorem home_exception (u : UnitKind) (o h c : FactStatus) :
 /-! ## 第32条：只转引亲属范围，不要求利益相关人也是军官 -/
 
 @[legal_source] def art32 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_014", "2000-12-28", ⟨32, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_014", "2000-12-28", 32, "1"⟩
   quotation := "军官在执行职务时，涉及本人或者涉及与本人有本法第三十条所列亲属关系人员的利益关系的，应当回避，但是执行作战任务和其他紧急任务的除外。"
 
 /-- 逐人配对亲属与利益事实，避免将甲的亲属关系与乙的利益拼接。 -/
@@ -200,5 +211,87 @@ theorem recusal_boundary :
     check [(k 3, .established)] .negated .undetermined = .undetermined ∧
     recusal .established .established .established [] .negated .negated = .established ∧
     recusal .established .established .established [] .negated .established = .negated := by decide
+
+/-! ## 逐条机器核验投影（第30、31、32条） -/
+
+@[legal_model, legal_non_action] inductive RecusalNormClause where
+  | art30p1KinPostingBan
+  | art31p1HomeChiefBan
+  | art32p1DutyRecusal
+  deriving DecidableEq, Repr
+
+@[legal_model] def collateralListedModel : LegalModel (List Collateral) :=
+  art30.literalModel
+    "第30条明列三代以内旁系血亲关系，代数按本人为第一代计为第二代与第三代。"
+    "仅绑定三代以内旁系血亲的法定代数范围，不含范围外或未定状态。"
+    [.counted 2, .counted 3]
+
+@[legal_model] def collateralListedMapping : LegalModel.EnumerationMapping collateralListedModel :=
+  collateralListedModel.mapSingleExplicit "三代以内旁系血亲关系" [.counted 2, .counted 3]
+
+@[legal_model] def coveredUnitModel : LegalModel (List UnitKind) :=
+  art31.literalModel
+    "第31条明列原籍所在地军分区（师级警备区）和县、市、市辖区人民武装部五类单位。"
+    "仅绑定第31条明列的五类单位，不含范围外或未定状态。"
+    [.militarySubdistrict, .divisionGarrison, .countyArmedForces, .cityArmedForces, .districtArmedForces]
+
+@[legal_model] def coveredUnitMapping : LegalModel.EnumerationMapping coveredUnitModel :=
+  coveredUnitModel.mapAtoms [
+    ("军分区", .militarySubdistrict),
+    ("师级警备区", .divisionGarrison),
+    ("县", .countyArmedForces),
+    ("市", .cityArmedForces),
+    ("市辖区", .districtArmedForces)]
+
+@[legal_model] def art30p1Model : LegalModel (List RecusalNormClause) :=
+  art30.literalModel
+    "军官之间有列举亲属关系的，不得担任有直接上下级、间隔一级领导关系、同单位同首长或在领导方机关的职务。"
+    "仅核对第30条第1款。"
+    [.art30p1KinPostingBan]
+
+@[legal_model] def art30p1Mapping : LegalModel.EnumerationMapping art30p1Model :=
+  art30p1Model.mapSingleExplicit "军官之间有夫妻关系、直系血亲关系、三代以内旁系血亲关系以及近姻亲关系的，不得担任有直接上下级或者间隔一级领导关系的职务，不得在同一单位担任双方直接隶属于同一首长的职务，也不得在担任领导职务一方的机关任职"
+  [.art30p1KinPostingBan]
+
+@[norm_projection] def art30p1Projection : LegalModel.EnumerationProjection art30p1Model :=
+  art30p1Mapping.statement .prohibition "军官之间有夫妻关系、直系血亲关系、三代以内旁系血亲关系以及近姻亲关系的军官"
+    (decode := art30p1Mapping.decodeExact
+      "不得担任有直接上下级或者间隔一级领导关系的职务，不得在同一单位担任双方直接隶属于同一首长的职务，也不得在担任领导职务一方的机关任职"
+      "军官之间有夫妻关系、直系血亲关系、三代以内旁系血亲关系以及近姻亲关系的，不得担任有直接上下级或者间隔一级领导关系的职务，不得在同一单位担任双方直接隶属于同一首长的职务，也不得在担任领导职务一方的机关任职")
+    (prerequisites := ["军官之间有夫妻关系、直系血亲关系、三代以内旁系血亲关系以及近姻亲关系"])
+
+@[legal_model] def art31p1Model : LegalModel (List RecusalNormClause) :=
+  art31.literalModel
+    "军官不得在原籍所在地的军分区（师级警备区）和县、市、市辖区人民武装部担任主官职务，工作特别需要除外。"
+    "仅核对第31条第1款。"
+    [.art31p1HomeChiefBan]
+
+@[legal_model] def art31p1Mapping : LegalModel.EnumerationMapping art31p1Model :=
+  art31p1Model.mapSingleExplicit "军官不得在其原籍所在地的军分区（师级警备区）和县、市、市辖区的人民武装部担任主官职务，但是工作特别需要的除外" [.art31p1HomeChiefBan]
+
+@[norm_projection] def art31p1Projection : LegalModel.EnumerationProjection art31p1Model :=
+  art31p1Mapping.statement .prohibition "军官"
+    (decode := art31p1Mapping.decodeExact
+      "不得在其原籍所在地的军分区（师级警备区）和县、市、市辖区的人民武装部担任主官职务"
+      "军官不得在其原籍所在地的军分区（师级警备区）和县、市、市辖区的人民武装部担任主官职务，但是工作特别需要的除外")
+    (exceptions := ["工作特别需要的除外"])
+
+@[legal_model] def art32p1Model : LegalModel (List RecusalNormClause) :=
+  art32.literalModel
+    "军官执行职务涉及本人或第三十条所列亲属利益关系的应当回避，执行作战和其他紧急任务除外。"
+    "仅核对第32条第1款。"
+    [.art32p1DutyRecusal]
+
+@[legal_model] def art32p1Mapping : LegalModel.EnumerationMapping art32p1Model :=
+  art32p1Model.mapSingleExplicit "军官在执行职务时，涉及本人或者涉及与本人有本法第三十条所列亲属关系人员的利益关系的，应当回避，但是执行作战任务和其他紧急任务的除外"
+  [.art32p1DutyRecusal]
+
+@[norm_projection] def art32p1Projection : LegalModel.EnumerationProjection art32p1Model :=
+  art32p1Mapping.statement .duty "军官"
+    (decode := art32p1Mapping.decodeExact
+      "应当回避"
+      "军官在执行职务时，涉及本人或者涉及与本人有本法第三十条所列亲属关系人员的利益关系的，应当回避，但是执行作战任务和其他紧急任务的除外")
+    (prerequisites := ["执行职务时涉及本人或者涉及与本人有本法第三十条所列亲属关系人员的利益关系"])
+    (exceptions := ["执行作战任务和其他紧急任务的除外"])
 
 end CnLaw.Semantics.Administrative.ActiveOfficers.Recusal

@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "54",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.political_rights_exact"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "55",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.art55_general_term_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "55",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.art55_control_attachment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "56",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.art56_attachment_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "56",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.art56_independent_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "57",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.art57_life_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "57",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.art57_commuted_term_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "58",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.art58_start_day_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "58",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.art58_effect_during_main_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "58",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.PoliticalRights",
+    "theorem": "CnLaw.Semantics.CriminalPoliticalRights.art58_compliance_iff"
+  }
+]

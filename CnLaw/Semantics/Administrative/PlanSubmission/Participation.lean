@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -275,5 +276,222 @@ example :
         (fun x => (x.provision.article, x.provision.paragraph)) =
     [(8, "1"), (15, "1"), (16, "1"), (16, "2"), (16, "3"), (22, "1"),
       (26, "1"), (26, "2"), (27, "1")] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第8、15、16、22、26、27条） -/
+
+/-- 第8条公布经依法批准城乡规划的法定义务。 -/
+@[legal_model, legal_non_action] inductive Art8PublishDuty where
+  | timelyPublishApprovedPlan
+  deriving DecidableEq, Repr
+
+@[legal_model] def art8PublishScope : LegalModel (List Art8PublishDuty) :=
+  ⟨publish.reading, [.timelyPublishApprovedPlan]⟩
+
+@[legal_model] def art8PublishMapping : LegalModel.EnumerationMapping art8PublishScope :=
+  art8PublishScope.mapSingle
+    "城乡规划组织编制机关应当及时公布经依法批准的城乡规划。但是，法律、行政法规规定不得公开的内容除外"
+
+@[norm_projection] def art8PublishProjection :
+    LegalModel.EnumerationProjection art8PublishScope :=
+  art8PublishMapping.statement .duty "城乡规划组织编制机关"
+    (decode := art8PublishMapping.decodeWrapped
+      "城乡规划组织编制机关" "。但是，法律、行政法规规定不得公开的内容除外")
+    (exceptions := ["法律、行政法规规定不得公开的内容除外"])
+
+/-- 第15条县政府所在地镇与其他镇总体规划的分级编制与报批程序。 -/
+@[legal_model, legal_non_action] inductive Art15TownPlanRoute where
+  | countySeatTownPlan
+  | otherTownPlan
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15TownPlanScope : LegalModel (List Art15TownPlanRoute) :=
+  ⟨submission.reading, [.countySeatTownPlan, .otherTownPlan]⟩
+
+@[legal_model] def art15TownPlanMapping : LegalModel.EnumerationMapping art15TownPlanScope :=
+  art15TownPlanScope.mapAtoms
+    [("县人民政府组织编制县人民政府所在地镇的总体规划，报上一级人民政府审批", .countySeatTownPlan),
+     ("其他镇的总体规划由镇人民政府组织编制，报上一级人民政府审批", .otherTownPlan)]
+
+theorem art15TownPlanMapping_decode_pinned :
+    art15TownPlanMapping.decode "县人民政府组织编制县人民政府所在地镇的总体规划，报上一级人民政府审批" = some [.countySeatTownPlan] ∧
+    art15TownPlanMapping.decode "其他镇的总体规划由镇人民政府组织编制，报上一级人民政府审批" = some [.otherTownPlan] := by
+  decide
+
+
+@[norm_projection] def art15TownPlanProjection :
+    LegalModel.EnumerationProjection art15TownPlanScope :=
+  art15TownPlanMapping.statement .procedure "县人民政府、镇人民政府"
+    (decode := art15TownPlanMapping.decodeSplit "；")
+
+/-- 第16条第1款报批前先经本级人大常委会审议程序。 -/
+@[legal_model, legal_non_action] inductive Art16p1DeliberationStep where
+  | standingCommitteeDeliberation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16p1Scope : LegalModel (List Art16p1DeliberationStep) :=
+  standing.literalModel
+    "省域城镇体系规划及城市、县总体规划在报上一级人民政府审批前，须先经本级人大常委会审议，审议意见交由本级人民政府研究处理。"
+    "对应第16条第1款。"
+    [.standingCommitteeDeliberation]
+
+@[legal_model] def art16p1Mapping : LegalModel.EnumerationMapping art16p1Scope :=
+  art16p1Scope.mapSingle
+    "省、自治区人民政府组织编制的省域城镇体系规划，城市、县人民政府组织编制的总体规划，在报上一级人民政府审批前，应当先经本级人民代表大会常务委员会审议，常务委员会组成人员的审议意见交由本级人民政府研究处理"
+
+@[norm_projection] def art16p1Projection :
+    LegalModel.EnumerationProjection art16p1Scope :=
+  art16p1Mapping.statement .procedure "省、自治区人民政府、城市、县人民政府"
+    (decode := art16p1Mapping.decodeExact
+      "省域城镇体系规划、总体规划在报上一级人民政府审批前，应当先经本级人民代表大会常务委员会审议，常务委员会组成人员的审议意见交由本级人民政府研究处理"
+      "省、自治区人民政府组织编制的省域城镇体系规划，城市、县人民政府组织编制的总体规划，在报上一级人民政府审批前，应当先经本级人民代表大会常务委员会审议，常务委员会组成人员的审议意见交由本级人民政府研究处理")
+    (proceduralTiming := some "报上一级人民政府审批前")
+
+/-- 第16条第2款镇总体规划报批前先经镇人大审议程序。 -/
+@[legal_model, legal_non_action] inductive Art16p2DeliberationStep where
+  | townCongressDeliberation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16p2Scope : LegalModel (List Art16p2DeliberationStep) :=
+  assembly.literalModel
+    "镇总体规划在报上一级人民政府审批前，须先经镇人民代表大会审议，代表的审议意见交由本级人民政府研究处理。"
+    "对应第16条第2款。"
+    [.townCongressDeliberation]
+
+@[legal_model] def art16p2Mapping : LegalModel.EnumerationMapping art16p2Scope :=
+  art16p2Scope.mapSingle
+    "镇人民政府组织编制的镇总体规划，在报上一级人民政府审批前，应当先经镇人民代表大会审议，代表的审议意见交由本级人民政府研究处理"
+
+@[norm_projection] def art16p2Projection :
+    LegalModel.EnumerationProjection art16p2Scope :=
+  art16p2Mapping.statement .procedure "镇人民政府"
+    (decode := art16p2Mapping.decodeExact
+      "镇总体规划在报上一级人民政府审批前，应当先经镇人民代表大会审议，代表的审议意见交由本级人民政府研究处理"
+      "镇人民政府组织编制的镇总体规划，在报上一级人民政府审批前，应当先经镇人民代表大会审议，代表的审议意见交由本级人民政府研究处理")
+    (proceduralTiming := some "报上一级人民政府审批前")
+
+/-- 第16条第3款随报审议意见及根据审议意见修改规划情况的义务。 -/
+@[legal_model, legal_non_action] inductive Art16p3AttachmentDuty where
+  | attachDeliberationAndRevisions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16p3Scope : LegalModel (List Art16p3AttachmentDuty) :=
+  ⟨townChecks.reading, [.attachDeliberationAndRevisions]⟩
+
+@[legal_model] def art16p3Mapping : LegalModel.EnumerationMapping art16p3Scope :=
+  art16p3Scope.mapSingle
+    "规划的组织编制机关报送审批省域城镇体系规划、城市总体规划或者镇总体规划，应当将本级人民代表大会常务委员会组成人员或者镇人民代表大会代表的审议意见和根据审议意见修改规划的情况一并报送"
+
+@[norm_projection] def art16p3Projection :
+    LegalModel.EnumerationProjection art16p3Scope :=
+  art16p3Mapping.statement .duty "规划的组织编制机关"
+    (decode := art16p3Mapping.decodeWrapped "规划的组织编制机关")
+
+/-- 第22条乡规划、村庄规划组织编制报批与村庄规划村民讨论同意程序。 -/
+@[legal_model, legal_non_action] inductive Art22VillagePlanStep where
+  | organizeAndSubmit
+  | villagersMeetingConsent
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22VillageScope : LegalModel (List Art22VillagePlanStep) :=
+  ⟨villageChecks.reading, [.organizeAndSubmit, .villagersMeetingConsent]⟩
+
+@[legal_model] def art22VillageMapping : LegalModel.EnumerationMapping art22VillageScope :=
+  art22VillageScope.mapAtoms
+    [("乡、镇人民政府组织编制乡规划、村庄规划，报上一级人民政府审批", .organizeAndSubmit),
+     ("村庄规划在报送审批前，应当经村民会议或者村民代表会议讨论同意", .villagersMeetingConsent)]
+
+theorem art22VillageMapping_decode_pinned :
+    art22VillageMapping.decode "乡、镇人民政府组织编制乡规划、村庄规划，报上一级人民政府审批" = some [.organizeAndSubmit] ∧
+    art22VillageMapping.decode "村庄规划在报送审批前，应当经村民会议或者村民代表会议讨论同意" = some [.villagersMeetingConsent] := by
+  decide
+
+
+@[norm_projection] def art22VillageProjection :
+    LegalModel.EnumerationProjection art22VillageScope :=
+  art22VillageMapping.statement .procedure "乡、镇人民政府"
+    (decode := art22VillageMapping.decodeHeadTail "；" "乡、镇人民政府")
+    (proceduralTiming := some "报送审批前")
+
+/-- 第26条第1款前句：规划草案公告与征求专家、公众意见义务。 -/
+@[legal_model, legal_non_action] inductive Art26p1ConsultDuty where
+  | announceAndConsultDraft
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p1ConsultScope : LegalModel (List Art26p1ConsultDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_050", "2019-04-23"⟩ (.ordinary 26) "1"
+    "城乡规划报送审批前，组织编制机关应当依法将城乡规划草案予以公告，并采取论证会、听证会或者其他方式征求专家和公众的意见。").literalModel
+    "城乡规划报送审批前，组织编制机关须公告草案并采取法定方式征求专家和公众意见。"
+    "对应第26条第1款第1句。"
+    [.announceAndConsultDraft]
+
+@[legal_model] def art26p1ConsultMapping : LegalModel.EnumerationMapping art26p1ConsultScope :=
+  art26p1ConsultScope.mapSingle
+    "城乡规划报送审批前，组织编制机关应当依法将城乡规划草案予以公告，并采取论证会、听证会或者其他方式征求专家和公众的意见"
+
+@[norm_projection] def art26p1ConsultProjection :
+    LegalModel.EnumerationProjection art26p1ConsultScope :=
+  art26p1ConsultMapping.statement .duty "组织编制机关"
+    (decode := art26p1ConsultMapping.decodeWrapped "城乡规划报送审批前，组织编制机关")
+    (prerequisites := ["城乡规划报送审批前"])
+    (proceduralTiming := some "报送审批前")
+
+/-- 第26条第1款后句：公告时间不得少于三十日。 -/
+@[legal_model, legal_non_action] inductive Art26p1MinDaysRule where
+  | atLeastThirtyDays
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p1MinDaysScope : LegalModel (List Art26p1MinDaysRule) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_050", "2019-04-23"⟩ (.ordinary 26) "1"
+    "公告的时间不得少于三十日。").literalModel
+    "城乡规划草案公告时间不得少于三十日。"
+    "对应第26条第1款第2句。"
+    [.atLeastThirtyDays]
+
+@[legal_model] def art26p1MinDaysMapping : LegalModel.EnumerationMapping art26p1MinDaysScope :=
+  art26p1MinDaysScope.mapSingle "公告的时间不得少于三十日"
+
+@[norm_projection] def art26p1MinDaysProjection :
+    LegalModel.EnumerationProjection art26p1MinDaysScope :=
+  art26p1MinDaysMapping.statement .prohibition "组织编制机关"
+    (prerequisites := ["公告城乡规划草案"])
+    (quantityConstraint := some "三十日")
+
+/-- 第26条第2款充分考虑意见并附具意见采纳情况及理由义务。 -/
+@[legal_model, legal_non_action] inductive Art26p2ResponseDuty where
+  | considerAndAttachAdoptionReasons
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p2Scope : LegalModel (List Art26p2ResponseDuty) :=
+  ⟨participation.reading, [.considerAndAttachAdoptionReasons]⟩
+
+@[legal_model] def art26p2Mapping : LegalModel.EnumerationMapping art26p2Scope :=
+  art26p2Scope.mapSingle
+    "组织编制机关应当充分考虑专家和公众的意见，并在报送审批的材料中附具意见采纳情况及理由"
+
+@[norm_projection] def art26p2Projection :
+    LegalModel.EnumerationProjection art26p2Scope :=
+  art26p2Mapping.statement .duty "组织编制机关"
+    (decode := art26p2Mapping.decodeWrapped "组织编制机关")
+    (prerequisites := ["征求专家和公众意见后"])
+
+/-- 第27条批准前审批机关组织专家和有关部门审查义务。 -/
+@[legal_model, legal_non_action] inductive Art27ReviewDuty where
+  | organizeExpertsAndDepartmentsReview
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27Scope : LegalModel (List Art27ReviewDuty) :=
+  ⟨townReview.reading, [.organizeExpertsAndDepartmentsReview]⟩
+
+@[legal_model] def art27Mapping : LegalModel.EnumerationMapping art27Scope :=
+  art27Scope.mapSingle
+    "省域城镇体系规划、城市总体规划、镇总体规划批准前，审批机关应当组织专家和有关部门进行审查"
+
+@[norm_projection] def art27Projection :
+    LegalModel.EnumerationProjection art27Scope :=
+  art27Mapping.statement .duty "审批机关"
+    (decode := art27Mapping.decodeWrapped
+      "省域城镇体系规划、城市总体规划、镇总体规划批准前，审批机关")
+    (prerequisites := ["省域城镇体系规划、城市总体规划、镇总体规划批准前"])
+    (proceduralTiming := some "批准前")
 
 end CnLaw.Semantics.PlanSubmission.Participation

@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_05_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction.rate_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction.readings_differ"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction.agreed_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction.within_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction.individual_exact"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction.other_groups_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction.review_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction.concentrations"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction",
+    "theorem": "CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxReduction.no_pooling"
+  }
+]

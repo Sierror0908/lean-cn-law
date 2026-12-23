@@ -1,0 +1,932 @@
+[
+  {
+    "law_id": "cn_09_001",
+    "article": "157",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art157_special_postponement_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "160",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art160_recalculate_detention_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "160",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art160_two_months_leap_calendar"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "160",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art160_unknown_identity_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "161",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art161_defense_opinion_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "162",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art162_conclusion_transfer_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "163",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art163_case_revocation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "164",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art164_direct_investigation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "165",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art165_decision_and_execution_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "166",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art166_detention_interrogation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "167",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art167_arrest_decision_limits_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "168",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.InvestigationConclusionAndProcuratorial.art168_disposition_eval_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "169",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art169_exclusive_authority_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "170",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art170_supervisory_transfer_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "171",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art171_mandatory_review_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "172",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art172_calendar_leap_and_extension"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "172",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art172_major_complex_extension_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "172",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art172_prosecution_deadlines_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "173",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art173_hearing_and_duty_lawyer_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "174",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art174_recognizance_signing_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "175",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art175_supplementary_investigation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "176",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art176_indictment_decision_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "177",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art177_non_prosecution_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "178",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art178_non_prosecution_release_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "179",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art179_police_remedy_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "180",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art180_victim_remedy_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "181",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art181_suspect_petition_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "182",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PublicProsecution.art182_extraordinary_leniency_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "183",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art183_second_instance_and_sole_judge_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "183",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art183_valid_panel_always_odd"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "184",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art184_deliberation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "185",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art185_trial_committee_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "186",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art186_decide_open_trial_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "187",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art187_pretrial_notices_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "188",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art188_public_trial_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "189",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art189_prosecutor_attendance_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "190",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art190_opening_procedure_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "191",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art191_indictment_questioning_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "192",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art192_witness_expert_attendance_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "193",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art193_witness_compulsion_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "194",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art194_witness_examination_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "195",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art195_evidence_presentation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "196",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialOrgAndPreTrial.art196_evidence_verification_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "197",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art197_evidence_applications_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "198",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art198_debate_final_statement_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "199",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art199_court_order_sanction_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "200",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art200_judgment_classification_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "201",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art201_plea_adoption_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "202",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art202_pronouncement_delivery_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "203",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art203_judgment_form_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "204",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art204_adjournment_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "205",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art205_trial_supplement_one_month_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "206",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art206_trial_suspension_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "207",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art207_trial_transcript_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "208",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art208_dual_candidates_witness"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "208",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art208_first_instance_deadlines_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "208",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art208_ordinary_cap_dual_disagreement_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "209",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.FirstInstanceTrialAndJudgment.art209_trial_supervision_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "210",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art210_private_scope_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "211",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art211_private_review_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "212",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art212_private_mediation_deadlines_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "213",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art213_counterclaim_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "214",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art214_215_summary_eligibility_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "215",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art215_summary_exclusions_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "216",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art216_summary_panel_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "217",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art217_summary_confirmation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "218",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art218_summary_debate_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "219",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art219_summary_final_statement_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "220",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art220_half_month_bidirectional_witness"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "220",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art220_half_month_disagreement_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "220",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art220_summary_20_days_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "221",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art221_summary_conversion_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "222",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art222_223_expedited_eligibility_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "223",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art223_expedited_exclusions_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "224",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art224_expedited_hearing_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "225",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art225_expedited_deadlines_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "226",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.PrivateSummaryAndExpedited.art226_expedited_conversion_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "229",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art229_victim_protest_request_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "231",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art231_appeal_forwarding_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "232",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art232_protest_transfer_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "235",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art235_second_instance_prosecutor_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "236",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art236_second_instance_disposition_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "239",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art239_remand_new_panel_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "240",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art240_ruling_appeal_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "241",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art241_remand_recalculate_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "242",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art242_second_fallback_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "244",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art244_finality_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "245",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art245_seized_property_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "246",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art246_spc_death_approval_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "247",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art247_death_review_paths_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "248",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art248_reprieve_approval_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "249",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art249_death_review_panel_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "250",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art250_death_review_disposition_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "251",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AppealAndDeathPenaltyReview.art251_death_review_procedure_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "252",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art252_petition_no_suspension_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "253",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art253_mandatory_retrial_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "254",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art254_supervision_initiation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "255",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art255_instruct_lower_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "256",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art256_retrial_procedure_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "257",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art257_retrial_coercive_suspension_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "258",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art258_retrial_deadlines_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "258",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.TrialSupervision.art258_retrial_leap_calendar"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "259",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art259_executable_judgment_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "260",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art260_acquittal_release_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "261",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art261_death_order_reprieve_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "262",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art262_death_execution_stay_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "263",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art263_death_execution_procedure_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "264",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art264_execution_delivery_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "265",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art265_temp_outside_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "266",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art266_proposal_copy_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "267",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art267_temp_outside_supervision_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "268",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art268_reincarceration_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "269",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art269_community_correction_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "270",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art270_political_rights_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "271",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art271_fine_execution_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "272",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art272_property_confiscation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "273",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art273_new_crime_commutation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "274",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art274_commutation_correction_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "275",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art275_petition_forwarding_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "276",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.CriminalExecution.art276_execution_supervision_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "277",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art277_juvenile_handling_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "278",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art278_juvenile_legal_aid_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "279",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art279_social_investigation_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "280",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art280_juvenile_arrest_custody_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "281",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art281_appropriate_adult_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "282",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art282_conditional_non_pros_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "283",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art283_probation_period_obligations_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "283",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art283_start_day_disagreement_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "283",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art283_start_day_witness_and_leap"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "284",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art284_probation_disposition_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "285",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art285_juvenile_closed_trial_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "286",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art286_juvenile_record_sealing_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "287",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art287_juvenile_fallback_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "289",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art289_reconciliation_review_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "290",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.JuvenileAndReconciliation.art290_reconciliation_leniency_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "291",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art291_absentia_scope_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "292",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art292_absentia_service_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "293",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art293_absentia_legal_aid_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "294",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art294_absentia_appeal_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "295",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art295_absentia_appearance_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "296",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art296_serious_illness_absentia_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "297",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art297_deceased_defendant_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "298",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art298_confiscation_application_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "299",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art299_confiscation_notice_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "299",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art299_notice_expiry_disagreement_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "299",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art299_notice_expiry_witness"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "300",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art300_confiscation_ruling_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "301",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art301_confiscation_termination_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "302",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art302_compulsory_medical_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "303",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art303_medical_authority_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "304",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art304_medical_trial_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "305",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art305_medical_decision_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "306",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art306_medical_release_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "307",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art307_medical_supervision_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "308",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical",
+    "theorem": "CnLaw.Semantics.Procedural.CriminalProcedurePart2.AbsentiaConfiscationAndMedical.art308_special_jurisdiction_iff"
+  }
+]

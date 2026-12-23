@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "176",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilityGeneralForms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilLiabilityGeneralForms.art176_obligation_basis_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "179",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilityGeneralForms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilLiabilityGeneralForms.art179_methods_exact"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "179",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilityGeneralForms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilLiabilityGeneralForms.art179_punitive_basis_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "179",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilityGeneralForms",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilLiabilityGeneralForms.art179_method_selection_iff"
+  }
+]

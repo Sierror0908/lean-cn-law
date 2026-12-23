@@ -1,0 +1,16 @@
+[
+  {
+    "file": "cn_04_002.md",
+    "format": "single_md",
+    "parser": "unnumbered_decision",
+    "law_id": "cn_04_002",
+    "title_zh": "全国人民代表大会常务委员会关于批准《国务院关于安置老弱病残干部的暂行办法》的决议",
+    "edition": "1978-05-24",
+    "effective": "1978-05-24",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "决定/1978/全国人民代表大会常务委员会关于批准《国务院关于安置老弱病残干部的暂行办法》的决议.md",
+    "body_sha256": "d26084cc837ee0a4f7a278a53ad8a3eb0c8ea99ed963e1d0bb1588600f2ff1a9",
+    "statute_sha256": "de1bee341f813289ebd6546c34179046e8c6905230fe0427bb42f9c98e509a0b"
+  }
+]

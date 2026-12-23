@@ -1,0 +1,8 @@
+{
+  "law": "cn_05_032",
+  "edition": "2014-08-31",
+  "complete_text": {
+    "manifest": "corpus/national/cn_05_032/source.json",
+    "file": "articles"
+  }
+}

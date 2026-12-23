@@ -48,4 +48,4 @@
    python scripts/review_impact.py diff build/before.json build/after.json
    ```
    按需再运行 `scripts/review_queue.py` 与 `scripts/review_diff.py` 输出增量复核题包与前后对照页，列明哪些条目改变、哪些应保持不变。
-4. **反例修正与公开定性变更**：修正既有反例时，按 [`docs/maintainer-playbook.md`](../../../docs/maintainer-playbook.md) 同时重跑原反例与一个本应适用该条的正面场景，写清“哪项前提改变了结论”；存在多种合法解释或裁量空间时保留分歧及各自成立条件；涉及已公开确认结论的定性变更时，提请贴上 `needs-owner-decision` 标签（兼容既有自动化脚本名，面向全体 Maintainer 与法学负责人共同拍板），形成共识后提炼记入 [`docs/decisions.md`](../../../docs/decisions.md)。
+4. **反例修正与公开定性变更**：修正既有反例时，按 [`docs/maintainer-playbook.md`](../../../docs/maintainer-playbook.md) 同时重跑原反例与一个本应适用该条的正面场景，写清“哪项前提改变了结论”；存在多种合法解释或裁量空间时保留分歧及各自成立条件；涉及已公开确认结论的定性变更时，提请贴上 `needs-decision` 标签（面向全体 Maintainer 与法学负责人共同拍板），形成共识后提炼记入 [`docs/decisions.md`](../../../docs/decisions.md)。

@@ -1,0 +1,41 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_051",
+    "title_zh": "中华人民共和国船舶吨税法",
+    "edition": "2018-10-26",
+    "effective": "2018-10-26",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/船舶吨税法",
+    "body_sha256": "8a9fc8b9f1a3efd131571ec7579a9f596a72a1e0d7de90b30710a92f4a687fb6",
+    "statute_sha256": "8a9fc8b9f1a3efd131571ec7579a9f596a72a1e0d7de90b30710a92f4a687fb6",
+    "sha256": "13841043b57a673ae107e013a31f7cb1601780fe6a42eb9626876ecd15e66fe7",
+    "files_sha256": {
+      "README.md": "93eb681826b3502ff8897f3ae1e0436449334b84c3e0e7d835e523985db746f1",
+      "第001条.md": "1dcec1a9dc24602f004b3595389141b768b3217d225b63ab8e5f1f6901cc5954",
+      "第002条.md": "1737fde4b451d27550bf340bfbbf41750b5f94a0286dcff5f845a75b65ad8296",
+      "第003条.md": "434cb17f3cb08929ea7b4f63a5bf98d3855845d5568fd151143bd102b0306eb1",
+      "第004条.md": "bca371cd21fc216c427369a036d780672a16c578cedfe859b66afe26c32c4065",
+      "第005条.md": "9ec6bd2899c5c1eb9e0622e9eecf51fd3c84038ed33836e9696f183fec8f8e7d",
+      "第006条.md": "57f3c46f29d5a5a414e4c2bd5cf29b7450e93ffdaaa276f90b166854717406b9",
+      "第007条.md": "34ac1aa17b1ffa00eada2c686a484985e44fc3374b9d40f973eefa2059db3b93",
+      "第008条.md": "f723c300eea63c60e110477ed754df2b8095fdc56e55a3cf20cbbeeaf62b49df",
+      "第009条.md": "9c3b4e2c5d878d48499792277a50dff4432591ab28afea273b0b7df1bde20d0a",
+      "第010条.md": "11307b5d1003672e8b236f5554382a726fe55b2ca175b88b4c29ab47afecade8",
+      "第011条.md": "bf3c4d575623386003b29f0ba7cc07a4f2e3ce848a07cee1491c89cd0b6b089a",
+      "第012条.md": "ff74cccb3b750576c01f1609a51f49591ef056d4402b5f093efe0082750511e3",
+      "第013条.md": "7cbef17606c780e59b5119c993ee6dab0897f1007149475160867062d5792149",
+      "第014条.md": "b23b1acd2053ddb0303fbf208e9de9c11e2046a219698014b29d66575213ea6f",
+      "第015条.md": "29aeb5ce05e5aa6853a5904ac4b8f0a81207b38aa750b4029937e5da008e4a14",
+      "第016条.md": "3a8dddfa680b463e52433f65a1f76486405fca06fd29c2118513bbdc731e399e",
+      "第017条.md": "7fda9bc80abfe21d68e9fcf3099e0edc08890155e88102a5cd24a31e199faa59",
+      "第018条.md": "6e62c84fb5b2a50029a7815354c1cb98cef68dad9694ada69b830f46ebd35214",
+      "第019条.md": "ff2b3c95a4f1b2242701995ac647a2fe34466e0d4dc897107f6b090942cbccba",
+      "第020条.md": "3e24ecffed530f8fa89045c042678b7c94dbfb0344208647c8f66eee167a486a",
+      "第021条.md": "fcc662357e682f2c841a8e7b71827d240cbf03b0ac5b6dd73dd75421f61965a1",
+      "第022条.md": "9fe3a3a0f98b1bcaf79dabec5d1c55913f29457bdd52a68a9cee4cb40e42a906"
+    }
+  }
+]

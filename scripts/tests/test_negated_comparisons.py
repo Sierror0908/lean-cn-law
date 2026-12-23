@@ -27,7 +27,7 @@ class NegatedComparisonsTest(unittest.TestCase):
             (("低于", "少于", "小于"), ">=", "ge"),
         ):
             for verb in verbs:
-                for negation in ("未", "不", "不得"):
+                for negation in ("未", "不", "不得", "不能"):
                     quote = negation + verb + "十日"
                     text = "期限" + quote + "。"
                     end = 2 + len(quote)
@@ -59,6 +59,14 @@ class NegatedComparisonsTest(unittest.TestCase):
         for text in ("不得不超过十日", "不得不低于十日"):
             with self.subTest(text=text):
                 self.assertEqual(matches(text), [])
+
+    def test_cannot_is_one_prefix_and_does_not_hide_neighbors(self):
+        for quote in ("不能不超过十日", "不能不少于十日", "不得不能超过十日",
+                      "不能达到十日", "不能满十日"):
+            with self.subTest(quote=quote):
+                self.assertEqual(matches(quote), [])
+        # 能 alone must not block an unrelated comparison.
+        self.assertEqual(matches("产能超过十倍"), [(2, 6, ">", "超过十倍", (None, None, None, "十", "倍"))])
 
     def test_negated_prefixes(self):
         for prefix in ("不满", "未满", "未达到"):
@@ -111,6 +119,24 @@ class NegatedComparisonsTest(unittest.TestCase):
                           ("十日以上", ">="), ("十日以内", "<=")):
             with self.subTest(quote=quote):
                 self.assertEqual(matches(quote), [(0, len(quote), op, quote, DAY)])
+
+    def test_expiry_event_does_not_start_an_elapsed_duration(self):
+        # Administrative Licensing Law art. 50, Exit and Entry Administration
+        # Law arts. 29/32, Maritime Law art. 51 (national corpus editions).
+        for text in ("有效期届满三十日前", "停留期限届满七日前",
+                     "有效期限届满三十日前", "期限届满六十日内",
+                     "有效期届 满三十日前", "有效期届　满三十日前",
+                     "有效期届\n满三十日前"):
+            with self.subTest(text=text):
+                self.assertEqual(matches(text), [])
+        # An independently stated duration or suffix limit must still survive.
+        lead = "有效期届满三十日前，"
+        for quote, op in (("满十日", ">="), ("已满十日", ">="),
+                          ("未满十日", "<"), ("十日以内", "<=")):
+            with self.subTest(quote=quote):
+                text = lead + quote
+                self.assertEqual(matches(text), [(len(lead), len(text), op, quote, DAY)])
+        self.assertEqual(matches("届满十日以内"), [(2, 6, "<=", "十日以内", DAY)])
 
     def test_parse_at_selected_span(self):
         for prefix, positive in (("不", "满十日"), ("未", "满十日"),

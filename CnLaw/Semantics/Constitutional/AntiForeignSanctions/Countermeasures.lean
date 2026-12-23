@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
@@ -162,28 +163,26 @@ theorem listing_unknown_participation (s : DiscriminatorySituation) (c : Listing
             (e.listedActorParticipatesInCandidateEstablishment.or
               e.listedActorParticipatesInCandidateOperation))))))
 
-@[legal_source] def art5Lead : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 5, "1"⟩
-  quotation := "除根据本法第四条规定列入反制清单的个人、组织以外，国务院有关部门还可以决定对下列个人、组织采取反制措施："
-
 @[legal_source] def art5Item1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 5, "1"⟩
+  provision := ⟨.registered "cn_02_048", "2021-06-10", .ordinary 5, "1.1"⟩
   quotation := "（一）列入反制清单个人的配偶和直系亲属；"
 
 @[legal_source] def art5Item2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 5, "1"⟩
+  provision := ⟨.registered "cn_02_048", "2021-06-10", .ordinary 5, "1.2"⟩
   quotation := "（二）列入反制清单组织的高级管理人员或者实际控制人；"
 
 @[legal_source] def art5Item3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 5, "1"⟩
+  provision := ⟨.registered "cn_02_048", "2021-06-10", .ordinary 5, "1.3"⟩
   quotation := "（三）由列入反制清单个人担任高级管理人员的组织；"
 
 @[legal_source] def art5Item4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 5, "1"⟩
+  provision := ⟨.registered "cn_02_048", "2021-06-10", .ordinary 5, "1.4"⟩
   quotation := "（四）由列入反制清单个人和组织实际控制或者参与设立、运营的组织。"
 
 @[legal_model] def extendedModel : LegalModel (ExtendedCandidate → FactStatus) :=
-  ⟨{ source := art5Lead, methods := [.literal]
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_02_048", "2021-06-10"⟩ (.ordinary 5) "1"
+       "除根据本法第四条规定列入反制清单的个人、组织以外，国务院有关部门还可以决定对下列个人、组织采取反制措施："
+     methods := [.literal]
      supporting := [⟨art5Item1, .relatedProvision, "第一项。"⟩,
        ⟨art5Item2, .relatedProvision, "第二项。"⟩,
        ⟨art5Item3, .relatedProvision, "第三项。"⟩,
@@ -251,29 +250,27 @@ theorem extended_item4_organization_status (e : ExtendedCandidate)
 @[legal_model] def otherNecessaryMeasureWithin (subject necessary : FactStatus) : FactStatus :=
   subject.and necessary
 
-@[legal_source] def art6Lead : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 6, "1"⟩
-  quotation := "国务院有关部门可以按照各自职责和任务分工，对本法第四条、第五条规定的个人、组织，根据实际情况决定采取下列一种或者几种措施："
-
 @[legal_source] def art6Item1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 6, "1"⟩
+  provision := ⟨.registered "cn_02_048", "2021-06-10", .ordinary 6, "1.1"⟩
   quotation := "（一）不予签发签证、不准入境、注销签证或者驱逐出境；"
 
 @[legal_source] def art6Item2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 6, "1"⟩
+  provision := ⟨.registered "cn_02_048", "2021-06-10", .ordinary 6, "1.2"⟩
   quotation := "（二）查封、扣押、冻结在我国境内的动产、不动产和其他各类财产；"
 
 @[legal_source] def art6Item3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 6, "1"⟩
+  provision := ⟨.registered "cn_02_048", "2021-06-10", .ordinary 6, "1.3"⟩
   quotation := "（三）禁止或者限制我国境内的组织、个人与其进行有关交易、合作等活动；"
 
 @[legal_source] def art6Item4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_048", "2021-06-10", 6, "1"⟩
+  provision := ⟨.registered "cn_02_048", "2021-06-10", .ordinary 6, "1.4"⟩
   quotation := "（四）其他必要措施。"
 
 @[legal_model] def measureModel :=
   LegalModel.mk
-    { source := art6Lead, methods := [.literal, .systematic]
+    { source := LawSource.SourceText.inEdition ⟨"cn_02_048", "2021-06-10"⟩ (.ordinary 6) "1"
+        "国务院有关部门可以按照各自职责和任务分工，对本法第四条、第五条规定的个人、组织，根据实际情况决定采取下列一种或者几种措施："
+      methods := [.literal, .systematic]
       supporting := [⟨art6Item1, .relatedProvision, "第一项签证入境类措施。"⟩,
         ⟨art6Item2, .relatedProvision, "第二项财产类措施，以财产在我国境内为限。"⟩,
         ⟨art6Item3, .relatedProvision, "第三项交易合作类措施，以我国境内组织、个人为行为主体。"⟩,
@@ -518,5 +515,245 @@ example :
       art12PrivateClaim a { f with lawfulRightsInfringed := .negated } = .negated ∧
       art12PrivateClaim { a with foreignDiscriminatoryMeasure := .negated } f = .negated := by
   decide
+
+
+/-! ## 补齐第3条第1款与 NormVerify 逐条明列对照（第3、4、5、6、8、11、12条） -/
+
+@[legal_source] def art3p1 : LawSource.SourceText where
+  provision := ⟨.registered "cn_02_048", "2021-06-10", .ordinary 3, "1"⟩
+  quotation := "中华人民共和国反对霸权主义和强权政治，反对任何国家以任何借口、任何方式干涉中国内政。"
+
+/-- 第3条第1款明示的两项对外基本立场。 -/
+@[legal_model, legal_non_action] inductive Art3p1Principle where
+  | opposeHegemonismAndPowerPolitics
+  | opposeForeignInterference
+  deriving DecidableEq, Repr
+
+@[legal_model] def art3p1Scope : LegalModel (List Art3p1Principle) :=
+  art3p1.literalModel
+    "中华人民共和国反对霸权主义和强权政治，反对任何国家以任何借口、任何方式干涉中国内政。"
+    "刻画第3条第1款两项宣示性基本原则，与第2款反制触发要件区分。"
+    [.opposeHegemonismAndPowerPolitics, .opposeForeignInterference]
+
+@[legal_model] def art3p1Mapping : LegalModel.EnumerationMapping art3p1Scope :=
+  art3p1Scope.mapAtoms
+    [("中华人民共和国反对霸权主义和强权政治", .opposeHegemonismAndPowerPolitics),
+     ("反对任何国家以任何借口、任何方式干涉中国内政", .opposeForeignInterference)]
+
+@[norm_projection] def art3p1Projection : LegalModel.EnumerationProjection art3p1Scope :=
+  art3p1Mapping.statement .purpose "中华人民共和国"
+    (decode := art3p1Mapping.decodeHeadTail "，" "中华人民共和国")
+
+/-- 第3条第2款反制触发权条款项。 -/
+@[legal_model, legal_non_action] inductive Art3p2Authority where
+  | takeCorrespondingCountermeasures
+  deriving DecidableEq, Repr
+
+@[legal_model] def art3p2Scope : LegalModel (List Art3p2Authority) :=
+  ⟨discriminatoryModel.reading, [.takeCorrespondingCountermeasures]⟩
+
+@[legal_model] def art3p2Mapping : LegalModel.EnumerationMapping art3p2Scope :=
+  art3p2Scope.mapSingle "外国国家违反国际法和国际关系基本准则，以各种借口或者依据其本国法律对我国进行遏制、打压，对我国公民、组织采取歧视性限制措施，干涉我国内政的，我国有权采取相应反制措施"
+
+@[norm_projection] def art3p2Projection : LegalModel.EnumerationProjection art3p2Scope :=
+  art3p2Mapping.statement .authority "我国"
+    (decode := art3p2Mapping.decodeWrapped "外国国家违反国际法和国际关系基本准则，以各种借口或者依据其本国法律对我国进行遏制、打压，对我国公民、组织采取歧视性限制措施，干涉我国内政的，我国")
+    (prerequisites := ["外国国家违反国际法和国际关系基本准则，以各种借口或者依据其本国法律对我国进行遏制、打压，对我国公民、组织采取歧视性限制措施，干涉我国内政"])
+
+/-- 第4条列入反制清单决定权项。 -/
+@[legal_model, legal_non_action] inductive Art4ListingPower where
+  | includeInCountermeasureList
+  deriving DecidableEq, Repr
+
+@[legal_model] def art4Scope : LegalModel (List Art4ListingPower) :=
+  ⟨listingModel.reading, [.includeInCountermeasureList]⟩
+
+@[legal_model] def art4Mapping : LegalModel.EnumerationMapping art4Scope :=
+  art4Scope.mapSingle "国务院有关部门可以决定将直接或者间接参与制定、决定、实施本法第三条规定的歧视性限制措施的个人、组织列入反制清单"
+
+@[norm_projection] def art4Projection : LegalModel.EnumerationProjection art4Scope :=
+  art4Mapping.statement .authority "国务院有关部门"
+    (decode := art4Mapping.decodeWrapped "国务院有关部门")
+
+/-- 第5条统领句与四类关联延伸对象枚举。 -/
+@[legal_model, legal_non_action] inductive Art5ExtendedCategory where
+  | extendedAuthorityLead
+  | spouseAndDirectRelatives
+  | seniorManagersOrControllers
+  | orgManagedByListedIndividual
+  | orgControlledOrOperatedByListed
+  deriving DecidableEq, Repr
+
+@[legal_model] def art5LeadScope : LegalModel (List Art5ExtendedCategory) :=
+  ⟨extendedModel.reading, [.extendedAuthorityLead]⟩
+
+@[legal_model] def art5LeadMapping : LegalModel.EnumerationMapping art5LeadScope :=
+  art5LeadScope.mapSingle "除根据本法第四条规定列入反制清单的个人、组织以外，国务院有关部门还可以决定对下列个人、组织采取反制措施"
+
+@[norm_projection] def art5LeadProjection : LegalModel.EnumerationProjection art5LeadScope :=
+  art5LeadMapping.statement .authority "国务院有关部门"
+    (decode := art5LeadMapping.decodeExact
+      "可以决定对下列个人、组织采取反制措施：（一）列入反制清单个人的配偶和直系亲属；（二）列入反制清单组织的高级管理人员或者实际控制人；（三）由列入反制清单个人担任高级管理人员的组织；（四）由列入反制清单个人和组织实际控制或者参与设立、运营的组织"
+      "除根据本法第四条规定列入反制清单的个人、组织以外，国务院有关部门还可以决定对下列个人、组织采取反制措施")
+    (exceptions := ["根据本法第四条规定列入反制清单的个人、组织"])
+
+@[legal_model] def art5Item1Scope : LegalModel (List Art5ExtendedCategory) :=
+  art5Item1.literalModel "第5条第1项：列入反制清单个人的配偶和直系亲属。" "对应第5条第1项关联人员。" [.spouseAndDirectRelatives]
+@[legal_model] def art5Item1Mapping : LegalModel.EnumerationMapping art5Item1Scope :=
+  art5Item1Scope.mapSingle "列入反制清单个人的配偶和直系亲属"
+
+@[legal_model] def art5Item2Scope : LegalModel (List Art5ExtendedCategory) :=
+  art5Item2.literalModel "第5条第2项：列入反制清单组织的高级管理人员或者实际控制人。" "对应第5条第2项关联人员。" [.seniorManagersOrControllers]
+@[legal_model] def art5Item2Mapping : LegalModel.EnumerationMapping art5Item2Scope :=
+  art5Item2Scope.mapSingle "列入反制清单组织的高级管理人员或者实际控制人"
+
+@[legal_model] def art5Item3Scope : LegalModel (List Art5ExtendedCategory) :=
+  art5Item3.literalModel "第5条第3项：由列入反制清单个人担任高级管理人员的组织。" "对应第5条第3项关联组织。" [.orgManagedByListedIndividual]
+@[legal_model] def art5Item3Mapping : LegalModel.EnumerationMapping art5Item3Scope :=
+  art5Item3Scope.mapSingle "由列入反制清单个人担任高级管理人员的组织"
+
+@[legal_model] def art5Item4Scope : LegalModel (List Art5ExtendedCategory) :=
+  art5Item4.literalModel "第5条第4项：由列入反制清单个人和组织实际控制或者参与设立、运营的组织。" "对应第5条第4项关联组织。" [.orgControlledOrOperatedByListed]
+@[legal_model] def art5Item4Mapping : LegalModel.EnumerationMapping art5Item4Scope :=
+  art5Item4Scope.mapSingle "由列入反制清单个人和组织实际控制或者参与设立、运营的组织"
+
+/-- 第6条统领句与四类反制措施枚举。 -/
+@[legal_model, legal_non_action] inductive Art6MeasureCategory where
+  | measureAuthorityLead
+  | visaAndEntryMeasure
+  | propertySealSeizeFreeze
+  | transactionCooperationBar
+  | otherNecessaryMeasure
+  deriving DecidableEq, Repr
+
+@[legal_model] def art6LeadScope : LegalModel (List Art6MeasureCategory) :=
+  ⟨measureModel.reading, [.measureAuthorityLead]⟩
+
+@[legal_model] def art6LeadMapping : LegalModel.EnumerationMapping art6LeadScope :=
+  art6LeadScope.mapSingle "国务院有关部门可以按照各自职责和任务分工，对本法第四条、第五条规定的个人、组织，根据实际情况决定采取下列一种或者几种措施"
+
+@[norm_projection] def art6LeadProjection : LegalModel.EnumerationProjection art6LeadScope :=
+  art6LeadMapping.statement .authority "国务院有关部门"
+    (decode := art6LeadMapping.decodeExact
+      "可以按照各自职责和任务分工，对本法第四条、第五条规定的个人、组织，根据实际情况决定采取下列一种或者几种措施：（一）不予签发签证、不准入境、注销签证或者驱逐出境；（二）查封、扣押、冻结在我国境内的动产、不动产和其他各类财产；（三）禁止或者限制我国境内的组织、个人与其进行有关交易、合作等活动；（四）其他必要措施"
+      "国务院有关部门可以按照各自职责和任务分工，对本法第四条、第五条规定的个人、组织，根据实际情况决定采取下列一种或者几种措施")
+
+@[legal_model] def art6Item1Scope : LegalModel (List Art6MeasureCategory) :=
+  art6Item1.literalModel "第6条第1项签证与出入境限制措施。" "对应第6条第1项。" [.visaAndEntryMeasure]
+@[legal_model] def art6Item1Mapping : LegalModel.EnumerationMapping art6Item1Scope :=
+  art6Item1Scope.mapSingle "不予签发签证、不准入境、注销签证或者驱逐出境"
+
+@[legal_model] def art6Item2Scope : LegalModel (List Art6MeasureCategory) :=
+  art6Item2.literalModel "第6条第2项境内财产查封、扣押、冻结措施。" "对应第6条第2项。" [.propertySealSeizeFreeze]
+@[legal_model] def art6Item2Mapping : LegalModel.EnumerationMapping art6Item2Scope :=
+  art6Item2Scope.mapSingle "查封、扣押、冻结在我国境内的动产、不动产和其他各类财产"
+
+@[legal_model] def art6Item3Scope : LegalModel (List Art6MeasureCategory) :=
+  art6Item3.literalModel "第6条第3项境内交易合作禁止或限制措施。" "对应第6条第3项。" [.transactionCooperationBar]
+@[legal_model] def art6Item3Mapping : LegalModel.EnumerationMapping art6Item3Scope :=
+  art6Item3Scope.mapSingle "禁止或者限制我国境内的组织、个人与其进行有关交易、合作等活动"
+
+@[legal_model] def art6Item4Scope : LegalModel (List Art6MeasureCategory) :=
+  art6Item4.literalModel "第6条第4项其他必要措施开放兜底项。" "对应第6条第4项。" [.otherNecessaryMeasure]
+@[legal_model] def art6Item4Mapping : LegalModel.EnumerationMapping art6Item4Scope :=
+  art6Item4Scope.mapSingle "其他必要措施"
+
+/-- 第8条全句与暂停、变更、取消三种处置的联合映射与对照投影。 -/
+@[legal_model] def art8ClauseScope : LegalModel (List DispositionAction) :=
+  ⟨dispositionActions.reading, [.suspend, .change, .cancel]⟩
+
+@[legal_model] def art8ClauseMapping : LegalModel.EnumerationMapping art8ClauseScope :=
+  art8ClauseScope.mapAtoms
+    [("采取反制措施所依据的情形发生变化的，国务院有关部门可以暂停", .suspend),
+     ("变更", .change),
+     ("或者取消有关反制措施", .cancel)]
+
+@[norm_projection] def art8ClauseProjection : LegalModel.EnumerationProjection art8ClauseScope :=
+  art8ClauseMapping.statement .authority "国务院有关部门"
+    (decode := fun text => do
+      let [head, tail] := text.splitOn "、" | none
+      let [chg, can] := tail.splitOn "或者" | none
+      let a ← art8ClauseMapping.decode ("采取反制措施所依据的情形发生变化的，国务院有关部门" ++ head)
+      let b ← art8ClauseMapping.decode chg
+      let c ← art8ClauseMapping.decode ("或者" ++ can)
+      return a ++ b ++ c)
+    (prerequisites := ["采取反制措施所依据的情形发生变化"])
+
+/-- 第11条第1款境内执行反制措施义务。 -/
+@[legal_model, legal_non_action] inductive Art11p1Duty where
+  | executeCountermeasures
+  deriving DecidableEq, Repr
+
+@[legal_model] def art11p1Scope : LegalModel (List Art11p1Duty) :=
+  ⟨domesticModel.reading, [.executeCountermeasures]⟩
+
+@[legal_model] def art11p1Mapping : LegalModel.EnumerationMapping art11p1Scope :=
+  art11p1Scope.mapSingle "我国境内的组织和个人应当执行国务院有关部门采取的反制措施"
+
+@[norm_projection] def art11p1Projection : LegalModel.EnumerationProjection art11p1Scope :=
+  art11p1Mapping.statement .duty "我国境内的组织和个人"
+    (decode := art11p1Mapping.decodeWrapped "我国境内的组织和个人")
+
+/-- 第11条第2款违反反制执行义务的处理与限制禁止。 -/
+@[legal_model, legal_non_action] inductive Art11p2Penalty where
+  | handleByLaw
+  | restrictOrProhibitActivities
+  deriving DecidableEq, Repr
+
+@[legal_model] def art11p2Scope : LegalModel (List Art11p2Penalty) :=
+  art11p2.literalModel
+    "对违反前款规定的组织和个人，国务院有关部门依法予以处理并限制或者禁止其从事相关活动。"
+    "对应第11条第2款两项行政处置措施。"
+    [.handleByLaw, .restrictOrProhibitActivities]
+
+@[legal_model] def art11p2Mapping : LegalModel.EnumerationMapping art11p2Scope :=
+  art11p2Scope.mapAtoms
+    [("对违反前款规定的组织和个人，国务院有关部门依法予以处理", .handleByLaw),
+     ("限制或者禁止其从事相关活动", .restrictOrProhibitActivities)]
+
+@[norm_projection] def art11p2Projection : LegalModel.EnumerationProjection art11p2Scope :=
+  art11p2Mapping.statement .penalty "国务院有关部门"
+    (decode := art11p2Mapping.decodeHeadTail "，" "对违反前款规定的组织和个人，国务院有关部门")
+    (prerequisites := ["组织和个人违反前款规定"])
+
+/-- 第12条第1款禁止执行或协助执行外国歧视性限制措施。 -/
+@[legal_model, legal_non_action] inductive Art12p1Prohibition where
+  | noExecutionOrAssistance
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12p1Scope : LegalModel (List Art12p1Prohibition) :=
+  art12p1.literalModel
+    "任何组织和个人均不得执行或者协助执行外国国家对我国公民、组织采取的歧视性限制措施。"
+    "对应第12条第1款普遍禁止性规范。"
+    [.noExecutionOrAssistance]
+
+@[legal_model] def art12p1Mapping : LegalModel.EnumerationMapping art12p1Scope :=
+  art12p1Scope.mapSingle "任何组织和个人均不得执行或者协助执行外国国家对我国公民、组织采取的歧视性限制措施"
+
+@[norm_projection] def art12p1Projection : LegalModel.EnumerationProjection art12p1Scope :=
+  art12p1Mapping.statement .prohibition "任何组织和个人"
+    (decode := art12p1Mapping.decodeWrapped "任何组织和个人均")
+
+/-- 第12条第2款我国公民、组织依法起诉要求停止侵害、赔偿损失之权利。 -/
+@[legal_model, legal_non_action] inductive Art12p2Right where
+  | fileLawsuit
+  | ceaseInfringementAndCompensate
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12p2Scope : LegalModel (List Art12p2Right) :=
+  art12p2.literalModel
+    "组织和个人违反前款规定侵害我国公民、组织合法权益的，我国公民、组织可依法起诉要求停止侵害、赔偿损失。"
+    "对应第12条第2款私人救济诉讼权利。"
+    [.fileLawsuit, .ceaseInfringementAndCompensate]
+
+@[legal_model] def art12p2Mapping : LegalModel.EnumerationMapping art12p2Scope :=
+  art12p2Scope.mapAtoms
+    [("组织和个人违反前款规定，侵害我国公民、组织合法权益的，我国公民、组织可以依法向人民法院提起诉讼", .fileLawsuit),
+     ("要求其停止侵害、赔偿损失", .ceaseInfringementAndCompensate)]
+
+@[norm_projection] def art12p2Projection : LegalModel.EnumerationProjection art12p2Scope :=
+  art12p2Mapping.statement .right "我国公民、组织"
+    (decode := art12p2Mapping.decodeHeadTail "，" "组织和个人违反前款规定，侵害我国公民、组织合法权益的，我国公民、组织")
+    (prerequisites := ["组织和个人违反前款规定，侵害我国公民、组织合法权益"])
 
 end CnLaw.Semantics.AntiForeignSanctions

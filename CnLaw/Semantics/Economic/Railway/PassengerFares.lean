@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -181,5 +182,122 @@ example :
     excess 101 100 .undetermined = none ∧
     excess 101 100 .negated = some (1, 0) ∧
     excess 101 100 .established = some (0, 1) := by decide
+
+/-! ## 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive PassengerFaresClause where
+  | art12p1GuaranteeRide
+  | art12p1RefundOrReroute
+  | art14p1ValidTicket
+  | art14p1CollectFare
+  | art14p1OrderOffTrain
+  | art69p1RefundOrTreasury
+  | art69p1CriminalLiability
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12p1S1Model : LegalModel (List PassengerFaresClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 12 "1"
+    "铁路运输企业应当保证旅客按车票载明的日期、车次乘车，并到达目的站。").literalModel
+    "铁路运输企业应当保证旅客按车票载明的日期、车次乘车，并到达目的站。"
+    "仅核对第 12 条第 1 款第 1 句。"
+    [.art12p1GuaranteeRide]
+@[legal_model] def art12p1S1Map : LegalModel.EnumerationMapping art12p1S1Model :=
+  art12p1S1Model.mapSingleExplicit "铁路运输企业应当保证旅客按车票载明的日期、车次乘车，并到达目的站" [.art12p1GuaranteeRide]
+@[norm_projection] def art12p1S1Projection : LegalModel.EnumerationProjection art12p1S1Model :=
+  art12p1S1Map.statement .duty "铁路运输企业"
+    (decode := art12p1S1Map.decodeExact
+      "应当保证旅客按车票载明的日期、车次乘车，并到达目的站"
+      "铁路运输企业应当保证旅客按车票载明的日期、车次乘车，并到达目的站")
+
+@[legal_model] def art12p1S2Model : LegalModel (List PassengerFaresClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 12 "1"
+    "因铁路运输企业的责任造成旅客不能按车票载明的日期、车次乘车的，铁路运输企业应当按照旅客的要求，退还全部票款或者安排改乘到达相同目的站的其他列车。").literalModel
+    "因铁路运输企业责任致旅客不能按票乘车的，应按旅客要求全退票款或改乘相同目的站其他列车。"
+    "仅核对第 12 条第 1 款第 2 句。"
+    [.art12p1RefundOrReroute]
+@[legal_model] def art12p1S2Map : LegalModel.EnumerationMapping art12p1S2Model :=
+  art12p1S2Model.mapSingleExplicit "因铁路运输企业的责任造成旅客不能按车票载明的日期、车次乘车的，铁路运输企业应当按照旅客的要求，退还全部票款或者安排改乘到达相同目的站的其他列车"
+  [.art12p1RefundOrReroute]
+@[norm_projection] def art12p1S2Projection : LegalModel.EnumerationProjection art12p1S2Model :=
+  art12p1S2Map.statement .duty "铁路运输企业"
+    (decode := art12p1S2Map.decodeExact
+      "因铁路运输企业的责任造成旅客不能按车票载明的日期、车次乘车的，应当按照旅客的要求，退还全部票款或者安排改乘到达相同目的站的其他列车"
+      "因铁路运输企业的责任造成旅客不能按车票载明的日期、车次乘车的，铁路运输企业应当按照旅客的要求，退还全部票款或者安排改乘到达相同目的站的其他列车")
+    (prerequisites := ["因铁路运输企业的责任造成旅客不能按车票载明的日期、车次乘车"])
+
+@[legal_model] def art14p1S1Model : LegalModel (List PassengerFaresClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 14 "1"
+    "旅客乘车应当持有效车票。").literalModel
+    "旅客乘车应当持有效车票。"
+    "仅核对第 14 条第 1 款第 1 句。"
+    [.art14p1ValidTicket]
+@[legal_model] def art14p1S1Map : LegalModel.EnumerationMapping art14p1S1Model :=
+  art14p1S1Model.mapSingleExplicit "旅客乘车应当持有效车票" [.art14p1ValidTicket]
+@[norm_projection] def art14p1S1Projection : LegalModel.EnumerationProjection art14p1S1Model :=
+  art14p1S1Map.statement .duty "旅客"
+    (decode := art14p1S1Map.decodeExact
+      "持有效车票乘车"
+      "旅客乘车应当持有效车票")
+
+/-- 第 14 条第 1 款第 2 句前段原文映射（暂不附 `@[norm_projection]`）：
+    上游抽取记录 `CnLawNational/N/Economic/S009.lean` (`i_20`) 误将「补收票款，并按照规定加收票款」的
+    主体 `who` 记为「无票乘车或者持失效车票乘车的旅客」，与《铁路法》第 14 条第 1 款及《铁路旅客运输规程》
+    第 27 条由铁路运输企业补收、旅客交付的法定收付角色倒置。为避免把错误主体作为已核基准，本段仅保留
+    原文字符映射并将该记录隔离为待核，待上游抽取修正后再补接类型化投影。 -/
+@[legal_model] def art14p1S2Model : LegalModel (List PassengerFaresClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 14 "1"
+    "对无票乘车或者持失效车票乘车的，应当补收票款，并按照规定加收票款；").literalModel
+    "对无票或持失效车票乘车的，由铁路运输企业补收票款并按规定加收票款（旅客承担交付义务）。"
+    "仅保留第 14 条第 1 款第 2 句前段原文字符映射，因上游抽取记录 i_20 主体倒置（误将补收主体记为旅客而非铁路运输企业）暂不声明类型化投影，待上游修复后补接。"
+    [.art14p1CollectFare]
+@[legal_model] def art14p1S2Map : LegalModel.EnumerationMapping art14p1S2Model :=
+  art14p1S2Model.mapSingleExplicit "对无票乘车或者持失效车票乘车的，应当补收票款，并按照规定加收票款" [.art14p1CollectFare]
+
+@[legal_model] def art14p1S3Model : LegalModel (List PassengerFaresClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 14 "1"
+    "拒不交付的，铁路运输企业可以责令下车。").literalModel
+    "拒不交付票款的，铁路运输企业可以责令下车。"
+    "仅核对第 14 条第 1 款第 2 句后段。"
+    [.art14p1OrderOffTrain]
+@[legal_model] def art14p1S3Map : LegalModel.EnumerationMapping art14p1S3Model :=
+  art14p1S3Model.mapSingleExplicit "拒不交付的，铁路运输企业可以责令下车" [.art14p1OrderOffTrain]
+@[norm_projection] def art14p1S3Projection : LegalModel.EnumerationProjection art14p1S3Model :=
+  art14p1S3Map.statement .authority "铁路运输企业"
+    (decode := art14p1S3Map.decodeExact
+      "责令下车"
+      "拒不交付的，铁路运输企业可以责令下车")
+    (prerequisites := ["拒不交付票款"])
+
+@[legal_model] def art69p1S1Model : LegalModel (List PassengerFaresClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 69 "1"
+    "铁路运输企业违反本法规定，多收运费、票款或者旅客、货物运输杂费的，必须将多收的费用退还付款人，无法退还的上缴国库。").literalModel
+    "铁路运输企业违反本法多收运费、票款或杂费的，必须退还付款人，无法退还的上缴国库。"
+    "仅核对第 69 条第 1 款第 1 句。"
+    [.art69p1RefundOrTreasury]
+@[legal_model] def art69p1S1Map : LegalModel.EnumerationMapping art69p1S1Model :=
+  art69p1S1Model.mapSingleExplicit "铁路运输企业违反本法规定，多收运费、票款或者旅客、货物运输杂费的，必须将多收的费用退还付款人，无法退还的上缴国库"
+  [.art69p1RefundOrTreasury]
+@[norm_projection] def art69p1S1Projection : LegalModel.EnumerationProjection art69p1S1Model :=
+  art69p1S1Map.statement .duty "铁路运输企业"
+    (decode := art69p1S1Map.decodeExact
+      "必须将多收的费用退还付款人，无法退还的上缴国库"
+      "铁路运输企业违反本法规定，多收运费、票款或者旅客、货物运输杂费的，必须将多收的费用退还付款人，无法退还的上缴国库")
+    (prerequisites := ["违反本法规定，多收运费、票款或者旅客、货物运输杂费"])
+    (exceptions := ["无法退还的"])
+
+@[legal_model] def art69p1S2Model : LegalModel (List PassengerFaresClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 69 "1"
+    "将多收的费用据为己有或者侵吞私分的，依照刑法有关规定追究刑事责任。").literalModel
+    "将多收费用据为己有或者侵吞私分的，依照刑法有关规定追究刑事责任。"
+    "仅核对第 69 条第 1 款第 2 句。"
+    [.art69p1CriminalLiability]
+@[legal_model] def art69p1S2Map : LegalModel.EnumerationMapping art69p1S2Model :=
+  art69p1S2Model.mapSingleExplicit "将多收的费用据为己有或者侵吞私分的，依照刑法有关规定追究刑事责任" [.art69p1CriminalLiability]
+@[norm_projection] def art69p1S2Projection : LegalModel.EnumerationProjection art69p1S2Model :=
+  art69p1S2Map.statement .penalty "铁路运输企业"
+    (decode := art69p1S2Map.decodeExact
+      "将多收的费用据为己有或者侵吞私分的，依照刑法有关规定追究刑事责任"
+      "将多收的费用据为己有或者侵吞私分的，依照刑法有关规定追究刑事责任")
+    (prerequisites := ["将多收的费用据为己有或者侵吞私分"])
 
 end CnLaw.Semantics.Economic.Railway.PassengerFares

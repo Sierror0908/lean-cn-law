@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
@@ -61,7 +62,7 @@ attribute [legal_auxiliary "非本款明列的无权批准机关，仅用于表�
   FactStatus.all [competent, reportedLevelByLevel, approved]
 
 @[legal_source] def sourceArt23p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 23, "2"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 23, "2"⟩
   quotation := "国防交通工程设施需要改变用途或者作报废处理的，由国防交通工程设施管理单位逐级上报国家国防交通主管机构或者其授权的国防交通主管机构批准。"
 
 @[legal_model] def facilityDisposalBinding :
@@ -108,7 +109,7 @@ theorem facility_disposal_other_agency_negated (reported approved : FactStatus) 
   decide (marketPriceCents ≤ paidCents)
 
 @[legal_source] def sourceArt39p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 39, "1"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 39, "1"⟩
   quotation := "公民和组织完成国防运输任务所发生的费用，由使用单位按照不低于市场价格的原则支付。具体办法由国务院财政部门、交通主管部门和中央军事委员会后勤保障部规定。"
 
 @[legal_model] def transportFeeBinding : LegalModel (Nat → Nat → Bool) :=
@@ -146,7 +147,7 @@ theorem transport_fee_below_market_noncompliant (marketPriceCents : Nat) (h : 0 
   FactStatus.all [landAuthorityApproved, planningAuthorityApproved, defenseTransportApproved]
 
 @[legal_source] def sourceArt45p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 45, "2"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 45, "2"⟩
   quotation := "未经县级以上人民政府国土资源主管部门、城乡规划主管部门和国防交通主管机构批准，任何组织和个人不得占用作为国防交通控制范围的土地。"
 
 @[legal_model] def controlZoneOccupationBinding :
@@ -197,19 +198,19 @@ attribute [legal_auxiliary "非本款明列的无权批准机关（如设区的�
   | _, _ => false
 
 @[legal_source] def sourceArt53p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 53, "1"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 53, "1"⟩
   quotation := "战时和平时特殊情况下执行交通防护和抢修、抢建任务，或者组织重大军事演习，抢险救灾以及国防交通专业保障队伍训练、演练等需要的，可以调用国防交通储备物资。"
 
 @[legal_source] def sourceArt53p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 53, "2"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 53, "2"⟩
   quotation := "调用中央储备的国防交通物资，由国家国防交通主管机构批准；调用地方储备的国防交通物资，由省、自治区、直辖市人民政府国防交通主管机构批准。"
 
 @[legal_source] def sourceArt53p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 53, "3"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 53, "3"⟩
   quotation := "国防交通储备物资储存管理单位，应当严格执行储备物资调用指令，不得拒绝或者拖延。"
 
 @[legal_source] def sourceArt53p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 53, "4"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 53, "4"⟩
   quotation := "未经批准，任何组织和个人不得动用国防交通储备物资。"
 
 @[legal_model] def reserveMobilizationBinding :
@@ -304,19 +305,19 @@ theorem reserve_mobilization_cross_tier_and_lower_barred :
   FactStatus.and hasCause lostReserveValue
 
 @[legal_source] def sourceArt54p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 54, "1"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 54, "1"⟩
   quotation := "国防交通储备物资因产品技术升级、更新换代或者主要技术性能低于使用维护要求，丧失储备价值的，可以改变用途或者作报废处理。"
 
 @[legal_source] def sourceArt54p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 54, "2"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 54, "2"⟩
   quotation := "中央储备的国防交通物资需要改变用途或者作报废处理的，由国家国防交通主管机构组织技术鉴定并审核后，报国务院财政部门审批。"
 
 @[legal_source] def sourceArt54p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 54, "3"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 54, "3"⟩
   quotation := "地方储备的国防交通物资需要改变用途或者作报废处理的，由省、自治区、直辖市人民政府国防交通主管机构组织技术鉴定并审核后，报本级人民政府财政部门审批。"
 
 @[legal_source] def sourceArt54p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 54, "4"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 54, "4"⟩
   quotation := "中央和地方储备的国防交通物资改变用途或者报废获得的收益，应当上缴本级国库，纳入财政预算管理。"
 
 @[legal_model] def reserveDisposalSubstantiveBinding :
@@ -460,11 +461,11 @@ attribute [legal_auxiliary "非本条明列的执法主体，仅用于表示无�
   else decide (illegalGainCents ≤ fineCents ∧ fineCents ≤ 5 * illegalGainCents)
 
 @[legal_source] def sourceArt55p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 55, "1"⟩
-  quotation := "违反本法规定，有下列行为之一的，由县级以上人民政府交通主管部门或者国防交通主管机构责令限期改正，对负有直接责任的主管人员和其他直接责任人员依法给予处分；有违法所得的，予以没收，并处违法所得一倍以上五倍以下罚款：（一）擅自改变国防交通工程设施用途或者作报废处理的；（二）拒绝或者故意拖延执行国防运输任务的；（三）拒绝或者故意拖延执行重点交通目标抢修、抢建任务的；（四）拒绝或者故意拖延执行国防交通储备物资调用命令的；（五）擅自改变国防交通储备物资用途或者作报废处理的；（六）擅自动用国防交通储备物资的；（七）未按照规定保管、维护国防交通储备物资，造成损坏、丢失的。"
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 55, "1"⟩
+  quotation := "违反本法规定，有下列行为之一的，由县级以上人民政府交通主管部门或者国防交通主管机构责令限期改正，对负有直接责任的主管人员和其他直接责任人员依法给予处分；有违法所得的，予以没收，并处违法所得一倍以上五倍以下罚款：\n（一）擅自改变国防交通工程设施用途或者作报废处理的；\n（二）拒绝或者故意拖延执行国防运输任务的；\n（三）拒绝或者故意拖延执行重点交通目标抢修、抢建任务的；\n（四）拒绝或者故意拖延执行国防交通储备物资调用命令的；\n（五）擅自改变国防交通储备物资用途或者作报废处理的；\n（六）擅自动用国防交通储备物资的；\n（七）未按照规定保管、维护国防交通储备物资，造成损坏、丢失的。"
 
 @[legal_source] def sourceArt55p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 55, "2"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 55, "2"⟩
   quotation := "上述违法行为造成财产损失的，依法承担赔偿责任。"
 
 @[legal_model] def art55EnforcementBinding : LegalModel (EnforcementAgency → Bool → Bool) :=
@@ -627,7 +628,7 @@ attribute [legal_auxiliary "尚缺决定适用体制的事实"] TransportRegime.
     | .undetermined => .undetermined
 
 @[legal_source] def sourceArt58p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 58, "2"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 58, "2"⟩
   quotation := "本法所称国防运输，是指政府和军队为国防目的运用军民交通运输资源，运送人员、装备、物资的活动。军队运用自身资源进行的运输活动，按照中央军事委员会有关规定执行。"
 
 @[legal_model] def defenseTransportRegimeBinding :
@@ -699,11 +700,11 @@ attribute [legal_auxiliary "与国防交通无密切关联的信息设施、设�
   else .defenseTransportLaw
 
 @[legal_source] def sourceArt59p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 59, "1"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 59, "1"⟩
   quotation := "与国防交通密切相关的信息设施、设备和专业保障队伍的建设、管理、使用活动，适用本法。"
 
 @[legal_source] def sourceArt59p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_061", "2017-01-01", 59, "2"⟩
+  provision := ⟨.registered "cn_04_061", "2016-09-03", 59, "2"⟩
   quotation := "国家对信息动员另有规定的，从其规定。"
 
 @[legal_model] def infoFacilityRegimeBinding :
@@ -779,5 +780,449 @@ example :
     defenseTransportRegime .established .established .established .undetermined .negated = .undetermined ∧
     defenseTransportRegime .established .established .established .established .undetermined = .undetermined ∧
     defenseTransportRegime .undetermined .established .established .negated .negated = .outsideLaw := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第23、39、45、53、54、55、58、59条） -/
+
+/-- 第23条第1款国防交通工程设施维护管理与保持国防功能义务。 -/
+@[legal_model, legal_non_action] inductive Art23p1MaintainDuty where
+  | maintainAndKeepDefenseFunction
+  deriving DecidableEq, Repr
+
+@[legal_model] def art23p1Scope : LegalModel (List Art23p1MaintainDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_061", "2016-09-03"⟩ (.ordinary 23) "1"
+    "国防交通工程设施管理单位负责国防交通工程设施的维护和管理，保持其国防功能。").literalModel
+    "国防交通工程设施管理单位负责国防交通工程设施的维护管理并保持国防功能。"
+    "对应第23条第1款。"
+    [.maintainAndKeepDefenseFunction]
+
+@[legal_model] def art23p1Mapping : LegalModel.EnumerationMapping art23p1Scope :=
+  art23p1Scope.mapSingle "国防交通工程设施管理单位负责国防交通工程设施的维护和管理，保持其国防功能"
+
+@[norm_projection] def art23p1Projection : LegalModel.EnumerationProjection art23p1Scope :=
+  art23p1Mapping.statement .duty "国防交通工程设施管理单位"
+    (decode := art23p1Mapping.decodeWrapped "国防交通工程设施管理单位")
+
+/-- 第23条第2款改变用途或作报废处理逐级上报批准程序。 -/
+@[legal_model, legal_non_action] inductive Art23p2DisposalProc where
+  | reportLevelByLevelForApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art23p2Scope : LegalModel (List Art23p2DisposalProc) :=
+  ⟨facilityDisposalBinding.reading, [.reportLevelByLevelForApproval]⟩
+
+@[legal_model] def art23p2Mapping : LegalModel.EnumerationMapping art23p2Scope :=
+  art23p2Scope.mapSingle
+    "国防交通工程设施需要改变用途或者作报废处理的，由国防交通工程设施管理单位逐级上报国家国防交通主管机构或者其授权的国防交通主管机构批准"
+
+@[norm_projection] def art23p2Projection : LegalModel.EnumerationProjection art23p2Scope :=
+  art23p2Mapping.statement .procedure "国防交通工程设施管理单位"
+    (decode := art23p2Mapping.decodeWrapped
+      "国防交通工程设施需要改变用途或者作报废处理的，由国防交通工程设施管理单位")
+    (prerequisites := ["国防交通工程设施需要改变用途或者作报废处理"])
+
+/-- 第23条第3款县级以上人民政府加强维护管理监督检查义务。 -/
+@[legal_model, legal_non_action] inductive Art23p3SuperviseDuty where
+  | superviseFacilityMaintenance
+  deriving DecidableEq, Repr
+
+@[legal_model] def art23p3Scope : LegalModel (List Art23p3SuperviseDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_061", "2016-09-03"⟩ (.ordinary 23) "3"
+    "县级以上人民政府应当加强对国防交通工程设施维护管理工作的监督检查。").literalModel
+    "县级以上人民政府应当加强对国防交通工程设施维护管理工作的监督检查。"
+    "对应第23条第3款。"
+    [.superviseFacilityMaintenance]
+
+@[legal_model] def art23p3Mapping : LegalModel.EnumerationMapping art23p3Scope :=
+  art23p3Scope.mapSingle "县级以上人民政府应当加强对国防交通工程设施维护管理工作的监督检查"
+
+@[norm_projection] def art23p3Projection : LegalModel.EnumerationProjection art23p3Scope :=
+  art23p3Mapping.statement .duty "县级以上人民政府"
+    (decode := art23p3Mapping.decodeWrapped "县级以上人民政府应当")
+
+/-- 第39条前句：使用单位按不低于市场价格支付国防运输任务费用义务。 -/
+@[legal_model, legal_non_action] inductive Art39PayDuty where
+  | payNotBelowMarketPrice
+  deriving DecidableEq, Repr
+
+@[legal_model] def art39PayScope : LegalModel (List Art39PayDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_061", "2016-09-03"⟩ (.ordinary 39) "1"
+    "公民和组织完成国防运输任务所发生的费用，由使用单位按照不低于市场价格的原则支付。").literalModel
+    "公民和组织完成国防运输任务所发生的费用由使用单位按照不低于市场价格原则支付。"
+    "对应第39条第1句。"
+    [.payNotBelowMarketPrice]
+
+@[legal_model] def art39PayMapping : LegalModel.EnumerationMapping art39PayScope :=
+  art39PayScope.mapSingle "公民和组织完成国防运输任务所发生的费用，由使用单位按照不低于市场价格的原则支付"
+
+@[norm_projection] def art39PayProjection : LegalModel.EnumerationProjection art39PayScope :=
+  art39PayMapping.statement .duty "使用单位"
+    (decode := art39PayMapping.decodeExact
+      "按照不低于市场价格的原则支付公民和组织完成国防运输任务所发生的费用"
+      "公民和组织完成国防运输任务所发生的费用，由使用单位按照不低于市场价格的原则支付")
+    (prerequisites := ["公民和组织完成国防运输任务"])
+    (quantityConstraint := some "不低于市场价格")
+
+/-- 第39条后句：三部门规定具体办法权限。 -/
+@[legal_model, legal_non_action] inductive Art39RulesPower where
+  | formulatePaymentRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art39RulesScope : LegalModel (List Art39RulesPower) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_061", "2016-09-03"⟩ (.ordinary 39) "1"
+    "具体办法由国务院财政部门、交通主管部门和中央军事委员会后勤保障部规定。").literalModel
+    "国防运输费用支付具体办法由三部门规定。"
+    "对应第39条第2句。"
+    [.formulatePaymentRules]
+
+@[legal_model] def art39RulesMapping : LegalModel.EnumerationMapping art39RulesScope :=
+  art39RulesScope.mapSingle "具体办法由国务院财政部门、交通主管部门和中央军事委员会后勤保障部规定"
+
+@[norm_projection] def art39RulesProjection : LegalModel.EnumerationProjection art39RulesScope :=
+  art39RulesMapping.statement .authority "国务院财政部门、交通主管部门和中央军事委员会后勤保障部"
+    (decode := art39RulesMapping.decodeExact
+      "规定具体办法"
+      "具体办法由国务院财政部门、交通主管部门和中央军事委员会后勤保障部规定")
+
+/-- 第45条第1款确定国防交通控制范围并纳入规划义务。 -/
+@[legal_model, legal_non_action] inductive Art45p1ControlZoneDuty where
+  | designateControlZoneInPlans
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45p1Scope : LegalModel (List Art45p1ControlZoneDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_061", "2016-09-03"⟩ (.ordinary 45) "1"
+    "县级以上人民政府国防交通主管机构会同本级人民政府国土资源、城乡规划等主管部门确定预定抢建重要国防交通工程设施的土地，作为国防交通控制范围，纳入土地利用总体规划和城乡规划。").literalModel
+    "县级以上国防交通主管机构会同国土资源、城乡规划等主管部门确定国防交通控制范围并纳入规划。"
+    "对应第45条第1款。"
+    [.designateControlZoneInPlans]
+
+@[legal_model] def art45p1Mapping : LegalModel.EnumerationMapping art45p1Scope :=
+  art45p1Scope.mapSingle
+    "县级以上人民政府国防交通主管机构会同本级人民政府国土资源、城乡规划等主管部门确定预定抢建重要国防交通工程设施的土地，作为国防交通控制范围，纳入土地利用总体规划和城乡规划"
+
+@[norm_projection] def art45p1Projection : LegalModel.EnumerationProjection art45p1Scope :=
+  art45p1Mapping.statement .duty "县级以上人民政府国防交通主管机构"
+    (decode := art45p1Mapping.decodeWrapped "县级以上人民政府国防交通主管机构")
+
+/-- 第45条第2款未经三部门批准不得占用国防交通控制范围土地禁令。 -/
+@[legal_model, legal_non_action] inductive Art45p2NoOccupyBar where
+  | noUnauthorizedControlZoneOccupation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45p2Scope : LegalModel (List Art45p2NoOccupyBar) :=
+  ⟨controlZoneOccupationBinding.reading, [.noUnauthorizedControlZoneOccupation]⟩
+
+@[legal_model] def art45p2Mapping : LegalModel.EnumerationMapping art45p2Scope :=
+  art45p2Scope.mapSingle
+    "未经县级以上人民政府国土资源主管部门、城乡规划主管部门和国防交通主管机构批准，任何组织和个人不得占用作为国防交通控制范围的土地"
+
+@[norm_projection] def art45p2Projection : LegalModel.EnumerationProjection art45p2Scope :=
+  art45p2Mapping.statement .prohibition "任何组织和个人"
+    (decode := art45p2Mapping.decodeWrapped
+      "未经县级以上人民政府国土资源主管部门、城乡规划主管部门和国防交通主管机构批准，任何组织和个人不得")
+    (prerequisites := ["未经县级以上人民政府国土资源主管部门、城乡规划主管部门和国防交通主管机构批准"])
+
+/-- 第53条第1款法定情形下调用国防交通储备物资许可。 -/
+@[legal_model, legal_non_action] inductive Art53p1CallPerm where
+  | mobilizeReserveMaterials
+  deriving DecidableEq, Repr
+
+@[legal_model] def art53p1Scope : LegalModel (List Art53p1CallPerm) :=
+  sourceArt53p1.literalModel
+    "战时和平时特殊情况下法定任务需要时可以调用国防交通储备物资。"
+    "对应第53条第1款。"
+    [.mobilizeReserveMaterials]
+
+@[legal_model] def art53p1Mapping : LegalModel.EnumerationMapping art53p1Scope :=
+  art53p1Scope.mapSingle
+    "战时和平时特殊情况下执行交通防护和抢修、抢建任务，或者组织重大军事演习，抢险救灾以及国防交通专业保障队伍训练、演练等需要的，可以调用国防交通储备物资"
+
+@[norm_projection] def art53p1Projection : LegalModel.EnumerationProjection art53p1Scope :=
+  art53p1Mapping.statement .permission "有关单位"
+    (decode := art53p1Mapping.decodeWrapped
+      "战时和平时特殊情况下执行交通防护和抢修、抢建任务，或者组织重大军事演习，抢险救灾以及国防交通专业保障队伍训练、演练等需要的，")
+    (prerequisites := ["战时和平时特殊情况下执行交通防护和抢修、抢建任务，或者组织重大军事演习，抢险救灾以及国防交通专业保障队伍训练、演练等需要"])
+    (proceduralTiming := some "战时和平时特殊情况下")
+
+/-- 第53条第2款中央与地方储备国防交通物资分级调用审批程序。 -/
+@[legal_model, legal_non_action] inductive Art53p2ApproveProc where
+  | tieredReserveCallApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art53p2Scope : LegalModel (List Art53p2ApproveProc) :=
+  ⟨reserveMobilizationBinding.reading, [.tieredReserveCallApproval]⟩
+
+@[legal_model] def art53p2Mapping : LegalModel.EnumerationMapping art53p2Scope :=
+  art53p2Scope.mapSingle
+    "调用中央储备的国防交通物资，由国家国防交通主管机构批准；调用地方储备的国防交通物资，由省、自治区、直辖市人民政府国防交通主管机构批准"
+
+@[norm_projection] def art53p2Projection : LegalModel.EnumerationProjection art53p2Scope :=
+  art53p2Mapping.statement .procedure "国家国防交通主管机构或省、自治区、直辖市人民政府国防交通主管机构"
+    (decode := art53p2Mapping.decodeExact
+      "批准调用中央储备或地方储备的国防交通物资"
+      "调用中央储备的国防交通物资，由国家国防交通主管机构批准；调用地方储备的国防交通物资，由省、自治区、直辖市人民政府国防交通主管机构批准")
+    (prerequisites := ["调用中央储备的国防交通物资，由国家国防交通主管机构批准；调用地方储备的国防交通物资，由省、自治区、直辖市人民政府国防交通主管机构批准"])
+
+/-- 第53条第3款储存管理单位严格执行调用指令不得拒绝或拖延义务。 -/
+@[legal_model, legal_non_action] inductive Art53p3ExecuteDuty where
+  | strictlyExecuteReserveCallOrder
+  deriving DecidableEq, Repr
+
+@[legal_model] def art53p3Scope : LegalModel (List Art53p3ExecuteDuty) :=
+  ⟨reserveExecutionDutyBinding.reading, [.strictlyExecuteReserveCallOrder]⟩
+
+@[legal_model] def art53p3Mapping : LegalModel.EnumerationMapping art53p3Scope :=
+  art53p3Scope.mapSingle "国防交通储备物资储存管理单位，应当严格执行储备物资调用指令，不得拒绝或者拖延"
+
+@[norm_projection] def art53p3Projection : LegalModel.EnumerationProjection art53p3Scope :=
+  art53p3Mapping.statement .duty "国防交通储备物资储存管理单位"
+    (decode := art53p3Mapping.decodeWrapped "国防交通储备物资储存管理单位，")
+
+/-- 第53条第4款未经批准不得动用国防交通储备物资禁令。 -/
+@[legal_model, legal_non_action] inductive Art53p4NoUseBar where
+  | noUnauthorizedReserveUse
+  deriving DecidableEq, Repr
+
+@[legal_model] def art53p4Scope : LegalModel (List Art53p4NoUseBar) :=
+  sourceArt53p4.literalModel
+    "未经批准任何组织和个人不得动用国防交通储备物资。"
+    "对应第53条第4款。"
+    [.noUnauthorizedReserveUse]
+
+@[legal_model] def art53p4Mapping : LegalModel.EnumerationMapping art53p4Scope :=
+  art53p4Scope.mapSingle "未经批准，任何组织和个人不得动用国防交通储备物资"
+
+@[norm_projection] def art53p4Projection : LegalModel.EnumerationProjection art53p4Scope :=
+  art53p4Mapping.statement .prohibition "任何组织和个人"
+    (decode := art53p4Mapping.decodeWrapped "未经批准，任何组织和个人")
+    (prerequisites := ["未经批准"])
+
+/-- 第54条第1款丧失储备价值时改变用途或作报废处理许可。 -/
+@[legal_model, legal_non_action] inductive Art54p1DisposePerm where
+  | repurposeOrScrapLostValueReserve
+  deriving DecidableEq, Repr
+
+@[legal_model] def art54p1Scope : LegalModel (List Art54p1DisposePerm) :=
+  ⟨reserveDisposalSubstantiveBinding.reading, [.repurposeOrScrapLostValueReserve]⟩
+
+@[legal_model] def art54p1Mapping : LegalModel.EnumerationMapping art54p1Scope :=
+  art54p1Scope.mapSingle
+    "国防交通储备物资因产品技术升级、更新换代或者主要技术性能低于使用维护要求，丧失储备价值的，可以改变用途或者作报废处理"
+
+@[norm_projection] def art54p1Projection : LegalModel.EnumerationProjection art54p1Scope :=
+  art54p1Mapping.statement .permission "国防交通储备物资管理单位"
+    (decode := art54p1Mapping.decodeWrapped
+      "国防交通储备物资因产品技术升级、更新换代或者主要技术性能低于使用维护要求，丧失储备价值的，")
+    (prerequisites := ["国防交通储备物资因产品技术升级、更新换代或者主要技术性能低于使用维护要求，丧失储备价值"])
+
+/-- 第54条第2款中央储备物资改变用途或报废鉴定审核及报国务院财政部门审批程序。 -/
+@[legal_model, legal_non_action] inductive Art54p2CentralProc where
+  | centralReserveDisposalApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art54p2Scope : LegalModel (List Art54p2CentralProc) :=
+  sourceArt54p2.literalModel
+    "中央储备的国防交通物资改变用途或报废须经国家国防交通主管机构鉴定审核后报国务院财政部门审批。"
+    "对应第54条第2款。"
+    [.centralReserveDisposalApproval]
+
+@[legal_model] def art54p2Mapping : LegalModel.EnumerationMapping art54p2Scope :=
+  art54p2Scope.mapSingle
+    "中央储备的国防交通物资需要改变用途或者作报废处理的，由国家国防交通主管机构组织技术鉴定并审核后，报国务院财政部门审批"
+
+@[norm_projection] def art54p2Projection : LegalModel.EnumerationProjection art54p2Scope :=
+  art54p2Mapping.statement .procedure "国家国防交通主管机构、国务院财政部门"
+    (decode := art54p2Mapping.decodeExact
+      "中央储备的国防交通物资改变用途或报废，需经技术鉴定、审核后报国务院财政部门审批"
+      "中央储备的国防交通物资需要改变用途或者作报废处理的，由国家国防交通主管机构组织技术鉴定并审核后，报国务院财政部门审批")
+    (prerequisites := ["中央储备的国防交通物资需要改变用途或者作报废处理"])
+
+/-- 第54条第3款地方储备物资改变用途或报废鉴定审核及报本级财政部门审批程序。 -/
+@[legal_model, legal_non_action] inductive Art54p3LocalProc where
+  | localReserveDisposalApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art54p3Scope : LegalModel (List Art54p3LocalProc) :=
+  sourceArt54p3.literalModel
+    "地方储备的国防交通物资改变用途或报废须经省级国防交通主管机构鉴定审核后报本级财政部门审批。"
+    "对应第54条第3款。"
+    [.localReserveDisposalApproval]
+
+@[legal_model] def art54p3Mapping : LegalModel.EnumerationMapping art54p3Scope :=
+  art54p3Scope.mapSingle
+    "地方储备的国防交通物资需要改变用途或者作报废处理的，由省、自治区、直辖市人民政府国防交通主管机构组织技术鉴定并审核后，报本级人民政府财政部门审批"
+
+@[norm_projection] def art54p3Projection : LegalModel.EnumerationProjection art54p3Scope :=
+  art54p3Mapping.statement .procedure "省、自治区、直辖市人民政府国防交通主管机构、本级人民政府财政部门"
+    (decode := art54p3Mapping.decodeExact
+      "地方储备的国防交通物资改变用途或报废，需经技术鉴定、审核后报本级人民政府财政部门审批"
+      "地方储备的国防交通物资需要改变用途或者作报废处理的，由省、自治区、直辖市人民政府国防交通主管机构组织技术鉴定并审核后，报本级人民政府财政部门审批")
+    (prerequisites := ["地方储备的国防交通物资需要改变用途或者作报废处理"])
+
+/-- 第54条第4款改变用途或报废收益上缴国库纳入预算管理义务。 -/
+@[legal_model, legal_non_action] inductive Art54p4TreasuryDuty where
+  | remitDisposalProceedsToTreasury
+  deriving DecidableEq, Repr
+
+@[legal_model] def art54p4Scope : LegalModel (List Art54p4TreasuryDuty) :=
+  sourceArt54p4.literalModel
+    "中央和地方储备的国防交通物资改变用途或者报废获得的收益应当上缴本级国库并纳入财政预算管理。"
+    "对应第54条第4款。"
+    [.remitDisposalProceedsToTreasury]
+
+@[legal_model] def art54p4Mapping : LegalModel.EnumerationMapping art54p4Scope :=
+  art54p4Scope.mapSingle
+    "中央和地方储备的国防交通物资改变用途或者报废获得的收益，应当上缴本级国库，纳入财政预算管理"
+
+@[norm_projection] def art54p4Projection : LegalModel.EnumerationProjection art54p4Scope :=
+  art54p4Mapping.statement .duty "中央和地方储备的国防交通物资管理单位"
+    (decode := art54p4Mapping.decodeExact
+      "改变用途或者报废获得的收益应当上缴本级国库，纳入财政预算管理"
+      "中央和地方储备的国防交通物资改变用途或者报废获得的收益，应当上缴本级国库，纳入财政预算管理")
+    (prerequisites := ["中央和地方储备的国防交通物资改变用途或者报废获得收益"])
+
+/-- 第55条第1款行政处罚与处分责任（既有 `art55ViolationMapping` 已覆盖全部七项子目原文）。 -/
+@[legal_model, legal_non_action] inductive Art55p1Penalty where
+  | orderRectifyDisciplineConfiscateAndFine
+  deriving DecidableEq, Repr
+
+@[legal_model] def art55p1Scope : LegalModel (List Art55p1Penalty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_061", "2016-09-03"⟩ (.ordinary 55) "1"
+    "违反本法规定，有下列行为之一的，由县级以上人民政府交通主管部门或者国防交通主管机构责令限期改正，对负有直接责任的主管人员和其他直接责任人员依法给予处分；有违法所得的，予以没收，并处违法所得一倍以上五倍以下罚款：").literalModel
+    "违反本法规定七项行为的行政责令改正、处分、没收与罚款责任。"
+    "对应第55条第1款主干抽取记录；七项具体行为由 `art55ViolationMapping` 覆盖，因上游抽取省略七项子目引文保留部分覆盖边界。"
+    [.orderRectifyDisciplineConfiscateAndFine]
+
+@[legal_model] def art55p1Mapping : LegalModel.EnumerationMapping art55p1Scope :=
+  art55p1Scope.mapSingle
+    "违反本法规定，有下列行为之一的，由县级以上人民政府交通主管部门或者国防交通主管机构责令限期改正，对负有直接责任的主管人员和其他直接责任人员依法给予处分；有违法所得的，予以没收，并处违法所得一倍以上五倍以下罚款"
+
+@[norm_projection] def art55p1Projection : LegalModel.EnumerationProjection art55p1Scope :=
+  art55p1Mapping.statement .penalty "县级以上人民政府交通主管部门或者国防交通主管机构"
+    (decode := art55p1Mapping.decodeExact
+      "责令限期改正，对直接负责的主管人员和其他直接责任人员依法给予处分；有违法所得的，予以没收，并处违法所得一倍以上五倍以下罚款"
+      "违反本法规定，有下列行为之一的，由县级以上人民政府交通主管部门或者国防交通主管机构责令限期改正，对负有直接责任的主管人员和其他直接责任人员依法给予处分；有违法所得的，予以没收，并处违法所得一倍以上五倍以下罚款")
+    (prerequisites := ["违反本法规定，有列举的七种行为之一"])
+    (quantityConstraint := some "违法所得一倍以上五倍以下罚款")
+
+/-- 第55条第2款造成财产损失依法承担赔偿责任。 -/
+@[legal_model, legal_non_action] inductive Art55p2Liability where
+  | compensatePropertyLoss
+  deriving DecidableEq, Repr
+
+@[legal_model] def art55p2Scope : LegalModel (List Art55p2Liability) :=
+  sourceArt55p2.literalModel
+    "上述违法行为造成财产损失的依法承担赔偿责任。"
+    "对应第55条第2款。"
+    [.compensatePropertyLoss]
+
+@[legal_model] def art55p2Mapping : LegalModel.EnumerationMapping art55p2Scope :=
+  art55p2Scope.mapSingle "上述违法行为造成财产损失的，依法承担赔偿责任"
+
+@[norm_projection] def art55p2Projection : LegalModel.EnumerationProjection art55p2Scope :=
+  art55p2Mapping.statement .penalty "违法行为人"
+    (decode := art55p2Mapping.decodeWrapped "上述违法行为造成财产损失的，")
+    (prerequisites := ["上述违法行为造成财产损失"])
+
+/-- 第58条第1款国防交通工程设施定义。 -/
+@[legal_model, legal_non_action] inductive Art58p1Definition where
+  | defenseTransportFacilityDef
+  deriving DecidableEq, Repr
+
+@[legal_model] def art58p1Scope : LegalModel (List Art58p1Definition) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_061", "2016-09-03"⟩ (.ordinary 58) "1"
+    "本法所称国防交通工程设施，是指国家为国防目的修建的交通基础设施以及国防交通专用的指挥、检修、装卸、仓储等工程设施。").literalModel
+    "界定本法所称国防交通工程设施的范围。"
+    "对应第58条第1款。"
+    [.defenseTransportFacilityDef]
+
+@[legal_model] def art58p1Mapping : LegalModel.EnumerationMapping art58p1Scope :=
+  art58p1Scope.mapSingle
+    "本法所称国防交通工程设施，是指国家为国防目的修建的交通基础设施以及国防交通专用的指挥、检修、装卸、仓储等工程设施"
+
+@[norm_projection] def art58p1Projection : LegalModel.EnumerationProjection art58p1Scope :=
+  art58p1Mapping.statement .composition "国家"
+    (decode := art58p1Mapping.decodeExact
+      "国防交通工程设施是指国家为国防目的修建的交通基础设施以及国防交通专用的指挥、检修、装卸、仓储等工程设施"
+      "本法所称国防交通工程设施，是指国家为国防目的修建的交通基础设施以及国防交通专用的指挥、检修、装卸、仓储等工程设施")
+
+/-- 第58条第2款前句：国防运输定义。 -/
+@[legal_model, legal_non_action] inductive Art58p2Def where
+  | defenseTransportDef
+  deriving DecidableEq, Repr
+
+@[legal_model] def art58p2DefScope : LegalModel (List Art58p2Def) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_061", "2016-09-03"⟩ (.ordinary 58) "2"
+    "本法所称国防运输，是指政府和军队为国防目的运用军民交通运输资源，运送人员、装备、物资的活动。").literalModel
+    "界定本法所称国防运输的范围。"
+    "对应第58条第2款第1句。"
+    [.defenseTransportDef]
+
+@[legal_model] def art58p2DefMapping : LegalModel.EnumerationMapping art58p2DefScope :=
+  art58p2DefScope.mapSingle
+    "本法所称国防运输，是指政府和军队为国防目的运用军民交通运输资源，运送人员、装备、物资的活动"
+
+@[norm_projection] def art58p2DefProjection : LegalModel.EnumerationProjection art58p2DefScope :=
+  art58p2DefMapping.statement .composition "政府和军队"
+    (decode := art58p2DefMapping.decodeExact
+      "国防运输是指政府和军队为国防目的运用军民交通运输资源，运送人员、装备、物资的活动"
+      "本法所称国防运输，是指政府和军队为国防目的运用军民交通运输资源，运送人员、装备、物资的活动")
+
+/-- 第58条第2款后句：军队运用自身资源运输按中央军委规定执行。 -/
+@[legal_model, legal_non_action] inductive Art58p2CmcExempt where
+  | militaryOwnResourceTransportRule
+  deriving DecidableEq, Repr
+
+@[legal_model] def art58p2CmcScope : LegalModel (List Art58p2CmcExempt) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_061", "2016-09-03"⟩ (.ordinary 58) "2"
+    "军队运用自身资源进行的运输活动，按照中央军事委员会有关规定执行。").literalModel
+    "军队运用自身资源进行的运输活动按照中央军事委员会有关规定执行。"
+    "对应第58条第2款第2句。"
+    [.militaryOwnResourceTransportRule]
+
+@[legal_model] def art58p2CmcMapping : LegalModel.EnumerationMapping art58p2CmcScope :=
+  art58p2CmcScope.mapSingle "军队运用自身资源进行的运输活动，按照中央军事委员会有关规定执行"
+
+@[norm_projection] def art58p2CmcProjection : LegalModel.EnumerationProjection art58p2CmcScope :=
+  art58p2CmcMapping.statement .exemption "军队"
+    (prerequisites := ["军队运用自身资源进行的运输活动"])
+
+/-- 第59条第1款与国防交通密切相关的信息设施设备和专业保障队伍适用本法。 -/
+@[legal_model, legal_non_action] inductive Art59p1ScopeRule where
+  | closelyRelatedInfoFacilitiesApply
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p1Scope : LegalModel (List Art59p1ScopeRule) :=
+  sourceArt59p1.literalModel
+    "与国防交通密切相关的信息设施、设备和专业保障队伍的建设、管理、使用活动适用本法。"
+    "对应第59条第1款。"
+    [.closelyRelatedInfoFacilitiesApply]
+
+@[legal_model] def art59p1Mapping : LegalModel.EnumerationMapping art59p1Scope :=
+  art59p1Scope.mapSingle "与国防交通密切相关的信息设施、设备和专业保障队伍的建设、管理、使用活动，适用本法"
+
+@[norm_projection] def art59p1Projection : LegalModel.EnumerationProjection art59p1Scope :=
+  art59p1Mapping.statement .purpose "本法"
+    (decode := art59p1Mapping.decodeExact
+      "与国防交通密切相关的信息设施、设备和专业保障队伍的建设、管理、使用活动适用本法"
+      "与国防交通密切相关的信息设施、设备和专业保障队伍的建设、管理、使用活动，适用本法")
+    (territorialScope := some "与国防交通密切相关的信息设施、设备和专业保障队伍的建设、管理、使用活动")
+
+/-- 第59条第2款国家对信息动员另有规定的从其规定。 -/
+@[legal_model, legal_non_action] inductive Art59p2SpecialRule where
+  | infoMobilizationSpecialRulePrevails
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p2Scope : LegalModel (List Art59p2SpecialRule) :=
+  sourceArt59p2.literalModel
+    "国家对信息动员另有规定的从其规定。"
+    "对应第59条第2款。"
+    [.infoMobilizationSpecialRulePrevails]
+
+@[legal_model] def art59p2Mapping : LegalModel.EnumerationMapping art59p2Scope :=
+  art59p2Scope.mapSingle "国家对信息动员另有规定的，从其规定"
+
+@[norm_projection] def art59p2Projection : LegalModel.EnumerationProjection art59p2Scope :=
+  art59p2Mapping.statement .exemption "国家"
+    (prerequisites := ["国家对信息动员另有规定"])
 
 end CnLaw.Semantics.Administrative.DefenseTransport

@@ -1,0 +1,848 @@
+[
+  {
+    "law_id": "cn_02_023",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art2_composition_partition"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art2_leap_year_five_year_clamp"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art2_term_readings_diverge"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art3_principle_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art4_mandate_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art5_people_mandate_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art6_loyalty_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art7_enumerated_right_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art7_catchall_requires_other_law"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art8_compatible_with_art38_and_nonmeeting_breach"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art8_all_obligations_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art9_duty_and_priority_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art9_priority_when_scheduled"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art10_supervision_match_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art11_township_uses_presidium"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art11_county_plus_uses_sc"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art12_committee_required_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art14_delegation_asymmetry"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art14_discipline_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art16_npc_exclusive_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art17_nomination_asymmetry"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art17_election_ballot_complete"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art17_vs_art23_writein_boundary"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art18_competence_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art19_inquiry_duty_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art21_missing_reasons_fails"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art21_township_scope_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art22_inquiry_county_plus_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art23_general_vote_no_writein"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesSessionWork",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesSessionWork.art24_suggestion_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art25_delegated_requires_indirect_and_mandate"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art25_township_organizer_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art26_recess_form_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art27_county_plus_group_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art28_local_organs_only"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art29_cross_unit_threshold"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art30_cross_unit_research_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art31_direct_handling_prohibited"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art32_all_levels_eligible"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art33_township_no_sc_attendance"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art34_sc_requires_invitation_unlike_congress"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art34_county_vs_township_split"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art35_join_inquiry_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art36_channel_matches_level"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesRecessActivities",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesRecessActivities.art37_township_only_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art42_budget_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art43_plan_approval_split"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art44_township_recess_duty"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art45_local_duty_vs_platform_auth"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art46_township_vacuum_and_divergence"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art47_township_dual_organizer_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art48_county_plus_only"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art49_all_levels_must_issue"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art50_referred_requires_three_steps"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art51_calendar_month_clamping"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art51_both_readings_complete"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art51_extension_authority_divergence"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art51_disclosure_mandatory"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art52_key_designation_split"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art53_care_required_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art54_care_when_needed"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art55_liability_matrix_complete"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art56_publicity_channel_split"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art57_integrity_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art58_national_disclosure_asymmetry"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art9_and_art59_joint_compatibility_and_counterfactual"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art60_defense_disjunction_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art63_announcement_organ_split"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art64_provincial_only_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art65_commencement_rule_complete"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.Deputies.DeputiesGuaranteesSupervision",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art65_promulgation_day_boundary"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art1_basis_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art2_status_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art3_centralism_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art4_prefecture_city_equivalence_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art5_unity_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art6_contravening_law_barred"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art7_national_interest_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art8_superior_duty_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art9_prohibitions_absolute"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art10_dual_freedoms_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art11_regime_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art12_zero_minority_compact_rejected"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyFoundations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyFoundations.art13_standard_and_exception"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art21_requires_at_least_one_language"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art22_recruiting_requires_care"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art23_priority_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art24_state_council_approval_mandatory"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art25_economic_plan_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art26_structure_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art27_destruction_or_reclamation_barred"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art28_local_priority_requires_plan"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art29_construction_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art30_subordinate_only_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art31_border_trade_requires_border_and_approval"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art32_equal_reserve_ratio_insufficient"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art32_higher_reserve_ratio_passes"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art33_spending_standards_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art33_vs_art34_tier_asymmetry"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomyGovernanceEconomy",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomyGovernanceEconomy.art35_banking_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art36_education_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art37_nine_year_and_subsidy_trigger"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art38_culture_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art39_science_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art40_health_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art41_sports_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art42_county_excluded_from_foreign_exchange"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art43_floating_pop_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art44_family_planning_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art45_environment_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art46_court_vs_procuratorate_asymmetry"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art47_missing_translation_breaches"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art48_equal_rights_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art49_bilingual_threshold_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art50_three_duties_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art51_special_issue_requires_consultation"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art52_citizen_rights_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySocialJudicialRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySocialJudicialRelations.art53_education_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art54_directive_suitability_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art55_aid_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art56_matching_funds_relief_triggered"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art57_financial_support_complete_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art58_upgrade_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art59_non_offset_conservation"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art59_positive_offset_violates_and_reduces"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art60_trade_support_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art61_foreign_trade_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art62_progressive_transfer_complete"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art63_support_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art64_paired_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art65_export_triggers_compensation"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "66",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art66_developer_env_duty_universal"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "67",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art67_must_obey_local_ordinances"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "68",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art68_joint_compatibility_with_all_11_superior_aid_pairs"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "69",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art69_poverty_aid_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "70",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art70_secondment_requires_care"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "71",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art71_small_minority_special_care_triggered"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "72",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art72_inspection_iff"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "73",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art73_province_requires_autonomous_subdivision"
+  },
+  {
+    "law_id": "cn_02_009",
+    "article": "74",
+    "module": "CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.AutonomySuperiorOrgans",
+    "theorem": "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.AutonomySuperiorOrgans.art74_historical_date_retention_window"
+  }
+]

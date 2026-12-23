@@ -1,0 +1,36 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_005",
+    "title_zh": "中华人民共和国国籍法",
+    "edition": "1980-09-10",
+    "effective": "1980-09-10",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/国籍法",
+    "body_sha256": "2cf7b01316a01d60fa59865cd34d0f2b850bda28754c221485230b33108f5d9e",
+    "statute_sha256": "2cf7b01316a01d60fa59865cd34d0f2b850bda28754c221485230b33108f5d9e",
+    "sha256": "12760c53d455c25a2806ea36645ae7a0e92ed14cd5e2c8cf66238197deacdd22",
+    "files_sha256": {
+      "第001条.md": "8ac295658f31bee5d33ee211e5453f29d2097f9314e20ebd34318c701d10cc48",
+      "第002条.md": "54228c00f8578e76160668828ad5f464adac32593a5aef51a9b2e20bbbd34c08",
+      "第003条.md": "6caceb6919b300caef1474404c7091df5bbb78423e7c79fd5d8faaa807aea90c",
+      "第004条.md": "4da0a35678aec68adbc77d401fbe47ba13a80d72ba1f20b7b788375971b20438",
+      "第005条.md": "6f5dc678d1a388edc10ba56f8d3f89bf097c77b214dd714af699f6162bd3fc5f",
+      "第006条.md": "9672a835576c9687d1691e960896a0f846e3f1c3ce4f19e1f44abb6e04eae799",
+      "第007条.md": "1f2050b65a3b96ee7524dd86b5955874298c969a272ea7e08fa13fa3dabde7c6",
+      "第008条.md": "a5fb8340e60bbbc82ba354f3b2fc85eff60e864d15ea577565f5beda6e92b4a1",
+      "第009条.md": "46f2e095a771b616011138bc94a57e66ed5a940ea73250c477489760c0956166",
+      "第010条.md": "2d6715ba4e0a0cd09b231c23af9c1646935a7638117ad00e73e29d38bf1224ae",
+      "第011条.md": "6f15a24bfc609f607e5768da602568fbf4ed56b3754fb35c7bd54e75e51a3ce9",
+      "第012条.md": "65e87d8c708e5d1acfb9f5947bbc29f3d4e43e6680b8c98930e5bc699ada02c8",
+      "第013条.md": "40d1d6b782f131cc66948d20ef01c0cf68f2c50b98e8d8950bea89b2edeec873",
+      "第014条.md": "83e9d93f80616461de45fe590c20975913a077245bd4c8136c21315774fb1119",
+      "第015条.md": "19b0a295349eaf424da922f4f5ccaa3b01121a7c124cec7e20402caab166f232",
+      "第016条.md": "1c85819e562624f765b65039714b5c9ec74d3732c6b38a3aa2b05e50a67c977e",
+      "第017条.md": "f42564b4dc6200140fc59d3f421cb68602e3bec02e9fb45ce1c2cc8cbd6efbf6",
+      "第018条.md": "c0af3b892a4d76625ad1eb1d529d4438bb48dabb7a717e7fdd5a1ce1f1ac1a2e"
+    }
+  }
+]

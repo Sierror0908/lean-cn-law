@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 
@@ -17,7 +18,7 @@ open CnLaw.Semantics.Constitution.LocalOrgans
 
 /-- 登记办理相对投用的计入日差。负数在投用前，零为投用当日，正数为投用后。 -/
 @[legal_model] def registration : LegalModel (Option Int → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 33, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 33, "1"⟩,
         "特种设备使用单位应当在特种设备投入使用前或者投入使用后三十日内，向负责特种设备安全监督管理的部门办理使用登记，取得使用登记证书。登记标志应当置于该特种设备的显著位置。"⟩
      methods := [.literal]
      conclusion := "投用前可办，投用后三十日内包含第三十日。按日比较将投用当日计为零。"
@@ -50,7 +51,7 @@ example : registration.expected (some 29) = .established ∧
   deriving DecidableEq
 
 @[legal_model] def managers : LegalModel (List Manager) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 38, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 38, "1"⟩,
         "特种设备属于共有的，共有人可以委托物业服务单位或者其他管理人管理特种设备，受托人履行本法规定的特种设备使用单位的义务，承担相应责任。共有人未委托的，由共有人或者实际管理人履行管理义务，承担相应责任。"⟩
      methods := [.literal]
      conclusion := "分别列出可受托的两类管理人和未委托时的两类管理义务主体。"
@@ -120,7 +121,7 @@ theorem user_selection (s e a : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def readings : LegalModel (List Timing) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 40, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 40, "1"⟩,
         "特种设备使用单位应当按照安全技术规范的要求，在检验合格有效期届满前一个月向特种设备检验机构提出定期检验要求。"⟩
      methods := [.literal]
      conclusion := "同一时间短语分别测试最迟日、仅当日和必须早于该日三种解释。"
@@ -162,7 +163,7 @@ theorem application_boundary (r : Timing) (d : Int) (h : 0 < d) :
 
 /-- 同一应检周期。已检但结果未明与根本未检有别。未检却给出结果视为证据冲突。 -/
 @[legal_model] def stop : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 40, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 40, "3"⟩,
         "未经定期检验或者检验不合格的特种设备，不得继续使用。"⟩
      methods := [.literal]
      conclusion := "未经定期检验和检验不合格均禁止继续使用。"
@@ -184,7 +185,7 @@ theorem conflicting_result (p : FactStatus) (h : p ≠ .undetermined) :
 /-- 故障或异常发生后，继续使用前尚有本条障碍。检查与消除隐患均核至拟复用时。 -/
 @[legal_model] def faultBarrier :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 42, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 42, "1"⟩,
         "特种设备出现故障或者发生异常情况，特种设备使用单位应当对其进行全面检查，消除事故隐患，方可继续使用。"⟩
      methods := [.literal]
      conclusion := "故障或异常任一触发，全面检查和消除事故隐患须同时完成。"
@@ -205,7 +206,7 @@ theorem inspection_not_enough (a : FactStatus) :
 /-- 改造或修理引起的变更义务与继续使用前未办变更的障碍。 -/
 @[legal_model] def change :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 47, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 47, "1"⟩,
         "特种设备进行改造、修理，按照规定需要变更使用登记的，应当办理变更登记，方可继续使用。"⟩
      methods := [.literal]
      conclusion := "改造或修理还须按规定需要变更登记，才触发先办变更的要求。"
@@ -248,7 +249,7 @@ theorem timely_but_blocked (d : Int) (h : 1 ≤ d ∧ d ≤ 30) (repair : FactSt
 
 /-- 无改造、修理价值作为整体核定。其他报废条件包括适用技术规范的独立事由。 -/
 @[legal_model] def scrap : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 48, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 48, "1"⟩,
         "特种设备存在严重事故隐患，无改造、修理价值，或者达到安全技术规范规定的其他报废条件的，特种设备使用单位应当依法履行报废义务，采取必要措施消除该特种设备的使用功能，并向原登记的负责特种设备安全监督管理的部门办理使用登记证书注销手续。"⟩
      methods := [.literal, .systematic]
      conclusion := "严重隐患且无改造、修理价值为一支，其他法定技术报废条件独立成支。"
@@ -270,7 +271,7 @@ theorem scrap_iff (s v o : FactStatus) :
 
 @[legal_model] def extension :
     LegalModel (FactStatus → FactStatus → FactStatus → Extension → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 48, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 48, "2"⟩,
         "前款规定报废条件以外的特种设备，达到设计使用年限可以继续使用的，应当按照安全技术规范的要求通过检验或者安全评估，并办理使用登记证书变更，方可继续使用。允许继续使用的，应当采取加强检验、检测和维护保养等措施，确保使用安全。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨scrap.reading.source, .relatedProvision, "先排除第一款报废事由。"⟩]
@@ -313,7 +314,7 @@ theorem unresolved_scrap (s v o : FactStatus) (h : scrap.expected s v o = .undet
   deriving DecidableEq
 
 @[legal_model] def extraordinaryRoute : LegalModel (List (Grade × Organizer)) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 72, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 72, "1"⟩,
         "特种设备发生特别重大事故，由国务院或者国务院授权有关部门组织事故调查组进行调查。"⟩
      methods := [.literal]
      conclusion := "特别重大事故国务院自行组织，或由其授权有关部门组织。"
@@ -324,7 +325,7 @@ theorem unresolved_scrap (s v o : FactStatus) (h : scrap.expected s v o = .undet
   { entries := [("特别重大事故，由国务院或者国务院授权有关部门", [(.extraordinary, .council), (.extraordinary, .delegate)])] }
 
 @[legal_model] def majorRoute : LegalModel (List (Grade × Organizer)) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 72, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 72, "2"⟩,
         "发生重大事故，由国务院负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查。"⟩
      methods := [.literal]
      conclusion := "重大事故由国务院负责特种设备安全监督管理的部门会同有关部门组织。"
@@ -335,7 +336,7 @@ theorem unresolved_scrap (s v o : FactStatus) (h : scrap.expected s v o = .undet
   { entries := [("重大事故，由国务院负责特种设备安全监督管理的部门", [(.major, .national)])] }
 
 @[legal_model] def largerRoute : LegalModel (List (Grade × Organizer)) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 72, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 72, "3"⟩,
         "发生较大事故，由省、自治区、直辖市人民政府负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查。"⟩
      methods := [.literal]
      conclusion := "较大事故由省、自治区、直辖市人民政府负责特种设备安全监督管理的部门会同有关部门组织。"
@@ -346,7 +347,7 @@ theorem unresolved_scrap (s v o : FactStatus) (h : scrap.expected s v o = .undet
   { entries := [("较大事故，由省、自治区、直辖市人民政府负责特种设备安全监督管理的部门", [(.larger, .provincial)])] }
 
 @[legal_model] def generalRoute : LegalModel (List (Grade × Organizer)) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_022", "2014-01-01", 72, "4"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_022", "2013-06-29", 72, "4"⟩,
         "发生一般事故，由设区的市级人民政府负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查。"⟩
      methods := [.literal]
      conclusion := "一般事故由设区的市级人民政府负责特种设备安全监督管理的部门会同有关部门组织。"
@@ -424,5 +425,328 @@ example :
         (fun s => (s.provision.article, s.provision.paragraph)) =
     [(33, "1"), (38, "1"), (40, "1"), (40, "3"), (42, "1"), (47, "1"),
      (48, "1"), (48, "2"), (72, "1"), (72, "2"), (72, "3"), (72, "4")] := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第 33、38、40、42、47、48、72 条） -/
+
+/-- 第 33、38、40、42、47、48、72 条各规范分句。 -/
+@[legal_model, legal_non_action] inductive UseSafetyClause where
+  | art33RegistrationAndSign
+  | art38DelegatePermission
+  | art38TrusteeDuty
+  | art38UndelegatedDuty
+  | art40Para1ApplyInspection
+  | art40Para2AgencyInspect
+  | art40Para2PlaceSign
+  | art40Para3ProhibitUse
+  | art42FaultCheckAndClear
+  | art47ChangeRegistration
+  | art48Para1ScrapDuty
+  | art48Para2ContinueUseCheck
+  | art48Para2StrengthenMeasures
+  | art72Para1ExtraordinaryInvestigation
+  | art72Para2MajorInvestigation
+  | art72Para3LargerInvestigation
+  | art72Para4GeneralInvestigation
+  | art72Para5InvestigationReport
+  deriving DecidableEq, Repr
+
+@[legal_model] def art33ClauseModel : LegalModel (List UseSafetyClause) :=
+  registration.reading.source.literalModel
+    "使用单位须在投入使用前或后三十日内办理使用登记、取得证书并置放登记标志。"
+    "仅核对第 33 条全文。"
+    [.art33RegistrationAndSign]
+@[legal_model] def art33ClauseMap : LegalModel.EnumerationMapping art33ClauseModel :=
+  art33ClauseModel.mapSingleExplicit
+    "特种设备使用单位应当在特种设备投入使用前或者投入使用后三十日内，向负责特种设备安全监督管理的部门办理使用登记，取得使用登记证书。登记标志应当置于该特种设备的显著位置"
+    [.art33RegistrationAndSign]
+@[norm_projection] def art33ClauseProjection : LegalModel.EnumerationProjection art33ClauseModel :=
+  art33ClauseMap.statement .duty "特种设备使用单位"
+    (decode := art33ClauseMap.decodeExact
+      "向负责特种设备安全监督管理的部门办理使用登记，取得使用登记证书，并将登记标志置于该特种设备的显著位置"
+      "特种设备使用单位应当在特种设备投入使用前或者投入使用后三十日内，向负责特种设备安全监督管理的部门办理使用登记，取得使用登记证书。登记标志应当置于该特种设备的显著位置")
+    (proceduralTiming := some "在特种设备投入使用前或者投入使用后三十日内")
+    (quantityConstraint := some "三十日")
+
+@[legal_model] def art38DelegateModel : LegalModel (List UseSafetyClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_022", "2013-06-29"⟩ 38 "1"
+    "特种设备属于共有的，共有人可以委托物业服务单位或者其他管理人管理特种设备").literalModel
+    "共有人可以委托物业服务单位或者其他管理人管理共有特种设备。"
+    "仅核对第 38 条委托许可分句。"
+    [.art38DelegatePermission]
+@[legal_model] def art38DelegateMap : LegalModel.EnumerationMapping art38DelegateModel :=
+  art38DelegateModel.mapSingleExplicit
+    "特种设备属于共有的，共有人可以委托物业服务单位或者其他管理人管理特种设备"
+    [.art38DelegatePermission]
+@[norm_projection] def art38DelegateProjection : LegalModel.EnumerationProjection art38DelegateModel :=
+  art38DelegateMap.statement .permission "共有人"
+    (decode := art38DelegateMap.decodeExact
+      "委托物业服务单位或者其他管理人管理特种设备"
+      "特种设备属于共有的，共有人可以委托物业服务单位或者其他管理人管理特种设备")
+    (prerequisites := ["特种设备属于共有"])
+
+@[legal_model] def art38TrusteeModel : LegalModel (List UseSafetyClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_022", "2013-06-29"⟩ 38 "1"
+    "受托人履行本法规定的特种设备使用单位的义务，承担相应责任。").literalModel
+    "受托人履行使用单位义务并承担相应责任。"
+    "仅核对第 38 条受托人义务分句。"
+    [.art38TrusteeDuty]
+@[legal_model] def art38TrusteeMap : LegalModel.EnumerationMapping art38TrusteeModel :=
+  art38TrusteeModel.mapSingleExplicit "受托人履行本法规定的特种设备使用单位的义务，承担相应责任" [.art38TrusteeDuty]
+@[norm_projection] def art38TrusteeProjection : LegalModel.EnumerationProjection art38TrusteeModel :=
+  art38TrusteeMap.statement .duty "受托人"
+    (decode := art38TrusteeMap.decodeExact
+      "履行本法规定的特种设备使用单位的义务，承担相应责任"
+      "受托人履行本法规定的特种设备使用单位的义务，承担相应责任")
+    (prerequisites := ["接受共有人委托管理特种设备"])
+
+@[legal_model] def art38UndelegatedModel : LegalModel (List UseSafetyClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_022", "2013-06-29"⟩ 38 "1"
+    "共有人未委托的，由共有人或者实际管理人履行管理义务，承担相应责任。").literalModel
+    "未委托时由共有人或者实际管理人履行管理义务并承担相应责任。"
+    "仅核对第 38 条未委托义务分句。"
+    [.art38UndelegatedDuty]
+@[legal_model] def art38UndelegatedMap : LegalModel.EnumerationMapping art38UndelegatedModel :=
+  art38UndelegatedModel.mapSingleExplicit "共有人未委托的，由共有人或者实际管理人履行管理义务，承担相应责任" [.art38UndelegatedDuty]
+@[norm_projection] def art38UndelegatedProjection : LegalModel.EnumerationProjection art38UndelegatedModel :=
+  art38UndelegatedMap.statement .duty "共有人或实际管理人"
+    (decode := art38UndelegatedMap.decodeExact
+      "履行管理义务，承担相应责任"
+      "共有人未委托的，由共有人或者实际管理人履行管理义务，承担相应责任")
+    (prerequisites := ["共有人未委托管理人"])
+
+@[legal_model] def art40Para1Model : LegalModel (List UseSafetyClause) :=
+  readings.reading.source.literalModel
+    "使用单位须在检验合格有效期届满前一个月提出定期检验要求。"
+    "仅核对第 40 条第 1 款。"
+    [.art40Para1ApplyInspection]
+@[legal_model] def art40Para1Map : LegalModel.EnumerationMapping art40Para1Model :=
+  art40Para1Model.mapSingleExplicit
+    "特种设备使用单位应当按照安全技术规范的要求，在检验合格有效期届满前一个月向特种设备检验机构提出定期检验要求"
+    [.art40Para1ApplyInspection]
+@[norm_projection] def art40Para1Projection : LegalModel.EnumerationProjection art40Para1Model :=
+  art40Para1Map.statement .duty "特种设备使用单位"
+    (decode := art40Para1Map.decodeExact
+      "向特种设备检验机构提出定期检验要求"
+      "特种设备使用单位应当按照安全技术规范的要求，在检验合格有效期届满前一个月向特种设备检验机构提出定期检验要求")
+    (prerequisites := ["按照安全技术规范的要求"])
+    (proceduralTiming := some "在检验合格有效期届满前一个月")
+    (quantityConstraint := some "一个月")
+
+@[legal_model] def art40Para2AgencyModel : LegalModel (List UseSafetyClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_022", "2013-06-29"⟩ 40 "2"
+    "特种设备检验机构接到定期检验要求后，应当按照安全技术规范的要求及时进行安全性能检验。").literalModel
+    "检验机构接到定期检验要求后须及时进行安全性能检验。"
+    "仅核对第 40 条第 2 款前句。"
+    [.art40Para2AgencyInspect]
+@[legal_model] def art40Para2AgencyMap : LegalModel.EnumerationMapping art40Para2AgencyModel :=
+  art40Para2AgencyModel.mapSingleExplicit
+    "特种设备检验机构接到定期检验要求后，应当按照安全技术规范的要求及时进行安全性能检验"
+    [.art40Para2AgencyInspect]
+@[norm_projection] def art40Para2AgencyProjection : LegalModel.EnumerationProjection art40Para2AgencyModel :=
+  art40Para2AgencyMap.statement .duty "特种设备检验机构"
+    (decode := art40Para2AgencyMap.decodeExact
+      "及时进行安全性能检验"
+      "特种设备检验机构接到定期检验要求后，应当按照安全技术规范的要求及时进行安全性能检验")
+    (prerequisites := ["接到定期检验要求后", "按照安全技术规范的要求"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def art40Para2SignModel : LegalModel (List UseSafetyClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_022", "2013-06-29"⟩ 40 "2"
+    "特种设备使用单位应当将定期检验标志置于该特种设备的显著位置。").literalModel
+    "使用单位须将定期检验标志置于特种设备显著位置。"
+    "仅核对第 40 条第 2 款后句。"
+    [.art40Para2PlaceSign]
+@[legal_model] def art40Para2SignMap : LegalModel.EnumerationMapping art40Para2SignModel :=
+  art40Para2SignModel.mapSingleExplicit "特种设备使用单位应当将定期检验标志置于该特种设备的显著位置" [.art40Para2PlaceSign]
+@[norm_projection] def art40Para2SignProjection : LegalModel.EnumerationProjection art40Para2SignModel :=
+  art40Para2SignMap.statement .duty "特种设备使用单位"
+    (decode := art40Para2SignMap.decodeExact
+      "将定期检验标志置于该特种设备的显著位置"
+      "特种设备使用单位应当将定期检验标志置于该特种设备的显著位置")
+
+@[legal_model] def art40Para3Model : LegalModel (List UseSafetyClause) :=
+  stop.reading.source.literalModel
+    "未经定期检验或者检验不合格的特种设备不得继续使用。"
+    "仅核对第 40 条第 3 款。"
+    [.art40Para3ProhibitUse]
+@[legal_model] def art40Para3Map : LegalModel.EnumerationMapping art40Para3Model :=
+  art40Para3Model.mapSingleExplicit "未经定期检验或者检验不合格的特种设备，不得继续使用" [.art40Para3ProhibitUse]
+@[norm_projection] def art40Para3Projection : LegalModel.EnumerationProjection art40Para3Model :=
+  art40Para3Map.statement .prohibition "特种设备使用单位"
+    (decode := art40Para3Map.decodeExact
+      "不得继续使用未经定期检验或者检验不合格的特种设备"
+      "未经定期检验或者检验不合格的特种设备，不得继续使用")
+    (prerequisites := ["未经定期检验或者检验不合格"])
+
+@[legal_model] def art42ClauseModel : LegalModel (List UseSafetyClause) :=
+  faultBarrier.reading.source.literalModel
+    "出现故障或异常情况时须全面检查并消除事故隐患方可继续使用。"
+    "仅核对第 42 条全文。"
+    [.art42FaultCheckAndClear]
+@[legal_model] def art42ClauseMap : LegalModel.EnumerationMapping art42ClauseModel :=
+  art42ClauseModel.mapSingleExplicit
+    "特种设备出现故障或者发生异常情况，特种设备使用单位应当对其进行全面检查，消除事故隐患，方可继续使用"
+    [.art42FaultCheckAndClear]
+@[norm_projection] def art42ClauseProjection : LegalModel.EnumerationProjection art42ClauseModel :=
+  art42ClauseMap.statement .duty "特种设备使用单位"
+    (decode := art42ClauseMap.decodeExact
+      "对特种设备进行全面检查，消除事故隐患，方可继续使用"
+      "特种设备出现故障或者发生异常情况，特种设备使用单位应当对其进行全面检查，消除事故隐患，方可继续使用")
+    (prerequisites := ["特种设备出现故障或者发生异常情况"])
+
+@[legal_model] def art47ClauseModel : LegalModel (List UseSafetyClause) :=
+  change.reading.source.literalModel
+    "改造、修理按规定需要变更使用登记的，须办理变更登记方可继续使用。"
+    "仅核对第 47 条全文。"
+    [.art47ChangeRegistration]
+@[legal_model] def art47ClauseMap : LegalModel.EnumerationMapping art47ClauseModel :=
+  art47ClauseModel.mapSingleExplicit
+    "特种设备进行改造、修理，按照规定需要变更使用登记的，应当办理变更登记，方可继续使用"
+    [.art47ChangeRegistration]
+@[norm_projection] def art47ClauseProjection : LegalModel.EnumerationProjection art47ClauseModel :=
+  art47ClauseMap.statement .duty "特种设备使用单位"
+    (decode := art47ClauseMap.decodeExact
+      "办理变更登记，方可继续使用"
+      "特种设备进行改造、修理，按照规定需要变更使用登记的，应当办理变更登记，方可继续使用")
+    (prerequisites := ["特种设备进行改造、修理，按照规定需要变更使用登记的"])
+
+@[legal_model] def art48Para1Model : LegalModel (List UseSafetyClause) :=
+  scrap.reading.source.literalModel
+    "符合报废条件时使用单位须履行报废义务、消除使用功能并办理证书注销手续。"
+    "仅核对第 48 条第 1 款。"
+    [.art48Para1ScrapDuty]
+@[legal_model] def art48Para1Map : LegalModel.EnumerationMapping art48Para1Model :=
+  art48Para1Model.mapSingleExplicit
+    "特种设备存在严重事故隐患，无改造、修理价值，或者达到安全技术规范规定的其他报废条件的，特种设备使用单位应当依法履行报废义务，采取必要措施消除该特种设备的使用功能，并向原登记的负责特种设备安全监督管理的部门办理使用登记证书注销手续"
+    [.art48Para1ScrapDuty]
+@[norm_projection] def art48Para1Projection : LegalModel.EnumerationProjection art48Para1Model :=
+  art48Para1Map.statement .duty "特种设备使用单位"
+    (decode := art48Para1Map.decodeExact
+      "依法履行报废义务，采取必要措施消除该特种设备的使用功能，并向原登记的负责特种设备安全监督管理的部门办理使用登记证书注销手续"
+      "特种设备存在严重事故隐患，无改造、修理价值，或者达到安全技术规范规定的其他报废条件的，特种设备使用单位应当依法履行报废义务，采取必要措施消除该特种设备的使用功能，并向原登记的负责特种设备安全监督管理的部门办理使用登记证书注销手续")
+    (prerequisites := ["特种设备存在严重事故隐患，无改造、修理价值，或者达到安全技术规范规定的其他报废条件"])
+
+@[legal_model] def art48Para2ContinueModel : LegalModel (List UseSafetyClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_022", "2013-06-29"⟩ 48 "2"
+    "前款规定报废条件以外的特种设备，达到设计使用年限可以继续使用的，应当按照安全技术规范的要求通过检验或者安全评估，并办理使用登记证书变更，方可继续使用。").literalModel
+    "报废条件以外达设计使用年限可继续使用的须检验或安全评估并办理证书变更。"
+    "仅核对第 48 条第 2 款前句。"
+    [.art48Para2ContinueUseCheck]
+@[legal_model] def art48Para2ContinueMap : LegalModel.EnumerationMapping art48Para2ContinueModel :=
+  art48Para2ContinueModel.mapSingleExplicit
+    "前款规定报废条件以外的特种设备，达到设计使用年限可以继续使用的，应当按照安全技术规范的要求通过检验或者安全评估，并办理使用登记证书变更，方可继续使用"
+    [.art48Para2ContinueUseCheck]
+@[norm_projection] def art48Para2ContinueProjection : LegalModel.EnumerationProjection art48Para2ContinueModel :=
+  art48Para2ContinueMap.statement .duty "特种设备使用单位"
+    (decode := art48Para2ContinueMap.decodeExact
+      "按照安全技术规范的要求通过检验或者安全评估，并办理使用登记证书变更，方可继续使用"
+      "前款规定报废条件以外的特种设备，达到设计使用年限可以继续使用的，应当按照安全技术规范的要求通过检验或者安全评估，并办理使用登记证书变更，方可继续使用")
+    (prerequisites := ["前款规定报废条件以外的特种设备，达到设计使用年限可以继续使用的"])
+
+@[legal_model] def art48Para2MeasuresModel : LegalModel (List UseSafetyClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_022", "2013-06-29"⟩ 48 "2"
+    "允许继续使用的，应当采取加强检验、检测和维护保养等措施，确保使用安全。").literalModel
+    "允许继续使用的须采取加强检验、检测和维护保养等措施确保安全。"
+    "仅核对第 48 条第 2 款后句。"
+    [.art48Para2StrengthenMeasures]
+@[legal_model] def art48Para2MeasuresMap : LegalModel.EnumerationMapping art48Para2MeasuresModel :=
+  art48Para2MeasuresModel.mapSingleExplicit
+    "允许继续使用的，应当采取加强检验、检测和维护保养等措施，确保使用安全"
+    [.art48Para2StrengthenMeasures]
+@[norm_projection] def art48Para2MeasuresProjection : LegalModel.EnumerationProjection art48Para2MeasuresModel :=
+  art48Para2MeasuresMap.statement .duty "特种设备使用单位"
+    (decode := art48Para2MeasuresMap.decodeExact
+      "采取加强检验、检测和维护保养等措施，确保使用安全"
+      "允许继续使用的，应当采取加强检验、检测和维护保养等措施，确保使用安全")
+    (prerequisites := ["允许继续使用的"])
+
+@[legal_model] def art72Para1ClauseModel : LegalModel (List UseSafetyClause) :=
+  extraordinaryRoute.reading.source.literalModel
+    "特种设备发生特别重大事故，由国务院或者国务院授权有关部门组织事故调查组进行调查。"
+    "仅核对第 72 条第 1 款全文。"
+    [.art72Para1ExtraordinaryInvestigation]
+@[legal_model] def art72Para1ClauseMap : LegalModel.EnumerationMapping art72Para1ClauseModel :=
+  art72Para1ClauseModel.mapSingleExplicit
+    "特种设备发生特别重大事故，由国务院或者国务院授权有关部门组织事故调查组进行调查"
+    [.art72Para1ExtraordinaryInvestigation]
+@[legal_model, legal_organization_use] def art72Para1ClauseRefs :
+    OrganizationReferences art72Para1ClauseMap :=
+  ⟨fun _ => some (.organization stateCouncilOrgId)⟩
+@[norm_projection] def art72Para1Projection : LegalModel.EnumerationProjection art72Para1ClauseModel :=
+  art72Para1ClauseMap.statement .procedure "国务院或者国务院授权有关部门"
+    (decode := art72Para1ClauseMap.decodeExact
+      "组织事故调查组进行调查"
+      "特种设备发生特别重大事故，由国务院或者国务院授权有关部门组织事故调查组进行调查")
+    (prerequisites := ["特种设备发生特别重大事故"])
+
+@[legal_model] def art72Para2ClauseModel : LegalModel (List UseSafetyClause) :=
+  majorRoute.reading.source.literalModel
+    "发生重大事故，由国务院负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查。"
+    "仅核对第 72 条第 2 款全文。"
+    [.art72Para2MajorInvestigation]
+@[legal_model] def art72Para2ClauseMap : LegalModel.EnumerationMapping art72Para2ClauseModel :=
+  art72Para2ClauseModel.mapSingleExplicit
+    "发生重大事故，由国务院负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查"
+    [.art72Para2MajorInvestigation]
+@[legal_model, legal_organization_use] def art72Para2ClauseRefs :
+    OrganizationReferences art72Para2ClauseMap :=
+  ⟨fun _ => some (.organization stateCouncilOrgId)⟩
+@[norm_projection] def art72Para2Projection : LegalModel.EnumerationProjection art72Para2ClauseModel :=
+  art72Para2ClauseMap.statement .procedure "国务院负责特种设备安全监督管理的部门会同有关部门"
+    (decode := art72Para2ClauseMap.decodeExact
+      "组织事故调查组进行调查"
+      "发生重大事故，由国务院负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查")
+    (prerequisites := ["发生重大事故"])
+
+@[legal_model] def art72Para3ClauseModel : LegalModel (List UseSafetyClause) :=
+  largerRoute.reading.source.literalModel
+    "发生较大事故，由省、自治区、直辖市人民政府负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查。"
+    "仅核对第 72 条第 3 款全文。"
+    [.art72Para3LargerInvestigation]
+@[legal_model] def art72Para3ClauseMap : LegalModel.EnumerationMapping art72Para3ClauseModel :=
+  art72Para3ClauseModel.mapSingleExplicit
+    "发生较大事故，由省、自治区、直辖市人民政府负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查"
+    [.art72Para3LargerInvestigation]
+@[legal_model, legal_organization_use] def art72Para3ClauseRefs :
+    OrganizationReferences art72Para3ClauseMap :=
+  ⟨fun _ => some (.organizationType localGovernmentType)⟩
+@[norm_projection] def art72Para3Projection : LegalModel.EnumerationProjection art72Para3ClauseModel :=
+  art72Para3ClauseMap.statement .procedure "省、自治区、直辖市人民政府负责特种设备安全监督管理的部门会同有关部门"
+    (decode := art72Para3ClauseMap.decodeExact
+      "组织事故调查组进行调查"
+      "发生较大事故，由省、自治区、直辖市人民政府负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查")
+    (prerequisites := ["发生较大事故"])
+
+@[legal_model] def art72Para4ClauseModel : LegalModel (List UseSafetyClause) :=
+  generalRoute.reading.source.literalModel
+    "发生一般事故，由设区的市级人民政府负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查。"
+    "仅核对第 72 条第 4 款全文。"
+    [.art72Para4GeneralInvestigation]
+@[legal_model] def art72Para4ClauseMap : LegalModel.EnumerationMapping art72Para4ClauseModel :=
+  art72Para4ClauseModel.mapSingleExplicit
+    "发生一般事故，由设区的市级人民政府负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查"
+    [.art72Para4GeneralInvestigation]
+@[legal_model, legal_organization_use] def art72Para4ClauseRefs :
+    OrganizationReferences art72Para4ClauseMap :=
+  ⟨fun _ => some (.organizationType localGovernmentType)⟩
+@[norm_projection] def art72Para4Projection : LegalModel.EnumerationProjection art72Para4ClauseModel :=
+  art72Para4ClauseMap.statement .procedure "设区的市级人民政府负责特种设备安全监督管理的部门会同有关部门"
+    (decode := art72Para4ClauseMap.decodeExact
+      "组织事故调查组进行调查"
+      "发生一般事故，由设区的市级人民政府负责特种设备安全监督管理的部门会同有关部门组织事故调查组进行调查")
+    (prerequisites := ["发生一般事故"])
+
+@[legal_model] def art72Para5Model : LegalModel (List UseSafetyClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_022", "2013-06-29"⟩ 72 "5" "事故调查组应当依法、独立、公正开展调查，提出事故调查报告。").literalModel
+    "事故调查组须依法、独立、公正开展调查并提出事故调查报告。"
+    "仅核对第 72 条第 5 款。"
+    [.art72Para5InvestigationReport]
+@[legal_model] def art72Para5Map : LegalModel.EnumerationMapping art72Para5Model :=
+  art72Para5Model.mapSingleExplicit "事故调查组应当依法、独立、公正开展调查，提出事故调查报告" [.art72Para5InvestigationReport]
+@[norm_projection] def art72Para5Projection : LegalModel.EnumerationProjection art72Para5Model :=
+  art72Para5Map.statement .duty "事故调查组"
+    (decode := art72Para5Map.decodeExact
+      "依法、独立、公正开展调查，提出事故调查报告"
+      "事故调查组应当依法、独立、公正开展调查，提出事故调查报告")
 
 end CnLaw.Semantics.SpecialEquipment.UseSafety

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -350,5 +351,261 @@ example :
         (fun x => (x.provision.article, x.provision.paragraph)) =
       [(35, "2"), (35, "1"), (79, "2"), (79, "1"), (37, "1"), (36, "1"),
        (80, "1"), (43, "1")] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第35、36、37、79、80条） -/
+
+/-- 第35条第1款：建筑工程参建各方遵守建筑节能标准义务。 -/
+@[legal_model, legal_non_action] inductive Art35p1Clause where
+  | complyWithBuildingEnergyStandard
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35p1Scope : LegalModel (List Art35p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 35) "1"
+    "建筑工程的建设、设计、施工和监理单位应当遵守建筑节能标准。").literalModel
+    "建筑工程的建设、设计、施工和监理单位应当遵守建筑节能标准。"
+    "对应第35条第1款。"
+    [.complyWithBuildingEnergyStandard]
+
+@[legal_model] def art35p1Mapping : LegalModel.EnumerationMapping art35p1Scope :=
+  art35p1Scope.mapSingle "建筑工程的建设、设计、施工和监理单位应当遵守建筑节能标准。"
+
+@[norm_projection] def art35p1Projection :
+    LegalModel.EnumerationProjection art35p1Scope :=
+  art35p1Mapping.statement .duty "建筑工程的建设、设计、施工和监理单位"
+    (decode := art35p1Mapping.decodeExact
+      "遵守建筑节能标准"
+      "建筑工程的建设、设计、施工和监理单位应当遵守建筑节能标准。")
+
+/-- 第35条第2款前段：建设主管部门不得批准不达标建筑工程开工建设。 -/
+@[legal_model, legal_non_action] inductive Art35p2aClause where
+  | banApprovalOfNonCompliantProject
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35p2aScope : LegalModel (List Art35p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 35) "2"
+    "不符合建筑节能标准的建筑工程，建设主管部门不得批准开工建设；").literalModel
+    "不符合建筑节能标准的建筑工程，建设主管部门不得批准开工建设。"
+    "对应第35条第2款第1分句。"
+    [.banApprovalOfNonCompliantProject]
+
+@[legal_model] def art35p2aMapping : LegalModel.EnumerationMapping art35p2aScope :=
+  art35p2aScope.mapSingle "不符合建筑节能标准的建筑工程，建设主管部门不得批准开工建设；"
+
+@[norm_projection] def art35p2aProjection :
+    LegalModel.EnumerationProjection art35p2aScope :=
+  art35p2aMapping.statement .prohibition "建设主管部门"
+    (decode := art35p2aMapping.decodeExact
+      "批准不符合建筑节能标准的建筑工程开工建设"
+      "不符合建筑节能标准的建筑工程，建设主管部门不得批准开工建设；")
+    (prerequisites := ["建筑工程不符合建筑节能标准"])
+
+/-- 第35条第2款中段：已经开工建设的责令停止施工、限期改正（上游抽取记录仅列「已经开工建设的」，未带入前段「不符合建筑节能标准的建筑工程」总前提，故仅保留原文字符映射而不附 `@[norm_projection]`，使第35条诚实保留为部分覆盖待复核）。 -/
+@[legal_model, legal_non_action] inductive Art35p2bClause where
+  | orderStopAndRectify
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35p2bScope : LegalModel (List Art35p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 35) "2"
+    "已经开工建设的，应当责令停止施工、限期改正；").literalModel
+    "不符合建筑节能标准的建筑工程已经开工建设的，应当责令停止施工、限期改正。"
+    "仅补齐第35条第2款第2分句原文字符映射；因上游抽取记录未带入前段不达标总前提，不附投影以避免支撑整条完整结论。"
+    [.orderStopAndRectify]
+
+@[legal_model] def art35p2bMapping : LegalModel.EnumerationMapping art35p2bScope :=
+  art35p2bScope.mapSingle "已经开工建设的，应当责令停止施工、限期改正；"
+
+/-- 第35条第2款后段：已经建成的不得销售或者使用。 -/
+@[legal_model, legal_non_action] inductive Art35p2cClause where
+  | banSaleOrUseOfCompletedBuilding
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35p2cScope : LegalModel (List Art35p2cClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 35) "2"
+    "已经建成的，不得销售或者使用。").literalModel
+    "已经建成的，不得销售或者使用。"
+    "对应第35条第2款第3分句。"
+    [.banSaleOrUseOfCompletedBuilding]
+
+@[legal_model] def art35p2cMapping : LegalModel.EnumerationMapping art35p2cScope :=
+  art35p2cScope.mapSingle "已经建成的，不得销售或者使用。"
+
+@[norm_projection] def art35p2cProjection :
+    LegalModel.EnumerationProjection art35p2cScope :=
+  art35p2cMapping.statement .prohibition "任何单位"
+    (decode := art35p2cMapping.decodeExact
+      "销售或者使用不符合建筑节能标准的已建成建筑工程"
+      "已经建成的，不得销售或者使用。")
+    (prerequisites := ["已经建成的"])
+
+/-- 第35条第3款：建设主管部门加强在建建筑工程执行建筑节能标准的监督检查。 -/
+@[legal_model, legal_non_action] inductive Art35p3Clause where
+  | superviseOngoingConstruction
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35p3Scope : LegalModel (List Art35p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 35) "3"
+    "建设主管部门应当加强对在建建筑工程执行建筑节能标准情况的监督检查。").literalModel
+    "建设主管部门应当加强对在建建筑工程执行建筑节能标准情况的监督检查。"
+    "对应第35条第3款。"
+    [.superviseOngoingConstruction]
+
+@[legal_model] def art35p3Mapping : LegalModel.EnumerationMapping art35p3Scope :=
+  art35p3Scope.mapSingle "建设主管部门应当加强对在建建筑工程执行建筑节能标准情况的监督检查。"
+
+@[norm_projection] def art35p3Projection :
+    LegalModel.EnumerationProjection art35p3Scope :=
+  art35p3Mapping.statement .duty "建设主管部门"
+    (decode := art35p3Mapping.decodeExact
+      "加强对在建建筑工程执行建筑节能标准情况的监督检查"
+      "建设主管部门应当加强对在建建筑工程执行建筑节能标准情况的监督检查。")
+
+/-- 第36条第1款：房地产开发企业售房明示、载明及真实准确性义务。 -/
+@[legal_model, legal_non_action] inductive Art36p1Clause where
+  | discloseAndRecordEnergyInfo
+  deriving DecidableEq, Repr
+
+@[legal_model] def art36p1Scope : LegalModel (List Art36p1Clause) :=
+  saleText.literalModel
+    "房地产开发企业售房时应当向购买人明示、在三份文件载明节能信息并对其真实性准确性负责。"
+    "对应第36条第1款。"
+    [.discloseAndRecordEnergyInfo]
+
+@[legal_model] def art36p1Mapping : LegalModel.EnumerationMapping art36p1Scope :=
+  art36p1Scope.mapSingle
+    "房地产开发企业在销售房屋时，应当向购买人明示所售房屋的节能措施、保温工程保修期等信息，在房屋买卖合同、质量保证书和使用说明书中载明，并对其真实性、准确性负责。"
+
+@[norm_projection] def art36p1Projection :
+    LegalModel.EnumerationProjection art36p1Scope :=
+  art36p1Mapping.statement .duty "房地产开发企业"
+    (decode := art36p1Mapping.decodeExact
+      "向购买人明示所售房屋的节能措施、保温工程保修期等信息，在房屋买卖合同、质量保证书和使用说明书中载明，并对其真实性、准确性负责"
+      "房地产开发企业在销售房屋时，应当向购买人明示所售房屋的节能措施、保温工程保修期等信息，在房屋买卖合同、质量保证书和使用说明书中载明，并对其真实性、准确性负责。")
+    (prerequisites := ["销售房屋时"])
+    (proceduralTiming := some "销售房屋时")
+
+/-- 第37条第1款前段：使用空调采暖制冷的公共建筑实行室内温度控制制度。 -/
+@[legal_model, legal_non_action] inductive Art37p1aClause where
+  | enforceIndoorTempControl
+  deriving DecidableEq, Repr
+
+@[legal_model] def art37p1aScope : LegalModel (List Art37p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 37) "1"
+    "使用空调采暖、制冷的公共建筑应当实行室内温度控制制度。").literalModel
+    "使用空调采暖、制冷的公共建筑应当实行室内温度控制制度。"
+    "对应第37条第1款第1句。"
+    [.enforceIndoorTempControl]
+
+@[legal_model] def art37p1aMapping : LegalModel.EnumerationMapping art37p1aScope :=
+  art37p1aScope.mapSingle "使用空调采暖、制冷的公共建筑应当实行室内温度控制制度。"
+
+@[norm_projection] def art37p1aProjection :
+    LegalModel.EnumerationProjection art37p1aScope :=
+  art37p1aMapping.statement .duty "使用空调采暖、制冷的公共建筑"
+    (decode := art37p1aMapping.decodeExact
+      "实行室内温度控制制度"
+      "使用空调采暖、制冷的公共建筑应当实行室内温度控制制度。")
+
+/-- 第37条第1款后段：国务院建设主管部门制定具体办法。 -/
+@[legal_model, legal_non_action] inductive Art37p1bClause where
+  | formulateTempControlMeasures
+  deriving DecidableEq, Repr
+
+@[legal_model] def art37p1bScope : LegalModel (List Art37p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 37) "1"
+    "具体办法由国务院建设主管部门制定。").literalModel
+    "具体办法由国务院建设主管部门制定。"
+    "对应第37条第1款第2句。"
+    [.formulateTempControlMeasures]
+
+@[legal_model] def art37p1bMapping : LegalModel.EnumerationMapping art37p1bScope :=
+  art37p1bScope.mapSingle "具体办法由国务院建设主管部门制定。"
+
+@[norm_projection] def art37p1bProjection :
+    LegalModel.EnumerationProjection art37p1bScope :=
+  art37p1bMapping.statement .authority "国务院建设主管部门"
+    (decode := art37p1bMapping.decodeExact
+      "制定具体办法"
+      "具体办法由国务院建设主管部门制定。")
+
+/-- 第79条第1款：建设单位违反建筑节能标准的责令改正与罚款。 -/
+@[legal_model, legal_non_action] inductive Art79p1Clause where
+  | penalizeOwnerBreach
+  deriving DecidableEq, Repr
+
+@[legal_model] def art79p1Scope : LegalModel (List Art79p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 79) "1"
+    "建设单位违反建筑节能标准的，由建设主管部门责令改正，处二十万元以上五十万元以下罚款。").literalModel
+    "建设单位违反建筑节能标准的，由建设主管部门责令改正并处二十万元以上五十万元以下罚款。"
+    "对应第79条第1款。"
+    [.penalizeOwnerBreach]
+
+@[legal_model] def art79p1Mapping : LegalModel.EnumerationMapping art79p1Scope :=
+  art79p1Scope.mapSingle "建设单位违反建筑节能标准的，由建设主管部门责令改正，处二十万元以上五十万元以下罚款。"
+
+@[norm_projection] def art79p1Projection :
+    LegalModel.EnumerationProjection art79p1Scope :=
+  art79p1Mapping.statement .penalty "违反建筑节能标准的建设单位"
+    (decode := art79p1Mapping.decodeExact
+      "由建设主管部门责令改正，处二十万元以上五十万元以下罚款"
+      "建设单位违反建筑节能标准的，由建设主管部门责令改正，处二十万元以上五十万元以下罚款。")
+    (prerequisites := ["违反建筑节能标准"])
+    (quantityConstraint := some "二十万元以上五十万元以下罚款")
+
+/-- 第79条第2款：设计、施工、监理单位违反建筑节能标准的法律责任。 -/
+@[legal_model, legal_non_action] inductive Art79p2Clause where
+  | penalizeProfessionalBreach
+  deriving DecidableEq, Repr
+
+@[legal_model] def art79p2Scope : LegalModel (List Art79p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 79) "2"
+    "设计单位、施工单位、监理单位违反建筑节能标准的，由建设主管部门责令改正，处十万元以上五十万元以下罚款；情节严重的，由颁发资质证书的部门降低资质等级或者吊销资质证书；造成损失的，依法承担赔偿责任。").literalModel
+    "第79条第2款分三支适用：（1）基础分支：设计、施工、监理单位违反建筑节能标准的，由建设主管部门责令改正，处十万元以上五十万元以下罚款；（2）情节严重分支：仅在情节严重时，由颁发资质证书的部门降低资质等级或者吊销资质证书；（3）致损赔偿分支：仅在造成损失时，依法承担赔偿责任。后两项附加后果各自受独立条件约束，互不自动推导。"
+    "对应第79条第2款；三类后果及其在情节严重与造成损失四种组合下的独立条件约束由既有模型 liability 及定理 independent_consequences 刻画。投影保留 proceduralTiming 字段原形（“情节严重的；造成损失的”）仅用于与上游锁定提取快照逐字对照，二者系实质触发条件而非程序办理期限，不得将本字段报为已核验的程序期限。"
+    [.penalizeProfessionalBreach]
+
+@[legal_model] def art79p2Mapping : LegalModel.EnumerationMapping art79p2Scope :=
+  art79p2Scope.mapSingle
+    "设计单位、施工单位、监理单位违反建筑节能标准的，由建设主管部门责令改正，处十万元以上五十万元以下罚款；情节严重的，由颁发资质证书的部门降低资质等级或者吊销资质证书；造成损失的，依法承担赔偿责任。"
+
+@[norm_projection] def art79p2Projection :
+    LegalModel.EnumerationProjection art79p2Scope :=
+  art79p2Mapping.statement .penalty "违反建筑节能标准的设计单位、施工单位、监理单位"
+    (decode := art79p2Mapping.decodeExact
+      "由建设主管部门责令改正，处十万元以上五十万元以下罚款；情节严重的，由颁发资质证书的部门降低资质等级或者吊销资质证书；造成损失的，依法承担赔偿责任"
+      "设计单位、施工单位、监理单位违反建筑节能标准的，由建设主管部门责令改正，处十万元以上五十万元以下罚款；情节严重的，由颁发资质证书的部门降低资质等级或者吊销资质证书；造成损失的，依法承担赔偿责任。")
+    (prerequisites := ["违反建筑节能标准"])
+    -- 仅用于对齐上游锁定提取快照的 when 字段；“情节严重的”“造成损失的”系实质触发条件，非程序办理期限。
+    (proceduralTiming := some "情节严重的；造成损失的")
+    (quantityConstraint := some "十万元以上五十万元以下罚款")
+
+/-- 第80条第1款：房地产开发企业未明示或虚假宣传节能信息的行政处罚。 -/
+@[legal_model, legal_non_action] inductive Art80p1Clause where
+  | penalizeDisclosureOrFalseAd
+  deriving DecidableEq, Repr
+
+@[legal_model] def art80p1Scope : LegalModel (List Art80p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 80) "1"
+    "房地产开发企业违反本法规定，在销售房屋时未向购买人明示所售房屋的节能措施、保温工程保修期等信息的，由建设主管部门责令限期改正，逾期不改正的，处三万元以上五万元以下罚款；对以上信息作虚假宣传的，由建设主管部门责令改正，处五万元以上二十万元以下罚款。").literalModel
+    "房地产开发企业售房未明示信息限期改正与逾期罚款，以及虚假宣传责令改正与罚款。"
+    "对应第80条第1款。"
+    [.penalizeDisclosureOrFalseAd]
+
+@[legal_model] def art80p1Mapping : LegalModel.EnumerationMapping art80p1Scope :=
+  art80p1Scope.mapSingle
+    "房地产开发企业违反本法规定，在销售房屋时未向购买人明示所售房屋的节能措施、保温工程保修期等信息的，由建设主管部门责令限期改正，逾期不改正的，处三万元以上五万元以下罚款；对以上信息作虚假宣传的，由建设主管部门责令改正，处五万元以上二十万元以下罚款。"
+
+@[norm_projection] def art80p1Projection :
+    LegalModel.EnumerationProjection art80p1Scope :=
+  art80p1Mapping.statement .penalty
+    "违反本法规定在销售房屋时未向购买人明示所售房屋的节能措施、保温工程保修期等信息或者对以上信息作虚假宣传的房地产开发企业"
+    (decode := art80p1Mapping.decodeExact
+      "由建设主管部门责令限期改正，逾期不改正的，处三万元以上五万元以下罚款；对以上信息作虚假宣传的，由建设主管部门责令改正，处五万元以上二十万元以下罚款"
+      "房地产开发企业违反本法规定，在销售房屋时未向购买人明示所售房屋的节能措施、保温工程保修期等信息的，由建设主管部门责令限期改正，逾期不改正的，处三万元以上五万元以下罚款；对以上信息作虚假宣传的，由建设主管部门责令改正，处五万元以上二十万元以下罚款。")
+    (prerequisites := [
+      "违反本法规定",
+      "在销售房屋时未向购买人明示所售房屋的节能措施、保温工程保修期等信息，或者对以上信息作虚假宣传"
+    ])
+    (proceduralTiming := some "逾期不改正的")
+    (quantityConstraint := some "三万元以上五万元以下罚款；五万元以上二十万元以下罚款")
 
 end CnLaw.Semantics.BuildingEfficiency

@@ -43,7 +43,7 @@ COLLECTOR_FILES = (
     "scripts/norm_batch.py", "scripts/norm_sources.py", "scripts/build_skeleton.py",
     "scripts/dated_references.py", "scripts/parsers.py", "scripts/citation_index.py",
     "scripts/civil_sources.py", "scripts/civil_structure.py",
-    "scripts/corpus_checksums.py", "scripts/court_sources.py",
+    "scripts/corpus_checksums.py", "scripts/corpus_manifest.py", "scripts/court_sources.py",
     "scripts/pension_payment_schedule.py",
 )
 PROTOCOL_FILES = (
@@ -61,7 +61,7 @@ PROTOCOL_FILES = (
 )
 RUNNER_FILES = (
     "scripts/review_followup.py", "scripts/review_followup_worker.py",
-    ".github/workflows/review-evidence-followup.yml",
+    "scripts/review_inbox.py", ".github/workflows/review-evidence-followup.yml",
 )
 BUILD_CONFIG = {"lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json"}
 # Only this closed literal form in active code proves a tracked input. Unknown
@@ -1163,7 +1163,7 @@ def validate_skip_inputs(report, pair):
         raise ReplayError("invalid_skip_evidence")
 
 
-def recompute(directory):
+def recompute(directory, *, on_verified=None):
     """Reproduce the full comparison and anonymous hints, never hidden originals."""
     directory = Path(directory)
     sums = artifact_json(artifact_file(directory, "checksums.json").read_bytes())
@@ -1234,10 +1234,15 @@ def recompute(directory):
         raise ReplayError("recomputed_evidence_mismatch")
     if contents["summary.md"] != summary(report).encode("utf-8"):
         raise ReplayError("recomputed_evidence_mismatch")
+    # Pass only the recomputed objects, never reopen the downloaded bundle.
+    if on_verified is not None:
+        if status == "incomplete":
+            raise ReplayError("incomplete_delivery")
+        on_verified(manifest, questions)
     return cmp
 
 
-def prepare_publication(output, setup, key, compare_outcome):
+def prepare_publication(output, setup, key, compare_outcome, *, on_verified=None):
     """Only a successful comparison with a verified final bundle can be reused."""
     report = artifact_json(artifact_file(output, "report.json").read_bytes())
     artifact_file(output, "summary.md")
@@ -1259,7 +1264,7 @@ def prepare_publication(output, setup, key, compare_outcome):
         entries[appendix.name] = digest(data)
         checksums.write_text(canonical(entries) + "\n", encoding="utf-8", newline="\n")
     if complete:
-        recompute(output)
+        recompute(output, on_verified=on_verified)
     return complete
 
 

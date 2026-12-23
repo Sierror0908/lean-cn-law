@@ -1,0 +1,764 @@
+[
+  {
+    "law_id": "cn_05_024",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art1_purpose_alignment_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art2_airspace_sovereignty_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art3_guiding_principles_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art4_supervision_authority_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art5_development_plan_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art6_investment_compliance_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art7_state_support_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art8_eco_protection_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art9_work_safety_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.GeneralProvisions.art10_commendation_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art11_civil_aircraft_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art12_nationality_registration_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art13_no_dual_nationality_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art14_nationality_eligibility_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art15_marks_and_airworthiness_prereq_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art16_right_scope_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art17_lease_six_months_calendar_witness"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art17_rights_registration_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art18_rights_register_publicity_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art19_transfer_registration_abroad_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art20_aircraft_lien_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art21_inverse_priority_order_spec"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art21_start_day_candidates_disagreement_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art21_start_day_candidates_witness_and_leap"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art22_lien_enforcement_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art23_lien_extinction_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AircraftNationalityAndRights.art24_auction_distribution_spec"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art25_design_organization_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art26_design_certificate_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art27_design_change_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art28_production_organization_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art29_pma_certificate_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art30_maintenance_organization_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art31_airworthiness_certificate_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art31_export_eligibility_independent_of_submission"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art32_aviation_chemicals_and_fuel_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art33_continuing_airworthiness_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art34_uav_airworthiness_and_id_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirworthinessManagement.art35_airworthiness_regulation_authority_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art36_is_flight_crew_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art37_personnel_qualification_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art37_pre_licensing_medical_order_regression"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art38_carry_certificates_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art39_recurrent_check_and_welfare_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art40_training_organization_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art41_flight_simulator_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art42_crew_composition_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art43_captain_authority_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art44_preflight_check_and_refusal_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art45_in_flight_powers_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "46",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art46_crew_adjustment_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art47_distress_evacuation_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art48_accident_report_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art49_distress_aid_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AviationPersonnelAndCrew.art51_single_pilot_captain_rules_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "52",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art52_airport_scope_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art53_airport_principles_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art54_spatial_planning_and_noise_zones_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art55_project_announcement_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "56",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art56_clearance_protection_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art57_electromagnetic_protection_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art58_pre_announcement_obstacle_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art59_post_announcement_obstacle_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art60_airport_operator_safety_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art61_airport_uav_countermeasures_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art62_airport_slot_allocation_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art63_airport_fees_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.CivilAirportsGeneral.art64_airport_abandonment_or_conversion_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports.art65_transport_airport_planning_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports.art66_transport_airport_construction_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports.art67_transport_airport_operating_license_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports.art68_international_airport_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports.art69_general_airport_classification_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports.art70_provincial_general_airport_push_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports.art71_general_airport_layout_and_supervision_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportAndGeneralAirports.art72_general_airport_dual_track_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art73_unified_airspace_management_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art74_airspace_division_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art75_airspace_measures_authority_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art76_single_atc_unit_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art77_controlled_airspace_clearance_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art78_onboard_documents_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art79_route_altitude_and_airport_proc_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art80_flight_rules_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "81",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art81_crew_duty_and_impairment_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art82_special_airspace_entry_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "83",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art83_city_overflight_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art84_object_dropping_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.AirspaceAndFlightControl.art85_airspace_border_control_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "86",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art86_air_traffic_service_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "87",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art87_deviation_recovery_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "88",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art88_atc_controller_duty_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "89",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art89_real_time_tracking_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "90",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art90_equipment_open_operation_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "91",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art91_airspace_obstacles_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "92",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art92_airway_buffer_zone_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "93",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art93_off_airport_tall_structures_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "94",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art94_safety_affecting_activity_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "95",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art95_aviation_radio_frequency_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "96",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art96_telecom_and_weather_support_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "97",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.FlightSupportAndNavigation.art97_ats_facility_fees_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "98",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art98_public_air_transport_def_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "99",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art99_chapter6_scope_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "99",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art99_single_mode_and_multimodal_regression"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "100",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art100_domestic_vs_international_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "101",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art101_successive_carriers_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "102",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art102_dual_license_entry_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "103",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art103_business_license_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "103",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art103_mixed_capital_candidates_disagreement_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "103",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art103_mixed_capital_candidates_witness"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "104",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art104_aoc_conditions_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art105_decision_and_calendar_spec"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "106",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art106_scheduled_routes_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "107",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art107_tariffs_and_fees_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "108",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art108_non_scheduled_transport_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "109",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art109_prohibited_and_military_cargo_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "110",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art110_dangerous_goods_transport_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "111",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art111_security_screening_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "112",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art112_international_border_inspection_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "113",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art113_mail_priority_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "114",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.PublicAirTransportEnterprises.art114_liability_insurance_or_guarantee_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "115",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers.art115_passenger_ticket_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "116",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers.art116_ticket_evidence_and_validity_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "117",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers.art117_baggage_check_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "120",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers.art120_waybill_contents_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "125",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers.art125_own_name_exercise_and_variation_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "127",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.TransportVouchers.art127_written_form_and_paper_copy_iff"
+  }
+]

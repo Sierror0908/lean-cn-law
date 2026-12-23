@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.NumericBounds
 
@@ -14,7 +15,7 @@ namespace CnLaw.Semantics.Economic.CivilAviation.Objections
 open CnLaw Organization ComparisonConditions
 
 @[legal_source] def art142p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_024", "2026-07-01", 142, "2"⟩
+  provision := ⟨.registered "cn_05_024", "2025-12-27", 142, "2"⟩
   quotation := "托运行李或者货物发生损失的，旅客或者收货人应当在发现损失后向承运人提出异议。托运行李发生损失的，至迟应当自收到托运行李之日起七日内提出；货物发生损失的，至迟应当自收到货物之日起十四日内提出。托运行李或者货物发生延误的，至迟应当自托运行李或者货物交付旅客或者收货人处置之日起二十一日内提出。"
 
 /-- 逐项选择异议事由。延误一项同时涵盖托运行李和货物。 -/
@@ -89,7 +90,7 @@ theorem missing_clock (g : Ground) (found : FactStatus) :
   cases g <;> cases found <;> decide
 
 @[legal_source] def art148p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_024", "2026-07-01", 148, "1"⟩
+  provision := ⟨.registered "cn_05_024", "2025-12-27", 148, "1"⟩
   quotation := "依照本章规定提出的异议或者发出的指示，无论是向缔约承运人还是向实际承运人提出或者发出的，具有同等效力；但是，本法第一百二十三条规定的指示，仅在向缔约承运人发出时有效。"
 
 /-- 本章两种承运人身份须事先核定。 -/
@@ -128,7 +129,7 @@ theorem recipient_difference (special : FactStatus) :
   cases special <;> decide
 
 @[legal_source] def art142p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_024", "2026-07-01", 142, "3"⟩
+  provision := ⟨.registered "cn_05_024", "2025-12-27", 142, "3"⟩
   quotation := "任何异议均应当在前款规定的期间内以书面形式提出。"
 
 /-- 对向已核定承运人提出的一次异议，合并受领、时间、书面三项。 -/
@@ -150,7 +151,7 @@ theorem compliant_iff (c : Carrier) (g : Ground) (r d : Option Nat) (f w : FactS
   cases c <;> simp [compliant, recipient, FactStatus.and_eq_established_iff, FactStatus.not]
 
 @[legal_source] def art142p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_024", "2026-07-01", 142, "4"⟩
+  provision := ⟨.registered "cn_05_024", "2025-12-27", 142, "4"⟩
   quotation := "除承运人有欺诈行为外，旅客或者收货人未在本条第二款规定的期间内提出异议的，不能向承运人提出索赔诉讼。"
 
 /-- 期间届满后的整体判断。timely 为是否曾按期提出异议，fraud 为承运人有无欺诈。 -/
@@ -194,5 +195,201 @@ example :
     compliant.expected .actual .delay none (some 1) .undetermined .negated = .negated ∧
     recipient.expected .actual .established = .negated ∧
     claimBar.expected .negated .undetermined = .undetermined := by decide
+
+/-! ## NormVerify 逐条逐款结构化对照投影（第 142、148 条） -/
+
+/-- 第 142 条第 1 款：收受托运行李或货物未提异议的，为完好交付并与运输凭证相符的初步证据。 -/
+@[legal_model] def primaFacieDelivery : LegalModel (FactStatus → FactStatus → FactStatus) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_05_024", "2025-12-27", 142, "1"⟩,
+     "旅客或者收货人收受托运行李或者货物而未提出异议，为托运行李或者货物已经完好交付并与运输凭证相符的初步证据。"⟩
+    "已收受托运行李或货物且未提出异议时，构成完好交付并与运输凭证相符的初步证据。"
+    "限第 142 条第 1 款初步证据推定，不排除相反证据推翻。"
+    (fun received objected => received.and objected.not)
+    (externalFacts := ["旅客或收货人是否已收受托运行李或货物、收受时是否提出异议。"])
+
+/-- 《民用航空法》第 142、148 条逐款对照条款标记。 -/
+@[legal_model, legal_non_action] inductive ObjectionNormClause where
+  | art142p1PrimaFacie
+  | art142p2DiscoveryDuty
+  | art142p2Baggage7d
+  | art142p2Cargo14d
+  | art142p2Delay21d
+  | art142p3Written
+  | art142p4ClaimBar
+  | art148Equivalent
+  deriving DecidableEq
+
+@[legal_model] def art142p1Clause : LegalModel (List ObjectionNormClause) :=
+  primaFacieDelivery.withExpected [.art142p1PrimaFacie]
+    (conclusion := "第 142 条第 1 款：收受而未提异议构成完好交付并与运输凭证相符的初步证据。")
+    (scopeNote := "对照第 142 条第 1 款全文，实体判断见 primaFacieDelivery。")
+
+@[legal_model] def art142p1Mapping : LegalModel.EnumerationMapping art142p1Clause :=
+  art142p1Clause.mapSingleExplicit
+    "旅客或者收货人收受托运行李或者货物而未提出异议，为托运行李或者货物已经完好交付并与运输凭证相符的初步证据"
+    [.art142p1PrimaFacie]
+
+@[norm_projection] def art142p1Projection : LegalModel.EnumerationProjection art142p1Clause :=
+  art142p1Mapping.statement .composition "旅客或者收货人"
+    (decode := art142p1Mapping.decodeWrapped "旅客或者收货人")
+    (prerequisites := ["收受托运行李或者货物", "未提出异议"])
+
+@[legal_model] def art142p2DiscoveryClause : LegalModel (List ObjectionNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_05_024", "2025-12-27", 142, "2"⟩,
+     "托运行李或者货物发生损失的，旅客或者收货人应当在发现损失后向承运人提出异议。"⟩
+    "第 142 条第 2 款首句：托运行李或货物损失的，应当在发现损失后向承运人提出异议。"
+    "对照第 142 条第 2 款首句，实体判断见 timing。"
+    [.art142p2DiscoveryDuty]
+
+@[legal_model] def art142p2DiscoveryMapping : LegalModel.EnumerationMapping art142p2DiscoveryClause :=
+  art142p2DiscoveryClause.mapSingleExplicit
+    "托运行李或者货物发生损失的，旅客或者收货人应当在发现损失后向承运人提出异议"
+    [.art142p2DiscoveryDuty]
+
+@[norm_projection] def art142p2DiscoveryProjection : LegalModel.EnumerationProjection art142p2DiscoveryClause :=
+  art142p2DiscoveryMapping.statement .duty "旅客或者收货人"
+    (decode := art142p2DiscoveryMapping.decodeWrapped
+      "托运行李或者货物发生损失的，旅客或者收货人")
+    (prerequisites := ["托运行李或者货物发生损失"])
+    (proceduralTiming := some "发现损失后")
+    (territorialScope := some "托运行李或者货物损失")
+
+@[legal_model] def art142p2BaggageClause : LegalModel (List ObjectionNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_05_024", "2025-12-27", 142, "2"⟩,
+     "托运行李发生损失的，至迟应当自收到托运行李之日起七日内提出；"⟩
+    "第 142 条第 2 款第 2 分句：托运行李损失至迟自收到之日起 7 日内提出。"
+    "对照第 142 条第 2 款第 2 分句，实体判断见 timing。"
+    [.art142p2Baggage7d]
+
+@[legal_model] def art142p2BaggageMapping : LegalModel.EnumerationMapping art142p2BaggageClause :=
+  art142p2BaggageClause.mapSingleExplicit
+    "托运行李发生损失的，至迟应当自收到托运行李之日起七日内提出"
+    [.art142p2Baggage7d]
+
+@[norm_projection] def art142p2BaggageProjection : LegalModel.EnumerationProjection art142p2BaggageClause :=
+  art142p2BaggageMapping.statement .procedure "旅客或者收货人"
+    (decode := art142p2BaggageMapping.decodeExact
+      "至迟应当自收到托运行李之日起七日内提出异议"
+      "托运行李发生损失的，至迟应当自收到托运行李之日起七日内提出")
+    (prerequisites := ["托运行李发生损失"])
+    (proceduralTiming := some "自收到托运行李之日起七日内")
+    (quantityConstraint := some "七日")
+    (territorialScope := some "托运行李损失")
+
+@[legal_model] def art142p2CargoClause : LegalModel (List ObjectionNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_05_024", "2025-12-27", 142, "2"⟩,
+     "货物发生损失的，至迟应当自收到货物之日起十四日内提出。"⟩
+    "第 142 条第 2 款第 3 分句：货物损失至迟自收到之日起 14 日内提出。"
+    "对照第 142 条第 2 款第 3 分句，实体判断见 timing。"
+    [.art142p2Cargo14d]
+
+@[legal_model] def art142p2CargoMapping : LegalModel.EnumerationMapping art142p2CargoClause :=
+  art142p2CargoClause.mapSingleExplicit
+    "货物发生损失的，至迟应当自收到货物之日起十四日内提出"
+    [.art142p2Cargo14d]
+
+@[norm_projection] def art142p2CargoProjection : LegalModel.EnumerationProjection art142p2CargoClause :=
+  art142p2CargoMapping.statement .procedure "旅客或者收货人"
+    (decode := art142p2CargoMapping.decodeExact
+      "至迟应当自收到货物之日起十四日内提出异议"
+      "货物发生损失的，至迟应当自收到货物之日起十四日内提出")
+    (prerequisites := ["货物发生损失"])
+    (proceduralTiming := some "自收到货物之日起十四日内")
+    (quantityConstraint := some "十四日")
+    (territorialScope := some "货物损失")
+
+@[legal_model] def art142p2DelayClause : LegalModel (List ObjectionNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_05_024", "2025-12-27", 142, "2"⟩,
+     "托运行李或者货物发生延误的，至迟应当自托运行李或者货物交付旅客或者收货人处置之日起二十一日内提出。"⟩
+    "第 142 条第 2 款末句：托运行李或货物延误至迟自交付处置之日起 21 日内提出。"
+    "对照第 142 条第 2 款末句，实体判断见 timing。"
+    [.art142p2Delay21d]
+
+@[legal_model] def art142p2DelayMapping : LegalModel.EnumerationMapping art142p2DelayClause :=
+  art142p2DelayClause.mapSingleExplicit
+    "托运行李或者货物发生延误的，至迟应当自托运行李或者货物交付旅客或者收货人处置之日起二十一日内提出"
+    [.art142p2Delay21d]
+
+@[norm_projection] def art142p2DelayProjection : LegalModel.EnumerationProjection art142p2DelayClause :=
+  art142p2DelayMapping.statement .procedure "旅客或者收货人"
+    (decode := art142p2DelayMapping.decodeExact
+      "至迟应当自托运行李或者货物交付旅客或者收货人处置之日起二十一日内提出异议"
+      "托运行李或者货物发生延误的，至迟应当自托运行李或者货物交付旅客或者收货人处置之日起二十一日内提出")
+    (prerequisites := ["托运行李或者货物发生延误"])
+    (proceduralTiming := some "自托运行李或者货物交付旅客或者收货人处置之日起二十一日内")
+    (quantityConstraint := some "二十一日")
+    (territorialScope := some "托运行李或者货物延误")
+
+/-- 独立锚定第 142 条第 2 款托运行李 7 日、货物 14 日与延误 21 日的逐条解码结果，
+确保仅互换 `art142p2Baggage7d` 与 `art142p2Cargo14d` 时在映射与解码处均被拒绝。 -/
+theorem art142p2_objection_decode_pinned :
+    art142p2BaggageProjection.decode "至迟应当自收到托运行李之日起七日内提出异议" =
+      some [.art142p2Baggage7d] ∧
+    art142p2CargoProjection.decode "至迟应当自收到货物之日起十四日内提出异议" =
+      some [.art142p2Cargo14d] ∧
+    art142p2DelayProjection.decode
+      "至迟应当自托运行李或者货物交付旅客或者收货人处置之日起二十一日内提出异议" =
+      some [.art142p2Delay21d] ∧
+    art142p2BaggageProjection.decode "至迟应当自收到货物之日起十四日内提出异议" = none ∧
+    art142p2CargoProjection.decode "至迟应当自收到托运行李之日起七日内提出异议" = none := by
+  simp [art142p2BaggageProjection, art142p2CargoProjection, art142p2DelayProjection,
+    art142p2BaggageMapping, art142p2CargoMapping, art142p2DelayMapping,
+    LegalModel.EnumerationMapping.statement, LegalModel.EnumerationProjection.statement,
+    LegalModel.EnumerationMapping.decodeExact, LegalModel.EnumerationMapping.decode,
+    LegalModel.mapSingleExplicit, LegalModel.EnumerationMapping.singleExplicit, guard]
+
+@[legal_model] def art142p3Clause : LegalModel (List ObjectionNormClause) :=
+  compliant.withExpected [.art142p3Written]
+    (conclusion := "第 142 条第 3 款：任何异议均应当在前款期间内以书面形式提出。")
+    (scopeNote := "对照第 142 条第 3 款全文，实体判断见 compliant。")
+
+@[legal_model] def art142p3Mapping : LegalModel.EnumerationMapping art142p3Clause :=
+  art142p3Clause.mapSingleExplicit "任何异议均应当在前款规定的期间内以书面形式提出" [.art142p3Written]
+
+@[norm_projection] def art142p3Projection : LegalModel.EnumerationProjection art142p3Clause :=
+  art142p3Mapping.statement .procedure "旅客或者收货人"
+    (proceduralTiming := some "前款规定的期间内")
+    (territorialScope := some "异议提出")
+
+@[legal_model] def art142p4Clause : LegalModel (List ObjectionNormClause) :=
+  claimBar.withExpected [.art142p4ClaimBar]
+    (conclusion := "第 142 条第 4 款：除承运人欺诈外未按期提异议的不能提起索赔诉讼。")
+    (scopeNote := "对照第 142 条第 4 款全文，实体判断见 claimBar。")
+
+@[legal_model] def art142p4Mapping : LegalModel.EnumerationMapping art142p4Clause :=
+  art142p4Clause.mapSingleExplicit
+    "除承运人有欺诈行为外，旅客或者收货人未在本条第二款规定的期间内提出异议的，不能向承运人提出索赔诉讼"
+    [.art142p4ClaimBar]
+
+@[norm_projection] def art142p4Projection : LegalModel.EnumerationProjection art142p4Clause :=
+  art142p4Mapping.statement .effect "旅客或者收货人"
+    (decode := art142p4Mapping.decodeWrapped
+      "除承运人有欺诈行为外，旅客或者收货人未在本条第二款规定的期间内提出异议的，")
+    (prerequisites := ["未在本条第二款规定的期间内提出异议"])
+    (exceptions := ["承运人有欺诈行为"])
+    (territorialScope := some "索赔诉讼")
+
+@[legal_model] def art148Clause : LegalModel (List ObjectionNormClause) :=
+  recipient.withExpected [.art148Equivalent]
+    (conclusion := "第 148 条：本章异议或指示向缔约或实际承运人提出具同等效力，第 123 条指示除外。")
+    (scopeNote := "对照第 148 条全文，实体判断见 recipient。")
+
+@[legal_model] def art148Mapping : LegalModel.EnumerationMapping art148Clause :=
+  art148Clause.mapSingleExplicit
+    "依照本章规定提出的异议或者发出的指示，无论是向缔约承运人还是向实际承运人提出或者发出的，具有同等效力；但是，本法第一百二十三条规定的指示，仅在向缔约承运人发出时有效"
+    [.art148Equivalent]
+
+@[norm_projection] def art148Projection : LegalModel.EnumerationProjection art148Clause :=
+  art148Mapping.statement .other "异议或指示"
+    (decode := art148Mapping.decodeExact
+      "向缔约承运人或者实际承运人提出或发出具有同等效力"
+      "依照本章规定提出的异议或者发出的指示，无论是向缔约承运人还是向实际承运人提出或者发出的，具有同等效力；但是，本法第一百二十三条规定的指示，仅在向缔约承运人发出时有效")
+    (prerequisites := ["依照本章规定提出的异议或者发出的指示"])
+    (exceptions := ["本法第一百二十三条规定的指示，仅在向缔约承运人发出时有效"])
 
 end CnLaw.Semantics.Economic.CivilAviation.Objections

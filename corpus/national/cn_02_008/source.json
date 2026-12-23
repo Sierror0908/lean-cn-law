@@ -1,0 +1,16 @@
+[
+  {
+    "file": "cn_02_008.md",
+    "format": "single_md",
+    "parser": "unnumbered_decision",
+    "law_id": "cn_02_008",
+    "title_zh": "全国人民代表大会常务委员会关于县级以下人民代表大会代表直接选举的若干规定",
+    "edition": "1983-03-05",
+    "effective": "1983-03-05",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/全国人民代表大会常务委员会关于县级以下人民代表大会代表直接选举的若干规定",
+    "body_sha256": "fabfe1cbc3baa54b10f56f99ba79a4d636f26b5c9ee848b1a1c84a6fb655dfd4",
+    "statute_sha256": "77c631bcc668e55ca1846870489b18f142293dc287c29fc36e23c57e2887d877"
+  }
+]

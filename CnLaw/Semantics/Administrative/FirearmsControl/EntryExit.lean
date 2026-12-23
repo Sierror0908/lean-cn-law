@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.Interpretation
 
@@ -541,9 +542,7 @@ def art34DailyCarryCandidate : Candidate Art34Case where
   status := .unverified
   applies := fun _ => True
   holds := fun c =>
-    c.missionPersonnel = .established ∧ c.intendsExport = .established ∧
-    c.mfaExportNotified = .established ∧ c.removalNeededForExport = .established ∧
-    c.removedFromMission = .established
+    (art34Rule.expected c).exportPathCompleted = .established
 
 /-- 候选解释三：外交部可作特别安排或特别许可，使经批准入境的枪支携出办理出境。 -/
 @[legal_auxiliary "第34条候选解释（未核验），仅用于同案分歧对照，不是现行规则或有权解释"]
@@ -557,9 +556,8 @@ def art34MfaArrangementCandidate : Candidate Art34Case where
   status := .unverified
   applies := fun _ => True
   holds := fun c =>
-    c.missionPersonnel = .established ∧ c.intendsExport = .established ∧
-    c.mfaExportNotified = .established ∧ c.mfaSpecialArrangement = .established ∧
-    c.removalNeededForExport = .established ∧ c.removedFromMission = .established
+    (art34Rule.expected c).exportPathCompleted = .established ∧
+    c.mfaSpecialArrangement = .established
 
 /-- 候选解释四：可将入境枪支转交或托运，不由原人员“携带出”驻华机构。 -/
 @[legal_auxiliary "第34条候选解释（未核验），仅用于同案分歧对照，不是现行规则或有权解释"]
@@ -573,7 +571,7 @@ def art34ConsignmentCandidate : Candidate Art34Case where
   status := .unverified
   applies := fun _ => True
   holds := fun c =>
-    c.missionPersonnel = .established ∧ c.intendsExport = .established ∧
+    (art34Rule.expected c).exportProcedureRequired = .established ∧
     c.mfaExportNotified = .established ∧ c.consignmentOrTransfer = .established ∧
     c.removedFromMission = .established
 
@@ -589,9 +587,8 @@ def art34ExitPermitCandidate : Candidate Art34Case where
   status := .unverified
   applies := fun _ => True
   holds := fun c =>
-    c.missionPersonnel = .established ∧ c.intendsExport = .established ∧
-    c.mfaExportNotified = .established ∧ c.separateExitPermit = .established ∧
-    c.removalNeededForExport = .established ∧ c.removedFromMission = .established
+    (art34Rule.expected c).exportPathCompleted = .established ∧
+    c.separateExitPermit = .established
 
 /-- 第34条同案分歧对照的合成事实夹具。 -/
 @[legal_auxiliary "第34条同案分歧对照的合成事实夹具，不是个案事实认定"]
@@ -613,6 +610,22 @@ private def art34Feasible (c : Art34Case) : Prop :=
   c.intendsExport = .established ∧ c.removalNeededForExport = .established ∧
   c.removedFromMission = .established ∧ c.mfaExportNotified = .established
 
+/-- 第34条同案比较的压缩合成见证（外交部特别安排为真，转交托运与另行许可为假）。
+它同时否定两个替代读法，用于与其他见证区分五个候选，不是个案事实认定。 -/
+@[legal_auxiliary "第34条同案分歧对照的压缩合成事实夹具，不是个案事实认定"]
+private def art34WitnessMfaOnly : Art34Case :=
+  { art34Witness with
+    consignmentOrTransfer := .negated
+    separateExitPermit := .negated }
+
+/-- 第34条同案比较的压缩合成见证（转交托运为真，特别安排与另行许可为假）。
+它同时否定两个替代读法，用于与其他见证区分五个候选，不是个案事实认定。 -/
+@[legal_auxiliary "第34条同案分歧对照的压缩合成事实夹具，不是个案事实认定"]
+private def art34WitnessConsignmentOnly : Art34Case :=
+  { art34Witness with
+    mfaSpecialArrangement := .negated
+    separateExitPermit := .negated }
+
 /-- 第34条同一合成场景下，五候选读法两两与严格字面读法分歧；严格字面读法不通过。防误报；不作为缺陷入库；待法学复核。 -/
 theorem art34_candidates_disagree :
     art34Feasible art34Witness ∧
@@ -628,15 +641,72 @@ theorem art34_candidates_disagree :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp [art34Feasible, art34Witness]
   · refine ⟨art34Witness, by simp [art34Feasible, art34Witness], Or.inr ⟨?_, hLiteralNeg⟩⟩
-    simp [art34DailyCarryCandidate, art34Witness]
+    simp [art34DailyCarryCandidate, art34Rule, assessArt34, art34Witness, FactStatus.all, FactStatus.and]
   · refine ⟨art34Witness, by simp [art34Feasible, art34Witness], Or.inr ⟨?_, hLiteralNeg⟩⟩
-    simp [art34MfaArrangementCandidate, art34Witness]
+    simp [art34MfaArrangementCandidate, art34Rule, assessArt34, art34Witness, FactStatus.all, FactStatus.and]
   · refine ⟨art34Witness, by simp [art34Feasible, art34Witness], Or.inr ⟨?_, hLiteralNeg⟩⟩
-    simp [art34ConsignmentCandidate, art34Witness]
+    simp [art34ConsignmentCandidate, art34Rule, assessArt34, art34Witness, FactStatus.all, FactStatus.and]
   · refine ⟨art34Witness, by simp [art34Feasible, art34Witness], Or.inr ⟨?_, hLiteralNeg⟩⟩
-    simp [art34ExitPermitCandidate, art34Witness]
+    simp [art34ExitPermitCandidate, art34Rule, assessArt34, art34Witness, FactStatus.all, FactStatus.and]
   · simp [art34Rule, assessArt34, art34Witness, FactStatus.not, FactStatus.or, FactStatus.and]
   · simp [art34Rule, assessArt34, art34Witness, FactStatus.not, FactStatus.or, FactStatus.and]
+
+/-- 第34条四个替代读法之间的六对分歧。两个混合见证连同原 `art34Witness`
+使五个候选在三个事实上的布尔签名分别为：严格字面 `000`、日常携带 `111`、
+特别安排 `110`、转交托运 `101`、另行许可 `100`；签名互异，故少于三个
+布尔见证不足以区分五候选（`2² < 5`）。三事实仍全部属于同一限定域。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem art34_alternative_candidates_disagree :
+    art34Feasible art34WitnessMfaOnly ∧
+    art34Feasible art34WitnessConsignmentOnly ∧
+    DisagreeOn art34Feasible art34DailyCarryCandidate.holds
+      art34MfaArrangementCandidate.holds ∧
+    DisagreeOn art34Feasible art34DailyCarryCandidate.holds
+      art34ConsignmentCandidate.holds ∧
+    DisagreeOn art34Feasible art34DailyCarryCandidate.holds
+      art34ExitPermitCandidate.holds ∧
+    DisagreeOn art34Feasible art34MfaArrangementCandidate.holds
+      art34ConsignmentCandidate.holds ∧
+    DisagreeOn art34Feasible art34MfaArrangementCandidate.holds
+      art34ExitPermitCandidate.holds ∧
+    DisagreeOn art34Feasible art34ConsignmentCandidate.holds
+      art34ExitPermitCandidate.holds ∧
+    ¬ art34LiteralCandidate.holds art34WitnessMfaOnly ∧
+    ¬ art34LiteralCandidate.holds art34WitnessConsignmentOnly := by
+  have hMfa : art34Feasible art34WitnessMfaOnly := by
+    simp [art34Feasible, art34WitnessMfaOnly, art34Witness]
+  have hConsignment : art34Feasible art34WitnessConsignmentOnly := by
+    simp [art34Feasible, art34WitnessConsignmentOnly, art34Witness]
+  have hDailyMfa : art34DailyCarryCandidate.holds art34WitnessMfaOnly := by
+    simp [art34DailyCarryCandidate, art34Rule, assessArt34, art34WitnessMfaOnly, art34Witness, FactStatus.all, FactStatus.and]
+  have hMfaMfa : art34MfaArrangementCandidate.holds art34WitnessMfaOnly := by
+    simp [art34MfaArrangementCandidate, art34Rule, assessArt34, art34WitnessMfaOnly, art34Witness, FactStatus.all, FactStatus.and]
+  have hConsignmentMfa : ¬ art34ConsignmentCandidate.holds art34WitnessMfaOnly := by
+    simp [art34ConsignmentCandidate, art34Rule, assessArt34, art34WitnessMfaOnly, art34Witness, FactStatus.all, FactStatus.and]
+  have hExitMfa : ¬ art34ExitPermitCandidate.holds art34WitnessMfaOnly := by
+    simp [art34ExitPermitCandidate, art34Rule, assessArt34, art34WitnessMfaOnly, art34Witness, FactStatus.all, FactStatus.and]
+  have hDailyConsignment : art34DailyCarryCandidate.holds art34WitnessConsignmentOnly := by
+    simp [art34DailyCarryCandidate, art34Rule, assessArt34, art34WitnessConsignmentOnly, art34Witness, FactStatus.all, FactStatus.and]
+  have hMfaConsignment : ¬ art34MfaArrangementCandidate.holds art34WitnessConsignmentOnly := by
+    simp [art34MfaArrangementCandidate, art34Rule, assessArt34, art34WitnessConsignmentOnly, art34Witness, FactStatus.all, FactStatus.and]
+  have hConsignmentConsignment :
+      art34ConsignmentCandidate.holds art34WitnessConsignmentOnly := by
+    simp [art34ConsignmentCandidate, art34Rule, assessArt34, art34WitnessConsignmentOnly, art34Witness, FactStatus.all, FactStatus.and]
+  have hExitConsignment : ¬ art34ExitPermitCandidate.holds art34WitnessConsignmentOnly := by
+    simp [art34ExitPermitCandidate, art34Rule, assessArt34, art34WitnessConsignmentOnly, art34Witness, FactStatus.all, FactStatus.and]
+  refine ⟨hMfa, hConsignment, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact ⟨art34WitnessConsignmentOnly, hConsignment,
+      Or.inl ⟨hDailyConsignment, hMfaConsignment⟩⟩
+  · exact ⟨art34WitnessMfaOnly, hMfa, Or.inl ⟨hDailyMfa, hConsignmentMfa⟩⟩
+  · exact ⟨art34WitnessMfaOnly, hMfa, Or.inl ⟨hDailyMfa, hExitMfa⟩⟩
+  · exact ⟨art34WitnessMfaOnly, hMfa, Or.inl ⟨hMfaMfa, hConsignmentMfa⟩⟩
+  · exact ⟨art34WitnessMfaOnly, hMfa, Or.inl ⟨hMfaMfa, hExitMfa⟩⟩
+  · exact ⟨art34WitnessConsignmentOnly, hConsignment,
+      Or.inl ⟨hConsignmentConsignment, hExitConsignment⟩⟩
+  · simp [art34LiteralCandidate, art34Rule, assessArt34, art34WitnessMfaOnly, art34Witness,
+      FactStatus.not, FactStatus.or, FactStatus.and]
+  · simp [art34LiteralCandidate, art34Rule, assessArt34, art34WitnessConsignmentOnly,
+      art34Witness, FactStatus.not, FactStatus.or, FactStatus.and]
 
 /-- 第34条五候选解释全部未核验且均不进入现行规则集。防误报；不作为缺陷入库；待法学复核。 -/
 theorem art34_candidates_unverified :
@@ -927,5 +997,463 @@ example :
     (foreignVehicleRule.expected f).sealingRequired = .undetermined ∧
     (foreignVehicleRule.expected { f with inbound := .established }).declarationRequired = .established := by
   simp [foreignVehicleRule, assessForeignVehicle, FactStatus.all, FactStatus.and, FactStatus.or]
+
+
+/-! ## NormVerify 逐条结构化对照投影 -/
+
+/-- 本模块已建模条款的逐条结构化规范分句索引（供 NormVerify 机器对照核验）。 -/
+@[legal_model, legal_non_action] inductive EntryExitNormClause where
+  | art28_u0
+  | art28_r0
+  | art28_r1
+  | art28_r2
+  | art28_r3
+  | art29_u0
+  | art29_r0
+  | art30_r0
+  | art30_r1
+  | art30_r2
+  | art30_r3
+  | art30_r4
+  | art30_r5
+  | art31_r0
+  | art31_r1
+  | art31_r2
+  | art32_r0
+  | art33_u0
+  | art33_r0
+  | art34_r0
+  | art34_r1
+  | art34_r2
+  | art35_r0
+  | art36_r0
+  | art37_r0
+  | art37_r1
+  | art38_r0
+  deriving DecidableEq
+
+@[legal_model] def eeArt28U0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 28 "1"
+    "国家对枪支实行查验制度。").literalModel
+    "第28条第1款（项）原文规范内容：国家对枪支实行查验制度。"
+    "补齐第28条第1款（项）未被上游抽取引文覆盖的原文文字映射；如实保留上游抽取边界。"
+    [.art28_u0]
+
+@[legal_model] def eeArt28U0Mapping : LegalModel.EnumerationMapping eeArt28U0Model :=
+  eeArt28U0Model.mapSingleExplicit "国家对枪支实行查验制度" [.art28_u0]
+
+@[legal_model] def eeArt28R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 28 "1"
+    "持有枪支的单位和个人，应当在公安机关指定的时间、地点接受查验。").literalModel
+    "第28条第1款规定：持有枪支的单位和个人——在公安机关指定的时间、地点接受查验。"
+    "仅核对第28条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art28_r0]
+
+@[legal_model] def eeArt28R0Mapping : LegalModel.EnumerationMapping eeArt28R0Model :=
+  eeArt28R0Model.mapSingleExplicit "持有枪支的单位和个人，应当在公安机关指定的时间、地点接受查验" [.art28_r0]
+
+@[norm_projection] def eeArt28R0Projection : LegalModel.EnumerationProjection eeArt28R0Model :=
+  eeArt28R0Mapping.statement .duty "持有枪支的单位和个人"
+    (decode := eeArt28R0Mapping.decodeExact "在公安机关指定的时间、地点接受查验"
+      "持有枪支的单位和个人，应当在公安机关指定的时间、地点接受查验")
+    (proceduralTiming := some "公安机关指定的时间")
+
+@[legal_model] def eeArt28R1Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 28 "1"
+    "公安机关在查验时，必须严格审查持枪单位和个人是否符合本法规定的条件，检查枪支状况及使用情况").literalModel
+    "第28条第1款规定：公安机关——严格审查持枪单位和个人是否符合本法规定的条件，检查枪支状况及使用情况。"
+    "仅核对第28条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art28_r1]
+
+@[legal_model] def eeArt28R1Mapping : LegalModel.EnumerationMapping eeArt28R1Model :=
+  eeArt28R1Model.mapSingleExplicit "公安机关在查验时，必须严格审查持枪单位和个人是否符合本法规定的条件，检查枪支状况及使用情况" [.art28_r1]
+
+@[norm_projection] def eeArt28R1Projection : LegalModel.EnumerationProjection eeArt28R1Model :=
+  eeArt28R1Mapping.statement .duty "公安机关"
+    (decode := eeArt28R1Mapping.decodeExact "严格审查持枪单位和个人是否符合本法规定的条件，检查枪支状况及使用情况"
+      "公安机关在查验时，必须严格审查持枪单位和个人是否符合本法规定的条件，检查枪支状况及使用情况")
+    (prerequisites := ["查验时"])
+
+@[legal_model] def eeArt28R2Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 28 "1"
+    "对违法使用枪支、不符合持枪条件或者枪支应当报废的，必须收缴枪支和持枪证件").literalModel
+    "第28条第1款规定：公安机关——收缴枪支和持枪证件。"
+    "仅核对第28条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art28_r2]
+
+@[legal_model] def eeArt28R2Mapping : LegalModel.EnumerationMapping eeArt28R2Model :=
+  eeArt28R2Model.mapSingleExplicit "对违法使用枪支、不符合持枪条件或者枪支应当报废的，必须收缴枪支和持枪证件" [.art28_r2]
+
+@[norm_projection] def eeArt28R2Projection : LegalModel.EnumerationProjection eeArt28R2Model :=
+  eeArt28R2Mapping.statement .authority "公安机关"
+    (decode := eeArt28R2Mapping.decodeExact "收缴枪支和持枪证件"
+      "对违法使用枪支、不符合持枪条件或者枪支应当报废的，必须收缴枪支和持枪证件")
+    (prerequisites := ["违法使用枪支、不符合持枪条件或者枪支应当报废"])
+
+@[legal_model] def eeArt28R3Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 28 "1"
+    "拒不接受查验的，枪支和持枪证件由公安机关收缴").literalModel
+    "第28条第1款规定：公安机关——收缴拒不接受查验者的枪支和持枪证件。"
+    "仅核对第28条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art28_r3]
+
+@[legal_model] def eeArt28R3Mapping : LegalModel.EnumerationMapping eeArt28R3Model :=
+  eeArt28R3Model.mapSingleExplicit "拒不接受查验的，枪支和持枪证件由公安机关收缴" [.art28_r3]
+
+@[norm_projection] def eeArt28R3Projection : LegalModel.EnumerationProjection eeArt28R3Model :=
+  eeArt28R3Mapping.statement .authority "公安机关"
+    (decode := eeArt28R3Mapping.decodeExact "收缴拒不接受查验者的枪支和持枪证件"
+      "拒不接受查验的，枪支和持枪证件由公安机关收缴")
+    (prerequisites := ["拒不接受查验"])
+
+@[legal_model] def eeArt29U0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 29 "1"
+    "为了维护社会治安秩序的特殊需要，").literalModel
+    "第29条第1款（项）原文规范内容：为了维护社会治安秩序的特殊需要。"
+    "补齐第29条第1款（项）未被上游抽取引文覆盖的原文文字映射；如实保留上游抽取边界。"
+    [.art29_u0]
+
+@[legal_model] def eeArt29U0Mapping : LegalModel.EnumerationMapping eeArt29U0Model :=
+  eeArt29U0Model.mapSingleExplicit "为了维护社会治安秩序的特殊需要" [.art29_u0]
+
+@[legal_model] def eeArt29R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 29 "1"
+    "经国务院公安部门批准，县级以上地方各级人民政府公安机关可以对局部地区合法配备、配置的枪支采取集中保管等特别管制措施").literalModel
+    "第29条第1款规定：县级以上地方各级人民政府公安机关——对局部地区合法配备、配置的枪支采取集中保管等特别管制措施。"
+    "仅核对第29条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art29_r0]
+
+@[legal_model] def eeArt29R0Mapping : LegalModel.EnumerationMapping eeArt29R0Model :=
+  eeArt29R0Model.mapSingleExplicit "经国务院公安部门批准，县级以上地方各级人民政府公安机关可以对局部地区合法配备、配置的枪支采取集中保管等特别管制措施" [.art29_r0]
+
+@[norm_projection] def eeArt29R0Projection : LegalModel.EnumerationProjection eeArt29R0Model :=
+  eeArt29R0Mapping.statement .authority "县级以上地方各级人民政府公安机关"
+    (decode := eeArt29R0Mapping.decodeExact "对局部地区合法配备、配置的枪支采取集中保管等特别管制措施"
+      "经国务院公安部门批准，县级以上地方各级人民政府公安机关可以对局部地区合法配备、配置的枪支采取集中保管等特别管制措施")
+    (prerequisites := ["为了维护社会治安秩序的特殊需要", "经国务院公安部门批准"])
+    (territorialScope := some "局部地区")
+
+@[legal_model] def eeArt30R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 30 "1"
+    "任何单位或者个人未经许可，不得运输枪支").literalModel
+    "第30条第1款规定：任何单位或者个人——未经许可运输枪支。"
+    "仅核对第30条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art30_r0]
+
+@[legal_model] def eeArt30R0Mapping : LegalModel.EnumerationMapping eeArt30R0Model :=
+  eeArt30R0Model.mapSingleExplicit "任何单位或者个人未经许可，不得运输枪支" [.art30_r0]
+
+@[norm_projection] def eeArt30R0Projection : LegalModel.EnumerationProjection eeArt30R0Model :=
+  eeArt30R0Mapping.statement .prohibition "任何单位或者个人"
+    (decode := eeArt30R0Mapping.decodeExact "未经许可运输枪支"
+      "任何单位或者个人未经许可，不得运输枪支")
+    (prerequisites := ["未经许可"])
+
+@[legal_model] def eeArt30R1Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 30 "1"
+    "需要运输枪支的，必须向公安机关如实申报运输枪支的品种、数量和运输的路线、方式，领取枪支运输许可证件").literalModel
+    "第30条第1款规定：需要运输枪支的单位或者个人——向公安机关如实申报运输枪支的品种、数量和运输的路线、方式，领取枪支运输许可证件。"
+    "仅核对第30条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art30_r1]
+
+@[legal_model] def eeArt30R1Mapping : LegalModel.EnumerationMapping eeArt30R1Model :=
+  eeArt30R1Model.mapSingleExplicit "需要运输枪支的，必须向公安机关如实申报运输枪支的品种、数量和运输的路线、方式，领取枪支运输许可证件" [.art30_r1]
+
+@[norm_projection] def eeArt30R1Projection : LegalModel.EnumerationProjection eeArt30R1Model :=
+  eeArt30R1Mapping.statement .duty "需要运输枪支的单位或者个人"
+    (decode := eeArt30R1Mapping.decodeExact "向公安机关如实申报运输枪支的品种、数量和运输的路线、方式，领取枪支运输许可证件"
+      "需要运输枪支的，必须向公安机关如实申报运输枪支的品种、数量和运输的路线、方式，领取枪支运输许可证件")
+    (prerequisites := ["需要运输枪支"])
+
+@[legal_model] def eeArt30R2Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 30 "1"
+    "在本省、自治区、直辖市内运输的，向运往地设区的市级人民政府公安机关申请领取枪支运输许可证件；跨省、自治区、直辖市运输的，向运往地省级人民政府公安机关申请领取枪支运输许可证件").literalModel
+    "第30条第1款规定：需要运输枪支的单位或者个人——在本省、自治区、直辖市内运输的，向运往地设区的市级人民政府公安机关申请领取枪支运输许可证件；跨省、自治区、直辖市运输的，向运往地省级人民政府公安机关申请领取枪支运输许可证件。"
+    "仅核对第30条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art30_r2]
+
+@[legal_model] def eeArt30R2Mapping : LegalModel.EnumerationMapping eeArt30R2Model :=
+  eeArt30R2Model.mapSingleExplicit "在本省、自治区、直辖市内运输的，向运往地设区的市级人民政府公安机关申请领取枪支运输许可证件；跨省、自治区、直辖市运输的，向运往地省级人民政府公安机关申请领取枪支运输许可证件"
+  [.art30_r2]
+
+@[norm_projection] def eeArt30R2Projection : LegalModel.EnumerationProjection eeArt30R2Model :=
+  eeArt30R2Mapping.statement .procedure "需要运输枪支的单位或者个人"
+    (decode := eeArt30R2Mapping.decodeExact "在本省、自治区、直辖市内运输的，向运往地设区的市级人民政府公安机关申请领取枪支运输许可证件；跨省、自治区、直辖市运输的，向运往地省级人民政府公安机关申请领取枪支运输许可证件"
+      "在本省、自治区、直辖市内运输的，向运往地设区的市级人民政府公安机关申请领取枪支运输许可证件；跨省、自治区、直辖市运输的，向运往地省级人民政府公安机关申请领取枪支运输许可证件")
+    (prerequisites := ["运输枪支"])
+    (territorialScope := some "本省、自治区、直辖市内或跨省、自治区、直辖市")
+
+@[legal_model] def eeArt30R3Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 30 "2"
+    "没有枪支运输许可证件的，任何单位和个人都不得承运").literalModel
+    "第30条第2款规定：任何单位和个人——承运没有枪支运输许可证件的枪支。"
+    "仅核对第30条第2款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art30_r3]
+
+@[legal_model] def eeArt30R3Mapping : LegalModel.EnumerationMapping eeArt30R3Model :=
+  eeArt30R3Model.mapSingleExplicit "没有枪支运输许可证件的，任何单位和个人都不得承运" [.art30_r3]
+
+@[norm_projection] def eeArt30R3Projection : LegalModel.EnumerationProjection eeArt30R3Model :=
+  eeArt30R3Mapping.statement .prohibition "任何单位和个人"
+    (decode := eeArt30R3Mapping.decodeExact "承运没有枪支运输许可证件的枪支"
+      "没有枪支运输许可证件的，任何单位和个人都不得承运")
+    (prerequisites := ["没有枪支运输许可证件"])
+
+@[legal_model] def eeArt30R4Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 30 "2"
+    "并应当立即报告所在地公安机关").literalModel
+    "第30条第2款规定：任何单位和个人——立即报告所在地公安机关。"
+    "仅核对第30条第2款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art30_r4]
+
+@[legal_model] def eeArt30R4Mapping : LegalModel.EnumerationMapping eeArt30R4Model :=
+  eeArt30R4Model.mapSingleExplicit "并应当立即报告所在地公安机关" [.art30_r4]
+
+@[norm_projection] def eeArt30R4Projection : LegalModel.EnumerationProjection eeArt30R4Model :=
+  eeArt30R4Mapping.statement .duty "任何单位和个人"
+    (decode := eeArt30R4Mapping.decodeExact "立即报告所在地公安机关"
+      "并应当立即报告所在地公安机关")
+    (prerequisites := ["发现没有枪支运输许可证件而承运枪支的情形"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def eeArt30R5Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 30 "3"
+    "公安机关对没有枪支运输许可证件或者没有按照枪支运输许可证件的规定运输枪支的，应当扣留运输的枪支").literalModel
+    "第30条第3款规定：公安机关——扣留运输的枪支。"
+    "仅核对第30条第3款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art30_r5]
+
+@[legal_model] def eeArt30R5Mapping : LegalModel.EnumerationMapping eeArt30R5Model :=
+  eeArt30R5Model.mapSingleExplicit "公安机关对没有枪支运输许可证件或者没有按照枪支运输许可证件的规定运输枪支的，应当扣留运输的枪支" [.art30_r5]
+
+@[norm_projection] def eeArt30R5Projection : LegalModel.EnumerationProjection eeArt30R5Model :=
+  eeArt30R5Mapping.statement .authority "公安机关"
+    (decode := eeArt30R5Mapping.decodeExact "扣留运输的枪支"
+      "公安机关对没有枪支运输许可证件或者没有按照枪支运输许可证件的规定运输枪支的，应当扣留运输的枪支")
+    (prerequisites := ["没有枪支运输许可证件或者没有按照枪支运输许可证件的规定运输枪支"])
+
+@[legal_model] def eeArt31R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 31 "1"
+    "运输枪支必须依照规定使用安全可靠的封闭式运输设备，由专人押运").literalModel
+    "第31条第1款规定：运输枪支的单位或者个人——依照规定使用安全可靠的封闭式运输设备，由专人押运。"
+    "仅核对第31条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art31_r0]
+
+@[legal_model] def eeArt31R0Mapping : LegalModel.EnumerationMapping eeArt31R0Model :=
+  eeArt31R0Model.mapSingleExplicit "运输枪支必须依照规定使用安全可靠的封闭式运输设备，由专人押运" [.art31_r0]
+
+@[norm_projection] def eeArt31R0Projection : LegalModel.EnumerationProjection eeArt31R0Model :=
+  eeArt31R0Mapping.statement .duty "运输枪支的单位或者个人"
+    (decode := eeArt31R0Mapping.decodeExact "依照规定使用安全可靠的封闭式运输设备，由专人押运"
+      "运输枪支必须依照规定使用安全可靠的封闭式运输设备，由专人押运")
+    (prerequisites := ["运输枪支"])
+
+@[legal_model] def eeArt31R1Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 31 "1"
+    "途中停留住宿的，必须报告当地公安机关").literalModel
+    "第31条第1款规定：运输枪支的单位或者个人——途中停留住宿的，必须报告当地公安机关。"
+    "仅核对第31条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art31_r1]
+
+@[legal_model] def eeArt31R1Mapping : LegalModel.EnumerationMapping eeArt31R1Model :=
+  eeArt31R1Model.mapSingleExplicit "途中停留住宿的，必须报告当地公安机关" [.art31_r1]
+
+@[norm_projection] def eeArt31R1Projection : LegalModel.EnumerationProjection eeArt31R1Model :=
+  eeArt31R1Mapping.statement .duty "运输枪支的单位或者个人"
+    (decode := eeArt31R1Mapping.decodeExact "途中停留住宿的，必须报告当地公安机关"
+      "途中停留住宿的，必须报告当地公安机关")
+    (prerequisites := ["途中停留住宿"])
+
+@[legal_model] def eeArt31R2Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 31 "2"
+    "运输枪支、弹药必须依照规定分开运输").literalModel
+    "第31条第2款规定：运输枪支、弹药的单位或者个人——依照规定分开运输枪支、弹药。"
+    "仅核对第31条第2款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art31_r2]
+
+@[legal_model] def eeArt31R2Mapping : LegalModel.EnumerationMapping eeArt31R2Model :=
+  eeArt31R2Model.mapSingleExplicit "运输枪支、弹药必须依照规定分开运输" [.art31_r2]
+
+@[norm_projection] def eeArt31R2Projection : LegalModel.EnumerationProjection eeArt31R2Model :=
+  eeArt31R2Mapping.statement .duty "运输枪支、弹药的单位或者个人"
+    (decode := eeArt31R2Mapping.decodeExact "依照规定分开运输枪支、弹药"
+      "运输枪支、弹药必须依照规定分开运输")
+    (prerequisites := ["运输枪支、弹药"])
+
+@[legal_model] def eeArt32R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 32 "1"
+    "严禁邮寄枪支，或者在邮寄的物品中夹带枪支").literalModel
+    "第32条第1款规定：任何单位或者个人——邮寄枪支，或者在邮寄的物品中夹带枪支。"
+    "仅核对第32条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art32_r0]
+
+@[legal_model] def eeArt32R0Mapping : LegalModel.EnumerationMapping eeArt32R0Model :=
+  eeArt32R0Model.mapSingleExplicit "严禁邮寄枪支，或者在邮寄的物品中夹带枪支" [.art32_r0]
+
+@[norm_projection] def eeArt32R0Projection : LegalModel.EnumerationProjection eeArt32R0Model :=
+  eeArt32R0Mapping.statement .prohibition "任何单位或者个人"
+    (decode := eeArt32R0Mapping.decodeExact "邮寄枪支，或者在邮寄的物品中夹带枪支"
+      "严禁邮寄枪支，或者在邮寄的物品中夹带枪支")
+
+@[legal_model] def eeArt33U0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 33 "1"
+    "国家严格管理枪支的入境和出境。").literalModel
+    "第33条第1款（项）原文规范内容：国家严格管理枪支的入境和出境。"
+    "补齐第33条第1款（项）未被上游抽取引文覆盖的原文文字映射；如实保留上游抽取边界。"
+    [.art33_u0]
+
+@[legal_model] def eeArt33U0Mapping : LegalModel.EnumerationMapping eeArt33U0Model :=
+  eeArt33U0Model.mapSingleExplicit "国家严格管理枪支的入境和出境" [.art33_u0]
+
+@[legal_model] def eeArt33R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 33 "1"
+    "任何单位或者个人未经许可，不得私自携带枪支入境、出境").literalModel
+    "第33条第1款规定：任何单位或者个人——未经许可私自携带枪支入境、出境。"
+    "仅核对第33条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art33_r0]
+
+@[legal_model] def eeArt33R0Mapping : LegalModel.EnumerationMapping eeArt33R0Model :=
+  eeArt33R0Model.mapSingleExplicit "任何单位或者个人未经许可，不得私自携带枪支入境、出境" [.art33_r0]
+
+@[norm_projection] def eeArt33R0Projection : LegalModel.EnumerationProjection eeArt33R0Model :=
+  eeArt33R0Mapping.statement .prohibition "任何单位或者个人"
+    (decode := eeArt33R0Mapping.decodeExact "未经许可私自携带枪支入境、出境"
+      "任何单位或者个人未经许可，不得私自携带枪支入境、出境")
+    (prerequisites := ["未经许可"])
+
+@[legal_model] def eeArt34R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 34 "1"
+    "外国驻华外交代表机构、领事机构的人员携带枪支入境，必须事先报经中华人民共和国外交部批准").literalModel
+    "第34条第1款规定：外国驻华外交代表机构、领事机构的人员——携带枪支入境，必须事先报经中华人民共和国外交部批准。"
+    "仅核对第34条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art34_r0]
+
+@[legal_model] def eeArt34R0Mapping : LegalModel.EnumerationMapping eeArt34R0Model :=
+  eeArt34R0Model.mapSingleExplicit "外国驻华外交代表机构、领事机构的人员携带枪支入境，必须事先报经中华人民共和国外交部批准" [.art34_r0]
+
+@[norm_projection] def eeArt34R0Projection : LegalModel.EnumerationProjection eeArt34R0Model :=
+  eeArt34R0Mapping.statement .duty "外国驻华外交代表机构、领事机构的人员"
+    (decode := eeArt34R0Mapping.decodeExact "携带枪支入境，必须事先报经中华人民共和国外交部批准"
+      "外国驻华外交代表机构、领事机构的人员携带枪支入境，必须事先报经中华人民共和国外交部批准")
+    (prerequisites := ["携带枪支入境"])
+    (proceduralTiming := some "事先")
+
+@[legal_model] def eeArt34R1Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 34 "1"
+    "携带枪支出境，应当事先照会中华人民共和国外交部，办理有关手续").literalModel
+    "第34条第1款规定：外国驻华外交代表机构、领事机构的人员——携带枪支出境，应当事先照会中华人民共和国外交部，办理有关手续。"
+    "仅核对第34条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art34_r1]
+
+@[legal_model] def eeArt34R1Mapping : LegalModel.EnumerationMapping eeArt34R1Model :=
+  eeArt34R1Model.mapSingleExplicit "携带枪支出境，应当事先照会中华人民共和国外交部，办理有关手续" [.art34_r1]
+
+@[norm_projection] def eeArt34R1Projection : LegalModel.EnumerationProjection eeArt34R1Model :=
+  eeArt34R1Mapping.statement .duty "外国驻华外交代表机构、领事机构的人员"
+    (decode := eeArt34R1Mapping.decodeExact "携带枪支出境，应当事先照会中华人民共和国外交部，办理有关手续"
+      "携带枪支出境，应当事先照会中华人民共和国外交部，办理有关手续")
+    (prerequisites := ["携带枪支出境"])
+    (proceduralTiming := some "事先")
+
+@[legal_model] def eeArt34R2Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 34 "2"
+    "依照前款规定携带入境的枪支，不得携带出所在的驻华机构").literalModel
+    "第34条第2款规定：外国驻华外交代表机构、领事机构的人员——将依照前款规定携带入境的枪支携带出所在的驻华机构。"
+    "仅核对第34条第2款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art34_r2]
+
+@[legal_model] def eeArt34R2Mapping : LegalModel.EnumerationMapping eeArt34R2Model :=
+  eeArt34R2Model.mapSingleExplicit "依照前款规定携带入境的枪支，不得携带出所在的驻华机构" [.art34_r2]
+
+@[norm_projection] def eeArt34R2Projection : LegalModel.EnumerationProjection eeArt34R2Model :=
+  eeArt34R2Mapping.statement .prohibition "外国驻华外交代表机构、领事机构的人员"
+    (decode := eeArt34R2Mapping.decodeExact "将依照前款规定携带入境的枪支携带出所在的驻华机构"
+      "依照前款规定携带入境的枪支，不得携带出所在的驻华机构")
+
+@[legal_model] def eeArt35R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 35 "1"
+    "外国体育代表团入境参加射击竞技体育活动，或者中国体育代表团出境参加射击竞技体育活动，需要携带射击运动枪支入境、出境的，必须经国务院体育行政主管部门批准").literalModel
+    "第35条第1款规定：外国体育代表团或者中国体育代表团——需要携带射击运动枪支入境、出境的，必须经国务院体育行政主管部门批准。"
+    "仅核对第35条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art35_r0]
+
+@[legal_model] def eeArt35R0Mapping : LegalModel.EnumerationMapping eeArt35R0Model :=
+  eeArt35R0Model.mapSingleExplicit "外国体育代表团入境参加射击竞技体育活动，或者中国体育代表团出境参加射击竞技体育活动，需要携带射击运动枪支入境、出境的，必须经国务院体育行政主管部门批准"
+  [.art35_r0]
+
+@[norm_projection] def eeArt35R0Projection : LegalModel.EnumerationProjection eeArt35R0Model :=
+  eeArt35R0Mapping.statement .duty "外国体育代表团或者中国体育代表团"
+    (decode := eeArt35R0Mapping.decodeExact "需要携带射击运动枪支入境、出境的，必须经国务院体育行政主管部门批准"
+      "外国体育代表团入境参加射击竞技体育活动，或者中国体育代表团出境参加射击竞技体育活动，需要携带射击运动枪支入境、出境的，必须经国务院体育行政主管部门批准")
+    (prerequisites := ["入境参加射击竞技体育活动或者出境参加射击竞技体育活动", "需要携带射击运动枪支入境、出境"])
+
+@[legal_model] def eeArt36R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 36 "1"
+    "本法第三十四条、第三十五条规定以外的其他人员携带枪支入境、出境，应当事先经国务院公安部门批准").literalModel
+    "第36条第1款规定：本法第三十四条、第三十五条规定以外的其他人员——携带枪支入境、出境，应当事先经国务院公安部门批准。"
+    "仅核对第36条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art36_r0]
+
+@[legal_model] def eeArt36R0Mapping : LegalModel.EnumerationMapping eeArt36R0Model :=
+  eeArt36R0Model.mapSingleExplicit "本法第三十四条、第三十五条规定以外的其他人员携带枪支入境、出境，应当事先经国务院公安部门批准" [.art36_r0]
+
+@[norm_projection] def eeArt36R0Projection : LegalModel.EnumerationProjection eeArt36R0Model :=
+  eeArt36R0Mapping.statement .duty "本法第三十四条、第三十五条规定以外的其他人员"
+    (decode := eeArt36R0Mapping.decodeExact "携带枪支入境、出境，应当事先经国务院公安部门批准"
+      "本法第三十四条、第三十五条规定以外的其他人员携带枪支入境、出境，应当事先经国务院公安部门批准")
+    (prerequisites := ["携带枪支入境、出境"])
+    (proceduralTiming := some "事先")
+
+@[legal_model] def eeArt37R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 37 "1"
+    "经批准携带枪支入境的，入境时，应当凭批准文件在入境地边防检查站办理枪支登记，申请领取枪支携运许可证件，向海关申报，海关凭枪支携运许可证件放行；到达目的地后，凭枪支携运许可证件向设区的市级人民政府公安机关申请换发持枪证件。").literalModel
+    "第37条第1款规定：经批准携带枪支入境的人员——凭批准文件在入境地边防检查站办理枪支登记，申请领取枪支携运许可证件，向海关申报，海关凭枪支携运许可证件放行；到达目的地后，凭枪支携运许可证件向设区的市级人民政府公安机关申请换发持枪证件。"
+    "仅核对第37条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art37_r0]
+
+@[legal_model] def eeArt37R0Mapping : LegalModel.EnumerationMapping eeArt37R0Model :=
+  eeArt37R0Model.mapSingleExplicit "经批准携带枪支入境的，入境时，应当凭批准文件在入境地边防检查站办理枪支登记，申请领取枪支携运许可证件，向海关申报，海关凭枪支携运许可证件放行；到达目的地后，凭枪支携运许可证件向设区的市级人民政府公安机关申请换发持枪证件"
+  [.art37_r0]
+
+@[norm_projection] def eeArt37R0Projection : LegalModel.EnumerationProjection eeArt37R0Model :=
+  eeArt37R0Mapping.statement .procedure "经批准携带枪支入境的人员"
+    (decode := eeArt37R0Mapping.decodeExact "凭批准文件在入境地边防检查站办理枪支登记，申请领取枪支携运许可证件，向海关申报，海关凭枪支携运许可证件放行；到达目的地后，凭枪支携运许可证件向设区的市级人民政府公安机关申请换发持枪证件"
+      "经批准携带枪支入境的，入境时，应当凭批准文件在入境地边防检查站办理枪支登记，申请领取枪支携运许可证件，向海关申报，海关凭枪支携运许可证件放行；到达目的地后，凭枪支携运许可证件向设区的市级人民政府公安机关申请换发持枪证件")
+    (prerequisites := ["经批准携带枪支入境"])
+    (proceduralTiming := some "入境时及到达目的地后")
+
+@[legal_model] def eeArt37R1Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 37 "2"
+    "经批准携带枪支出境的，出境时，应当凭批准文件向出境地海关申报，边防检查站凭批准文件放行。").literalModel
+    "第37条第2款规定：经批准携带枪支出境的人员——凭批准文件向出境地海关申报，边防检查站凭批准文件放行。"
+    "仅核对第37条第2款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art37_r1]
+
+@[legal_model] def eeArt37R1Mapping : LegalModel.EnumerationMapping eeArt37R1Model :=
+  eeArt37R1Model.mapSingleExplicit "经批准携带枪支出境的，出境时，应当凭批准文件向出境地海关申报，边防检查站凭批准文件放行" [.art37_r1]
+
+@[norm_projection] def eeArt37R1Projection : LegalModel.EnumerationProjection eeArt37R1Model :=
+  eeArt37R1Mapping.statement .procedure "经批准携带枪支出境的人员"
+    (decode := eeArt37R1Mapping.decodeExact "凭批准文件向出境地海关申报，边防检查站凭批准文件放行"
+      "经批准携带枪支出境的，出境时，应当凭批准文件向出境地海关申报，边防检查站凭批准文件放行")
+    (prerequisites := ["经批准携带枪支出境"])
+    (proceduralTiming := some "出境时")
+
+@[legal_model] def eeArt38R0Model : LegalModel (List EntryExitNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_030", "2015-04-24"⟩ 38 "1"
+    "外国交通运输工具携带枪支入境或者过境的，交通运输工具负责人必须向边防检查站申报，由边防检查站加封，交通运输工具出境时予以启封。").literalModel
+    "第38条第1款规定：外国交通运输工具负责人——向边防检查站申报，由边防检查站加封，交通运输工具出境时予以启封。"
+    "仅核对第38条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art38_r0]
+
+@[legal_model] def eeArt38R0Mapping : LegalModel.EnumerationMapping eeArt38R0Model :=
+  eeArt38R0Model.mapSingleExplicit "外国交通运输工具携带枪支入境或者过境的，交通运输工具负责人必须向边防检查站申报，由边防检查站加封，交通运输工具出境时予以启封" [.art38_r0]
+
+@[norm_projection] def eeArt38R0Projection : LegalModel.EnumerationProjection eeArt38R0Model :=
+  eeArt38R0Mapping.statement .duty "外国交通运输工具负责人"
+    (decode := eeArt38R0Mapping.decodeExact "向边防检查站申报，由边防检查站加封，交通运输工具出境时予以启封"
+      "外国交通运输工具携带枪支入境或者过境的，交通运输工具负责人必须向边防检查站申报，由边防检查站加封，交通运输工具出境时予以启封")
+    (prerequisites := ["外国交通运输工具携带枪支入境或者过境"])
+    (proceduralTiming := some "入境或者过境时")
 
 end CnLaw.Semantics.FirearmsControl

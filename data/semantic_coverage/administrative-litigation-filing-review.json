@@ -13,6 +13,12 @@
   },
   {
     "law_id": "cn_09_002",
+    "article": "44",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.FilingReview.firstChoice_status"
+  },
+  {
+    "law_id": "cn_09_002",
     "article": "45",
     "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview",
     "theorem": "CnLaw.Semantics.AdministrativeLitigation.FilingReview.service_days"
@@ -61,6 +67,12 @@
   },
   {
     "law_id": "cn_09_002",
+    "article": "50",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.FilingReview.oral_status"
+  },
+  {
+    "law_id": "cn_09_002",
     "article": "51",
     "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview",
     "theorem": "CnLaw.Semantics.AdministrativeLitigation.FilingReview.registration_iff"
@@ -94,6 +106,24 @@
     "article": "51",
     "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview",
     "theorem": "CnLaw.Semantics.AdministrativeLitigation.FilingReview.without_receipt"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "51",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.FilingReview.correction_status"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "51",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.FilingReview.deferred_status"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "51",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.FilingReview",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.FilingReview.complaint_status"
   },
   {
     "law_id": "cn_09_002",

@@ -1,0 +1,506 @@
+[
+  {
+    "law_id": "cn_04_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_duty_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_violation_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art37_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_approval_duty_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_approval_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_approval_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_approval_violation_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_approval_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_approval_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_approval_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_approval_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_rejection_duty_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_rejection_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_rejection_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_rejection_violation_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_rejection_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_rejection_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_rejection_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art38_rejection_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art39_certificate_duty_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art39_certificate_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art39_certificate_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art39_certificate_violation_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art39_certificate_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art39_certificate_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art39_certificate_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art39_certificate_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art40_duty_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art40_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art40_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art40_violation_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art40_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art40_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art40_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art40_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art41_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art41_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art41_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art41_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art41_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_general_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_general_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_general_spec_none"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_general_spec_established"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_general_spec_negated"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_general_spec_undetermined"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_general_undetermined_over"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_general_undetermined_interval"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_general_undetermined_short"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_joint_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_joint_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_joint_spec_none"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_joint_spec_established"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_joint_spec_negated"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_joint_spec_undetermined"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_joint_undetermined_over"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_joint_undetermined_interval"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art42_joint_undetermined_short"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art43_none"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art43_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art43_spec_none"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art43_spec_some"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art43_over"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art43_not_over"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art44_none"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art44_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art44_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art44_spec_none"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art44_spec_some"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art44_over"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art44_not_over"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art45_duty_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art45_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art45_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art45_violation_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art45_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art45_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art45_boundaries"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits",
+    "theorem": "CnLaw.Semantics.Administrative.Licensing.DecisionAndTimeLimits.art45_unknown_boundaries"
+  }
+]

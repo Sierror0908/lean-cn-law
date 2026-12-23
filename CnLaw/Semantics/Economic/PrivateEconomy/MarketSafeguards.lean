@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -435,5 +436,400 @@ example :
     tradeCorrection.reading.supporting.map (·.source.provision.article) = [71, 14] ∧
     changeDuties.reading.supporting.map (·.source.provision.article) = [70] ∧
     changeDuties.reading.source.provision.article = 70 := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第10、11、14、24、61、62、64、70、71条） -/
+
+/-- 第10条第1款首句字符映射（补足上游抽取省略的制度总起句，诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art10p1LeadClause where
+  | negativeListSystem
+  deriving DecidableEq, Repr
+
+@[legal_model] def art10p1LeadScope : LegalModel (List Art10p1LeadClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 10) "1"
+    "国家实行全国统一的市场准入负面清单制度。").literalModel
+    "国家实行全国统一的市场准入负面清单制度。"
+    "仅补齐第10条第1款首句原文字符映射。"
+    [.negativeListSystem]
+
+@[legal_model] def art10p1LeadMapping : LegalModel.EnumerationMapping art10p1LeadScope :=
+  art10p1LeadScope.mapSingle "国家实行全国统一的市场准入负面清单制度。"
+
+/-- 第10条第1款后句：市场准入负面清单以外领域各类经济组织依法平等进入。 -/
+@[legal_model, legal_non_action] inductive Art10p1Clause where
+  | equalMarketEntry
+  deriving DecidableEq, Repr
+
+@[legal_model] def art10p1Scope : LegalModel (List Art10p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 10) "1"
+    "市场准入负面清单以外的领域，包括民营经济组织在内的各类经济组织可以依法平等进入。").literalModel
+    "市场准入负面清单以外领域包括民营经济组织在内的各类经济组织可依法平等进入。"
+    "对应第10条第1款第2句。"
+    [.equalMarketEntry]
+
+@[legal_model] def art10p1Mapping : LegalModel.EnumerationMapping art10p1Scope :=
+  art10p1Scope.mapSingle "市场准入负面清单以外的领域，包括民营经济组织在内的各类经济组织可以依法平等进入。"
+
+@[norm_projection] def art10p1Projection :
+    LegalModel.EnumerationProjection art10p1Scope :=
+  art10p1Mapping.statement .permission "包括民营经济组织在内的各类经济组织"
+    (decode := art10p1Mapping.decodeExact
+      "可以依法平等进入市场准入负面清单以外的领域"
+      "市场准入负面清单以外的领域，包括民营经济组织在内的各类经济组织可以依法平等进入。")
+    (prerequisites := ["市场准入负面清单以外的领域"])
+
+/-- 第11条第1款：各级人民政府及其有关部门落实公平竞争审查与定期评估清理。 -/
+@[legal_model, legal_non_action] inductive Art11p1Clause where
+  | conductFairCompetitionReview
+  deriving DecidableEq, Repr
+
+@[legal_model] def art11p1Scope : LegalModel (List Art11p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 11) "1"
+    "各级人民政府及其有关部门落实公平竞争审查制度，制定涉及经营主体生产经营活动的政策措施应当经过公平竞争审查，并定期评估，及时清理、废除含有妨碍全国统一市场和公平竞争内容的政策措施，保障民营经济组织公平参与市场竞争。").literalModel
+    "各级人民政府及其有关部门落实公平竞争审查制度并定期评估清理妨碍公平竞争的政策措施。"
+    "对应第11条第1款。"
+    [.conductFairCompetitionReview]
+
+@[legal_model] def art11p1Mapping : LegalModel.EnumerationMapping art11p1Scope :=
+  art11p1Scope.mapSingle
+    "各级人民政府及其有关部门落实公平竞争审查制度，制定涉及经营主体生产经营活动的政策措施应当经过公平竞争审查，并定期评估，及时清理、废除含有妨碍全国统一市场和公平竞争内容的政策措施，保障民营经济组织公平参与市场竞争。"
+
+@[norm_projection] def art11p1Projection :
+    LegalModel.EnumerationProjection art11p1Scope :=
+  art11p1Mapping.statement .duty "各级人民政府及其有关部门"
+    (decode := art11p1Mapping.decodeExact
+      "落实公平竞争审查制度，制定涉及经营主体生产经营活动的政策措施应当经过公平竞争审查，并定期评估，及时清理、废除含有妨碍全国统一市场和公平竞争内容的政策措施，保障民营经济组织公平参与市场竞争"
+      "各级人民政府及其有关部门落实公平竞争审查制度，制定涉及经营主体生产经营活动的政策措施应当经过公平竞争审查，并定期评估，及时清理、废除含有妨碍全国统一市场和公平竞争内容的政策措施，保障民营经济组织公平参与市场竞争。")
+    (prerequisites := ["制定涉及经营主体生产经营活动的政策措施"])
+    (proceduralTiming := some "定期")
+
+/-- 第11条第2款：市场监督管理部门受理并依法处理违反公平竞争审查制度的举报。 -/
+@[legal_model, legal_non_action] inductive Art11p2Clause where
+  | handleReviewViolationReports
+  deriving DecidableEq, Repr
+
+@[legal_model] def art11p2Scope : LegalModel (List Art11p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 11) "2"
+    "市场监督管理部门负责受理对违反公平竞争审查制度政策措施的举报，并依法处理。").literalModel
+    "市场监督管理部门负责受理对违反公平竞争审查制度政策措施的举报并依法处理。"
+    "对应第11条第2款。"
+    [.handleReviewViolationReports]
+
+@[legal_model] def art11p2Mapping : LegalModel.EnumerationMapping art11p2Scope :=
+  art11p2Scope.mapSingle "市场监督管理部门负责受理对违反公平竞争审查制度政策措施的举报，并依法处理。"
+
+@[norm_projection] def art11p2Projection :
+    LegalModel.EnumerationProjection art11p2Scope :=
+  art11p2Mapping.statement .authority "市场监督管理部门"
+    (decode := art11p2Mapping.decodeExact
+      "负责受理对违反公平竞争审查制度政策措施的举报，并依法处理"
+      "市场监督管理部门负责受理对违反公平竞争审查制度政策措施的举报，并依法处理。")
+
+/-- 第14条第1款：公共资源交易活动公开透明公平公正并平等对待各类经济组织。 -/
+@[legal_model, legal_non_action] inductive Art14p1Clause where
+  | treatOrganizationsEquallyInPublicTrade
+  deriving DecidableEq, Repr
+
+@[legal_model] def art14p1Scope : LegalModel (List Art14p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 14) "1"
+    "公共资源交易活动应当公开透明、公平公正，依法平等对待包括民营经济组织在内的各类经济组织。").literalModel
+    "公共资源交易活动应当公开透明、公平公正并依法平等对待各类经济组织。"
+    "对应第14条第1款。"
+    [.treatOrganizationsEquallyInPublicTrade]
+
+@[legal_model] def art14p1Mapping : LegalModel.EnumerationMapping art14p1Scope :=
+  art14p1Scope.mapSingle "公共资源交易活动应当公开透明、公平公正，依法平等对待包括民营经济组织在内的各类经济组织。"
+
+@[norm_projection] def art14p1Projection :
+    LegalModel.EnumerationProjection art14p1Scope :=
+  art14p1Mapping.statement .duty "公共资源交易活动主体"
+    (decode := art14p1Mapping.decodeExact
+      "公共资源交易活动应当公开透明、公平公正，依法平等对待包括民营经济组织在内的各类经济组织"
+      "公共资源交易活动应当公开透明、公平公正，依法平等对待包括民营经济组织在内的各类经济组织。")
+
+/-- 第14条第2款：公共资源交易不得限制或者排斥民营经济组织（除法律另有规定外）。 -/
+@[legal_model, legal_non_action] inductive Art14p2Clause where
+  | banRestrictOrExcludeInPublicTrade
+  deriving DecidableEq, Repr
+
+@[legal_model] def art14p2Scope : LegalModel (List Art14p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 14) "2"
+    "除法律另有规定外，招标投标、政府采购等公共资源交易不得有限制或者排斥民营经济组织的行为。").literalModel
+    "除法律另有规定外，招标投标、政府采购等公共资源交易不得限制或者排斥民营经济组织。"
+    "对应第14条第2款。"
+    [.banRestrictOrExcludeInPublicTrade]
+
+@[legal_model] def art14p2Mapping : LegalModel.EnumerationMapping art14p2Scope :=
+  art14p2Scope.mapSingle "除法律另有规定外，招标投标、政府采购等公共资源交易不得有限制或者排斥民营经济组织的行为。"
+
+@[norm_projection] def art14p2Projection :
+    LegalModel.EnumerationProjection art14p2Scope :=
+  art14p2Mapping.statement .prohibition "招标投标、政府采购等公共资源交易主体"
+    (decode := art14p2Mapping.decodeExact
+      "不得有限制或者排斥民营经济组织的行为"
+      "除法律另有规定外，招标投标、政府采购等公共资源交易不得有限制或者排斥民营经济组织的行为。")
+    (prerequisites := ["除法律另有规定外"])
+    (exceptions := ["法律另有规定"])
+    (territorialScope := some "招标投标、政府采购等公共资源交易")
+
+/-- 第24条第1款：金融机构在授信信贷风控服务收费等方面平等对待民营经济组织。 -/
+@[legal_model, legal_non_action] inductive Art24p1Clause where
+  | equalTreatmentByFinancialInstitutions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art24p1Scope : LegalModel (List Art24p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 24) "1"
+    "金融机构在授信、信贷管理、风控管理、服务收费等方面应当平等对待民营经济组织。").literalModel
+    "金融机构在授信、信贷管理、风控管理、服务收费等方面应当平等对待民营经济组织。"
+    "对应第24条第1款。"
+    [.equalTreatmentByFinancialInstitutions]
+
+@[legal_model] def art24p1Mapping : LegalModel.EnumerationMapping art24p1Scope :=
+  art24p1Scope.mapSingle "金融机构在授信、信贷管理、风控管理、服务收费等方面应当平等对待民营经济组织。"
+
+@[norm_projection] def art24p1Projection :
+    LegalModel.EnumerationProjection art24p1Scope :=
+  art24p1Mapping.statement .duty "金融机构"
+    (decode := art24p1Mapping.decodeExact
+      "在授信、信贷管理、风控管理、服务收费等方面应当平等对待民营经济组织"
+      "金融机构在授信、信贷管理、风控管理、服务收费等方面应当平等对待民营经济组织。")
+
+/-- 第24条第2款：金融机构违约单方增条件、中止放贷或提前收贷的违约责任。 -/
+@[legal_model, legal_non_action] inductive Art24p2Clause where
+  | contractLiabilityForLoanBreach
+  deriving DecidableEq, Repr
+
+@[legal_model] def art24p2Scope : LegalModel (List Art24p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 24) "2"
+    "金融机构违反与民营经济组织借款人的约定，单方面增加发放贷款条件、中止发放贷款或者提前收回贷款的，依法承担违约责任。").literalModel
+    "金融机构违反约定单方增加贷款条件、中止发放或提前收回贷款的依法承担违约责任。"
+    "对应第24条第2款。"
+    [.contractLiabilityForLoanBreach]
+
+@[legal_model] def art24p2Mapping : LegalModel.EnumerationMapping art24p2Scope :=
+  art24p2Scope.mapSingle
+    "金融机构违反与民营经济组织借款人的约定，单方面增加发放贷款条件、中止发放贷款或者提前收回贷款的，依法承担违约责任。"
+
+@[norm_projection] def art24p2Projection :
+    LegalModel.EnumerationProjection art24p2Scope :=
+  art24p2Mapping.statement .penalty "金融机构"
+    (decode := art24p2Mapping.decodeExact
+      "违反与民营经济组织借款人的约定，单方面增加发放贷款条件、中止发放贷款或者提前收回贷款的，依法承担违约责任"
+      "金融机构违反与民营经济组织借款人的约定，单方面增加发放贷款条件、中止发放贷款或者提前收回贷款的，依法承担违约责任。")
+    (prerequisites := [
+      "违反与民营经济组织借款人的约定",
+      "单方面增加发放贷款条件、中止发放贷款或者提前收回贷款"
+    ])
+
+/-- 第61条第1款：征收、征用财产严格依照法定权限条件程序进行。 -/
+@[legal_model, legal_non_action] inductive Art61p1Clause where
+  | followStatutoryExpropriationProcedure
+  deriving DecidableEq, Repr
+
+@[legal_model] def art61p1Scope : LegalModel (List Art61p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 61) "1"
+    "征收、征用财产，应当严格依照法定权限、条件和程序进行。").literalModel
+    "征收、征用财产应当严格依照法定权限、条件和程序进行。"
+    "对应第61条第1款。"
+    [.followStatutoryExpropriationProcedure]
+
+@[legal_model] def art61p1Mapping : LegalModel.EnumerationMapping art61p1Scope :=
+  art61p1Scope.mapSingle "征收、征用财产，应当严格依照法定权限、条件和程序进行。"
+
+@[norm_projection] def art61p1Projection :
+    LegalModel.EnumerationProjection art61p1Scope :=
+  art61p1Mapping.statement .duty "征收、征用财产的主体"
+    (decode := art61p1Mapping.decodeExact
+      "严格依照法定权限、条件和程序进行征收、征用"
+      "征收、征用财产，应当严格依照法定权限、条件和程序进行。")
+    (prerequisites := ["征收、征用财产"])
+
+/-- 第61条第2款：为公共利益依法征收征用财产给予公平合理补偿。 -/
+@[legal_model, legal_non_action] inductive Art61p2Clause where
+  | provideFairCompensation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art61p2Scope : LegalModel (List Art61p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 61) "2"
+    "为了公共利益的需要，依照法律规定征收、征用财产的，应当给予公平、合理的补偿。").literalModel
+    "为公共利益依法征收征用财产的应当给予公平合理补偿。"
+    "对应第61条第2款。"
+    [.provideFairCompensation]
+
+@[legal_model] def art61p2Mapping : LegalModel.EnumerationMapping art61p2Scope :=
+  art61p2Scope.mapSingle "为了公共利益的需要，依照法律规定征收、征用财产的，应当给予公平、合理的补偿。"
+
+@[norm_projection] def art61p2Projection :
+    LegalModel.EnumerationProjection art61p2Scope :=
+  art61p2Mapping.statement .duty "征收、征用财产的主体"
+    (decode := art61p2Mapping.decodeExact
+      "给予公平、合理的补偿"
+      "为了公共利益的需要，依照法律规定征收、征用财产的，应当给予公平、合理的补偿。")
+    (prerequisites := ["为了公共利益的需要", "依照法律规定征收、征用财产"])
+
+/-- 第61条第3款：不得违法收费、无依据罚款或摊派财物禁令。 -/
+@[legal_model, legal_non_action] inductive Art61p3Clause where
+  | banUnlawfulFeesFinesLevies
+  deriving DecidableEq, Repr
+
+@[legal_model] def art61p3Scope : LegalModel (List Art61p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 61) "3"
+    "任何单位不得违反法律、法规向民营经济组织收取费用，不得实施没有法律、法规依据的罚款，不得向民营经济组织摊派财物。").literalModel
+    "任何单位不得违法收费、实施无法律法规依据罚款或摊派财物。"
+    "对应第61条第3款。"
+    [.banUnlawfulFeesFinesLevies]
+
+@[legal_model] def art61p3Mapping : LegalModel.EnumerationMapping art61p3Scope :=
+  art61p3Scope.mapSingle
+    "任何单位不得违反法律、法规向民营经济组织收取费用，不得实施没有法律、法规依据的罚款，不得向民营经济组织摊派财物。"
+
+@[norm_projection] def art61p3Projection :
+    LegalModel.EnumerationProjection art61p3Scope :=
+  art61p3Mapping.statement .prohibition "任何单位"
+    (decode := art61p3Mapping.decodeExact
+      "不得违反法律、法规向民营经济组织收取费用，不得实施没有法律、法规依据的罚款，不得向民营经济组织摊派财物"
+      "任何单位不得违反法律、法规向民营经济组织收取费用，不得实施没有法律、法规依据的罚款，不得向民营经济组织摊派财物。")
+
+/-- 第62条第1款：查封扣押冻结涉案财物的权限程序、严格区分、四不得与妥善保管义务。 -/
+@[legal_model, legal_non_action] inductive Art62p1Clause where
+  | safeguardPropertyRestraints
+  deriving DecidableEq, Repr
+
+@[legal_model] def art62p1Scope : LegalModel (List Art62p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 62) "1"
+    "查封、扣押、冻结涉案财物，应当遵守法定权限、条件和程序，严格区分违法所得、其他涉案财物与合法财产，民营经济组织财产与民营经济组织经营者个人财产，涉案人财产与案外人财产，不得超权限、超范围、超数额、超时限查封、扣押、冻结财物。对查封、扣押的涉案财物，应当妥善保管。").literalModel
+    "查封、扣押、冻结涉案财物遵守法定权限条件程序、严格区分三组财物、不得四超并妥善保管。"
+    "对应第62条第1款。"
+    [.safeguardPropertyRestraints]
+
+@[legal_model] def art62p1Mapping : LegalModel.EnumerationMapping art62p1Scope :=
+  art62p1Scope.mapSingle
+    "查封、扣押、冻结涉案财物，应当遵守法定权限、条件和程序，严格区分违法所得、其他涉案财物与合法财产，民营经济组织财产与民营经济组织经营者个人财产，涉案人财产与案外人财产，不得超权限、超范围、超数额、超时限查封、扣押、冻结财物。对查封、扣押的涉案财物，应当妥善保管。"
+
+@[norm_projection] def art62p1Projection :
+    LegalModel.EnumerationProjection art62p1Scope :=
+  art62p1Mapping.statement .duty "查封、扣押、冻结涉案财物的机关"
+    (decode := art62p1Mapping.decodeExact
+      "遵守法定权限、条件和程序，严格区分违法所得、其他涉案财物与合法财产，民营经济组织财产与民营经济组织经营者个人财产，涉案人财产与案外人财产，不得超权限、超范围、超数额、超时限查封、扣押、冻结财物。对查封、扣押的涉案财物，应当妥善保管"
+      "查封、扣押、冻结涉案财物，应当遵守法定权限、条件和程序，严格区分违法所得、其他涉案财物与合法财产，民营经济组织财产与民营经济组织经营者个人财产，涉案人财产与案外人财产，不得超权限、超范围、超数额、超时限查封、扣押、冻结财物。对查封、扣押的涉案财物，应当妥善保管。")
+    (prerequisites := ["查封、扣押、冻结涉案财物"])
+
+/-- 第64条第1款：异地执法规范协助与案件管辖争议协商报请决定机制。 -/
+@[legal_model, legal_non_action] inductive Art64p1Clause where
+  | regulateCrossRegionalEnforcement
+  deriving DecidableEq, Repr
+
+@[legal_model] def art64p1Scope : LegalModel (List Art64p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 64) "1"
+    "规范异地执法行为，建立健全异地执法协助制度。办理案件需要异地执法的，应当遵守法定权限、条件和程序。国家机关之间对案件管辖有争议的，可以进行协商，协商不成的，提请共同的上级机关决定，法律另有规定的从其规定。").literalModel
+    "规范异地执法、遵守权限条件程序及国家机关间案件管辖争议协商与提请上级决定。"
+    "对应第64条第1款。"
+    [.regulateCrossRegionalEnforcement]
+
+@[legal_model] def art64p1Mapping : LegalModel.EnumerationMapping art64p1Scope :=
+  art64p1Scope.mapSingle
+    "规范异地执法行为，建立健全异地执法协助制度。办理案件需要异地执法的，应当遵守法定权限、条件和程序。国家机关之间对案件管辖有争议的，可以进行协商，协商不成的，提请共同的上级机关决定，法律另有规定的从其规定。"
+
+@[norm_projection] def art64p1Projection :
+    LegalModel.EnumerationProjection art64p1Scope :=
+  art64p1Mapping.statement .duty "执法机关"
+    (decode := art64p1Mapping.decodeExact
+      "规范异地执法行为，建立健全异地执法协助制度。办理案件需要异地执法的，应当遵守法定权限、条件和程序。国家机关之间对案件管辖有争议的，可以进行协商，协商不成的，提请共同的上级机关决定，法律另有规定的从其规定"
+      "规范异地执法行为，建立健全异地执法协助制度。办理案件需要异地执法的，应当遵守法定权限、条件和程序。国家机关之间对案件管辖有争议的，可以进行协商，协商不成的，提请共同的上级机关决定，法律另有规定的从其规定。")
+    (prerequisites := ["办理案件需要异地执法"])
+    (exceptions := ["法律另有规定的从其规定"])
+
+/-- 第64条第2款：禁止为经济利益等目的滥用职权实施异地执法。 -/
+@[legal_model, legal_non_action] inductive Art64p2Clause where
+  | banProfitDrivenCrossRegionalEnforcement
+  deriving DecidableEq, Repr
+
+@[legal_model] def art64p2Scope : LegalModel (List Art64p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 64) "2"
+    "禁止为经济利益等目的滥用职权实施异地执法。").literalModel
+    "禁止为经济利益等目的滥用职权实施异地执法。"
+    "对应第64条第2款。"
+    [.banProfitDrivenCrossRegionalEnforcement]
+
+@[legal_model] def art64p2Mapping : LegalModel.EnumerationMapping art64p2Scope :=
+  art64p2Scope.mapSingle "禁止为经济利益等目的滥用职权实施异地执法。"
+
+@[norm_projection] def art64p2Projection :
+    LegalModel.EnumerationProjection art64p2Scope :=
+  art64p2Mapping.statement .prohibition "国家机关"
+    (decode := art64p2Mapping.decodeExact
+      "禁止为经济利益等目的滥用职权实施异地执法"
+      "禁止为经济利益等目的滥用职权实施异地执法。")
+
+/-- 第70条第1款：地方各级人民政府及其有关部门履行政策承诺与合同义务。 -/
+@[legal_model, legal_non_action] inductive Art70p1Clause where
+  | honorPolicyCommitmentsAndContracts
+  deriving DecidableEq, Repr
+
+@[legal_model] def art70p1Scope : LegalModel (List Art70p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 70) "1"
+    "地方各级人民政府及其有关部门应当履行依法向民营经济组织作出的政策承诺和与民营经济组织订立的合同，不得以行政区划调整、政府换届、机构或者职能调整以及相关人员更替等为由违约、毁约。").literalModel
+    "地方各级人民政府及其有关部门应当履行依法作出的政策承诺和合同，不得以换届调整等为由违约毁约。"
+    "对应第70条第1款。"
+    [.honorPolicyCommitmentsAndContracts]
+
+@[legal_model] def art70p1Mapping : LegalModel.EnumerationMapping art70p1Scope :=
+  art70p1Scope.mapSingle
+    "地方各级人民政府及其有关部门应当履行依法向民营经济组织作出的政策承诺和与民营经济组织订立的合同，不得以行政区划调整、政府换届、机构或者职能调整以及相关人员更替等为由违约、毁约。"
+
+@[norm_projection] def art70p1Projection :
+    LegalModel.EnumerationProjection art70p1Scope :=
+  art70p1Mapping.statement .duty "地方各级人民政府及其有关部门"
+    (decode := art70p1Mapping.decodeExact
+      "履行依法向民营经济组织作出的政策承诺和与民营经济组织订立的合同，不得以行政区划调整、政府换届、机构或者职能调整以及相关人员更替等为由违约、毁约"
+      "地方各级人民政府及其有关部门应当履行依法向民营经济组织作出的政策承诺和与民营经济组织订立的合同，不得以行政区划调整、政府换届、机构或者职能调整以及相关人员更替等为由违约、毁约。")
+
+/-- 第70条第2款：因国家利益或社会公共利益变更承诺合同的法定程序与补偿义务。 -/
+@[legal_model, legal_non_action] inductive Art70p2Clause where
+  | compensateLawfulCommitmentChange
+  deriving DecidableEq, Repr
+
+@[legal_model] def art70p2Scope : LegalModel (List Art70p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 70) "2"
+    "因国家利益、社会公共利益需要改变政策承诺、合同约定的，应当依照法定权限和程序进行，并对民营经济组织因此受到的损失予以补偿。").literalModel
+    "因国家利益、社会公共利益需要改变政策承诺合同约定的应当依法定权限程序进行并补偿损失。"
+    "对应第70条第2款。"
+    [.compensateLawfulCommitmentChange]
+
+@[legal_model] def art70p2Mapping : LegalModel.EnumerationMapping art70p2Scope :=
+  art70p2Scope.mapSingle
+    "因国家利益、社会公共利益需要改变政策承诺、合同约定的，应当依照法定权限和程序进行，并对民营经济组织因此受到的损失予以补偿。"
+
+@[norm_projection] def art70p2Projection :
+    LegalModel.EnumerationProjection art70p2Scope :=
+  art70p2Mapping.statement .duty "地方各级人民政府及其有关部门"
+    (decode := art70p2Mapping.decodeExact
+      "依照法定权限和程序进行改变政策承诺、合同约定，并对民营经济组织因此受到的损失予以补偿"
+      "因国家利益、社会公共利益需要改变政策承诺、合同约定的，应当依照法定权限和程序进行，并对民营经济组织因此受到的损失予以补偿。")
+    (prerequisites := ["因国家利益、社会公共利益需要改变政策承诺、合同约定"])
+
+/-- 第71条第1款：违反公平竞争审查或限制排斥公共资源交易的责令改正与责任人员处分。 -/
+@[legal_model, legal_non_action] inductive Art71p1Clause where
+  | rectifyAndDisciplineMarketBreach
+  deriving DecidableEq, Repr
+
+@[legal_model] def art71p1Scope : LegalModel (List Art71p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_068", "2025-04-30"⟩ (.ordinary 71) "1"
+    "违反本法规定，有下列情形之一的，由有权机关责令改正，造成不良后果或者影响的，对负有责任的领导人员和直接责任人员依法给予处分：\n（一）未经公平竞争审查或者未通过公平竞争审查出台政策措施；\n（二）在招标投标、政府采购等公共资源交易中限制或者排斥民营经济组织。").literalModel
+    "未经或未通过公平竞争审查出台政策措施或在公共资源交易中限制排斥民营经济组织的责令改正与处分。"
+    "对应第71条第1款及其两项列举。"
+    [.rectifyAndDisciplineMarketBreach]
+
+@[legal_model] def art71p1Mapping : LegalModel.EnumerationMapping art71p1Scope :=
+  art71p1Scope.mapSingle
+    "违反本法规定，有下列情形之一的，由有权机关责令改正，造成不良后果或者影响的，对负有责任的领导人员和直接责任人员依法给予处分：\n（一）未经公平竞争审查或者未通过公平竞争审查出台政策措施；\n（二）在招标投标、政府采购等公共资源交易中限制或者排斥民营经济组织。"
+
+@[norm_projection] def art71p1Projection :
+    LegalModel.EnumerationProjection art71p1Scope :=
+  art71p1Mapping.statement .penalty "有权机关"
+    (decode := art71p1Mapping.decodeExact
+      "责令改正，造成不良后果或者影响的，对负有责任的领导人员和直接责任人员依法给予处分"
+      "违反本法规定，有下列情形之一的，由有权机关责令改正，造成不良后果或者影响的，对负有责任的领导人员和直接责任人员依法给予处分：\n（一）未经公平竞争审查或者未通过公平竞争审查出台政策措施；\n（二）在招标投标、政府采购等公共资源交易中限制或者排斥民营经济组织。")
+    (prerequisites := ["违反本法规定，有下列情形之一：未经公平竞争审查或者未通过公平竞争审查出台政策措施；在招标投标、政府采购等公共资源交易中限制或者排斥民营经济组织"])
+    (joinPrintedLines := true)
 
 end CnLaw.Semantics.PrivateEconomy.MarketSafeguards

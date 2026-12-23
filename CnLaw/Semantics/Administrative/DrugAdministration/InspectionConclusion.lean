@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -34,31 +35,31 @@ namespace CnLaw.Semantics.DrugAdministrationInspection
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art98p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_007", "2019-12-01", 98, "1"⟩
+  provision := ⟨.registered "cn_04_007", "2019-08-26", 98, "1"⟩
   quotation := "禁止生产（包括配制，下同）、销售、使用假药、劣药。"
 
 @[legal_source] def art98p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_007", "2019-12-01", 98, "2"⟩
-  quotation := "有下列情形之一的，为假药： （一）药品所含成份与国家药品标准规定的成份不符； （二）以非药品冒充药品或者以他种药品冒充此种药品； （三）变质的药品； （四）药品所标明的适应症或者功能主治超出规定范围。"
+  provision := ⟨.registered "cn_04_007", "2019-08-26", 98, "2"⟩
+  quotation := "有下列情形之一的，为假药：\n（一）药品所含成份与国家药品标准规定的成份不符；\n（二）以非药品冒充药品或者以他种药品冒充此种药品；\n（三）变质的药品；\n（四）药品所标明的适应症或者功能主治超出规定范围。"
 
 @[legal_source] def art98p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_007", "2019-12-01", 98, "3"⟩
-  quotation := "有下列情形之一的，为劣药： （一）药品成份的含量不符合国家药品标准； （二）被污染的药品； （三）未标明或者更改有效期的药品； （四）未注明或者更改产品批号的药品； （五）超过有效期的药品； （六）擅自添加防腐剂、辅料的药品； （七）其他不符合药品标准的药品。"
+  provision := ⟨.registered "cn_04_007", "2019-08-26", 98, "3"⟩
+  quotation := "有下列情形之一的，为劣药：\n（一）药品成份的含量不符合国家药品标准；\n（二）被污染的药品；\n（三）未标明或者更改有效期的药品；\n（四）未注明或者更改产品批号的药品；\n（五）超过有效期的药品；\n（六）擅自添加防腐剂、辅料的药品；\n（七）其他不符合药品标准的药品。"
 
 @[legal_source] def art98p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_007", "2019-12-01", 98, "4"⟩
+  provision := ⟨.registered "cn_04_007", "2019-08-26", 98, "4"⟩
   quotation := "禁止未取得药品批准证明文件生产、进口药品；禁止使用未按照规定审评、审批的原料药、包装材料和容器生产药品。"
 
 @[legal_source] def art100p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_007", "2019-12-01", 100, "1"⟩
+  provision := ⟨.registered "cn_04_007", "2019-08-26", 100, "1"⟩
   quotation := "药品监督管理部门根据监督管理的需要，可以对药品质量进行抽查检验。抽查检验应当按照规定抽样，并不得收取任何费用；抽样应当购买样品。所需费用按照国务院规定列支。"
 
 @[legal_source] def art100p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_007", "2019-12-01", 100, "2"⟩
+  provision := ⟨.registered "cn_04_007", "2019-08-26", 100, "2"⟩
   quotation := "对有证据证明可能危害人体健康的药品及其有关材料，药品监督管理部门可以查封、扣押，并在七日内作出行政处理决定；药品需要检验的，应当自检验报告书发出之日起十五日内作出行政处理决定。"
 
 @[legal_source] def art121 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_007", "2019-12-01", 121, "1"⟩
+  provision := ⟨.registered "cn_04_007", "2019-08-26", 121, "1"⟩
   quotation := "对假药、劣药的处罚决定，应当依法载明药品检验机构的质量检验结论。"
 
 /-- 第98条假药四项明列情形。每项仅表示该法定列举情形是否存在。 -/
@@ -367,7 +368,7 @@ def noInspectionDomain (d : Decision121) : Prop :=
 
 @[legal_model] def universalCandidate : Interpretation.Candidate Decision121 where
   id := "drug-inspection-art121-universal"
-  provisionId := "cn_04_007:2019-12-01:121.1"
+  provisionId := "cn_04_007:2019-08-26:121.1"
   methods := [.literal]
   basis := { kind := .statutoryText
              sourceTitle := "《中华人民共和国药品管理法》第121条"
@@ -378,7 +379,7 @@ def noInspectionDomain (d : Decision121) : Prop :=
 
 @[legal_model] def narrowCandidate : Interpretation.Candidate Decision121 where
   id := "drug-inspection-art121-inspection-required-only"
-  provisionId := "cn_04_007:2019-12-01:121.1"
+  provisionId := "cn_04_007:2019-08-26:121.1"
   methods := [.systematic, .purposive]
   basis := { kind := .counterfactualOrDraft
              sourceTitle := "第121条限缩为依法需要检验情形的假设"
@@ -431,5 +432,167 @@ theorem art121Candidates_required_not_performed :
   · intro h
     change narrowDuty121 requiredNotPerformedCase = .established at h
     exact absurd h (by decide)
+
+/-! ## 逐条原文—规则机器核验投影（第98、100、121条） -/
+
+/-- 第98、100、121条各款分句的规范核验标识。 -/
+@[legal_model, legal_non_action] inductive InspectionClause where
+  | art98Para1BanFakeSubstandard
+  | art98Para2FakeStem
+  | art98Para3SubstandardStem
+  | art98Para4UnapprovedProdImport
+  | art98Para4UnapprovedMaterials
+  | art100Para1RandomInspection
+  | art100Para1SamplingNoFeeBuy
+  | art100Para1CostAllocation
+  | art100Para2Seizure
+  | art100Para2DecisionDeadlines
+  | art121Para1StateConclusion
+  deriving DecidableEq, Repr
+
+@[legal_model] def art98Para1ClauseModel : LegalModel (List InspectionClause) :=
+  art98p1.literalModel
+    "第98条第1款禁止生产（包括配制）、销售、使用假药、劣药。"
+    "仅核对第98条第1款全文。"
+    [.art98Para1BanFakeSubstandard]
+@[legal_model] def art98Para1ClauseMap : LegalModel.EnumerationMapping art98Para1ClauseModel :=
+  art98Para1ClauseModel.mapSingleExplicit "禁止生产（包括配制，下同）、销售、使用假药、劣药" [.art98Para1BanFakeSubstandard]
+@[norm_projection] def art98Para1Projection : LegalModel.EnumerationProjection art98Para1ClauseModel :=
+  art98Para1ClauseMap.statement .prohibition "任何单位或个人"
+    (decode := art98Para1ClauseMap.decodeExact
+      "禁止生产、销售、使用假药、劣药"
+      "禁止生产（包括配制，下同）、销售、使用假药、劣药")
+
+@[legal_model] def art98Para2StemModel : LegalModel (List InspectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 98 "2"
+    "有下列情形之一的，为假药：").literalModel
+    "第98条第2款界定假药四项法定情形。"
+    "仅核对第98条第2款统领句，四项具体情形由 fakeDrugItemMapping 完整映射。"
+    [.art98Para2FakeStem]
+@[legal_model] def art98Para2StemMap : LegalModel.EnumerationMapping art98Para2StemModel :=
+  art98Para2StemModel.mapSingleExplicit "有下列情形之一的，为假药" [.art98Para2FakeStem]
+@[norm_projection] def art98Para2Projection : LegalModel.EnumerationProjection art98Para2StemModel :=
+  art98Para2StemMap.statement .composition "药品"
+    (decode := art98Para2StemMap.decodeExact
+      "有下列情形之一的，为假药：（一）药品所含成份与国家药品标准规定的成份不符；（二）以非药品冒充药品或者以他种药品冒充此种药品；（三）变质的药品；（四）药品所标明的适应症或者功能主治超出规定范围。"
+      "有下列情形之一的，为假药")
+
+@[legal_model] def art98Para3StemModel : LegalModel (List InspectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 98 "3"
+    "有下列情形之一的，为劣药：").literalModel
+    "第98条第3款界定劣药七项法定情形。"
+    "仅核对第98条第3款统领句，七项具体情形由 substandardDrugItemMapping 完整映射。"
+    [.art98Para3SubstandardStem]
+@[legal_model] def art98Para3StemMap : LegalModel.EnumerationMapping art98Para3StemModel :=
+  art98Para3StemModel.mapSingleExplicit "有下列情形之一的，为劣药" [.art98Para3SubstandardStem]
+@[norm_projection] def art98Para3Projection : LegalModel.EnumerationProjection art98Para3StemModel :=
+  art98Para3StemMap.statement .composition "药品"
+    (decode := art98Para3StemMap.decodeExact
+      "有下列情形之一的，为劣药：（一）药品成份的含量不符合国家药品标准；（二）被污染的药品；（三）未标明或者更改有效期的药品；（四）未注明或者更改产品批号的药品；（五）超过有效期的药品；（六）擅自添加防腐剂、辅料的药品；（七）其他不符合药品标准的药品。"
+      "有下列情形之一的，为劣药")
+
+@[legal_model] def art98Para4Rec1Model : LegalModel (List InspectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 98 "4"
+    "禁止未取得药品批准证明文件生产、进口药品；").literalModel
+    "禁止未取得药品批准证明文件生产、进口药品。"
+    "仅核对第98条第4款第1句。"
+    [.art98Para4UnapprovedProdImport]
+@[legal_model] def art98Para4Rec1Map : LegalModel.EnumerationMapping art98Para4Rec1Model :=
+  art98Para4Rec1Model.mapSingleExplicit "禁止未取得药品批准证明文件生产、进口药品" [.art98Para4UnapprovedProdImport]
+@[norm_projection] def art98Para4Rec1Projection : LegalModel.EnumerationProjection art98Para4Rec1Model :=
+  art98Para4Rec1Map.statement .prohibition "任何单位或个人"
+
+@[legal_model] def art98Para4Rec2Model : LegalModel (List InspectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 98 "4"
+    "禁止使用未按照规定审评、审批的原料药、包装材料和容器生产药品。").literalModel
+    "禁止使用未按照规定审评、审批的原料药、包装材料和容器生产药品。"
+    "仅核对第98条第4款第2句。"
+    [.art98Para4UnapprovedMaterials]
+@[legal_model] def art98Para4Rec2Map : LegalModel.EnumerationMapping art98Para4Rec2Model :=
+  art98Para4Rec2Model.mapSingleExplicit "禁止使用未按照规定审评、审批的原料药、包装材料和容器生产药品" [.art98Para4UnapprovedMaterials]
+@[norm_projection] def art98Para4Rec2Projection : LegalModel.EnumerationProjection art98Para4Rec2Model :=
+  art98Para4Rec2Map.statement .prohibition "任何单位或个人"
+
+@[legal_model] def art100Para1Rec1Model : LegalModel (List InspectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 100 "1"
+    "药品监督管理部门根据监督管理的需要，可以对药品质量进行抽查检验。").literalModel
+    "药品监督管理部门可根据监督管理需要对药品质量进行抽查检验。"
+    "仅核对第100条第1款第1句。"
+    [.art100Para1RandomInspection]
+@[legal_model] def art100Para1Rec1Map : LegalModel.EnumerationMapping art100Para1Rec1Model :=
+  art100Para1Rec1Model.mapSingleExplicit "药品监督管理部门根据监督管理的需要，可以对药品质量进行抽查检验" [.art100Para1RandomInspection]
+@[norm_projection] def art100Para1Rec1Projection : LegalModel.EnumerationProjection art100Para1Rec1Model :=
+  art100Para1Rec1Map.statement .authority "药品监督管理部门"
+    (decode := art100Para1Rec1Map.decodeExact
+      "对药品质量进行抽查检验"
+      "药品监督管理部门根据监督管理的需要，可以对药品质量进行抽查检验")
+    (prerequisites := ["根据监督管理的需要"])
+
+@[legal_model] def art100Para1Rec2Model : LegalModel (List InspectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 100 "1"
+    "抽查检验应当按照规定抽样，并不得收取任何费用；抽样应当购买样品。").literalModel
+    "抽查检验应当按照规定抽样，不得收取任何费用，抽样应当购买样品。"
+    "仅核对第100条第1款第2句。"
+    [.art100Para1SamplingNoFeeBuy]
+@[legal_model] def art100Para1Rec2Map : LegalModel.EnumerationMapping art100Para1Rec2Model :=
+  art100Para1Rec2Model.mapSingleExplicit "抽查检验应当按照规定抽样，并不得收取任何费用；抽样应当购买样品" [.art100Para1SamplingNoFeeBuy]
+@[norm_projection] def art100Para1Rec2Projection : LegalModel.EnumerationProjection art100Para1Rec2Model :=
+  art100Para1Rec2Map.statement .procedure "药品监督管理部门"
+    (decode := art100Para1Rec2Map.decodeExact
+      "按照规定抽样，不得收取任何费用；抽样应当购买样品"
+      "抽查检验应当按照规定抽样，并不得收取任何费用；抽样应当购买样品")
+
+@[legal_model] def art100Para1CostModel : LegalModel (List InspectionClause) :=
+  art100p1.literalModel
+    "抽查检验所需费用按照国务院规定列支。"
+    "补齐第100条第1款末句全文映射（上游规范抽取未覆盖该句）。"
+    [.art100Para1CostAllocation]
+@[legal_model] def art100Para1CostMap : LegalModel.EnumerationMapping art100Para1CostModel :=
+  art100Para1CostModel.mapSingleExplicit "所需费用按照国务院规定列支" [.art100Para1CostAllocation]
+
+@[legal_model] def art100Para2Rec1Model : LegalModel (List InspectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 100 "2"
+    "对有证据证明可能危害人体健康的药品及其有关材料，药品监督管理部门可以查封、扣押，").literalModel
+    "对有证据证明可能危害人体健康的药品及其有关材料，药品监督管理部门可以查封、扣押。"
+    "仅核对第100条第2款前段。"
+    [.art100Para2Seizure]
+@[legal_model] def art100Para2Rec1Map : LegalModel.EnumerationMapping art100Para2Rec1Model :=
+  art100Para2Rec1Model.mapSingleExplicit "对有证据证明可能危害人体健康的药品及其有关材料，药品监督管理部门可以查封、扣押" [.art100Para2Seizure]
+@[norm_projection] def art100Para2Rec1Projection : LegalModel.EnumerationProjection art100Para2Rec1Model :=
+  art100Para2Rec1Map.statement .authority "药品监督管理部门"
+    (decode := art100Para2Rec1Map.decodeExact
+      "对有证据证明可能危害人体健康的药品及其有关材料查封、扣押"
+      "对有证据证明可能危害人体健康的药品及其有关材料，药品监督管理部门可以查封、扣押")
+    (prerequisites := ["有证据证明可能危害人体健康"])
+
+@[legal_model] def art100Para2Rec2Model : LegalModel (List InspectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 100 "2"
+    "并在七日内作出行政处理决定；药品需要检验的，应当自检验报告书发出之日起十五日内作出行政处理决定。").literalModel
+    "查封扣押后应在七日内作出行政处理决定，需要检验的自检验报告书发出之日起十五日内作出。"
+    "仅核对第100条第2款后段。"
+    [.art100Para2DecisionDeadlines]
+@[legal_model] def art100Para2Rec2Map : LegalModel.EnumerationMapping art100Para2Rec2Model :=
+  art100Para2Rec2Model.mapSingleExplicit "并在七日内作出行政处理决定；药品需要检验的，应当自检验报告书发出之日起十五日内作出行政处理决定"
+  [.art100Para2DecisionDeadlines]
+@[norm_projection] def art100Para2Rec2Projection : LegalModel.EnumerationProjection art100Para2Rec2Model :=
+  art100Para2Rec2Map.statement .procedure "药品监督管理部门"
+    (decode := art100Para2Rec2Map.decodeExact
+      "七日内作出行政处理决定；药品需要检验的，自检验报告书发出之日起十五日内作出行政处理决定"
+      "并在七日内作出行政处理决定；药品需要检验的，应当自检验报告书发出之日起十五日内作出行政处理决定")
+    (proceduralTiming := some "七日内；十五日内")
+
+@[legal_model] def art121ClauseModel : LegalModel (List InspectionClause) :=
+  art121.literalModel
+    "对假药、劣药的处罚决定应当依法载明药品检验机构的质量检验结论。"
+    "仅核对第121条全文。"
+    [.art121Para1StateConclusion]
+@[legal_model] def art121ClauseMap : LegalModel.EnumerationMapping art121ClauseModel :=
+  art121ClauseModel.mapSingleExplicit "对假药、劣药的处罚决定，应当依法载明药品检验机构的质量检验结论" [.art121Para1StateConclusion]
+@[norm_projection] def art121Projection : LegalModel.EnumerationProjection art121ClauseModel :=
+  art121ClauseMap.statement .duty "作出处罚决定的机关"
+    (decode := art121ClauseMap.decodeExact
+      "对假药、劣药的处罚决定应当依法载明药品检验机构的质量检验结论"
+      "对假药、劣药的处罚决定，应当依法载明药品检验机构的质量检验结论")
+    (prerequisites := ["对假药、劣药作出处罚决定"])
 
 end CnLaw.Semantics.DrugAdministrationInspection

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -14,7 +15,7 @@ namespace CnLaw.Semantics.IntangibleHeritage.NationalList
 open CnLaw CnLaw.Organization
 
 @[legal_source] def recommendation : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_056", "2011-06-01", 19, "1"⟩
+  provision := ⟨.registered "cn_04_056", "2011-02-25", 19, "1"⟩
   quotation := "省、自治区、直辖市人民政府可以从本省、自治区、直辖市非物质文化遗产代表性项目名录中向国务院文化主管部门推荐列入国家级非物质文化遗产代表性项目名录的项目。推荐时应当提交下列材料：\n（一）项目介绍，包括项目的名称、历史、现状和价值；\n（二）传承情况介绍，包括传承范围、传承谱系、传承人的技艺水平、传承活动的社会影响；\n（三）保护要求，包括保护应当达到的目标和应当采取的措施、步骤、管理制度；\n（四）有助于说明项目的视听资料等材料。"
 
 /-- 四项分别按整项内容核查。末项允许视听资料等有助于说明项目的材料。 -/
@@ -47,7 +48,7 @@ theorem missing_transmission (p : FactStatus) :
   cases p <;> rfl
 
 @[legal_source] def proposal : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_056", "2011-06-01", 20, "1"⟩
+  provision := ⟨.registered "cn_04_056", "2011-02-25", 20, "1"⟩
   quotation := "公民、法人和其他组织认为某项非物质文化遗产体现中华民族优秀传统文化，具有重大历史、文学、艺术、科学价值的，可以向省、自治区、直辖市人民政府或者国务院文化主管部门提出列入国家级非物质文化遗产代表性项目名录的建议。"
 
 /-- 公民、法人或其他组织向法定对象提出建议。belief 是提议人对本条所述
@@ -73,7 +74,7 @@ theorem separate_initiators (d : Dossier) :
   exact ⟨rfl, rfl⟩
 
 @[legal_source] def joint : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_056", "2011-06-01", 21, "1"⟩
+  provision := ⟨.registered "cn_04_056", "2011-02-25", 21, "1"⟩
   quotation := "相同的非物质文化遗产项目，其形式和内涵在两个以上地区均保持完整的，可以同时列入国家级非物质文化遗产代表性项目名录。"
 
 /-- 对一组拟同时列入的地区逐个核验，两个地区均完整即可单独成组核对。 -/
@@ -105,10 +106,10 @@ theorem no_pooling :
       .negated := by decide
 
 @[legal_source] def review : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_056", "2011-06-01", 22, "1"⟩
+  provision := ⟨.registered "cn_04_056", "2011-02-25", 22, "1"⟩
   quotation := "国务院文化主管部门应当组织专家评审小组和专家评审委员会，对推荐或者建议列入国家级非物质文化遗产代表性项目名录的非物质文化遗产项目进行初评和审议。"
 @[legal_source] def ballot : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_056", "2011-06-01", 22, "2"⟩
+  provision := ⟨.registered "cn_04_056", "2011-02-25", 22, "2"⟩
   quotation := "初评意见应当经专家评审小组成员过半数通过。专家评审委员会对初评意见进行审议，提出审议意见。"
 
 /-- 实际进入推荐或建议的项目。与前面的权限区分，不能仅因可能提出而触发。 -/
@@ -161,7 +162,7 @@ theorem vote_controls :
     majority.expected none = .undetermined := by decide
 
 @[legal_source] def publicComment : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_056", "2011-06-01", 23, "1"⟩
+  provision := ⟨.registered "cn_04_056", "2011-02-25", 23, "1"⟩
   quotation := "国务院文化主管部门应当将拟列入国家级非物质文化遗产代表性项目名录的项目予以公示，征求公众意见。公示时间不得少于二十日。"
 
 /-- 已拟列入项目的公示及征求意见。计日依据未核时仍能识别确未征求意见。 -/
@@ -190,7 +191,7 @@ theorem public_controls :
     consultation.expected .established .established none = .undetermined := by decide
 
 @[legal_source] def listing : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_056", "2011-06-01", 24, "1"⟩
+  provision := ⟨.registered "cn_04_056", "2011-02-25", 24, "1"⟩
   quotation := "国务院文化主管部门根据专家评审委员会的审议意见和公示结果，拟订国家级非物质文化遗产代表性项目名录，报国务院批准、公布。"
 
 /-- 拟订报批与最终批准公布分阶段核验。前两项输入分别为实际依据审议意见、
@@ -216,5 +217,194 @@ theorem report_iff (o f s a p : FactStatus) :
 theorem submission_not_publication (p : FactStatus) :
     stages.expected .established .established .established .established p =
       (.established,p) := by cases p <;> rfl
+
+/-! ## 逐条原文—规则机器核验投影（第 19–24 条） -/
+
+/-- 第 19–24 条规范分句与省级推荐材料列举项。 -/
+@[legal_model, legal_non_action] inductive NationalListClause where
+  | art19Para1RecommendPower
+  | art19Para1MaterialStem
+  | art19Para1Item1ProjectIntro
+  | art19Para1Item2TransmissionIntro
+  | art19Para1Item3ProtectionReqs
+  | art19Para1Item4AudioVisual
+  | art20Para1PublicSuggestion
+  | art21Para1MultiRegionJoint
+  | art22Para1OrganizeReview
+  | art22Para2PanelMajority
+  | art22Para2CommitteeDeliberate
+  | art22Para3ReviewPrinciples
+  | art23Para1PublicNotice
+  | art23Para1TwentyDayMinimum
+  | art24Para1DraftAndSubmit
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19Para1RecommendModel : LegalModel (List NationalListClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 19) "1"
+    "省、自治区、直辖市人民政府可以从本省、自治区、直辖市非物质文化遗产代表性项目名录中向国务院文化主管部门推荐列入国家级非物质文化遗产代表性项目名录的项目。").literalModel
+    "省级人民政府可从省级名录向国务院文化主管部门推荐列入国家级名录的项目。"
+    "仅核对第 19 条第 1 款第 1 句。"
+    [.art19Para1RecommendPower]
+@[legal_model] def art19Para1RecommendMap : LegalModel.EnumerationMapping art19Para1RecommendModel :=
+  art19Para1RecommendModel.mapSingleExplicit "省、自治区、直辖市人民政府可以从本省、自治区、直辖市非物质文化遗产代表性项目名录中向国务院文化主管部门推荐列入国家级非物质文化遗产代表性项目名录的项目"
+  [.art19Para1RecommendPower]
+@[norm_projection] def art19Para1RecommendProjection : LegalModel.EnumerationProjection art19Para1RecommendModel :=
+  art19Para1RecommendMap.statement .permission "省、自治区、直辖市人民政府"
+    (decode := art19Para1RecommendMap.decodeExact
+      "从本省、自治区、直辖市非物质文化遗产代表性项目名录中向国务院文化主管部门推荐列入国家级非物质文化遗产代表性项目名录的项目"
+      "省、自治区、直辖市人民政府可以从本省、自治区、直辖市非物质文化遗产代表性项目名录中向国务院文化主管部门推荐列入国家级非物质文化遗产代表性项目名录的项目")
+
+@[legal_model] def art19Para1StemModel : LegalModel (List NationalListClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 19) "1"
+    "推荐时应当提交下列材料：").literalModel
+    "省级人民政府推荐时应当提交四类法定材料。"
+    "仅核对第 19 条第 1 款推荐材料统领句。"
+    [.art19Para1MaterialStem]
+@[legal_model] def art19Para1StemMap : LegalModel.EnumerationMapping art19Para1StemModel :=
+  art19Para1StemModel.mapSingleExplicit "推荐时应当提交下列材料" [.art19Para1MaterialStem]
+@[norm_projection] def art19Para1StemProjection : LegalModel.EnumerationProjection art19Para1StemModel :=
+  art19Para1StemMap.statement .duty "省、自治区、直辖市人民政府"
+    (decode := art19Para1StemMap.decodeExact
+      "提交项目介绍、传承情况介绍、保护要求、有助于说明项目的视听资料等材料"
+      "推荐时应当提交下列材料")
+    (prerequisites := ["推荐时"])
+    (proceduralTiming := some "推荐时")
+
+@[legal_model] def art19Para1ItemsModel : LegalModel (List NationalListClause) :=
+  recommendation.literalModel
+    "第 19 条第 1 款四项推荐材料全文。"
+    "核对第 19 条第 1 款四项推荐材料全文。"
+    [.art19Para1Item1ProjectIntro, .art19Para1Item2TransmissionIntro, .art19Para1Item3ProtectionReqs, .art19Para1Item4AudioVisual]
+@[legal_model] def art19Para1ItemsMap : LegalModel.EnumerationMapping art19Para1ItemsModel :=
+  art19Para1ItemsModel.mapAtoms [
+    ("（一）项目介绍，包括项目的名称、历史、现状和价值", .art19Para1Item1ProjectIntro),
+    ("（二）传承情况介绍，包括传承范围、传承谱系、传承人的技艺水平、传承活动的社会影响", .art19Para1Item2TransmissionIntro),
+    ("（三）保护要求，包括保护应当达到的目标和应当采取的措施、步骤、管理制度", .art19Para1Item3ProtectionReqs),
+    ("（四）有助于说明项目的视听资料等材料", .art19Para1Item4AudioVisual)
+  ]
+
+@[legal_model] def art20Para1Model : LegalModel (List NationalListClause) :=
+  proposal.literalModel
+    "公民、法人和其他组织可向省级政府或国务院文化主管部门提出列入国家级名录的建议。"
+    "仅核对第 20 条第 1 款。"
+    [.art20Para1PublicSuggestion]
+@[legal_model] def art20Para1Map : LegalModel.EnumerationMapping art20Para1Model :=
+  art20Para1Model.mapSingleExplicit "公民、法人和其他组织认为某项非物质文化遗产体现中华民族优秀传统文化，具有重大历史、文学、艺术、科学价值的，可以向省、自治区、直辖市人民政府或者国务院文化主管部门提出列入国家级非物质文化遗产代表性项目名录的建议"
+  [.art20Para1PublicSuggestion]
+@[norm_projection] def art20Para1Projection : LegalModel.EnumerationProjection art20Para1Model :=
+  art20Para1Map.statement .permission "公民、法人和其他组织"
+    (decode := art20Para1Map.decodeExact
+      "向省、自治区、直辖市人民政府或者国务院文化主管部门提出列入国家级非物质文化遗产代表性项目名录的建议"
+      "公民、法人和其他组织认为某项非物质文化遗产体现中华民族优秀传统文化，具有重大历史、文学、艺术、科学价值的，可以向省、自治区、直辖市人民政府或者国务院文化主管部门提出列入国家级非物质文化遗产代表性项目名录的建议")
+    (prerequisites := ["认为某项非物质文化遗产体现中华民族优秀传统文化，具有重大历史、文学、艺术、科学价值"])
+
+@[legal_model] def art21Para1Model : LegalModel (List NationalListClause) :=
+  joint.literalModel
+    "形式和内涵在两个以上地区均保持完整的相同项目可以同时列入国家级名录。"
+    "仅核对第 21 条第 1 款。"
+    [.art21Para1MultiRegionJoint]
+@[legal_model] def art21Para1Map : LegalModel.EnumerationMapping art21Para1Model :=
+  art21Para1Model.mapSingleExplicit "相同的非物质文化遗产项目，其形式和内涵在两个以上地区均保持完整的，可以同时列入国家级非物质文化遗产代表性项目名录"
+  [.art21Para1MultiRegionJoint]
+@[norm_projection] def art21Para1Projection : LegalModel.EnumerationProjection art21Para1Model :=
+  art21Para1Map.statement .permission "国务院文化主管部门"
+    (decode := art21Para1Map.decodeExact
+      "将相同的非物质文化遗产项目同时列入国家级非物质文化遗产代表性项目名录"
+      "相同的非物质文化遗产项目，其形式和内涵在两个以上地区均保持完整的，可以同时列入国家级非物质文化遗产代表性项目名录")
+    (prerequisites := ["相同的非物质文化遗产项目，其形式和内涵在两个以上地区均保持完整"])
+
+@[legal_model] def art22Para1Model : LegalModel (List NationalListClause) :=
+  review.literalModel
+    "国务院文化主管部门应当组织专家评审小组和专家评审委员会进行初评和审议。"
+    "仅核对第 22 条第 1 款。"
+    [.art22Para1OrganizeReview]
+@[legal_model] def art22Para1Map : LegalModel.EnumerationMapping art22Para1Model :=
+  art22Para1Model.mapSingleExplicit "国务院文化主管部门应当组织专家评审小组和专家评审委员会，对推荐或者建议列入国家级非物质文化遗产代表性项目名录的非物质文化遗产项目进行初评和审议"
+  [.art22Para1OrganizeReview]
+@[norm_projection] def art22Para1Projection : LegalModel.EnumerationProjection art22Para1Model :=
+  art22Para1Map.statement .duty "国务院文化主管部门"
+    (decode := art22Para1Map.decodeExact
+      "组织专家评审小组和专家评审委员会，对推荐或者建议列入国家级非物质文化遗产代表性项目名录的非物质文化遗产项目进行初评和审议"
+      "国务院文化主管部门应当组织专家评审小组和专家评审委员会，对推荐或者建议列入国家级非物质文化遗产代表性项目名录的非物质文化遗产项目进行初评和审议")
+
+@[legal_model] def art22Para2PanelModel : LegalModel (List NationalListClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 22) "2"
+    "初评意见应当经专家评审小组成员过半数通过。").literalModel
+    "初评意见应当经专家评审小组成员过半数通过。"
+    "仅核对第 22 条第 2 款第 1 句。"
+    [.art22Para2PanelMajority]
+@[legal_model] def art22Para2PanelMap : LegalModel.EnumerationMapping art22Para2PanelModel :=
+  art22Para2PanelModel.mapSingleExplicit "初评意见应当经专家评审小组成员过半数通过" [.art22Para2PanelMajority]
+@[norm_projection] def art22Para2PanelProjection : LegalModel.EnumerationProjection art22Para2PanelModel :=
+  art22Para2PanelMap.statement .procedure "专家评审小组"
+    (quantityConstraint := some "过半数")
+
+@[legal_model] def art22Para2CommitteeModel : LegalModel (List NationalListClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 22) "2"
+    "专家评审委员会对初评意见进行审议，提出审议意见。").literalModel
+    "专家评审委员会对初评意见进行审议，提出审议意见。"
+    "仅核对第 22 条第 2 款第 2 句。"
+    [.art22Para2CommitteeDeliberate]
+@[legal_model] def art22Para2CommitteeMap : LegalModel.EnumerationMapping art22Para2CommitteeModel :=
+  art22Para2CommitteeModel.mapSingleExplicit "专家评审委员会对初评意见进行审议，提出审议意见" [.art22Para2CommitteeDeliberate]
+@[norm_projection] def art22Para2CommitteeProjection : LegalModel.EnumerationProjection art22Para2CommitteeModel :=
+  art22Para2CommitteeMap.statement .procedure "专家评审委员会"
+    (decode := art22Para2CommitteeMap.decodeExact
+      "对初评意见进行审议，提出审议意见"
+      "专家评审委员会对初评意见进行审议，提出审议意见")
+
+@[legal_model] def art22Para3Model : LegalModel (List NationalListClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 22) "3"
+    "评审工作应当遵循公开、公平、公正的原则。").literalModel
+    "评审工作应当遵循公开、公平、公正的原则。"
+    "仅核对第 22 条第 3 款。投影类别 .purpose 沿用上游锁定提取记录（CnLawNational.N.Administrative.S056）并符合内核定义（立法目的与原则），但原文“应当遵循”仍具法定强制遵循效力，不得误读为可任选目标；后续若统一调整为 .duty，须同步变更上游记录与本投影。"
+    [.art22Para3ReviewPrinciples]
+@[legal_model] def art22Para3Map : LegalModel.EnumerationMapping art22Para3Model :=
+  art22Para3Model.mapSingleExplicit "评审工作应当遵循公开、公平、公正的原则" [.art22Para3ReviewPrinciples]
+@[norm_projection] def art22Para3Projection : LegalModel.EnumerationProjection art22Para3Model :=
+  art22Para3Map.statement .purpose "评审工作"
+    (decode := art22Para3Map.decodeExact
+      "遵循公开、公平、公正的原则"
+      "评审工作应当遵循公开、公平、公正的原则")
+
+@[legal_model] def art23Para1NoticeModel : LegalModel (List NationalListClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 23) "1"
+    "国务院文化主管部门应当将拟列入国家级非物质文化遗产代表性项目名录的项目予以公示，征求公众意见。").literalModel
+    "国务院文化主管部门应当公示拟列入国家级名录的项目并征求公众意见。"
+    "仅核对第 23 条第 1 款第 1 句。"
+    [.art23Para1PublicNotice]
+@[legal_model] def art23Para1NoticeMap : LegalModel.EnumerationMapping art23Para1NoticeModel :=
+  art23Para1NoticeModel.mapSingleExplicit "国务院文化主管部门应当将拟列入国家级非物质文化遗产代表性项目名录的项目予以公示，征求公众意见" [.art23Para1PublicNotice]
+@[norm_projection] def art23Para1NoticeProjection : LegalModel.EnumerationProjection art23Para1NoticeModel :=
+  art23Para1NoticeMap.statement .duty "国务院文化主管部门"
+    (decode := art23Para1NoticeMap.decodeExact
+      "将拟列入国家级非物质文化遗产代表性项目名录的项目予以公示，征求公众意见"
+      "国务院文化主管部门应当将拟列入国家级非物质文化遗产代表性项目名录的项目予以公示，征求公众意见")
+
+@[legal_model] def art23Para1DaysModel : LegalModel (List NationalListClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_056", "2011-02-25"⟩ (.ordinary 23) "1"
+    "公示时间不得少于二十日。").literalModel
+    "公示时间不得少于二十日。"
+    "仅核对第 23 条第 1 款第 2 句。"
+    [.art23Para1TwentyDayMinimum]
+@[legal_model] def art23Para1DaysMap : LegalModel.EnumerationMapping art23Para1DaysModel :=
+  art23Para1DaysModel.mapSingleExplicit "公示时间不得少于二十日" [.art23Para1TwentyDayMinimum]
+@[norm_projection] def art23Para1DaysProjection : LegalModel.EnumerationProjection art23Para1DaysModel :=
+  art23Para1DaysMap.statement .procedure "国务院文化主管部门"
+    (quantityConstraint := some "二十日")
+
+@[legal_model] def art24Para1Model : LegalModel (List NationalListClause) :=
+  listing.literalModel
+    "国务院文化主管部门据审议意见和公示结果拟订国家级名录并报国务院批准公布。"
+    "仅核对第 24 条第 1 款。"
+    [.art24Para1DraftAndSubmit]
+@[legal_model] def art24Para1Map : LegalModel.EnumerationMapping art24Para1Model :=
+  art24Para1Model.mapSingleExplicit "国务院文化主管部门根据专家评审委员会的审议意见和公示结果，拟订国家级非物质文化遗产代表性项目名录，报国务院批准、公布"
+  [.art24Para1DraftAndSubmit]
+@[norm_projection] def art24Para1Projection : LegalModel.EnumerationProjection art24Para1Model :=
+  art24Para1Map.statement .procedure "国务院文化主管部门"
+    (decode := art24Para1Map.decodeExact
+      "根据专家评审委员会的审议意见和公示结果，拟订国家级非物质文化遗产代表性项目名录，报国务院批准、公布"
+      "国务院文化主管部门根据专家评审委员会的审议意见和公示结果，拟订国家级非物质文化遗产代表性项目名录，报国务院批准、公布")
 
 end CnLaw.Semantics.IntangibleHeritage.NationalList

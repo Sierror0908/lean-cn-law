@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -21,7 +22,7 @@ open CnLaw CnLaw.Organization
   mainlyUnitResources : FactStatus
 
 @[legal_model] def serviceResult : LegalModel (ResultFacts → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-10-01", 2, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-08-29", 2, "1"⟩,
         "本法所称科技成果，是指通过科学研究与技术开发所产生的具有实用价值的成果。职务科技成果，是指执行研究开发机构、高等院校和企业等单位的工作任务，或者主要是利用上述单位的物质技术条件所完成的科技成果。"⟩
      methods := [.literal]
      conclusion := "先符合科技成果定义，再查执行单位任务或主要利用单位物质技术条件，二者有一即可。"
@@ -46,7 +47,7 @@ theorem unverified_resources (task : FactStatus) :
 协议须涵盖所查转化活动。返回可依约转化且单位应予支持的条件。 -/
 @[legal_model] def agreedConversion :
     LegalModel (ResultFacts → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-10-01", 19, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-08-29", 19, "1"⟩,
         "国家设立的研究开发机构、高等院校所取得的职务科技成果，完成人和参加人在不变更职务科技成果权属的前提下，可以根据与本单位的协议进行该项科技成果的转化，并享有协议规定的权益。该单位对上述科技成果转化活动应当予以支持。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨serviceResult.reading.source, .relatedProvision, "先依本法判断职务属性。"⟩]
@@ -71,7 +72,7 @@ theorem change_blocks_support (f : ResultFacts) (a e c : FactStatus) :
 /-- 单独核查阻碍禁令。参加人身份本身不能代替完成人或课题负责人身份。 -/
 @[legal_model] def obstruction :
     LegalModel (ResultFacts → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-10-01", 19, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-08-29", 19, "2"⟩,
         "科技成果完成人或者课题负责人，不得阻碍职务科技成果的转化，不得将职务科技成果及其技术资料和数据占为己有，侵犯单位的合法权益。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨serviceResult.reading.source, .relatedProvision, "阻碍对象须属职务科技成果。"⟩]
@@ -99,7 +100,7 @@ theorem lead_without_authorship (f : ResultFacts) (h : serviceResult.expected f 
 /-- 核对行为人是否为所查单位的职工。转让的实质定性由外部核定。 -/
 @[legal_model] def prohibitedTransfer :
     LegalModel (ResultFacts → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-10-01", 42, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-08-29", 42, "3"⟩,
         "职工不得将职务科技成果擅自转让或者变相转让。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨serviceResult.reading.source, .relatedProvision, "核实转让标的的职务属性。"⟩]
@@ -134,15 +135,15 @@ theorem agreement_no_immunity (f : ResultFacts) (a e u c : FactStatus)
 /-- 合同按所查事项取证，部分约定时分别运行。新发明与所查成果是否为合作产出分别输入。 -/
 @[legal_model] def defaults :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → DefaultRights) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-10-01", 40, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-08-29", 40, "1"⟩,
         "科技成果完成单位与其他单位合作进行科技成果转化的，应当依法由合同约定该科技成果有关权益的归属。合同未作约定的，按照下列原则办理："⟩
      methods := [.literal]
      supporting := [
-       ⟨⟨⟨.registered "cn_04_028", "2015-10-01", 40, "1.1"⟩,
+       ⟨⟨⟨.registered "cn_04_028", "2015-08-29", 40, "1.1"⟩,
         "（一）在合作转化中无新的发明创造的，该科技成果的权益，归该科技成果完成单位；"⟩, .relatedProvision, "无新发明创造时原成果的权益。"⟩,
-       ⟨⟨⟨.registered "cn_04_028", "2015-10-01", 40, "1.2"⟩,
+       ⟨⟨⟨.registered "cn_04_028", "2015-08-29", 40, "1.2"⟩,
         "（二）在合作转化中产生新的发明创造的，该新发明创造的权益归合作各方共有；"⟩, .relatedProvision, "新发明创造的共有。"⟩,
-       ⟨⟨⟨.registered "cn_04_028", "2015-10-01", 40, "1.3"⟩,
+       ⟨⟨⟨.registered "cn_04_028", "2015-08-29", 40, "1.3"⟩,
         "（三）对合作转化中产生的科技成果，各方都有实施该项科技成果的权利，转让该科技成果应经合作各方同意。"⟩, .relatedProvision, "合作产出的实施与转让。"⟩]
      conclusion := "应依法约定归属。未约定时按有无新发明创造分配相应权益。第三项以合作产生为准，实施与转让分开。"
      scopeNote := "先标明约定义务，再计算未约定时的补充规则。最后一项核拟转让时欠缺各方同意，不判断交易效力。"
@@ -199,7 +200,7 @@ theorem uncertain_contract (i u : FactStatus) :
 @[legal_model] def secrecy :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus →
       SecrecyDuties) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-10-01", 41, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_028", "2015-08-29", 41, "1"⟩,
         "科技成果完成单位与其他单位合作进行科技成果转化的，合作各方应当就保守技术秘密达成协议；当事人不得违反协议或者违反权利人有关保守技术秘密的要求，披露、允许他人使用该技术。"⟩
      methods := [.literal]
      conclusion := "合作各方应订保密协议。披露或允许他人使用技术时，违反协议或权利人保密要求任一即足。"
@@ -249,5 +250,327 @@ example :
         (fun s => (s.provision.article, s.provision.paragraph)) =
     [(2, "1"), (19, "1"), (19, "2"), (42, "3"), (40, "1"), (41, "1"),
      (40, "1.1"), (40, "1.2"), (40, "1.3")] := by decide
+
+/-! ## 逐条机器核验投影（第2、19、40、41、42条） -/
+
+@[legal_model, legal_non_action] inductive ResultRightsNormClause where
+  | art2p1ResultAndServiceResultDef
+  | art2p2ConversionDef
+  | art19p1LeadUnitPhrase
+  | art19p1AgreedConversionRight
+  | art19p1UnitSupportDuty
+  | art19p2NoObstructionFull
+  | art19p2NoObstructionClause
+  | art40p1ContractOwnershipDuty
+  | art40p1DefaultLeadClause
+  | art40p1DefaultOwnershipIntro
+  | art40p1Item1NoNewInvention
+  | art40p1Item2NewInventionJoint
+  | art40p1Item3ImplementAndTransferConsent
+  | art41p1SecrecyAgreementDuty
+  | art41p1NoUnauthorizedDisclosureOrUse
+  | art42p1UnitSecrecySystem
+  | art42p1EmployeeSecrecyDuty
+  | art42p2SecrecyProtocolPermission
+  | art42p2NoProtocolBreachOrCompetingConversion
+  | art42p3NoUnauthorizedTransfer
+  deriving DecidableEq, Repr
+
+@[legal_model] def art2p1Model : LegalModel (List ResultRightsNormClause) :=
+  serviceResult.reading.source.literalModel
+    "界定本法所称科技成果与职务科技成果的含义。"
+    "仅核对第2条第1款。"
+    [.art2p1ResultAndServiceResultDef]
+
+@[legal_model] def art2p1Mapping : LegalModel.EnumerationMapping art2p1Model :=
+  art2p1Model.mapSingleExplicit "本法所称科技成果，是指通过科学研究与技术开发所产生的具有实用价值的成果。职务科技成果，是指执行研究开发机构、高等院校和企业等单位的工作任务，或者主要是利用上述单位的物质技术条件所完成的科技成果"
+  [.art2p1ResultAndServiceResultDef]
+
+@[norm_projection] def art2p1Projection : LegalModel.EnumerationProjection art2p1Model :=
+  art2p1Mapping.statement .composition "本法"
+    (decode := art2p1Mapping.decodeExact
+      "界定科技成果和职务科技成果的含义"
+      "本法所称科技成果，是指通过科学研究与技术开发所产生的具有实用价值的成果。职务科技成果，是指执行研究开发机构、高等院校和企业等单位的工作任务，或者主要是利用上述单位的物质技术条件所完成的科技成果")
+
+@[legal_model] def art2p2Model : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 2 "2"
+    "本法所称科技成果转化，是指为提高生产力水平而对科技成果所进行的后续试验、开发、应用、推广直至形成新技术、新工艺、新材料、新产品，发展新产业等活动。").literalModel
+    "界定本法所称科技成果转化的含义。"
+    "仅核对第2条第2款。"
+    [.art2p2ConversionDef]
+
+@[legal_model] def art2p2Mapping : LegalModel.EnumerationMapping art2p2Model :=
+  art2p2Model.mapSingleExplicit "本法所称科技成果转化，是指为提高生产力水平而对科技成果所进行的后续试验、开发、应用、推广直至形成新技术、新工艺、新材料、新产品，发展新产业等活动"
+  [.art2p2ConversionDef]
+
+@[norm_projection] def art2p2Projection : LegalModel.EnumerationProjection art2p2Model :=
+  art2p2Mapping.statement .composition "本法"
+    (decode := art2p2Mapping.decodeExact
+      "界定科技成果转化的含义"
+      "本法所称科技成果转化，是指为提高生产力水平而对科技成果所进行的后续试验、开发、应用、推广直至形成新技术、新工艺、新材料、新产品，发展新产业等活动")
+
+@[legal_model] def art19p1LeadModel : LegalModel (List ResultRightsNormClause) :=
+  agreedConversion.reading.source.literalModel
+    "第19条第1款限定适用对象为国家设立的研究开发机构、高等院校所取得的职务科技成果。"
+    "覆盖第19条第1款款首限定短语原文。"
+    [.art19p1LeadUnitPhrase]
+
+@[legal_model] def art19p1LeadMapping : LegalModel.EnumerationMapping art19p1LeadModel :=
+  art19p1LeadModel.mapSingleExplicit "国家设立的研究开发机构、高等院校所取得的职务科技成果" [.art19p1LeadUnitPhrase]
+
+@[legal_model] def art19p1PermModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 19 "1"
+    "完成人和参加人在不变更职务科技成果权属的前提下，可以根据与本单位的协议进行该项科技成果的转化，并享有协议规定的权益。").literalModel
+    "完成人和参加人在不变更权属前提下可依与本单位协议转化职务科技成果并享有约定权益。"
+    "仅核对第19条第1款第一句主体行为许可。"
+    [.art19p1AgreedConversionRight]
+
+@[legal_model] def art19p1PermMapping : LegalModel.EnumerationMapping art19p1PermModel :=
+  art19p1PermModel.mapSingleExplicit "完成人和参加人在不变更职务科技成果权属的前提下，可以根据与本单位的协议进行该项科技成果的转化，并享有协议规定的权益"
+  [.art19p1AgreedConversionRight]
+
+@[norm_projection] def art19p1PermProjection : LegalModel.EnumerationProjection art19p1PermModel :=
+  art19p1PermMapping.statement .permission "职务科技成果完成人和参加人"
+    (decode := art19p1PermMapping.decodeExact
+      "根据与本单位的协议进行该项科技成果的转化，并享有协议规定的权益"
+      "完成人和参加人在不变更职务科技成果权属的前提下，可以根据与本单位的协议进行该项科技成果的转化，并享有协议规定的权益")
+    (prerequisites := ["不变更职务科技成果权属"])
+
+@[legal_model] def art19p1DutyModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 19 "1"
+    "该单位对上述科技成果转化活动应当予以支持。").literalModel
+    "国家设立的研发机构、高等院校对完成人和参加人依约进行的转化活动应当予以支持。"
+    "仅核对第19条第1款第二句支持义务。"
+    [.art19p1UnitSupportDuty]
+
+@[legal_model] def art19p1DutyMapping : LegalModel.EnumerationMapping art19p1DutyModel :=
+  art19p1DutyModel.mapSingleExplicit "该单位对上述科技成果转化活动应当予以支持" [.art19p1UnitSupportDuty]
+
+@[norm_projection] def art19p1DutyProjection : LegalModel.EnumerationProjection art19p1DutyModel :=
+  art19p1DutyMapping.statement .duty "国家设立的研究开发机构、高等院校"
+    (decode := art19p1DutyMapping.decodeExact
+      "对职务科技成果完成人和参加人转化科技成果的活动予以支持"
+      "该单位对上述科技成果转化活动应当予以支持")
+
+@[legal_model] def art19p2FullModel : LegalModel (List ResultRightsNormClause) :=
+  obstruction.reading.source.literalModel
+    "科技成果完成人或者课题负责人不得阻碍转化或侵占职务科技成果及其技术资料和数据。"
+    "仅核对第19条第2款完整引文记录。"
+    [.art19p2NoObstructionFull]
+
+@[legal_model] def art19p2FullMapping : LegalModel.EnumerationMapping art19p2FullModel :=
+  art19p2FullModel.mapSingleExplicit "科技成果完成人或者课题负责人，不得阻碍职务科技成果的转化，不得将职务科技成果及其技术资料和数据占为己有，侵犯单位的合法权益"
+  [.art19p2NoObstructionFull]
+
+@[norm_projection] def art19p2FullProjection : LegalModel.EnumerationProjection art19p2FullModel :=
+  art19p2FullMapping.statement .prohibition "科技成果完成人或者课题负责人"
+    (decode := art19p2FullMapping.decodeExact
+      "阻碍职务科技成果的转化，将职务科技成果及其技术资料和数据占为己有，侵犯单位的合法权益"
+      "科技成果完成人或者课题负责人，不得阻碍职务科技成果的转化，不得将职务科技成果及其技术资料和数据占为己有，侵犯单位的合法权益")
+
+@[legal_model] def art19p2ClauseModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 19 "2"
+    "不得阻碍职务科技成果的转化，不得将职务科技成果及其技术资料和数据占为己有，侵犯单位的合法权益。").literalModel
+    "禁止阻碍职务科技成果转化或将职务科技成果及其技术资料和数据占为己有。"
+    "仅核对第19条第2款无主体引文抽取记录。"
+    [.art19p2NoObstructionClause]
+
+@[legal_model] def art19p2ClauseMapping : LegalModel.EnumerationMapping art19p2ClauseModel :=
+  art19p2ClauseModel.mapSingleExplicit "不得阻碍职务科技成果的转化，不得将职务科技成果及其技术资料和数据占为己有，侵犯单位的合法权益" [.art19p2NoObstructionClause]
+
+@[norm_projection] def art19p2ClauseProjection : LegalModel.EnumerationProjection art19p2ClauseModel :=
+  art19p2ClauseMapping.statement .prohibition "科技成果完成人或者课题负责人"
+    (decode := art19p2ClauseMapping.decodeExact
+      "阻碍职务科技成果的转化，将职务科技成果及其技术资料和数据占为己有，侵犯单位的合法权益"
+      "不得阻碍职务科技成果的转化，不得将职务科技成果及其技术资料和数据占为己有，侵犯单位的合法权益")
+
+@[legal_model] def art40p1DutyModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 40 "1"
+    "科技成果完成单位与其他单位合作进行科技成果转化的，应当依法由合同约定该科技成果有关权益的归属。").literalModel
+    "科技成果完成单位与其他单位合作进行科技成果转化的，应当依法由合同约定权益归属。"
+    "仅核对第40条第1款第一句约定义务。"
+    [.art40p1ContractOwnershipDuty]
+
+@[legal_model] def art40p1DutyMapping : LegalModel.EnumerationMapping art40p1DutyModel :=
+  art40p1DutyModel.mapSingleExplicit "科技成果完成单位与其他单位合作进行科技成果转化的，应当依法由合同约定该科技成果有关权益的归属" [.art40p1ContractOwnershipDuty]
+
+@[norm_projection] def art40p1DutyProjection : LegalModel.EnumerationProjection art40p1DutyModel :=
+  art40p1DutyMapping.statement .duty "科技成果完成单位与其他单位"
+    (decode := art40p1DutyMapping.decodeExact
+      "依法由合同约定该科技成果有关权益的归属"
+      "科技成果完成单位与其他单位合作进行科技成果转化的，应当依法由合同约定该科技成果有关权益的归属")
+    (prerequisites := ["合作进行科技成果转化"])
+
+@[legal_model] def art40p1DefaultLeadModel : LegalModel (List ResultRightsNormClause) :=
+  defaults.reading.source.literalModel
+    "合同未作约定的，按照第40条第1款所列原则办理。"
+    "覆盖第40条第1款第二句统领短语原文。"
+    [.art40p1DefaultLeadClause]
+
+@[legal_model] def art40p1DefaultLeadMapping : LegalModel.EnumerationMapping art40p1DefaultLeadModel :=
+  art40p1DefaultLeadModel.mapSingleExplicit "合同未作约定的，按照下列原则办理" [.art40p1DefaultLeadClause]
+
+@[legal_model] def art40p1DefaultModel : LegalModel (List ResultRightsNormClause) :=
+  LegalModel.literal
+    (serviceResult.reading.source.atPosition 40 "1"
+      "合同未作约定的，按照下列原则办理：\n（一）在合作转化中无新的发明创造的，该科技成果的权益，归该科技成果完成单位；\n（二）在合作转化中产生新的发明创造的，该新发明创造的权益归合作各方共有；\n（三）对合作转化中产生的科技成果，各方都有实施该项科技成果的权利，转让该科技成果应经合作各方同意。")
+    "合同未作约定时按第40条第1款三项补充原则确定原成果、新发明及合作产出权益。"
+    "逐项覆盖第40条第1款第二句及三项实质原文。"
+    [.art40p1DefaultOwnershipIntro, .art40p1Item1NoNewInvention,
+     .art40p1Item2NewInventionJoint, .art40p1Item3ImplementAndTransferConsent]
+    (supporting := defaults.reading.supporting)
+
+@[legal_model] def art40p1DefaultMapping : LegalModel.EnumerationMapping art40p1DefaultModel :=
+  art40p1DefaultModel.mapAtoms [
+    ("合同未作约定的，按照下列原则办理", .art40p1DefaultOwnershipIntro),
+    ("在合作转化中无新的发明创造的，该科技成果的权益，归该科技成果完成单位", .art40p1Item1NoNewInvention),
+    ("在合作转化中产生新的发明创造的，该新发明创造的权益归合作各方共有", .art40p1Item2NewInventionJoint),
+    ("对合作转化中产生的科技成果，各方都有实施该项科技成果的权利，转让该科技成果应经合作各方同意", .art40p1Item3ImplementAndTransferConsent)]
+
+theorem art40p1DefaultMapping_decode_pinned :
+    art40p1DefaultMapping.decode "合同未作约定的，按照下列原则办理" = some [.art40p1DefaultOwnershipIntro] ∧
+    art40p1DefaultMapping.decode "在合作转化中无新的发明创造的，该科技成果的权益，归该科技成果完成单位" = some [.art40p1Item1NoNewInvention] ∧
+    art40p1DefaultMapping.decode "在合作转化中产生新的发明创造的，该新发明创造的权益归合作各方共有" = some [.art40p1Item2NewInventionJoint] ∧
+    art40p1DefaultMapping.decode "对合作转化中产生的科技成果，各方都有实施该项科技成果的权利，转让该科技成果应经合作各方同意" = some [.art40p1Item3ImplementAndTransferConsent] := by
+  simp [art40p1DefaultMapping, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art40p1DefaultProjection : LegalModel.EnumerationProjection art40p1DefaultModel :=
+  art40p1DefaultMapping.statement .composition "合作各方"
+    (decode := fun text => do
+      let [intro, body] := text.splitOn "：" | none
+      let head ← match intro with
+        | "合同未作约定时科技成果权益归属原则" => some ResultRightsNormClause.art40p1DefaultOwnershipIntro
+        | _ => none
+      let items ← (body.splitOn "；").mapM fun part => match part with
+        | "无新发明创造的权益归完成单位" => some ResultRightsNormClause.art40p1Item1NoNewInvention
+        | "产生新发明创造的权益归合作各方共有" => some ResultRightsNormClause.art40p1Item2NewInventionJoint
+        | "各方都有实施权，转让需经合作各方同意" => some ResultRightsNormClause.art40p1Item3ImplementAndTransferConsent
+        | _ => none
+      guard (!items.isEmpty)
+      return head :: items)
+    (prerequisites := ["合同未作约定"])
+    (variants := [
+      (fun s => s.replace "无新发明创造的权益归完成单位；产生新发明创造的权益归合作各方共有"
+        "产生新发明创造的权益归合作各方共有；无新发明创造的权益归完成单位", some true),
+      (fun s => s.replace "；各方都有实施权，转让需经合作各方同意" "", some false),
+      (fun s => s.replace "各方都有实施权，转让需经合作各方同意" "依法由合同约定该科技成果有关权益的归属", none)])
+    (wrongStatements := [
+      "合同未作约定时科技成果权益归属原则：无新发明创造的权益归完成单位；产生新发明创造的权益归合作各方共有"])
+    (joinPrintedLines := true)
+
+@[legal_model] def art41p1DutyModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 41 "1"
+    "科技成果完成单位与其他单位合作进行科技成果转化的，合作各方应当就保守技术秘密达成协议；").literalModel
+    "合作进行科技成果转化的各方应当就保守技术秘密达成协议。"
+    "仅核对第41条第1款前分句。"
+    [.art41p1SecrecyAgreementDuty]
+
+@[legal_model] def art41p1DutyMapping : LegalModel.EnumerationMapping art41p1DutyModel :=
+  art41p1DutyModel.mapSingleExplicit "科技成果完成单位与其他单位合作进行科技成果转化的，合作各方应当就保守技术秘密达成协议" [.art41p1SecrecyAgreementDuty]
+
+@[norm_projection] def art41p1DutyProjection : LegalModel.EnumerationProjection art41p1DutyModel :=
+  art41p1DutyMapping.statement .duty "合作各方"
+    (decode := art41p1DutyMapping.decodeExact
+      "就保守技术秘密达成协议"
+      "科技成果完成单位与其他单位合作进行科技成果转化的，合作各方应当就保守技术秘密达成协议")
+    (prerequisites := ["科技成果完成单位与其他单位合作进行科技成果转化"])
+
+@[legal_model] def art41p1BanModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 41 "1"
+    "当事人不得违反协议或者违反权利人有关保守技术秘密的要求，披露、允许他人使用该技术。").literalModel
+    "当事人不得违反协议或权利人保密要求披露、允许他人使用该技术。"
+    "仅核对第41条第1款后分句。"
+    [.art41p1NoUnauthorizedDisclosureOrUse]
+
+@[legal_model] def art41p1BanMapping : LegalModel.EnumerationMapping art41p1BanModel :=
+  art41p1BanModel.mapSingleExplicit "当事人不得违反协议或者违反权利人有关保守技术秘密的要求，披露、允许他人使用该技术" [.art41p1NoUnauthorizedDisclosureOrUse]
+
+@[norm_projection] def art41p1BanProjection : LegalModel.EnumerationProjection art41p1BanModel :=
+  art41p1BanMapping.statement .prohibition "当事人"
+    (decode := art41p1BanMapping.decodeExact
+      "不得违反协议或者违反权利人有关保守技术秘密的要求，披露、允许他人使用该技术"
+      "当事人不得违反协议或者违反权利人有关保守技术秘密的要求，披露、允许他人使用该技术")
+
+@[legal_model] def art42p1UnitModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 42 "1"
+    "企业、事业单位应当建立健全技术秘密保护制度，保护本单位的技术秘密。").literalModel
+    "企业、事业单位应当建立健全技术秘密保护制度以保护本单位技术秘密。"
+    "仅核对第42条第1款前句。"
+    [.art42p1UnitSecrecySystem]
+
+@[legal_model] def art42p1UnitMapping : LegalModel.EnumerationMapping art42p1UnitModel :=
+  art42p1UnitModel.mapSingleExplicit "企业、事业单位应当建立健全技术秘密保护制度，保护本单位的技术秘密" [.art42p1UnitSecrecySystem]
+
+@[norm_projection] def art42p1UnitProjection : LegalModel.EnumerationProjection art42p1UnitModel :=
+  art42p1UnitMapping.statement .duty "企业、事业单位"
+    (decode := art42p1UnitMapping.decodeExact
+      "建立健全技术秘密保护制度，保护本单位的技术秘密"
+      "企业、事业单位应当建立健全技术秘密保护制度，保护本单位的技术秘密")
+
+@[legal_model] def art42p1EmpModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 42 "1"
+    "职工应当遵守本单位的技术秘密保护制度。").literalModel
+    "职工应当遵守本单位的技术秘密保护制度。"
+    "仅核对第42条第1款后句。"
+    [.art42p1EmployeeSecrecyDuty]
+
+@[legal_model] def art42p1EmpMapping : LegalModel.EnumerationMapping art42p1EmpModel :=
+  art42p1EmpModel.mapSingleExplicit "职工应当遵守本单位的技术秘密保护制度" [.art42p1EmployeeSecrecyDuty]
+
+@[norm_projection] def art42p1EmpProjection : LegalModel.EnumerationProjection art42p1EmpModel :=
+  art42p1EmpMapping.statement .duty "职工"
+    (decode := art42p1EmpMapping.decodeExact
+      "遵守本单位的技术秘密保护制度"
+      "职工应当遵守本单位的技术秘密保护制度")
+
+@[legal_model] def art42p2PermModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 42 "2"
+    "企业、事业单位可以与参加科技成果转化的有关人员签订在职期间或者离职、离休、退休后一定期限内保守本单位技术秘密的协议；").literalModel
+    "企业、事业单位可与参与转化人员签订在职及离职后一定期限内保守技术秘密协议。"
+    "仅核对第42条第2款前分句。"
+    [.art42p2SecrecyProtocolPermission]
+
+@[legal_model] def art42p2PermMapping : LegalModel.EnumerationMapping art42p2PermModel :=
+  art42p2PermModel.mapSingleExplicit "企业、事业单位可以与参加科技成果转化的有关人员签订在职期间或者离职、离休、退休后一定期限内保守本单位技术秘密的协议"
+  [.art42p2SecrecyProtocolPermission]
+
+@[norm_projection] def art42p2PermProjection : LegalModel.EnumerationProjection art42p2PermModel :=
+  art42p2PermMapping.statement .permission "企业、事业单位"
+    (decode := art42p2PermMapping.decodeExact
+      "与参加科技成果转化的有关人员签订在职期间或者离职、离休、退休后一定期限内保守本单位技术秘密的协议"
+      "企业、事业单位可以与参加科技成果转化的有关人员签订在职期间或者离职、离休、退休后一定期限内保守本单位技术秘密的协议")
+
+@[legal_model] def art42p2BanModel : LegalModel (List ResultRightsNormClause) :=
+  (serviceResult.reading.source.atPosition 42 "2"
+    "有关人员不得违反协议约定，泄露本单位的技术秘密和从事与原单位相同的科技成果转化活动。").literalModel
+    "有关人员不得违反保密协议约定泄露技术秘密或从事与原单位相同的科技成果转化活动。"
+    "仅核对第42条第2款后分句。"
+    [.art42p2NoProtocolBreachOrCompetingConversion]
+
+@[legal_model] def art42p2BanMapping : LegalModel.EnumerationMapping art42p2BanModel :=
+  art42p2BanModel.mapSingleExplicit "有关人员不得违反协议约定，泄露本单位的技术秘密和从事与原单位相同的科技成果转化活动"
+  [.art42p2NoProtocolBreachOrCompetingConversion]
+
+@[norm_projection] def art42p2BanProjection : LegalModel.EnumerationProjection art42p2BanModel :=
+  art42p2BanMapping.statement .prohibition "有关人员"
+    (decode := art42p2BanMapping.decodeExact
+      "不得违反协议约定，泄露本单位的技术秘密和从事与原单位相同的科技成果转化活动"
+      "有关人员不得违反协议约定，泄露本单位的技术秘密和从事与原单位相同的科技成果转化活动")
+
+@[legal_model] def art42p3Model : LegalModel (List ResultRightsNormClause) :=
+  prohibitedTransfer.reading.source.literalModel
+    "职工不得将职务科技成果擅自转让或者变相转让。"
+    "仅核对第42条第3款。"
+    [.art42p3NoUnauthorizedTransfer]
+
+@[legal_model] def art42p3Mapping : LegalModel.EnumerationMapping art42p3Model :=
+  art42p3Model.mapSingleExplicit "职工不得将职务科技成果擅自转让或者变相转让" [.art42p3NoUnauthorizedTransfer]
+
+@[norm_projection] def art42p3Projection : LegalModel.EnumerationProjection art42p3Model :=
+  art42p3Mapping.statement .prohibition "职工"
+    (decode := art42p3Mapping.decodeExact
+      "不得将职务科技成果擅自转让或者变相转让"
+      "职工不得将职务科技成果擅自转让或者变相转让")
 
 end CnLaw.Semantics.ResearchCollaboration.ResultRights

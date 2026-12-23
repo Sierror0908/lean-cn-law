@@ -1,0 +1,1070 @@
+[
+  {
+    "law_id": "cn_03_010",
+    "article": "1",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art1_purpose_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art2_definition_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "3",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art3_territorial_scope_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art4_lawfulness_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "5",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art5_good_faith_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art6_exclusive_operation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art7_domestic_insurer_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art8_sector_separation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art9_regulatory_authority_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art10_contract_and_parties_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art11_fairness_voluntariness_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art12_insurable_interest_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art13_formation_effectiveness_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art14_premium_liability_start_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art15_asymmetric_rescission_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art16_disclosure_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art16_post_two_year_accident_never_exempt_or_refund"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art16_two_year_bar_dual_disagreement_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art16_two_year_nontautological_witnesses"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art17_standard_exemption_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art18_contract_content_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art19_invalid_standard_clauses_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art20_contract_modification_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.GeneralAndContractFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.GeneralAndContractFormation.art21_accident_notice_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art32_age_misstatement_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art32_causation_universal_boundaries"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art33_incapacity_death_insurance_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art33_art34_parent_minor_transfer_asymmetry"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art34_death_contract_consent_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art35_premium_payment_modes_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art36_instalment_grace_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art38_life_premium_no_litigation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art39_beneficiary_designation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art40_beneficiary_shares_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art41_beneficiary_change_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art42_estate_reversion_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art43_intentional_harm_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art44_suicide_exclusion_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art45_intentional_crime_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "46",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PersonalInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PersonalInsuranceContracts.art46_no_personal_subrogation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art48_no_interest_claim_barred_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art51_subject_safety_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art53_premium_reduction_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art54_rescission_refund_tracks_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art55_valuation_coverage_ratio_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art58_partial_loss_rescission_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art59_salvage_rights_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art60_property_subrogation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art61_subrogation_waiver_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art62_family_staff_subrogation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art63_subrogation_cooperation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art64_investigation_expense_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art65_direct_claim_delay_dual_disagreement_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art65_direct_claim_nontautological_witnesses"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art65_liability_direct_pay_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.PropertyInsuranceContracts",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.PropertyInsuranceContracts.art66_liability_defense_costs_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art67_establishment_approval_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art68_establishment_conditions_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art69_registered_capital_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art70_application_submission_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art71_preparation_approval_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art72_preparation_period_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art73_commencement_approval_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art74_branch_approval_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "75",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art75_branch_materials_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art76_branch_approval_procedure_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "77",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art77_commercial_registration_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "78",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art78_license_lapse_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "79",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art79_overseas_entity_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "80",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art80_foreign_rep_office_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "81",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art81_officer_qualification_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art82_officer_disqualified_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art83_officer_liability_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art84_major_change_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art85_actuarial_compliance_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art86_truthful_reporting_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art87_record_retention_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "88",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art88_intermediary_report_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "89",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art89_company_dissolution_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art90_bankruptcy_petition_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "91",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art91_bankruptcy_distribution_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art92_life_policy_transfer_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "93",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art93_license_cancellation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.CompanyFormationAndGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.CompanyFormationAndGovernance.art94_company_law_fallback_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art95_business_scope_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "96",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art96_reinsurance_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art97_guarantee_deposit_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art98_liability_reserves_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art99_reserve_fund_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "100",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art100_protection_fund_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art101_minimum_solvency_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art102_retained_premium_cap_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art103_single_risk_unit_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art104_risk_catastrophe_filing_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art105_prudent_reinsurance_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art106_fund_utilization_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art107_asset_management_company_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art108_related_party_systems_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "109",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art109_abusive_related_transaction_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "110",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art110_major_disclosure_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "111",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art111_sales_personnel_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "112",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art112_agent_management_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "113",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art113_license_use_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "114",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art114_fair_clauses_timely_claims_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art115_fair_competition_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "116",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art116_prohibited_conduct_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "117",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art117_agent_definition_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "118",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art118_broker_definition_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "119",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art119_intermediary_licensing_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "120",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art120_intermediary_capital_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art121_intermediary_officer_qual_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art122_practitioner_qual_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art123_premises_books_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "124",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art124_deposit_or_liability_ins_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "125",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art125_single_life_insurer_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "126",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art126_agency_agreement_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "127",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art127_agency_liability_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "128",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art128_broker_liability_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "129",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art129_independent_appraisal_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "130",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art130_commission_restriction_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "131",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art131_intermediary_prohibited_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "132",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.AgentsAndBrokers",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.AgentsAndBrokers.art132_cross_applied_duties_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "133",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art133_supervision_principles_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "134",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art134_rulemaking_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "135",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art135_clauses_rates_tracks_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "136",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art136_illegal_clauses_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "137",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art137_solvency_monitoring_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "138",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art138_solvency_deficiency_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "139",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art139_corrective_order_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "140",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art140_rectification_group_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "141",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art141_rectification_supervision_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "142",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art142_rectification_business_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "143",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art143_rectification_termination_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "144",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art144_takeover_grounds_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "145",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art145_takeover_announcement_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "146",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art146_takeover_max_two_years_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "147",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art147_takeover_termination_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "148",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art148_regulator_bankruptcy_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "149",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art149_revocation_liquidation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "150",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art150_shareholder_info_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "151",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art151_abusive_shareholder_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "152",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art152_supervisory_interview_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "153",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art153_exit_ban_asset_freeze_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "154",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art154_supervisory_investigation_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "155",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art155_cooperation_duty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "156",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art156_regulator_staff_integrity_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "157",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.IndustrySupervision",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.IndustrySupervision.art157_inter_agency_coord_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "158",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art158_illegal_operation_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "159",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art159_illegal_intermediary_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "159",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art159_non_monotonic_fine_ceiling_cliff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "160",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art160_exceed_scope_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "161",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art161_art116_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "162",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art162_art84_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "163",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art163_underwriting_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "164",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art164_prudential_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "165",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art165_intermediary_art131_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "166",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art166_intermediary_ops_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "167",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art167_unqualified_appointment_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "168",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art168_license_trafficking_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "169",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art169_two_stage_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "170",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart1",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art170_major_violation_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "171",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art171_responsible_personnel_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "172",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art172_boundary_overlap_witness"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "172",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art172_individual_agent_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "173",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art173_foreign_rep_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "174",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art174_insurance_fraud_admin_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "175",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art175_civil_liability_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "176",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art176_public_security_penalty_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "177",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art177_industry_entry_ban_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "178",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art178_official_disciplinary_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "179",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art179_criminal_liability_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "180",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art180_association_membership_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "181",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art181_other_orgs_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "182",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art182_marine_insurance_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "183",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art183_foreign_insurer_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "184",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art184_agricultural_compulsory_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "185",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.LegalLiabilityPart2AndSupp",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart2AndSupp.art185_commencement_date_full_spec"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.BusinessOperationsAndSolvency",
+    "theorem": "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.BusinessOperationsAndSolvency.art97_exact_twenty_percent_boundary_witnesses"
+  }
+]

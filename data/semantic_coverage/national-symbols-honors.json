@@ -1,0 +1,524 @@
+[
+  {
+    "law_id": "cn_02_041",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art2_scope_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art3_republic_medal_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art3_friendship_medal_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art3_friendship_excludes_non_foreigner"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art4_honorary_title_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art4_people_prefix_still_requires_npcsc_determination"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art5_proposal_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art6_decision_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art7_regular_conferral_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art8_direct_conferral_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art7_vs_art8_direct_channel_restricted_to_friendship"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art9_ceremony_timing_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.EstablishmentAndConferral.art10_merit_register_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art11_privilege_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art12_publicity_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art14_care_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art15_custody_iff_and_exclusive"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art15_state_custody_pending_if_designee_unknown"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art15_profit_ban_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art15_profit_ban_survives_custody_transfer"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art16_unambiguous_dates"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art16_posthumous_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art16_disagree_domain_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art16_effective_day_disagreeOn"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art17_conduct_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art19_work_office_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art20_parallel_commendation_iff"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art21_commencement_boundaries"
+  },
+  {
+    "law_id": "cn_02_041",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration",
+    "theorem": "CnLaw.Semantics.Constitutional.StateHonors.RightsCustodyAndAdministration.art21_in_force_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art2_design_compliance_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art3_respect_duty_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art4_organ_display_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art5_venue_display_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art6_seal_duty_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art7_website_display_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art4_vs_art6_art7_township_government_differentiation"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art8_document_print_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.OfficialDisplayAndSeals.art8_item2_requires_official_capacity"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art9_permitted_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art10_permitted_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art11_two_stage_approval_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art12_extra_scope_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art12_unilateral_office_insufficient"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art13_prohibited_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art15_education_media_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art17_supervision_division_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art18_route_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art18_detention_edges"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art18_detention_limit_iff"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art19_dual_commencement_boundaries"
+  },
+  {
+    "law_id": "cn_02_021",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalEmblem.PermittedUseProhibitionsAndLiability.art19_commencement_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art2_anthem_identity_cases"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art3_respect_duty_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art5_advocated_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art7_etiquette_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art8_prohibited_use_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art9_special_authority_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art11_school_education_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art12_media_publicity_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art13_broadcast_tier_boundary"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art13_broadcast_duty_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art14_supervision_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art15_insult_sanction_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art15_sanction_edges"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art15_detention_limit_iff"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art16_commencement_boundaries"
+  },
+  {
+    "law_id": "cn_02_042",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalAnthem.EtiquetteBroadcastAndLiability.art16_in_force_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art2_making_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art3_flag_size_and_ratio_boundaries"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art3_flag_size_and_proportion_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art4_respect_duty_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art8_permitted_display_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art9_usage_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art10_diplomatic_rule_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art11_military_rule_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art12_vessel_authority_bijection"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art21_education_media_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art22_supervision_division_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art24_dual_commencement_boundaries"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art24_commencement_iff"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art24_all_standard_sizes_exact_three_to_two"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art24_star_geometry_boundaries"
+  },
+  {
+    "law_id": "cn_02_018",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance",
+    "theorem": "CnLaw.Semantics.Constitutional.NationalFlag.SpecificationsAuthorityAndGovernance.art24_star_geometry_iff"
+  }
+]

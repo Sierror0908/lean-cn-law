@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -16,7 +17,7 @@ open CnLaw CnLaw.Organization
 /-! ## 第15条：两方履行分别核对 -/
 
 @[legal_source] def art15 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_008", "2021-04-29", ⟨15, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_008", "2021-04-29", 15, "1"⟩
   quotation := "本法规定必须经商检机构检验的出口商品的发货人或者其代理人，应当在商检机构规定的地点和期限内，向商检机构报检。商检机构应当在国家商检部门统一规定的期限内检验完毕，并出具检验证单。"
 
 /-- 前两项分别表示发货人、其代理人向商检机构报检，地点与期限针对同一次报检。 -/
@@ -66,7 +67,7 @@ theorem agent_without_certificate :
 /-! ## 第16条：只比较本次报关出口与核定的最后时点 -/
 
 @[legal_source] def art16 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_008", "2021-04-29", ⟨16, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_008", "2021-04-29", 16, "1"⟩
   quotation := "经商检机构检验合格发给检验证单的出口商品，应当在商检机构规定的期限内报关出口；超过期限的，应当重新报检。"
 
 /-- 时点对依次为报关出口时点及截止时点。缺少任何一项则不能比较。 -/
@@ -102,7 +103,7 @@ theorem deadline_edges (d : Nat) :
 /-! ## 第17条：两类生产者及实际使用的包装容器 -/
 
 @[legal_source] def art17 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_008", "2021-04-29", ⟨17, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_008", "2021-04-29", 17, "1"⟩
   quotation := "为出口危险货物生产包装容器的企业，必须申请商检机构进行包装容器的性能鉴定。生产出口危险货物的企业，必须申请商检机构进行包装容器的使用鉴定。使用未经鉴定合格的包装容器的危险货物，不准出口。"
 
 @[legal_model] structure PackagingResult where
@@ -143,7 +144,7 @@ theorem distinct_manufacturers :
 /-! ## 第18条：申请先后与装运禁止独立 -/
 
 @[legal_source] def art18 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_008", "2021-04-29", ⟨18, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_008", "2021-04-29", 18, "1"⟩
   quotation := "对装运出口易腐烂变质食品的船舱和集装箱，承运人或者装箱单位必须在装货前申请检验。未经检验合格的，不准装运。"
 
 /-- 核对一次已发生的申请。申请者身份与申请时点未核实时保留未定。 -/
@@ -200,5 +201,166 @@ theorem loading_edges :
       (.established, .established) ∧
     shipment.expected ⟨.established, .established, .established, .negated, some (1,1), .established⟩ =
       (.negated, .negated) := by decide
+
+
+/-! ## NormVerify 逐条结构化对照投影 -/
+
+/-- 本模块已建模条款的逐条结构化规范分句索引（供 NormVerify 机器对照核验）。 -/
+@[legal_model, legal_non_action] inductive InspectionExportNormClause where
+  | art15_r0
+  | art15_r1
+  | art16_r0
+  | art16_r1
+  | art17_r0
+  | art17_r1
+  | art17_r2
+  | art18_r0
+  | art18_r1
+  deriving DecidableEq
+
+@[legal_model] def ieexpArt15R0Model : LegalModel (List InspectionExportNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 15 "1"
+    "本法规定必须经商检机构检验的出口商品的发货人或者其代理人，应当在商检机构规定的地点和期限内，向商检机构报检。").literalModel
+    "第15条第1款规定：出口商品的发货人或者其代理人——向商检机构报检。"
+    "仅核对第15条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art15_r0]
+
+@[legal_model] def ieexpArt15R0Mapping : LegalModel.EnumerationMapping ieexpArt15R0Model :=
+  ieexpArt15R0Model.mapSingleExplicit "本法规定必须经商检机构检验的出口商品的发货人或者其代理人，应当在商检机构规定的地点和期限内，向商检机构报检" [.art15_r0]
+
+@[norm_projection] def ieexpArt15R0Projection : LegalModel.EnumerationProjection ieexpArt15R0Model :=
+  ieexpArt15R0Mapping.statement .duty "出口商品的发货人或者其代理人"
+    (decode := ieexpArt15R0Mapping.decodeExact "向商检机构报检"
+      "本法规定必须经商检机构检验的出口商品的发货人或者其代理人，应当在商检机构规定的地点和期限内，向商检机构报检")
+    (prerequisites := ["商品属于本法规定必须经商检机构检验的出口商品"])
+    (proceduralTiming := some "在商检机构规定的地点和期限内")
+
+@[legal_model] def ieexpArt15R1Model : LegalModel (List InspectionExportNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 15 "1"
+    "商检机构应当在国家商检部门统一规定的期限内检验完毕，并出具检验证单。").literalModel
+    "第15条第1款规定：商检机构——检验完毕并出具检验证单。"
+    "仅核对第15条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art15_r1]
+
+@[legal_model] def ieexpArt15R1Mapping : LegalModel.EnumerationMapping ieexpArt15R1Model :=
+  ieexpArt15R1Model.mapSingleExplicit "商检机构应当在国家商检部门统一规定的期限内检验完毕，并出具检验证单" [.art15_r1]
+
+@[norm_projection] def ieexpArt15R1Projection : LegalModel.EnumerationProjection ieexpArt15R1Model :=
+  ieexpArt15R1Mapping.statement .duty "商检机构"
+    (decode := ieexpArt15R1Mapping.decodeExact "检验完毕并出具检验证单"
+      "商检机构应当在国家商检部门统一规定的期限内检验完毕，并出具检验证单")
+    (proceduralTiming := some "在国家商检部门统一规定的期限内")
+
+@[legal_model] def ieexpArt16R0Model : LegalModel (List InspectionExportNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 16 "1"
+    "经商检机构检验合格发给检验证单的出口商品，应当在商检机构规定的期限内报关出口").literalModel
+    "第16条第1款规定：出口商品的发货人——在商检机构规定的期限内报关出口。"
+    "仅核对第16条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art16_r0]
+
+@[legal_model] def ieexpArt16R0Mapping : LegalModel.EnumerationMapping ieexpArt16R0Model :=
+  ieexpArt16R0Model.mapSingleExplicit "经商检机构检验合格发给检验证单的出口商品，应当在商检机构规定的期限内报关出口" [.art16_r0]
+
+@[norm_projection] def ieexpArt16R0Projection : LegalModel.EnumerationProjection ieexpArt16R0Model :=
+  ieexpArt16R0Mapping.statement .duty "出口商品的发货人"
+    (decode := ieexpArt16R0Mapping.decodeExact "在商检机构规定的期限内报关出口"
+      "经商检机构检验合格发给检验证单的出口商品，应当在商检机构规定的期限内报关出口")
+    (prerequisites := ["经商检机构检验合格发给检验证单的出口商品"])
+    (proceduralTiming := some "商检机构规定的期限内")
+
+@[legal_model] def ieexpArt16R1Model : LegalModel (List InspectionExportNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 16 "1"
+    "超过期限的，应当重新报检。").literalModel
+    "第16条第1款规定：出口商品的发货人——重新报检。"
+    "仅核对第16条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art16_r1]
+
+@[legal_model] def ieexpArt16R1Mapping : LegalModel.EnumerationMapping ieexpArt16R1Model :=
+  ieexpArt16R1Model.mapSingleExplicit "超过期限的，应当重新报检" [.art16_r1]
+
+@[norm_projection] def ieexpArt16R1Projection : LegalModel.EnumerationProjection ieexpArt16R1Model :=
+  ieexpArt16R1Mapping.statement .duty "出口商品的发货人"
+    (decode := ieexpArt16R1Mapping.decodeExact "重新报检"
+      "超过期限的，应当重新报检")
+    (prerequisites := ["超过期限"])
+
+@[legal_model] def ieexpArt17R0Model : LegalModel (List InspectionExportNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 17 "1"
+    "为出口危险货物生产包装容器的企业，必须申请商检机构进行包装容器的性能鉴定。").literalModel
+    "第17条第1款规定：为出口危险货物生产包装容器的企业——申请商检机构进行包装容器的性能鉴定。"
+    "仅核对第17条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art17_r0]
+
+@[legal_model] def ieexpArt17R0Mapping : LegalModel.EnumerationMapping ieexpArt17R0Model :=
+  ieexpArt17R0Model.mapSingleExplicit "为出口危险货物生产包装容器的企业，必须申请商检机构进行包装容器的性能鉴定" [.art17_r0]
+
+@[norm_projection] def ieexpArt17R0Projection : LegalModel.EnumerationProjection ieexpArt17R0Model :=
+  ieexpArt17R0Mapping.statement .duty "为出口危险货物生产包装容器的企业"
+    (decode := ieexpArt17R0Mapping.decodeExact "申请商检机构进行包装容器的性能鉴定"
+      "为出口危险货物生产包装容器的企业，必须申请商检机构进行包装容器的性能鉴定")
+
+@[legal_model] def ieexpArt17R1Model : LegalModel (List InspectionExportNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 17 "1"
+    "生产出口危险货物的企业，必须申请商检机构进行包装容器的使用鉴定。").literalModel
+    "第17条第1款规定：生产出口危险货物的企业——申请商检机构进行包装容器的使用鉴定。"
+    "仅核对第17条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art17_r1]
+
+@[legal_model] def ieexpArt17R1Mapping : LegalModel.EnumerationMapping ieexpArt17R1Model :=
+  ieexpArt17R1Model.mapSingleExplicit "生产出口危险货物的企业，必须申请商检机构进行包装容器的使用鉴定" [.art17_r1]
+
+@[norm_projection] def ieexpArt17R1Projection : LegalModel.EnumerationProjection ieexpArt17R1Model :=
+  ieexpArt17R1Mapping.statement .duty "生产出口危险货物的企业"
+    (decode := ieexpArt17R1Mapping.decodeExact "申请商检机构进行包装容器的使用鉴定"
+      "生产出口危险货物的企业，必须申请商检机构进行包装容器的使用鉴定")
+
+@[legal_model] def ieexpArt17R2Model : LegalModel (List InspectionExportNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 17 "1"
+    "使用未经鉴定合格的包装容器的危险货物，不准出口。").literalModel
+    "第17条第1款规定：任何单位或个人——出口使用未经鉴定合格的包装容器的危险货物。"
+    "仅核对第17条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art17_r2]
+
+@[legal_model] def ieexpArt17R2Mapping : LegalModel.EnumerationMapping ieexpArt17R2Model :=
+  ieexpArt17R2Model.mapSingleExplicit "使用未经鉴定合格的包装容器的危险货物，不准出口" [.art17_r2]
+
+@[norm_projection] def ieexpArt17R2Projection : LegalModel.EnumerationProjection ieexpArt17R2Model :=
+  ieexpArt17R2Mapping.statement .prohibition "任何单位或个人"
+    (decode := ieexpArt17R2Mapping.decodeExact "出口使用未经鉴定合格的包装容器的危险货物"
+      "使用未经鉴定合格的包装容器的危险货物，不准出口")
+    (prerequisites := ["使用未经鉴定合格的包装容器的危险货物"])
+
+@[legal_model] def ieexpArt18R0Model : LegalModel (List InspectionExportNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 18 "1"
+    "对装运出口易腐烂变质食品的船舱和集装箱，承运人或者装箱单位必须在装货前申请检验。").literalModel
+    "第18条第1款规定：承运人或者装箱单位——申请检验。"
+    "仅核对第18条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art18_r0]
+
+@[legal_model] def ieexpArt18R0Mapping : LegalModel.EnumerationMapping ieexpArt18R0Model :=
+  ieexpArt18R0Model.mapSingleExplicit "对装运出口易腐烂变质食品的船舱和集装箱，承运人或者装箱单位必须在装货前申请检验" [.art18_r0]
+
+@[norm_projection] def ieexpArt18R0Projection : LegalModel.EnumerationProjection ieexpArt18R0Model :=
+  ieexpArt18R0Mapping.statement .duty "承运人或者装箱单位"
+    (decode := ieexpArt18R0Mapping.decodeExact "申请检验"
+      "对装运出口易腐烂变质食品的船舱和集装箱，承运人或者装箱单位必须在装货前申请检验")
+    (prerequisites := ["对装运出口易腐烂变质食品的船舱和集装箱"])
+    (proceduralTiming := some "装货前")
+
+@[legal_model] def ieexpArt18R1Model : LegalModel (List InspectionExportNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_008", "2021-04-29"⟩ 18 "1"
+    "未经检验合格的，不准装运。").literalModel
+    "第18条第1款规定：任何单位或个人——装运未经检验合格的船舱和集装箱。"
+    "仅核对第18条第1款该规范分句的法定要件与法律效果，不替代具体个案事实核定。"
+    [.art18_r1]
+
+@[legal_model] def ieexpArt18R1Mapping : LegalModel.EnumerationMapping ieexpArt18R1Model :=
+  ieexpArt18R1Model.mapSingleExplicit "未经检验合格的，不准装运" [.art18_r1]
+
+@[norm_projection] def ieexpArt18R1Projection : LegalModel.EnumerationProjection ieexpArt18R1Model :=
+  ieexpArt18R1Mapping.statement .prohibition "任何单位或个人"
+    (decode := ieexpArt18R1Mapping.decodeExact "装运未经检验合格的船舱和集装箱"
+      "未经检验合格的，不准装运")
+    (prerequisites := ["未经检验合格"])
 
 end CnLaw.Semantics.ImportExportInspection

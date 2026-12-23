@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.Interpretation
 
@@ -1518,5 +1519,1069 @@ theorem liability75_punishment_cases :
     liability75Rule.expected { p with punishmentPurpose := .established } 6 = .established ∧
     liability75Rule.expected { p with punishmentPurpose := .undetermined } 6 = .undetermined ∧
     liability75Rule.expected { p with measureUsed := .negated, punishmentPurpose := .established } 6 = .negated := by decide
+
+/-! ## 逐条原文机器对照投影（NormVerify） -/
+
+/-- 第25、27至40、74、75条的结构化规范条款类型。 -/
+@[legal_model, legal_non_action] inductive DiagnosisAdmissionNormClause where
+  | art25p1r0
+  | art25p1r1
+  | art25p1r2
+  | art25p1r3
+  | art25p2r4
+  | art27p1r0
+  | art27p2r1
+  | art28p1r0
+  | art28p1r1
+  | art28p2r2
+  | art28p3r3
+  | art28p1Prefix
+  | art29p1r0
+  | art29p2r1
+  | art30p1r0
+  | art30p2r1
+  | art30p2_1
+  | art30p2_2
+  | art31p1r0
+  | art31p1r1
+  | art31p1r2
+  | art32p1r0
+  | art32p2r1
+  | art32p2r2
+  | art32p2r3
+  | art32p2r4
+  | art32p3r5
+  | art32p3r6
+  | art32p3r7
+  | art33p1r0
+  | art33p1r1
+  | art33p2r2
+  | art34p1r0
+  | art34p2r1
+  | art34p2r2
+  | art35p1r0
+  | art35p2r1
+  | art35p2r2
+  | art35p3r3
+  | art36p1r0
+  | art36p1r1
+  | art36p2r2
+  | art36p2r3
+  | art37p1r0
+  | art38p1r0
+  | art39p1r0
+  | art40p1r0
+  | art40p1r1
+  | art40p2r2
+  | art74p1r0
+  | art74p1r1
+  | art74p1r2
+  | art74p1_1
+  | art74p1_2
+  | art75p1r0
+  | art75p1r1
+  | art75p1r2
+  | art75p1r3
+  | art75p1r4
+  | art75p1_1
+  | art75p1_2
+  | art75p1_3
+  | art75p1_4
+  | art75p1_5
+  deriving DecidableEq
+
+@[legal_model] def art25p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 25 "1"
+    "开展精神障碍诊断、治疗活动，应当具备下列条件，并依照医疗机构的管理规定办理有关手续：").literalModel
+    "核对《精神卫生法》第25条第1款规范：开展精神障碍诊断、治疗活动的机构—应当具备法定条件并依照医疗机构管理规定办理有关手续。"
+    "仅核对第25条第1款该规范片段的逐条机器对照投影。"
+    [.art25p1r0]
+
+@[legal_model] def art25p1r0Mapping : LegalModel.EnumerationMapping art25p1r0Model :=
+  art25p1r0Model.mapSingleExplicit "开展精神障碍诊断、治疗活动，应当具备下列条件，并依照医疗机构的管理规定办理有关手续" [.art25p1r0]
+
+@[norm_projection] def art25p1r0Projection : LegalModel.EnumerationProjection art25p1r0Model :=
+  art25p1r0Mapping.statement .duty "开展精神障碍诊断、治疗活动的机构"
+    (decode := art25p1r0Mapping.decodeExact
+      "应当具备法定条件并依照医疗机构管理规定办理有关手续"
+      "开展精神障碍诊断、治疗活动，应当具备下列条件，并依照医疗机构的管理规定办理有关手续")
+    (prerequisites := ["开展精神障碍诊断、治疗活动"])
+
+@[legal_model] def art25p1r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 25 "1"
+    "有与从事的精神障碍诊断、治疗相适应的精神科执业医师、护士；").literalModel
+    "核对《精神卫生法》第25条第1款规范：开展精神障碍诊断、治疗活动的机构—有与从事的精神障碍诊断、治疗相适应的精神科执业医师、护士。"
+    "仅核对第25条第1款该规范片段的逐条机器对照投影。"
+    [.art25p1r1]
+
+@[legal_model] def art25p1r1Mapping : LegalModel.EnumerationMapping art25p1r1Model :=
+  art25p1r1Model.mapSingleExplicit "有与从事的精神障碍诊断、治疗相适应的精神科执业医师、护士" [.art25p1r1]
+
+@[norm_projection] def art25p1r1Projection : LegalModel.EnumerationProjection art25p1r1Model :=
+  art25p1r1Mapping.statement .duty "开展精神障碍诊断、治疗活动的机构"
+    (decode := art25p1r1Mapping.decodeExact
+      "有与从事的精神障碍诊断、治疗相适应的精神科执业医师、护士"
+      "有与从事的精神障碍诊断、治疗相适应的精神科执业医师、护士")
+    (prerequisites := ["开展精神障碍诊断、治疗活动"])
+
+@[legal_model] def art25p1r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 25 "1"
+    "有满足开展精神障碍诊断、治疗需要的设施和设备；").literalModel
+    "核对《精神卫生法》第25条第1款规范：开展精神障碍诊断、治疗活动的机构—有满足开展精神障碍诊断、治疗需要的设施和设备。"
+    "仅核对第25条第1款该规范片段的逐条机器对照投影。"
+    [.art25p1r2]
+
+@[legal_model] def art25p1r2Mapping : LegalModel.EnumerationMapping art25p1r2Model :=
+  art25p1r2Model.mapSingleExplicit "有满足开展精神障碍诊断、治疗需要的设施和设备" [.art25p1r2]
+
+@[norm_projection] def art25p1r2Projection : LegalModel.EnumerationProjection art25p1r2Model :=
+  art25p1r2Mapping.statement .duty "开展精神障碍诊断、治疗活动的机构"
+    (decode := art25p1r2Mapping.decodeExact
+      "有满足开展精神障碍诊断、治疗需要的设施和设备"
+      "有满足开展精神障碍诊断、治疗需要的设施和设备")
+    (prerequisites := ["开展精神障碍诊断、治疗活动"])
+
+@[legal_model] def art25p1r3Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 25 "1"
+    "有完善的精神障碍诊断、治疗管理制度和质量监控制度。").literalModel
+    "核对《精神卫生法》第25条第1款规范：开展精神障碍诊断、治疗活动的机构—有完善的精神障碍诊断、治疗管理制度和质量监控制度。"
+    "仅核对第25条第1款该规范片段的逐条机器对照投影。"
+    [.art25p1r3]
+
+@[legal_model] def art25p1r3Mapping : LegalModel.EnumerationMapping art25p1r3Model :=
+  art25p1r3Model.mapSingleExplicit "有完善的精神障碍诊断、治疗管理制度和质量监控制度" [.art25p1r3]
+
+@[norm_projection] def art25p1r3Projection : LegalModel.EnumerationProjection art25p1r3Model :=
+  art25p1r3Mapping.statement .duty "开展精神障碍诊断、治疗活动的机构"
+    (decode := art25p1r3Mapping.decodeExact
+      "有完善的精神障碍诊断、治疗管理制度和质量监控制度"
+      "有完善的精神障碍诊断、治疗管理制度和质量监控制度")
+    (prerequisites := ["开展精神障碍诊断、治疗活动"])
+
+@[legal_model] def art25p2r4Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 25 "2"
+    "从事精神障碍诊断、治疗的专科医疗机构还应当配备从事心理治疗的人员。").literalModel
+    "核对《精神卫生法》第25条第2款规范：从事精神障碍诊断、治疗的专科医疗机构—还应当配备从事心理治疗的人员。"
+    "仅核对第25条第2款该规范片段的逐条机器对照投影。"
+    [.art25p2r4]
+
+@[legal_model] def art25p2r4Mapping : LegalModel.EnumerationMapping art25p2r4Model :=
+  art25p2r4Model.mapSingleExplicit "从事精神障碍诊断、治疗的专科医疗机构还应当配备从事心理治疗的人员" [.art25p2r4]
+
+@[norm_projection] def art25p2r4Projection : LegalModel.EnumerationProjection art25p2r4Model :=
+  art25p2r4Mapping.statement .duty "从事精神障碍诊断、治疗的专科医疗机构"
+    (decode := art25p2r4Mapping.decodeExact
+      "还应当配备从事心理治疗的人员"
+      "从事精神障碍诊断、治疗的专科医疗机构还应当配备从事心理治疗的人员")
+    (prerequisites := ["属于专科医疗机构"])
+
+@[legal_model] def art27p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 27 "1"
+    "精神障碍的诊断应当以精神健康状况为依据。").literalModel
+    "核对《精神卫生法》第27条第1款规范：诊断机构及精神科执业医师—精神障碍的诊断应当以精神健康状况为依据。"
+    "仅核对第27条第1款该规范片段的逐条机器对照投影。"
+    [.art27p1r0]
+
+@[legal_model] def art27p1r0Mapping : LegalModel.EnumerationMapping art27p1r0Model :=
+  art27p1r0Model.mapSingleExplicit "精神障碍的诊断应当以精神健康状况为依据" [.art27p1r0]
+
+@[norm_projection] def art27p1r0Projection : LegalModel.EnumerationProjection art27p1r0Model :=
+  art27p1r0Mapping.statement .duty "诊断机构及精神科执业医师"
+    (decode := art27p1r0Mapping.decodeExact
+      "精神障碍的诊断应当以精神健康状况为依据"
+      "精神障碍的诊断应当以精神健康状况为依据")
+    (prerequisites := ["进行精神障碍诊断"])
+
+@[legal_model] def art27p2r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 27 "2"
+    "除法律另有规定外，不得违背本人意志进行确定其是否患有精神障碍的医学检查。").literalModel
+    "核对《精神卫生法》第27条第2款规范：任何组织或个人—不得违背本人意志进行确定其是否患有精神障碍的医学检查。"
+    "仅核对第27条第2款该规范片段的逐条机器对照投影。"
+    [.art27p2r1]
+
+@[legal_model] def art27p2r1Mapping : LegalModel.EnumerationMapping art27p2r1Model :=
+  art27p2r1Model.mapSingleExplicit "除法律另有规定外，不得违背本人意志进行确定其是否患有精神障碍的医学检查" [.art27p2r1]
+
+@[norm_projection] def art27p2r1Projection : LegalModel.EnumerationProjection art27p2r1Model :=
+  art27p2r1Mapping.statement .prohibition "任何组织或个人"
+    (decode := art27p2r1Mapping.decodeExact
+      "不得违背本人意志进行确定其是否患有精神障碍的医学检查"
+      "除法律另有规定外，不得违背本人意志进行确定其是否患有精神障碍的医学检查")
+    (exceptions := ["法律另有规定"])
+
+@[legal_model] def art28p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 28 "1"
+    "疑似精神障碍患者的近亲属可以将其送往医疗机构进行精神障碍诊断。").literalModel
+    "核对《精神卫生法》第28条第1款规范：疑似精神障碍患者的近亲属—可以将疑似精神障碍患者送往医疗机构进行精神障碍诊断。"
+    "仅核对第28条第1款该规范片段的逐条机器对照投影。"
+    [.art28p1r0]
+
+@[legal_model] def art28p1r0Mapping : LegalModel.EnumerationMapping art28p1r0Model :=
+  art28p1r0Model.mapSingleExplicit "疑似精神障碍患者的近亲属可以将其送往医疗机构进行精神障碍诊断" [.art28p1r0]
+
+@[norm_projection] def art28p1r0Projection : LegalModel.EnumerationProjection art28p1r0Model :=
+  art28p1r0Mapping.statement .permission "疑似精神障碍患者的近亲属"
+    (decode := art28p1r0Mapping.decodeExact
+      "可以将疑似精神障碍患者送往医疗机构进行精神障碍诊断"
+      "疑似精神障碍患者的近亲属可以将其送往医疗机构进行精神障碍诊断")
+    (prerequisites := ["疑似精神障碍患者未自行到医疗机构诊断"])
+
+@[legal_model] def art28p1r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 28 "1"
+    "对查找不到近亲属的流浪乞讨疑似精神障碍患者，由当地民政等有关部门按照职责分工，帮助送往医疗机构进行精神障碍诊断。").literalModel
+    "核对《精神卫生法》第28条第1款规范：当地民政等有关部门—按照职责分工帮助送往医疗机构进行精神障碍诊断。"
+    "仅核对第28条第1款该规范片段的逐条机器对照投影。"
+    [.art28p1r1]
+
+@[legal_model] def art28p1r1Mapping : LegalModel.EnumerationMapping art28p1r1Model :=
+  art28p1r1Model.mapSingleExplicit "对查找不到近亲属的流浪乞讨疑似精神障碍患者，由当地民政等有关部门按照职责分工，帮助送往医疗机构进行精神障碍诊断" [.art28p1r1]
+
+@[norm_projection] def art28p1r1Projection : LegalModel.EnumerationProjection art28p1r1Model :=
+  art28p1r1Mapping.statement .duty "当地民政等有关部门"
+    (decode := art28p1r1Mapping.decodeExact
+      "按照职责分工帮助送往医疗机构进行精神障碍诊断"
+      "对查找不到近亲属的流浪乞讨疑似精神障碍患者，由当地民政等有关部门按照职责分工，帮助送往医疗机构进行精神障碍诊断")
+    (prerequisites := ["查找不到近亲属的流浪乞讨疑似精神障碍患者"])
+
+@[legal_model] def art28p2r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 28 "2"
+    "疑似精神障碍患者发生伤害自身、危害他人安全的行为，或者有伤害自身、危害他人安全的危险的，其近亲属、所在单位、当地公安机关应当立即采取措施予以制止，并将其送往医疗机构进行精神障碍诊断。").literalModel
+    "核对《精神卫生法》第28条第2款规范：近亲属、所在单位、当地公安机关—应当立即采取措施予以制止，并将其送往医疗机构进行精神障碍诊断。"
+    "仅核对第28条第2款该规范片段的逐条机器对照投影。"
+    [.art28p2r2]
+
+@[legal_model] def art28p2r2Mapping : LegalModel.EnumerationMapping art28p2r2Model :=
+  art28p2r2Model.mapSingleExplicit "疑似精神障碍患者发生伤害自身、危害他人安全的行为，或者有伤害自身、危害他人安全的危险的，其近亲属、所在单位、当地公安机关应当立即采取措施予以制止，并将其送往医疗机构进行精神障碍诊断"
+  [.art28p2r2]
+
+@[norm_projection] def art28p2r2Projection : LegalModel.EnumerationProjection art28p2r2Model :=
+  art28p2r2Mapping.statement .duty "近亲属、所在单位、当地公安机关"
+    (decode := art28p2r2Mapping.decodeExact
+      "应当立即采取措施予以制止，并将其送往医疗机构进行精神障碍诊断"
+      "疑似精神障碍患者发生伤害自身、危害他人安全的行为，或者有伤害自身、危害他人安全的危险的，其近亲属、所在单位、当地公安机关应当立即采取措施予以制止，并将其送往医疗机构进行精神障碍诊断")
+    (prerequisites := ["疑似精神障碍患者发生伤害自身、危害他人安全的行为，或者有伤害自身、危害他人安全的危险"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def art28p3r3Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 28 "3"
+    "医疗机构接到送诊的疑似精神障碍患者，不得拒绝为其作出诊断。").literalModel
+    "核对《精神卫生法》第28条第3款规范：医疗机构—不得拒绝为送诊的疑似精神障碍患者作出诊断。"
+    "仅核对第28条第3款该规范片段的逐条机器对照投影。"
+    [.art28p3r3]
+
+@[legal_model] def art28p3r3Mapping : LegalModel.EnumerationMapping art28p3r3Model :=
+  art28p3r3Model.mapSingleExplicit "医疗机构接到送诊的疑似精神障碍患者，不得拒绝为其作出诊断" [.art28p3r3]
+
+@[norm_projection] def art28p3r3Projection : LegalModel.EnumerationProjection art28p3r3Model :=
+  art28p3r3Mapping.statement .prohibition "医疗机构"
+    (decode := art28p3r3Mapping.decodeExact
+      "不得拒绝为送诊的疑似精神障碍患者作出诊断"
+      "医疗机构接到送诊的疑似精神障碍患者，不得拒绝为其作出诊断")
+    (prerequisites := ["接到送诊的疑似精神障碍患者"])
+
+@[legal_model] def art28p1PrefixModel : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 28 "1"
+    "除个人自行到医疗机构进行精神障碍诊断外，").literalModel
+    "覆盖《精神卫生法》第28条第1款前置分句实质内容。"
+    "补齐上游抽取未收录入引文的前置分句，确保本地原文零遗漏。"
+    [.art28p1Prefix]
+
+@[legal_model] def art28p1PrefixMapping : LegalModel.EnumerationMapping art28p1PrefixModel :=
+  art28p1PrefixModel.mapSingleExplicit "除个人自行到医疗机构进行精神障碍诊断外" [.art28p1Prefix]
+
+@[legal_model] def art29p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 29 "1"
+    "精神障碍的诊断应当由精神科执业医师作出。").literalModel
+    "核对《精神卫生法》第29条第1款规范：精神科执业医师—精神障碍的诊断应当由精神科执业医师作出。"
+    "仅核对第29条第1款该规范片段的逐条机器对照投影。"
+    [.art29p1r0]
+
+@[legal_model] def art29p1r0Mapping : LegalModel.EnumerationMapping art29p1r0Model :=
+  art29p1r0Model.mapSingleExplicit "精神障碍的诊断应当由精神科执业医师作出" [.art29p1r0]
+
+@[norm_projection] def art29p1r0Projection : LegalModel.EnumerationProjection art29p1r0Model :=
+  art29p1r0Mapping.statement .duty "精神科执业医师"
+    (decode := art29p1r0Mapping.decodeExact
+      "精神障碍的诊断应当由精神科执业医师作出"
+      "精神障碍的诊断应当由精神科执业医师作出")
+    (prerequisites := ["进行精神障碍诊断"])
+
+@[legal_model] def art29p2r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 29 "2"
+    "医疗机构接到依照本法第二十八条第二款规定送诊的疑似精神障碍患者，应当将其留院，立即指派精神科执业医师进行诊断，并及时出具诊断结论。").literalModel
+    "核对《精神卫生法》第29条第2款规范：医疗机构—应当将患者留院，立即指派精神科执业医师进行诊断，并及时出具诊断结论。"
+    "仅核对第29条第2款该规范片段的逐条机器对照投影。"
+    [.art29p2r1]
+
+@[legal_model] def art29p2r1Mapping : LegalModel.EnumerationMapping art29p2r1Model :=
+  art29p2r1Model.mapSingleExplicit "医疗机构接到依照本法第二十八条第二款规定送诊的疑似精神障碍患者，应当将其留院，立即指派精神科执业医师进行诊断，并及时出具诊断结论" [.art29p2r1]
+
+@[norm_projection] def art29p2r1Projection : LegalModel.EnumerationProjection art29p2r1Model :=
+  art29p2r1Mapping.statement .duty "医疗机构"
+    (decode := art29p2r1Mapping.decodeExact
+      "应当将患者留院，立即指派精神科执业医师进行诊断，并及时出具诊断结论"
+      "医疗机构接到依照本法第二十八条第二款规定送诊的疑似精神障碍患者，应当将其留院，立即指派精神科执业医师进行诊断，并及时出具诊断结论")
+    (prerequisites := ["接到依照本法第二十八条第二款规定送诊的疑似精神障碍患者"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def art30p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 30 "1"
+    "精神障碍的住院治疗实行自愿原则。").literalModel
+    "核对《精神卫生法》第30条第1款规范：精神障碍的住院治疗—实行自愿原则。"
+    "仅核对第30条第1款该规范片段的逐条机器对照投影。"
+    [.art30p1r0]
+
+@[legal_model] def art30p1r0Mapping : LegalModel.EnumerationMapping art30p1r0Model :=
+  art30p1r0Model.mapSingleExplicit "精神障碍的住院治疗实行自愿原则" [.art30p1r0]
+
+@[norm_projection] def art30p1r0Projection : LegalModel.EnumerationProjection art30p1r0Model :=
+  art30p1r0Mapping.statement .purpose "精神障碍的住院治疗"
+    (decode := art30p1r0Mapping.decodeExact
+      "实行自愿原则"
+      "精神障碍的住院治疗实行自愿原则")
+
+@[legal_model] def art30p2r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 30 "2"
+    "诊断结论、病情评估表明，就诊者为严重精神障碍患者并有下列情形之一的，应当对其实施住院治疗：").literalModel
+    "核对《精神卫生法》第30条第2款规范：医疗机构—应当对严重精神障碍患者实施住院治疗。"
+    "仅核对第30条第2款该规范片段的逐条机器对照投影。"
+    [.art30p2r1]
+
+@[legal_model] def art30p2r1Mapping : LegalModel.EnumerationMapping art30p2r1Model :=
+  art30p2r1Model.mapSingleExplicit "诊断结论、病情评估表明，就诊者为严重精神障碍患者并有下列情形之一的，应当对其实施住院治疗" [.art30p2r1]
+
+@[norm_projection] def art30p2r1Projection : LegalModel.EnumerationProjection art30p2r1Model :=
+  art30p2r1Mapping.statement .duty "医疗机构"
+    (decode := art30p2r1Mapping.decodeExact
+      "应当对严重精神障碍患者实施住院治疗"
+      "诊断结论、病情评估表明，就诊者为严重精神障碍患者并有下列情形之一的，应当对其实施住院治疗")
+    (prerequisites := ["诊断结论、病情评估表明就诊者为严重精神障碍患者", "有已经发生伤害自身的行为或者有伤害自身的危险的情形，或者有已经发生危害他人安全的行为或者有危害他人安全的危险的情形"])
+
+@[legal_model] def art30p2ItemsModel : LegalModel (List DiagnosisAdmissionNormClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 30 "2"
+      "诊断结论、病情评估表明，就诊者为严重精神障碍患者并有下列情形之一的，应当对其实施住院治疗：\n（一）已经发生伤害自身的行为，或者有伤害自身的危险的；\n（二）已经发生危害他人安全的行为，或者有危害他人安全的危险的。")
+    "完整映射《精神卫生法》第30条第2款所列各分项实质内容。"
+    "逐项覆盖第30条第2款全部实质原文，不遗漏上游抽取未收录的分项。"
+    [.art30p2_1, .art30p2_2]
+    (supporting := [
+      .related (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 30 "2.1" "（一）已经发生伤害自身的行为，或者有伤害自身的危险的；") "第30条第2.1项",
+      .related (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 30 "2.2" "（二）已经发生危害他人安全的行为，或者有危害他人安全的危险的。") "第30条第2.2项"])
+
+@[legal_model] def art30p2ItemsMapping : LegalModel.EnumerationMapping art30p2ItemsModel :=
+  art30p2ItemsModel.mapAtoms [
+    ("已经发生伤害自身的行为，或者有伤害自身的危险的", .art30p2_1),
+    ("已经发生危害他人安全的行为，或者有危害他人安全的危险的", .art30p2_2)]
+
+@[legal_model] def art31p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 31 "1"
+    "精神障碍患者有本法第三十条第二款第一项情形的，经其监护人同意，医疗机构应当对患者实施住院治疗；").literalModel
+    "核对《精神卫生法》第31条第1款规范：医疗机构—经监护人同意，应当对患者实施住院治疗。"
+    "仅核对第31条第1款该规范片段的逐条机器对照投影。"
+    [.art31p1r0]
+
+@[legal_model] def art31p1r0Mapping : LegalModel.EnumerationMapping art31p1r0Model :=
+  art31p1r0Model.mapSingleExplicit "精神障碍患者有本法第三十条第二款第一项情形的，经其监护人同意，医疗机构应当对患者实施住院治疗" [.art31p1r0]
+
+@[norm_projection] def art31p1r0Projection : LegalModel.EnumerationProjection art31p1r0Model :=
+  art31p1r0Mapping.statement .duty "医疗机构"
+    (decode := art31p1r0Mapping.decodeExact
+      "经监护人同意，应当对患者实施住院治疗"
+      "精神障碍患者有本法第三十条第二款第一项情形的，经其监护人同意，医疗机构应当对患者实施住院治疗")
+    (prerequisites := ["精神障碍患者有本法第三十条第二款第一项情形", "监护人同意"])
+
+@[legal_model] def art31p1r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 31 "1"
+    "监护人不同意的，医疗机构不得对患者实施住院治疗。").literalModel
+    "核对《精神卫生法》第31条第1款规范：医疗机构—不得对患者实施住院治疗。"
+    "仅核对第31条第1款该规范片段的逐条机器对照投影。"
+    [.art31p1r1]
+
+@[legal_model] def art31p1r1Mapping : LegalModel.EnumerationMapping art31p1r1Model :=
+  art31p1r1Model.mapSingleExplicit "监护人不同意的，医疗机构不得对患者实施住院治疗" [.art31p1r1]
+
+@[norm_projection] def art31p1r1Projection : LegalModel.EnumerationProjection art31p1r1Model :=
+  art31p1r1Mapping.statement .prohibition "医疗机构"
+    (decode := art31p1r1Mapping.decodeExact
+      "不得对患者实施住院治疗"
+      "监护人不同意的，医疗机构不得对患者实施住院治疗")
+    (prerequisites := ["精神障碍患者有本法第三十条第二款第一项情形", "监护人不同意"])
+
+@[legal_model] def art31p1r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 31 "1"
+    "监护人应当对在家居住的患者做好看护管理。").literalModel
+    "核对《精神卫生法》第31条第1款规范：监护人—应当对在家居住的患者做好看护管理。"
+    "仅核对第31条第1款该规范片段的逐条机器对照投影。"
+    [.art31p1r2]
+
+@[legal_model] def art31p1r2Mapping : LegalModel.EnumerationMapping art31p1r2Model :=
+  art31p1r2Model.mapSingleExplicit "监护人应当对在家居住的患者做好看护管理" [.art31p1r2]
+
+@[norm_projection] def art31p1r2Projection : LegalModel.EnumerationProjection art31p1r2Model :=
+  art31p1r2Mapping.statement .duty "监护人"
+    (decode := art31p1r2Mapping.decodeExact
+      "应当对在家居住的患者做好看护管理"
+      "监护人应当对在家居住的患者做好看护管理")
+    (prerequisites := ["患者在家居住"])
+
+@[legal_model] def art32p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 32 "1"
+    "精神障碍患者有本法第三十条第二款第二项情形，患者或者其监护人对需要住院治疗的诊断结论有异议，不同意对患者实施住院治疗的，可以要求再次诊断和鉴定。").literalModel
+    "核对《精神卫生法》第32条第1款规范：精神障碍患者或者其监护人—可以要求再次诊断和鉴定。"
+    "仅核对第32条第1款该规范片段的逐条机器对照投影。"
+    [.art32p1r0]
+
+@[legal_model] def art32p1r0Mapping : LegalModel.EnumerationMapping art32p1r0Model :=
+  art32p1r0Model.mapSingleExplicit "精神障碍患者有本法第三十条第二款第二项情形，患者或者其监护人对需要住院治疗的诊断结论有异议，不同意对患者实施住院治疗的，可以要求再次诊断和鉴定"
+  [.art32p1r0]
+
+@[norm_projection] def art32p1r0Projection : LegalModel.EnumerationProjection art32p1r0Model :=
+  art32p1r0Mapping.statement .permission "精神障碍患者或者其监护人"
+    (decode := art32p1r0Mapping.decodeExact
+      "可以要求再次诊断和鉴定"
+      "精神障碍患者有本法第三十条第二款第二项情形，患者或者其监护人对需要住院治疗的诊断结论有异议，不同意对患者实施住院治疗的，可以要求再次诊断和鉴定")
+    (prerequisites := ["患者有本法第三十条第二款第二项情形", "对需要住院治疗的诊断结论有异议", "不同意对患者实施住院治疗"])
+
+@[legal_model] def art32p2r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 32 "2"
+    "依照前款规定要求再次诊断的，应当自收到诊断结论之日起三日内向原医疗机构或者其他具有合法资质的医疗机构提出。").literalModel
+    "核对《精神卫生法》第32条第2款规范：要求再次诊断的患者或者其监护人—应当自收到诊断结论之日起三日内向原医疗机构或者其他具有合法资质的医疗机构提出再次诊断要求。"
+    "仅核对第32条第2款该规范片段的逐条机器对照投影。"
+    [.art32p2r1]
+
+@[legal_model] def art32p2r1Mapping : LegalModel.EnumerationMapping art32p2r1Model :=
+  art32p2r1Model.mapSingleExplicit "依照前款规定要求再次诊断的，应当自收到诊断结论之日起三日内向原医疗机构或者其他具有合法资质的医疗机构提出" [.art32p2r1]
+
+@[norm_projection] def art32p2r1Projection : LegalModel.EnumerationProjection art32p2r1Model :=
+  art32p2r1Mapping.statement .procedure "要求再次诊断的患者或者其监护人"
+    (decode := art32p2r1Mapping.decodeExact
+      "应当自收到诊断结论之日起三日内向原医疗机构或者其他具有合法资质的医疗机构提出再次诊断要求"
+      "依照前款规定要求再次诊断的，应当自收到诊断结论之日起三日内向原医疗机构或者其他具有合法资质的医疗机构提出")
+    (prerequisites := ["依照前款规定要求再次诊断"])
+    (proceduralTiming := some "自收到诊断结论之日起三日内")
+    (quantityConstraint := some "三日")
+
+@[legal_model] def art32p2r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 32 "2"
+    "承担再次诊断的医疗机构应当在接到再次诊断要求后指派二名初次诊断医师以外的精神科执业医师进行再次诊断，并及时出具再次诊断结论。").literalModel
+    "核对《精神卫生法》第32条第2款规范：承担再次诊断的医疗机构—应当在接到再次诊断要求后指派二名初次诊断医师以外的精神科执业医师进行再次诊断，并及时出具再次诊断结论。"
+    "仅核对第32条第2款该规范片段的逐条机器对照投影。"
+    [.art32p2r2]
+
+@[legal_model] def art32p2r2Mapping : LegalModel.EnumerationMapping art32p2r2Model :=
+  art32p2r2Model.mapSingleExplicit "承担再次诊断的医疗机构应当在接到再次诊断要求后指派二名初次诊断医师以外的精神科执业医师进行再次诊断，并及时出具再次诊断结论" [.art32p2r2]
+
+@[norm_projection] def art32p2r2Projection : LegalModel.EnumerationProjection art32p2r2Model :=
+  art32p2r2Mapping.statement .duty "承担再次诊断的医疗机构"
+    (decode := art32p2r2Mapping.decodeExact
+      "应当在接到再次诊断要求后指派二名初次诊断医师以外的精神科执业医师进行再次诊断，并及时出具再次诊断结论"
+      "承担再次诊断的医疗机构应当在接到再次诊断要求后指派二名初次诊断医师以外的精神科执业医师进行再次诊断，并及时出具再次诊断结论")
+    (prerequisites := ["接到再次诊断要求"])
+    (quantityConstraint := some "二名")
+
+@[legal_model] def art32p2r3Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 32 "2"
+    "承担再次诊断的执业医师应当到收治患者的医疗机构面见、询问患者，该医疗机构应当予以配合。").literalModel
+    "核对《精神卫生法》第32条第2款规范：承担再次诊断的执业医师—应当到收治患者的医疗机构面见、询问患者。"
+    "仅核对第32条第2款该规范片段的逐条机器对照投影。"
+    [.art32p2r3]
+
+@[legal_model] def art32p2r3Mapping : LegalModel.EnumerationMapping art32p2r3Model :=
+  art32p2r3Model.mapSingleExplicit "承担再次诊断的执业医师应当到收治患者的医疗机构面见、询问患者，该医疗机构应当予以配合" [.art32p2r3]
+
+@[norm_projection] def art32p2r3Projection : LegalModel.EnumerationProjection art32p2r3Model :=
+  art32p2r3Mapping.statement .duty "承担再次诊断的执业医师"
+    (decode := art32p2r3Mapping.decodeExact
+      "应当到收治患者的医疗机构面见、询问患者"
+      "承担再次诊断的执业医师应当到收治患者的医疗机构面见、询问患者，该医疗机构应当予以配合")
+    (prerequisites := ["进行再次诊断"])
+
+@[legal_model] def art32p2r4Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 32 "2"
+    "该医疗机构应当予以配合。").literalModel
+    "核对《精神卫生法》第32条第2款规范：收治患者的医疗机构—应当予以配合。"
+    "仅核对第32条第2款该规范片段的逐条机器对照投影。"
+    [.art32p2r4]
+
+@[legal_model] def art32p2r4Mapping : LegalModel.EnumerationMapping art32p2r4Model :=
+  art32p2r4Model.mapSingleExplicit "该医疗机构应当予以配合" [.art32p2r4]
+
+@[norm_projection] def art32p2r4Projection : LegalModel.EnumerationProjection art32p2r4Model :=
+  art32p2r4Mapping.statement .duty "收治患者的医疗机构"
+    (decode := art32p2r4Mapping.decodeExact
+      "应当予以配合"
+      "该医疗机构应当予以配合")
+    (prerequisites := ["再次诊断执业医师面见、询问患者"])
+
+@[legal_model] def art32p3r5Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 32 "3"
+    "对再次诊断结论有异议的，可以自主委托依法取得执业资质的鉴定机构进行精神障碍医学鉴定；").literalModel
+    "核对《精神卫生法》第32条第3款规范：对再次诊断结论有异议的患者或者其监护人—可以自主委托依法取得执业资质的鉴定机构进行精神障碍医学鉴定。"
+    "仅核对第32条第3款该规范片段的逐条机器对照投影。"
+    [.art32p3r5]
+
+@[legal_model] def art32p3r5Mapping : LegalModel.EnumerationMapping art32p3r5Model :=
+  art32p3r5Model.mapSingleExplicit "对再次诊断结论有异议的，可以自主委托依法取得执业资质的鉴定机构进行精神障碍医学鉴定" [.art32p3r5]
+
+@[norm_projection] def art32p3r5Projection : LegalModel.EnumerationProjection art32p3r5Model :=
+  art32p3r5Mapping.statement .permission "对再次诊断结论有异议的患者或者其监护人"
+    (decode := art32p3r5Mapping.decodeExact
+      "可以自主委托依法取得执业资质的鉴定机构进行精神障碍医学鉴定"
+      "对再次诊断结论有异议的，可以自主委托依法取得执业资质的鉴定机构进行精神障碍医学鉴定")
+    (prerequisites := ["对再次诊断结论有异议"])
+
+@[legal_model] def art32p3r6Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 32 "3"
+    "医疗机构应当公示经公告的鉴定机构名单和联系方式。").literalModel
+    "核对《精神卫生法》第32条第3款规范：医疗机构—应当公示经公告的鉴定机构名单和联系方式。"
+    "仅核对第32条第3款该规范片段的逐条机器对照投影。"
+    [.art32p3r6]
+
+@[legal_model] def art32p3r6Mapping : LegalModel.EnumerationMapping art32p3r6Model :=
+  art32p3r6Model.mapSingleExplicit "医疗机构应当公示经公告的鉴定机构名单和联系方式" [.art32p3r6]
+
+@[norm_projection] def art32p3r6Projection : LegalModel.EnumerationProjection art32p3r6Model :=
+  art32p3r6Mapping.statement .duty "医疗机构"
+    (decode := art32p3r6Mapping.decodeExact
+      "应当公示经公告的鉴定机构名单和联系方式"
+      "医疗机构应当公示经公告的鉴定机构名单和联系方式")
+
+@[legal_model] def art32p3r7Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 32 "3"
+    "接受委托的鉴定机构应当指定本机构具有该鉴定事项执业资格的二名以上鉴定人共同进行鉴定，并及时出具鉴定报告。").literalModel
+    "核对《精神卫生法》第32条第3款规范：接受委托的鉴定机构—应当指定本机构具有该鉴定事项执业资格的二名以上鉴定人共同进行鉴定，并及时出具鉴定报告。"
+    "仅核对第32条第3款该规范片段的逐条机器对照投影。"
+    [.art32p3r7]
+
+@[legal_model] def art32p3r7Mapping : LegalModel.EnumerationMapping art32p3r7Model :=
+  art32p3r7Model.mapSingleExplicit "接受委托的鉴定机构应当指定本机构具有该鉴定事项执业资格的二名以上鉴定人共同进行鉴定，并及时出具鉴定报告" [.art32p3r7]
+
+@[norm_projection] def art32p3r7Projection : LegalModel.EnumerationProjection art32p3r7Model :=
+  art32p3r7Mapping.statement .duty "接受委托的鉴定机构"
+    (decode := art32p3r7Mapping.decodeExact
+      "应当指定本机构具有该鉴定事项执业资格的二名以上鉴定人共同进行鉴定，并及时出具鉴定报告"
+      "接受委托的鉴定机构应当指定本机构具有该鉴定事项执业资格的二名以上鉴定人共同进行鉴定，并及时出具鉴定报告")
+    (prerequisites := ["接受委托进行精神障碍医学鉴定"])
+    (quantityConstraint := some "二名以上")
+
+@[legal_model] def art33p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 33 "1"
+    "鉴定人应当到收治精神障碍患者的医疗机构面见、询问患者，该医疗机构应当予以配合。").literalModel
+    "核对《精神卫生法》第33条第1款规范：鉴定人—应当到收治精神障碍患者的医疗机构面见、询问患者。"
+    "仅核对第33条第1款该规范片段的逐条机器对照投影。"
+    [.art33p1r0]
+
+@[legal_model] def art33p1r0Mapping : LegalModel.EnumerationMapping art33p1r0Model :=
+  art33p1r0Model.mapSingleExplicit "鉴定人应当到收治精神障碍患者的医疗机构面见、询问患者，该医疗机构应当予以配合" [.art33p1r0]
+
+@[norm_projection] def art33p1r0Projection : LegalModel.EnumerationProjection art33p1r0Model :=
+  art33p1r0Mapping.statement .duty "鉴定人"
+    (decode := art33p1r0Mapping.decodeExact
+      "应当到收治精神障碍患者的医疗机构面见、询问患者"
+      "鉴定人应当到收治精神障碍患者的医疗机构面见、询问患者，该医疗机构应当予以配合")
+    (prerequisites := ["进行精神障碍医学鉴定"])
+
+@[legal_model] def art33p1r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 33 "1"
+    "该医疗机构应当予以配合。").literalModel
+    "核对《精神卫生法》第33条第1款规范：收治精神障碍患者的医疗机构—应当予以配合。"
+    "仅核对第33条第1款该规范片段的逐条机器对照投影。"
+    [.art33p1r1]
+
+@[legal_model] def art33p1r1Mapping : LegalModel.EnumerationMapping art33p1r1Model :=
+  art33p1r1Model.mapSingleExplicit "该医疗机构应当予以配合" [.art33p1r1]
+
+@[norm_projection] def art33p1r1Projection : LegalModel.EnumerationProjection art33p1r1Model :=
+  art33p1r1Mapping.statement .duty "收治精神障碍患者的医疗机构"
+    (decode := art33p1r1Mapping.decodeExact
+      "应当予以配合"
+      "该医疗机构应当予以配合")
+    (prerequisites := ["鉴定人面见、询问患者"])
+
+@[legal_model] def art33p2r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 33 "2"
+    "鉴定人本人或者其近亲属与鉴定事项有利害关系，可能影响其独立、客观、公正进行鉴定的，应当回避。").literalModel
+    "核对《精神卫生法》第33条第2款规范：鉴定人—应当回避。"
+    "仅核对第33条第2款该规范片段的逐条机器对照投影。"
+    [.art33p2r2]
+
+@[legal_model] def art33p2r2Mapping : LegalModel.EnumerationMapping art33p2r2Model :=
+  art33p2r2Model.mapSingleExplicit "鉴定人本人或者其近亲属与鉴定事项有利害关系，可能影响其独立、客观、公正进行鉴定的，应当回避" [.art33p2r2]
+
+@[norm_projection] def art33p2r2Projection : LegalModel.EnumerationProjection art33p2r2Model :=
+  art33p2r2Mapping.statement .duty "鉴定人"
+    (decode := art33p2r2Mapping.decodeExact
+      "应当回避"
+      "鉴定人本人或者其近亲属与鉴定事项有利害关系，可能影响其独立、客观、公正进行鉴定的，应当回避")
+    (prerequisites := ["鉴定人本人或者其近亲属与鉴定事项有利害关系，可能影响其独立、客观、公正进行鉴定"])
+
+@[legal_model] def art34p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 34 "1"
+    "鉴定机构、鉴定人应当遵守有关法律、法规、规章的规定，尊重科学，恪守职业道德，按照精神障碍鉴定的实施程序、技术方法和操作规范，依法独立进行鉴定，出具客观、公正的鉴定报告。").literalModel
+    "核对《精神卫生法》第34条第1款规范：鉴定机构、鉴定人—应当遵守有关法律、法规、规章的规定，尊重科学，恪守职业道德，按照精神障碍鉴定的实施程序、技术方法和操作规范，依法独立进行鉴定，出具客观、公正的鉴定报告。"
+    "仅核对第34条第1款该规范片段的逐条机器对照投影。"
+    [.art34p1r0]
+
+@[legal_model] def art34p1r0Mapping : LegalModel.EnumerationMapping art34p1r0Model :=
+  art34p1r0Model.mapSingleExplicit "鉴定机构、鉴定人应当遵守有关法律、法规、规章的规定，尊重科学，恪守职业道德，按照精神障碍鉴定的实施程序、技术方法和操作规范，依法独立进行鉴定，出具客观、公正的鉴定报告"
+  [.art34p1r0]
+
+@[norm_projection] def art34p1r0Projection : LegalModel.EnumerationProjection art34p1r0Model :=
+  art34p1r0Mapping.statement .duty "鉴定机构、鉴定人"
+    (decode := art34p1r0Mapping.decodeExact
+      "应当遵守有关法律、法规、规章的规定，尊重科学，恪守职业道德，按照精神障碍鉴定的实施程序、技术方法和操作规范，依法独立进行鉴定，出具客观、公正的鉴定报告"
+      "鉴定机构、鉴定人应当遵守有关法律、法规、规章的规定，尊重科学，恪守职业道德，按照精神障碍鉴定的实施程序、技术方法和操作规范，依法独立进行鉴定，出具客观、公正的鉴定报告")
+    (prerequisites := ["进行精神障碍鉴定"])
+
+@[legal_model] def art34p2r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 34 "2"
+    "鉴定人应当对鉴定过程进行实时记录并签名。").literalModel
+    "核对《精神卫生法》第34条第2款规范：鉴定人—应当对鉴定过程进行实时记录并签名。"
+    "仅核对第34条第2款该规范片段的逐条机器对照投影。"
+    [.art34p2r1]
+
+@[legal_model] def art34p2r1Mapping : LegalModel.EnumerationMapping art34p2r1Model :=
+  art34p2r1Model.mapSingleExplicit "鉴定人应当对鉴定过程进行实时记录并签名" [.art34p2r1]
+
+@[norm_projection] def art34p2r1Projection : LegalModel.EnumerationProjection art34p2r1Model :=
+  art34p2r1Mapping.statement .duty "鉴定人"
+    (decode := art34p2r1Mapping.decodeExact
+      "应当对鉴定过程进行实时记录并签名"
+      "鉴定人应当对鉴定过程进行实时记录并签名")
+    (prerequisites := ["进行鉴定"])
+    (proceduralTiming := some "实时")
+
+@[legal_model] def art34p2r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 34 "2"
+    "记录的内容应当真实、客观、准确、完整，记录的文本或者声像载体应当妥善保存。").literalModel
+    "核对《精神卫生法》第34条第2款规范：鉴定人—记录的内容应当真实、客观、准确、完整，记录的文本或者声像载体应当妥善保存。"
+    "仅核对第34条第2款该规范片段的逐条机器对照投影。"
+    [.art34p2r2]
+
+@[legal_model] def art34p2r2Mapping : LegalModel.EnumerationMapping art34p2r2Model :=
+  art34p2r2Model.mapSingleExplicit "记录的内容应当真实、客观、准确、完整，记录的文本或者声像载体应当妥善保存" [.art34p2r2]
+
+@[norm_projection] def art34p2r2Projection : LegalModel.EnumerationProjection art34p2r2Model :=
+  art34p2r2Mapping.statement .duty "鉴定人"
+    (decode := art34p2r2Mapping.decodeExact
+      "记录的内容应当真实、客观、准确、完整，记录的文本或者声像载体应当妥善保存"
+      "记录的内容应当真实、客观、准确、完整，记录的文本或者声像载体应当妥善保存")
+
+@[legal_model] def art35p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 35 "1"
+    "再次诊断结论或者鉴定报告表明，不能确定就诊者为严重精神障碍患者，或者患者不需要住院治疗的，医疗机构不得对其实施住院治疗。").literalModel
+    "核对《精神卫生法》第35条第1款规范：医疗机构—不得对患者实施住院治疗。"
+    "仅核对第35条第1款该规范片段的逐条机器对照投影。"
+    [.art35p1r0]
+
+@[legal_model] def art35p1r0Mapping : LegalModel.EnumerationMapping art35p1r0Model :=
+  art35p1r0Model.mapSingleExplicit "再次诊断结论或者鉴定报告表明，不能确定就诊者为严重精神障碍患者，或者患者不需要住院治疗的，医疗机构不得对其实施住院治疗" [.art35p1r0]
+
+@[norm_projection] def art35p1r0Projection : LegalModel.EnumerationProjection art35p1r0Model :=
+  art35p1r0Mapping.statement .prohibition "医疗机构"
+    (decode := art35p1r0Mapping.decodeExact
+      "不得对患者实施住院治疗"
+      "再次诊断结论或者鉴定报告表明，不能确定就诊者为严重精神障碍患者，或者患者不需要住院治疗的，医疗机构不得对其实施住院治疗")
+    (prerequisites := ["再次诊断结论或者鉴定报告表明不能确定就诊者为严重精神障碍患者，或者患者不需要住院治疗"])
+
+@[legal_model] def art35p2r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 35 "2"
+    "再次诊断结论或者鉴定报告表明，精神障碍患者有本法第三十条第二款第二项情形的，其监护人应当同意对患者实施住院治疗。").literalModel
+    "核对《精神卫生法》第35条第2款规范：监护人—应当同意对患者实施住院治疗。"
+    "仅核对第35条第2款该规范片段的逐条机器对照投影。"
+    [.art35p2r1]
+
+@[legal_model] def art35p2r1Mapping : LegalModel.EnumerationMapping art35p2r1Model :=
+  art35p2r1Model.mapSingleExplicit "再次诊断结论或者鉴定报告表明，精神障碍患者有本法第三十条第二款第二项情形的，其监护人应当同意对患者实施住院治疗" [.art35p2r1]
+
+@[norm_projection] def art35p2r1Projection : LegalModel.EnumerationProjection art35p2r1Model :=
+  art35p2r1Mapping.statement .duty "监护人"
+    (decode := art35p2r1Mapping.decodeExact
+      "应当同意对患者实施住院治疗"
+      "再次诊断结论或者鉴定报告表明，精神障碍患者有本法第三十条第二款第二项情形的，其监护人应当同意对患者实施住院治疗")
+    (prerequisites := ["再次诊断结论或者鉴定报告表明精神障碍患者有本法第三十条第二款第二项情形"])
+
+@[legal_model] def art35p2r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 35 "2"
+    "监护人阻碍实施住院治疗或者患者擅自脱离住院治疗的，可以由公安机关协助医疗机构采取措施对患者实施住院治疗。").literalModel
+    "核对《精神卫生法》第35条第2款规范：公安机关—可以协助医疗机构采取措施对患者实施住院治疗。"
+    "仅核对第35条第2款该规范片段的逐条机器对照投影。"
+    [.art35p2r2]
+
+@[legal_model] def art35p2r2Mapping : LegalModel.EnumerationMapping art35p2r2Model :=
+  art35p2r2Model.mapSingleExplicit "监护人阻碍实施住院治疗或者患者擅自脱离住院治疗的，可以由公安机关协助医疗机构采取措施对患者实施住院治疗" [.art35p2r2]
+
+@[norm_projection] def art35p2r2Projection : LegalModel.EnumerationProjection art35p2r2Model :=
+  art35p2r2Mapping.statement .permission "公安机关"
+    (decode := art35p2r2Mapping.decodeExact
+      "可以协助医疗机构采取措施对患者实施住院治疗"
+      "监护人阻碍实施住院治疗或者患者擅自脱离住院治疗的，可以由公安机关协助医疗机构采取措施对患者实施住院治疗")
+    (prerequisites := ["监护人阻碍实施住院治疗或者患者擅自脱离住院治疗"])
+
+@[legal_model] def art35p3r3Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 35 "3"
+    "在相关机构出具再次诊断结论、鉴定报告前，收治精神障碍患者的医疗机构应当按照诊疗规范的要求对患者实施住院治疗。").literalModel
+    "核对《精神卫生法》第35条第3款规范：收治精神障碍患者的医疗机构—应当按照诊疗规范的要求对患者实施住院治疗。"
+    "仅核对第35条第3款该规范片段的逐条机器对照投影。"
+    [.art35p3r3]
+
+@[legal_model] def art35p3r3Mapping : LegalModel.EnumerationMapping art35p3r3Model :=
+  art35p3r3Model.mapSingleExplicit "在相关机构出具再次诊断结论、鉴定报告前，收治精神障碍患者的医疗机构应当按照诊疗规范的要求对患者实施住院治疗" [.art35p3r3]
+
+@[norm_projection] def art35p3r3Projection : LegalModel.EnumerationProjection art35p3r3Model :=
+  art35p3r3Mapping.statement .duty "收治精神障碍患者的医疗机构"
+    (decode := art35p3r3Mapping.decodeExact
+      "应当按照诊疗规范的要求对患者实施住院治疗"
+      "在相关机构出具再次诊断结论、鉴定报告前，收治精神障碍患者的医疗机构应当按照诊疗规范的要求对患者实施住院治疗")
+    (prerequisites := ["在相关机构出具再次诊断结论、鉴定报告前"])
+
+@[legal_model] def art36p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 36 "1"
+    "诊断结论表明需要住院治疗的精神障碍患者，本人没有能力办理住院手续的，由其监护人办理住院手续；").literalModel
+    "核对《精神卫生法》第36条第1款规范：监护人—办理住院手续。"
+    "仅核对第36条第1款该规范片段的逐条机器对照投影。"
+    [.art36p1r0]
+
+@[legal_model] def art36p1r0Mapping : LegalModel.EnumerationMapping art36p1r0Model :=
+  art36p1r0Model.mapSingleExplicit "诊断结论表明需要住院治疗的精神障碍患者，本人没有能力办理住院手续的，由其监护人办理住院手续" [.art36p1r0]
+
+@[norm_projection] def art36p1r0Projection : LegalModel.EnumerationProjection art36p1r0Model :=
+  art36p1r0Mapping.statement .duty "监护人"
+    (decode := art36p1r0Mapping.decodeExact
+      "办理住院手续"
+      "诊断结论表明需要住院治疗的精神障碍患者，本人没有能力办理住院手续的，由其监护人办理住院手续")
+    (prerequisites := ["诊断结论表明需要住院治疗的精神障碍患者", "本人没有能力办理住院手续"])
+
+@[legal_model] def art36p1r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 36 "1"
+    "患者属于查找不到监护人的流浪乞讨人员的，由送诊的有关部门办理住院手续。").literalModel
+    "核对《精神卫生法》第36条第1款规范：送诊的有关部门—办理住院手续。"
+    "仅核对第36条第1款该规范片段的逐条机器对照投影。"
+    [.art36p1r1]
+
+@[legal_model] def art36p1r1Mapping : LegalModel.EnumerationMapping art36p1r1Model :=
+  art36p1r1Model.mapSingleExplicit "患者属于查找不到监护人的流浪乞讨人员的，由送诊的有关部门办理住院手续" [.art36p1r1]
+
+@[norm_projection] def art36p1r1Projection : LegalModel.EnumerationProjection art36p1r1Model :=
+  art36p1r1Mapping.statement .duty "送诊的有关部门"
+    (decode := art36p1r1Mapping.decodeExact
+      "办理住院手续"
+      "患者属于查找不到监护人的流浪乞讨人员的，由送诊的有关部门办理住院手续")
+    (prerequisites := ["患者属于查找不到监护人的流浪乞讨人员"])
+
+@[legal_model] def art36p2r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 36 "2"
+    "精神障碍患者有本法第三十条第二款第二项情形，其监护人不办理住院手续的，由患者所在单位、村民委员会或者居民委员会办理住院手续，并由医疗机构在患者病历中予以记录。").literalModel
+    "核对《精神卫生法》第36条第2款规范：患者所在单位、村民委员会或者居民委员会—办理住院手续。"
+    "仅核对第36条第2款该规范片段的逐条机器对照投影。"
+    [.art36p2r2]
+
+@[legal_model] def art36p2r2Mapping : LegalModel.EnumerationMapping art36p2r2Model :=
+  art36p2r2Model.mapSingleExplicit "精神障碍患者有本法第三十条第二款第二项情形，其监护人不办理住院手续的，由患者所在单位、村民委员会或者居民委员会办理住院手续，并由医疗机构在患者病历中予以记录"
+  [.art36p2r2]
+
+@[norm_projection] def art36p2r2Projection : LegalModel.EnumerationProjection art36p2r2Model :=
+  art36p2r2Mapping.statement .duty "患者所在单位、村民委员会或者居民委员会"
+    (decode := art36p2r2Mapping.decodeExact
+      "办理住院手续"
+      "精神障碍患者有本法第三十条第二款第二项情形，其监护人不办理住院手续的，由患者所在单位、村民委员会或者居民委员会办理住院手续，并由医疗机构在患者病历中予以记录")
+    (prerequisites := ["精神障碍患者有本法第三十条第二款第二项情形", "监护人不办理住院手续"])
+
+@[legal_model] def art36p2r3Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 36 "2"
+    "并由医疗机构在患者病历中予以记录。").literalModel
+    "核对《精神卫生法》第36条第2款规范：医疗机构—在患者病历中予以记录。"
+    "仅核对第36条第2款该规范片段的逐条机器对照投影。"
+    [.art36p2r3]
+
+@[legal_model] def art36p2r3Mapping : LegalModel.EnumerationMapping art36p2r3Model :=
+  art36p2r3Model.mapSingleExplicit "并由医疗机构在患者病历中予以记录" [.art36p2r3]
+
+@[norm_projection] def art36p2r3Projection : LegalModel.EnumerationProjection art36p2r3Model :=
+  art36p2r3Mapping.statement .duty "医疗机构"
+    (decode := art36p2r3Mapping.decodeExact
+      "在患者病历中予以记录"
+      "并由医疗机构在患者病历中予以记录")
+    (prerequisites := ["患者所在单位、村民委员会或者居民委员会办理住院手续"])
+
+@[legal_model] def art37p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 37 "1"
+    "医疗机构及其医务人员应当将精神障碍患者在诊断、治疗过程中享有的权利，告知患者或者其监护人。").literalModel
+    "核对《精神卫生法》第37条第1款规范：医疗机构及其医务人员—将精神障碍患者在诊断、治疗过程中享有的权利告知患者或者其监护人。"
+    "仅核对第37条第1款该规范片段的逐条机器对照投影。"
+    [.art37p1r0]
+
+@[legal_model] def art37p1r0Mapping : LegalModel.EnumerationMapping art37p1r0Model :=
+  art37p1r0Model.mapSingleExplicit "医疗机构及其医务人员应当将精神障碍患者在诊断、治疗过程中享有的权利，告知患者或者其监护人" [.art37p1r0]
+
+@[norm_projection] def art37p1r0Projection : LegalModel.EnumerationProjection art37p1r0Model :=
+  art37p1r0Mapping.statement .duty "医疗机构及其医务人员"
+    (decode := art37p1r0Mapping.decodeExact
+      "将精神障碍患者在诊断、治疗过程中享有的权利告知患者或者其监护人"
+      "医疗机构及其医务人员应当将精神障碍患者在诊断、治疗过程中享有的权利，告知患者或者其监护人")
+    (prerequisites := ["在诊断、治疗过程中"])
+
+@[legal_model] def art38p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 38 "1"
+    "医疗机构应当配备适宜的设施、设备，保护就诊和住院治疗的精神障碍患者的人身安全，防止其受到伤害，并为住院患者创造尽可能接近正常生活的环境和条件。").literalModel
+    "核对《精神卫生法》第38条第1款规范：医疗机构—配备适宜的设施、设备，保护就诊和住院治疗的精神障碍患者的人身安全，防止其受到伤害，并为住院患者创造尽可能接近正常生活的环境和条件。"
+    "仅核对第38条第1款该规范片段的逐条机器对照投影。"
+    [.art38p1r0]
+
+@[legal_model] def art38p1r0Mapping : LegalModel.EnumerationMapping art38p1r0Model :=
+  art38p1r0Model.mapSingleExplicit "医疗机构应当配备适宜的设施、设备，保护就诊和住院治疗的精神障碍患者的人身安全，防止其受到伤害，并为住院患者创造尽可能接近正常生活的环境和条件"
+  [.art38p1r0]
+
+@[norm_projection] def art38p1r0Projection : LegalModel.EnumerationProjection art38p1r0Model :=
+  art38p1r0Mapping.statement .duty "医疗机构"
+    (decode := art38p1r0Mapping.decodeExact
+      "配备适宜的设施、设备，保护就诊和住院治疗的精神障碍患者的人身安全，防止其受到伤害，并为住院患者创造尽可能接近正常生活的环境和条件"
+      "医疗机构应当配备适宜的设施、设备，保护就诊和住院治疗的精神障碍患者的人身安全，防止其受到伤害，并为住院患者创造尽可能接近正常生活的环境和条件")
+
+@[legal_model] def art39p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 39 "1"
+    "医疗机构及其医务人员应当遵循精神障碍诊断标准和治疗规范，制定治疗方案，并向精神障碍患者或者其监护人告知治疗方案和治疗方法、目的以及可能产生的后果。").literalModel
+    "核对《精神卫生法》第39条第1款规范：医疗机构及其医务人员—遵循精神障碍诊断标准和治疗规范，制定治疗方案，并向精神障碍患者或者其监护人告知治疗方案和治疗方法、目的以及可能产生的后果。"
+    "仅核对第39条第1款该规范片段的逐条机器对照投影。"
+    [.art39p1r0]
+
+@[legal_model] def art39p1r0Mapping : LegalModel.EnumerationMapping art39p1r0Model :=
+  art39p1r0Model.mapSingleExplicit "医疗机构及其医务人员应当遵循精神障碍诊断标准和治疗规范，制定治疗方案，并向精神障碍患者或者其监护人告知治疗方案和治疗方法、目的以及可能产生的后果"
+  [.art39p1r0]
+
+@[norm_projection] def art39p1r0Projection : LegalModel.EnumerationProjection art39p1r0Model :=
+  art39p1r0Mapping.statement .duty "医疗机构及其医务人员"
+    (decode := art39p1r0Mapping.decodeExact
+      "遵循精神障碍诊断标准和治疗规范，制定治疗方案，并向精神障碍患者或者其监护人告知治疗方案和治疗方法、目的以及可能产生的后果"
+      "医疗机构及其医务人员应当遵循精神障碍诊断标准和治疗规范，制定治疗方案，并向精神障碍患者或者其监护人告知治疗方案和治疗方法、目的以及可能产生的后果")
+
+@[legal_model] def art40p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 40 "1"
+    "精神障碍患者在医疗机构内发生或者将要发生伤害自身、危害他人安全、扰乱医疗秩序的行为，医疗机构及其医务人员在没有其他可替代措施的情况下，可以实施约束、隔离等保护性医疗措施。").literalModel
+    "核对《精神卫生法》第40条第1款规范：医疗机构及其医务人员—实施约束、隔离等保护性医疗措施。"
+    "仅核对第40条第1款该规范片段的逐条机器对照投影。"
+    [.art40p1r0]
+
+@[legal_model] def art40p1r0Mapping : LegalModel.EnumerationMapping art40p1r0Model :=
+  art40p1r0Model.mapSingleExplicit "精神障碍患者在医疗机构内发生或者将要发生伤害自身、危害他人安全、扰乱医疗秩序的行为，医疗机构及其医务人员在没有其他可替代措施的情况下，可以实施约束、隔离等保护性医疗措施"
+  [.art40p1r0]
+
+@[norm_projection] def art40p1r0Projection : LegalModel.EnumerationProjection art40p1r0Model :=
+  art40p1r0Mapping.statement .permission "医疗机构及其医务人员"
+    (decode := art40p1r0Mapping.decodeExact
+      "实施约束、隔离等保护性医疗措施"
+      "精神障碍患者在医疗机构内发生或者将要发生伤害自身、危害他人安全、扰乱医疗秩序的行为，医疗机构及其医务人员在没有其他可替代措施的情况下，可以实施约束、隔离等保护性医疗措施")
+    (prerequisites := ["精神障碍患者在医疗机构内发生或者将要发生伤害自身、危害他人安全、扰乱医疗秩序的行为", "没有其他可替代措施"])
+
+@[legal_model] def art40p1r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 40 "1"
+    "实施保护性医疗措施应当遵循诊断标准和治疗规范，并在实施后告知患者的监护人。").literalModel
+    "核对《精神卫生法》第40条第1款规范：医疗机构及其医务人员—实施保护性医疗措施应当遵循诊断标准和治疗规范，并在实施后告知患者的监护人。"
+    "仅核对第40条第1款该规范片段的逐条机器对照投影。"
+    [.art40p1r1]
+
+@[legal_model] def art40p1r1Mapping : LegalModel.EnumerationMapping art40p1r1Model :=
+  art40p1r1Model.mapSingleExplicit "实施保护性医疗措施应当遵循诊断标准和治疗规范，并在实施后告知患者的监护人" [.art40p1r1]
+
+@[norm_projection] def art40p1r1Projection : LegalModel.EnumerationProjection art40p1r1Model :=
+  art40p1r1Mapping.statement .duty "医疗机构及其医务人员"
+    (decode := art40p1r1Mapping.decodeExact
+      "实施保护性医疗措施应当遵循诊断标准和治疗规范，并在实施后告知患者的监护人"
+      "实施保护性医疗措施应当遵循诊断标准和治疗规范，并在实施后告知患者的监护人")
+    (prerequisites := ["实施保护性医疗措施"])
+    (proceduralTiming := some "实施后")
+
+@[legal_model] def art40p2r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 40 "2"
+    "禁止利用约束、隔离等保护性医疗措施惩罚精神障碍患者。").literalModel
+    "核对《精神卫生法》第40条第2款规范：任何组织和个人—利用约束、隔离等保护性医疗措施惩罚精神障碍患者。"
+    "仅核对第40条第2款该规范片段的逐条机器对照投影。"
+    [.art40p2r2]
+
+@[legal_model] def art40p2r2Mapping : LegalModel.EnumerationMapping art40p2r2Model :=
+  art40p2r2Model.mapSingleExplicit "禁止利用约束、隔离等保护性医疗措施惩罚精神障碍患者" [.art40p2r2]
+
+@[norm_projection] def art40p2r2Projection : LegalModel.EnumerationProjection art40p2r2Model :=
+  art40p2r2Mapping.statement .prohibition "任何组织和个人"
+    (decode := art40p2r2Mapping.decodeExact
+      "利用约束、隔离等保护性医疗措施惩罚精神障碍患者"
+      "禁止利用约束、隔离等保护性医疗措施惩罚精神障碍患者")
+
+@[legal_model] def art74p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 74 "1"
+    "医疗机构及其工作人员有下列行为之一的，由县级以上人民政府卫生行政部门责令改正，给予警告；").literalModel
+    "核对《精神卫生法》第74条第1款规范：医疗机构及其工作人员—责令改正，给予警告。"
+    "仅核对第74条第1款该规范片段的逐条机器对照投影。"
+    [.art74p1r0]
+
+@[legal_model] def art74p1r0Mapping : LegalModel.EnumerationMapping art74p1r0Model :=
+  art74p1r0Model.mapSingleExplicit "医疗机构及其工作人员有下列行为之一的，由县级以上人民政府卫生行政部门责令改正，给予警告" [.art74p1r0]
+
+@[norm_projection] def art74p1r0Projection : LegalModel.EnumerationProjection art74p1r0Model :=
+  art74p1r0Mapping.statement .penalty "医疗机构及其工作人员"
+    (decode := art74p1r0Mapping.decodeExact
+      "责令改正，给予警告"
+      "医疗机构及其工作人员有下列行为之一的，由县级以上人民政府卫生行政部门责令改正，给予警告")
+    (prerequisites := ["有拒绝对送诊的疑似精神障碍患者作出诊断的行为", "有对依照本法第三十条第二款规定实施住院治疗的患者未及时进行检查评估或者未根据评估结果作出处理的行为"])
+
+@[legal_model] def art74p1r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 74 "1"
+    "情节严重的，对直接负责的主管人员和其他直接责任人员依法给予或者责令给予降低岗位等级或者撤职、开除的处分，并可以责令有关医务人员暂停一个月以上六个月以下执业活动：").literalModel
+    "核对《精神卫生法》第74条第1款规范：直接负责的主管人员和其他直接责任人员—依法给予或者责令给予降低岗位等级或者撤职、开除的处分。"
+    "仅核对第74条第1款该规范片段的逐条机器对照投影。"
+    [.art74p1r1]
+
+@[legal_model] def art74p1r1Mapping : LegalModel.EnumerationMapping art74p1r1Model :=
+  art74p1r1Model.mapSingleExplicit "情节严重的，对直接负责的主管人员和其他直接责任人员依法给予或者责令给予降低岗位等级或者撤职、开除的处分，并可以责令有关医务人员暂停一个月以上六个月以下执业活动"
+  [.art74p1r1]
+
+@[norm_projection] def art74p1r1Projection : LegalModel.EnumerationProjection art74p1r1Model :=
+  art74p1r1Mapping.statement .penalty "直接负责的主管人员和其他直接责任人员"
+    (decode := art74p1r1Mapping.decodeExact
+      "依法给予或者责令给予降低岗位等级或者撤职、开除的处分"
+      "情节严重的，对直接负责的主管人员和其他直接责任人员依法给予或者责令给予降低岗位等级或者撤职、开除的处分，并可以责令有关医务人员暂停一个月以上六个月以下执业活动")
+    (prerequisites := ["医疗机构及其工作人员有本条所列行为之一", "情节严重"])
+
+@[legal_model] def art74p1r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 74 "1"
+    "并可以责令有关医务人员暂停一个月以上六个月以下执业活动：").literalModel
+    "核对《精神卫生法》第74条第1款规范：有关医务人员—暂停一个月以上六个月以下执业活动。"
+    "仅核对第74条第1款该规范片段的逐条机器对照投影。"
+    [.art74p1r2]
+
+@[legal_model] def art74p1r2Mapping : LegalModel.EnumerationMapping art74p1r2Model :=
+  art74p1r2Model.mapSingleExplicit "并可以责令有关医务人员暂停一个月以上六个月以下执业活动" [.art74p1r2]
+
+@[norm_projection] def art74p1r2Projection : LegalModel.EnumerationProjection art74p1r2Model :=
+  art74p1r2Mapping.statement .penalty "有关医务人员"
+    (decode := art74p1r2Mapping.decodeExact
+      "暂停一个月以上六个月以下执业活动"
+      "并可以责令有关医务人员暂停一个月以上六个月以下执业活动")
+    (prerequisites := ["医疗机构及其工作人员有本条所列行为之一", "情节严重"])
+    (quantityConstraint := some "一个月以上六个月以下")
+
+@[legal_model] def art74p1ItemsModel : LegalModel (List DiagnosisAdmissionNormClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 74 "1"
+      "医疗机构及其工作人员有下列行为之一的，由县级以上人民政府卫生行政部门责令改正，给予警告；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予或者责令给予降低岗位等级或者撤职、开除的处分，并可以责令有关医务人员暂停一个月以上六个月以下执业活动：\n（一）拒绝对送诊的疑似精神障碍患者作出诊断的；\n（二）对依照本法第三十条第二款规定实施住院治疗的患者未及时进行检查评估或者未根据评估结果作出处理的。")
+    "完整映射《精神卫生法》第74条第1款所列各分项实质内容。"
+    "逐项覆盖第74条第1款全部实质原文，不遗漏上游抽取未收录的分项。"
+    [.art74p1_1, .art74p1_2]
+    (supporting := [
+      .related (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 74 "1.1" "（一）拒绝对送诊的疑似精神障碍患者作出诊断的；") "第74条第1.1项",
+      .related (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 74 "1.2" "（二）对依照本法第三十条第二款规定实施住院治疗的患者未及时进行检查评估或者未根据评估结果作出处理的。") "第74条第1.2项"])
+
+@[legal_model] def art74p1ItemsMapping : LegalModel.EnumerationMapping art74p1ItemsModel :=
+  art74p1ItemsModel.mapAtoms [
+    ("拒绝对送诊的疑似精神障碍患者作出诊断的", .art74p1_1),
+    ("对依照本法第三十条第二款规定实施住院治疗的患者未及时进行检查评估或者未根据评估结果作出处理的", .art74p1_2)]
+
+@[legal_model] def art75p1r0Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1"
+    "医疗机构及其工作人员有下列行为之一的，由县级以上人民政府卫生行政部门责令改正，").literalModel
+    "核对《精神卫生法》第75条第1款规范：医疗机构及其工作人员—责令改正。"
+    "仅核对第75条第1款该规范片段的逐条机器对照投影。"
+    [.art75p1r0]
+
+@[legal_model] def art75p1r0Mapping : LegalModel.EnumerationMapping art75p1r0Model :=
+  art75p1r0Model.mapSingleExplicit "医疗机构及其工作人员有下列行为之一的，由县级以上人民政府卫生行政部门责令改正" [.art75p1r0]
+
+@[norm_projection] def art75p1r0Projection : LegalModel.EnumerationProjection art75p1r0Model :=
+  art75p1r0Mapping.statement .penalty "医疗机构及其工作人员"
+    (decode := art75p1r0Mapping.decodeExact
+      "责令改正"
+      "医疗机构及其工作人员有下列行为之一的，由县级以上人民政府卫生行政部门责令改正")
+    (prerequisites := ["有违反本法规定实施约束、隔离等保护性医疗措施的行为", "有违反本法规定强迫精神障碍患者劳动的行为", "有违反本法规定对精神障碍患者实施外科手术或者实验性临床医疗的行为", "有违反本法规定侵害精神障碍患者的通讯和会见探访者等权利的行为", "有违反精神障碍诊断标准将非精神障碍患者诊断为精神障碍患者的行为"])
+
+@[legal_model] def art75p1r1Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1"
+    "对直接负责的主管人员和其他直接责任人员依法给予或者责令给予降低岗位等级或者撤职的处分；").literalModel
+    "核对《精神卫生法》第75条第1款规范：直接负责的主管人员和其他直接责任人员—依法给予或者责令给予降低岗位等级或者撤职的处分。"
+    "仅核对第75条第1款该规范片段的逐条机器对照投影。"
+    [.art75p1r1]
+
+@[legal_model] def art75p1r1Mapping : LegalModel.EnumerationMapping art75p1r1Model :=
+  art75p1r1Model.mapSingleExplicit "对直接负责的主管人员和其他直接责任人员依法给予或者责令给予降低岗位等级或者撤职的处分" [.art75p1r1]
+
+@[norm_projection] def art75p1r1Projection : LegalModel.EnumerationProjection art75p1r1Model :=
+  art75p1r1Mapping.statement .penalty "直接负责的主管人员和其他直接责任人员"
+    (decode := art75p1r1Mapping.decodeExact
+      "依法给予或者责令给予降低岗位等级或者撤职的处分"
+      "对直接负责的主管人员和其他直接责任人员依法给予或者责令给予降低岗位等级或者撤职的处分")
+    (prerequisites := ["医疗机构及其工作人员有本条所列行为之一"])
+
+@[legal_model] def art75p1r2Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1"
+    "对有关医务人员，暂停六个月以上一年以下执业活动；").literalModel
+    "核对《精神卫生法》第75条第1款规范：有关医务人员—暂停六个月以上一年以下执业活动。"
+    "仅核对第75条第1款该规范片段的逐条机器对照投影。"
+    [.art75p1r2]
+
+@[legal_model] def art75p1r2Mapping : LegalModel.EnumerationMapping art75p1r2Model :=
+  art75p1r2Model.mapSingleExplicit "对有关医务人员，暂停六个月以上一年以下执业活动" [.art75p1r2]
+
+@[norm_projection] def art75p1r2Projection : LegalModel.EnumerationProjection art75p1r2Model :=
+  art75p1r2Mapping.statement .penalty "有关医务人员"
+    (decode := art75p1r2Mapping.decodeExact
+      "暂停六个月以上一年以下执业活动"
+      "对有关医务人员，暂停六个月以上一年以下执业活动")
+    (prerequisites := ["医疗机构及其工作人员有本条所列行为之一"])
+    (quantityConstraint := some "六个月以上一年以下")
+
+@[legal_model] def art75p1r3Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1"
+    "情节严重的，给予或者责令给予开除的处分，并吊销有关医务人员的执业证书：").literalModel
+    "核对《精神卫生法》第75条第1款规范：直接负责的主管人员和其他直接责任人员—给予或者责令给予开除的处分。"
+    "仅核对第75条第1款该规范片段的逐条机器对照投影。"
+    [.art75p1r3]
+
+@[legal_model] def art75p1r3Mapping : LegalModel.EnumerationMapping art75p1r3Model :=
+  art75p1r3Model.mapSingleExplicit "情节严重的，给予或者责令给予开除的处分，并吊销有关医务人员的执业证书" [.art75p1r3]
+
+@[norm_projection] def art75p1r3Projection : LegalModel.EnumerationProjection art75p1r3Model :=
+  art75p1r3Mapping.statement .penalty "直接负责的主管人员和其他直接责任人员"
+    (decode := art75p1r3Mapping.decodeExact
+      "给予或者责令给予开除的处分"
+      "情节严重的，给予或者责令给予开除的处分，并吊销有关医务人员的执业证书")
+    (prerequisites := ["医疗机构及其工作人员有本条所列行为之一", "情节严重"])
+
+@[legal_model] def art75p1r4Model : LegalModel (List DiagnosisAdmissionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1"
+    "并吊销有关医务人员的执业证书：").literalModel
+    "核对《精神卫生法》第75条第1款规范：有关医务人员—吊销执业证书。"
+    "仅核对第75条第1款该规范片段的逐条机器对照投影。"
+    [.art75p1r4]
+
+@[legal_model] def art75p1r4Mapping : LegalModel.EnumerationMapping art75p1r4Model :=
+  art75p1r4Model.mapSingleExplicit "并吊销有关医务人员的执业证书" [.art75p1r4]
+
+@[norm_projection] def art75p1r4Projection : LegalModel.EnumerationProjection art75p1r4Model :=
+  art75p1r4Mapping.statement .penalty "有关医务人员"
+    (decode := art75p1r4Mapping.decodeExact
+      "吊销执业证书"
+      "并吊销有关医务人员的执业证书")
+    (prerequisites := ["医疗机构及其工作人员有本条所列行为之一", "情节严重"])
+
+@[legal_model] def art75p1ItemsModel : LegalModel (List DiagnosisAdmissionNormClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1"
+      "医疗机构及其工作人员有下列行为之一的，由县级以上人民政府卫生行政部门责令改正，对直接负责的主管人员和其他直接责任人员依法给予或者责令给予降低岗位等级或者撤职的处分；对有关医务人员，暂停六个月以上一年以下执业活动；情节严重的，给予或者责令给予开除的处分，并吊销有关医务人员的执业证书：\n（一）违反本法规定实施约束、隔离等保护性医疗措施的；\n（二）违反本法规定，强迫精神障碍患者劳动的；\n（三）违反本法规定对精神障碍患者实施外科手术或者实验性临床医疗的；\n（四）违反本法规定，侵害精神障碍患者的通讯和会见探访者等权利的；\n（五）违反精神障碍诊断标准，将非精神障碍患者诊断为精神障碍患者的。")
+    "完整映射《精神卫生法》第75条第1款所列各分项实质内容。"
+    "逐项覆盖第75条第1款全部实质原文，不遗漏上游抽取未收录的分项。"
+    [.art75p1_1, .art75p1_2, .art75p1_3, .art75p1_4, .art75p1_5]
+    (supporting := [
+      .related (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1.1" "（一）违反本法规定实施约束、隔离等保护性医疗措施的；") "第75条第1.1项",
+      .related (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1.2" "（二）违反本法规定，强迫精神障碍患者劳动的；") "第75条第1.2项",
+      .related (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1.3" "（三）违反本法规定对精神障碍患者实施外科手术或者实验性临床医疗的；") "第75条第1.3项",
+      .related (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1.4" "（四）违反本法规定，侵害精神障碍患者的通讯和会见探访者等权利的；") "第75条第1.4项",
+      .related (LawSource.SourceText.inEdition ⟨"cn_04_059", "2018-04-27"⟩ 75 "1.5" "（五）违反精神障碍诊断标准，将非精神障碍患者诊断为精神障碍患者的。") "第75条第1.5项"])
+
+@[legal_model] def art75p1ItemsMapping : LegalModel.EnumerationMapping art75p1ItemsModel :=
+  art75p1ItemsModel.mapAtoms [
+    ("违反本法规定实施约束、隔离等保护性医疗措施的", .art75p1_1),
+    ("违反本法规定，强迫精神障碍患者劳动的", .art75p1_2),
+    ("违反本法规定对精神障碍患者实施外科手术或者实验性临床医疗的", .art75p1_3),
+    ("违反本法规定，侵害精神障碍患者的通讯和会见探访者等权利的", .art75p1_4),
+    ("违反精神障碍诊断标准，将非精神障碍患者诊断为精神障碍患者的", .art75p1_5)]
 
 end CnLaw.Semantics.MentalHealth.Diagnosis

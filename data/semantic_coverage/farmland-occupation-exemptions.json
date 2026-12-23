@@ -1,0 +1,170 @@
+[
+  {
+    "law_id": "cn_05_053",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.payable_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.farmland_water_facility_not_payable"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.payable_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.payable_negated_of_occupation_negated"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.basicFarmlandCharge_unavailable"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.basicFarmlandCharge_exact"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.basicFarmlandCharge_three_halves"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.basicFarmlandCharge_zero_area"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.basicFarmlandCharge_doubling"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.exemptCategories_count"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.exemption_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.exemption_negated_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.exemption_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.reducedCharge_established"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.reducedCharge_not_established"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.reducedCharge_negative_area"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.reducedCharge_doubling"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.councilRelief_mayPrescribe_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.councilRelief_reportingGap_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.councilRelief_uncertain_report"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.temporaryRefund_established_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.temporaryRefund_full_amount"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.temporaryRefund_late_negated"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.temporaryRefund_missing_date_undetermined"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.temporaryRefund_invalid_date_undetermined"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.temporaryRefund_not_temporary_negated"
+    },
+  {
+    "law_id": "cn_05_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.temporaryRefund_amount_none_of_not_established"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge",
+    "theorem": "CnLaw.Semantics.Economic.FarmlandOccupation.ExemptionsAndSurcharge.temporaryRefund_missing_one_date_undetermined"
+  }
+]

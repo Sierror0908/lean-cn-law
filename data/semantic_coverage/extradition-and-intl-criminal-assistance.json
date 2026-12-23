@@ -1,0 +1,620 @@
+[
+  {
+    "law_id": "cn_09_006",
+    "article": "1",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art1_all_aims_recognized"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "2",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art2_scope_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "3",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art3_principles_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "4",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art4_liaison_route_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "5",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art5_coercive_measures_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "6",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art6_treaty_qualification_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "10",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art10_submitted_to_mfa_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "11",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art11_request_letter_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art12_prosecution_materials_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art12_partial_enforcement_requires_certificate"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "13",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art13_formal_authentication_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art14_assurances_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art14_specialty_30day_boundary"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "15",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionGeneralAndFiling.art15_reciprocity_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "16",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art16_review_stages_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art17_concurrent_requests_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art18_termination_boundaries"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art18_unrequested_extension_conflict"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art18_termination_release_gap_and_divergence"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "19",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art19_forwarding_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art20_routing_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art20_post_request_detention_no_fixed_day_cap"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art21_calendar_month_leap_and_clamp"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art22_panel_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art23_deadlines_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art24_ruling_and_property_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art27_permission_and_overdue_divergence"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art30_urgent_detention_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "32",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art32_exhaustive_partition"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art33_executor_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "34",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art34_24hour_exact_boundary"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art35_humanitarian_override_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionReviewAndCustody.art37_immediate_release_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "39",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art39_property_handover_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art41_reextradition_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "44",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art44_transit_aviation_and_unscheduled_landing"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art45_transit_duties_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art46_transit_execution_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art47_outbound_track_matching_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art49_special_req_blocked_by_basic_principles"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "50",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art50_disjoint_assurance_competence"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "51",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art51_reception_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "53",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art53_compensation_venue_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "54",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art54_costs_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "55",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.ExtraditionExecutionTransitAndOutbound.art55_effective_date_boundary"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "1",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art1_aims_recognized"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "2",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art2_scope_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "3",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art3_override_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "5",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art5_channel_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "6",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art6_moj_competence_restricted_to_transfer"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "7",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art7_funding_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "8",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art8_cost_mode_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art9_outbound_chain_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "10",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art10_requires_both_chinese_and_foreign_official_text"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "11",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art11_liaison_needs_explicit_acceptance_and_judicial_split"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art12_forwarding_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art17_execution_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art18_purpose_limitation_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "19",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceGeneralAndOutbound.art19_mfa_notice_for_prc_citizen_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art20_outbound_service_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art21_service_content_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art22_three_calendar_months_and_citizen_exemption"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art23_inbound_service_content_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art24_receipt_exception_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art25_investigation_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art26_needed_content_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art27_return_duty_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art28_inbound_investigation_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "29",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art29_foreign_presence_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art30_return_assurance_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art31_outbound_witness_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "32",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art32_witness_content_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "34",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art34_allowance_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art35_inbound_detainee_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art36_requires_written_immunity_assurance"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art37_video_halt_duty_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "38",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistanceServiceEvidenceAndWitnesses.art38_dual_consent_credit_and_pretrial_divergence"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "39",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art39_special_req_court_decision_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "40",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art40_financial_institution_details_required"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "41",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art41_followup_conflict_and_triggers"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art42_requires_prc_territory"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "43",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art43_five_conditions_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art45_two_track_objection_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art46_compensation_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art47_restitution_joint_or_separate_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art48_content_requires_fi_info"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art49_sharing_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "50",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art50_delegates_to_art48"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "51",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art51_six_conditions_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "52",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art52_proceeds_exception_and_refusal_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "55",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art55_art62_nationality_symmetry_and_stateless_gap"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art57_transfer_content_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "58",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art58_verification_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "59",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art59_dual_written_notice_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "60",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art60_execution_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "61",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art61_art66_exclusive_appeal_symmetry"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "62",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art62_prc_national_return_transfer_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "65",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art65_execution_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "66",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art66_foreign_judgment_appeal_exclusive_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "67",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art67_intl_org_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "68",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art68_authentication_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "69",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art69_treaty_def_iff"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "70",
+    "module": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.ExtraditionAndIntlCriminalAssistance.IntlAssistancePropertyTransferAndSupplementary.art70_effective_date_boundary"
+  }
+]

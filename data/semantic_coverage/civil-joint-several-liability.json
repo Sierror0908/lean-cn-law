@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "177",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilJointSeveralLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilJointSeveralLiability.art177_proportional_rule_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "177",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilJointSeveralLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilJointSeveralLiability.art177_equal_rule_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "178",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilJointSeveralLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilJointSeveralLiability.art178_joint_basis_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "178",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilJointSeveralLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilJointSeveralLiability.art178_claim_part_or_all_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "178",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilJointSeveralLiability",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilJointSeveralLiability.art178_recourse_iff"
+  }
+]

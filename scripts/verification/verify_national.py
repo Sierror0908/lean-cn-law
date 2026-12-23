@@ -17,6 +17,7 @@ Runs:
 from __future__ import annotations
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 import pathlib
 import re
@@ -25,8 +26,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from verification.check_semantics_conformance import module_build_batches  # noqa: E402
 from sync_registry import AUDIT_DIRECTIVE_RE, scan_public_theorems_in_source  # noqa: E402
 from verify import (  # noqa: E402
+    inventory_request_file,
     lean_cmd,
     lean_file_path,
     run_cmd,
@@ -62,10 +65,15 @@ def check_purity(files: list[pathlib.Path]) -> None:
     forbid_pat = re.compile(r"\b(sorry|admit|native_decide|maxRecDepth)\b")
     axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
     for path in files:
-        cleaned = strip_lean_comments_and_strings(path.read_text(encoding="utf-8"))
+        raw = path.read_text(encoding="utf-8")
+        # The stripper replaces comments and strings with separators. A
+        # forbidden identifier must already be contiguous in the source.
+        if not any(word in raw for word in ("sorry", "admit", "native_decide", "maxRecDepth", "axiom")):
+            continue
+        cleaned = strip_lean_comments_and_strings(raw)
         if forbid_pat.search(cleaned):
             bad.append(f"{path.relative_to(ROOT)}: contains forbidden token (sorry/admit/native_decide/maxRecDepth)")
-        if axiom_pat.search(cleaned):
+        if "axiom" in cleaned and axiom_pat.search(cleaned):
             bad.append(f"{path.relative_to(ROOT)}: contains custom axiom declaration")
     if bad:
         raise RuntimeError("Purity check failed for CnLawNational:\n  " + "\n  ".join(bad))
@@ -95,23 +103,29 @@ def parse_audit_file(audit_path: pathlib.Path) -> set[str]:
 
 def collect_native_national_theorems(modules: list[str]) -> tuple[list[str], set[str]]:
     """Query Lean's native parser & compiled environment for every public theorem and audit command."""
-    module_names = "#[" + ", ".join(f"`{m}" for m in modules) + "]"
-    root_literal = json.dumps(lean_file_path(ROOT), ensure_ascii=False)
-    audit_literal = json.dumps(lean_file_path(ROOT / "CnLawNational" / "AxiomAudit.lean"), ensure_ascii=False)
-    result = run_native_inventory_query(
-        f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal} #[]",
-        modules,
-    )
+    payload = {
+        "root": lean_file_path(ROOT),
+        "modules": modules,
+        "audit": lean_file_path(ROOT / "CnLawNational" / "AxiomAudit.lean"),
+        "replays": [],
+    }
+    with inventory_request_file(payload) as req_literal:
+        result = run_native_inventory_query(
+            f"run_cmd CnLawAudit.collectInventoryFile {req_literal}",
+            modules,
+        )
     if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
         raise RuntimeError("Native Lean inventory returned invalid theorem records for CnLawNational.")
     public: list[str] = []
     seen: set[str] = set()
+    module_set = set(modules)
     for record in result["theorems"]:
         if (
             not isinstance(record, dict)
             or not isinstance(record.get("name"), str)
             or not record["name"]
-            or record.get("module") not in modules
+            or not isinstance(record.get("module"), str)
+            or record["module"] not in module_set
         ):
             raise RuntimeError(f"Invalid native theorem record: {record!r}")
         name = record["name"]
@@ -149,23 +163,25 @@ def main() -> int:
     check_purity(files)
 
     modules = national_lean_modules()
-    # Build every enumerated module explicitly in bounded batches (avoids Windows CreateProcess 32 KB cmd limit)
-    # so orphan modules cannot escape compilation.
-    batch_size = 120
-    for start in range(0, len(modules), batch_size):
-        chunk = modules[start : start + batch_size]
-        run_cmd(lean_cmd("lake build " + " ".join(chunk)))
-    run_cmd(lean_cmd("lake build CnLawNational"))
+    # Submit one Lake graph where possible, retaining orphan modules and
+    # the explicit root target even when the root source is missing.
+    targets = list(dict.fromkeys([*modules, "CnLawNational"]))
+    for batch in module_build_batches(targets):
+        run_cmd(lean_cmd("lake build " + " ".join(batch)))
 
-    public_theorems, audited = collect_native_national_theorems(modules)
-    print(f"Verified CnLawNational/AxiomAudit.lean matches all {len(public_theorems)} native public theorems.")
+    # Both consumers read the completed national library. The benchmark uses
+    # only lake env, so it never races the inventory helper's Lake build.
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        benchmark = pool.submit(run_cmd, [sys.executable, "scripts/evaluate_elements.py", "--check"])
+        public_theorems, audited = collect_native_national_theorems(modules)
+        print(f"Verified CnLawNational/AxiomAudit.lean matches all {len(public_theorems)} native public theorems.")
 
-    audit_out = run_cmd(lean_cmd("lake env lean CnLawNational/AxiomAudit.lean"), display_output=False)
-    if "sorryAx" in audit_out or "error:" in audit_out:
-        print(audit_out)
-        raise RuntimeError("CnLawNational axiom audit reported sorryAx or errors!")
-    verify_axiom_output_allowlist(audit_out, audited)
-    run_cmd([sys.executable, "scripts/evaluate_elements.py", "--check"])
+        audit_out = run_cmd(lean_cmd("lake env lean CnLawNational/AxiomAudit.lean"), display_output=False)
+        if "sorryAx" in audit_out or "error:" in audit_out:
+            print(audit_out)
+            raise RuntimeError("CnLawNational axiom audit reported sorryAx or errors!")
+        verify_axiom_output_allowlist(audit_out, audited)
+        benchmark.result()
     print(f"CnLawNational full kernel build & axiom audit PASSED ({len(public_theorems)} theorems, standard axioms only).")
     return 0
 

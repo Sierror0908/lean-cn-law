@@ -292,6 +292,57 @@ class CorpusChecksumsTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, r"corpus/demo/第001条\.md:2: expected one article"):
                     CorpusIndex(self.root)
 
+    def test_article_member_filter_matches_china_law_article_paths_and_hashes_non_articles(self):
+        from parsers import china_law_article_paths
+
+        def make_entry(folder_name: str, files: dict[str, bytes]) -> tuple[Path, dict]:
+            folder = self.root / folder_name
+            folder.mkdir(parents=True, exist_ok=True)
+            pins: dict[str, str] = {}
+            for name, content in files.items():
+                p = folder / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(content)
+                pins[name] = hashlib.sha256(content).hexdigest()
+            return folder, {
+                "local_file": folder_name,
+                "format": "per_article_dir",
+                "files_sha256": pins,
+                "sha256": article_directory_digest(pins),
+            }
+
+        # Valid single-article directories: ordinary and inserted article
+        for fname in ("第一条.md", "第一条之一.md"):
+            with self.subTest(valid=fname):
+                folder, entry = make_entry(f"valid_{fname[:-3]}", {fname: "第一条 正文。\n".encode("utf-8")})
+                verified = read_verified_corpus(self.root, entry)
+                expected = {p.relative_to(self.root).as_posix() for p in china_law_article_paths(folder)}
+                self.assertEqual(set(verified.keys()), expected)
+                self.assertEqual(len(verified), 1)
+
+        # Non-article-only directories (including `附条.md` lacking leading `第` and `手册.md`) MUST fail closed
+        for fname in ("附条.md", "手册.md"):
+            with self.subTest(invalid=fname):
+                folder, entry = make_entry(f"invalid_{fname[:-3]}", {fname: b"test\n"})
+                self.assertEqual(china_law_article_paths(folder), [])
+                with self.assertRaisesRegex(ValueError, "No article Markdown files"):
+                    read_verified_corpus(self.root, entry)
+
+        # Mixed directory (`第一条.md` + `附条.md`): returns ONLY parser-selected article, yet still verifies `附条.md` digest
+        folder, entry = make_entry(
+            "mixed_articles",
+            {"第一条.md": "第一条 正文。\n".encode("utf-8"), "附条.md": b"supplementary\n"},
+        )
+        verified = read_verified_corpus(self.root, entry)
+        expected = {p.relative_to(self.root).as_posix() for p in china_law_article_paths(folder)}
+        self.assertEqual(set(verified.keys()), expected)
+        self.assertEqual(set(verified.keys()), {"mixed_articles/第一条.md"})
+
+        # Tampering the unselected `附条.md` without updating digest MUST still raise Checksum mismatch
+        (folder / "附条.md").write_bytes(b"tampered\n")
+        with self.assertRaisesRegex(ValueError, r"Checksum mismatch for mixed_articles/附条\.md"):
+            read_verified_corpus(self.root, entry)
+
 
 if __name__ == "__main__":
     unittest.main()

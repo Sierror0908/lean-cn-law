@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.Organization
 
@@ -41,7 +42,7 @@ private theorem or_established_iff (a b : FactStatus) :
   f.criminalAccountability
 
 @[legal_source] def article49p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_046", "2020-07-01", ArticleId.ordinary 49, "1"⟩
+  provision := ⟨.registered "cn_02_046", "2020-06-20", ArticleId.ordinary 49, "1"⟩
   quotation := "公职人员依法受到刑事责任追究的，监察机关应当根据司法机关的生效判决、裁定、决定及其认定的事实和情节，依照本法规定给予政务处分。"
 
 @[legal_model] def criminalSanctionModel : LegalModel (CorrectionFacts → FactStatus) :=
@@ -57,7 +58,7 @@ private theorem or_established_iff (a b : FactStatus) :
   (f.adminPenalty.and f.shouldSanction).and f.verifiedThroughInvestigation
 
 @[legal_source] def article49p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_046", "2020-07-01", ArticleId.ordinary 49, "2"⟩
+  provision := ⟨.registered "cn_02_046", "2020-06-20", ArticleId.ordinary 49, "2"⟩
   quotation := "公职人员依法受到行政处罚，应当给予政务处分的，监察机关可以根据行政处罚决定认定的事实和情节，经立案调查核实后，依照本法给予政务处分。"
 
 @[legal_model] def adminSanctionModel : LegalModel (CorrectionFacts → FactStatus) :=
@@ -74,7 +75,7 @@ private theorem or_established_iff (a b : FactStatus) :
   f.sanctionMade.and (f.originalChanged.and f.affectsSanction)
 
 @[legal_source] def article49p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_046", "2020-07-01", ArticleId.ordinary 49, "3"⟩
+  provision := ⟨.registered "cn_02_046", "2020-06-20", ArticleId.ordinary 49, "3"⟩
   quotation := "监察机关根据本条第一款、第二款的规定作出政务处分后，司法机关、行政机关依法改变原生效判决、裁定、决定等，对原政务处分决定产生影响的，监察机关应当根据改变后的判决、裁定、决定等重新作出相应处理。"
 
 @[legal_model] def correctionRedeterminationModel : LegalModel (CorrectionFacts → FactStatus) :=
@@ -133,8 +134,8 @@ theorem correctionRedetermination_iff (f : CorrectionFacts) :
   propertyReturnDuty := f.confiscationWrong
 
 @[legal_source] def article60p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_046", "2020-07-01", ArticleId.ordinary 60, "1"⟩
-  quotation := "公职人员的政务处分决定被变更，需要调整该公职人员的职务、职级、衔级、级别、岗位和职员等级或者薪酬待遇等的，应当按照规定予以调整。\n政务处分决定被撤销的，应当恢复该公职人员的级别、薪酬待遇，按照原职务、职级、衔级、岗位和职员等级安排相应的职务、职级、衔级、岗位和职员等级，并在原政务处分决定公布范围内为其恢复名誉。\n没收、追缴财物错误的，应当依法予以返还、赔偿。"
+  provision := ⟨.registered "cn_02_046", "2020-06-20", ArticleId.ordinary 60, "1"⟩
+  quotation := "公职人员的政务处分决定被变更，需要调整该公职人员的职务、职级、衔级、级别、岗位和职员等级或者薪酬待遇等的，应当按照规定予以调整。政务处分决定被撤销的，应当恢复该公职人员的级别、薪酬待遇，按照原职务、职级、衔级、岗位和职员等级安排相应的职务、职级、衔级、岗位和职员等级，并在原政务处分决定公布范围内为其恢复名誉。没收、追缴财物错误的，应当依法予以返还、赔偿。"
 
 @[legal_model] def generalRemedyModel :
     LegalModel (RemedyFacts → GeneralRemedyResult) :=
@@ -151,7 +152,7 @@ theorem correctionRedetermination_iff (f : CorrectionFacts) :
   f.under57or58.and (f.revoked.or f.mitigated)
 
 @[legal_source] def article60p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_046", "2020-07-01", ArticleId.ordinary 60, "2"⟩
+  provision := ⟨.registered "cn_02_046", "2020-06-20", ArticleId.ordinary 60, "2"⟩
   quotation := "公职人员因有本法第五十七条、第五十八条规定的情形被撤销政务处分或者减轻政务处分的，应当对其薪酬待遇受到的损失予以补偿。"
 
 @[legal_model] def remunerationCompensationModel : LegalModel (RemedyFacts → FactStatus) :=
@@ -254,8 +255,9 @@ theorem backPay_candidates_unverified_and_disagree :
     Interpretation.DisagreeOn
       (fun (f : RemedyFacts) => f.revoked = .established ∧ f.under49p3 = .established ∧
         f.under57or58 = .negated)
-      (fun (f : RemedyFacts) => f.revoked = .established)
-      (fun (f : RemedyFacts) => f.revoked = .established ∧ f.under57or58 = .established) := by
+      (fun (f : RemedyFacts) => (generalRemedyModel.expected f).restorationDuty = .established)
+      (fun (f : RemedyFacts) => (generalRemedyModel.expected f).restorationDuty = .established ∧
+        remunerationCompensationModel.expected f = .established) := by
   refine ⟨rfl, rfl, ?_, ?_⟩
   · simp [generalRemedyModel, generalRemedyRules]
   · refine ⟨({ changed := .negated, needsAdjustment := .negated, revoked := .established,
@@ -264,5 +266,130 @@ theorem backPay_candidates_unverified_and_disagree :
       ⟨rfl, rfl, rfl⟩, Or.inl ⟨rfl, ?_⟩⟩
     intro h
     exact absurd h.2 (by decide)
+
+/-! ## 逐条原文—规则机器核验投影（第 49、60 条） -/
+
+/-- 第 49、60 条规范分句。 -/
+@[legal_model, legal_non_action] inductive RestorationClause where
+  | art49Para1CriminalSanction
+  | art49Para2AdminSanction
+  | art49Para3Redetermination
+  | art60Para1AdjustDuty
+  | art60Para1RestoreDuty
+  | art60Para1ReturnPropertyDuty
+  | art60Para2CompensationDuty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art49Para1Model : LegalModel (List RestorationClause) :=
+  article49p1.literalModel
+    "公职人员依法受刑事责任追究的，监察机关根据生效裁判给予政务处分。"
+    "仅核对第 49 条第 1 款。"
+    [.art49Para1CriminalSanction]
+@[legal_model] def art49Para1Map : LegalModel.EnumerationMapping art49Para1Model :=
+  art49Para1Model.mapSingleExplicit
+    "公职人员依法受到刑事责任追究的，监察机关应当根据司法机关的生效判决、裁定、决定及其认定的事实和情节，依照本法规定给予政务处分"
+    [.art49Para1CriminalSanction]
+@[norm_projection] def art49Para1Projection : LegalModel.EnumerationProjection art49Para1Model :=
+  art49Para1Map.statement .duty "监察机关"
+    (decode := art49Para1Map.decodeExact
+      "根据司法机关的生效判决、裁定、决定及其认定的事实和情节，依照本法规定给予政务处分"
+      "公职人员依法受到刑事责任追究的，监察机关应当根据司法机关的生效判决、裁定、决定及其认定的事实和情节，依照本法规定给予政务处分")
+    (prerequisites := ["公职人员依法受到刑事责任追究"])
+
+@[legal_model] def art49Para2Model : LegalModel (List RestorationClause) :=
+  article49p2.literalModel
+    "受行政处罚且应予政务处分的，监察机关经立案调查核实后可给予政务处分。"
+    "仅核对第 49 条第 2 款。"
+    [.art49Para2AdminSanction]
+@[legal_model] def art49Para2Map : LegalModel.EnumerationMapping art49Para2Model :=
+  art49Para2Model.mapSingleExplicit
+    "公职人员依法受到行政处罚，应当给予政务处分的，监察机关可以根据行政处罚决定认定的事实和情节，经立案调查核实后，依照本法给予政务处分"
+    [.art49Para2AdminSanction]
+@[norm_projection] def art49Para2Projection : LegalModel.EnumerationProjection art49Para2Model :=
+  art49Para2Map.statement .authority "监察机关"
+    (decode := art49Para2Map.decodeExact
+      "根据行政处罚决定认定的事实和情节，经立案调查核实后，依照本法给予政务处分"
+      "公职人员依法受到行政处罚，应当给予政务处分的，监察机关可以根据行政处罚决定认定的事实和情节，经立案调查核实后，依照本法给予政务处分")
+    (prerequisites := ["公职人员依法受到行政处罚", "应当给予政务处分"])
+
+@[legal_model] def art49Para3Model : LegalModel (List RestorationClause) :=
+  article49p3.literalModel
+    "原生效裁判决定被依法改变影响原政务处分的，监察机关须重新作出相应处理。"
+    "仅核对第 49 条第 3 款。"
+    [.art49Para3Redetermination]
+@[legal_model] def art49Para3Map : LegalModel.EnumerationMapping art49Para3Model :=
+  art49Para3Model.mapSingleExplicit
+    "监察机关根据本条第一款、第二款的规定作出政务处分后，司法机关、行政机关依法改变原生效判决、裁定、决定等，对原政务处分决定产生影响的，监察机关应当根据改变后的判决、裁定、决定等重新作出相应处理"
+    [.art49Para3Redetermination]
+@[norm_projection] def art49Para3Projection : LegalModel.EnumerationProjection art49Para3Model :=
+  art49Para3Map.statement .duty "监察机关"
+    (decode := art49Para3Map.decodeExact
+      "根据改变后的判决、裁定、决定等重新作出相应处理"
+      "监察机关根据本条第一款、第二款的规定作出政务处分后，司法机关、行政机关依法改变原生效判决、裁定、决定等，对原政务处分决定产生影响的，监察机关应当根据改变后的判决、裁定、决定等重新作出相应处理")
+    (prerequisites := ["司法机关、行政机关依法改变原生效判决、裁定、决定等", "对原政务处分决定产生影响"])
+
+@[legal_model] def art60Para1AdjModel : LegalModel (List RestorationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_046", "2020-06-20"⟩ 60 "1"
+    "公职人员的政务处分决定被变更，需要调整该公职人员的职务、职级、衔级、级别、岗位和职员等级或者薪酬待遇等的，应当按照规定予以调整。").literalModel
+    "政务处分决定被变更需要调整职务薪酬等的按规定予以调整。"
+    "仅核对第 60 条第 1 款第 1 句。"
+    [.art60Para1AdjustDuty]
+@[legal_model] def art60Para1AdjMap : LegalModel.EnumerationMapping art60Para1AdjModel :=
+  art60Para1AdjModel.mapSingleExplicit
+    "公职人员的政务处分决定被变更，需要调整该公职人员的职务、职级、衔级、级别、岗位和职员等级或者薪酬待遇等的，应当按照规定予以调整"
+    [.art60Para1AdjustDuty]
+@[norm_projection] def art60Para1AdjProjection : LegalModel.EnumerationProjection art60Para1AdjModel :=
+  art60Para1AdjMap.statement .duty "有关机关"
+    (decode := art60Para1AdjMap.decodeExact
+      "按照规定予以调整职务、职级、衔级、级别、岗位和职员等级或者薪酬待遇等"
+      "公职人员的政务处分决定被变更，需要调整该公职人员的职务、职级、衔级、级别、岗位和职员等级或者薪酬待遇等的，应当按照规定予以调整")
+    (prerequisites := ["政务处分决定被变更", "需要调整该公职人员的职务、职级、衔级、级别、岗位和职员等级或者薪酬待遇等"])
+
+@[legal_model] def art60Para1RestModel : LegalModel (List RestorationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_046", "2020-06-20"⟩ 60 "1"
+    "政务处分决定被撤销的，应当恢复该公职人员的级别、薪酬待遇，按照原职务、职级、衔级、岗位和职员等级安排相应的职务、职级、衔级、岗位和职员等级，并在原政务处分决定公布范围内为其恢复名誉。").literalModel
+    "政务处分决定被撤销的恢复级别薪酬待遇、安排相应职务并恢复名誉。"
+    "仅核对第 60 条第 1 款第 2 句。"
+    [.art60Para1RestoreDuty]
+@[legal_model] def art60Para1RestMap : LegalModel.EnumerationMapping art60Para1RestModel :=
+  art60Para1RestModel.mapSingleExplicit
+    "政务处分决定被撤销的，应当恢复该公职人员的级别、薪酬待遇，按照原职务、职级、衔级、岗位和职员等级安排相应的职务、职级、衔级、岗位和职员等级，并在原政务处分决定公布范围内为其恢复名誉"
+    [.art60Para1RestoreDuty]
+@[norm_projection] def art60Para1RestProjection : LegalModel.EnumerationProjection art60Para1RestModel :=
+  art60Para1RestMap.statement .duty "有关机关"
+    (decode := art60Para1RestMap.decodeExact
+      "恢复该公职人员的级别、薪酬待遇，按照原职务、职级、衔级、岗位和职员等级安排相应的职务、职级、衔级、岗位和职员等级，并在原政务处分决定公布范围内为其恢复名誉"
+      "政务处分决定被撤销的，应当恢复该公职人员的级别、薪酬待遇，按照原职务、职级、衔级、岗位和职员等级安排相应的职务、职级、衔级、岗位和职员等级，并在原政务处分决定公布范围内为其恢复名誉")
+    (prerequisites := ["政务处分决定被撤销"])
+
+@[legal_model] def art60Para1RetModel : LegalModel (List RestorationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_02_046", "2020-06-20"⟩ 60 "1"
+    "没收、追缴财物错误的，应当依法予以返还、赔偿。").literalModel
+    "没收、追缴财物错误的依法予以返还、赔偿。"
+    "仅核对第 60 条第 1 款第 3 句。"
+    [.art60Para1ReturnPropertyDuty]
+@[legal_model] def art60Para1RetMap : LegalModel.EnumerationMapping art60Para1RetModel :=
+  art60Para1RetModel.mapSingleExplicit "没收、追缴财物错误的，应当依法予以返还、赔偿" [.art60Para1ReturnPropertyDuty]
+@[norm_projection] def art60Para1RetProjection : LegalModel.EnumerationProjection art60Para1RetModel :=
+  art60Para1RetMap.statement .duty "有关机关"
+    (decode := art60Para1RetMap.decodeExact
+      "依法予以返还、赔偿"
+      "没收、追缴财物错误的，应当依法予以返还、赔偿")
+    (prerequisites := ["没收、追缴财物错误"])
+
+@[legal_model] def art60Para2Model : LegalModel (List RestorationClause) :=
+  article60p2.literalModel
+    "因第 57、58 条情形被撤销或减轻政务处分的对薪酬待遇损失予以补偿。"
+    "仅核对第 60 条第 2 款。"
+    [.art60Para2CompensationDuty]
+@[legal_model] def art60Para2Map : LegalModel.EnumerationMapping art60Para2Model :=
+  art60Para2Model.mapSingleExplicit "公职人员因有本法第五十七条、第五十八条规定的情形被撤销政务处分或者减轻政务处分的，应当对其薪酬待遇受到的损失予以补偿"
+  [.art60Para2CompensationDuty]
+@[norm_projection] def art60Para2Projection : LegalModel.EnumerationProjection art60Para2Model :=
+  art60Para2Map.statement .duty "有关机关"
+    (decode := art60Para2Map.decodeExact
+      "对其薪酬待遇受到的损失予以补偿"
+      "公职人员因有本法第五十七条、第五十八条规定的情形被撤销政务处分或者减轻政务处分的，应当对其薪酬待遇受到的损失予以补偿")
+    (prerequisites := ["公职人员因有本法第五十七条、第五十八条规定的情形被撤销政务处分或者减轻政务处分"])
 
 end CnLaw.Semantics.PublicOfficeRestoration

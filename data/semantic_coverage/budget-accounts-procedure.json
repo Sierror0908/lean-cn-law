@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_019",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.department_closing_time"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_dual_classification"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_department_return"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_correction_power"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_return_vs_power"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_audit_sequence"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_report_considered"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_audit_vs_report"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "81",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_upward_contents"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "81",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_committee_filing"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "81",
+    "module": "CnLaw.Semantics.Economic.Budget.AccountsProcedure",
+    "theorem": "CnLaw.Semantics.Budget.AccountsProcedure.accounts_filing_independence"
+  }
+]

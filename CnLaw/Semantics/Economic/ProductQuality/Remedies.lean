@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -410,10 +411,10 @@ theorem conflicting_allocation (t : Party) (i o paid : FactStatus) :
        "因产品存在缺陷造成损害要求赔偿的诉讼时效期间为二年，自当事人知道或者应当知道其权益受到损害时起计算。"
      methods := [.literal, .systematic]
      supporting := [
-       ⟨.inEdition ⟨"cn_03_001", "2021-01-01"⟩ 188 "1"
+       ⟨.inEdition ⟨"cn_03_001", "2020-05-28"⟩ 188 "1"
           "向人民法院请求保护民事权利的诉讼时效期间为三年。法律另有规定的，依照其规定。",
         .companionNorm, "一般期间保留法律特别规定。"⟩,
-       ⟨.inEdition ⟨"cn_03_001", "2021-01-01"⟩ 188 "2"
+       ⟨.inEdition ⟨"cn_03_001", "2020-05-28"⟩ 188 "2"
           "诉讼时效期间自权利人知道或者应当知道权利受到损害以及义务人之日起计算。法律另有规定的，依照其规定。",
         .companionNorm, "一般起算还须核义务人知悉事实。"⟩]
      conclusion := "适用第45条时从知道或应知权益受损起算二年。适用一般规则时从知道或应知损害及义务人起算三年。"
@@ -507,5 +508,483 @@ example : producer.expected .established .established .negated
     ⟨.negated, .established, .negated⟩ = .negated := by decide
 example : producer.expected .established .established .negated
     ⟨.established, .negated, .negated⟩ = .negated := by decide
+
+/-! ## 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive RemediesClause where
+  | art15p1SystemPurpose
+  | art15p1CheckTargets
+  | art15p1RandomSample
+  | art15p1StateCouncilPlan
+  | art15p1LocalCheck
+  | art15p1OtherLawExemption
+  | art15p2NoLocalRepeat
+  | art15p2NoLowerRepeat
+  | art15p3MayInspect
+  | art15p3SampleNoFee
+  | art15p3FeeBudget
+  | art15p4ApplyRecheck
+  | art15p4RecheckConclusion
+  | art26p1ProducerDuty
+  | art26p2RequirementsIntro
+  | art26p2Item1
+  | art26p2Item2
+  | art26p2Item3
+  | art33p1IntakeDuty
+  | art40p1SellerWarrantyIntro
+  | art40p1Item1
+  | art40p1Item2
+  | art40p1Item3
+  | art40p2SellerRecourse
+  | art40p3AdminOrder
+  | art40p4ContractOverride
+  | art41p1DefectLiability
+  | art41p2DefenceIntro
+  | art41p2Item1
+  | art41p2Item2
+  | art41p2Item3
+  | art43p1VictimChoice
+  | art43p1SellerRecourse
+  | art43p1ProducerRecourse
+  | art45p1TwoYearLimitation
+  | art45p2TenYearExtinction
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1S1Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "1"
+    "国家对产品质量实行以抽查为主要方式的监督检查制度").literalModel
+    "国家对产品质量实行以抽查为主要方式的监督检查制度。"
+    "仅核对第 15 条第 1 款第 1 分句。"
+    [.art15p1SystemPurpose]
+@[legal_model] def art15p1S1Map : LegalModel.EnumerationMapping art15p1S1Model :=
+  art15p1S1Model.mapSingleExplicit "国家对产品质量实行以抽查为主要方式的监督检查制度" [.art15p1SystemPurpose]
+@[norm_projection] def art15p1S1Projection : LegalModel.EnumerationProjection art15p1S1Model :=
+  art15p1S1Map.statement .purpose "国家"
+    (decode := art15p1S1Map.decodeExact
+      "对产品质量实行以抽查为主要方式的监督检查制度"
+      "国家对产品质量实行以抽查为主要方式的监督检查制度")
+
+@[legal_model] def art15p1S2Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "1"
+    "对可能危及人体健康和人身、财产安全的产品，影响国计民生的重要工业产品以及消费者、有关组织反映有质量问题的产品进行抽查。").literalModel
+    "对三类重点产品进行抽查。"
+    "仅核对第 15 条第 1 款第 2 分句。"
+    [.art15p1CheckTargets]
+@[legal_model] def art15p1S2Map : LegalModel.EnumerationMapping art15p1S2Model :=
+  art15p1S2Model.mapSingleExplicit "对可能危及人体健康和人身、财产安全的产品，影响国计民生的重要工业产品以及消费者、有关组织反映有质量问题的产品进行抽查" [.art15p1CheckTargets]
+@[norm_projection] def art15p1S2Projection : LegalModel.EnumerationProjection art15p1S2Model :=
+  art15p1S2Map.statement .duty "市场监督管理部门"
+    (decode := art15p1S2Map.decodeExact
+      "对可能危及人体健康和人身、财产安全的产品，影响国计民生的重要工业产品以及消费者、有关组织反映有质量问题的产品进行抽查"
+      "对可能危及人体健康和人身、财产安全的产品，影响国计民生的重要工业产品以及消费者、有关组织反映有质量问题的产品进行抽查")
+
+@[legal_model] def art15p1S3Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "1"
+    "抽查的样品应当在市场上或者企业成品仓库内的待销产品中随机抽取。").literalModel
+    "抽查样品应当在市场上或企业成品仓库待销产品中随机抽取。"
+    "仅核对第 15 条第 1 款第 2 句。"
+    [.art15p1RandomSample]
+@[legal_model] def art15p1S3Map : LegalModel.EnumerationMapping art15p1S3Model :=
+  art15p1S3Model.mapSingleExplicit "抽查的样品应当在市场上或者企业成品仓库内的待销产品中随机抽取" [.art15p1RandomSample]
+@[norm_projection] def art15p1S3Projection : LegalModel.EnumerationProjection art15p1S3Model :=
+  art15p1S3Map.statement .procedure "市场监督管理部门"
+    (decode := art15p1S3Map.decodeExact
+      "在市场上或者企业成品仓库内的待销产品中随机抽取样品"
+      "抽查的样品应当在市场上或者企业成品仓库内的待销产品中随机抽取")
+
+@[legal_model] def art15p1S4Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "1"
+    "监督抽查工作由国务院市场监督管理部门规划和组织。").literalModel
+    "监督抽查工作由国务院市场监督管理部门规划和组织。"
+    "仅核对第 15 条第 1 款第 3 句。"
+    [.art15p1StateCouncilPlan]
+@[legal_model] def art15p1S4Map : LegalModel.EnumerationMapping art15p1S4Model :=
+  art15p1S4Model.mapSingleExplicit "监督抽查工作由国务院市场监督管理部门规划和组织" [.art15p1StateCouncilPlan]
+@[norm_projection] def art15p1S4Projection : LegalModel.EnumerationProjection art15p1S4Model :=
+  art15p1S4Map.statement .authority "国务院市场监督管理部门"
+    (decode := art15p1S4Map.decodeExact
+      "规划和组织监督抽查工作"
+      "监督抽查工作由国务院市场监督管理部门规划和组织")
+
+@[legal_model] def art15p1S5Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "1"
+    "县级以上地方市场监督管理部门在本行政区域内也可以组织监督抽查。").literalModel
+    "县级以上地方市场监督管理部门在本行政区域内也可以组织监督抽查。"
+    "仅核对第 15 条第 1 款第 4 句。"
+    [.art15p1LocalCheck]
+@[legal_model] def art15p1S5Map : LegalModel.EnumerationMapping art15p1S5Model :=
+  art15p1S5Model.mapSingleExplicit "县级以上地方市场监督管理部门在本行政区域内也可以组织监督抽查" [.art15p1LocalCheck]
+@[norm_projection] def art15p1S5Projection : LegalModel.EnumerationProjection art15p1S5Model :=
+  art15p1S5Map.statement .authority "县级以上地方市场监督管理部门"
+    (decode := art15p1S5Map.decodeExact
+      "在本行政区域内组织监督抽查"
+      "县级以上地方市场监督管理部门在本行政区域内也可以组织监督抽查")
+    (territorialScope := some "本行政区域")
+
+@[legal_model] def art15p1S6Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "1"
+    "法律对产品质量的监督检查另有规定的，依照有关法律的规定执行。").literalModel
+    "法律对产品质量监督检查另有规定的，依照有关法律的规定执行。"
+    "仅核对第 15 条第 1 款第 5 句。"
+    [.art15p1OtherLawExemption]
+@[legal_model] def art15p1S6Map : LegalModel.EnumerationMapping art15p1S6Model :=
+  art15p1S6Model.mapSingleExplicit "法律对产品质量的监督检查另有规定的，依照有关法律的规定执行" [.art15p1OtherLawExemption]
+@[norm_projection] def art15p1S6Projection : LegalModel.EnumerationProjection art15p1S6Model :=
+  art15p1S6Map.statement .exemption "市场监督管理部门"
+    (decode := art15p1S6Map.decodeExact
+      "法律对产品质量的监督检查另有规定的，依照有关法律的规定执行"
+      "法律对产品质量的监督检查另有规定的，依照有关法律的规定执行")
+    (prerequisites := ["法律对产品质量的监督检查另有规定"])
+
+@[legal_model] def art15p2S1Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "2"
+    "国家监督抽查的产品，地方不得另行重复抽查").literalModel
+    "国家监督抽查的产品，地方不得另行重复抽查。"
+    "仅核对第 15 条第 2 款前段。"
+    [.art15p2NoLocalRepeat]
+@[legal_model] def art15p2S1Map : LegalModel.EnumerationMapping art15p2S1Model :=
+  art15p2S1Model.mapSingleExplicit "国家监督抽查的产品，地方不得另行重复抽查" [.art15p2NoLocalRepeat]
+@[norm_projection] def art15p2S1Projection : LegalModel.EnumerationProjection art15p2S1Model :=
+  art15p2S1Map.statement .prohibition "地方市场监督管理部门"
+    (decode := art15p2S1Map.decodeExact
+      "不得另行重复抽查国家监督抽查的产品"
+      "国家监督抽查的产品，地方不得另行重复抽查")
+    (prerequisites := ["产品已由国家监督抽查"])
+
+@[legal_model] def art15p2S2Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "2"
+    "上级监督抽查的产品，下级不得另行重复抽查。").literalModel
+    "上级监督抽查的产品，下级不得另行重复抽查。"
+    "仅核对第 15 条第 2 款后段。"
+    [.art15p2NoLowerRepeat]
+@[legal_model] def art15p2S2Map : LegalModel.EnumerationMapping art15p2S2Model :=
+  art15p2S2Model.mapSingleExplicit "上级监督抽查的产品，下级不得另行重复抽查" [.art15p2NoLowerRepeat]
+@[norm_projection] def art15p2S2Projection : LegalModel.EnumerationProjection art15p2S2Model :=
+  art15p2S2Map.statement .prohibition "下级市场监督管理部门"
+    (decode := art15p2S2Map.decodeExact
+      "不得另行重复抽查上级监督抽查的产品"
+      "上级监督抽查的产品，下级不得另行重复抽查")
+    (prerequisites := ["产品已由上级监督抽查"])
+
+@[legal_model] def art15p3S1Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "3"
+    "根据监督抽查的需要，可以对产品进行检验。").literalModel
+    "根据监督抽查的需要，可以对产品进行检验。"
+    "仅核对第 15 条第 3 款第 1 句。"
+    [.art15p3MayInspect]
+@[legal_model] def art15p3S1Map : LegalModel.EnumerationMapping art15p3S1Model :=
+  art15p3S1Model.mapSingleExplicit "根据监督抽查的需要，可以对产品进行检验" [.art15p3MayInspect]
+@[norm_projection] def art15p3S1Projection : LegalModel.EnumerationProjection art15p3S1Model :=
+  art15p3S1Map.statement .permission "市场监督管理部门"
+    (decode := art15p3S1Map.decodeExact
+      "对产品进行检验"
+      "根据监督抽查的需要，可以对产品进行检验")
+    (prerequisites := ["根据监督抽查的需要"])
+
+@[legal_model] def art15p3S2Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "3"
+    "检验抽取样品的数量不得超过检验的合理需要，并不得向被检查人收取检验费用。").literalModel
+    "检验抽取样品数量不得超过合理需要，并不得向被检查人收取检验费用。"
+    "仅核对第 15 条第 3 款第 2 句。"
+    [.art15p3SampleNoFee]
+@[legal_model] def art15p3S2Map : LegalModel.EnumerationMapping art15p3S2Model :=
+  art15p3S2Model.mapSingleExplicit "检验抽取样品的数量不得超过检验的合理需要，并不得向被检查人收取检验费用" [.art15p3SampleNoFee]
+@[norm_projection] def art15p3S2Projection : LegalModel.EnumerationProjection art15p3S2Model :=
+  art15p3S2Map.statement .prohibition "市场监督管理部门"
+    (decode := art15p3S2Map.decodeExact
+      "检验抽取样品的数量不得超过检验的合理需要，并不得向被检查人收取检验费用"
+      "检验抽取样品的数量不得超过检验的合理需要，并不得向被检查人收取检验费用")
+
+@[legal_model] def art15p3S3Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "3"
+    "监督抽查所需检验费用按照国务院规定列支。").literalModel
+    "监督抽查所需检验费用按照国务院规定列支。"
+    "仅核对第 15 条第 3 款第 3 句。"
+    [.art15p3FeeBudget]
+@[legal_model] def art15p3S3Map : LegalModel.EnumerationMapping art15p3S3Model :=
+  art15p3S3Model.mapSingleExplicit "监督抽查所需检验费用按照国务院规定列支" [.art15p3FeeBudget]
+@[norm_projection] def art15p3S3Projection : LegalModel.EnumerationProjection art15p3S3Model :=
+  art15p3S3Map.statement .procedure "市场监督管理部门"
+    (decode := art15p3S3Map.decodeExact
+      "监督抽查所需检验费用按照国务院规定列支"
+      "监督抽查所需检验费用按照国务院规定列支")
+
+@[legal_model] def art15p4S1Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "4"
+    "生产者、销售者对抽查检验的结果有异议的，可以自收到检验结果之日起十五日内向实施监督抽查的市场监督管理部门或者其上级市场监督管理部门申请复检").literalModel
+    "生产者、销售者对抽查检验结果有异议的，可在十五日内申请复检。"
+    "仅核对第 15 条第 4 款前段。"
+    [.art15p4ApplyRecheck]
+@[legal_model] def art15p4S1Map : LegalModel.EnumerationMapping art15p4S1Model :=
+  art15p4S1Model.mapSingleExplicit "生产者、销售者对抽查检验的结果有异议的，可以自收到检验结果之日起十五日内向实施监督抽查的市场监督管理部门或者其上级市场监督管理部门申请复检"
+  [.art15p4ApplyRecheck]
+@[norm_projection] def art15p4S1Projection : LegalModel.EnumerationProjection art15p4S1Model :=
+  art15p4S1Map.statement .right "生产者、销售者"
+    (decode := art15p4S1Map.decodeExact
+      "向实施监督抽查的市场监督管理部门或者其上级市场监督管理部门申请复检"
+      "生产者、销售者对抽查检验的结果有异议的，可以自收到检验结果之日起十五日内向实施监督抽查的市场监督管理部门或者其上级市场监督管理部门申请复检")
+    (prerequisites := ["对抽查检验的结果有异议"])
+    (proceduralTiming := some "自收到检验结果之日起十五日内")
+    (quantityConstraint := some "十五日")
+
+@[legal_model] def art15p4S2Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 15 "4"
+    "由受理复检的市场监督管理部门作出复检结论。").literalModel
+    "由受理复检的市场监督管理部门作出复检结论。"
+    "仅核对第 15 条第 4 款后段。"
+    [.art15p4RecheckConclusion]
+@[legal_model] def art15p4S2Map : LegalModel.EnumerationMapping art15p4S2Model :=
+  art15p4S2Model.mapSingleExplicit "由受理复检的市场监督管理部门作出复检结论" [.art15p4RecheckConclusion]
+@[norm_projection] def art15p4S2Projection : LegalModel.EnumerationProjection art15p4S2Model :=
+  art15p4S2Map.statement .procedure "受理复检的市场监督管理部门"
+    (decode := art15p4S2Map.decodeExact
+      "作出复检结论"
+      "由受理复检的市场监督管理部门作出复检结论")
+
+@[legal_model] def art26p1Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 26 "1"
+    "生产者应当对其生产的产品质量负责。").literalModel
+    "生产者应当对其生产的产品质量负责。"
+    "仅核对第 26 条第 1 款。"
+    [.art26p1ProducerDuty]
+@[legal_model] def art26p1Map : LegalModel.EnumerationMapping art26p1Model :=
+  art26p1Model.mapSingleExplicit "生产者应当对其生产的产品质量负责" [.art26p1ProducerDuty]
+@[norm_projection] def art26p1Projection : LegalModel.EnumerationProjection art26p1Model :=
+  art26p1Map.statement .duty "生产者"
+    (decode := art26p1Map.decodeExact
+      "对其生产的产品质量负责"
+      "生产者应当对其生产的产品质量负责")
+
+@[legal_model] def art26p2IntroModel : LegalModel (List RemediesClause) :=
+  requirements.reading.source.literalModel
+    "产品质量应当符合法定三项要求。"
+    "仅核对第 26 条第 2 款统领句。"
+    [.art26p2RequirementsIntro]
+@[legal_model] def art26p2IntroMap : LegalModel.EnumerationMapping art26p2IntroModel :=
+  art26p2IntroModel.mapSingleExplicit "产品质量应当符合下列要求：" [.art26p2RequirementsIntro]
+@[norm_projection] def art26p2IntroProjection : LegalModel.EnumerationProjection art26p2IntroModel :=
+  art26p2IntroMap.statement .duty "生产者"
+    (decode := art26p2IntroMap.decodeExact
+      "产品质量应当符合下列要求：（一）不存在危及人身、财产安全的不合理的危险，有保障人体健康和人身、财产安全的国家标准、行业标准的，应当符合该标准；（二）具备产品应当具备的使用性能，但是，对产品存在使用性能的瑕疵作出说明的除外；（三）符合在产品或者其包装上注明采用的产品标准，符合以产品说明、实物样品等方式表明的质量状况。"
+      "产品质量应当符合下列要求：")
+    (exceptions := ["对产品存在使用性能的瑕疵作出说明的除外"])
+
+@[legal_model] def art26p2ItemsModel : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 26 "2"
+    "（一）不存在危及人身、财产安全的不合理的危险，有保障人体健康和人身、财产安全的国家标准、行业标准的，应当符合该标准；\n（二）具备产品应当具备的使用性能，但是，对产品存在使用性能的瑕疵作出说明的除外；\n（三）符合在产品或者其包装上注明采用的产品标准，符合以产品说明、实物样品等方式表明的质量状况。").literalModel
+    "第 26 条第 2 款三项产品质量要求全项原文。"
+    "补齐三项子目项号原文。"
+    [.art26p2Item1, .art26p2Item2, .art26p2Item3]
+@[legal_model] def art26p2ItemsMap : LegalModel.EnumerationMapping art26p2ItemsModel :=
+  art26p2ItemsModel.mapAtoms [
+    ("（一）不存在危及人身、财产安全的不合理的危险，有保障人体健康和人身、财产安全的国家标准、行业标准的，应当符合该标准；", .art26p2Item1),
+    ("（二）具备产品应当具备的使用性能，但是，对产品存在使用性能的瑕疵作出说明的除外；", .art26p2Item2),
+    ("（三）符合在产品或者其包装上注明采用的产品标准，符合以产品说明、实物样品等方式表明的质量状况。", .art26p2Item3)]
+
+@[legal_model] def art33p1Model : LegalModel (List RemediesClause) :=
+  intake.reading.source.literalModel
+    "销售者应当建立并执行进货检查验收制度，验明产品合格证明和其他标识。"
+    "仅核对第 33 条第 1 款。"
+    [.art33p1IntakeDuty]
+@[legal_model] def art33p1Map : LegalModel.EnumerationMapping art33p1Model :=
+  art33p1Model.mapSingleExplicit "销售者应当建立并执行进货检查验收制度，验明产品合格证明和其他标识" [.art33p1IntakeDuty]
+@[norm_projection] def art33p1Projection : LegalModel.EnumerationProjection art33p1Model :=
+  art33p1Map.statement .duty "销售者"
+    (decode := art33p1Map.decodeExact
+      "建立并执行进货检查验收制度，验明产品合格证明和其他标识"
+      "销售者应当建立并执行进货检查验收制度，验明产品合格证明和其他标识")
+
+@[legal_model] def art40p1IntroModel : LegalModel (List RemediesClause) :=
+  grounds.reading.source.literalModel
+    "售出产品有法定三种情形之一的，销售者应当负责修理、更换、退货并赔偿损失。"
+    "仅核对第 40 条第 1 款统领句。"
+    [.art40p1SellerWarrantyIntro]
+@[legal_model] def art40p1IntroMap : LegalModel.EnumerationMapping art40p1IntroModel :=
+  art40p1IntroModel.mapSingleExplicit "售出的产品有下列情形之一的，销售者应当负责修理、更换、退货；给购买产品的消费者造成损失的，销售者应当赔偿损失："
+  [.art40p1SellerWarrantyIntro]
+@[norm_projection] def art40p1IntroProjection : LegalModel.EnumerationProjection art40p1IntroModel :=
+  art40p1IntroMap.statement .duty "销售者"
+    (decode := art40p1IntroMap.decodeExact
+      "负责修理、更换、退货；赔偿损失"
+      "售出的产品有下列情形之一的，销售者应当负责修理、更换、退货；给购买产品的消费者造成损失的，销售者应当赔偿损失：")
+    (prerequisites := [
+      "售出的产品有：不具备产品应当具备的使用性能而事先未作说明的；不符合在产品或者其包装上注明采用的产品标准的；不符合以产品说明、实物样品等方式表明的质量状况的",
+      "给购买产品的消费者造成损失"])
+
+@[legal_model] def art40p1ItemsModel : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 40 "1"
+    "（一）不具备产品应当具备的使用性能而事先未作说明的；\n（二）不符合在产品或者其包装上注明采用的产品标准的；\n（三）不符合以产品说明、实物样品等方式表明的质量状况的。").literalModel
+    "第 40 条第 1 款三项销售者售后责任情形。"
+    "补齐三项子目项号原文。"
+    [.art40p1Item1, .art40p1Item2, .art40p1Item3]
+@[legal_model] def art40p1ItemsMap : LegalModel.EnumerationMapping art40p1ItemsModel :=
+  art40p1ItemsModel.mapAtoms [
+    ("（一）不具备产品应当具备的使用性能而事先未作说明的；", .art40p1Item1),
+    ("（二）不符合在产品或者其包装上注明采用的产品标准的；", .art40p1Item2),
+    ("（三）不符合以产品说明、实物样品等方式表明的质量状况的。", .art40p1Item3)]
+
+@[legal_model] def art40p2Model : LegalModel (List RemediesClause) :=
+  reimbursement.reading.source.literalModel
+    "销售者履行第一款责任后属于生产者或供货者责任的，有权向其追偿。"
+    "仅核对第 40 条第 2 款。"
+    [.art40p2SellerRecourse]
+@[legal_model] def art40p2Map : LegalModel.EnumerationMapping art40p2Model :=
+  art40p2Model.mapSingleExplicit "销售者依照前款规定负责修理、更换、退货、赔偿损失后，属于生产者的责任或者属于向销售者提供产品的其他销售者（以下简称供货者）的责任的，销售者有权向生产者、供货者追偿"
+  [.art40p2SellerRecourse]
+@[norm_projection] def art40p2Projection : LegalModel.EnumerationProjection art40p2Model :=
+  art40p2Map.statement .right "销售者"
+    (decode := art40p2Map.decodeExact
+      "向生产者、供货者追偿"
+      "销售者依照前款规定负责修理、更换、退货、赔偿损失后，属于生产者的责任或者属于向销售者提供产品的其他销售者（以下简称供货者）的责任的，销售者有权向生产者、供货者追偿")
+    (prerequisites := [
+      "销售者依照前款规定负责修理、更换、退货、赔偿损失后",
+      "属于生产者的责任或者属于向销售者提供产品的其他销售者（供货者）的责任"])
+
+@[legal_model] def art40p3Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 40 "3"
+    "销售者未按照第一款规定给予修理、更换、退货或者赔偿损失的，由市场监督管理部门责令改正。").literalModel
+    "销售者未按第一款履行售后责任的，由市场监督管理部门责令改正。"
+    "仅核对第 40 条第 3 款。"
+    [.art40p3AdminOrder]
+@[legal_model] def art40p3Map : LegalModel.EnumerationMapping art40p3Model :=
+  art40p3Model.mapSingleExplicit "销售者未按照第一款规定给予修理、更换、退货或者赔偿损失的，由市场监督管理部门责令改正" [.art40p3AdminOrder]
+@[norm_projection] def art40p3Projection : LegalModel.EnumerationProjection art40p3Model :=
+  art40p3Map.statement .authority "市场监督管理部门"
+    (decode := art40p3Map.decodeExact
+      "责令改正"
+      "销售者未按照第一款规定给予修理、更换、退货或者赔偿损失的，由市场监督管理部门责令改正")
+    (prerequisites := ["销售者未按照第一款规定给予修理、更换、退货或者赔偿损失"])
+
+@[legal_model] def art40p4Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 40 "4"
+    "生产者之间，销售者之间，生产者与销售者之间订立的买卖合同、承揽合同有不同约定的，合同当事人按照合同约定执行。").literalModel
+    "生产者与销售者间买卖合同、承揽合同有不同约定的，按合同约定执行。"
+    "仅核对第 40 条第 4 款。"
+    [.art40p4ContractOverride]
+@[legal_model] def art40p4Map : LegalModel.EnumerationMapping art40p4Model :=
+  art40p4Model.mapSingleExplicit "生产者之间，销售者之间，生产者与销售者之间订立的买卖合同、承揽合同有不同约定的，合同当事人按照合同约定执行" [.art40p4ContractOverride]
+@[norm_projection] def art40p4Projection : LegalModel.EnumerationProjection art40p4Model :=
+  art40p4Map.statement .other "合同当事人"
+    (decode := art40p4Map.decodeExact
+      "按照合同约定执行"
+      "生产者之间，销售者之间，生产者与销售者之间订立的买卖合同、承揽合同有不同约定的，合同当事人按照合同约定执行")
+    (prerequisites := ["生产者之间，销售者之间，生产者与销售者之间订立的买卖合同、承揽合同有不同约定"])
+
+@[legal_model] def art41p1Model : LegalModel (List RemediesClause) :=
+  damage.reading.source.literalModel
+    "因产品存在缺陷造成人身、他人财产损害的，生产者应当承担赔偿责任。"
+    "仅核对第 41 条第 1 款。"
+    [.art41p1DefectLiability]
+@[legal_model] def art41p1Map : LegalModel.EnumerationMapping art41p1Model :=
+  art41p1Model.mapSingleExplicit "因产品存在缺陷造成人身、缺陷产品以外的其他财产（以下简称他人财产）损害的，生产者应当承担赔偿责任" [.art41p1DefectLiability]
+@[norm_projection] def art41p1Projection : LegalModel.EnumerationProjection art41p1Model :=
+  art41p1Map.statement .duty "生产者"
+    (decode := art41p1Map.decodeExact
+      "承担赔偿责任"
+      "因产品存在缺陷造成人身、缺陷产品以外的其他财产（以下简称他人财产）损害的，生产者应当承担赔偿责任")
+    (prerequisites := ["因产品存在缺陷造成人身、缺陷产品以外的其他财产（他人财产）损害"])
+
+@[legal_model] def art41p2IntroModel : LegalModel (List RemediesClause) :=
+  defences.reading.source.literalModel
+    "生产者能够证明有法定三种情形之一的，不承担赔偿责任。"
+    "仅核对第 41 条第 2 款统领句。"
+    [.art41p2DefenceIntro]
+@[legal_model] def art41p2IntroMap : LegalModel.EnumerationMapping art41p2IntroModel :=
+  art41p2IntroModel.mapSingleExplicit "生产者能够证明有下列情形之一的，不承担赔偿责任：" [.art41p2DefenceIntro]
+@[norm_projection] def art41p2IntroProjection : LegalModel.EnumerationProjection art41p2IntroModel :=
+  art41p2IntroMap.statement .exemption "生产者"
+    (decode := art41p2IntroMap.decodeExact
+      "不承担赔偿责任"
+      "生产者能够证明有下列情形之一的，不承担赔偿责任：")
+    (prerequisites := ["生产者能够证明有下列情形之一：未将产品投入流通的；产品投入流通时，引起损害的缺陷尚不存在的；将产品投入流通时的科学技术水平尚不能发现缺陷的存在的"])
+
+@[legal_model] def art41p2ItemsModel : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 41 "2"
+    "（一）未将产品投入流通的；\n（二）产品投入流通时，引起损害的缺陷尚不存在的；\n（三）将产品投入流通时的科学技术水平尚不能发现缺陷的存在的。").literalModel
+    "第 41 条第 2 款三项生产者免责情形。"
+    "补齐三项子目项号原文。"
+    [.art41p2Item1, .art41p2Item2, .art41p2Item3]
+@[legal_model] def art41p2ItemsMap : LegalModel.EnumerationMapping art41p2ItemsModel :=
+  art41p2ItemsModel.mapAtoms [
+    ("（一）未将产品投入流通的；", .art41p2Item1),
+    ("（二）产品投入流通时，引起损害的缺陷尚不存在的；", .art41p2Item2),
+    ("（三）将产品投入流通时的科学技术水平尚不能发现缺陷的存在的。", .art41p2Item3)]
+
+@[legal_model] def art43p1S1Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 43 "1"
+    "因产品存在缺陷造成人身、他人财产损害的，受害人可以向产品的生产者要求赔偿，也可以向产品的销售者要求赔偿。").literalModel
+    "因产品缺陷致损的，受害人可向生产者或销售者要求赔偿。"
+    "仅核对第 43 条第 1 款第 1 句。"
+    [.art43p1VictimChoice]
+@[legal_model] def art43p1S1Map : LegalModel.EnumerationMapping art43p1S1Model :=
+  art43p1S1Model.mapSingleExplicit "因产品存在缺陷造成人身、他人财产损害的，受害人可以向产品的生产者要求赔偿，也可以向产品的销售者要求赔偿" [.art43p1VictimChoice]
+@[norm_projection] def art43p1S1Projection : LegalModel.EnumerationProjection art43p1S1Model :=
+  art43p1S1Map.statement .right "受害人"
+    (decode := art43p1S1Map.decodeExact
+      "向产品的生产者要求赔偿，也可以向产品的销售者要求赔偿"
+      "因产品存在缺陷造成人身、他人财产损害的，受害人可以向产品的生产者要求赔偿，也可以向产品的销售者要求赔偿")
+    (prerequisites := ["因产品存在缺陷造成人身、他人财产损害"])
+
+@[legal_model] def art43p1S2Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 43 "1"
+    "属于产品的生产者的责任，产品的销售者赔偿的，产品的销售者有权向产品的生产者追偿。").literalModel
+    "属于生产者责任而由销售者赔偿的，销售者有权向生产者追偿。"
+    "仅核对第 43 条第 1 款第 2 句。"
+    [.art43p1SellerRecourse]
+@[legal_model] def art43p1S2Map : LegalModel.EnumerationMapping art43p1S2Model :=
+  art43p1S2Model.mapSingleExplicit "属于产品的生产者的责任，产品的销售者赔偿的，产品的销售者有权向产品的生产者追偿" [.art43p1SellerRecourse]
+@[norm_projection] def art43p1S2Projection : LegalModel.EnumerationProjection art43p1S2Model :=
+  art43p1S2Map.statement .right "产品的销售者"
+    (decode := art43p1S2Map.decodeExact
+      "向产品的生产者追偿"
+      "属于产品的生产者的责任，产品的销售者赔偿的，产品的销售者有权向产品的生产者追偿")
+    (prerequisites := ["属于产品的生产者的责任，产品的销售者赔偿"])
+
+@[legal_model] def art43p1S3Model : LegalModel (List RemediesClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 43 "1"
+    "属于产品的销售者的责任，产品的生产者赔偿的，产品的生产者有权向产品的销售者追偿。").literalModel
+    "属于销售者责任而由生产者赔偿的，生产者有权向销售者追偿。"
+    "仅核对第 43 条第 1 款第 3 句。"
+    [.art43p1ProducerRecourse]
+@[legal_model] def art43p1S3Map : LegalModel.EnumerationMapping art43p1S3Model :=
+  art43p1S3Model.mapSingleExplicit "属于产品的销售者的责任，产品的生产者赔偿的，产品的生产者有权向产品的销售者追偿" [.art43p1ProducerRecourse]
+@[norm_projection] def art43p1S3Projection : LegalModel.EnumerationProjection art43p1S3Model :=
+  art43p1S3Map.statement .right "产品的生产者"
+    (decode := art43p1S3Map.decodeExact
+      "向产品的销售者追偿"
+      "属于产品的销售者的责任，产品的生产者赔偿的，产品的生产者有权向产品的销售者追偿")
+    (prerequisites := ["属于产品的销售者的责任，产品的生产者赔偿"])
+
+@[legal_model] def art45p1Model : LegalModel (List RemediesClause) :=
+  limitation.reading.source.literalModel
+    "因产品存在缺陷造成损害要求赔偿的诉讼时效期间为二年，自知道或应当知道权益受损时起算。"
+    "仅核对第 45 条第 1 款。"
+    [.art45p1TwoYearLimitation]
+@[legal_model] def art45p1Map : LegalModel.EnumerationMapping art45p1Model :=
+  art45p1Model.mapSingleExplicit "因产品存在缺陷造成损害要求赔偿的诉讼时效期间为二年，自当事人知道或者应当知道其权益受到损害时起计算" [.art45p1TwoYearLimitation]
+@[norm_projection] def art45p1Projection : LegalModel.EnumerationProjection art45p1Model :=
+  art45p1Map.statement .procedure "当事人"
+    (decode := art45p1Map.decodeExact
+      "诉讼时效期间为二年，自当事人知道或者应当知道其权益受到损害时起计算"
+      "因产品存在缺陷造成损害要求赔偿的诉讼时效期间为二年，自当事人知道或者应当知道其权益受到损害时起计算")
+    (prerequisites := ["因产品存在缺陷造成损害要求赔偿"])
+    (proceduralTiming := some "二年")
+
+@[legal_model] def art45p2Model : LegalModel (List RemediesClause) :=
+  extinction.reading.source.literalModel
+    "因产品缺陷损害赔偿请求权自交付最初消费者满十年丧失，尚未超过明示安全使用期的除外。"
+    "仅核对第 45 条第 2 款。"
+    [.art45p2TenYearExtinction]
+@[legal_model] def art45p2Map : LegalModel.EnumerationMapping art45p2Model :=
+  art45p2Model.mapSingleExplicit "因产品存在缺陷造成损害要求赔偿的请求权，在造成损害的缺陷产品交付最初消费者满十年丧失；但是，尚未超过明示的安全使用期的除外"
+  [.art45p2TenYearExtinction]
+@[norm_projection] def art45p2Projection : LegalModel.EnumerationProjection art45p2Model :=
+  art45p2Map.statement .procedure "受害人"
+    (decode := art45p2Map.decodeExact
+      "请求权在造成损害的缺陷产品交付最初消费者满十年丧失"
+      "因产品存在缺陷造成损害要求赔偿的请求权，在造成损害的缺陷产品交付最初消费者满十年丧失；但是，尚未超过明示的安全使用期的除外")
+    (prerequisites := ["因产品存在缺陷造成损害要求赔偿"])
+    (exceptions := ["尚未超过明示的安全使用期"])
+    (proceduralTiming := some "十年")
 
 end CnLaw.Semantics.Economic.ProductQuality.Remedies

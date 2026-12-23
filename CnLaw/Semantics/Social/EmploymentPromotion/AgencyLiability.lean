@@ -1,6 +1,8 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.FixedFine
+import CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment
 
 /-!
 # 《中华人民共和国就业促进法》职业中介扣证、收押金
@@ -21,12 +23,12 @@ open CnLaw CnLaw.Organization
   deposit : FactStatus
 
 @[legal_source] def art41item4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_019", "2015-04-24", ⟨41, 0⟩, "1"⟩
+  provision := .fromFamily EqualRecruitment.family .v2015 41 "1.4"
   quotation := "（四）扣押劳动者的居民身份证和其他证件，或者向劳动者收取押金；"
 
 @[legal_source] def art41opening : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_019", "2015-04-24", ⟨41, 0⟩, "1"⟩
-  quotation := "职业中介机构不得有下列行为："
+  provision := .fromFamily EqualRecruitment.family .v2015 41 "1"
+  quotation := "职业中介机构不得有下列行为：\n（一）提供虚假就业信息；\n（二）为无合法证照的用人单位提供职业中介服务；\n（三）伪造、涂改、转让职业中介许可证；\n（四）扣押劳动者的居民身份证和其他证件，或者向劳动者收取押金；\n（五）其他违反法律、法规规定的行为。"
 
 @[legal_model] def prohibited (f : Facts) : FactStatus :=
   f.agency.and (f.documents.or f.deposit)
@@ -53,7 +55,7 @@ theorem unresolved_conduct (d p : FactStatus) :
   cases d <;> cases p <;> decide
 
 @[legal_source] def art66p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_019", "2015-04-24", ⟨66, 0⟩, "1"⟩
+  provision := .fromFamily EqualRecruitment.family .v2015 66 "1"
   quotation := "违反本法规定，职业中介机构扣押劳动者居民身份证等证件的，由劳动行政部门责令限期退还劳动者，并依照有关法律规定给予处罚。"
 
 /-- 第1款的限期退证及处罚转致共同触发，不由此款计算罚款。 -/
@@ -69,7 +71,7 @@ theorem unresolved_conduct (d p : FactStatus) :
    documentOrder⟩
 
 @[legal_source] def art66p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_019", "2015-04-24", ⟨66, 0⟩, "2"⟩
+  provision := .fromFamily EqualRecruitment.family .v2015 66 "2"
   quotation := "违反本法规定，职业中介机构向劳动者收取押金的，由劳动行政部门责令限期退还劳动者，并以每人五百元以上二千元以下的标准处以罚款。"
 
 /-- 第2款的限期退押金及罚款共同触发。人数未查清不妨碍判断触发条件。 -/
@@ -172,5 +174,82 @@ example : checkFine ⟨.established, .negated, .established⟩ (some 2) [50000, 
 example : checkFine ⟨.established, .established, .established⟩ (some 1) [200000] = some 200000 ∧
     checkFine ⟨.established, .established, .established⟩ (some 1) [200001] = none ∧
     checkFine ⟨.established, .established, .negated⟩ (some 1) [50000] = none := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第 41、66 条） -/
+
+/-- 第 41、66 条规范分句与禁止行为列举项。 -/
+@[legal_model, legal_non_action] inductive AgencyLiabilityClause where
+  | art41Stem
+  | art41Item1FalseInfo
+  | art41Item2UnlicensedEmployer
+  | art41Item3ForgeLicense
+  | art41Item4DocumentsOrDeposit
+  | art41Item5OtherIllegal
+  | art66Para1DocumentPenalty
+  | art66Para2DepositPenalty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art41StemModel : LegalModel (List AgencyLiabilityClause) :=
+  (EqualRecruitment.family.source .v2015 41 "1" "职业中介机构不得有下列行为：").literalModel
+    "职业中介机构不得有第 41 条列明的五项违法行为。"
+    "仅核对第 41 条统领句。"
+    [.art41Stem]
+@[legal_model] def art41StemMap : LegalModel.EnumerationMapping art41StemModel :=
+  art41StemModel.mapSingleExplicit "职业中介机构不得有下列行为" [.art41Stem]
+@[norm_projection] def art41StemProjection : LegalModel.EnumerationProjection art41StemModel :=
+  art41StemMap.statement .prohibition "职业中介机构"
+    (decode := art41StemMap.decodeExact
+      "提供虚假就业信息；为无合法证照的用人单位提供职业中介服务；伪造、涂改、转让职业中介许可证；扣押劳动者的居民身份证和其他证件，或者向劳动者收取押金；其他违反法律、法规规定的行为"
+      "职业中介机构不得有下列行为")
+
+@[legal_model] def art41ItemsModel : LegalModel (List AgencyLiabilityClause) :=
+  art41opening.literalModel
+    "第 41 条五项列明职业中介机构禁止实施的行为。"
+    "核对第 41 条全部五项全文。"
+    [.art41Item1FalseInfo, .art41Item2UnlicensedEmployer, .art41Item3ForgeLicense,
+     .art41Item4DocumentsOrDeposit, .art41Item5OtherIllegal]
+@[legal_model] def art41ItemsMap : LegalModel.EnumerationMapping art41ItemsModel :=
+  art41ItemsModel.mapAtoms [
+    ("（一）提供虚假就业信息", .art41Item1FalseInfo),
+    ("（二）为无合法证照的用人单位提供职业中介服务", .art41Item2UnlicensedEmployer),
+    ("（三）伪造、涂改、转让职业中介许可证", .art41Item3ForgeLicense),
+    ("（四）扣押劳动者的居民身份证和其他证件，或者向劳动者收取押金", .art41Item4DocumentsOrDeposit),
+    ("（五）其他违反法律、法规规定的行为", .art41Item5OtherIllegal)
+  ]
+
+@[legal_model] def art66Para1Model : LegalModel (List AgencyLiabilityClause) :=
+  art66p1.literalModel
+    "职业中介机构扣押劳动者居民身份证等证件的，责令限期退还并依法处罚。"
+    "仅核对第 66 条第 1 款。"
+    [.art66Para1DocumentPenalty]
+@[legal_model] def art66Para1Map : LegalModel.EnumerationMapping art66Para1Model :=
+  art66Para1Model.mapSingleExplicit
+    "违反本法规定，职业中介机构扣押劳动者居民身份证等证件的，由劳动行政部门责令限期退还劳动者，并依照有关法律规定给予处罚"
+    [.art66Para1DocumentPenalty]
+@[norm_projection] def art66Para1Projection : LegalModel.EnumerationProjection art66Para1Model :=
+  art66Para1Map.statement .penalty "职业中介机构"
+    (decode := art66Para1Map.decodeExact
+      "由劳动行政部门责令限期退还劳动者，并依照有关法律规定给予处罚"
+      "违反本法规定，职业中介机构扣押劳动者居民身份证等证件的，由劳动行政部门责令限期退还劳动者，并依照有关法律规定给予处罚")
+    (prerequisites := ["违反本法规定", "扣押劳动者居民身份证等证件"])
+    (proceduralTiming := some "限期")
+
+@[legal_model] def art66Para2Model : LegalModel (List AgencyLiabilityClause) :=
+  art66p2.literalModel
+    "职业中介机构向劳动者收取押金的，责令限期退还并按每人五百元以上二千元以下罚款。"
+    "仅核对第 66 条第 2 款。"
+    [.art66Para2DepositPenalty]
+@[legal_model] def art66Para2Map : LegalModel.EnumerationMapping art66Para2Model :=
+  art66Para2Model.mapSingleExplicit
+    "违反本法规定，职业中介机构向劳动者收取押金的，由劳动行政部门责令限期退还劳动者，并以每人五百元以上二千元以下的标准处以罚款"
+    [.art66Para2DepositPenalty]
+@[norm_projection] def art66Para2Projection : LegalModel.EnumerationProjection art66Para2Model :=
+  art66Para2Map.statement .penalty "职业中介机构"
+    (decode := art66Para2Map.decodeExact
+      "由劳动行政部门责令限期退还劳动者，并以每人五百元以上二千元以下的标准处以罚款"
+      "违反本法规定，职业中介机构向劳动者收取押金的，由劳动行政部门责令限期退还劳动者，并以每人五百元以上二千元以下的标准处以罚款")
+    (prerequisites := ["违反本法规定", "向劳动者收取押金"])
+    (proceduralTiming := some "限期")
+    (quantityConstraint := some "每人五百元以上二千元以下")
 
 end CnLaw.Semantics.EmploymentPromotion

@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.permit_condition_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.permit_missing_edges"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.shipper_check_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.shipper_unchecked_ne_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.shipper_check_edges"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.receiver_check_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.receiver_unchecked_seal_ne_established"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.receiver_check_edges"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.carrier_practice_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.carrier_nonfood_edge"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.document_compliance_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.document_compliance_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.document_compliance_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "132",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.unlicensed_penalty_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "132",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.unlicensed_penalty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "132",
+    "module": "CnLaw.Semantics.Administrative.FoodSafety.LiquidFoodTransport",
+    "theorem": "CnLaw.Semantics.FoodSafety.LiquidFoodTransport.unlicensed_penalty_edges"
+  }
+]

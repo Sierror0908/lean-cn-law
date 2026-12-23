@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_04_026",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_direct_power_test"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_written_entrustment"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_entrustment_denial"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_individual_bar"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_unverified_appraisal"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_mandate_contents"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_mandate_contents_status"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_mandate_publication"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_oversight_independent"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_entrusted_execution"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_execution_scope_name_status"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_redelegation_independent"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_technical_task_test"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_entrustee_requirements"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_entrustee_disqualified"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_assistance_trigger"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_two_way_referral"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_benchmark_conflict"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.EntrustmentAndCooperation",
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.EntrustmentAndCooperation.penalty_benchmark_disclosure"
+  }
+]

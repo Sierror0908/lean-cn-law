@@ -1,0 +1,176 @@
+[
+  {
+    "law_id": "cn_05_051",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.taxPayable_of_established"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.taxPayable_unestablished_none"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.taxPayable_invalid_none"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.taxPayable_monotone_tonnage"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.taxPayable_zero_tonnage"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.licenceIssuance_duty_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.licenceIssuance_duty_independent_of_term"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.licenceIssuance_compliance_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.licenceIssuance_compliance_negated_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.licenceIssuance_never_negated"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.licenceIssuance_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.rateChangeContinuation_continues_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.rateChangeContinuation_proof_literal_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.rateChangeContinuation_proof_systematic_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.rateChangeContinuation_schedule_only"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.duplicateLicence_applicationDuty_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.duplicateLicence_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.duplicateLicence_undetermined_propagates"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.baseFine_established_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.baseFine_negated_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.baseFine_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.baseFine_boundaries"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.unpaidFine_established_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.unpaidFine_negated_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.unpaidFine_undetermined_iff"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.unpaidFine_boundaries"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.unpaidFine_empty_below_400"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.unpaidFine_nonempty_at_least_400"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty",
+    "theorem": "CnLaw.Semantics.Economic.TonnageTax.AmountLicencePenalty.unpaidFine_unique_at_400"
+  }
+]

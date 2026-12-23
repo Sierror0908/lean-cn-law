@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_04_037",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article35Paragraph1_established"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article35Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article35Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article35Paragraph1_compensationTrigger_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article35Paragraph1_criminalTrigger_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article35Paragraph2_established"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article35Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article35Paragraph2_established_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article35Paragraph2_negated_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article36_established"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article36_gates"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article36_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article36_fine_bounds"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article39_established"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article39_gates"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article39_fine_characterization"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article39_compensationTrigger_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article39_criminalTrigger_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article40_established"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article40_gates"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article40_sanctionTrigger_iff"
+  },
+  {
+    "law_id": "cn_04_037",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.Meteorology.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Meteorology.PenaltyTiers.article40_criminalTrigger_iff"
+  }
+]

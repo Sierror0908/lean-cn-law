@@ -1,5 +1,6 @@
 import Std
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Shared.ActionVocabulary
 
 /-!
@@ -1189,5 +1190,171 @@ theorem art943_independent_channel_case :
     disclosureChannelCheck completeDisclosure completeOrganizationReport
       { completeOrganizationReport with periodic := .unknown } .committee = .undetermined := by
   decide
+
+/-! ## 第941至943条逐条原文—规则机器核验（NormVerify）
+
+以原有五款解释为准。分句映射保留主体、范围、条件与连接词，简写仅在对应字段按指定措辞核对。
+“等”保留开放列举的含义，不把未列名事项推定为不适用。 -/
+
+open CnLaw.LegalModel
+
+/-- 各款中须分别核对的规范片段。动作、受托人、信息和渠道仍由上文各自的类型表达。 -/
+@[legal_model, legal_non_action] inductive PropertyServiceClause where
+  | partialDelegation | responsibilityToOwners
+  | entireTransferBar | splitTransferBar
+  | termsAndUse | commonAreaCare | basicOrder | reasonableSafety
+  | violationInArea | timelyIntervention | authorityReport | assistance
+  | periodicServiceDetails | fundUse | commonOperationAndRevenue
+  | disclosureToOwners | reportToOrganizations
+  deriving DecidableEq, Repr
+
+@[legal_model] def partialDelegationClauses : LegalModel (List PropertyServiceClause) :=
+  ⟨reading941First, [.partialDelegation, .responsibilityToOwners]⟩
+
+@[legal_model] def partialDelegationMapping : EnumerationMapping partialDelegationClauses :=
+  partialDelegationClauses.mapAtoms
+    [("物业服务人将物业服务区域内的部分专项服务事项委托给专业性服务组织或者其他第三人的", .partialDelegation),
+     ("应当就该部分专项服务事项向业主负责", .responsibilityToOwners)]
+
+@[norm_projection] def partialDelegationProjection : EnumerationProjection partialDelegationClauses :=
+  let condition := "将部分专项服务事项委托给专业性服务组织或者其他第三人"
+  partialDelegationMapping.statement .duty "物业服务人"
+    (prerequisites := [condition])
+    (territorialScope := some "物业服务区域内的部分专项服务事项")
+    (decode := fun text => do
+      let recipients ← delegationRecipientsMapping.decodeStrippedSplit "或者"
+        (dropPre := "将部分专项服务事项委托给") (text := condition)
+      guard (decide (recipients.Perm delegationRecipients.expected))
+      let transfer ← partialDelegationMapping.decodeStripped "将" "" "物业服务人将物业服务区域内的" "的" condition
+      let duty ← partialDelegationMapping.decodeExact
+        "就委托的专项服务事项向业主负责" "应当就该部分专项服务事项向业主负责" text
+      return transfer ++ duty)
+    (variants := [(fun s => s.replace "向业主" "向受托人", none)])
+    (wrongActors := ["专业性服务组织", "其他第三人"])
+
+@[legal_model] def totalDelegationClauses : LegalModel (List PropertyServiceClause) :=
+  ⟨reading941Second, [.entireTransferBar, .splitTransferBar]⟩
+
+@[legal_model] def totalDelegationMapping : EnumerationMapping totalDelegationClauses :=
+  totalDelegationClauses.mapAtoms
+    [("物业服务人不得将其应当提供的全部物业服务转委托给第三人", .entireTransferBar),
+     ("或者将全部物业服务支解后分别转委托给第三人", .splitTransferBar)]
+
+/-- 结构化记录第一项省略“其应当提供的”。只在该物业服务人、完整引文和下列两项同时相符时核验。 -/
+@[norm_projection] def totalDelegationProjection : EnumerationProjection totalDelegationClauses :=
+  totalDelegationMapping.statement .prohibition "物业服务人"
+    (decode := fun text => do
+      let [whole, split] := text.splitOn "，" | none
+      let first ← totalDelegationMapping.decodeExact
+        "不得将全部物业服务转委托给第三人" "物业服务人不得将其应当提供的全部物业服务转委托给第三人" whole
+      let second ← totalDelegationMapping.decode split
+      guard (second == [.splitTransferBar])
+      return first ++ second)
+    (variants := [(fun s => s.replace "不得" "可以", none),
+                  (fun s => s.replace "或者" "并且", none),
+                  (fun s => s.replace "支解后分别" "", none)])
+    (wrongActors := ["业主"])
+
+@[legal_model] def commonAreaClauses : LegalModel (List PropertyServiceClause) :=
+  ⟨reading942First, [.termsAndUse, .commonAreaCare, .basicOrder, .reasonableSafety]⟩
+
+@[legal_model] def commonAreaMapping : EnumerationMapping commonAreaClauses :=
+  commonAreaClauses.mapAtoms
+    [("物业服务人应当按照约定和物业的使用性质", .termsAndUse),
+     ("妥善维修、养护、清洁、绿化和经营管理物业服务区域内的业主共有部分", .commonAreaCare),
+     ("维护物业服务区域内的基本秩序", .basicOrder),
+     ("采取合理措施保护业主的人身、财产安全", .reasonableSafety)]
+
+@[norm_projection] def commonAreaProjection : EnumerationProjection commonAreaClauses :=
+  let condition := "按照约定和物业的使用性质"
+  commonAreaMapping.statement .duty "物业服务人"
+    (prerequisites := [condition]) (territorialScope := some "物业服务区域内")
+    (decode := fun text => do
+      let [care, order, safety] := text.splitOn "，" | none
+      let basis ← commonAreaMapping.decodeWrapped "物业服务人应当" "" condition
+      let maintenance ← commonAreaMapping.decodeStripped "" "业主共有部分" "" "物业服务区域内的业主共有部分" care
+      let publicOrder ← commonAreaMapping.decodeExact "维护基本秩序" "维护物业服务区域内的基本秩序" order
+      let measures ← commonAreaMapping.decodeStripped "采取合理措施保护业主" "" "采取合理措施保护业主的" "" safety
+      return basis ++ maintenance ++ publicOrder ++ measures)
+    (variants := [(fun s => s.replace "、绿化" "", none),
+                  (fun s => s.replace "合理措施" "", none),
+                  (fun s => s.replace "、财产" "", none)])
+    (wrongActors := ["业主委员会"])
+
+@[legal_model] def responseClauses : LegalModel (List PropertyServiceClause) :=
+  ⟨reading942Second, [.violationInArea, .timelyIntervention, .authorityReport, .assistance]⟩
+
+@[legal_model] def responseMapping : EnumerationMapping responseClauses :=
+  responseClauses.mapAtoms
+    [("对物业服务区域内违反有关治安、环保、消防等法律法规的行为", .violationInArea),
+     ("物业服务人应当及时采取合理措施制止", .timelyIntervention),
+     ("向有关行政主管部门报告", .authorityReport),
+     ("并协助处理", .assistance)]
+
+@[norm_projection] def responseProjection : EnumerationProjection responseClauses :=
+  let trigger := "物业服务区域内存在违反有关治安、环保、消防等法律法规的行为"
+  responseMapping.statement .duty "物业服务人"
+    (prerequisites := [trigger]) (territorialScope := some "物业服务区域内")
+    (proceduralTiming := some "及时")
+    (decode := fun text => do
+      let [stop, followUp] := text.splitOn "、" | none
+      let [report, assist] := followUp.splitOn "并" | none
+      let condition ← responseMapping.decodeStripped "物业服务区域内存在" "" "对物业服务区域内" "" trigger
+      let intervention ← responseMapping.decodeWrapped "物业服务人应当" "" stop
+      let notify ← responseMapping.decode report
+      let help ← responseMapping.decodeWrapped "并" "" assist
+      guard (notify == [.authorityReport])
+      return condition ++ intervention ++ notify ++ help)
+    (variants := [(fun s => s.replace "及时" "", none),
+                  (fun s => s.replace "有关行政主管部门" "业主大会", none),
+                  (fun s => s.replace "并协助处理" "", none)])
+    (wrongActors := ["有关行政主管部门"])
+
+@[legal_model] def disclosureClauses : LegalModel (List PropertyServiceClause) :=
+  ⟨reading943, [.periodicServiceDetails, .fundUse, .commonOperationAndRevenue,
+                .disclosureToOwners, .reportToOrganizations]⟩
+
+@[legal_model] def disclosureMapping : EnumerationMapping disclosureClauses :=
+  disclosureClauses.mapAtoms
+    [("物业服务人应当定期将服务的事项、负责人员、质量要求、收费项目、收费标准、履行情况", .periodicServiceDetails),
+     ("以及维修资金使用情况", .fundUse),
+     ("业主共有部分的经营与收益情况等", .commonOperationAndRevenue),
+     ("以合理方式向业主公开", .disclosureToOwners),
+     ("并向业主大会、业主委员会报告", .reportToOrganizations)]
+
+@[norm_projection] def disclosureProjection : EnumerationProjection disclosureClauses :=
+  disclosureMapping.statement .duty "物业服务人"
+    (proceduralTiming := some "定期")
+    (decode := fun text => do
+      let [details, channels] := text.splitOn "以合理方式" | none
+      let [service, funds] := details.splitOn "、维修资金" | none
+      let [use, revenue] := funds.splitOn "、" | none
+      let [owners, organizations] := channels.splitOn "并" | none
+      let regular ← disclosureMapping.decodeStripped "定期将服务事项" "" "物业服务人应当定期将服务的事项" "" service
+      let maintenance ← disclosureMapping.decodeWrapped "以及维修资金" "" use
+      let common ← disclosureMapping.decode revenue
+      let publish ← disclosureMapping.decodeWrapped "以合理方式" "" owners
+      let report ← disclosureMapping.decodeWrapped "并" "" organizations
+      guard (common == [.commonOperationAndRevenue])
+      return regular ++ maintenance ++ common ++ publish ++ report)
+    (variants := [(fun s => s.replace "等以合理方式" "以合理方式", none),
+                  (fun s => s.replace "公开并向" "公开或者向", none),
+                  (fun s => s.replace "、业主委员会" "", none)])
+    (wrongActors := ["业主委员会"])
+
+/-- 核验原信息模型的九项明列字段。经营和收益在原文共用一个词组，缺一不算完整。 -/
+@[norm_projection] def listedInformationProjection : EnumerationProjection listedInformation :=
+  listedInformationMapping.statement .duty "物业服务人"
+    (proceduralTiming := some "定期")
+    (decode := fun text => do
+      let tail ← text.dropPrefix? "定期将"
+      let details ← tail.toString.dropSuffix? "等以合理方式向业主公开并向业主大会、业主委员会报告"
+      let first :: rest := details.toString.splitOn "、" | none
+      let service ← listedInformationMapping.decodeExact "服务事项" "服务的事项" first
+      let other ← rest.mapM listedInformationMapping.decode
+      return service ++ other.flatten)
+    (variants := [(fun s => s.replace "、收费标准" "", some false),
+                  (fun s => s.replace "、业主共有部分的经营与收益情况" "", some false),
+                  (fun s => s.replace "经营与收益" "经营", none)])
 
 end CnLaw.Semantics.PropertyDelegation

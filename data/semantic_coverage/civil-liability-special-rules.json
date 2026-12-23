@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "183",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilitySpecialRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilLiabilitySpecialRules.art183_tortfeasor_liability_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "183",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilitySpecialRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilLiabilitySpecialRules.art183_beneficiary_must_compensate_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "185",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilitySpecialRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilLiabilitySpecialRules.art185_hero_martyr_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "187",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilitySpecialRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilLiabilitySpecialRules.art187_civil_retained_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "187",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilLiabilitySpecialRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilLiabilitySpecialRules.art187_civil_priority_iff"
+  }
+]

@@ -1,0 +1,620 @@
+[
+  {
+    "law_id": "cn_04_058",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art1Purpose_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art2Applicability_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art3ForeignerDuty_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art4DelegatedIntake_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art5InfoPlatform_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art6PortBorderControl_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art7Biometric_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art8ServiceDuty_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art9DestinationPermit_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art10HkMacaoTaiwanPass_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art11CitizenClearance_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art12CitizenExitBan_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art13ReturnSettlement_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art14PassportAsId_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art15VisaApplicationDuty_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art16Rulemaking_partition"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art16_art21_art91_tension_resolved"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art17VisaItemsComplete_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art18OverseasVisaFiling_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art19InvitationLetter_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art20PortVisa_terms_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art20PortVisa_boundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art21VisaRefusal_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art22Transit24h_boundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art23TemporaryEntry_boundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art24ForeignerEntryClearance_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art25_excludes_art21_items5_and_6"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art26RefusedEntryReturn_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art27ForeignerExitClearance_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art28ForeignerExitBan_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.ForeignerVisaAndEntry.art28TreatyTransfer_exception"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art31Conversion_scope_and_limits"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art30_art31_filing_does_not_override_refusal"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art35DocumentReissue_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art36IsFinalDecision_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art37StayConduct_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art37_art29_cap_reached_forces_departure"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art38CarryDuty_age16_boundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art40BirthReg_60day_boundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art41WorkDualPermit_requires_both"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art42WorkGuidanceSystem_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art43IllegalEmployment_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art44RestrictedZone_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art45ReportingDuties_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art46RefugeeStay_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art47PermanentResidenceGrant_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art48PermanentResidentRights_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.StayWorkAndPermanentResidence.art49PermanentResidenceRevoke_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art50TransportInspection_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art51TransportAdvanceReport_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art52TransportCooperation_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art53TransportSupervision_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art54VesselBoardingAndBerthing_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art55NonOpenPort_emergency_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art56Release_complement"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art57TransportAgencyFiling_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art65BanNotice_revocation_requires_both"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "66",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art66BodySearch_safeguards"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art67Impersonated_confiscable_even_if_valid"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art68PoliceSeizure_distinction"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "69",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.TransportAndInvestigation.art69CanAuthenticate_all"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art70ExitEntryAdmin_5000yuan_boundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art71_serious_optional_fine_floor_below_normal"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art72_monotonic_mandatory_fine_and_confiscation_split"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art73_tiers_and_unit_dual_penalty"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art74_individual_vs_unit_and_art70_touchpoint"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art75_calendar_boundaries_and_scope_narrowing"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art76RegistrationPenalties_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "77",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art77_detention_ceiling_comparison"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art78_saturation_competence_and_guardian_boundaries"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art79_tiers_and_comparison_with_art72"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art80_saturation_and_single_person_contrast"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "81",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art81_ten_year_calendar_and_mps_exclusivity"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "82",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art82_detention_restricted_to_item1"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art83_para2_unbounded_linear_growth"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art84VesselRoutePenalties_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "85",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art85OfficialMisconduct_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "86",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art86_on_site_500yuan_reachability"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "87",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art87FinePayment_15day_boundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "88",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.LegalLiabilityAndDefects.art88CriminalReservation_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "89",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art89StatutoryTerms_spec"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art90BorderResidentRules_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art91DiplomaticPrecedence_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art92DocumentFees_iff"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art93Commencement_boundary"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "93",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.GeneralAndCitizens.art93Commencement_inForce_iff"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art1PassportPurpose_iff"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art2PassportProtection_iff"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art5OrdinaryPassportFiling_iff"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art8OfficialPassport_spec"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art9OfficialPassportItems_count_is_7"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art12TechAndConfidentiality_spec"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art15CaseSeizure_spec"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art17_vs_art73_cross_law_divergence"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art18SupplyOrSellPassport_spec"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art19_routes_cleanly_to_art71"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art20PassportStaffMisconduct_iff"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art21DesignAndProduction_partition"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art22PassportFees_iff"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art23TravelDocument_iff"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art24BorderExitEntryPermit_iff"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art25SeafarerCertificate_iff"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration",
+    "theorem": "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art26Commencement_boundaries"
+  }
+]

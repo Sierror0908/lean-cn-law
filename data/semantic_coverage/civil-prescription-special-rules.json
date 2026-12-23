@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "189",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilPrescriptionSpecialRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilPrescriptionSpecialRules.art189_start_compliant_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "193",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilPrescriptionSpecialRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilPrescriptionSpecialRules.art193_court_may_apply_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "193",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilPrescriptionSpecialRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilPrescriptionSpecialRules.art193_active_violation_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "198",
+    "module": "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilPrescriptionSpecialRules",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CivilPrescriptionSpecialRules.art198_general_rule_iff"
+  }
+]

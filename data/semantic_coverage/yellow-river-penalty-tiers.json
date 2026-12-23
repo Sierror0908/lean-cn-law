@@ -1,0 +1,434 @@
+[
+  {
+    "law_id": "cn_07_022",
+    "article": "109",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article109_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "109",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article109_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "109",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article109_exception_rebuild"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "109",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article109_fines_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "109",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article109_triggers_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "109",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article109_triggers_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph1_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph1_unit_ceiling_five_times_personal"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph1_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph1_zero_may_not_impose"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph2_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph2_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph2_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph3_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph3_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph3_fines_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph3_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph3_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "110",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article110Paragraph3_personal_zero_may_not_impose"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph1_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph1_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph1_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph2_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph2_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph2_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph2_zero_not_authorized"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph3_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph3_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph3_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph3_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph3_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "112",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article112Paragraph3_zero_not_authorized"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "113",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article113_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "113",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article113_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "113",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article113_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "113",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article113_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "113",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article113_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "114",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article114_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "114",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article114_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "114",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article114_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "114",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article114_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "114",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article114_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "114",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article114_zero_may_not_impose"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph1_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph1_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph1_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph1_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph1_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph2_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph2_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph2_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph2_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph2_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "115",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article115Paragraph2_zero_not_authorized"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "117",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article117_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "117",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article117_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "117",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article117_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "117",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article117_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "117",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article117_trigger_eq"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "118",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article118_established"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "118",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article118_gates"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "118",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article118_fine_characterization"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "118",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article118_trigger_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "118",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers",
+    "theorem": "CnLaw.Semantics.Ecology.YellowRiver.PenaltyTiers.article118_trigger_eq"
+  }
+]

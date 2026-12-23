@@ -1,0 +1,596 @@
+[
+  {
+    "law_id": "cn_04_027",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.lawyer_identity_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.firm_party_org_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.practice_duties_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.rights_protection_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.justice_supervision_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.single_firm_and_no_territory_limit_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.part_time_eligibility_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.part_time_civil_servant_barred"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.unlicensed_prohibition_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.unlicensed_statutory_exception_clears_litigation"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.firm_materials_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.firm_approval_deadlines_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.firm_approval_no_stage_pooling"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.state_funded_firm_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.firm_termination_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.cured_condition_loss_avoids_termination"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.firm_governance_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.annual_report_duty_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.unified_engagement_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.unfair_solicitation_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.non_legal_business_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "61",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.military_lawyer_applicability_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.gba_lawyer_practice_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "62",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.gba_territorial_contrast_with_art13"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.foreign_firm_competence_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLicensingAndFirms.lawyer_fee_competence_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.lawyer_business_authorization_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.legal_counsel_duty_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.agent_within_authority_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.defense_counsel_duty_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.engagement_termination_asymmetry_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.defense_meeting_right_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.dossier_access_right_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.debate_defense_protection_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.conflict_of_interest_art42_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.prohibited_practice_art43_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.post_departure_ban_art44_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.post_departure_leap_day_calendar_exact"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.legal_aid_obligation_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.public_interest_coordination_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.bar_association_setup_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "48",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.bar_charter_validity_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.dual_bar_membership_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerPracticeAndBar.bar_duties_and_hierarchy_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art42_vs_art51_item3_literal_discrepancy"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "52",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art52_penalty_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art53_penalty_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "53",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art53_intentional_crime_revocation_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art54_firm_and_head_penalty_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art55_lawyer_recidivism_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art55_firm_recidivism_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art55_active_suspension_textual_gap"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art56_county_referral_only_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art57_partner_bar_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art57_revoked_bar_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art52_art53_art57_six_month_boundary_and_start_point_divergence"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art56_art59_county_competence_and_art57_revocation_asymmetry"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art58_civil_liability_and_ordinary_negligence_shield"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art59_unlicensed_penalty_iff"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art59_zero_gain_forces_zero_fine"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art16_vs_art59_unlicensed_litigation_without_title_gap"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "60",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.LawyerLiabilityAndDefects.art60_justice_staff_liability_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notarization_definition_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notarization_principles_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_association_governance_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_justice_supervision_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_office_nature_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_office_layout_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_office_approval_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_office_head_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notarization_matters_and_mandatory_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.ancillary_affair_authorized_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.office_prohibition_art13_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.office_internal_governance_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.office_liability_insurance_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_definition_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_staffing_plan_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_appointment_procedure_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_duties_and_tenure_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_prohibition_art23_full_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryInstitutionsAndStatus.notary_dismissal_art24_full_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.agency_application_permitted_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art27_disclosure_and_archiving_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art28_examination_complete_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art29_verification_duty_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art30_art31_unbounded_exclusion_and_missing_refusal_deadline"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art32_certificate_form_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art33_foreign_legalization_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art34_legal_aid_full_exemption_clears_fee_duty"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art35_archiving_and_transfer_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art41_vs_art42_penalty_band_inversion"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.notary_art41_art42_lacks_county_authority"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.notary_art42_lacks_office_revocation_unlike_lawyer_art54"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.notary_art42_revoked_litigation_bar_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art43_notary_liability_and_recourse_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "44",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art44_third_party_liability_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art45_consular_notarization_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.art46_notary_fee_competence_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.LawyersAndNotarization.NotaryProcedureAndLiability.cross_law_criminal_bar_fee_level_and_recourse_comparison"
+  }
+]

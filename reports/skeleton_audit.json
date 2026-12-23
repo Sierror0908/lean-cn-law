@@ -2048,18 +2048,122 @@
         "severityThreshold": 2
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "private_fund_regulation",
+      "title_zh": "私募投资基金监督管理条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "行政法规/私募投资基金监督管理条例",
+      "articles": 62,
+      "paragraphs": 95,
+      "items": 74,
+      "open_texture_articles": 11,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "publicOrderGoodMorals": 1,
+        "indeterminateStandard": 1,
+        "reasonableScope": 5,
+        "discretionaryMay": 3,
+        "severityThreshold": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "public_fund_operation_measures",
+      "title_zh": "公开募集证券投资基金运作管理办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 59,
+      "paragraphs": 87,
+      "items": 55,
+      "open_texture_articles": 26,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 3,
+        "reasonableScope": 6,
+        "publicOrderGoodMorals": 2,
+        "discretionaryMay": 18,
+        "indeterminateStandard": 1,
+        "severityThreshold": 4
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "cac_cross_border_flows_2024",
+      "title_zh": "促进和规范数据跨境流动规定",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 14,
+      "paragraphs": 18,
+      "items": 6,
+      "open_texture_articles": 3,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "investor_suitability_measures",
+      "title_zh": "证券期货投资者适当性管理办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 43,
+      "paragraphs": 59,
+      "items": 55,
+      "open_texture_articles": 29,
+      "open_texture_breakdown": {
+        "reasonableScope": 23,
+        "discretionaryMay": 7,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "private_fund_interim_measures",
+      "title_zh": "私募投资基金监督管理暂行办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 41,
+      "paragraphs": 60,
+      "items": 24,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 3,
+        "publicOrderGoodMorals": 2,
+        "reasonableScope": 5,
+        "discretionaryMay": 3,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "securities_futures_investment_consulting",
+      "title_zh": "证券、期货投资咨询管理暂行办法",
+      "norm_level": "adminRegulation",
+      "china_law_path": "行政法规/证券、期货投资咨询管理暂行办法",
+      "articles": 38,
+      "paragraphs": 47,
+      "items": 52,
+      "open_texture_articles": 8,
+      "open_texture_breakdown": {
+        "publicOrderGoodMorals": 2,
+        "fairnessOrGoodFaith": 1,
+        "discretionaryMay": 2,
+        "severityThreshold": 3
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 133,
-    "articles": 5037,
+    "corpora_count": 139,
+    "articles": 5294,
     "unnumbered_sections": 10,
-    "paragraphs": 7618,
-    "items": 2711,
-    "open_texture_articles": 1725,
+    "paragraphs": 7984,
+    "items": 2977,
+    "open_texture_articles": 1812,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1241,
-    "in_scope_resolved_refs": 1241,
+    "resolved_refs": 1388,
+    "in_scope_resolved_refs": 1388,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

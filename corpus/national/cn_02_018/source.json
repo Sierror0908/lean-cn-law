@@ -1,0 +1,42 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_018",
+    "title_zh": "中华人民共和国国旗法",
+    "edition": "2020-10-17",
+    "effective": "2021-01-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/国旗法",
+    "body_sha256": "c9029b87a271517b96411fb7e5d5760d0e47e99bf079c21fb331d5152362d1e8",
+    "statute_sha256": "c9029b87a271517b96411fb7e5d5760d0e47e99bf079c21fb331d5152362d1e8",
+    "sha256": "56148af80407643c5aa3639a0fee913b5985b65550aef4dae793f8cc3fa5c212",
+    "files_sha256": {
+      "第001条.md": "fe6fbd589501fb1e0a4b15c0e648a1826e1e63c917669e517ecc0d899a2e53f7",
+      "第002条.md": "42eb22f88c5e63d594d98f7ef66bb5ba0db87f8b7db8e7fb65c7b7a53870c3c2",
+      "第003条.md": "0d7e70ec8e590a0a7ce637ff27bd36194d45b286fa05c1d8ec1f9384bc4f4c34",
+      "第004条.md": "72ec8b1b5696df2a9b5a157b3b0e5c41e74ae510a5ea94a0f0a8a851c7ce4726",
+      "第005条.md": "c1922c8ef536026bee9dc39bb50e62fd6bccaf62294a7a9dc48c402543b689b7",
+      "第006条.md": "0ca91ee7962a748fa4dc019b2f04b407434728141f36ca61f6be06427115eea4",
+      "第007条.md": "efc7e11a24af82771aa29bb72a859f4ccbc2f93b1f9620a909cbc59141edf3ba",
+      "第008条.md": "a3a83cd1ef298a811155b811d317bbe580f623ed5a1bf243ee2290e5d39302ea",
+      "第009条.md": "87cc6b5ecd875e264a852af4bb6d32bd4a47c5a2697496bfa6c0db9950abbfca",
+      "第010条.md": "20b772ff6b2485454f83e78735235fc9b97d8497f7b6950eeccc3259b4d4ff57",
+      "第011条.md": "07efb36a833aa45e62776fa0c593ad5de58973fa5ca96743d06aa35dfb4b48fb",
+      "第012条.md": "e180b30c1321cbb389ff38a0ccdf1f09dff1bb2a7eae97eb2f8b5dc6f2e46db9",
+      "第013条.md": "8333023f0144d0747a722c89f3935477b75db4be51e1f75f3967967dffaee6a3",
+      "第014条.md": "aaa6baa8c1386776554b84185a011e1d8d34ea7740764ddfec8a683f05b76177",
+      "第015条.md": "4c691421066c71c4a8b3bc96d0bd3200c85181619372bf0a0c681faa3de405b5",
+      "第016条.md": "45471e1edccd8f5ca0dc6207de5928a7cf9c207d4e54f643b062755a0eebdfb3",
+      "第017条.md": "90f36b9eea168d74543416f902a658c56f1078b16bbeecbc557bd3e449a844c3",
+      "第018条.md": "92663a91c8d21431ac02b509ffe2ac6c559b9d10cd7eda98b25cd84983314a43",
+      "第019条.md": "f5b2439effb416ecf4524f3cd10a9016c10f17555ee8cb0eba4087bdb465dbb8",
+      "第020条.md": "23fb6cd0f029f1d8604152a946b91a30da00d2202fcd238abddf6c9d81d7d34a",
+      "第021条.md": "b69f8d706382e41aa1b247e5240b002bf00f5b8794569c3a4b22792712cfd261",
+      "第022条.md": "3a8ef3b33ae31f0781fd7ef03c610bab8b9483a6ee1de2436a33466b0ddb9383",
+      "第023条.md": "ed4f5cc285a2d02ee40d907becd8311cb584ece233140a39d4e80a47ce2119f7",
+      "第024条.md": "af9fa67b8a480daa346bf0f8638f02ab7df92546d1db27dece810f75d52810d3"
+    }
+  }
+]

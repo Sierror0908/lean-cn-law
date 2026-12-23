@@ -1,0 +1,39 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_007",
+    "title_zh": "中华人民共和国国务院组织法",
+    "edition": "2024-03-11",
+    "effective": "2024-03-11",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/国务院组织法",
+    "body_sha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+    "statute_sha256": "756578f602df7ef5977984bdb9743e58ee9b99799dc25ad6b026a6631f09e3b9",
+    "sha256": "87a9303cb95d15bbed7ba4fc709d7afdfdefbc3dcf572c8e85fe933c07a2214f",
+    "files_sha256": {
+      "README.md": "d287fddda35d099733eb172fc096f9e76360014c175505e719ce80899339272b",
+      "第001条.md": "a17159adeb296aa1445ad2665c2746102c9e8d0b8381866e8a86765009bc9b6f",
+      "第002条.md": "dd3a6e3109dfe7af7f207b82d84372bb1eea0beff9249db8bbe65ba52c105e05",
+      "第003条.md": "16278263fb116262e108b3977f8d7cd0ff23e6fac62a3c016b8427cdb0ff6845",
+      "第004条.md": "fd516e64cac7a3dfd55112efb188eb91c8940d2ec363aa266686097da733c073",
+      "第005条.md": "3c3b081075e2b7b89adb26d075fb7757b31d783302ec0f2a77323ea4f973dbdd",
+      "第006条.md": "158f14b1a8542f8b0042db6094df5290901a87fa65b8b9ba8179705cc09fe964",
+      "第007条.md": "d7df2c3e5f5d0e121ad542ab7a253c27dfd0153d9b1245c1ae9e3f8514de4b1a",
+      "第008条.md": "51d508515c40513e77a07de27ef453b09aa19e0cebb3b902cca1a015ef214f44",
+      "第009条.md": "868be11c075973fc1c04ebb4bccebffd700d207000d10dc0bbd5d1f6a982a827",
+      "第010条.md": "683a998328b61241e91a77ff6f5977b262e2a2b5a46c0141377f062c5aa9ea3a",
+      "第011条.md": "1543235186118d24ccd9d19a27e009dc92147c3d9fbe792516f7f6060414578e",
+      "第012条.md": "37bd75a9919fc091ca19c20168966957a0a043a152803a0fc4f5b897748cf126",
+      "第013条.md": "afa33c82cdc2c7d87f1773f6cef092610b23c80b354f45f82fd49f7a4e692761",
+      "第014条.md": "efdea0f8b9646510b3f3b74823bb4aafbdb8c5fdd050afc2d2ab000e8ca489d7",
+      "第015条.md": "067ed462f541620aaa7df99f8ec94f13d46374bfa119e9733ae5c64377b81a81",
+      "第016条.md": "38092470a7457bda79fb9aaea906bf89e9af823143a1251a434f5843b5080c04",
+      "第017条.md": "893a61df476c11c50e6aa1b00a70030ecd49928a71476a6507d345e83b2ecbe6",
+      "第018条.md": "f1dd2d2ed8ff3e6ba9166710a3fd1b0ff16a1e9dffd564119944c6bcced7480a",
+      "第019条.md": "6d9750b7c499d70baad76121023369b63f2b552d01810f61d95c831d1271bb55",
+      "第020条.md": "bf006ab3aa1cbbb0787f74d3427839307c84689e56691f23f2be12aa3d8b4838"
+    }
+  }
+]

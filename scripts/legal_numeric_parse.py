@@ -216,17 +216,21 @@ def parse_comparison_number(
 
 def comparison_patterns(val_re: str) -> tuple[tuple[str, str], ...]:
     """Pair the existing scanner's boundary vocabulary with a caller's value shape."""
-    # Scanners run each pattern independently. Match 未超过 as a whole and
-    # prevent a second match on 超过, even inside a compound negation.
-    start = r"(?<!不)(?<!未)(?<!不得)"
-    negation = r"(?:未|不得|不)"
+    # Scanners search each pattern independently. Consume the entire prefix
+    # (不能少于 = >=), and never restart at 少于 or inside 不能不少于.
+    # Derive the fixed-width lookbehinds from the same vocabulary.
+    prefixes = ("未", "不得", "不能", "不")
+    start = "".join(rf"(?<!{word})" for word in prefixes)
+    negation = "(?:" + "|".join(prefixes) + ")"
     greater = r"(?:超过|高于|多于|大于)"
     less = r"(?:低于|少于|小于)"
     return (
         (rf"{start}{greater}{val_re}", ">"),
         (rf"{start}(?:{less}|不满|不足|未满|未达到){val_re}", "<"),
         # Do not restart inside a negated prefix or its compound 满 form.
-        (rf"{start}(?:达到|年满|已满|(?<!年)(?<!已)满){val_re}(?:以上)?", ">="),
+        # 届满 is the expiry event in 届满三十日前 / 届满六十日内.
+        # Do not turn its final character into a duration lower bound.
+        (rf"{start}(?:达到|年满|已满|(?<!年)(?<!已)(?<!届)(?<!届\s)满){val_re}(?:以上)?", ">="),
         (rf"{val_re}以上", ">="),
         (rf"{val_re}(?:以下|以内)", "<="),
         (rf"{start}{negation}{greater}{val_re}", "<="),

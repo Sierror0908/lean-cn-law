@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -13,7 +14,7 @@ namespace CnLaw.Semantics.Economic.ECommerce.FormationDelivery
 open CnLaw CnLaw.Organization
 
 @[legal_source] def banText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_052", "2019-01-01", 49, "2"⟩
+  provision := ⟨.registered "cn_05_052", "2018-08-31", 49, "2"⟩
   quotation := "电子商务经营者不得以格式条款等方式约定消费者支付价款后合同不成立；格式条款等含有该内容的，其内容无效。"
 
 /-- 审查约定内容本身。“支付价款后”是所约定的情形，不要求先核实付款行为。 -/
@@ -39,7 +40,7 @@ theorem no_denial (c m : FactStatus) :
   cases c <;> cases m <;> rfl
 
 @[legal_source] def orderText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_052", "2019-01-01", 49, "1"⟩
+  provision := ⟨.registered "cn_05_052", "2018-08-31", 49, "1"⟩
   quotation := "电子商务经营者发布的商品或者服务信息符合要约条件的，用户选择该商品或者服务并提交订单成功，合同成立。当事人另有约定的，从其约定。"
 
 /-- 仅问第1款首句可否直接支持成立。至多一项可能排除默认规则的约定，
@@ -87,7 +88,7 @@ theorem consumer_unverified (d : FactStatus) (h : d ≠ .negated) :
   cases d <;> first | contradiction | rfl
 
 @[legal_source] def receiptServiceText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_052", "2019-01-01", 51, "1"⟩
+  provision := ⟨.registered "cn_05_052", "2018-08-31", 51, "1"⟩
   quotation := "合同标的为交付商品并采用快递物流方式交付的，收货人签收时间为交付时间。合同标的为提供服务的，生成的电子凭证或者实物凭证中载明的时间为交付时间；前述凭证没有载明时间或者载明时间与实际提供服务时间不一致的，实际提供服务的时间为交付时间。"
 
 /-- 快递物流交付商品。已记录的事件须认定为收货人签收才能用其时标。 -/
@@ -146,7 +147,7 @@ theorem actual_pending (v : Nat) :
     service (some v) none = (.undetermined, none) := rfl
 
 @[legal_source] def onlineText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_052", "2019-01-01", 51, "2"⟩
+  provision := ⟨.registered "cn_05_052", "2018-08-31", 51, "2"⟩
   quotation := "合同标的为采用在线传输方式交付的，合同标的进入对方当事人指定的特定系统并且能够检索识别的时间为交付时间。"
 
 /-- 完整时序中的每项同时记录时标、已进入指定系统、能够检索识别。
@@ -195,7 +196,7 @@ theorem earlier_possible (t u : Nat) (rest : List (Nat × FactStatus × FactStat
       none := rfl
 
 @[legal_source] def agreementText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_052", "2019-01-01", 51, "3"⟩
+  provision := ⟨.registered "cn_05_052", "2018-08-31", 51, "3"⟩
   quotation := "合同当事人对交付方式、交付时间另有约定的，从其约定。"
 
 /-- 已按有效约定选定交付方式。再查是否有优先的时点约定，分别输入依约和依默认规则的结果。 -/
@@ -231,5 +232,124 @@ theorem no_fallback (ordinary : Option Nat) :
 theorem agreement_vs_receipt (a t : Nat) :
     delivery .established (some a) (express .established (some t)) = some a ∧
     delivery .negated (some a) (express .established (some t)) = some t := ⟨rfl, rfl⟩
+
+/-! ## NormVerify 逐条核验投影（第 49、51 条） -/
+
+/-- 第49条合同成立、另有约定及格式条款禁止与无效规则。 -/
+@[legal_model, legal_non_action] inductive Art49ContractFormation where
+  | orderFormationDefault
+  | alternativeAgreementPermission
+  | noPostPaymentNonFormationClause
+  | invalidClauseEffect
+  deriving DecidableEq, Repr
+
+@[legal_model] def art49p1DefaultScope : LegalModel (List Art49ContractFormation) :=
+  (orderText.atPosition 49 "1"
+    "电子商务经营者发布的商品或者服务信息符合要约条件的，用户选择该商品或者服务并提交订单成功，合同成立。").literalModel
+    "符合要约条件的信息经用户选择并提交订单成功时合同成立。"
+    "对应第49条第1款前句。"
+    [.orderFormationDefault]
+
+@[legal_model] def art49p1DefaultMapping : LegalModel.EnumerationMapping art49p1DefaultScope :=
+  art49p1DefaultScope.mapSingleExplicit "电子商务经营者发布的商品或者服务信息符合要约条件的，用户选择该商品或者服务并提交订单成功，合同成立" [.orderFormationDefault]
+
+@[norm_projection] def art49p1DefaultProjection : LegalModel.EnumerationProjection art49p1DefaultScope :=
+  art49p1DefaultMapping.statement .composition "电子商务经营者与用户"
+    (decode := art49p1DefaultMapping.decodeExact
+      "商品或服务信息符合要约条件，用户提交订单成功时合同成立"
+      "电子商务经营者发布的商品或者服务信息符合要约条件的，用户选择该商品或者服务并提交订单成功，合同成立")
+    (prerequisites := ["商品或者服务信息符合要约条件", "用户选择该商品或者服务并提交订单成功"])
+    (exceptions := ["当事人另有约定"])
+    (proceduralTiming := some "提交订单成功时")
+
+@[legal_model] def art49p1AgreeScope : LegalModel (List Art49ContractFormation) :=
+  (orderText.atPosition 49 "1" "当事人另有约定的，从其约定。").literalModel
+    "当事人可对合同成立另行约定。"
+    "对应第49条第1款后句。"
+    [.alternativeAgreementPermission]
+
+@[legal_model] def art49p1AgreeMapping : LegalModel.EnumerationMapping art49p1AgreeScope :=
+  art49p1AgreeScope.mapSingleExplicit "当事人另有约定的，从其约定" [.alternativeAgreementPermission]
+
+@[norm_projection] def art49p1AgreeProjection : LegalModel.EnumerationProjection art49p1AgreeScope :=
+  art49p1AgreeMapping.statement .permission "当事人"
+    (decode := art49p1AgreeMapping.decodeExact
+      "可以另行约定合同成立相关事项"
+      "当事人另有约定的，从其约定")
+
+@[legal_model] def art49p2BanScope : LegalModel (List Art49ContractFormation) :=
+  (banText.atPosition 49 "2"
+    "电子商务经营者不得以格式条款等方式约定消费者支付价款后合同不成立").literalModel
+    "电子商务经营者不得以格式条款等方式约定消费者付款后合同不成立。"
+    "对应第49条第2款前句。"
+    [.noPostPaymentNonFormationClause]
+
+@[legal_model] def art49p2BanMapping : LegalModel.EnumerationMapping art49p2BanScope :=
+  art49p2BanScope.mapSingleExplicit "电子商务经营者不得以格式条款等方式约定消费者支付价款后合同不成立" [.noPostPaymentNonFormationClause]
+
+@[norm_projection] def art49p2BanProjection : LegalModel.EnumerationProjection art49p2BanScope :=
+  art49p2BanMapping.statement .prohibition "电子商务经营者"
+    (decode := art49p2BanMapping.decodeWrapped "电子商务经营者")
+    (proceduralTiming := some "消费者支付价款后")
+
+@[legal_model] def art49p2EffectScope : LegalModel (List Art49ContractFormation) :=
+  (banText.atPosition 49 "2" "格式条款等含有该内容的，其内容无效。").literalModel
+    "格式条款等含有付款后合同不成立内容的，其内容无效。"
+    "对应第49条第2款后句。"
+    [.invalidClauseEffect]
+
+@[legal_model] def art49p2EffectMapping : LegalModel.EnumerationMapping art49p2EffectScope :=
+  art49p2EffectScope.mapSingleExplicit "格式条款等含有该内容的，其内容无效" [.invalidClauseEffect]
+
+@[norm_projection] def art49p2EffectProjection : LegalModel.EnumerationProjection art49p2EffectScope :=
+  art49p2EffectMapping.statement .effect "格式条款等"
+    (decode := art49p2EffectMapping.decodeExact
+      "含有消费者支付价款后合同不成立内容的格式条款无效"
+      "格式条款等含有该内容的，其内容无效")
+    (prerequisites := ["格式条款等含有该内容"])
+
+/-- 第51条商品快递签收、服务凭证、在线传输交付时间与另约规则。 -/
+@[legal_model, legal_non_action] inductive Art51DeliveryTiming where
+  | expressAndServiceTiming
+  | onlineTransmissionTiming
+  | alternativeDeliveryAgreement
+  deriving DecidableEq, Repr
+
+@[legal_model] def art51p1Scope : LegalModel (List Art51DeliveryTiming) :=
+  expressRule.withExpected [.expressAndServiceTiming]
+
+@[legal_model] def art51p1Mapping : LegalModel.EnumerationMapping art51p1Scope :=
+  art51p1Scope.mapSingleExplicit "合同标的为交付商品并采用快递物流方式交付的，收货人签收时间为交付时间。合同标的为提供服务的，生成的电子凭证或者实物凭证中载明的时间为交付时间；前述凭证没有载明时间或者载明时间与实际提供服务时间不一致的，实际提供服务的时间为交付时间"
+  [.expressAndServiceTiming]
+
+@[norm_projection] def art51p1Projection : LegalModel.EnumerationProjection art51p1Scope :=
+  art51p1Mapping.statement .composition "收货人、合同当事人"
+    (decode := art51p1Mapping.decodeExact
+      "交付时间：快递物流方式为收货人签收时间；提供服务为电子凭证或实物凭证载明的时间，没有载明或与实际不一致的，为实际提供服务的时间"
+      "合同标的为交付商品并采用快递物流方式交付的，收货人签收时间为交付时间。合同标的为提供服务的，生成的电子凭证或者实物凭证中载明的时间为交付时间；前述凭证没有载明时间或者载明时间与实际提供服务时间不一致的，实际提供服务的时间为交付时间")
+    (prerequisites := ["合同标的为交付商品并采用快递物流方式交付", "合同标的为提供服务"])
+
+@[legal_model] def art51p2Scope : LegalModel (List Art51DeliveryTiming) :=
+  onlineRule.withExpected [.onlineTransmissionTiming]
+
+@[legal_model] def art51p2Mapping : LegalModel.EnumerationMapping art51p2Scope :=
+  art51p2Scope.mapSingleExplicit "合同标的为采用在线传输方式交付的，合同标的进入对方当事人指定的特定系统并且能够检索识别的时间为交付时间" [.onlineTransmissionTiming]
+
+@[norm_projection] def art51p2Projection : LegalModel.EnumerationProjection art51p2Scope :=
+  art51p2Mapping.statement .composition "合同当事人"
+    (decode := art51p2Mapping.decodeWrapped "合同标的为")
+    (prerequisites := ["合同标的为采用在线传输方式交付"])
+
+@[legal_model] def art51p3Scope : LegalModel (List Art51DeliveryTiming) :=
+  agreementRule.withExpected [.alternativeDeliveryAgreement]
+
+@[legal_model] def art51p3Mapping : LegalModel.EnumerationMapping art51p3Scope :=
+  art51p3Scope.mapSingleExplicit "合同当事人对交付方式、交付时间另有约定的，从其约定" [.alternativeDeliveryAgreement]
+
+@[norm_projection] def art51p3Projection : LegalModel.EnumerationProjection art51p3Scope :=
+  art51p3Mapping.statement .permission "合同当事人"
+    (decode := art51p3Mapping.decodeExact
+      "可以另行约定交付方式、交付时间"
+      "合同当事人对交付方式、交付时间另有约定的，从其约定")
 
 end CnLaw.Semantics.Economic.ECommerce.FormationDelivery

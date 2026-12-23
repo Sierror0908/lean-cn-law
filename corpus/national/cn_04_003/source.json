@@ -1,0 +1,16 @@
+[
+  {
+    "file": "cn_04_003.md",
+    "format": "single_md",
+    "parser": "unnumbered_decision",
+    "law_id": "cn_04_003",
+    "title_zh": "全国人民代表大会常务委员会关于批准《国务院关于老干部离职休养的暂行规定》的决议",
+    "edition": "1980-09-29",
+    "effective": "1980-09-29",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "决定/1980/第五届全国人民代表大会常务委员会关于批准《国务院关于老干部离职休养的暂行规定》的决议.md",
+    "body_sha256": "b4ac1c487416b0f1c8cb177b55aa7993046b67e3b39c38fbfa30ac1631337f16",
+    "statute_sha256": "90c451f9c17149c64744544090c12836367cc283c3a9c4cb13c8cdf8abb2f73a"
+  }
+]

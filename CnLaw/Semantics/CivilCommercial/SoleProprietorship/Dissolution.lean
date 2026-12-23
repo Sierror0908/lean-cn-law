@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.TimePeriod
 
@@ -16,39 +17,39 @@ namespace CnLaw.Semantics.SoleProprietorship.Dissolution
 open CnLaw CnLaw.Organization CnLaw.TimePeriod
 
 @[legal_source] def groundsText : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_014", "2000-01-01", 26, "1"⟩
-  quotation := "个人独资企业有下列情形之一时，应当解散："
+  provision := ⟨.registered "cn_03_014", "1999-08-30", 26, "1"⟩
+  quotation := "个人独资企业有下列情形之一时，应当解散：\n（一）投资人决定解散；\n（二）投资人死亡或者被宣告死亡，无继承人或者继承人决定放弃继承；\n（三）被依法吊销营业执照；\n（四）法律、行政法规规定的其他情形。"
 
 @[legal_source] def choiceText : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_014", "2000-01-01", 26, "1.1"⟩
+  provision := ⟨.registered "cn_03_014", "1999-08-30", 26, "1.1"⟩
   quotation := "（一）投资人决定解散；"
 
 @[legal_source] def deathText : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_014", "2000-01-01", 26, "1.2"⟩
+  provision := ⟨.registered "cn_03_014", "1999-08-30", 26, "1.2"⟩
   quotation := "（二）投资人死亡或者被宣告死亡，无继承人或者继承人决定放弃继承；"
 
 @[legal_source] def revokedText : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_014", "2000-01-01", 26, "1.3"⟩
+  provision := ⟨.registered "cn_03_014", "1999-08-30", 26, "1.3"⟩
   quotation := "（三）被依法吊销营业执照；"
 
 @[legal_source] def residualText : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_014", "2000-01-01", 26, "1.4"⟩
+  provision := ⟨.registered "cn_03_014", "1999-08-30", 26, "1.4"⟩
   quotation := "（四）法律、行政法规规定的其他情形。"
 
 @[legal_source] def debtText : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_014", "2000-01-01", 28, "1"⟩
+  provision := ⟨.registered "cn_03_014", "1999-08-30", 28, "1"⟩
   quotation := "个人独资企业解散后，原投资人对个人独资企业存续期间的债务仍应承担偿还责任，但债权人在五年内未向债务人提出偿债请求的，该责任消灭。"
 
 @[legal_source] def conductText : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_014", "2000-01-01", 30, "1"⟩
+  provision := ⟨.registered "cn_03_014", "1999-08-30", 30, "1"⟩
   quotation := "清算期间，个人独资企业不得开展与清算目的无关的经营活动。在按前条规定清偿债务前，投资人不得转移、隐匿财产。"
 
 @[legal_source] def closeText : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_014", "2000-01-01", 32, "1"⟩
+  provision := ⟨.registered "cn_03_014", "1999-08-30", 32, "1"⟩
   quotation := "个人独资企业清算结束后，投资人或者人民法院指定的清算人应当编制清算报告，并于十五日内到登记机关办理注销登记。"
 
 @[legal_source] def evasionText : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_014", "2000-01-01", 42, "1"⟩
+  provision := ⟨.registered "cn_03_014", "1999-08-30", 42, "1"⟩
   quotation := "个人独资企业及其投资人在清算前或清算期间隐匿或转移财产，逃避债务的，依法追回其财产，并按照有关规定予以处罚；构成犯罪的，依法追究刑事责任。"
 
 /-- 死亡包括宣告死亡。无继承人和继承人决定放弃继承分别判断。 -/
@@ -243,5 +244,150 @@ theorem unknown_calendar (s e : Ymd) (c : Option (Nat × Nat)) (p : HolidayPolic
     (h : computePeriodEnd s (.days 15) .excludeStartDay p f = .unknown r) :
     cancellationClock.expected s e c p f = .unknown r := by
   simp only [cancellationClock, h, TimeOutcome.bind]
+
+/-! ## NormVerify 逐条核验投影（第 26、28、30、32、42 条） -/
+
+/-- 第26条法定解散情形（上游 N 截断四项子项，正文统领与四项全部映射）。 -/
+@[legal_model, legal_non_action] inductive Art26DissolutionGround where
+  | dissolutionDutyLead
+  | investorDecision
+  | deathWithoutHeirOrWaiver
+  | licenseRevoked
+  | otherStatutoryGrounds
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26FullItemsScope : LegalModel (List Art26DissolutionGround) :=
+  dissolutionDue.withExpected
+    [.dissolutionDutyLead, .investorDecision, .deathWithoutHeirOrWaiver, .licenseRevoked, .otherStatutoryGrounds]
+
+@[legal_model] def art26FullItemsMapping : LegalModel.EnumerationMapping art26FullItemsScope :=
+  art26FullItemsScope.mapAtoms
+    [("个人独资企业有下列情形之一时，应当解散", .dissolutionDutyLead),
+     ("（一）投资人决定解散", .investorDecision),
+     ("（二）投资人死亡或者被宣告死亡，无继承人或者继承人决定放弃继承", .deathWithoutHeirOrWaiver),
+     ("（三）被依法吊销营业执照", .licenseRevoked),
+     ("（四）法律、行政法规规定的其他情形", .otherStatutoryGrounds)]
+
+@[legal_model] def art26Scope : LegalModel (List Art26DissolutionGround) :=
+  (groundsText.atPosition 26 "1" "个人独资企业有下列情形之一时，应当解散：").literalModel
+    "个人独资企业有法定四项情形之一时应当解散。"
+    "对应第26条第1款统领句与四项法定解散事由。"
+    [.dissolutionDutyLead, .investorDecision, .deathWithoutHeirOrWaiver, .licenseRevoked, .otherStatutoryGrounds]
+    (supporting := dissolutionDue.reading.supporting)
+
+@[legal_model] def art26Mapping : LegalModel.EnumerationMapping art26Scope :=
+  art26Scope.mapAtoms
+    [("个人独资企业有下列情形之一时，应当解散", .dissolutionDutyLead),
+     ("投资人决定解散", .investorDecision),
+     ("投资人死亡或者被宣告死亡，无继承人或者继承人决定放弃继承", .deathWithoutHeirOrWaiver),
+     ("被依法吊销营业执照", .licenseRevoked),
+     ("法律、行政法规规定的其他情形", .otherStatutoryGrounds)]
+
+theorem art26Mapping_decode_pinned :
+    art26Mapping.decode "个人独资企业有下列情形之一时，应当解散" = some [.dissolutionDutyLead] ∧
+    art26Mapping.decode "投资人决定解散" = some [.investorDecision] ∧
+    art26Mapping.decode "投资人死亡或者被宣告死亡，无继承人或者继承人决定放弃继承" = some [.deathWithoutHeirOrWaiver] ∧
+    art26Mapping.decode "被依法吊销营业执照" = some [.licenseRevoked] ∧
+    art26Mapping.decode "法律、行政法规规定的其他情形" = some [.otherStatutoryGrounds] := by
+  simp [art26Mapping, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art26Projection : LegalModel.EnumerationProjection art26Scope :=
+  art26Mapping.statement .duty "个人独资企业"
+    (decode := fun text => do
+      guard (text == "解散")
+      let a ← art26Mapping.decode "个人独资企业有下列情形之一时，应当解散"
+      let b ← art26Mapping.decode "投资人决定解散"
+      let c ← art26Mapping.decode "投资人死亡或者被宣告死亡，无继承人或者继承人决定放弃继承"
+      let d ← art26Mapping.decode "被依法吊销营业执照"
+      let e ← art26Mapping.decode "法律、行政法规规定的其他情形"
+      return a ++ b ++ c ++ d ++ e)
+    (prerequisites := ["有法定情形之一"])
+
+/-- 第28条解散后原投资人存续期债务偿还责任及五年除斥消灭。 -/
+@[legal_model, legal_non_action] inductive Art28PostDissolutionDebt where
+  | continuedLiabilityWithFiveYearLimit
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28Scope : LegalModel (List Art28PostDissolutionDebt) :=
+  debtState.withExpected [.continuedLiabilityWithFiveYearLimit]
+
+@[legal_model] def art28Mapping : LegalModel.EnumerationMapping art28Scope :=
+  art28Scope.mapSingle "个人独资企业解散后，原投资人对个人独资企业存续期间的债务仍应承担偿还责任，但债权人在五年内未向债务人提出偿债请求的，该责任消灭"
+
+@[norm_projection] def art28Projection : LegalModel.EnumerationProjection art28Scope :=
+  art28Mapping.statement .duty "原投资人"
+    (decode := art28Mapping.decodeExact
+      "对个人独资企业存续期间的债务承担偿还责任"
+      "个人独资企业解散后，原投资人对个人独资企业存续期间的债务仍应承担偿还责任，但债权人在五年内未向债务人提出偿债请求的，该责任消灭")
+    (prerequisites := ["个人独资企业解散后"])
+    (exceptions := ["债权人在五年内未向债务人提出偿债请求的，该责任消灭"])
+
+/-- 第30条清算期间禁止无关经营及清偿前禁止转移隐匿财产。 -/
+@[legal_model, legal_non_action] inductive Art30LiquidationProhibition where
+  | noUnrelatedBusiness
+  | noTransferOrConcealmentBeforePayment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art30BusinessScope : LegalModel (List Art30LiquidationProhibition) :=
+  (conductText.atPosition 30 "1" "清算期间，个人独资企业不得开展与清算目的无关的经营活动。").literalModel
+    "清算期间企业不得开展与清算目的无关的经营活动。"
+    "对应第30条前句。"
+    [.noUnrelatedBusiness]
+
+@[legal_model] def art30BusinessMapping : LegalModel.EnumerationMapping art30BusinessScope :=
+  art30BusinessScope.mapSingleExplicit "清算期间，个人独资企业不得开展与清算目的无关的经营活动" [.noUnrelatedBusiness]
+
+@[norm_projection] def art30BusinessProjection : LegalModel.EnumerationProjection art30BusinessScope :=
+  art30BusinessMapping.statement .prohibition "个人独资企业"
+    (decode := art30BusinessMapping.decodeWrapped "清算期间，个人独资企业不得")
+    (prerequisites := ["清算期间"])
+
+@[legal_model] def art30AssetScope : LegalModel (List Art30LiquidationProhibition) :=
+  (conductText.atPosition 30 "1" "在按前条规定清偿债务前，投资人不得转移、隐匿财产。").literalModel
+    "按前条清偿债务前投资人不得转移、隐匿财产。"
+    "对应第30条后句。"
+    [.noTransferOrConcealmentBeforePayment]
+
+@[legal_model] def art30AssetMapping : LegalModel.EnumerationMapping art30AssetScope :=
+  art30AssetScope.mapSingleExplicit "在按前条规定清偿债务前，投资人不得转移、隐匿财产" [.noTransferOrConcealmentBeforePayment]
+
+@[norm_projection] def art30AssetProjection : LegalModel.EnumerationProjection art30AssetScope :=
+  art30AssetMapping.statement .prohibition "投资人"
+    (decode := art30AssetMapping.decodeWrapped "在按前条规定清偿债务前，投资人不得")
+    (prerequisites := ["在按前条规定清偿债务前"])
+
+/-- 第32条清算结束后编制报告并于十五日内办理注销登记。 -/
+@[legal_model, legal_non_action] inductive Art32CancellationDuty where
+  | reportAndCancelWithinFifteenDays
+  deriving DecidableEq, Repr
+
+@[legal_model] def art32Scope : LegalModel (List Art32CancellationDuty) :=
+  completion.withExpected [.reportAndCancelWithinFifteenDays]
+
+@[legal_model] def art32Mapping : LegalModel.EnumerationMapping art32Scope :=
+  art32Scope.mapSingle "个人独资企业清算结束后，投资人或者人民法院指定的清算人应当编制清算报告，并于十五日内到登记机关办理注销登记"
+
+@[norm_projection] def art32Projection : LegalModel.EnumerationProjection art32Scope :=
+  art32Mapping.statement .duty "投资人或者人民法院指定的清算人"
+    (decode := art32Mapping.decodeWrapped "个人独资企业清算结束后，投资人或者人民法院指定的清算人应当")
+    (prerequisites := ["个人独资企业清算结束后"])
+    (proceduralTiming := some "十五日内")
+
+/-- 第42条隐匿转移财产逃债的追回、处罚与刑事责任。 -/
+@[legal_model, legal_non_action] inductive Art42EvasionPenalty where
+  | recoverPunishOrProsecute
+  deriving DecidableEq, Repr
+
+@[legal_model] def art42Scope : LegalModel (List Art42EvasionPenalty) :=
+  recovery.withExpected [.recoverPunishOrProsecute]
+
+@[legal_model] def art42Mapping : LegalModel.EnumerationMapping art42Scope :=
+  art42Scope.mapSingle "个人独资企业及其投资人在清算前或清算期间隐匿或转移财产，逃避债务的，依法追回其财产，并按照有关规定予以处罚；构成犯罪的，依法追究刑事责任"
+
+@[norm_projection] def art42Projection : LegalModel.EnumerationProjection art42Scope :=
+  art42Mapping.statement .penalty "个人独资企业及其投资人"
+    (decode := art42Mapping.decodeWrapped "个人独资企业及其投资人在清算前或清算期间隐匿或转移财产，逃避债务的，")
+    (prerequisites := ["在清算前或清算期间隐匿或转移财产", "逃避债务"])
 
 end CnLaw.Semantics.SoleProprietorship.Dissolution

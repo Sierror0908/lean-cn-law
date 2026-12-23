@@ -1,0 +1,16 @@
+[
+  {
+    "file": "cn_05_001.md",
+    "format": "single_md",
+    "parser": "unnumbered_decision",
+    "law_id": "cn_05_001",
+    "title_zh": "全国人民代表大会常务委员会关于批准《广东省经济特区条例》的决议",
+    "edition": "1980-08-26",
+    "effective": "1980-08-26",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "决定/1980/第五届全国人民代表大会常务委员会关于批准《广东省经济特区条例》的决议.md",
+    "body_sha256": "91dc18b6dc6b47a817b5e0bad502958367ad51a0a106de3b7f26c41cf3ac5c70",
+    "statute_sha256": "4a9c1ce376b527879c82c04841996fa3cfd8ece089c10ccfad0547013092867e"
+  }
+]

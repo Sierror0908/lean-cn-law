@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1243",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.HazardousEntryLimits",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.HazardousEntryLimits.relief_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1244",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.HazardousEntryLimits",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.HazardousEntryLimits.limit_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1244",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.HazardousEntryLimits",
+    "theorem": "CnLaw.Semantics.CivilCommercial.Tort.HazardousEntryLimits.amount_iff"
+  }
+]

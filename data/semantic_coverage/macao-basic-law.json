@@ -1,0 +1,1064 @@
+[
+  {
+    "law_id": "cn_02_024",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art1_inalienable_part_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art1_separation_claim_negates"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art2_autonomy_requires_npc_authorization_and_basic_law"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art3_composition_requires_permanent_resident"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art4_safeguard_applies_to_both_holders"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art5_fifty_year_exact_calendar_end"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art5_window_boundary_and_outside_undetermined"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art6_non_private_or_unknown_leaves_undetermined"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art6_private_property_requires_legal_protection"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art7_pre_handover_private_land_excluded"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art7_state_land_regime_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art8_conflict_or_amendment_excludes_retention"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art8_retention_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art9_both_official_languages_permitted"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art10_regional_flag_and_emblem_requirements"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art11_conflict_invalidates_any_local_norm"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.GeneralPrinciples.art11_supremacy_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art12_status_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art13_diplomatic_vs_external_split"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art14_defense_and_public_order_separation"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art15_requires_central_govt_decision"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art16_admin_power_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art17_direct_amendment_forbidden_and_non_retroactive_default"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art17_filing_never_blocks_entry_into_force"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art17_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art18_annex_addition_requires_dual_consultation_and_non_autonomy"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art18_full_tuple_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art18_non_annex_non_emergency_national_law_inapplicable"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art19_act_of_state_bars_jurisdiction_and_cert_requires_central_certificate"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art19_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art20_grant_valid_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art21_election_requirements_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art21_non_chinese_citizen_ineligible"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art22_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art22_interference_is_non_compliant"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art22_office_requires_dual_consent_and_macao_law"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CentralSarRelations.art23_complete_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art24_item6_limited_to_item5_parents_boundary"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art24_permanent_resident_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art24_seven_year_and_eighteen_age_boundaries"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art25_discrimination_on_any_ground_violates"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art26_requires_permanent_resident"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art27_resident_enjoys_all_nine_freedoms"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art28_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art28_unlawful_restraint_triggers_habeas_corpus_and_violates"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art29_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art29_no_retroactive_punishment_and_presumption_of_innocence"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art30_insult_or_privacy_infringement_violates"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art31_arbitrary_home_search_prohibited"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art32_inspection_requires_purpose_authority_and_law"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art33_valid_doc_unrestrained_leaves_freely"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art34_protects_all_four_belief_activities"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art35_occupation_freedom_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art36_administrative_litigation_right_guaranteed"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art37_all_cultural_activities_protected"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art38_all_five_categories_protected"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art39_welfare_and_retirement_distinct"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art40_covenant_conflict_blocks_even_statutory_restriction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art40_restriction_double_gate_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art41_other_rights_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art42_portuguese_descent_requires_both"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art43_non_resident_in_macao_enjoys_chapter3_rights"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.FundamentalRights.art44_both_residents_and_others_bound_to_obey"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art45_dual_accountability_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art46_exact_age_and_residence_boundaries"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art47_requires_both_local_selection_and_central_appointment"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art48_five_year_calendar_and_two_term_cap"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art48_term_and_reelection_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art49_conduct_compliant_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art50_testimony_decision_requires_security_or_public_interest"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art51_day_counting_candidates_disagree_at_boundary"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art51_day_counting_exact_disagreement_domain"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art51_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art51_ninety_day_and_two_thirds_boundaries"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art51_art52_exhausted_dissolution_quota_forces_signing"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art52_once_per_term_cap_blocks_second_dissolution"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art53_exceeding_previous_year_standard_disallowed"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art54_any_ground_triggers_mandatory_resignation"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art54_two_thirds_candidates_disagree_at_33_seats_22_votes"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art54_two_thirds_exact_disagreement_domain"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art56_exec_council_assists_only"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art57_size_seven_to_eleven_exact_bounds"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art58_consultation_exemptions_and_rejection_record_duty"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art59_cac_independence_and_accountability"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art60_audit_independence_and_accountability"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art61_government_status_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art62_four_tier_strict_order"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art63_fifteen_year_exact_boundary"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art64_external_affairs_requires_central_authorization"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art65_accountability_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "66",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ChiefExecutiveAndExecutive.art66_advisory_body_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "67",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art67_legislature_status_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "68",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art68_majority_elected_exact_half_fails"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "69",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art69_first_term_excluded_and_four_year_calendar"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "70",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art70_ninety_day_boundary"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "71",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art71_impeachment_exact_one_third_and_two_thirds_thresholds_on_33_seats"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art72_fifteen_year_residence_boundary"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art73_vacancy_requires_new_election"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "74",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art74_ce_priority_request_binds_agenda"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "75",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art50_art75_fiscal_motion_initiative_tension"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "75",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art75_three_tier_initiative_boundaries"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "76",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art76_question_right_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "77",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art77_even_size_bare_quorum_cannot_pass_vs_odd_can"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "77",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art77_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "78",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art78_requires_pass_sign_and_promulgate"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "79",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art79_immunity_limited_to_la_meetings"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art80_flagrante_exception_and_consent_rule"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Legislature.art81_exact_absence_and_imprisonment_thresholds"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "82",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art82_court_power_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "83",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art83_interference_violates_independence"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "84",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art84_only_cfa_has_final_adjudication"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "85",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art85_criminal_instruction_tribunal_mandatory"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "86",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art86_admin_and_tax_appeals_go_to_intermediate_court"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "87",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art87_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "87",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art87_tribunal_three_judge_min_and_cfa_asymmetry"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "88",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art88_cfa_president_requires_chinese_pr_and_npcsc_filing"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "89",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art89_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "89",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art89_only_art19p3_exception_and_strict_incompatibility"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "90",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art90_procurator_general_vs_prosecutor_channels"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "91",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art91_auxiliary_system_retained"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "92",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art92_lawyer_regime_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "93",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art93_interregional_assistance_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "94",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art94_requires_central_assistance_and_authorization"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "95",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art95_political_municipal_organ_prohibited"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "96",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art96_municipal_law_reservation_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "97",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art97_non_pr_allowed_only_under_four_exceptions"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "98",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art98_pay_or_pension_cut_by_one_fen_violates"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "99",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art99_non_individual_capacity_barred"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "100",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art100_merit_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "101",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art101_all_six_office_groups_require_sar_oath"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "102",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.JudiciaryAndPublicService.art101_art102_two_tier_oath_stratification"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "103",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art103_underpayment_by_one_fen_violates"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "104",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art104_any_remittance_or_central_tax_violates"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "105",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art105_budget_principles_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "106",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art106_franchise_tax_separate_law_branch"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "107",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art107_monetary_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "108",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art108_hundred_percent_reserve_exact_fen_boundary"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "109",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art109_fx_control_prohibited"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "110",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art110_tariff_requires_statutory_exception"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "111",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art111_all_three_flows_required"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "112",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art112_customs_territory_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "113",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art113_origin_cert_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "114",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art114_commerce_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "115",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art115_requires_all_three_parties"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "116",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art116_foreign_warship_requires_central_special_permission"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "116",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art116_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "117",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art117_aviation_requires_specific_central_authorization"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "118",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art118_tourism_policy_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "119",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art119_env_protection_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "120",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.Economy.art120_exact_1999_12_19_cutoff_boundary"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "121",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art121_education_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "122",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art122_school_autonomy_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "123",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art123_healthcare_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "124",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art124_scitech_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "125",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art125_culture_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "126",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art126_press_policy_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "127",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art127_sports_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "128",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art128_restricting_lawful_religious_activity_violates"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "129",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art129_new_profession_recognition_requires_consultation"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "130",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art130_welfare_policy_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "131",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art131_service_autonomy_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "132",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art132_all_nine_subvention_fields_covered"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "133",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art133_three_principles_conjunction"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "134",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.CultureAndSocialAffairs.art134_ngo_external_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "135",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art135_negotiation_iff"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "136",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art136_requires_macao_china_name"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "137",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art137_state_limited_vs_non_state_orgs"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "138",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art138_prc_treaty_requires_consultation_and_decision"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "139",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art139_passport_restricted_to_chinese_pr_id_holders"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "140",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art140_assistance_or_authorization_suffices"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "141",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art141_overseas_mission_requires_filing"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "142",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art142_unrecognized_state_restricted_to_ngo"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "143",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art143_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "143",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art143_mandatory_referral_and_prior_judgment_protection"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "144",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art144_macao_triple_consent_and_basic_policy_red_line"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "145",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art145_full_outcome_universal"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "145",
+    "module": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation",
+    "theorem": "CnLaw.Semantics.Constitutional.MacaoBasicLaw.ExternalAffairsAndInterpretation.art145_transition_and_1999_12_19_contract_boundary"
+  }
+]

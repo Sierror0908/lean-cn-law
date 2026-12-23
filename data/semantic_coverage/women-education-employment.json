@@ -1,0 +1,134 @@
+[
+  {
+    "law_id": "cn_06_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.schooling_trigger_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.schooling_trigger_status"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.schooling_measures_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.schooling_wrong_authority"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.schooling_measures_status"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.school_sex_bar_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.school_sex_bar_status"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "37",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.school_major_boundary"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_training_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_training_incomplete"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "39",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_training_status"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_job_support_iff"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_job_measures_independent"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_job_measures_status"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_job_support_status"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_collective_content"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_collective_formats"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_collective_content_status"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_collective_formats_status"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_inspection_named"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_inspection_open"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts",
+    "theorem": "CnLaw.Semantics.Social.WomenEducationEmployment.AccessAndContracts.women_inspection_open_status"
+  }
+]

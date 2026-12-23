@@ -46,6 +46,54 @@ class ReviewLedgerTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     ledger.apply_proof_scopes(root, self.index)
 
+    def test_screening_errata_fail_closed_and_require_exact_original(self):
+        import hashlib
+        import json
+        from tempfile import TemporaryDirectory
+
+        original = "原始分析文本。"
+        entry = {
+            "source": "reports/national_300_semantic_audit/survived_candidates.jsonl",
+            "id": "46d599163928",
+            "field": "analysis",
+            "original": original,
+            "original_sha256": hashlib.sha256(original.encode("utf-8")).hexdigest(),
+            "corrected": "更正后的分析文本。",
+            "reason": "阈值表述更正。",
+        }
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            file = root / ledger.SCREENING_ERRATA_REL
+            file.parent.mkdir(parents=True)
+
+            def write(rows):
+                file.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
+                                encoding="utf-8", newline="\n")
+
+            write([entry])
+            errata = ledger.load_screening_errata(root)
+            key = (entry["source"], entry["id"], entry["field"])
+            self.assertEqual(errata[key], entry)
+            self.assertEqual(
+                ledger.apply_screening_errata(errata, *key, original),
+                entry["corrected"],
+            )
+            self.assertEqual(
+                ledger.apply_screening_errata(errata, *key, "输入已变化。"),
+                "输入已变化。",
+            )
+            for rows in (
+                [dict(entry, original_sha256="0" * 64)],
+                [dict(entry, extra="x")],
+                [entry, entry],
+                [dict(entry, id="Bad_ID")],
+                [dict(entry, source="../outside.jsonl")],
+            ):
+                with self.subTest(rows=rows):
+                    write(rows)
+                    with self.assertRaises(ValueError):
+                        ledger.load_screening_errata(root)
+
     def test_invalid_event_is_rejected(self):
         event = self.events[0]
         for changes in ({"issue": 1}, {"kind": "closed"}, {"note": ""}, {"ids": []}):
@@ -55,6 +103,90 @@ class ReviewLedgerTests(unittest.TestCase):
             ledger.group_events([event, event], self.index)
         with self.assertRaises(ValueError):
             ledger.group_events([dict(event, kind="decision", pr=None)], self.index)
+
+    def test_doctrinal_decision_events_and_source_issue_validation(self):
+        proved_cid = next(cid for cid, row in self.index.items() if row["lean_file"] and row["theorems"])
+        doctrinal_cid = next(cid for cid, row in self.index.items() if not row["lean_file"])
+        proved_issue = self.index[proved_cid]["issue"]
+        doctrinal_issue = self.index[doctrinal_cid]["issue"]
+
+        # Non-code doctrinal decisions succeed without a code PR, including already-proved legislativeDefect.
+        for disposition in ("falsePositive", "constructiveLeave", "interpretiveGap"):
+            for cid, issue in ((proved_cid, proved_issue), (doctrinal_cid, doctrinal_issue)):
+                ev = {
+                    "issue": issue,
+                    "comment": 9000000001,
+                    "ids": [cid],
+                    "kind": "decision",
+                    "disposition": disposition,
+                    "reviewer": "@lead-reviewer",
+                    "note": "经独立法学复核形成定性结论",
+                }
+                ev["source_url"] = ledger.event_source_url(ev)
+                grouped = ledger.group_events([ev], self.index)
+                self.assertEqual(len(grouped[cid]), 1)
+                rendered = ledger.render({cid: self.index[cid]}, grouped)
+                self.assertIn(ledger.DECISION_DISPOSITIONS[disposition], rendered)
+                self.assertIn("@lead-reviewer", rendered)
+                self.assertNotIn(disposition, rendered)
+
+        proved_defect = {
+            "issue": proved_issue,
+            "comment": 9000000002,
+            "ids": [proved_cid],
+            "kind": "decision",
+            "disposition": "legislativeDefect",
+            "reviewer": "@lead-reviewer",
+            "note": "已有 Lean 证明，经复核确认立法技术瑕疵",
+        }
+        self.assertEqual(len(ledger.group_events([proved_defect], self.index)[proved_cid]), 1)
+
+        # Unproved legislativeDefect still requires a reviewed PR; providing one succeeds.
+        unproved_defect = {
+            "issue": doctrinal_issue,
+            "comment": 9000000003,
+            "ids": [doctrinal_cid],
+            "kind": "decision",
+            "disposition": "legislativeDefect",
+            "reviewer": "@lead-reviewer",
+            "note": "无证明线索确认立法瑕疵须附审查 PR",
+        }
+        with self.assertRaises(ValueError):
+            ledger.group_events([unproved_defect], self.index)
+        self.assertEqual(
+            len(ledger.group_events([dict(unproved_defect, pr=3001)], self.index)[doctrinal_cid]),
+            1,
+        )
+
+        # Fail-closed rejections: missing disposition/reviewer, bad source_url, smuggling on opinion, revision w/o pr.
+        for bad in (
+            {k: v for k, v in proved_defect.items() if k != "disposition"},
+            dict(proved_defect, disposition="unknown"),
+            {k: v for k, v in proved_defect.items() if k != "reviewer"},
+            dict(proved_defect, reviewer="   "),
+            dict(proved_defect, source_url="https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-1"),
+            {"issue": proved_issue, "comment": 9000000004, "ids": [proved_cid], "kind": "opinion",
+             "note": "普通意见不得夹带定性", "disposition": "falsePositive"},
+            {"issue": proved_issue, "comment": 9000000005, "ids": [proved_cid], "kind": "revision",
+             "note": "模型修订缺少 PR"},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                ledger.group_events([bad], self.index)
+
+        # Standalone review issue links via source_issue while enforcing department issue check.
+        standalone = {
+            "issue": proved_issue,
+            "source_issue": 2349,
+            "comment": 9000000006,
+            "ids": [proved_cid],
+            "kind": "opinion",
+            "note": "独立复核议题意见",
+        }
+        grouped = ledger.group_events([standalone], self.index)
+        self.assertIn("/issues/2349#issuecomment-9000000006", ledger.render({proved_cid: self.index[proved_cid]}, grouped))
+        other_dept_issue = 444 if proved_issue != 444 else 443
+        with self.assertRaises(ValueError):
+            ledger.group_events([dict(standalone, source_issue=other_dept_issue)], self.index)
 
     def test_dashboard_rejects_partial_edits(self):
         from tempfile import TemporaryDirectory

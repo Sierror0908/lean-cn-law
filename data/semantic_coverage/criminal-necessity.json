@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_08_001",
+    "article": "21",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Necessity",
+    "theorem": "CnLaw.Semantics.CriminalNecessity.art21_justification_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "21",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Necessity",
+    "theorem": "CnLaw.Semantics.CriminalNecessity.art21_justification_not_excessive"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "21",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Necessity",
+    "theorem": "CnLaw.Semantics.CriminalNecessity.art21_excessive_liability_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "21",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Necessity",
+    "theorem": "CnLaw.Semantics.CriminalNecessity.art21_excessive_disposition_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "21",
+    "module": "CnLaw.Semantics.Criminal.GeneralProvisions.Necessity",
+    "theorem": "CnLaw.Semantics.CriminalNecessity.art21_special_duty_iff"
+  }
+]

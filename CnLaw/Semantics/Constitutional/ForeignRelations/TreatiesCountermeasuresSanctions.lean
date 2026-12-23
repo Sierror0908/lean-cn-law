@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Shared.ActionVocabulary
@@ -39,7 +40,7 @@ open CnLaw.Organization
   decide (effectiveDay ≤ queryDay)
 
 @[legal_source] def art45p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 45, "1"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 45, "1"⟩
   quotation := "本法自2023年7月1日起施行。"
 
 @[legal_model] def effectiveDateModelBinding : CnLaw.LegalModel (Nat → Bool) :=
@@ -61,11 +62,11 @@ theorem not_in_force_before_effective_day (queryDay : Nat) (h : queryDay < 20230
 /-! ## 第30条、第31条：条约和协定的缔结、参加与实施适用底线 -/
 
 @[legal_source] def art30p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 30, "1"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 30, "1"⟩
   quotation := "国家依照宪法和法律缔结或者参加条约和协定，善意履行有关条约和协定规定的义务。"
 
 @[legal_source] def art30p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 30, "2"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 30, "2"⟩
   quotation := "国家缔结或者参加的条约和协定不得同宪法相抵触。"
 
 /-- 第30条缔结或参加条约和协定的合法与合宪边界：须依照宪法和法律且不同宪法相抵触。 -/
@@ -91,11 +92,11 @@ theorem not_in_force_before_effective_day (queryDay : Nat) (h : queryDay < 20230
   deriving DecidableEq, Repr
 
 @[legal_source] def art31p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 31, "1"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 31, "1"⟩
   quotation := "国家采取适当措施实施和适用条约和协定。"
 
 @[legal_source] def art31p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 31, "2"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 31, "2"⟩
   quotation := "条约和协定的实施和适用不得损害国家主权、安全和社会公共利益。"
 
 /-- 第31条第2款明列的三项保护利益列表。 -/
@@ -169,15 +170,15 @@ theorem treaty_valid_conclusion_still_barred_by_implementation_harm
 /-! ## 第33条：反制和限制措施及其最终决定效力 -/
 
 @[legal_source] def art33p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 33, "1"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 33, "1"⟩
   quotation := "对于违反国际法和国际关系基本准则，危害中华人民共和国主权、安全、发展利益的行为，中华人民共和国有权采取相应反制和限制措施。"
 
 @[legal_source] def art33p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 33, "2"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 33, "2"⟩
   quotation := "国务院及其部门制定必要的行政法规、部门规章，建立相应工作制度和机制，加强部门协同配合，确定和实施有关反制和限制措施。"
 
 @[legal_source] def art33p3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 33, "3"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 33, "3"⟩
   quotation := "依据本条第一款、第二款作出的决定为最终决定。"
 
 /-- 第33条第1款明列受危害的三类国家核心利益。 -/
@@ -257,7 +258,7 @@ attribute [legal_auxiliary "第33条第2款未明列的国务院及其部门以�
     CnLaw.LegalModel.EnumerationMapping countermeasureBodies :=
   { entries :=
       [("国务院", [.stateCouncil]),
-       ("部门", [.stateCouncilDepartment])]
+       ("及其部门", [.stateCouncilDepartment])]
     termsPresent := by decide
     distinctTerms := by decide
     distinctValues := by decide
@@ -368,15 +369,15 @@ theorem unauthorized_body_not_final (trigger pursuant : FactStatus) :
 /-! ## 第35条：联合国安全理事会第七章制裁决议的国内执行 -/
 
 @[legal_source] def art35p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 35, "1"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 35, "1"⟩
   quotation := "国家采取措施执行联合国安全理事会根据联合国宪章第七章作出的具有约束力的制裁决议和相关措施。"
 
 @[legal_source] def art35p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 35, "2"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 35, "2"⟩
   quotation := "对前款所述制裁决议和措施的执行，由外交部发出通知并予公告。国家有关部门和省、自治区、直辖市人民政府在各自职权范围内采取措施予以执行。"
 
 @[legal_source] def art35p3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_051", "2023-07-01", 35, "3"⟩
+  provision := ⟨.registered "cn_02_051", "2023-06-28", 35, "3"⟩
   quotation := "在中国境内的组织和个人应当遵守外交部公告内容和各部门、各地区有关措施，不得从事违反上述制裁决议和措施的行为。"
 
 /-- 第35条第1款启动国内执行机制的三项合取前提：安理会作出、依据联合国宪章第七章、具有约束力的制裁决议或相关措施。 -/
@@ -448,7 +449,14 @@ attribute [legal_auxiliary "第35条第2款未明列的设区的市、县级人�
 /-- 共享动作概念适配：通知公告对应 `issue` 与 `publish`，采取措施执行对应 `takeMeasure` 与 `execute`。 -/
 @[legal_model] def unscOrganRoleActionConcepts :
     CnLaw.LegalModel (UnscOrganRole → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
-  CnLaw.LegalModel.mk unscOrganRoles.reading
+  CnLaw.LegalModel.mk
+    (unscOrganRoles.reading.withRelated
+      [(CnLaw.LawSource.SourceText.inEdition ⟨"cn_02_051", "2023-06-28"⟩ (.ordinary 35) "2"
+          "对前款所述制裁决议和措施的执行，由外交部发出通知并予公告。",
+        "第35条第2款第1句外交部发出通知并予公告。"),
+       (CnLaw.LawSource.SourceText.inEdition ⟨"cn_02_051", "2023-06-28"⟩ (.ordinary 35) "2"
+          "国家有关部门和省、自治区、直辖市人民政府在各自职权范围内采取措施予以执行。",
+        "第35条第2款第2句部门与省级政府依职权采取措施执行。")])
     (fun
       | .issueNoticeAndAnnouncement => [.issue, .publish]
       | .takeExecutionMeasures => [.takeMeasure, .execute])
@@ -624,5 +632,239 @@ example : domesticComplianceByObject .established .established .established .und
     .established = ⟨.undetermined, .established, .established⟩ := by decide
 example : domesticComplianceByObject .established .established .established .undetermined .negated
     .undetermined = ⟨.negated, .negated, .negated⟩ := by decide
+
+
+/-! ## NormVerify 逐条明列与投影对照（第30、31、33、35、45条） -/
+
+/-- 第45条施行日规范条款项。 -/
+@[legal_model, legal_non_action] inductive Art45CommencementClause where
+  | effectiveDate
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45ClauseScope : CnLaw.LegalModel (List Art45CommencementClause) :=
+  ⟨effectiveDateModelBinding.reading, [.effectiveDate]⟩
+
+@[legal_model] def art45ClauseMapping : CnLaw.LegalModel.EnumerationMapping art45ClauseScope :=
+  art45ClauseScope.mapSingle "本法自2023年7月1日起施行"
+
+@[norm_projection] def art45ClauseProjection : CnLaw.LegalModel.EnumerationProjection art45ClauseScope :=
+  art45ClauseMapping.statement .effect "本法"
+    (decode := art45ClauseMapping.decodeWrapped "本法")
+    (proceduralTiming := some "2023年7月1日")
+
+/-- 第30条第1款缔约与善意履约两项义务。 -/
+@[legal_model, legal_non_action] inductive Art30p1Duty where
+  | concludeOrAccedeLawfully
+  | performInGoodFaith
+  deriving DecidableEq, Repr
+
+@[legal_model] def art30p1DutyScope : CnLaw.LegalModel (List Art30p1Duty) :=
+  art30p1.literalModel
+    "国家须依照宪法和法律缔结或参加条约和协定，并善意履行有关条约和协定规定的义务。"
+    "仅刻画第30条第1款的两项法定基本义务，具体缔约审批程序另依宪法和缔结条约程序法。"
+    [.concludeOrAccedeLawfully, .performInGoodFaith]
+
+@[legal_model] def art30p1DutyMapping : CnLaw.LegalModel.EnumerationMapping art30p1DutyScope :=
+  art30p1DutyScope.mapAtoms
+    [("国家依照宪法和法律缔结或者参加条约和协定", .concludeOrAccedeLawfully),
+     ("善意履行有关条约和协定规定的义务", .performInGoodFaith)]
+
+@[norm_projection] def art30p1DutyProjection : CnLaw.LegalModel.EnumerationProjection art30p1DutyScope :=
+  art30p1DutyMapping.statement .duty "国家"
+    (decode := art30p1DutyMapping.decodeHeadTail "，" "国家")
+
+/-- 第30条第2款合宪底线禁令项。 -/
+@[legal_model, legal_non_action] inductive Art30p2Prohibition where
+  | noConstitutionalConflict
+  deriving DecidableEq, Repr
+
+@[legal_model] def art30p2Scope : CnLaw.LegalModel (List Art30p2Prohibition) :=
+  ⟨treatyConclusionModelBinding.reading, [.noConstitutionalConflict]⟩
+
+@[legal_model] def art30p2Mapping : CnLaw.LegalModel.EnumerationMapping art30p2Scope :=
+  art30p2Scope.mapSingle "国家缔结或者参加的条约和协定不得同宪法相抵触"
+
+@[norm_projection] def art30p2Projection : CnLaw.LegalModel.EnumerationProjection art30p2Scope :=
+  art30p2Mapping.statement .prohibition "国家"
+    (decode := art30p2Mapping.decodeWrapped "国家")
+
+/-- 第31条第1款采取适当措施实施和适用条约协定之义务。 -/
+@[legal_model, legal_non_action] inductive Art31p1Duty where
+  | takeAppropriateMeasures
+  deriving DecidableEq, Repr
+
+@[legal_model] def art31p1Scope : CnLaw.LegalModel (List Art31p1Duty) :=
+  art31p1.literalModel
+    "国家负有采取适当措施实施和适用条约和协定的义务。"
+    "仅刻画第31条第1款的一般实施适用职责，不预断具体国内转化或直接适用方式。"
+    [.takeAppropriateMeasures]
+
+@[legal_model] def art31p1Mapping : CnLaw.LegalModel.EnumerationMapping art31p1Scope :=
+  art31p1Scope.mapSingle "国家采取适当措施实施和适用条约和协定"
+
+@[norm_projection] def art31p1Projection : CnLaw.LegalModel.EnumerationProjection art31p1Scope :=
+  art31p1Mapping.statement .duty "国家"
+    (decode := art31p1Mapping.decodeWrapped "国家")
+
+/-- 第31条第2款全句禁令与三项保护利益联合映射。 -/
+@[legal_model] def art31p2ProhibitionScope : CnLaw.LegalModel (List TreatyProtectedInterest) :=
+  ⟨treatyProtectedInterests.reading, [.stateSovereignty, .nationalSecurity, .publicInterest]⟩
+
+@[legal_model] def art31p2ProhibitionMapping : CnLaw.LegalModel.EnumerationMapping art31p2ProhibitionScope :=
+  art31p2ProhibitionScope.mapAtoms
+    [("条约和协定的实施和适用不得损害国家主权", .stateSovereignty),
+     ("安全", .nationalSecurity),
+     ("和社会公共利益", .publicInterest)]
+
+@[norm_projection] def art31p2ProhibitionProjection :
+    CnLaw.LegalModel.EnumerationProjection art31p2ProhibitionScope :=
+  art31p2ProhibitionMapping.statement .prohibition "国家"
+    (decode := fun text => do
+      let [head, tail] := text.splitOn "、" | none
+      let [sec, pub] := tail.splitOn "和" | none
+      let a ← art31p2ProhibitionMapping.decode head
+      let b ← art31p2ProhibitionMapping.decode sec
+      let c ← art31p2ProhibitionMapping.decode ("和" ++ pub)
+      return a ++ b ++ c)
+
+/-- 第33条第1款全句与反制、限制两类措施联合映射。 -/
+@[legal_model] def art33p1ClauseScope : CnLaw.LegalModel (List CountermeasureKind) :=
+  ⟨countermeasureKinds.reading, [.countermeasure, .restrictiveMeasure]⟩
+
+@[legal_model] def art33p1ClauseMapping : CnLaw.LegalModel.EnumerationMapping art33p1ClauseScope :=
+  art33p1ClauseScope.mapAtoms
+    [("对于违反国际法和国际关系基本准则，危害中华人民共和国主权、安全、发展利益的行为，中华人民共和国有权采取相应反制",
+      .countermeasure),
+     ("和限制措施", .restrictiveMeasure)]
+
+@[norm_projection] def art33p1ClauseProjection :
+    CnLaw.LegalModel.EnumerationProjection art33p1ClauseScope :=
+  art33p1ClauseMapping.statement .right "中华人民共和国"
+    (decode := art33p1ClauseMapping.decodeWrappedParts "和"
+      [("对于违反国际法和国际关系基本准则，危害中华人民共和国主权、安全、发展利益的行为，中华人民共和国", ""),
+       ("和", "")])
+    (prerequisites := ["对于违反国际法和国际关系基本准则，危害中华人民共和国主权、安全、发展利益的行为"])
+
+/-- 第33条第2款国务院及其部门的四项职责环节。 -/
+@[legal_model, legal_non_action] inductive Art33p2Duty where
+  | enactRegulationsAndRules
+  | establishMechanisms
+  | strengthenCoordination
+  | determineAndImplement
+  deriving DecidableEq, Repr
+
+@[legal_model] def art33p2DutyScope : CnLaw.LegalModel (List Art33p2Duty) :=
+  art33p2.literalModel
+    "国务院及其部门制定必要行政法规和部门规章、建立工作制度机制、加强协同配合并确定实施反制和限制措施。"
+    "仅刻画第33条第2款列明的四项法定职责环节。"
+    [.enactRegulationsAndRules, .establishMechanisms, .strengthenCoordination, .determineAndImplement]
+
+@[legal_model] def art33p2DutyMapping : CnLaw.LegalModel.EnumerationMapping art33p2DutyScope :=
+  art33p2DutyScope.mapAtoms
+    [("国务院及其部门制定必要的行政法规、部门规章", .enactRegulationsAndRules),
+     ("建立相应工作制度和机制", .establishMechanisms),
+     ("加强部门协同配合", .strengthenCoordination),
+     ("确定和实施有关反制和限制措施", .determineAndImplement)]
+
+@[norm_projection] def art33p2DutyProjection :
+    CnLaw.LegalModel.EnumerationProjection art33p2DutyScope :=
+  art33p2DutyMapping.statement .authority "国务院及其部门"
+    (decode := art33p2DutyMapping.decodeHeadTail "，" "国务院及其部门")
+
+/-- 第33条第3款最终决定效力项。 -/
+@[legal_model, legal_non_action] inductive Art33p3Effect where
+  | finalDecision
+  deriving DecidableEq, Repr
+
+@[legal_model] def art33p3Scope : CnLaw.LegalModel (List Art33p3Effect) :=
+  ⟨finalCountermeasureDecisionBinding.reading, [.finalDecision]⟩
+
+@[legal_model] def art33p3Mapping : CnLaw.LegalModel.EnumerationMapping art33p3Scope :=
+  art33p3Scope.mapSingle "依据本条第一款、第二款作出的决定为最终决定"
+
+@[norm_projection] def art33p3Projection : CnLaw.LegalModel.EnumerationProjection art33p3Scope :=
+  art33p3Mapping.statement .effect "依据本条第一款、第二款作出的决定"
+    (decode := art33p3Mapping.decodeWrapped "依据本条第一款、第二款作出的决定")
+    (prerequisites := ["依据本条第一款、第二款作出决定"])
+
+/-- 第35条第1款执行安理会第七章制裁决议之义务。 -/
+@[legal_model, legal_non_action] inductive Art35p1Duty where
+  | executeUnscChapterVIISanctions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35p1Scope : CnLaw.LegalModel (List Art35p1Duty) :=
+  ⟨unscSanctionTriggerBinding.reading, [.executeUnscChapterVIISanctions]⟩
+
+@[legal_model] def art35p1Mapping : CnLaw.LegalModel.EnumerationMapping art35p1Scope :=
+  art35p1Scope.mapSingle "国家采取措施执行联合国安全理事会根据联合国宪章第七章作出的具有约束力的制裁决议和相关措施"
+
+@[norm_projection] def art35p1Projection : CnLaw.LegalModel.EnumerationProjection art35p1Scope :=
+  art35p1Mapping.statement .duty "国家"
+    (decode := art35p1Mapping.decodeWrapped "国家")
+
+/-- 第35条第2款前句：外交部发出通知并予公告。 -/
+@[legal_model] def art35p2NoticeScope : CnLaw.LegalModel (List UnscOrganRole) :=
+  (CnLaw.LawSource.SourceText.inEdition ⟨"cn_02_051", "2023-06-28"⟩ (.ordinary 35) "2"
+    "对前款所述制裁决议和措施的执行，由外交部发出通知并予公告。").literalModel
+    "对安理会第七章制裁决议和措施的执行，由外交部发出通知并予公告。"
+    "对应第35条第2款第1句外交部专属公告职能。"
+    [.issueNoticeAndAnnouncement]
+
+@[legal_model] def art35p2NoticeMapping : CnLaw.LegalModel.EnumerationMapping art35p2NoticeScope :=
+  art35p2NoticeScope.mapSingle "对前款所述制裁决议和措施的执行，由外交部发出通知并予公告"
+
+@[norm_projection] def art35p2NoticeProjection :
+    CnLaw.LegalModel.EnumerationProjection art35p2NoticeScope :=
+  art35p2NoticeMapping.statement .procedure "外交部"
+    (decode := art35p2NoticeMapping.decodeWrapped "对前款所述制裁决议和措施的执行，由外交部")
+    (prerequisites := ["对前款所述制裁决议和措施的执行"])
+
+/-- 第35条第2款后句：国家有关部门和省级人民政府采取措施予以执行。 -/
+@[legal_model] def art35p2ExecuteScope : CnLaw.LegalModel (List UnscOrganRole) :=
+  (CnLaw.LawSource.SourceText.inEdition ⟨"cn_02_051", "2023-06-28"⟩ (.ordinary 35) "2"
+    "国家有关部门和省、自治区、直辖市人民政府在各自职权范围内采取措施予以执行。").literalModel
+    "国家有关部门和省、自治区、直辖市人民政府在各自职权范围内采取措施予以执行。"
+    "对应第35条第2款第2句部门与省级政府职权执行职责。"
+    [.takeExecutionMeasures]
+
+@[legal_model] def art35p2ExecuteMapping : CnLaw.LegalModel.EnumerationMapping art35p2ExecuteScope :=
+  art35p2ExecuteScope.mapSingle "国家有关部门和省、自治区、直辖市人民政府在各自职权范围内采取措施予以执行"
+
+@[norm_projection] def art35p2ExecuteProjection :
+    CnLaw.LegalModel.EnumerationProjection art35p2ExecuteScope :=
+  art35p2ExecuteMapping.statement .duty "国家有关部门和省、自治区、直辖市人民政府"
+    (decode := art35p2ExecuteMapping.decodeWrapped "国家有关部门和省、自治区、直辖市人民政府")
+
+/-- 第35条第3款中国境内组织和个人的遵守义务与禁止违反义务。 -/
+@[legal_model, legal_non_action] inductive Art35p3Obligation where
+  | complyWithNoticeAndMeasures
+  | noViolationOfSanctions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35p3DutyScope : CnLaw.LegalModel (List Art35p3Obligation) :=
+  ⟨domesticComplianceByObjectBinding.reading, [.complyWithNoticeAndMeasures]⟩
+
+@[legal_model] def art35p3DutyMapping : CnLaw.LegalModel.EnumerationMapping art35p3DutyScope :=
+  art35p3DutyScope.mapSingle "在中国境内的组织和个人应当遵守外交部公告内容和各部门、各地区有关措施"
+
+@[norm_projection] def art35p3DutyProjection :
+    CnLaw.LegalModel.EnumerationProjection art35p3DutyScope :=
+  art35p3DutyMapping.statement .duty "在中国境内的组织和个人"
+    (decode := art35p3DutyMapping.decodeWrapped "在中国境内的组织和个人")
+
+@[legal_model] def art35p3ProhibitionScope : CnLaw.LegalModel (List Art35p3Obligation) :=
+  (CnLaw.LawSource.SourceText.inEdition ⟨"cn_02_051", "2023-06-28"⟩ (.ordinary 35) "3"
+    "不得从事违反上述制裁决议和措施的行为。").literalModel
+    "在中国境内的组织和个人不得从事违反上述安理会制裁决议和措施的行为。"
+    "对应第35条第3款后半句禁止性规定。"
+    [.noViolationOfSanctions]
+
+@[legal_model] def art35p3ProhibitionMapping :
+    CnLaw.LegalModel.EnumerationMapping art35p3ProhibitionScope :=
+  art35p3ProhibitionScope.mapSingle "不得从事违反上述制裁决议和措施的行为"
+
+@[norm_projection] def art35p3ProhibitionProjection :
+    CnLaw.LegalModel.EnumerationProjection art35p3ProhibitionScope :=
+  art35p3ProhibitionMapping.statement .prohibition "在中国境内的组织和个人"
 
 end CnLaw.Semantics.Constitutional.ForeignRelations

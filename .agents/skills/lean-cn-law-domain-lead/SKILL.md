@@ -1,6 +1,6 @@
 ---
 name: lean-cn-law-domain-lead
-description: "部门法与单部法律负责人统筹工作流（看板任务拆解、Project #1 派单跟进、月度交接、生成零代码资深法学顾问评审简报；区别于 Maintainer 代码审查）。Department and single-statute lead coordination workflow for lean-cn-law."
+description: "部门法与单部法律负责人日常统筹（处理本部门 Issue 与复核线索、Project #1 建卡对账与派单跟进、按章合批拆解、月度交接、生成零代码资深法学顾问评审简报；权限范围内可逆动作直接执行）。Department and single-statute lead coordination workflow for lean-cn-law."
 ---
 
 # `lean-cn-law-domain-lead` — 部门 / 单法负责人统筹轨道 / Department & Statute Lead Track
@@ -23,7 +23,9 @@ description: "部门法与单部法律负责人统筹工作流（看板任务拆
 
 先用 `python scripts/contribution_brief.py --live` 找关联线索。单次帮忙跟进讨论的人可以直接交付一份核查结果，无须承担长期职责。按[入口](../lean-cn-law-start/SKILL.md)确认其意愿，再按兴趣和可用时间安排协作。对外发布、改看板和指派按已有授权与本人意愿执行。
 
-先逐张数出眼前可见的卡片及各状态数量，再与历史描述核对。过去的数量不能当作当前积压。即使只看到部分卡片，也直接把这几张的核对结果写成原帖回复。逐卡列出 **卡片链接、关联 PR 与版本、已核事实、未决问题、建议状态**。区分曾经发生的问题和现在仍存在的差异。标题里的 PR 编号只是线索，查正文、仓库、合入记录和实际主干差异。草稿卡与原生 PR 卡分别核对。保留待法学复核卡，遇到多 PR、状态矛盾或缺失证据就列明原因。缺写权限时把结果整理成原帖回复草稿。
+先逐张数出眼前可见的卡片及各状态数量，再与历史描述核对。过去的数量不能当作当前积压。即使只看到部分卡片，也直接把这几张的核对结果写成原帖回复。逐卡列出 **卡片链接、关联 PR 与版本、已核事实、未决问题、建议状态**。区分曾经发生的问题和现在仍存在的差异。标题里的 PR 编号只是线索，查正文、仓库、合入记录和实际主干差异。草稿卡与原生 PR 卡分别核对。保留待法学复核卡，遇到多 PR、状态矛盾或缺失证据就列明原因。
+
+- **日常维护**：在本次授权内直接核对看板、补全字段、按章合批建卡，更新已合入且无待决事项的卡片并留痕。缺少写权限时准备回复草稿。涉及流程变更时遵循[维护者手册](../../../docs/maintainer-playbook.md)，不得提前采用待决的默示同意方案。
 
 1. **拉取本部门现存线索与进度**：
    - 每周用 `python scripts/semantic_coverage.py --uncovered --department <Dept>`（按部门过滤，如 `Economic`、`CivilCommercial`）核查本部门尚未登记专题的法律，结合开放 PR、已有模块及看板卡片区分“已有模型待补登记”与“尚未建模”；严格遵守 [`docs/decisions.md`](../../../docs/decisions.md) 确立的**实质建模准入红线**，不派发仅照搬单句固定罚款的浅层占位任务凑部数。每轮优先安排能填补真实缺口或修正既有规则的批次，为已就绪批次协调独立审查；有积压时先协助疏通再增加并行任务。
@@ -33,8 +35,8 @@ description: "部门法与单部法律负责人统筹工作流（看板任务拆
    - 将零散条文聚合为有清晰法理边界的**整章、整法、司法解释联动或同类缺陷合批卡片**（单张卡片覆盖 1 个连贯专题或 3–6 条关联高优线索），避免诱发单条微 PR；
    - 在 Project #1 为每张卡片补全 `Department`、`Track`、`Skill Track`（`Legal Review` / `Lean Engineering` / `Cross-Disciplinary` / `Domain Lead`）与清晰的验收边界，并主动配置 `Assignees`（命令行参考 [`docs/developer-guide.md`](../../../docs/developer-guide.md)「GitHub Projects CLI」）。
 3. **周期跟进与防卡顿**：
-   - 每周巡检本部门 `In Progress / 进行中` 卡片：对超过 7–14 天无提交或无评论的卡片，先礼貌询问进展，经贡献者确认无暇继续并获授权后释放 `Assignees` 回退为 `Todo / 待认领`，绝不强行接管仍在推进的 `Draft` PR；待法学复核的卡片切换为 `Legal Review / 待法学复核`，合入完成且验收与待决事项均已处理后再更新为 `Done / 已完成`（注意 `triage-and-label.yml` 的 `archive-done` 任务每 30 分钟会自动归档 `Done` 卡片，勿在仍有未决复核项时提前置为 `Done`）；
-   - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性、跨部门路线方向或需维护者团队共同裁断的重大事项贴上 `needs-owner-decision`（兼容既有标签名，由全体 Maintainer 与负责人共同决策，而非单点丢给某一位 Owner）；
+   - 定期巡检本部门 `In Progress / 进行中` 卡片与关联开放 PR：对超过 6 小时无作者跟进的阻塞 Ready PR 或未明确声明保留的静默 `Draft` PR，直接协调或交由维护者按[维护者 6 小时接力代修规范](../lean-cn-law-pr-repair/maintainer-finish.md)接力补齐、转 Ready 并送独立复审合入（明确标注保留或仍在活跃推进的 `Draft` 绝不强行接管）；对无关联 PR 且超过 7–14 天无进展的看板认领卡，先礼貌询问并在确认无暇继续后释放 `Assignees` 回退为 `Todo / 待认领`。待法学复核的卡片切换为 `Legal Review / 待法学复核`，合入完成且验收与待决事项均已处理后再更新为 `Done / 已完成`（注意 `triage-and-label.yml` 的 `archive-done` 任务每 30 分钟会自动归档 `Done` 卡片，勿在仍有未决复核项时提前置为 `Done`）；
+   - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性、跨部门路线方向或需维护者团队共同裁断的重大事项贴上 `needs-decision`（由全体 Maintainer 与负责人共同决策，而非单点丢给某一位 Owner）；
    - **新人欢迎与分阶段正反馈（按需加载）**：当社区成员在本部门完成认领、复核或 PR 时，按需读取 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 对应阶段在对话中给予回执与共治引导（绝不写入源码、PR 审查结论或第三节《致资深法学顾问书面评审简报》）。
 4. **月度轮换与无损交接**：
    - 负责人如需轮换或休假，由 AI 一键生成 1 页《部门月度交接备忘》（含：已完成专题与合并 PR、在审 PR 与阻塞点、待复核 Top 10 高优线索、下一月优先拆解清单），发至本部门 Discussion 或部门复核置顶回复完成平滑交接。
@@ -77,6 +79,7 @@ description: "部门法与单部法律负责人统筹工作流（看板任务拆
    - [ ] 备选修改方向（“[1 句拟议修法/解释案文]”）在体系上是否存在副作用？
 ```
 
-### 4. 顾问反馈回流闭环
-- 收到资深顾问的书面批注或口头反馈后，AI 负责将其整理为规范的中文复核记录，取得公开许可并确认署名方式后回写至对应部门复核 Issue（`#442`–`#449`）；
+### 4. 顾问反馈回流与跨介质“最后一公里”闭环
+- **零 Git 门槛包办到底**：许多提供核心裁断的法学学者、法官与实务律师不使用 GitHub 或不操作代码分支（常通过书面简报批注、在线文档、邮件、网页抽题或口述反馈）。收到意见后，负责人与维护者 Agent 主动包办完整工程闭环——整理为规范的中文复核记录，取得公开许可并确认署名方式后回写至对应部门复核 Issue（`#442`–`#449`）；未获许可的原件和个人信息不公开。
+- 按[复核台账说明](../../../docs/review/README.md)记录获准公开的意见。用 `scripts/review_impact.py` 比较修订前后的快照，核对受影响的模型和原反例，派发或完成修订 PR，再通过约定渠道用平实中文向顾问反馈采纳范围、公开链接和仍待裁断的事项，绝不把分支冲突或脚本操作推给法律人。
 - 若顾问意见推翻或修正了既有公开定性，立即交由维护者按 [`docs/maintainer-playbook.md`](../../../docs/maintainer-playbook.md) 登记入 [`docs/decisions.md`](../../../docs/decisions.md) 并派发模型纠偏任务。

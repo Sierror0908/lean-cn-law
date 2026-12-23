@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_04_049",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article95_established"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article95_gates"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article95_characterization"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article98_established"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article98_gates"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "98",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article98_characterization"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article99_established"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article99_gates"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "99",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article99_characterization"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article100_established"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article100_gates"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article100_characterization"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article101_established"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article101_gates"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "101",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article101_characterization"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article102_established"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article102_gates"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers",
+    "theorem": "CnLaw.Semantics.Administrative.EmergencyResponse.PenaltyTriggers.article102_characterization"
+  }
+]

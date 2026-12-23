@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 
 /-!
@@ -407,5 +408,474 @@ example :
 
 example : department.reading.supporting.map (fun s => s.source.provision) =
     [⟨.pending "nbs-order-22" "部门统计调查项目管理办法", "2017-07-14", 14, "1"⟩] := rfl
+
+/-! ## 逐条机器核验投影（第14、15、17、28、40、42条） -/
+
+@[legal_model, legal_non_action] inductive SurveyNormClause where
+  | art14p1NationalFormulate
+  | art14p1NationalFiling
+  | art14p1NationalMajorApproval
+  | art14p2DeptFormulate
+  | art14p2DeptFiling
+  | art14p2DeptApproval
+  | art14p3LocalFormulate
+  | art14p3Connector
+  | art14p3ProvincialApproval
+  | art14p3SubProvincialApproval
+  | art14p3LocalDeptApproval
+  | art15p1ReviewCriteria
+  | art15p1ApproveAndPublish
+  | art15p1DisapproveWithReasons
+  | art17p1FormMarksDuty
+  | art17p2RefuseFillRight
+  | art17p2OrderStopSurvey
+  | art28p1NoIdentifyDisclosureOrMisuse
+  | art40p1LeaderPenaltyIntro
+  | art40p1Item1ModifyOrFabricate
+  | art40p1Item2DirectFalsification
+  | art40p1Item3InduceFalseReport
+  | art40p1Item4FailureToDetect
+  | art40p1Item5OtherFraud
+  | art40p2RetaliationPenalty
+  | art42p1AgencyPenaltyIntro
+  | art42p1Item1IllegalPublish
+  | art42p1Item2LeakSecretsOrPrivacy
+  | art42p1Item3LeakIdentifiableData
+  | art42p1Item4DestroyData
+  | art42p2StaffPenalty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art14p1FormulateModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "1"
+    "国家统计调查项目由国家统计局制定，或者由国家统计局和国务院有关部门共同制定，报国务院备案；").literalModel
+    "国家统计调查项目由国家统计局制定或与国务院有关部门共同制定并报国务院备案。"
+    "仅核对第14条第1款制定权限记录。"
+    [.art14p1NationalFormulate]
+
+@[legal_model] def art14p1FormulateMapping : LegalModel.EnumerationMapping art14p1FormulateModel :=
+  art14p1FormulateModel.mapSingleExplicit "国家统计调查项目由国家统计局制定，或者由国家统计局和国务院有关部门共同制定，报国务院备案" [.art14p1NationalFormulate]
+
+@[norm_projection] def art14p1FormulateProjection : LegalModel.EnumerationProjection art14p1FormulateModel :=
+  art14p1FormulateMapping.statement .authority "国家统计局"
+    (decode := art14p1FormulateMapping.decodeExact
+      "制定国家统计调查项目，或者由国家统计局和国务院有关部门共同制定"
+      "国家统计调查项目由国家统计局制定，或者由国家统计局和国务院有关部门共同制定，报国务院备案")
+
+@[legal_model] def art14p1FilingModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "1" "报国务院备案；").literalModel
+    "一般国家统计调查项目报国务院备案。"
+    "仅核对第14条第1款备案程序记录。"
+    [.art14p1NationalFiling]
+
+@[legal_model] def art14p1FilingMapping : LegalModel.EnumerationMapping art14p1FilingModel :=
+  art14p1FilingModel.mapSingleExplicit "报国务院备案" [.art14p1NationalFiling]
+
+@[norm_projection] def art14p1FilingProjection : LegalModel.EnumerationProjection art14p1FilingModel :=
+  art14p1FilingMapping.statement .procedure "国家统计局"
+    (decode := art14p1FilingMapping.decodeExact "报国务院备案" "报国务院备案")
+    (prerequisites := ["制定国家统计调查项目"])
+
+@[legal_model] def art14p1MajorModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "1" "重大的国家统计调查项目报国务院审批。").literalModel
+    "重大的国家统计调查项目报国务院审批。"
+    "仅核对第14条第1款重大项目审批程序记录。"
+    [.art14p1NationalMajorApproval]
+
+@[legal_model] def art14p1MajorMapping : LegalModel.EnumerationMapping art14p1MajorModel :=
+  art14p1MajorModel.mapSingleExplicit "重大的国家统计调查项目报国务院审批" [.art14p1NationalMajorApproval]
+
+@[norm_projection] def art14p1MajorProjection : LegalModel.EnumerationProjection art14p1MajorModel :=
+  art14p1MajorMapping.statement .procedure "国家统计局"
+    (decode := art14p1MajorMapping.decodeExact "报国务院审批" "重大的国家统计调查项目报国务院审批")
+    (prerequisites := ["重大的国家统计调查项目"])
+
+@[legal_model] def art14p2FormulateModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "2" "部门统计调查项目由国务院有关部门制定。").literalModel
+    "部门统计调查项目由国务院有关部门制定。"
+    "仅核对第14条第2款制定权限记录。"
+    [.art14p2DeptFormulate]
+
+@[legal_model] def art14p2FormulateMapping : LegalModel.EnumerationMapping art14p2FormulateModel :=
+  art14p2FormulateModel.mapSingleExplicit "部门统计调查项目由国务院有关部门制定" [.art14p2DeptFormulate]
+
+@[norm_projection] def art14p2FormulateProjection : LegalModel.EnumerationProjection art14p2FormulateModel :=
+  art14p2FormulateMapping.statement .authority "国务院有关部门"
+    (decode := art14p2FormulateMapping.decodeExact "制定部门统计调查项目" "部门统计调查项目由国务院有关部门制定")
+
+@[legal_model] def art14p2FilingModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "2"
+    "统计调查对象属于本部门管辖系统的，报国家统计局备案；").literalModel
+    "统计调查对象属于本部门管辖系统的部门项目报国家统计局备案。"
+    "仅核对第14条第2款备案程序记录。"
+    [.art14p2DeptFiling]
+
+@[legal_model] def art14p2FilingMapping : LegalModel.EnumerationMapping art14p2FilingModel :=
+  art14p2FilingModel.mapSingleExplicit "统计调查对象属于本部门管辖系统的，报国家统计局备案" [.art14p2DeptFiling]
+
+@[norm_projection] def art14p2FilingProjection : LegalModel.EnumerationProjection art14p2FilingModel :=
+  art14p2FilingMapping.statement .procedure "国务院有关部门"
+    (decode := art14p2FilingMapping.decodeExact "报国家统计局备案" "统计调查对象属于本部门管辖系统的，报国家统计局备案")
+    (prerequisites := ["统计调查对象属于本部门管辖系统"])
+
+@[legal_model] def art14p2ApprovalModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "2"
+    "统计调查对象超出本部门管辖系统的，报国家统计局审批。").literalModel
+    "统计调查对象超出本部门管辖系统的部门项目报国家统计局审批。"
+    "仅核对第14条第2款审批程序记录。"
+    [.art14p2DeptApproval]
+
+@[legal_model] def art14p2ApprovalMapping : LegalModel.EnumerationMapping art14p2ApprovalModel :=
+  art14p2ApprovalModel.mapSingleExplicit "统计调查对象超出本部门管辖系统的，报国家统计局审批" [.art14p2DeptApproval]
+
+@[norm_projection] def art14p2ApprovalProjection : LegalModel.EnumerationProjection art14p2ApprovalModel :=
+  art14p2ApprovalMapping.statement .procedure "国务院有关部门"
+    (decode := art14p2ApprovalMapping.decodeExact "报国家统计局审批" "统计调查对象超出本部门管辖系统的，报国家统计局审批")
+    (prerequisites := ["统计调查对象超出本部门管辖系统"])
+
+@[legal_model] def art14p3FormulateModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "3"
+    "地方统计调查项目由县级以上地方人民政府统计机构和有关部门分别制定或者共同制定。").literalModel
+    "地方统计调查项目由县级以上地方人民政府统计机构和有关部门分别或共同制定。"
+    "仅核对第14条第3款第一句制定权限记录。"
+    [.art14p3LocalFormulate]
+
+@[legal_model] def art14p3FormulateMapping : LegalModel.EnumerationMapping art14p3FormulateModel :=
+  art14p3FormulateModel.mapSingleExplicit "地方统计调查项目由县级以上地方人民政府统计机构和有关部门分别制定或者共同制定" [.art14p3LocalFormulate]
+
+@[norm_projection] def art14p3FormulateProjection : LegalModel.EnumerationProjection art14p3FormulateModel :=
+  art14p3FormulateMapping.statement .authority "县级以上地方人民政府统计机构和有关部门"
+    (decode := art14p3FormulateMapping.decodeExact
+      "分别制定或者共同制定地方统计调查项目"
+      "地方统计调查项目由县级以上地方人民政府统计机构和有关部门分别制定或者共同制定")
+
+@[legal_model] def art14p3ConnectorModel : LegalModel (List SurveyNormClause) :=
+  localPairs.reading.source.literalModel
+    "第14条第3款第二句以“其中”承接前句地方统计调查项目并分列三类报批路径。"
+    "覆盖第14条第3款段内承接词原文。"
+    [.art14p3Connector]
+
+@[legal_model] def art14p3ConnectorMapping : LegalModel.EnumerationMapping art14p3ConnectorModel :=
+  art14p3ConnectorModel.mapSingleExplicit "其中" [.art14p3Connector]
+
+@[legal_model] def art14p3ProvModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "3"
+    "由省级人民政府统计机构单独制定或者和有关部门共同制定的，报国家统计局审批；").literalModel
+    "省级政府统计机构单独或与有关部门共同制定的地方项目报国家统计局审批。"
+    "仅核对第14条第3款省级路径记录。"
+    [.art14p3ProvincialApproval]
+
+@[legal_model] def art14p3ProvMapping : LegalModel.EnumerationMapping art14p3ProvModel :=
+  art14p3ProvModel.mapSingleExplicit "由省级人民政府统计机构单独制定或者和有关部门共同制定的，报国家统计局审批" [.art14p3ProvincialApproval]
+
+@[norm_projection] def art14p3ProvProjection : LegalModel.EnumerationProjection art14p3ProvModel :=
+  art14p3ProvMapping.statement .procedure "省级人民政府统计机构"
+    (decode := art14p3ProvMapping.decodeExact
+      "报国家统计局审批"
+      "由省级人民政府统计机构单独制定或者和有关部门共同制定的，报国家统计局审批")
+    (prerequisites := ["由省级人民政府统计机构单独制定或者和有关部门共同制定"])
+
+@[legal_model] def art14p3SubProvModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "3"
+    "由省级以下人民政府统计机构单独制定或者和有关部门共同制定的，报省级人民政府统计机构审批；").literalModel
+    "省级以下政府统计机构单独或与有关部门共同制定的地方项目报省级统计机构审批。"
+    "仅核对第14条第3款省级以下路径记录。"
+    [.art14p3SubProvincialApproval]
+
+@[legal_model] def art14p3SubProvMapping : LegalModel.EnumerationMapping art14p3SubProvModel :=
+  art14p3SubProvModel.mapSingleExplicit "由省级以下人民政府统计机构单独制定或者和有关部门共同制定的，报省级人民政府统计机构审批" [.art14p3SubProvincialApproval]
+
+@[norm_projection] def art14p3SubProvProjection : LegalModel.EnumerationProjection art14p3SubProvModel :=
+  art14p3SubProvMapping.statement .procedure "省级以下人民政府统计机构"
+    (decode := art14p3SubProvMapping.decodeExact
+      "报省级人民政府统计机构审批"
+      "由省级以下人民政府统计机构单独制定或者和有关部门共同制定的，报省级人民政府统计机构审批")
+    (prerequisites := ["由省级以下人民政府统计机构单独制定或者和有关部门共同制定"])
+
+@[legal_model] def art14p3DeptModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 14 "3"
+    "由县级以上地方人民政府有关部门制定的，报本级人民政府统计机构审批。").literalModel
+    "县级以上地方政府有关部门制定的地方项目报本级统计机构审批。"
+    "仅核对第14条第3款部门路径记录。"
+    [.art14p3LocalDeptApproval]
+
+@[legal_model] def art14p3DeptMapping : LegalModel.EnumerationMapping art14p3DeptModel :=
+  art14p3DeptModel.mapSingleExplicit "由县级以上地方人民政府有关部门制定的，报本级人民政府统计机构审批" [.art14p3LocalDeptApproval]
+
+@[norm_projection] def art14p3DeptProjection : LegalModel.EnumerationProjection art14p3DeptModel :=
+  art14p3DeptMapping.statement .procedure "县级以上地方人民政府有关部门"
+    (decode := art14p3DeptMapping.decodeExact
+      "报本级人民政府统计机构审批"
+      "由县级以上地方人民政府有关部门制定的，报本级人民政府统计机构审批")
+    (prerequisites := ["由县级以上地方人民政府有关部门制定"])
+
+@[legal_model] def art15p1ReviewModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 15 "1"
+    "统计调查项目的审批机关应当对调查项目的必要性、可行性、科学性进行审查，").literalModel
+    "统计调查项目审批机关应当对项目的必要性、可行性、科学性进行审查。"
+    "仅核对第15条第1款第一分句。"
+    [.art15p1ReviewCriteria]
+
+@[legal_model] def art15p1ReviewMapping : LegalModel.EnumerationMapping art15p1ReviewModel :=
+  art15p1ReviewModel.mapSingleExplicit "统计调查项目的审批机关应当对调查项目的必要性、可行性、科学性进行审查" [.art15p1ReviewCriteria]
+
+@[norm_projection] def art15p1ReviewProjection : LegalModel.EnumerationProjection art15p1ReviewModel :=
+  art15p1ReviewMapping.statement .duty "统计调查项目的审批机关"
+    (decode := art15p1ReviewMapping.decodeExact
+      "对调查项目的必要性、可行性、科学性进行审查"
+      "统计调查项目的审批机关应当对调查项目的必要性、可行性、科学性进行审查")
+
+@[legal_model] def art15p1ApproveModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 15 "1"
+    "对符合法定条件的，作出予以批准的书面决定，并公布；").literalModel
+    "对符合法定条件的调查项目，审批机关作出予以批准的书面决定并公布。"
+    "仅核对第15条第1款第二分句。"
+    [.art15p1ApproveAndPublish]
+
+@[legal_model] def art15p1ApproveMapping : LegalModel.EnumerationMapping art15p1ApproveModel :=
+  art15p1ApproveModel.mapSingleExplicit "对符合法定条件的，作出予以批准的书面决定，并公布" [.art15p1ApproveAndPublish]
+
+@[norm_projection] def art15p1ApproveProjection : LegalModel.EnumerationProjection art15p1ApproveModel :=
+  art15p1ApproveMapping.statement .procedure "统计调查项目的审批机关"
+    (decode := art15p1ApproveMapping.decodeExact
+      "对符合法定条件的，作出予以批准的书面决定，并公布"
+      "对符合法定条件的，作出予以批准的书面决定，并公布")
+    (prerequisites := ["符合法定条件"])
+
+@[legal_model] def art15p1DisapproveModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 15 "1"
+    "对不符合法定条件的，作出不予批准的书面决定，并说明理由。").literalModel
+    "对不符合法定条件的调查项目，审批机关作出不予批准的书面决定并说明理由。"
+    "仅核对第15条第1款第三分句。"
+    [.art15p1DisapproveWithReasons]
+
+@[legal_model] def art15p1DisapproveMapping : LegalModel.EnumerationMapping art15p1DisapproveModel :=
+  art15p1DisapproveModel.mapSingleExplicit "对不符合法定条件的，作出不予批准的书面决定，并说明理由" [.art15p1DisapproveWithReasons]
+
+@[norm_projection] def art15p1DisapproveProjection : LegalModel.EnumerationProjection art15p1DisapproveModel :=
+  art15p1DisapproveMapping.statement .procedure "统计调查项目的审批机关"
+    (decode := art15p1DisapproveMapping.decodeExact
+      "对不符合法定条件的，作出不予批准的书面决定，并说明理由"
+      "对不符合法定条件的，作出不予批准的书面决定，并说明理由")
+    (prerequisites := ["不符合法定条件"])
+
+@[legal_model] def art17p1Model : LegalModel (List SurveyNormClause) :=
+  marks.reading.source.literalModel
+    "统计调查表应当标明表号、制定机关、批准或者备案文号、有效期限等标志。"
+    "仅核对第17条第1款。"
+    [.art17p1FormMarksDuty]
+
+@[legal_model] def art17p1Mapping : LegalModel.EnumerationMapping art17p1Model :=
+  art17p1Model.mapSingleExplicit "统计调查表应当标明表号、制定机关、批准或者备案文号、有效期限等标志" [.art17p1FormMarksDuty]
+
+@[norm_projection] def art17p1Projection : LegalModel.EnumerationProjection art17p1Model :=
+  art17p1Mapping.statement .duty "统计调查表"
+    (decode := art17p1Mapping.decodeExact
+      "应当标明表号、制定机关、批准或者备案文号、有效期限等标志"
+      "统计调查表应当标明表号、制定机关、批准或者备案文号、有效期限等标志")
+
+@[legal_model] def art17p2RightModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 17 "2"
+    "对未标明前款规定的标志或者超过有效期限的统计调查表，统计调查对象有权拒绝填报；").literalModel
+    "对未标明法定标志或超过有效期限的统计调查表，调查对象有权拒绝填报。"
+    "仅核对第17条第2款前分句。"
+    [.art17p2RefuseFillRight]
+
+@[legal_model] def art17p2RightMapping : LegalModel.EnumerationMapping art17p2RightModel :=
+  art17p2RightModel.mapSingleExplicit "对未标明前款规定的标志或者超过有效期限的统计调查表，统计调查对象有权拒绝填报" [.art17p2RefuseFillRight]
+
+@[norm_projection] def art17p2RightProjection : LegalModel.EnumerationProjection art17p2RightModel :=
+  art17p2RightMapping.statement .right "统计调查对象"
+    (decode := art17p2RightMapping.decodeExact
+      "有权拒绝填报"
+      "对未标明前款规定的标志或者超过有效期限的统计调查表，统计调查对象有权拒绝填报")
+    (prerequisites := ["统计调查表未标明前款规定的标志或者超过有效期限"])
+
+@[legal_model] def art17p2StopModel : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 17 "2"
+    "县级以上人民政府统计机构应当依法责令停止有关统计调查活动。").literalModel
+    "县级以上人民政府统计机构对涉案违规统计调查表应当依法责令停止有关统计调查活动。"
+    "仅核对第17条第2款后分句。"
+    [.art17p2OrderStopSurvey]
+
+@[legal_model] def art17p2StopMapping : LegalModel.EnumerationMapping art17p2StopModel :=
+  art17p2StopModel.mapSingleExplicit "县级以上人民政府统计机构应当依法责令停止有关统计调查活动" [.art17p2OrderStopSurvey]
+
+@[norm_projection] def art17p2StopProjection : LegalModel.EnumerationProjection art17p2StopModel :=
+  art17p2StopMapping.statement .duty "县级以上人民政府统计机构"
+    (decode := art17p2StopMapping.decodeExact
+      "应当依法责令停止有关统计调查活动"
+      "县级以上人民政府统计机构应当依法责令停止有关统计调查活动")
+    (prerequisites := ["统计调查表未标明前款规定的标志或者超过有效期限"])
+
+@[legal_model] def art28p1Model : LegalModel (List SurveyNormClause) :=
+  prohibitions.reading.source.literalModel
+    "统计调查中获得的能够识别或推断单个调查对象身份的资料不得对外提供、泄露或用于统计以外目的。"
+    "仅核对第28条第1款。"
+    [.art28p1NoIdentifyDisclosureOrMisuse]
+
+@[legal_model] def art28p1Mapping : LegalModel.EnumerationMapping art28p1Model :=
+  art28p1Model.mapSingleExplicit "统计调查中获得的能够识别或者推断单个统计调查对象身份的资料，任何单位和个人不得对外提供、泄露，不得用于统计以外的目的"
+  [.art28p1NoIdentifyDisclosureOrMisuse]
+
+@[norm_projection] def art28p1Projection : LegalModel.EnumerationProjection art28p1Model :=
+  art28p1Mapping.statement .prohibition "任何单位和个人"
+    (decode := art28p1Mapping.decodeExact
+      "对外提供、泄露统计调查中获得的能够识别或者推断单个统计调查对象身份的资料，或用于统计以外的目的"
+      "统计调查中获得的能够识别或者推断单个统计调查对象身份的资料，任何单位和个人不得对外提供、泄露，不得用于统计以外的目的")
+
+@[legal_model] def art40p1IntroModel : LegalModel (List SurveyNormClause) :=
+  disciplineAndNotice.reading.source.literalModel
+    "列明负责人有第40条第1款违法行为之一的，由任免机关、单位或者监察机关依法给予处分并由县级以上政府统计机构通报。"
+    "仅核对第40条第1款主干句。"
+    [.art40p1LeaderPenaltyIntro]
+
+@[legal_model] def art40p1IntroMapping : LegalModel.EnumerationMapping art40p1IntroModel :=
+  art40p1IntroModel.mapSingleExplicit "地方各级人民政府、县级以上人民政府统计机构或者有关部门、单位的负责人有下列行为之一的，由任免机关、单位或者监察机关依法给予处分，并由县级以上人民政府统计机构予以通报"
+  [.art40p1LeaderPenaltyIntro]
+
+@[norm_projection] def art40p1IntroProjection : LegalModel.EnumerationProjection art40p1IntroModel :=
+  art40p1IntroMapping.statement .penalty "地方各级人民政府、县级以上人民政府统计机构或者有关部门、单位的负责人"
+    (decode := art40p1IntroMapping.decodeExact
+      "由任免机关、单位或者监察机关依法给予处分，并由县级以上人民政府统计机构予以通报"
+      "地方各级人民政府、县级以上人民政府统计机构或者有关部门、单位的负责人有下列行为之一的，由任免机关、单位或者监察机关依法给予处分，并由县级以上人民政府统计机构予以通报")
+    (prerequisites := ["有列举的统计违法行为之一"])
+
+@[legal_model] def art40p1Item1Model : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 40 "1.1"
+    "（一）自行修改统计资料、编造虚假统计数据的；").literalModel
+    "第40条第1款第1项列明自行修改统计资料、编造虚假统计数据的违法行为。"
+    "逐项覆盖第40条第1款第1项实质原文。"
+    [.art40p1Item1ModifyOrFabricate]
+
+@[legal_model] def art40p1Item1Mapping : LegalModel.EnumerationMapping art40p1Item1Model :=
+  art40p1Item1Model.mapSingleExplicit "自行修改统计资料、编造虚假统计数据的" [.art40p1Item1ModifyOrFabricate]
+
+@[legal_model] def art40p1Item2Model : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 40 "1.2"
+    "（二）要求统计机构、统计人员或者其他机构、人员伪造、篡改统计资料的；").literalModel
+    "第40条第1款第2项列明要求统计机构、统计人员或者其他机构、人员伪造、篡改统计资料的违法行为。"
+    "逐项覆盖第40条第1款第2项实质原文。"
+    [.art40p1Item2DirectFalsification]
+
+@[legal_model] def art40p1Item2Mapping : LegalModel.EnumerationMapping art40p1Item2Model :=
+  art40p1Item2Model.mapSingleExplicit "要求统计机构、统计人员或者其他机构、人员伪造、篡改统计资料的" [.art40p1Item2DirectFalsification]
+
+@[legal_model] def art40p1Item3Model : LegalModel (List SurveyNormClause) :=
+  interference.reading.source.literalModel
+    "第40条第1款第3项列明明示、暗示下级单位及其人员或者统计调查对象填报虚假统计数据的违法行为。"
+    "逐项覆盖第40条第1款第3项实质原文。"
+    [.art40p1Item3InduceFalseReport]
+
+@[legal_model] def art40p1Item3Mapping : LegalModel.EnumerationMapping art40p1Item3Model :=
+  art40p1Item3Model.mapSingleExplicit "明示、暗示下级单位及其人员或者统计调查对象填报虚假统计数据的" [.art40p1Item3InduceFalseReport]
+
+@[legal_model] def art40p1Item4Model : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 40 "1.4"
+    "（四）对本地方、本部门、本单位发生的统计数据严重失实情况和严重统计违法行为失察的；").literalModel
+    "第40条第1款第4项列明对本地方、本部门、本单位严重失实情况和严重统计违法行为失察的违法行为。"
+    "逐项覆盖第40条第1款第4项实质原文。"
+    [.art40p1Item4FailureToDetect]
+
+@[legal_model] def art40p1Item4Mapping : LegalModel.EnumerationMapping art40p1Item4Model :=
+  art40p1Item4Model.mapSingleExplicit "对本地方、本部门、本单位发生的统计数据严重失实情况和严重统计违法行为失察的" [.art40p1Item4FailureToDetect]
+
+@[legal_model] def art40p1Item5Model : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 40 "1.5"
+    "（五）有其他统计造假、弄虚作假行为的。").literalModel
+    "第40条第1款第5项列明有其他统计造假、弄虚作假行为的情形。"
+    "逐项覆盖第40条第1款第5项实质原文。"
+    [.art40p1Item5OtherFraud]
+
+@[legal_model] def art40p1Item5Mapping : LegalModel.EnumerationMapping art40p1Item5Model :=
+  art40p1Item5Model.mapSingleExplicit "有其他统计造假、弄虚作假行为的" [.art40p1Item5OtherFraud]
+
+@[legal_model] def art40p2Model : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 40 "2"
+    "对依法履行职责或者拒绝、抵制统计违法行为的单位和个人打击报复的，依照前款规定给予处分和予以通报。").literalModel
+    "对依法履职或拒绝抵制统计违法行为的单位和个人打击报复的，依照第40条第1款给予处分和通报。"
+    "仅核对第40条第2款。"
+    [.art40p2RetaliationPenalty]
+
+@[legal_model] def art40p2Mapping : LegalModel.EnumerationMapping art40p2Model :=
+  art40p2Model.mapSingleExplicit "对依法履行职责或者拒绝、抵制统计违法行为的单位和个人打击报复的，依照前款规定给予处分和予以通报" [.art40p2RetaliationPenalty]
+
+@[norm_projection] def art40p2Projection : LegalModel.EnumerationProjection art40p2Model :=
+  art40p2Mapping.statement .penalty "对依法履行职责或者拒绝、抵制统计违法行为的单位和个人打击报复的单位和个人"
+    (decode := art40p2Mapping.decodeExact
+      "依照前款规定给予处分和予以通报"
+      "对依法履行职责或者拒绝、抵制统计违法行为的单位和个人打击报复的，依照前款规定给予处分和予以通报")
+    (prerequisites := ["对依法履行职责或者拒绝、抵制统计违法行为的单位和个人打击报复"])
+
+@[legal_model] def art42p1IntroModel : LegalModel (List SurveyNormClause) :=
+  unitDiscipline.reading.source.literalModel
+    "县级以上政府统计机构或者有关部门有列举行为之一的，对负有责任的领导人员和直接责任人员依法给予处分。"
+    "仅核对第42条第1款主干句。"
+    [.art42p1AgencyPenaltyIntro]
+
+@[legal_model] def art42p1IntroMapping : LegalModel.EnumerationMapping art42p1IntroModel :=
+  art42p1IntroModel.mapSingleExplicit "县级以上人民政府统计机构或者有关部门有下列行为之一的，对负有责任的领导人员和直接责任人员由任免机关或者监察机关依法给予处分"
+  [.art42p1AgencyPenaltyIntro]
+
+@[norm_projection] def art42p1IntroProjection : LegalModel.EnumerationProjection art42p1IntroModel :=
+  art42p1IntroMapping.statement .penalty "县级以上人民政府统计机构或者有关部门"
+    (decode := art42p1IntroMapping.decodeExact
+      "对负有责任的领导人员和直接责任人员由任免机关或者监察机关依法给予处分"
+      "县级以上人民政府统计机构或者有关部门有下列行为之一的，对负有责任的领导人员和直接责任人员由任免机关或者监察机关依法给予处分")
+    (prerequisites := ["有列举的统计违法行为之一"])
+
+@[legal_model] def art42p1Item1Model : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 42 "1.1"
+    "（一）违法公布统计资料的；").literalModel
+    "第42条第1款第1项列明违法公布统计资料的违法行为。"
+    "逐项覆盖第42条第1款第1项实质原文。"
+    [.art42p1Item1IllegalPublish]
+
+@[legal_model] def art42p1Item1Mapping : LegalModel.EnumerationMapping art42p1Item1Model :=
+  art42p1Item1Model.mapSingleExplicit "违法公布统计资料的" [.art42p1Item1IllegalPublish]
+
+@[legal_model] def art42p1Item2Model : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 42 "1.2"
+    "（二）泄露或者向他人非法提供统计调查对象的商业秘密、个人隐私、个人信息的；").literalModel
+    "第42条第1款第2项列明泄露或者向他人非法提供商业秘密、个人隐私、个人信息的违法行为。"
+    "逐项覆盖第42条第1款第2项实质原文。"
+    [.art42p1Item2LeakSecretsOrPrivacy]
+
+@[legal_model] def art42p1Item2Mapping : LegalModel.EnumerationMapping art42p1Item2Model :=
+  art42p1Item2Model.mapSingleExplicit "泄露或者向他人非法提供统计调查对象的商业秘密、个人隐私、个人信息的" [.art42p1Item2LeakSecretsOrPrivacy]
+
+@[legal_model] def art42p1Item3Model : LegalModel (List SurveyNormClause) :=
+  disclosureGround.reading.source.literalModel
+    "第42条第1款第3项列明对外提供、泄露可识别或推断单个调查对象身份资料的违法行为。"
+    "逐项覆盖第42条第1款第3项实质原文。"
+    [.art42p1Item3LeakIdentifiableData]
+
+@[legal_model] def art42p1Item3Mapping : LegalModel.EnumerationMapping art42p1Item3Model :=
+  art42p1Item3Model.mapSingleExplicit "对外提供、泄露在统计调查中获得的能够识别或者推断单个统计调查对象身份的资料的" [.art42p1Item3LeakIdentifiableData]
+
+@[legal_model] def art42p1Item4Model : LegalModel (List SurveyNormClause) :=
+  (nationalMakers.reading.source.atPosition 42 "1.4"
+    "（四）违反国家有关规定，造成统计资料毁损、灭失的。").literalModel
+    "第42条第1款第4项列明违反国家有关规定造成统计资料毁损、灭失的违法行为。"
+    "逐项覆盖第42条第1款第4项实质原文。"
+    [.art42p1Item4DestroyData]
+
+@[legal_model] def art42p1Item4Mapping : LegalModel.EnumerationMapping art42p1Item4Model :=
+  art42p1Item4Model.mapSingleExplicit "违反国家有关规定，造成统计资料毁损、灭失的" [.art42p1Item4DestroyData]
+
+@[legal_model] def art42p2Model : LegalModel (List SurveyNormClause) :=
+  staffDiscipline.reading.source.literalModel
+    "统计人员有前款所列行为之一的，依法给予处分。"
+    "仅核对第42条第2款。"
+    [.art42p2StaffPenalty]
+
+@[legal_model] def art42p2Mapping : LegalModel.EnumerationMapping art42p2Model :=
+  art42p2Model.mapSingleExplicit "统计人员有前款所列行为之一的，依法给予处分" [.art42p2StaffPenalty]
+
+@[norm_projection] def art42p2Projection : LegalModel.EnumerationProjection art42p2Model :=
+  art42p2Mapping.statement .penalty "统计人员"
+    (decode := art42p2Mapping.decodeExact
+      "依法给予处分"
+      "统计人员有前款所列行为之一的，依法给予处分")
+    (prerequisites := ["有前款所列行为之一"])
 
 end CnLaw.Semantics.Statistics.Survey

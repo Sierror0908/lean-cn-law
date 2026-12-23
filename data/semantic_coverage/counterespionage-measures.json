@@ -19,6 +19,18 @@
   },
   {
     "law_id": "cn_08_002",
+    "article": "25",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.correction_status"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "25",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.releaseDue_status"
+  },
+  {
+    "law_id": "cn_08_002",
     "article": "26",
     "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
     "theorem": "CnLaw.Semantics.Counterespionage.Measures.access_iff"
@@ -61,6 +73,18 @@
   },
   {
     "law_id": "cn_08_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.compulsion_status"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.venue_status"
+  },
+  {
+    "law_id": "cn_08_002",
     "article": "30",
     "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
     "theorem": "CnLaw.Semantics.Counterespionage.Measures.unrelated_object"
@@ -70,6 +94,12 @@
     "article": "30",
     "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
     "theorem": "CnLaw.Semantics.Counterespionage.Measures.distinct_grounds"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "30",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.investigation_status"
   },
   {
     "law_id": "cn_08_002",
@@ -103,6 +133,12 @@
   },
   {
     "law_id": "cn_08_002",
+    "article": "31",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.evidence_status"
+  },
+  {
+    "law_id": "cn_08_002",
     "article": "33",
     "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
     "theorem": "CnLaw.Semantics.Counterespionage.Measures.provincial_route"
@@ -112,6 +148,18 @@
     "article": "33",
     "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
     "theorem": "CnLaw.Semantics.Counterespionage.Measures.limited_decision"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "33",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.citizenDecision_status"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "33",
+    "module": "CnLaw.Semantics.Criminal.Counterespionage.Measures",
+    "theorem": "CnLaw.Semantics.Counterespionage.Measures.suspectNotice_status"
   },
   {
     "law_id": "cn_08_002",

@@ -1,0 +1,578 @@
+[
+  {
+    "law_id": "cn_09_007",
+    "article": "1",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "1",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art1_purpose_preserves_undetermined"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "2",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art2_enumerated_categories_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "2",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art2_other_statutory_requires_norm_basis"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "2",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art2_catchall_and_territory_boundaries"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "3",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art3_principles_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "4",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art4_negotiation_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "4",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art4_direct_vs_joint_negotiation"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "7",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art7_representative_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "7",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art7_headcount_boundary"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "8",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art8_tripartite_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art9_complaint_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art9_remuneration_underpayment_and_violation_gate"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "10",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art10_enterprise_committee_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "11",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art11_mediator_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "11",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art11_mediator_adult_boundary"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art12_application_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "12",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art12_written_vs_oral_record"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "13",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art13_conduct_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "13",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.GeneralAndMediation.art13_symmetric_hearing_required"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art17_setup_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "17",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art17_setup_multiple_and_non_layer_by_layer"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art18_authority_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "18",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art18_rulemaking_vs_regional_guidance"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "19",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art19_composition_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "19",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art19_odd_tripartite_composition"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art20_arbitrator_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art20_overall_invariant_under_track_and_roster"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art20_thresholds_and_integrity_gate"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art21_jurisdiction_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art21_performance_place_dominates"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "21",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art21_domicile_and_undetermined_cases"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art22_parties_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "22",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art22_dispatch_requires_both_units"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art23_third_party_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art23_interest_required_for_both_modes"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art24_power_of_attorney_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art25_representation_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art25_statutory_agent_priority_and_deceased_branch"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art26_publicity_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "26",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.ArbitrationInstitutionsAndParties.art26_public_principle_and_exceptions"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_one_year_deadline_eq"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_one_year_exact_calendar_and_leap"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_start_day_dual_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_start_day_candidates_disagree"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_interruption_tristate_universal"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_interruption_timely_vs_late"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_suspension_tristate_universal"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_suspension_preserves_remaining_days"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_wage_arrears_tristate_universal"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art27_wage_arrears_ongoing_vs_terminated"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art28_application_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art28_copies_and_oral_exception"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art30_proceedings_continue_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art30_missing_defense_never_blocks_proceedings"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art30_deadlines_universal_eq"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "30",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.LimitationAndFiling.art30_five_ten_five_deadlines"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art35_notice_and_postponement_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "35",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art35_five_day_notice_and_three_day_postponement"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art36_default_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art36_asymmetric_consequences_and_guards"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art37_appraisal_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "37",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art37_agreed_priority_and_questioning_permission"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "38",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art38_debate_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "38",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art38_final_opinion_triggered_at_conclusion"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "40",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art40_minutes_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "40",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art40_unrecorded_refusal_of_correction_fails"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "41",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art41_withdrawal_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art42_mediation_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.HearingAndMediationProcedure.art42_receipt_effectiveness_and_retraction"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "44",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art44_advance_execution_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "44",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art44_worker_no_security_and_two_conditions"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art45_panel_decision_universal"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art45_dissent_recording_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "45",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art45_majority_overrides_chief_and_three_way_tie_uses_chief"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art46_award_form_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "46",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art46_dissenting_signature_optional"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art47_cap_dual_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art47_cap_candidates_disagree_and_exact_endpoints"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art47_finality_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art47_labor_standard_dispute_uncapped"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art48_worker_suit_tristate_universal"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art48_worker_fifteen_day_suit_and_employer_barred"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art49_set_aside_dual_output_universal"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art49_post_set_aside_suit_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art49_thirty_day_set_aside_and_post_suit"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "50",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art50_non_final_tristate_universal"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "50",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art50_non_final_window_and_expiry_effect"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "51",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art51_enforcement_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "47",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art47_48_49_51_concurrent_remedy_tension"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "52",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art52_public_institution_full_spec"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "52",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art52_default_vs_special_override"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "53",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art53_fee_and_funding_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "53",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art53_zero_fee_and_fiscal_guarantee"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "54",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.Editions",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.Editions.art54_commencement_directive"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "54",
+    "module": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.Editions",
+    "theorem": "CnLaw.Semantics.Procedural.LaborDisputeArbitration.Editions.art54_effective_date_boundary"
+  }
+]

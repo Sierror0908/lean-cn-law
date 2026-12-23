@@ -1,0 +1,908 @@
+[
+  {
+    "law_id": "cn_09_003",
+    "article": "156",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art156_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "157",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art157_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "158",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art158_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "159",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art159_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "160",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art160_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "161",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art161_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "162",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art162_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "163",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art163_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "164",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art164_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "166",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art166_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "167",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art167_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "168",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art168_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "169",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art169_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "170",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art170_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "171",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art171_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "172",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art172_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "173",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art173_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "174",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art174_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "175",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art175_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "176",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art176_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "177",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art177_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "177",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art177_second_remand_strictly_barred"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "179",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art179_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "181",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art181_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "182",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art182_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "183",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art183_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "164",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SummarySmallClaimsAndAppeal",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SummarySmallClaimsAndAppeal.art164_art168_leap_year_month_clamping"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "184",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art184_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "185",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art185_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "187",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art187_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "188",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art188_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "188",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art188_five_days_exact_disagreement_domain"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "188",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art188_five_days_non_tautological_witnesses"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "189",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art189_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "190",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art190_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "191",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art191_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "192",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art192_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "193",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art193_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "194",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art194_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "195",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art195_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "196",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art196_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "197",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art197_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "199",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art199_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "205",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art205_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "206",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art206_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "207",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art207_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "208",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.SpecialProcedures",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.SpecialProcedures.art208_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "209",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art209_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "210",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art210_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "211",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art211_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "212",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art212_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "213",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art213_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "214",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art214_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "215",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art215_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "216",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art216_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "216",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art216_mediation_gap_exact_disagreement_domain"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "216",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art216_non_tautological_witnesses"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "217",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art217_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "218",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art218_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "219",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art219_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "220",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art220_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "221",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art221_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "222",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art222_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "223",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art223_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "224",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.TrialSupervision",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.TrialSupervision.art224_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "225",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art225_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "226",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art226_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "227",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art227_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "228",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art228_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "229",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art229_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "230",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art230_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "231",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art231_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "232",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art232_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "233",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art233_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "234",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art234_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "235",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art235_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "236",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art236_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "237",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art237_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "237",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art237_six_month_strict_exceeding_boundary"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "238",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art238_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "239",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art239_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "240",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art240_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "241",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art241_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "242",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art242_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "243",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art243_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "244",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art244_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "245",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art245_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "246",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art246_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "247",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art247_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "248",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art248_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "249",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art249_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "250",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art250_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "251",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art251_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "252",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementGeneralAndApplication",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementGeneralAndApplication.art252_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "254",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art254_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "254",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art254_one_fen_living_expense_boundary"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "255",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art255_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "256",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art256_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "257",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art257_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "258",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art258_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "259",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art259_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "260",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art260_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "261",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art261_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "262",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art262_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "263",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art263_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "265",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art265_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "266",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art266_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "267",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art267_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "268",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art268_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "269",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.EnforcementMeasuresAndTermination",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.EnforcementMeasuresAndTermination.art269_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "270",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art270_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "271",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art271_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "272",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art272_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "273",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art273_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "274",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art274_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "275",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art275_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "276",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art276_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "277",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art277_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "278",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art278_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "279",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art279_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "280",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art280_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "281",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art281_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "282",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art282_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "283",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art283_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "283",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art283_three_months_vs_sixty_days_exact_contrast"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "284",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art284_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "285",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art285_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "286",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art286_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "287",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignRelatedPrinciplesAndJurisdiction",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignRelatedPrinciplesAndJurisdiction.art287_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "288",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art288_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "289",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art289_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "290",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art290_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "291",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art291_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "292",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art292_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "293",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art293_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "294",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art294_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "295",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art295_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "296",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art296_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "297",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art297_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "298",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art298_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "299",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art299_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "300",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art300_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "301",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art301_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "302",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art302_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "303",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art303_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "304",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art304_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "305",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art305_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "306",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art306_full_tristate_spec"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "248",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art248_art291_domestic_vs_foreign_arbitration_asymmetry"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "299",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.ForeignArbitrationAssistanceAndSupplementary",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.ForeignArbitrationAssistanceAndSupplementary.art299_art300_art301_recognition_refusal_integration"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "227",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedurePart1.PaymentOrderAndPublicNotice",
+    "theorem": "CnLaw.Semantics.Procedural.CivilProcedurePart2.PaymentOrderAndPublicNotice.art227_national_day_2026_holiday_rollover_witnesses"
+  }
+]

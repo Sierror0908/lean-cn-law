@@ -1,6 +1,7 @@
 import CnLaw.Kernel.TimePeriod
 
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 /-!
 # CnLaw.Semantics.NuclearSafetyTimeline — 《中华人民共和国核安全法》建造许可证期限与审查时钟
 
@@ -589,11 +590,11 @@ def demoOutput : IO Unit := do
 2019-10-01 施行），本仓库尚无国家库编号，按待登记来源登记并保留逐字引文。 -/
 
 @[legal_source] def art26p2 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 26, "2"⟩, "核设施建造许可证的有效期不得超过十年。有效期届满，需要延期建造的，应当报国务院核安全监督管理部门审查批准。但是，有下列情形之一且经评估不存在安全风险的除外："⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 26, "2"⟩, "核设施建造许可证的有效期不得超过十年。有效期届满，需要延期建造的，应当报国务院核安全监督管理部门审查批准。但是，有下列情形之一且经评估不存在安全风险的除外：\n（一）国家政策或者行为导致核设施延期建造；\n（二）用于科学研究的核设施；\n（三）用于工程示范的核设施；\n（四）用于乏燃料后处理的核设施。"⟩
 @[legal_source] def art32p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 32, "1"⟩, "国务院核安全监督管理部门应当依照法定条件和程序，对核设施安全许可申请组织安全技术审查，满足核安全要求的，在技术审查完成之日起二十日内，依法作出准予许可的决定。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 32, "1"⟩, "国务院核安全监督管理部门应当依照法定条件和程序，对核设施安全许可申请组织安全技术审查，满足核安全要求的，在技术审查完成之日起二十日内，依法作出准予许可的决定。"⟩
 @[legal_source] def art32p2 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 32, "2"⟩, "国务院核安全监督管理部门审批核设施建造、运行许可申请时，应当向国务院有关部门和核设施所在地省、自治区、直辖市人民政府征询意见，被征询意见的单位应当在三个月内给予答复。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 32, "2"⟩, "国务院核安全监督管理部门审批核设施建造、运行许可申请时，应当向国务院有关部门和核设施所在地省、自治区、直辖市人民政府征询意见，被征询意见的单位应当在三个月内给予答复。"⟩
 @[legal_source] def meeOrder8Art2 : SourceText :=
   ⟨⟨.pending "mee-order-8" "核动力厂、研究堆、核燃料循环设施安全许可程序规定", "2019-10-01", 2, "1"⟩, "在中华人民共和国领域及管辖的其他海域内，民用核动力厂、研究堆、核燃料循环设施（以下统称核设施）的选址、建造、运行、退役等安全许可事项的许可程序，适用本规定。"⟩
 @[legal_source] def meeOrder8Art23 : SourceText :=
@@ -718,5 +719,139 @@ def demoOutput : IO Unit := do
     scopeNote := "仅第32条第2款征询答复期限。"
     assumptions := ["日历月精确截止。"]
     externalFacts := ["征询日与答复日。"] } replyTimeliness
+
+/-! ### 第 26、32 条全量官方条款单元映射与 NormVerify 结构化对照 -/
+
+/-- 第 26、32 条全部官方款项规范单元标识。 -/
+@[legal_model, legal_non_action]
+inductive TimelineNormUnit where
+  | art26p1
+  | art26p2Intro
+  | art26p2Item1
+  | art26p2Item2
+  | art26p2Item3
+  | art26p2Item4
+  | art26p3
+  | art32p1
+  | art32p2
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p1UnitModel : LegalModel (List TimelineNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 26, "1"⟩,
+     "核设施营运单位取得核设施建造许可证后，应当确保核设施整体性能满足核安全标准的要求。"⟩
+    "第26条第1款规定取得建造许可证后确保核设施整体性能满足核安全标准的义务。"
+    "仅核对第26条第1款全文与抽取记录对照。"
+    [.art26p1]
+
+@[legal_model] def art26p1UnitMapping : EnumerationMapping art26p1UnitModel :=
+  art26p1UnitModel.mapSingleExplicit "核设施营运单位取得核设施建造许可证后，应当确保核设施整体性能满足核安全标准的要求。" [.art26p1]
+
+@[norm_projection] def art26p1UnitProjection : EnumerationProjection art26p1UnitModel :=
+  art26p1UnitMapping.statement .duty "核设施营运单位"
+    (decode := art26p1UnitMapping.decodeWrapped "核设施营运单位取得核设施建造许可证后，应当" "。")
+    (prerequisites := ["取得核设施建造许可证后"])
+
+@[legal_model] def art26p2IntroUnitModel : LegalModel (List TimelineNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 26, "2"⟩,
+     "核设施建造许可证的有效期不得超过十年。有效期届满，需要延期建造的，应当报国务院核安全监督管理部门审查批准。但是，有下列情形之一且经评估不存在安全风险的除外："⟩
+    "第26条第2款规定建造许可证十年上限、延期审批义务及经评估无安全风险的四项例外导语。"
+    "仅核对第26条第2款导语与抽取记录对照；四项例外情形另按子项映射。"
+    [.art26p2Intro]
+
+@[legal_model] def art26p2IntroUnitMapping : EnumerationMapping art26p2IntroUnitModel :=
+  art26p2IntroUnitModel.mapSingleExplicit
+    "核设施建造许可证的有效期不得超过十年。有效期届满，需要延期建造的，应当报国务院核安全监督管理部门审查批准。但是，有下列情形之一且经评估不存在安全风险的除外："
+    [.art26p2Intro]
+
+@[norm_projection] def art26p2IntroUnitProjection : EnumerationProjection art26p2IntroUnitModel :=
+  art26p2IntroUnitMapping.statement .duty "核设施营运单位"
+    (decode := art26p2IntroUnitMapping.decodeExact
+      "报国务院核安全监督管理部门审查批准延期建造"
+      "核设施建造许可证的有效期不得超过十年。有效期届满，需要延期建造的，应当报国务院核安全监督管理部门审查批准。但是，有下列情形之一且经评估不存在安全风险的除外：")
+    (prerequisites := ["核设施建造许可证有效期届满", "需要延期建造"])
+    (exceptions := [
+      "国家政策或者行为导致核设施延期建造",
+      "用于科学研究的核设施",
+      "用于工程示范的核设施",
+      "用于乏燃料后处理的核设施"
+    ])
+    (proceduralTiming := some "有效期届满")
+    (quantityConstraint := some "有效期不得超过十年")
+
+@[legal_model] def art26p2ItemsModel : LegalModel (List TimelineNormUnit) :=
+  LegalModel.literal art26p2
+    "第26条第2款列明四项经评估不存在安全风险的建造许可证延期例外情形。"
+    "逐项覆盖第26条第2款第（一）项至第（四）项全部实质原文。"
+    [.art26p2Item1, .art26p2Item2, .art26p2Item3, .art26p2Item4]
+    (supporting := [
+      .related (art26p2.atPosition 26 "2.1" "（一）国家政策或者行为导致核设施延期建造；") "第26条第2款第（一）项",
+      .related (art26p2.atPosition 26 "2.2" "（二）用于科学研究的核设施；") "第26条第2款第（二）项",
+      .related (art26p2.atPosition 26 "2.3" "（三）用于工程示范的核设施；") "第26条第2款第（三）项",
+      .related (art26p2.atPosition 26 "2.4" "（四）用于乏燃料后处理的核设施。") "第26条第2款第（四）项"])
+
+@[legal_model] def art26p2ItemsMapping : EnumerationMapping art26p2ItemsModel :=
+  art26p2ItemsModel.mapAtoms [
+    ("（一）国家政策或者行为导致核设施延期建造；", .art26p2Item1),
+    ("（二）用于科学研究的核设施；", .art26p2Item2),
+    ("（三）用于工程示范的核设施；", .art26p2Item3),
+    ("（四）用于乏燃料后处理的核设施。", .art26p2Item4)]
+
+@[legal_model] def art26p3UnitModel : LegalModel (List TimelineNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 26, "3"⟩,
+     "核设施建造完成后应当进行调试，验证其是否满足设计的核安全要求。"⟩
+    "第26条第3款规定核设施建造完成后进行调试并验证设计核安全要求的义务。"
+    "仅核对第26条第3款全文与抽取记录对照。"
+    [.art26p3]
+
+@[legal_model] def art26p3UnitMapping : EnumerationMapping art26p3UnitModel :=
+  art26p3UnitModel.mapSingleExplicit "核设施建造完成后应当进行调试，验证其是否满足设计的核安全要求。" [.art26p3]
+
+@[norm_projection] def art26p3UnitProjection : EnumerationProjection art26p3UnitModel :=
+  art26p3UnitMapping.statement .duty "核设施营运单位"
+    (decode := art26p3UnitMapping.decodeWrapped "核设施建造完成后应当" "。")
+    (prerequisites := ["核设施建造完成后"])
+    (proceduralTiming := some "建造完成后")
+
+@[legal_model] def art32p1UnitModel : LegalModel (List TimelineNormUnit) :=
+  art32p1.literalModel
+    "第32条第1款规定组织安全技术审查并在技术审查完成之日起二十日内依法作出准予许可决定。"
+    "仅核对第32条第1款全文与抽取记录对照。"
+    [.art32p1]
+
+@[legal_model] def art32p1UnitMapping : EnumerationMapping art32p1UnitModel :=
+  art32p1UnitModel.mapSingleExplicit
+    "国务院核安全监督管理部门应当依照法定条件和程序，对核设施安全许可申请组织安全技术审查，满足核安全要求的，在技术审查完成之日起二十日内，依法作出准予许可的决定。"
+    [.art32p1]
+
+@[norm_projection] def art32p1UnitProjection : EnumerationProjection art32p1UnitModel :=
+  art32p1UnitMapping.statement .procedure "国务院核安全监督管理部门"
+    (decode := art32p1UnitMapping.decodeExact
+      "组织安全技术审查，在技术审查完成之日起二十日内依法作出准予许可的决定"
+      "国务院核安全监督管理部门应当依照法定条件和程序，对核设施安全许可申请组织安全技术审查，满足核安全要求的，在技术审查完成之日起二十日内，依法作出准予许可的决定。")
+    (prerequisites := ["核设施安全许可申请满足核安全要求"])
+    (proceduralTiming := some "技术审查完成之日起二十日内")
+    (quantityConstraint := some "二十日")
+
+@[legal_model] def art32p2UnitModel : LegalModel (List TimelineNormUnit) :=
+  art32p2.literalModel
+    "第32条第2款规定审批建造、运行许可申请时的征询意见及被征询单位三个月答复期限。"
+    "仅核对第32条第2款全文与抽取记录对照。"
+    [.art32p2]
+
+@[legal_model] def art32p2UnitMapping : EnumerationMapping art32p2UnitModel :=
+  art32p2UnitModel.mapSingleExplicit
+    "国务院核安全监督管理部门审批核设施建造、运行许可申请时，应当向国务院有关部门和核设施所在地省、自治区、直辖市人民政府征询意见，被征询意见的单位应当在三个月内给予答复。"
+    [.art32p2]
+
+@[norm_projection] def art32p2UnitProjection : EnumerationProjection art32p2UnitModel :=
+  art32p2UnitMapping.statement .procedure "国务院核安全监督管理部门"
+    (decode := art32p2UnitMapping.decodeWrapped
+      "国务院核安全监督管理部门审批核设施建造、运行许可申请时，应当"
+      "，被征询意见的单位应当在三个月内给予答复。")
+    (prerequisites := ["审批核设施建造、运行许可申请时"])
+    (quantityConstraint := some "三个月内给予答复")
 
 end CnLaw.Semantics.NuclearSafetyTimeline

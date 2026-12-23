@@ -1,0 +1,39 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_02_020",
+    "title_zh": "中华人民共和国缔结条约程序法",
+    "edition": "1990-12-28",
+    "effective": "1990-12-28",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/缔结条约程序法",
+    "body_sha256": "b7ee01c6011e4b190b635b8ab692dd4b30d3865d95d2928378011903b504ba70",
+    "statute_sha256": "b7ee01c6011e4b190b635b8ab692dd4b30d3865d95d2928378011903b504ba70",
+    "sha256": "f3732a1b5e1401165a1f1fb2a6cf4430f2328082353adae8e14e762b11644980",
+    "files_sha256": {
+      "第001条.md": "d53664afd00fd7324e94850b2f261223982bb242d090d1c1b9a0de8116819617",
+      "第002条.md": "56747f03ff8dd070c94bda0d0663014ab70cd60d997ee59f27fea9001c9a7c4d",
+      "第003条.md": "9fda230a70dd70ba09930e1b6d6c95757e8fca8c94807dc451a0d885e4ebf8a2",
+      "第004条.md": "d44c5eecaaa17c87c738e72b4d9dd430f51c68cb0c5a80b5338e3dd0ade38dfe",
+      "第005条.md": "de1fbda887e0414d3699d8ba7e9f0726681e2a7c32e0fd2e2f4e724c3a9ad81d",
+      "第006条.md": "f62727fe8e195b70f9f63d8a1dfe4465cc27d62b512d71ebb0229931fc08f0e2",
+      "第007条.md": "a11b4fb36ad723a588d67f5149c2abc85df0d62c3714722fde5e4693a6a93dee",
+      "第008条.md": "97c1836c7a40c004d31acaab09e857ce38a2c8e6f149ab7619903bda4243b9a9",
+      "第009条.md": "2f5b8ba9841c50637150c3e9ad4ec0cd2ed75254cd27fd4014d035d95679a015",
+      "第010条.md": "5fe19ae2864de81d5aab4f51c70a5013986cb6bcfb50691e850478a1ca8a2f29",
+      "第011条.md": "8465b048eb9926d8f4792156b20dae7a8bed47961d0d2da28344714fa069a046",
+      "第012条.md": "930d8154fc64d56e65c920e406b36c2c50ffa9e69ce9d6257db97f7abb0354e3",
+      "第013条.md": "6509f3c27c5d68af8b4a2968d500cff4202f2aa4afc2a76f6ae2144b98a608be",
+      "第014条.md": "154d2cd2b8915ef8949b67e03a6f3e906d7354d965c3cf8395f56ba3e489e00e",
+      "第015条.md": "01a76ee7318989284270d302e6a0b006769f34ae647b7d4d4a24e3d8dee2c975",
+      "第016条.md": "15e21963f392147e608df08df9da4abcac1a2ba81b1e9b7e979cde6b3245a9eb",
+      "第017条.md": "932ca310cd516db1e783fbccd530103c51703c3d20c48812133a3bad7a116eca",
+      "第018条.md": "aa749551192d4bd217bc967187159cc88d815ca23125037bafd19a4cf3e667e4",
+      "第019条.md": "263e9054b7a39cebd42ac1d69fe6f9523c2929e9797ee703eaed1d7a0d9361d8",
+      "第020条.md": "b0f01da004a7b8c8c82424af2f63421aa056ee8a1cf50691ba4dd8d71ea678cc",
+      "第021条.md": "c248c6d12aa48c41e47704b4524e805e8568c7c3e5b3269be88aab89b715a14e"
+    }
+  }
+]

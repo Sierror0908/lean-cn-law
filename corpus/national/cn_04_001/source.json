@@ -1,0 +1,42 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_04_001",
+    "title_zh": "中华人民共和国户口登记条例",
+    "edition": "1958-01-09",
+    "effective": "1958-01-09",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/户口登记条例",
+    "body_sha256": "1adb8a2d387d218bccb240fd6255abad6fa401d4ed327bf650b7da9187f7bf54",
+    "statute_sha256": "1adb8a2d387d218bccb240fd6255abad6fa401d4ed327bf650b7da9187f7bf54",
+    "sha256": "da0f5950cf194701c0f66fad89a49b64eb5c260395dfca4490c6b1d49f266b41",
+    "files_sha256": {
+      "第001条.md": "a525d802e68e129fb8f64f1e7d988ad92affa8c95db37a3e00d8886ccafcc817",
+      "第002条.md": "d22f9d3f52d3ea7804d14c73369a8faee44b21946c25280d72a169c356a517ba",
+      "第003条.md": "8d6a017e834227da40446e0b191b9e8c61f89294aad8ca4bea45389df70ee825",
+      "第004条.md": "b1c87a41df2ff0f19fd14db0edd4a886152ef27d81635e62248ac49e4af28fc8",
+      "第005条.md": "a94e50b88cec8060e81af1c439267cbb9cba587dfd7bdc2092cc2ec427a5a67a",
+      "第006条.md": "4d5fe90cb71eb4e0825369e0e9c064e2f87a68212188540425592a84ce38dfcb",
+      "第007条.md": "2e9fb71ab00a4f3be0dce7527e368dbc1eb32d363173ed9a9e14abdcf3524c24",
+      "第008条.md": "007fa0567110a4a5250c1cd0e21f04838916fc7c749878cbe641040fbea3faf9",
+      "第009条.md": "ae3e89c0c98b41da7b3b9be16755a3986f76136e5e550680c606150fa4121693",
+      "第010条.md": "404855c81a43c4dbd0fd348f9e2225f03c2791d69442388ec33d5aa475e5da69",
+      "第011条.md": "20c190c42d017c1410fdde09922256056067ba987c97f7d77a5440016bdb2df5",
+      "第012条.md": "bfa12c3d6f6093fd687c4ea32596761cdcdb4514a237e65377ade9a3219a580d",
+      "第013条.md": "a44a4c8df6161f467fe8677df24a22c0213ae4815b83c1dac106b2e2bd28eaae",
+      "第014条.md": "f5a86d4de078175bf29b44482118c7df36f4fb9bfde566bad254ba053a41ccb0",
+      "第015条.md": "b409fa7f5c3e3d33f823e3ca053163a1aea08eb907f07d359e0b16090c7e9ea7",
+      "第016条.md": "4d735033fe705e64592991d8acbb7642a90742a14eed099dca473e031d3a243c",
+      "第017条.md": "a2f161ee645a39243fbcb3c0feed2025aede1cf41e3d183aee3bcbb53a8fadbf",
+      "第018条.md": "9e7ed3c8c168430f8456d453f285643c79147151905ce0b092182fe289fcff30",
+      "第019条.md": "05fcb0bbc5aea356e7a06b3ae1ab3744a502f21a4eca20889243e621570405d2",
+      "第020条.md": "b0a10902a1f56206cca27b604e5c5e45727c6a5d27be4034b518606543edfb85",
+      "第021条.md": "3889d7d285064c8cc48542d62b5fe67690cefcf7cc3ba0c17bb5ef667705f897",
+      "第022条.md": "4fcdd6d6e1c1449682652d1f9f2becd3d30fddb1ab87927b6d82f14e3dc9943c",
+      "第023条.md": "eb6e2a00ac88d972ac3cbf1f89ca4df8eb79663ae0b57007e50789aa399d9571",
+      "第024条.md": "3fc7b3bc30bd27093fe4e88db464ae2e4ddfad77602a7a9da8d3b1ce8956e8c9"
+    }
+  }
+]

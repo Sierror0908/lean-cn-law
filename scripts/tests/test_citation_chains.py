@@ -7,7 +7,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from parsers import Article, Paragraph, child_paths, extract_refs_for_corpus, parse_single_markdown  # noqa: E402
+from parsers import (  # noqa: E402
+    Article, Paragraph, child_paths, extract_refs_for_corpus, parse_single_markdown, pinned_article_map,
+)
 
 
 def article(number, *paragraphs):
@@ -37,6 +39,44 @@ class CitationChainTests(unittest.TestCase):
         refs = self.references("适用本法第一条第一款及第二款第（一）项及第（二）项及第二条、第三条。")
         self.assertEqual([(ref.target_article, ref.target_para) for ref in refs], [(1, 1), (1, 2), (2, None), (3, None)])
         self.assertTrue(all(ref.resolved for ref in refs))
+
+    def test_item_ranges_preserve_following_targets_but_do_not_create_item_edges(self):
+        refs = self.references(
+            "本法第一条第一款及第二款第（一）项至第（二）项、第(三)项至第(四)项以及第二条。第三条另有规定。"
+        )
+        self.assertEqual([(r.target_article, r.target_para) for r in refs], [(1, 1), (1, 2), (2, None)])
+        self.assertTrue(all(r.resolved for r in refs))
+        single = self.references("本法第一条第一款第一项至第三项。")
+        self.assertEqual([(r.target_article, r.target_para, r.words) for r in single], [
+            (1, 1, "本法第一条第一款第一项至第三项"),
+        ])
+        refs = self.references("本法第一条第（一）项至第（三）项、第五条。")
+        self.assertEqual([(r.target_article, r.resolved) for r in refs], [(1, True), (5, False)])
+
+    def test_investor_suitability_citation_targets_and_complete_span(self):
+        law = "investor_suitability_measures"
+        path = f"corpus/{law}.md"
+        rows = parse_single_markdown(law, ROOT / path, path)
+        refs = extract_refs_for_corpus({law: pinned_article_map(law, rows)})
+        # Independent of the generated index, which uses this same parser.
+        for source, targets in ((39, [6, 18, 19, 20, 21, 22, 23, 24, 33]), (40, [22, 26, 27])):
+            with self.subTest(source=source):
+                actual = [r for r in refs if r.source_article == source and r.target_law_id == law]
+                self.assertEqual([(r.target_article, r.target_para) for r in actual], [(n, None) for n in targets])
+                self.assertTrue(all(r.resolved for r in actual))
+        previous = [r for r in refs if (r.source_article, r.source_para, r.words) == (12, 2, "前条")]
+        self.assertEqual([(r.target_article, r.resolved) for r in previous], [(11, True)])
+        excerpt = pinned_article_map(law, [a for a in rows if a.article_no != 11])
+        unresolved = [r for r in extract_refs_for_corpus({law: excerpt}) if r.words == "前条"]
+        self.assertEqual([r.resolved for r in unresolved], [False])
+
+    def test_investor_suitability_rejects_incorrect_self_scope_at_same_target(self):
+        law = "investor_suitability_measures"
+        source = Article(law, 13, "第十三条", [Paragraph(1, "本办法第六条及本条例第六条。")], [], "fixture.md", 1)
+        target = Article(law, 6, "第六条", [Paragraph(1, "正文。")], [], "fixture.md", 2)
+        refs = extract_refs_for_corpus({law: {6: target, 13: source}})
+        self.assertEqual([(r.words, r.resolved) for r in refs], [("本办法第六条", True), ("本条例第六条", False)])
+        self.assertIn("keyword mismatch", refs[1].resolution_note)
 
     def test_this_article_paragraph_chain_accepts_ji(self):
         articles = {1: article(1, "第一款。", "第二款。", "第三款。", "适用本条第一款及第二款和第三款。")}

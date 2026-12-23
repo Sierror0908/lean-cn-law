@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.FixedFine
 
@@ -32,7 +33,7 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
   (institutionalSale t).and (t.buyerPlasmaStation.or t.buyerProducer)
 
 @[legal_source] def art11 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_032", "1998-10-01", ⟨11, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_032", "1997-12-29", ArticleId.ordinary 11, "1"⟩
   quotation := "无偿献血的血液必须用于临床，不得买卖。血站、医疗机构不得将无偿献血的血液出售给单采血浆站或者血液制品生产单位。"
 
 @[legal_model] def tradeBinding :=
@@ -45,6 +46,7 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
     externalFacts := ["无偿献血来源、买卖行为、血站或医疗机构身份、买方是否为单采血浆站或血液制品生产单位。"]
   } (trade, institutionalSale, namedSale)
 
+@[legal_auxiliary "三值析取成立的通用引理"]
 private theorem either (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
   cases a <;> cases b <;> decide
@@ -74,7 +76,7 @@ theorem namedSale_iff (t : Transaction) :
   | .established => some (inspect (.band true 0 100000) fen)
 
 @[legal_source] def art18 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_032", "1998-10-01", ⟨18, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_032", "1997-12-29", ArticleId.ordinary 18, "1"⟩
   quotation := "有下列行为之一的，由县级以上地方人民政府卫生行政部门予以取缔，没收违法所得，可以并处十万元以下的罚款；构成犯罪的，依法追究刑事责任：\n（一）非法采集血液的；\n（二）血站、医疗机构出售无偿献血的血液的；\n（三）非法组织他人出卖血液的。"
 
 @[legal_model] def fineBinding :=
@@ -133,5 +135,84 @@ theorem fine_edges :
     fine .established 9999999 = some .within ∧
     fine .established 10000000 = some .within ∧
     fine .established 10000001 = some .above := by decide
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 11、18 条） -/
+
+/-- 第 11、18 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive BloodTradingNormClause where
+  | art11p1r0
+  | art18p1r0
+  | art18p1r1
+  | art18p1i1TruncItem
+  | art18p1i2TruncItem
+  | art18p1i3TruncItem
+  | art18p1TruncSeg0
+  deriving DecidableEq
+
+-- 第 11 条
+@[legal_model] def nvart11p1r0Model : LegalModel (List BloodTradingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_032", "1997-12-29"⟩ 11 "1" "无偿献血的血液必须用于临床，不得买卖。血站、医疗机构不得将无偿献血的血液出售给单采血浆站或者血液制品生产单位。").literalModel
+    "第 11 条第 1 款/项规范（记录 0）。"
+    "仅核对第 11 条第 1 款/项对应规范。"
+    [.art11p1r0]
+
+@[legal_model] def nvart11p1r0Mapping : LegalModel.EnumerationMapping nvart11p1r0Model :=
+  nvart11p1r0Model.mapSingleExplicit "无偿献血的血液必须用于临床，不得买卖。血站、医疗机构不得将无偿献血的血液出售给单采血浆站或者血液制品生产单位" [.art11p1r0]
+
+@[norm_projection] def nvart11p1r0Projection : LegalModel.EnumerationProjection nvart11p1r0Model :=
+  nvart11p1r0Mapping.statement .duty "血站、医疗机构"
+    (decode := nvart11p1r0Mapping.decodeExact "无偿献血的血液必须用于临床，不得买卖；不得将无偿献血的血液出售给单采血浆站或者血液制品生产单位" "无偿献血的血液必须用于临床，不得买卖。血站、医疗机构不得将无偿献血的血液出售给单采血浆站或者血液制品生产单位")
+
+-- 第 18 条
+@[legal_model] def nvart18p1r0Model : LegalModel (List BloodTradingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_032", "1997-12-29"⟩ 18 "1" "由县级以上地方人民政府卫生行政部门予以取缔，没收违法所得，可以并处十万元以下的罚款").literalModel
+    "第 18 条第 1 款/项规范（记录 0）。"
+    "仅核对第 18 条第 1 款/项对应规范。"
+    [.art18p1r0]
+
+@[legal_model] def nvart18p1r0Mapping : LegalModel.EnumerationMapping nvart18p1r0Model :=
+  nvart18p1r0Model.mapSingleExplicit "由县级以上地方人民政府卫生行政部门予以取缔，没收违法所得，可以并处十万元以下的罚款" [.art18p1r0]
+
+@[norm_projection] def nvart18p1r0Projection : LegalModel.EnumerationProjection nvart18p1r0Model :=
+  nvart18p1r0Mapping.statement .penalty "县级以上地方人民政府卫生行政部门"
+    (decode := nvart18p1r0Mapping.decodeExact "予以取缔，没收违法所得，可以并处十万元以下的罚款" "由县级以上地方人民政府卫生行政部门予以取缔，没收违法所得，可以并处十万元以下的罚款")
+    (prerequisites := ["非法采集血液的", "血站、医疗机构出售无偿献血的血液的", "非法组织他人出卖血液的"])
+    (quantityConstraint := some "十万元以下")
+
+@[legal_model] def nvart18p1r1Model : LegalModel (List BloodTradingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_032", "1997-12-29"⟩ 18 "1" "构成犯罪的，依法追究刑事责任").literalModel
+    "第 18 条第 1 款/项规范（记录 1）。"
+    "仅核对第 18 条第 1 款对应快照字段一致性；上游 CnLawNational/N/Administrative/S032.lean 将「构成犯罪的」记入主体字段，是否构成犯罪须由司法机关依刑法外部另行认定，前提列表本身不构成追究刑事责任的充分条件。"
+    [.art18p1r1]
+
+@[legal_model] def nvart18p1r1Mapping : LegalModel.EnumerationMapping nvart18p1r1Model :=
+  nvart18p1r1Model.mapSingleExplicit "构成犯罪的，依法追究刑事责任" [.art18p1r1]
+
+@[norm_projection] def nvart18p1r1Projection : LegalModel.EnumerationProjection nvart18p1r1Model :=
+  nvart18p1r1Mapping.statement .penalty "构成犯罪的"
+    (decode := nvart18p1r1Mapping.decodeExact "依法追究刑事责任" "构成犯罪的，依法追究刑事责任")
+    (prerequisites := ["非法采集血液的", "血站、医疗机构出售无偿献血的血液的", "非法组织他人出卖血液的"])
+
+@[legal_model] def nvart18p1ItemsModel : LegalModel (List BloodTradingNormClause) :=
+  art18.literalModel
+    "第 18 条第 1 款上游抽取截断各分项的本地完整映射。"
+    "逐项覆盖第 18 条第 1 款上游抽取截断正文。"
+    [.art18p1i1TruncItem, .art18p1i2TruncItem, .art18p1i3TruncItem]
+
+@[legal_model] def nvart18p1ItemsMapping : LegalModel.EnumerationMapping nvart18p1ItemsModel :=
+  nvart18p1ItemsModel.mapAtoms [
+    ("非法采集血液的", .art18p1i1TruncItem),
+    ("血站、医疗机构出售无偿献血的血液的", .art18p1i2TruncItem),
+    ("非法组织他人出卖血液的", .art18p1i3TruncItem)]
+
+@[legal_model] def nvart18p1TruncSeg0Model : LegalModel (List BloodTradingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_032", "1997-12-29"⟩ 18 "1" "有下列行为之一的，").literalModel
+    "第 18 条第 1 款上游抽取截断片段的本地完整映射。"
+    "仅核对第 18 条第 1 款上游抽取截断正文。"
+    [.art18p1TruncSeg0]
+
+@[legal_model] def nvart18p1TruncSeg0Mapping : LegalModel.EnumerationMapping nvart18p1TruncSeg0Model :=
+  nvart18p1TruncSeg0Model.mapSingleExplicit "有下列行为之一的" [.art18p1TruncSeg0]
 
 end CnLaw.Semantics.BloodDonation

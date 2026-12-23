@@ -5,16 +5,25 @@ case "$branch" in
   *) echo "::error::Unexpected sync branch"; exit 1 ;;
 esac
 pr=$(gh pr list -R "$GITHUB_REPOSITORY" --base main --head "$branch" --state open \
-  --json number,headRefOid,isCrossRepository \
-  --jq '.[] | select(.isCrossRepository == false) | [.number,.headRefOid] | @tsv')
-read -r existing_pr previous_sha <<< "$pr"
+  --json number,headRefOid,mergeable,isCrossRepository \
+  --jq '.[] | select(.isCrossRepository == false) | [.number,.headRefOid,(.mergeable // "UNKNOWN")] | @tsv')
+read -r existing_pr previous_sha existing_mergeable <<< "$pr"
 if [ -n "$existing_pr" ]; then
   # Don't starve a busy repository by overwriting a batch mid-verification.
   active=$(gh run list -R "$GITHUB_REPOSITORY" -w ci.yml --commit "$previous_sha" \
     --json status --jq '[.[] | select(.status != "completed")] | length')
-  if [ "$active" != 0 ]; then
+  if [[ ! "$active" =~ ^[0-9]+$ ]] || [ "$active" != 0 ]; then
     echo "PR #$existing_pr is being verified. Deferring changes to the next sync."
     exit 0
+  fi
+  # On push churn, never reset an open, non-conflicting rolling PR that already passed CI.
+  if [ "${GITHUB_EVENT_NAME:-}" = "push" ] && [ "${existing_mergeable:-}" != "CONFLICTING" ]; then
+    passed=$(gh run list -R "$GITHUB_REPOSITORY" -w ci.yml --commit "$previous_sha" \
+      --json status,conclusion --jq '[.[] | select(.status == "completed" and .conclusion == "success")] | length')
+    if [[ ! "$passed" =~ ^[0-9]+$ ]] || [ "$passed" != 0 ]; then
+      echo "PR #$existing_pr already passed CI and is awaiting merge. Deferring push churn."
+      exit 0
+    fi
   fi
 fi
 sync_sha=$(git rev-parse HEAD)
@@ -23,7 +32,16 @@ if [ -n "$existing_pr" ] && git fetch --depth=2 origin "refs/heads/$branch" &&
    git diff --quiet FETCH_HEAD HEAD; then
   sync_sha=$(git rev-parse FETCH_HEAD)
 else
-  git push --force origin "HEAD:refs/heads/$branch"
+  # Atomic compare-and-swap so concurrent push/refresh fallback runs cannot clobber each other.
+  if [ -n "$existing_pr" ]; then
+    expected_remote_sha="$previous_sha"
+  else
+    expected_remote_sha="$(git ls-remote --heads origin "refs/heads/$branch" | awk '{print $1}')"
+  fi
+  if ! git push "--force-with-lease=refs/heads/$branch:${expected_remote_sha}" origin "HEAD:refs/heads/$branch"; then
+    echo "Sync branch $branch moved concurrently; deferring publication."
+    exit 0
+  fi
 fi
 
 verify_sync_branch() {

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -221,5 +222,288 @@ theorem after_approval (a d : Nat) (h : a ≤ d) :
 
 theorem unknown_approval_day (d : Nat) :
     acquisition.expected none d = .undetermined := rfl
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第27、28、29、30条） -/
+
+/-- 第27条：申请设立高等学校提交四类材料义务（含上游抽取省略子项引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art27Filing where
+  | submitEstablishmentMaterials
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27Scope : LegalModel (List Art27Filing) :=
+  ⟨submitted.reading, [.submitEstablishmentMaterials]⟩
+
+@[legal_model] def art27Mapping : LegalModel.EnumerationMapping art27Scope :=
+  art27Scope.mapSingle "申请设立高等学校的，应当向审批机关提交下列材料"
+
+@[norm_projection] def art27Projection : LegalModel.EnumerationProjection art27Scope :=
+  art27Mapping.statement .duty "申请设立高等学校的申请人"
+    (decode := art27Mapping.decodeExact
+      "应当向审批机关提交申办报告、可行性论证材料、章程以及审批机关依照本法规定要求提供的其他材料"
+      "申请设立高等学校的，应当向审批机关提交下列材料")
+    (prerequisites := ["申请设立高等学校"])
+
+/-- 第27条四项材料词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art27Item where
+  | report | feasibility | charter | otherRequired
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27ItemsScope : LegalModel (List Art27Item) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 27) "1"
+    "申请设立高等学校的，应当向审批机关提交下列材料：\n（一）申办报告；\n（二）可行性论证材料；\n（三）章程；\n（四）审批机关依照本法规定要求提供的其他材料。").literalModel
+    "明列第27条四项高校设立申请材料。"
+    "与统领句投影共同覆盖第27条全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.report, .feasibility, .charter, .otherRequired]
+
+@[legal_model] def art27ItemsMapping : LegalModel.EnumerationMapping art27ItemsScope :=
+  art27ItemsScope.mapAtoms
+    [("申办报告", .report),
+     ("可行性论证材料", .feasibility),
+     ("章程", .charter),
+     ("审批机关依照本法规定要求提供的其他材料", .otherRequired)]
+
+/-- 第28条：高等学校章程应当规定的十项事项（含上游抽取省略子项引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art28Charter where
+  | stipulateMandatoryCharterMatters
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28Scope : LegalModel (List Art28Charter) :=
+  ⟨contents.reading, [.stipulateMandatoryCharterMatters]⟩
+
+@[legal_model] def art28Mapping : LegalModel.EnumerationMapping art28Scope :=
+  art28Scope.mapSingle "高等学校的章程应当规定以下事项"
+
+@[norm_projection] def art28Projection : LegalModel.EnumerationProjection art28Scope :=
+  art28Mapping.statement .duty "高等学校的章程"
+    (decode := art28Mapping.decodeExact
+      "应当规定学校名称、校址、办学宗旨、办学规模、学科门类的设置、教育形式、内部管理体制、经费来源、财产和财务制度、举办者与学校之间的权利、义务、章程修改程序以及其他必须由章程规定的事项"
+      "高等学校的章程应当规定以下事项")
+
+/-- 第28条十项章程必备事项词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art28Item where
+  | nameAndAddress | purpose | scale | disciplines | forms
+  | internalManagement | finance | sponsorRightsDuties | revision | otherMandatory
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28ItemsScope : LegalModel (List Art28Item) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 28) "1"
+    "高等学校的章程应当规定以下事项：\n（一）学校名称、校址；\n（二）办学宗旨；\n（三）办学规模；\n（四）学科门类的设置；\n（五）教育形式；\n（六）内部管理体制；\n（七）经费来源、财产和财务制度；\n（八）举办者与学校之间的权利、义务；\n（九）章程修改程序；\n（十）其他必须由章程规定的事项。").literalModel
+    "明列第28条十项高等学校章程必备事项。"
+    "与统领句投影共同覆盖第28条全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.nameAndAddress, .purpose, .scale, .disciplines, .forms,
+     .internalManagement, .finance, .sponsorRightsDuties, .revision, .otherMandatory]
+
+@[legal_model] def art28ItemsMapping : LegalModel.EnumerationMapping art28ItemsScope :=
+  art28ItemsScope.mapAtoms
+    [("学校名称、校址", .nameAndAddress),
+     ("办学宗旨", .purpose),
+     ("办学规模", .scale),
+     ("学科门类的设置", .disciplines),
+     ("教育形式", .forms),
+     ("内部管理体制", .internalManagement),
+     ("经费来源、财产和财务制度", .finance),
+     ("举办者与学校之间的权利、义务", .sponsorRightsDuties),
+     ("章程修改程序", .revision),
+     ("其他必须由章程规定的事项", .otherMandatory)]
+
+/-- 第29条第1款第1段：国务院教育行政部门审批设立本科及以上高校职权。 -/
+@[legal_model, legal_non_action] inductive Art29p1Degree where
+  | approveUndergraduateAndAbove
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p1DegreeScope : LegalModel (List Art29p1Degree) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 29) "1"
+    "设立实施本科及以上教育的高等学校，由国务院教育行政部门审批；").literalModel
+    "设立实施本科及以上教育的高等学校由国务院教育行政部门审批。"
+    "对应第29条第1款第1段。"
+    [.approveUndergraduateAndAbove]
+
+@[legal_model] def art29p1DegreeMapping : LegalModel.EnumerationMapping art29p1DegreeScope :=
+  art29p1DegreeScope.mapSingle "设立实施本科及以上教育的高等学校，由国务院教育行政部门审批"
+
+@[norm_projection] def art29p1DegreeProjection : LegalModel.EnumerationProjection art29p1DegreeScope :=
+  art29p1DegreeMapping.statement .authority "国务院教育行政部门"
+    (decode := art29p1DegreeMapping.decodeExact
+      "审批设立实施本科及以上教育的高等学校"
+      "设立实施本科及以上教育的高等学校，由国务院教育行政部门审批")
+    (prerequisites := ["设立实施本科及以上教育的高等学校"])
+
+/-- 第29条第1款第2段：省级政府审批设立专科高校并报国务院教育行政部门备案职权。 -/
+@[legal_model, legal_non_action] inductive Art29p1Junior where
+  | approveJuniorCollegeAndFile
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p1JuniorScope : LegalModel (List Art29p1Junior) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 29) "1"
+    "设立实施专科教育的高等学校，由省、自治区、直辖市人民政府审批，报国务院教育行政部门备案；").literalModel
+    "设立实施专科教育的高等学校由省级政府审批并报国务院教育行政部门备案。"
+    "对应第29条第1款第2段。"
+    [.approveJuniorCollegeAndFile]
+
+@[legal_model] def art29p1JuniorMapping : LegalModel.EnumerationMapping art29p1JuniorScope :=
+  art29p1JuniorScope.mapSingle "设立实施专科教育的高等学校，由省、自治区、直辖市人民政府审批，报国务院教育行政部门备案"
+
+@[norm_projection] def art29p1JuniorProjection : LegalModel.EnumerationProjection art29p1JuniorScope :=
+  art29p1JuniorMapping.statement .authority "省、自治区、直辖市人民政府"
+    (decode := art29p1JuniorMapping.decodeExact
+      "审批设立实施专科教育的高等学校，并报国务院教育行政部门备案"
+      "设立实施专科教育的高等学校，由省、自治区、直辖市人民政府审批，报国务院教育行政部门备案")
+    (prerequisites := ["设立实施专科教育的高等学校"])
+
+/-- 第29条第1款第3段：省级教育行政部门审批设立其他高等教育机构职权。 -/
+@[legal_model, legal_non_action] inductive Art29p1Other where
+  | approveOtherHigherEdInstitution
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p1OtherScope : LegalModel (List Art29p1Other) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 29) "1"
+    "设立其他高等教育机构，由省、自治区、直辖市人民政府教育行政部门审批。").literalModel
+    "设立其他高等教育机构由省级政府教育行政部门审批。"
+    "对应第29条第1款第3段。"
+    [.approveOtherHigherEdInstitution]
+
+@[legal_model] def art29p1OtherMapping : LegalModel.EnumerationMapping art29p1OtherScope :=
+  art29p1OtherScope.mapSingle "设立其他高等教育机构，由省、自治区、直辖市人民政府教育行政部门审批"
+
+@[norm_projection] def art29p1OtherProjection : LegalModel.EnumerationProjection art29p1OtherScope :=
+  art29p1OtherMapping.statement .authority "省、自治区、直辖市人民政府教育行政部门"
+    (decode := art29p1OtherMapping.decodeExact
+      "审批设立其他高等教育机构"
+      "设立其他高等教育机构，由省、自治区、直辖市人民政府教育行政部门审批")
+    (prerequisites := ["设立其他高等教育机构"])
+
+/-- 第29条第1款第4段：审批设立高等学校和其他高等教育机构遵守国家有关规定义务。 -/
+@[legal_model, legal_non_action] inductive Art29p1Comply where
+  | complyWithNationalApprovalRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p1ComplyScope : LegalModel (List Art29p1Comply) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 29) "1"
+    "审批设立高等学校和其他高等教育机构应当遵守国家有关规定。").literalModel
+    "审批设立高等学校和其他高等教育机构应当遵守国家有关规定。"
+    "对应第29条第1款第4段。"
+    [.complyWithNationalApprovalRules]
+
+@[legal_model] def art29p1ComplyMapping : LegalModel.EnumerationMapping art29p1ComplyScope :=
+  art29p1ComplyScope.mapSingle "审批设立高等学校和其他高等教育机构应当遵守国家有关规定"
+
+@[norm_projection] def art29p1ComplyProjection : LegalModel.EnumerationProjection art29p1ComplyScope :=
+  art29p1ComplyMapping.statement .duty "审批机关"
+    (prerequisites := ["审批设立高等学校和其他高等教育机构"])
+
+/-- 第29条第2款：审批设立高等学校委托专家评议机构评议程序。 -/
+@[legal_model, legal_non_action] inductive Art29p2Review where
+  | commissionExpertPanelReview
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p2Scope : LegalModel (List Art29p2Review) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 29) "2"
+    "审批设立高等学校，应当委托由专家组成的评议机构评议。").literalModel
+    "审批设立高等学校应当委托由专家组成的评议机构评议。"
+    "对应第29条第2款。"
+    [.commissionExpertPanelReview]
+
+@[legal_model] def art29p2Mapping : LegalModel.EnumerationMapping art29p2Scope :=
+  art29p2Scope.mapSingle "审批设立高等学校，应当委托由专家组成的评议机构评议"
+
+@[norm_projection] def art29p2Projection : LegalModel.EnumerationProjection art29p2Scope :=
+  art29p2Mapping.statement .procedure "审批机关"
+    (prerequisites := ["审批设立高等学校"])
+
+/-- 第29条第3款前段：重大事项由第一款规定审批机关审批职权。 -/
+@[legal_model, legal_non_action] inductive Art29p3Major where
+  | approveMajorInstitutionalChanges
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p3MajorScope : LegalModel (List Art29p3Major) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 29) "3"
+    "高等学校和其他高等教育机构分立、合并、终止，变更名称、类别和其他重要事项，由本条第一款规定的审批机关审批；").literalModel
+    "高等学校和其他高等教育机构分立合并终止及重要变更由第一款审批机关审批。"
+    "对应第29条第3款前段。"
+    [.approveMajorInstitutionalChanges]
+
+@[legal_model] def art29p3MajorMapping : LegalModel.EnumerationMapping art29p3MajorScope :=
+  art29p3MajorScope.mapSingle "高等学校和其他高等教育机构分立、合并、终止，变更名称、类别和其他重要事项，由本条第一款规定的审批机关审批"
+
+@[norm_projection] def art29p3MajorProjection : LegalModel.EnumerationProjection art29p3MajorScope :=
+  art29p3MajorMapping.statement .authority "本条第一款规定的审批机关"
+    (decode := art29p3MajorMapping.decodeExact
+      "审批高等学校和其他高等教育机构分立、合并、终止，变更名称、类别和其他重要事项"
+      "高等学校和其他高等教育机构分立、合并、终止，变更名称、类别和其他重要事项，由本条第一款规定的审批机关审批")
+    (prerequisites := ["高等学校和其他高等教育机构分立、合并、终止，变更名称、类别和其他重要事项"])
+
+/-- 第29条第3款后段：修改章程按管理权限报相应教育行政部门核准程序。 -/
+@[legal_model, legal_non_action] inductive Art29p3Charter where
+  | submitCharterAmendmentForApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p3CharterScope : LegalModel (List Art29p3Charter) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 29) "3"
+    "修改章程，应当根据管理权限，报国务院教育行政部门或者省、自治区、直辖市人民政府教育行政部门核准。").literalModel
+    "修改章程应当根据管理权限报相应教育行政部门核准。"
+    "对应第29条第3款后段。"
+    [.submitCharterAmendmentForApproval]
+
+@[legal_model] def art29p3CharterMapping : LegalModel.EnumerationMapping art29p3CharterScope :=
+  art29p3CharterScope.mapSingle "修改章程，应当根据管理权限，报国务院教育行政部门或者省、自治区、直辖市人民政府教育行政部门核准"
+
+@[norm_projection] def art29p3CharterProjection : LegalModel.EnumerationProjection art29p3CharterScope :=
+  art29p3CharterMapping.statement .procedure "高等学校"
+    (prerequisites := ["修改章程"])
+
+/-- 第30条第1款第1句：高等学校自批准设立之日起取得法人资格效力。 -/
+@[legal_model, legal_non_action] inductive Art30p1LegalPerson where
+  | acquireLegalPersonStatus
+  deriving DecidableEq, Repr
+
+@[legal_model] def art30p1LegalPersonScope : LegalModel (List Art30p1LegalPerson) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 30) "1"
+    "高等学校自批准设立之日起取得法人资格。").literalModel
+    "高等学校自批准设立之日起取得法人资格。"
+    "对应第30条第1款第1句。"
+    [.acquireLegalPersonStatus]
+
+@[legal_model] def art30p1LegalPersonMapping : LegalModel.EnumerationMapping art30p1LegalPersonScope :=
+  art30p1LegalPersonScope.mapSingle "高等学校自批准设立之日起取得法人资格"
+
+@[norm_projection] def art30p1LegalPersonProjection : LegalModel.EnumerationProjection art30p1LegalPersonScope :=
+  art30p1LegalPersonMapping.statement .effect "高等学校"
+    (decode := art30p1LegalPersonMapping.decodeWrapped "高等学校")
+    (prerequisites := ["批准设立"])
+    (proceduralTiming := some "自批准设立之日起")
+
+/-- 第30条第1款第2句：高等学校校长为法定代表人界定。 -/
+@[legal_model, legal_non_action] inductive Art30p1Rep where
+  | presidentAsLegalRepresentative
+  deriving DecidableEq, Repr
+
+@[legal_model] def art30p1RepScope : LegalModel (List Art30p1Rep) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 30) "1"
+    "高等学校的校长为高等学校的法定代表人。").literalModel
+    "高等学校的校长为高等学校的法定代表人。"
+    "对应第30条第1款第2句。"
+    [.presidentAsLegalRepresentative]
+
+@[legal_model] def art30p1RepMapping : LegalModel.EnumerationMapping art30p1RepScope :=
+  art30p1RepScope.mapSingle "高等学校的校长为高等学校的法定代表人"
+
+@[norm_projection] def art30p1RepProjection : LegalModel.EnumerationProjection art30p1RepScope :=
+  art30p1RepMapping.statement .composition "高等学校的校长"
+    (decode := art30p1RepMapping.decodeWrapped "高等学校的校长")
+
+/-- 第30条第2款词项映射（上游抽取对同一整句重复产出两条同引文记录，保留完整原文映射并如实呈现部分覆盖边界）。 -/
+@[legal_model, legal_non_action] inductive Art30p2Civil where
+  | enjoyCivilRightsAndBearCivilLiability
+  deriving DecidableEq, Repr
+
+@[legal_model] def art30p2Scope : LegalModel (List Art30p2Civil) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 30) "2"
+    "高等学校在民事活动中依法享有民事权利，承担民事责任。").literalModel
+    "高等学校在民事活动中依法享有民事权利并承担民事责任。"
+    "对应第30条第2款；上游全国抽取层对同一引文重复拆分两条记录，无法按唯一引文投影，如实保留部分覆盖边界。"
+    [.enjoyCivilRightsAndBearCivilLiability]
+
+@[legal_model] def art30p2Mapping : LegalModel.EnumerationMapping art30p2Scope :=
+  art30p2Scope.mapSingle "高等学校在民事活动中依法享有民事权利，承担民事责任"
 
 end CnLaw.Semantics.HigherEducation.Establishment

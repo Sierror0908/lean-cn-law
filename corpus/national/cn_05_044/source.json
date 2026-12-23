@@ -1,0 +1,31 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_044",
+    "title_zh": "中华人民共和国车船税法",
+    "edition": "2019-04-23",
+    "effective": "2019-04-23",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/车船税法",
+    "body_sha256": "f89a6a6c50e59d293a087defa68b9a7c071664c7154cbef0fa1519073ea21600",
+    "statute_sha256": "f89a6a6c50e59d293a087defa68b9a7c071664c7154cbef0fa1519073ea21600",
+    "sha256": "bc6f1409b2401c92062a9225a84e537bc52bb33d65028036b0d918fe94ccfe17",
+    "files_sha256": {
+      "第001条.md": "c7ad12e75a12592c2e763825bace0db72c61aa21d924be9364978d1f1f77b7ed",
+      "第002条.md": "14120a897677d4941ac4fc79e5ce6b86956d59470fc4f882cd418e8455212de9",
+      "第003条.md": "00d1f3b7219db69d273e3e48bb9f62e60ed0e960d5b81efb307b92651cc357c4",
+      "第004条.md": "99bfdec4e6ba71d2eeb6e51bda0d98b8d884327a9ee0b80d868ca21b53ac434a",
+      "第005条.md": "674c0043156f61a61a1ea6a2dc7f946ef3b52974545c48cbe48a92cff56a8854",
+      "第006条.md": "1c5f63aa45a12cec1725ae9881689513881cd0a24638eb5c07c748e0d0253e8e",
+      "第007条.md": "48ebd59e2e9296826d91b491bcb7b286dc41efd20e31686bcc7796e7b19645bf",
+      "第008条.md": "27516a8e8a556a0ed5b7b4053b6e579314d708d9d866c08ac8967a417ba29a61",
+      "第009条.md": "318235d7873908b1a16aa2ac49f591b9137dd1ed99520247bed94e3687984644",
+      "第010条.md": "17cb3b7c344681dc8d0ef05692c564647ead985efba7ab3e03809917f2128420",
+      "第011条.md": "6bffec6451f82deb70f5107b06cbf1b78b05bf9f1aa171ebbd1b797a88e9ef89",
+      "第012条.md": "a8a3b3b0100bcb8ffbf586fb2f8a3dc60246ca56a7bed1cd97f31d71bf5b7745",
+      "第013条.md": "bb39f1035ea01c58f1745b9e6df495d744488d5e072a32657ad74fb08f7e0ec5"
+    }
+  }
+]

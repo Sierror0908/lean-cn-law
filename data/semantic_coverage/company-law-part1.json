@@ -1,0 +1,818 @@
+[
+  {
+    "law_id": "cn_03_007",
+    "article": "1",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art1_purpose_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "2",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art2_scope_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "3",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art3_personality_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art4_liability_and_rights_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "5",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art5_charter_binding_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "6",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art6_company_name_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "7",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art7_name_suffix_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "8",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art8_domicile_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "9",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art9_business_scope_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art10_legal_rep_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "11",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art11_legal_rep_effects_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "12",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art12_form_conversion_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art13_subsidiary_vs_branch_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art14_investment_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art15_investment_and_guarantee_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "16",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art16_employee_protection_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art17_union_and_democracy_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "18",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art18_party_org_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art19_good_faith_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art20_social_responsibility_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "21",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art21_abuse_liability_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art22_related_party_harm_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art23_veil_piercing_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art24_electronic_meetings_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art25_resolution_void_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art26_revocable_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art27_non_existent_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.GeneralProvisions",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art28_post_invalidation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art29_incorporation_application_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art30_filing_materials_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art31_registration_decision_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art32_registration_items_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art33_business_license_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "34",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art34_change_registration_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art35_change_filing_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art36_license_reissue_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art37_deregistration_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art38_branch_registration_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art39_fraud_revocation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "40",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art40_enterprise_publicity_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Registration",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.Registration.art41_digital_service_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art42_shareholder_cap_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art43_formation_agreement_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art44_pre_incorporation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art45_joint_charter_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "46",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art46_charter_contents_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art47_five_year_limit_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art48_contribution_forms_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art49_contribution_default_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art50_founders_joint_liability_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art51_board_call_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art52_forfeiture_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "53",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art53_capital_withdrawal_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art54_accelerated_contribution_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art55_contribution_cert_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "56",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art56_shareholder_register_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcFormation.art57_inspection_right_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art58_shareholders_meeting_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art59_meeting_powers_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art60_single_shareholder_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art61_first_meeting_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "62",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art62_extraordinary_trigger_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "63",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art63_convocation_ladder_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art64_notice_and_minutes_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art65_voting_weight_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "66",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art66_resolution_thresholds_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art67_board_powers_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art68_board_composition_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "69",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art69_llc_audit_committee_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "70",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art70_director_term_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art71_director_removal_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "72",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art72_board_convocation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "73",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art73_llc_board_voting_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art74_llc_manager_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "75",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art75_llc_sole_director_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "76",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art76_llc_supervisory_board_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "77",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art77_supervisor_term_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "78",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art78_supervisory_powers_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "79",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art79_supervisor_investigation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "80",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art80_officer_cooperation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "81",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art81_llc_supervisory_meetings_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "82",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art82_supervisory_expenses_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcGovernance.art83_small_llc_supervisor_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art84_transfer_and_preemption_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art84_30day_candidates_exact_disagreement_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art84_30day_candidates_disagree_witness"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art85_enforcement_transfer_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art85_20day_candidates_exact_disagreement_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art85_20day_candidates_disagree_witness"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art86_register_effect_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "87",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art87_post_transfer_docs_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "88",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art88_transfer_contribution_liability_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "89",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art89_buyout_right_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.LlcEquityTransfer",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.LlcEquityTransfer.art90_inheritance_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "91",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art91_incorporation_modes_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "92",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art92_promoter_count_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "93",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art93_promoter_agreement_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "94",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art94_promoter_charter_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "95",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art95_jsc_charter_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "96",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art96_offering_bar_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "97",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art97_promoter_subscription_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "98",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art98_pre_establishment_payment_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "99",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art99_promoters_joint_liability_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "100",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art100_public_offering_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "101",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art101_capital_verification_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "102",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art102_jsc_register_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "103",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art103_organizational_meeting_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "104",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art104_org_meeting_vote_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "105",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art105_refund_and_withdrawal_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "106",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art106_post_meeting_registration_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "107",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art107_cross_ref_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "108",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art108_net_asset_cap_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "109",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art109_doc_placement_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "110",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscFormation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscFormation.art110_jsc_inspection_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "111",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art111_jsc_meeting_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "112",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art112_jsc_powers_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "113",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art113_extraordinary_meeting_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "114",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art114_jsc_convocation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "115",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art115_notice_and_proposal_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "117",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art117_cumulative_voting_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "118",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art118_proxy_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "119",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art119_jsc_minutes_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "120",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art120_jsc_board_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "121",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art121_jsc_audit_committee_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "122",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art122_jsc_chair_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "123",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art123_jsc_board_meetings_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "124",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art124_jsc_board_voting_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "125",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art125_board_proxy_and_dissent_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "126",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art126_jsc_manager_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "127",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art127_concurrent_manager_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "128",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art128_jsc_sole_director_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "129",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art129_remuneration_disclosure_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "130",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art130_jsc_supervisory_board_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "131",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art131_jsc_supervisory_powers_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "132",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art132_jsc_supervisory_meetings_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "133",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.JscGovernance",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.JscGovernance.art133_small_jsc_supervisor_iff"
+  }
+]

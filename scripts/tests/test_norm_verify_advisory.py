@@ -39,6 +39,34 @@ def article_mappings(units, terms):
 
 
 class NormVerifyAdvisoryTest(unittest.TestCase):
+    def test_combined_gates_share_only_exact_imports_and_only_within_one_run(self):
+        from generation import build_norm_verify as verifier
+
+        calls = []
+        def gate(registrations, base, *, discover):
+            self.assertEqual(base, "base")
+            for imports in (("A",), ("A",), ("B",)):
+                calls.append(discover.keywords["scan"](imports))
+
+        args = ["build_norm_verify.py", "--required-base", "base", "--require-complete-base", "base"]
+        with patch.object(sys, "argv", args), \
+                patch.object(verifier, "scan_compiled_bindings", side_effect=lambda modules: modules[0]) as scan, \
+                patch.object(verifier, "verify_required_projections", side_effect=gate), \
+                patch.object(verifier, "verify_complete_articles") as complete:
+            def second_gate(registrations, base, *, discover):
+                calls.append(discover.keywords["scan"](("B",)))
+            complete.side_effect = second_gate
+            verifier.main()
+            verifier.main()
+            self.assertEqual(calls, ["A", "A", "B", "B"] * 2)
+            self.assertEqual(scan.call_count, 4)
+            complete.side_effect = SystemExit("incomplete articles")
+            with self.assertRaisesRegex(SystemExit, "incomplete articles"):
+                verifier.main()
+            with patch.object(sys, "argv", args[:-1] + ["different"]), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    verifier.main()
+
     def test_repeated_excerpt_cannot_gain_coverage_from_two_longer_quotes(self):
         from generation.build_norm_verify import complete_article_errors, full_article_conclusion
         unit = "甲机关；乙机关。"
@@ -335,10 +363,20 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
                     self.assertEqual(result["ambiguousSourceSpans"],
                                      [dict(start=0, end=3, text="甲甲甲")])
                     self.assertEqual((result["mapped"], result["extracted"]), (0, 0))
-                    self.assertEqual(result["definiteOmissions"], [])
                     row = dict(result, law="fixture", edition="v1", article=1, suffix=0,
                                owners=["Fixture.A"])
-                    self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+                    if path == "missing":
+                        # An unresolved citation with no resolvable paragraph
+                        # keeps article-wide conservative suppression.
+                        self.assertEqual(result["definiteOmissions"], [])
+                        self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+                    else:
+                        # When the failing citation belongs to paragraph 1,
+                        # paragraph 2's wholly unmapped record is still visible.
+                        self.assertEqual(result["definiteOmissions"],
+                            [dict(path="2", quote="乙。", reason="whole actual record lacks mapped material")])
+                        error, = complete_article_errors([], [row], {"Fixture.A"})
+                        self.assertEqual(error["reason"], "definite omission")
                     error, = complete_article_errors([dict(row, status="complete")], [row], {"Fixture.A"})
                     self.assertEqual(error["reason"], "confirmed coverage regressed")
 
@@ -610,6 +648,73 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
         self.assertEqual(ambiguous["definiteOmissions"],[])
         self.assertEqual(len(ambiguous["ambiguousSourceSpans"]),2)
 
+    def test_unresolved_citation_location_does_not_hide_another_paragraph_gap(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        one, two = "机关决定，机关执行。", "应当公开结果。"
+        units = {"0": "\n".join([one, two]), "1": one, "2": two}
+        def mapping(path, quote, spans):
+            return {"key": ["fixture", "v1", 1, 0, path, quote], "spans": spans}
+        records = [{"path": "1", "quote": one, "verified": True},
+                   {"path": "2", "quote": two, "verified": False}]
+        exact = [mapping("1", one, [[0, len(one)]]), mapping("2", two, [[0, 2]])]
+        clear = full_article_conclusion(units, exact, records, exact)
+        self.assertFalse(clear["unresolvedMappingLocation"])
+        article = dict(clear, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture"])
+        self.assertEqual(complete_article_errors([], [article], {"Fixture"})[0]["reason"],
+                         "definite source mapping gap")
+        # A quotation that cannot be located at all leaves the first
+        # paragraph's placement unresolved. That uncertainty belongs to that
+        # paragraph only; the second paragraph's certain gap is still reported.
+        missing = [mapping("1", "不在该款原文中的引文", [[0, 2]]), mapping("2", two, [[0, 2]])]
+        scoped = full_article_conclusion(units, missing, records, missing)
+        self.assertTrue(scoped["unresolvedMappingLocation"])
+        self.assertEqual(scoped["unresolvedMappingPaths"], ["1"])
+        self.assertEqual(scoped["unresolvedMappingRanges"],
+                         [{"path": "1", "start": 0, "end": len(one)}])
+        self.assertTrue(scoped["unresolvedMappingLocation"] and scoped["status"] == "partial")
+        article = dict(scoped, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture"])
+        failure = complete_article_errors([], [article], {"Fixture"})[0]
+        self.assertEqual(failure["reason"], "definite source mapping gap")
+        self.assertEqual([gap["text"] for gap in failure["sourceGaps"]], ["公开结果"])
+        # Reports without per-paragraph ranges keep the older article-wide
+        # suppression instead of guessing a narrower scope.
+        legacy = {field: value for field, value in article.items()
+                  if field not in ("unresolvedMappingPaths", "unresolvedMappingRanges")}
+        self.assertEqual(complete_article_errors([], [legacy], {"Fixture"}), [])
+
+    def test_unresolved_ranges_use_pinned_paragraphs_even_with_repeated_text(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = parsed_article_units("第一条 甲。\n乙甲。")
+        records = [dict(path=p, quote=units[p], verified=False) for p in ("1", "2")]
+        missing = dict(key=["fixture", "v1", 1, 0, "1", "丙"], spans=[[0, 1]])
+        second = dict(key=["fixture", "v1", 1, 0, "2", units["2"]], spans=[[0, 1]])
+        for mappings in ([missing], [missing, second]):
+            with self.subTest(mappings=mappings):
+                result = full_article_conclusion(units, mappings, records, [])
+                self.assertEqual(result["unresolvedMappingRanges"], [dict(path="1", start=0, end=2)])
+                row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["F"])
+                error, = complete_article_errors([], [row], {"F"})
+                if len(mappings) == 1:
+                    self.assertEqual(error["reason"], "definite omission")
+                    self.assertEqual([o["path"] for o in error["omissions"]], ["2"])
+                else:
+                    self.assertEqual(error["reason"], "definite source mapping gap")
+                    self.assertEqual(error["sourceGaps"], [dict(start=4, end=5, text="甲")])
+
+    def test_unresolved_item_and_incomplete_paragraph_structure(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = parsed_article_units("第一条 甲：\n（一）通知。\n（二）公开。\n乙。\n丙。")
+        records = [dict(path=p, quote=units[p], verified=False) for p in ("1.2", "2", "3")]
+        missing = [dict(key=["fixture", "v1", 1, 0, "1.1", "丁"], spans=[[0, 1]])]
+        result = full_article_conclusion(units, missing, records, [])
+        self.assertEqual(result["unresolvedMappingRanges"], [dict(path="1.1", start=0, end=len(units["1"]))])
+        self.assertEqual([o["path"] for o in result["definiteOmissions"]], ["2", "3"])
+        del units["2"]
+        result = full_article_conclusion(units, missing, records, [])
+        self.assertEqual(result["unresolvedMappingRanges"], [dict(path="1.1", start=0, end=len(units["0"]))])
+        row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["F"])
+        self.assertEqual(complete_article_errors([], [row], {"F"}), [])
+
     def test_nested_role_terms_disambiguate_without_crediting_repeated_independent_sites(self):
         from generation.build_norm_verify import mapped_text_coverage
         one = mapped_text_coverage("主任、副主任",["主任","副主任"])
@@ -647,6 +752,8 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
         self.assertEqual(count,1)
         self.assertIn("RecordCoverageRow.reviewTarget?", driver)
         self.assertIn("code-revision", driver)
+        self.assertIn("private def reportCase1 : IO Unit := do", driver)
+        self.assertIn("def main : IO Unit := do\n  reportCase1", driver)
         self.assertIn("Fixture.rule.reading.source", driver)
         self.assertIn("Fixture.second.reading.source", driver)
         self.assertNotIn("Fixture.other.reading.source", driver)
@@ -756,6 +863,19 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
         self.assertIn('def z := "lookup"', rendered)
         with self.assertRaisesRegex(ValueError, "does not call lookup"):
             render_review_scope('-- lookup\ndef y := xs.lookup key\n', True)
+
+    def test_expiry_span_must_not_clip_the_event(self):
+        for before, quote, after in (("期限届", "满七日", "前"),
+                                     ("有效期届 ", "满三十日", "前"),
+                                     ("期限届", "满六十日", "内")):
+            with self.subTest(before=before, quote=quote):
+                text = before + quote + after
+                self.assertIsNone(parse_diagnostic_span(text, len(before), len(before + quote)))
+        text = "自原因消除之日起满六个月，时效届满。"
+        start = text.index("满六个月")
+        token = parse_diagnostic_span(text, start, start + 4)
+        self.assertIsNotNone(token)
+        self.assertEqual((token.op, token.amount, token.unit), ("ge", 6, "calendarMonth"))
 
     def test_negation_boundaries(self):
         cases = [
@@ -1014,3 +1134,57 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
                 for source in ("corpus/alias/../../../outside.md", "corpus/missing/../x.md"):
                     with self.subTest(source=source), self.assertRaisesRegex(ValueError, "invalid corpus"):
                         render_argument({"text": source}, out)
+
+    def test_text_mapping_inventory_is_invariant_under_binding_order(self):
+        from generation.build_norm_verify import text_mapping_inventory
+
+        bindings = [
+            {
+                "directModel": True,
+                "registration": "registered",
+                "law": "cn_01_001",
+                "edition": "2018-03-11",
+                "article": 128,
+                "suffix": 0,
+                "paragraph": "1",
+                "quotation": "中华人民共和国人民法院是国家的审判机关。",
+                "module": "CnLaw.Semantics.Constitutional.Court.Demo",
+                "declaration": "CnLaw.Semantics.Constitutional.Court.Demo.m1",
+                "mappedText": [{"terms": ["人民法院"]}],
+            },
+            {
+                "directModel": True,
+                "registration": "registered",
+                "law": "cn_01_001",
+                "edition": "2018-03-11",
+                "article": 2,
+                "suffix": 0,
+                "paragraph": "1",
+                "quotation": "中华人民共和国的一切权力属于人民。",
+                "module": "CnLaw.Semantics.Constitution.Art2",
+                "declaration": "CnLaw.Semantics.Constitution.Art2.m2",
+                "mappedText": [{"terms": ["人民"]}],
+            },
+            {
+                "directModel": True,
+                "registration": "registered",
+                "law": "cn_01_001",
+                "edition": "2018-03-11",
+                "article": 128,
+                "suffix": 0,
+                "paragraph": "1",
+                "quotation": "人民法院",
+                "module": "CnLaw.Semantics.Administrative.Agency.Demo",
+                "declaration": "CnLaw.Semantics.Administrative.Agency.Demo.m3",
+                "mappedText": [{"terms": ["人民法院"]}],
+            },
+        ]
+        forward = text_mapping_inventory(bindings, include_terms=True)
+        reversed_order = text_mapping_inventory(list(reversed(bindings)), include_terms=True)
+        rotated = text_mapping_inventory([bindings[2], bindings[0], bindings[1]], include_terms=True)
+        self.assertEqual(forward, reversed_order)
+        self.assertEqual(forward, rotated)
+        self.assertEqual(
+            [tuple(row["key"]) for row in forward],
+            sorted(tuple(row["key"]) for row in forward),
+        )

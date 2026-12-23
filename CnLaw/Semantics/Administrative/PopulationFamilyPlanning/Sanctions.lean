@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -13,7 +14,7 @@ namespace CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art39 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_039", "2021-08-20", ⟨39, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_039", "2021-08-20", 39, "1"⟩
   quotation := "严禁利用超声技术和其他技术手段进行非医学需要的胎儿性别鉴定；严禁非医学需要的选择性别的人工终止妊娠。"
 
 /-- 技术鉴定指以超声或其他技术手段鉴定胎儿性别，终止妊娠须有选择性别要素。
@@ -36,8 +37,8 @@ theorem prohibited_iff (i t m : FactStatus) :
   cases i <;> cases t <;> cases m <;> decide
 
 @[legal_source] def art40 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_039", "2021-08-20", ⟨40, 0⟩, "1"⟩
-  quotation := "违反本法规定，有下列行为之一的，由卫生健康主管部门责令改正，给予警告，没收违法所得；违法所得一万元以上的，处违法所得二倍以上六倍以下的罚款；没有违法所得或者违法所得不足一万元的，处一万元以上三万元以下的罚款；情节严重的，由原发证机关吊销执业证书；构成犯罪的，依法追究刑事责任：\n（一）非法为他人施行计划生育手术的；\n（二）利用超声技术和其他技术手段为他人进行非医学需要的胎儿性别鉴定或者选择性别的人工终止妊娠的。"
+  provision := ⟨.registered "cn_04_039", "2021-08-20", 40, "1"⟩
+  quotation := "违反本法规定，有下列行为之一的，由卫生健康主管部门责令改正，给予警告，没收违法所得；违法所得一万元以上的，处违法所得二倍以上六倍以下的罚款；没有违法所得或者违法所得不足一万元的，处一万元以上三万元以下的罚款；情节严重的，由原发证机关吊销执业证书；构成犯罪的，依法追究刑事责任:\n（一）非法为他人施行计划生育手术的；\n（二）利用超声技术和其他技术手段为他人进行非医学需要的胎儿性别鉴定或者选择性别的人工终止妊娠的。"
 
 /-- 第（一）项的手术须属非法计划生育手术。为他人这一条件也适用于第（二）项。
 第二项的技术手段由具体行为事实核定。 -/
@@ -147,5 +148,60 @@ example : assess .established .negated .negated .established .negated .establish
     covered .established .negated .negated .established .established = .negated ∧
     covered .established .negated .negated .established .undetermined = .undetermined ∧
     covered .established .established .negated .negated .established = .established := by decide
+
+/-! ## 法条原文规范抽取对照投影（第 39、40 条） -/
+
+@[legal_model, legal_non_action] inductive SanctionsNormClause where
+  | art39Prohibition | art40PenaltyIntro
+  deriving DecidableEq, Repr
+
+@[legal_model, legal_non_action] inductive Art40ViolationItem where
+  | illegalSurgeryForOthers
+  | sexSelectionForOthers
+  deriving DecidableEq, Repr
+
+@[legal_model] def art39ProhibitionScope : LegalModel (List SanctionsNormClause) :=
+  LegalModel.literal art39
+    "严禁非医学需要的胎儿性别鉴定及选择性别的人工终止妊娠。"
+    "限第39条第1款。" [.art39Prohibition]
+@[legal_model] def art39ProhibitionMapping :=
+  art39ProhibitionScope.mapSingleExplicit
+    "严禁利用超声技术和其他技术手段进行非医学需要的胎儿性别鉴定；严禁非医学需要的选择性别的人工终止妊娠。"
+    [.art39Prohibition]
+@[norm_projection] def art39ProhibitionProjection :=
+  art39ProhibitionMapping.statement .prohibition "任何单位和个人"
+    (decode := art39ProhibitionMapping.decodeExact
+      "利用超声技术和其他技术手段进行非医学需要的胎儿性别鉴定；非医学需要的选择性别的人工终止妊娠"
+      "严禁利用超声技术和其他技术手段进行非医学需要的胎儿性别鉴定；严禁非医学需要的选择性别的人工终止妊娠。")
+
+@[legal_model] def art40PenaltyIntroScope : LegalModel (List SanctionsNormClause) :=
+  LegalModel.literal
+    (.inEdition ⟨"cn_04_039", "2021-08-20"⟩ 40 "1"
+      "违反本法规定，有下列行为之一的，由卫生健康主管部门责令改正，给予警告，没收违法所得；违法所得一万元以上的，处违法所得二倍以上六倍以下的罚款；没有违法所得或者违法所得不足一万元的，处一万元以上三万元以下的罚款；情节严重的，由原发证机关吊销执业证书；构成犯罪的，依法追究刑事责任:")
+    "第40条列举两项违法行为的行政处罚与刑事责任统领罚则。"
+    "上游规范抽取记录仅截录冒号前统领句，第（一）（二）项由 art40ItemsMapping 完整映射。"
+    [.art40PenaltyIntro]
+@[legal_model] def art40PenaltyIntroMapping :=
+  art40PenaltyIntroScope.mapSingleExplicit
+    "违反本法规定，有下列行为之一的，由卫生健康主管部门责令改正，给予警告，没收违法所得；违法所得一万元以上的，处违法所得二倍以上六倍以下的罚款；没有违法所得或者违法所得不足一万元的，处一万元以上三万元以下的罚款；情节严重的，由原发证机关吊销执业证书；构成犯罪的，依法追究刑事责任:"
+    [.art40PenaltyIntro]
+@[norm_projection] def art40PenaltyIntroProjection :=
+  art40PenaltyIntroMapping.statement .penalty "违反本法规定的行为人"
+    (decode := art40PenaltyIntroMapping.decodeExact
+      "由卫生健康主管部门责令改正，给予警告，没收违法所得；并处罚款；情节严重的吊销执业证书；构成犯罪的追究刑事责任"
+      "违反本法规定，有下列行为之一的，由卫生健康主管部门责令改正，给予警告，没收违法所得；违法所得一万元以上的，处违法所得二倍以上六倍以下的罚款；没有违法所得或者违法所得不足一万元的，处一万元以上三万元以下的罚款；情节严重的，由原发证机关吊销执业证书；构成犯罪的，依法追究刑事责任:")
+    (prerequisites := ["非法为他人施行计划生育手术",
+      "利用超声技术和其他技术手段为他人进行非医学需要的胎儿性别鉴定或者选择性别的人工终止妊娠"])
+    (quantityConstraint := some "违法所得一万元以上的，处违法所得二倍以上六倍以下的罚款；没有违法所得或者违法所得不足一万元的，处一万元以上三万元以下的罚款")
+
+@[legal_model] def art40ItemsScope : LegalModel (List Art40ViolationItem) :=
+  LegalModel.literal art40
+    "完整映射第40条第（一）（二）项所列两类违法行为原文。"
+    "弥补上游抽取记录在冒号处截断导致两项分目未进入单条引文的范围。"
+    [.illegalSurgeryForOthers, .sexSelectionForOthers]
+@[legal_model] def art40ItemsMapping :=
+  art40ItemsScope.mapAtoms
+    [("（一）非法为他人施行计划生育手术的；", .illegalSurgeryForOthers),
+     ("（二）利用超声技术和其他技术手段为他人进行非医学需要的胎儿性别鉴定或者选择性别的人工终止妊娠的。", .sexSelectionForOthers)]
 
 end CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions

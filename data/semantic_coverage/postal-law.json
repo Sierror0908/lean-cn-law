@@ -1,0 +1,602 @@
+[
+  {
+    "law_id": "cn_05_006",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.legislativeGoals_complete"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.universalService_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.universalService_duty_requires_postal"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.correspondence_inspection_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.correspondence_blocks_unlisted_organ"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.correspondence_requires_procedure"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.subProvincial_requires_state_council_establishment"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.letterMonopoly_breach_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.qualityAndSafety_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "7",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.fourOrganCoordination_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "8",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.facilityPlanning_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.publicVenueOutlet_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.letterbox_substitute_requires_order_and_expiry"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.letterbox_no_substitute_before_order"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.processingFacility_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.expropriation_barred_without_resettlement"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.expropriation_continuity_required_before_completion"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.GeneralAndFacilities.facility_interference_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.postalBusinessLines_complete"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.universalService_printedMatter_cliff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.universalService_parcel_cliff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.specialService_free_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "16",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.stateSubsidy_eligible_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "17",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.universalServiceFund_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "18",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.businessSeparation_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.deliveryTimeAndNorm_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.mandatoryDisclosure_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.art22_pre_civil_code_equivalent"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.art22_post_2021_disagreement"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.art22_date_boundaries"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.addressing_user_duty_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.prohibited_always_violates_art24"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.letter_content_inspection_always_unlawful"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.nonLetter_acceptance_requires_spot_inspection"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.UniversalServiceAndOperation.contraband_crossBorder_routes_to_customs"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.priorityTransport_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.markedVehicle_exemption_requires_consent_and_safety"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.markedVehicle_nonCommercial_enterprise_use_outside_art28_3"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.maritime_mail_exempt_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.customsSupervision_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.quarantine_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.deliveryFacilitation_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.art33_six_month_strict_boundary_and_clamping"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.art34_leap_year_escheat_boundary"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "35",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.art35_breach_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.art36_coop_requires_both"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.prohibitedContentKinds_complete"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.prohibitedInterferenceActs_complete"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.tariffRegime_exclusive"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "40",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.art40_costData_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.art41_prohibitions_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.commemorative_stricter_than_special"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.art43_notice_90_and_exchange_one_year_edges"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.TransportDeliveryAndPeriods.art44_flawed_but_legible_still_usable"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art53_4_requires_both_license_and_registration"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "54",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art54_filing_required_on_any_change"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art57_data_required_when_requested"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "58",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art58_cessation_requires_all_three"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art59_express_compensation_civil_not_art47"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art59_propagates_art22_and_excludes_postal_privileges"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "60",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art60_training_requires_all_three"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art61_regulator_cannot_open_letter"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art61_seal_seize_require_head_approval"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art62_reporting_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art63_two_officer_edges"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art63_obstruction_requires_lawful_inspection"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "64",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art64_confidentiality_breach_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "65",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art65_thirty_day_reply_edges"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.ExpressAndSupervision.art66_report_handling_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art67_penalty_tiers"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art68_strictly_heavier_than_art67"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art69_employee_has_no_admin_fine"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art70_requires_intent"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art71_criminal_routes_out_of_public_security"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art72_highest_fine_bounds"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art73_never_revokes_license"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art74_routes_to_price_law_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art75_zero_fine_and_subject_asymmetry"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art76_enterprise_vs_employee_bounds"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art77_asymmetry"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art78_mandatory_revocation_for_express"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art79_fine_range"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art80_offenses_complete"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "81",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art81_three_year_leap_and_clamping_edges"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "82",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art82_criminal_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "83",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.LegalLiability.art83_branches_exclusive"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary.parcel_single_edge_and_sum_independent"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary.art84_mail_classification_off_diagonal_gap"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary.art84_books_excluded_from_letter_correspondence"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "85",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary.art85_two_tracks_disjoint"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "86",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary.art86_duty_iff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "87",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.DefinitionsAndSupplementary.art87_commencement_milestones"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis.art75_zero_fine_inverted_against_art73_and_art69"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "78",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis.postal_vs_express_revocation_asymmetry_across_art75_to_78"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis.art38_item2_unmapped_in_chapter8"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis.art41_imitation_outside_art80_item2_trigger"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis.parcel_10kg_universal_vs_50kg_statutory_cliff"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis.mail_hybrid_receipt_signature_unclassified"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis.art22_repealed_contract_law_cascades_via_art59"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "61",
+    "module": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis",
+    "theorem": "CnLaw.Semantics.Economic.PostalLaw.CrossArticleAnalysis.letter_secrecy_cross_article_invariants"
+  }
+]

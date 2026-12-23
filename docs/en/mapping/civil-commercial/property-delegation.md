@@ -352,6 +352,20 @@ Theorems: `art943_information`, `art943_rules`,
 `art943_recipient_boundary`, `art943_information_cases`,
 `art943_channel_cases`.
 
+### Comparing the five paragraphs with the structured records
+
+The [Civil Code, Articles 941–943](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html), was adopted on 28 May 2020 and took effect on 1 January 2021. The article-by-article checks (NormVerify) compare the full quotation, actor, type of rule and operative clauses for each paragraph. The table explains how shortened fields are read.
+
+| Provision | Comparison | Example of a detectable change |
+| --- | --- | --- |
+| 941(1) | Check the service area, the specific work delegated and both categories of recipients. The provider remains responsible to the owners for that work. | Substitute the delegate for the provider or for the owners. |
+| 941(2) | Check the two prohibitions separately. The first structured clause shortens the scope to “全部物业服务”. The full quotation ties that scope to the services the provider owes. | Require both forms of delegation at once or omit the split transfer. |
+| 942(1) | Check the service area separately, then the agreement, property use, common areas, order and reasonable measures for personal and property safety. | Drop landscaping, the requirement of reasonable measures or property safety. |
+| 942(2) | Keep the area, open list of violations and timing. Check intervention, reporting to the competent authority and assistance. | Redirect reports to the owners’ assembly or omit assistance. |
+| 943 | Match the abbreviated “服务事项” to “服务的事项”. Compare nine express information fields and check the open list, periodic disclosure to owners and reporting to both organizations. | Drop fee rates, offer disclosure and reporting as alternatives or omit the owners’ committee. |
+
+When fee rates are missing under Article 943, the remaining items can still be identified and the comparison finds a different list. An unrecognized reformulation remains unresolved. For Article 941(2), the abbreviated field alone cannot establish the scope of the provider’s obligations. That assessment requires the full text and the contract facts. The checks leave contract validity and the reporting interval open.
+
 ### 7. Complete theorem mapping
 
 All names below have the prefix

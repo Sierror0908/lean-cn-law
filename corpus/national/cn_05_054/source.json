@@ -1,0 +1,38 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_054",
+    "title_zh": "中华人民共和国车辆购置税法",
+    "edition": "2018-12-29",
+    "effective": "2019-07-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/车辆购置税法",
+    "body_sha256": "a84ea040da7e8e33b45e847313fe77eb29af4e3bb9a6e9c95f5d4c6df97405dd",
+    "statute_sha256": "a84ea040da7e8e33b45e847313fe77eb29af4e3bb9a6e9c95f5d4c6df97405dd",
+    "sha256": "844547d85632955db7de1f56e9ee237fc03dbb2f5462c8419fd32c25bc8bf6f1",
+    "files_sha256": {
+      "README.md": "989fb777239b706529dd972568ab003abb7858195a7a1258c4c247bb98433423",
+      "第001条.md": "3c05ccd44a4399d1b8c56e1bfb34a176bf782584d30a732d86b9e58f456f73b5",
+      "第002条.md": "c04fbbbe761411134ab5f04e24da2f7c8e597865ca5b84687cf9868b7cead35c",
+      "第003条.md": "688bc293a31af1abac7c680047fda5536afa72f6578807f32649422d99491fb4",
+      "第004条.md": "8365bd71f5198eabd8a1ef871fb8fa97b68e86c8cee0652f4842a6c90b669c77",
+      "第005条.md": "c69bb068d87eb4a4ada61a771df22f53e0b069b9526fd872065ac61d12740d32",
+      "第006条.md": "350d5ee971592456360b18538476b9c932fe7f7732b1130254c0cbdac582e175",
+      "第007条.md": "ad5f1b097301f18f009656957962b47d32a3c2e50361ee0d12189c3573ea0770",
+      "第008条.md": "941e7aec39924a020d214ec3bd583fbe88d5720acd5d22c7d998dacf21e4fd45",
+      "第009条.md": "4c290d0ef98df27038d03974955d43649e92c7b3991bd22986c6f0a5b078133f",
+      "第010条.md": "7a0e89e5b81752a3ede8c1a25090d8e70536ebcb9404acfeb4a256f66fe6861e",
+      "第011条.md": "d21c3a44baa4598bd27d29fd0c16feddb1b232349b686e48edd75981d60c8e06",
+      "第012条.md": "58d0a59257a10915b8717961bc8c945bd3731ab95e2bc5a8f1e78af4f2fddf14",
+      "第013条.md": "3bc6fa78dd961f92b6e61371c79d224d0bbc1405f1ba894af1064366977a5181",
+      "第014条.md": "67dc010e0afa827cefbc99e02d7e39c5f9ec12d0a8e1f66f27ebd2ca3cc4399c",
+      "第015条.md": "c5c101a979201ec5bc3d5f19ea31252aaf3a56c96b949a1f385e24c7115d7cc2",
+      "第016条.md": "ba225eb37642af13462f379b85a666dfe31cad2fefdd9ebbb0f8989a499f225d",
+      "第017条.md": "c1b84916576f556b0325e8933559d7a10434491cacf99fee361d47dff24c0dc3",
+      "第018条.md": "d968fc2bebe0a0412e4d91ed347f8fc5c2987090bc96bfd523ad404ae5805b0a",
+      "第019条.md": "e91c364eb97b99a501f6a755d62607db3a7309b993a0f2747f0f21908c0631e3"
+    }
+  }
+]

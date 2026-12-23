@@ -1,0 +1,5 @@
+## Does time in placement automatically trigger a release opinion?
+
+Article 30 does not itself make the passage of a given number of years a trigger for proposing release. The institution owes an annual evaluation for a person in placement. For an annual sequence in which at least one required finding (genuine repentance or absence of future danger) is ruled out every year, the two findings do not trigger a release opinion in any of those years. For example, the person may lack genuine repentance in year one and show repentance but still pose danger in year two. If both requirements are established in year two, that year's duty to propose release is triggered.
+
+This does not establish that continued placement is lawful or that a court has granted or refused release. A person need not have applied to hold the right to apply; supervisory duties toward the decision and the execution remain distinct. The model settles neither a concrete maximum duration nor other possible remedies. See the [provision mapping](../../mapping/administrative/counterterrorism-placement-education.md).

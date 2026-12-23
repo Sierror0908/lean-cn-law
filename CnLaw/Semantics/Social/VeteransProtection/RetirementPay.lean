@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.TimePeriod
 
@@ -27,23 +28,23 @@ open CnLaw CnLaw.Organization CnLaw.TimePeriod
   monthly : FactStatus
 
 @[legal_source] def art21p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", 21, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2020-11-11", 21, "1"⟩
   quotation := "对退役的军官，国家采取退休、转业、逐月领取退役金、复员等方式妥善安置。"
 
 @[legal_source] def art21p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", 21, "4"⟩
+  provision := ⟨.registered "cn_06_026", "2020-11-11", 21, "4"⟩
   quotation := "服现役满规定年限，以逐月领取退役金方式安置的，按照国家有关规定逐月领取退役金。"
 
 @[legal_source] def art22p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", 22, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2020-11-11", 22, "1"⟩
   quotation := "对退役的军士，国家采取逐月领取退役金、自主就业、安排工作、退休、供养等方式妥善安置。"
 
 @[legal_source] def art22p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", 22, "2"⟩
+  provision := ⟨.registered "cn_06_026", "2020-11-11", 22, "2"⟩
   quotation := "服现役满规定年限，以逐月领取退役金方式安置的，按照国家有关规定逐月领取退役金。"
 
 @[legal_source] def art24p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", 24, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2020-11-11", 24, "1"⟩
   quotation := "退休、转业、逐月领取退役金、复员、自主就业、安排工作、供养等安置方式的适用条件，按照相关法律法规执行。"
 
 
@@ -69,15 +70,15 @@ theorem monthly_iff (p : Placement) :
   cases p.officer <;> cases p.nco <;> simp [FactStatus.or]
 
 @[legal_source] def art22p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", 22, "3"⟩
+  provision := ⟨.registered "cn_06_026", "2020-11-11", 22, "3"⟩
   quotation := "服现役不满规定年限，以自主就业方式安置的，领取一次性退役金。"
 
 @[legal_source] def art23p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", 23, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2020-11-11", 23, "1"⟩
   quotation := "对退役的义务兵，国家采取自主就业、安排工作、供养等方式妥善安置。"
 
 @[legal_source] def art23p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", 23, "2"⟩
+  provision := ⟨.registered "cn_06_026", "2020-11-11", 23, "2"⟩
   quotation := "以自主就业方式安置的，领取一次性退役金。"
 
 
@@ -134,7 +135,7 @@ theorem nco_scope_difference (short : FactStatus) :
   cases short <;> decide
 
 @[legal_source] def art27p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", 27, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2020-11-11", 27, "1"⟩
   quotation := "以逐月领取退役金方式安置的退役军官和军士，被录用为公务员或者聘用为事业单位工作人员的，自被录用、聘用下月起停发退役金，其待遇按照公务员、事业单位工作人员管理相关法律法规执行。"
 
 
@@ -269,5 +270,396 @@ example :
     monthlyBasis.expected p = .established ∧
     stop.expected p e ⟨2024,2,29⟩ = .undetermined ∧
     stop.expected p e ⟨2024,3,1⟩ = .established := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第21、22、23、24、27条） -/
+
+/-- 第21条第1款：国家对退役军官的妥善安置方式。 -/
+@[legal_model, legal_non_action] inductive Art21p1Clause where
+  | placeRetiredOfficers
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p1Scope : LegalModel (List Art21p1Clause) :=
+  art21p1.literalModel
+    "对退役的军官，国家采取退休、转业、逐月领取退役金、复员等方式妥善安置。"
+    "对应第21条第1款。"
+    [.placeRetiredOfficers]
+
+@[legal_model] def art21p1Mapping : LegalModel.EnumerationMapping art21p1Scope :=
+  art21p1Scope.mapSingle "对退役的军官，国家采取退休、转业、逐月领取退役金、复员等方式妥善安置。"
+
+@[norm_projection] def art21p1Projection :
+    LegalModel.EnumerationProjection art21p1Scope :=
+  art21p1Mapping.statement .other "国家"
+    (decode := art21p1Mapping.decodeExact
+      "对退役的军官采取退休、转业、逐月领取退役金、复员等方式妥善安置"
+      "对退役的军官，国家采取退休、转业、逐月领取退役金、复员等方式妥善安置。")
+
+/-- 第21条第2款：以退休方式移交人民政府安置的服务管理与待遇保障义务。 -/
+@[legal_model, legal_non_action] inductive Art21p2Clause where
+  | manageRetiredOfficerBenefits
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p2Scope : LegalModel (List Art21p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 21) "2"
+    "以退休方式移交人民政府安置的，由安置地人民政府按照国家保障与社会化服务相结合的方式，做好服务管理工作，保障其待遇。").literalModel
+    "以退休方式移交人民政府安置的，安置地人民政府做好服务管理并保障其待遇。"
+    "对应第21条第2款。"
+    [.manageRetiredOfficerBenefits]
+
+@[legal_model] def art21p2Mapping : LegalModel.EnumerationMapping art21p2Scope :=
+  art21p2Scope.mapSingle
+    "以退休方式移交人民政府安置的，由安置地人民政府按照国家保障与社会化服务相结合的方式，做好服务管理工作，保障其待遇。"
+
+@[norm_projection] def art21p2Projection :
+    LegalModel.EnumerationProjection art21p2Scope :=
+  art21p2Mapping.statement .duty "安置地人民政府"
+    (decode := art21p2Mapping.decodeExact
+      "按照国家保障与社会化服务相结合的方式，做好服务管理工作，保障其待遇"
+      "以退休方式移交人民政府安置的，由安置地人民政府按照国家保障与社会化服务相结合的方式，做好服务管理工作，保障其待遇。")
+    (prerequisites := ["以退休方式移交人民政府安置"])
+
+/-- 第21条第3款：以转业方式安置的岗位安排与职务职级确定。 -/
+@[legal_model, legal_non_action] inductive Art21p3Clause where
+  | assignTransferredOfficerPost
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p3Scope : LegalModel (List Art21p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 21) "3"
+    "以转业方式安置的，由安置地人民政府根据其德才条件以及服现役期间的职务、等级、所做贡献、专长等和工作需要安排工作岗位，确定相应的职务职级。").literalModel
+    "以转业方式安置的，安置地人民政府安排工作岗位并确定相应职务职级。"
+    "对应第21条第3款。"
+    [.assignTransferredOfficerPost]
+
+@[legal_model] def art21p3Mapping : LegalModel.EnumerationMapping art21p3Scope :=
+  art21p3Scope.mapSingle
+    "以转业方式安置的，由安置地人民政府根据其德才条件以及服现役期间的职务、等级、所做贡献、专长等和工作需要安排工作岗位，确定相应的职务职级。"
+
+@[norm_projection] def art21p3Projection :
+    LegalModel.EnumerationProjection art21p3Scope :=
+  art21p3Mapping.statement .duty "安置地人民政府"
+    (decode := art21p3Mapping.decodeExact
+      "根据其德才条件以及服现役期间的职务、等级、所做贡献、专长等和工作需要安排工作岗位，确定相应的职务职级"
+      "以转业方式安置的，由安置地人民政府根据其德才条件以及服现役期间的职务、等级、所做贡献、专长等和工作需要安排工作岗位，确定相应的职务职级。")
+    (prerequisites := ["以转业方式安置"])
+
+/-- 第21条第4款：军官逐月领取退役金权利。 -/
+@[legal_model, legal_non_action] inductive Art21p4Clause where
+  | officerMonthlyPayRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p4Scope : LegalModel (List Art21p4Clause) :=
+  art21p4.literalModel
+    "服现役满规定年限并以逐月领取退役金方式安置的军官逐月领取退役金。"
+    "对应第21条第4款。"
+    [.officerMonthlyPayRight]
+
+@[legal_model] def art21p4Mapping : LegalModel.EnumerationMapping art21p4Scope :=
+  art21p4Scope.mapSingle "服现役满规定年限，以逐月领取退役金方式安置的，按照国家有关规定逐月领取退役金。"
+
+@[norm_projection] def art21p4Projection :
+    LegalModel.EnumerationProjection art21p4Scope :=
+  art21p4Mapping.statement .right "服现役满规定年限的军官"
+    (decode := art21p4Mapping.decodeExact
+      "按照国家有关规定逐月领取退役金"
+      "服现役满规定年限，以逐月领取退役金方式安置的，按照国家有关规定逐月领取退役金。")
+    (prerequisites := ["服现役满规定年限", "以逐月领取退役金方式安置"])
+    (proceduralTiming := some "逐月")
+
+/-- 第21条第5款：以复员方式安置军官领取复员费权利。 -/
+@[legal_model, legal_non_action] inductive Art21p5Clause where
+  | officerDemobilizationPayRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p5Scope : LegalModel (List Art21p5Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 21) "5"
+    "以复员方式安置的，按照国家有关规定领取复员费。").literalModel
+    "以复员方式安置的军官按照国家有关规定领取复员费。"
+    "对应第21条第5款。"
+    [.officerDemobilizationPayRight]
+
+@[legal_model] def art21p5Mapping : LegalModel.EnumerationMapping art21p5Scope :=
+  art21p5Scope.mapSingle "以复员方式安置的，按照国家有关规定领取复员费。"
+
+@[norm_projection] def art21p5Projection :
+    LegalModel.EnumerationProjection art21p5Scope :=
+  art21p5Mapping.statement .right "以复员方式安置的军官"
+    (decode := art21p5Mapping.decodeExact
+      "按照国家有关规定领取复员费"
+      "以复员方式安置的，按照国家有关规定领取复员费。")
+    (prerequisites := ["以复员方式安置"])
+
+/-- 第22条第1款：国家对退役军士的妥善安置方式。 -/
+@[legal_model, legal_non_action] inductive Art22p1Clause where
+  | placeRetiredNcos
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p1Scope : LegalModel (List Art22p1Clause) :=
+  art22p1.literalModel
+    "对退役的军士，国家采取逐月领取退役金、自主就业、安排工作、退休、供养等方式妥善安置。"
+    "对应第22条第1款。"
+    [.placeRetiredNcos]
+
+@[legal_model] def art22p1Mapping : LegalModel.EnumerationMapping art22p1Scope :=
+  art22p1Scope.mapSingle "对退役的军士，国家采取逐月领取退役金、自主就业、安排工作、退休、供养等方式妥善安置。"
+
+@[norm_projection] def art22p1Projection :
+    LegalModel.EnumerationProjection art22p1Scope :=
+  art22p1Mapping.statement .other "国家"
+    (decode := art22p1Mapping.decodeExact
+      "对退役的军士采取逐月领取退役金、自主就业、安排工作、退休、供养等方式妥善安置"
+      "对退役的军士，国家采取逐月领取退役金、自主就业、安排工作、退休、供养等方式妥善安置。")
+
+/-- 第22条第2款：军士逐月领取退役金权利。 -/
+@[legal_model, legal_non_action] inductive Art22p2Clause where
+  | ncoMonthlyPayRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p2Scope : LegalModel (List Art22p2Clause) :=
+  art22p2.literalModel
+    "服现役满规定年限并以逐月领取退役金方式安置的军士逐月领取退役金。"
+    "对应第22条第2款。"
+    [.ncoMonthlyPayRight]
+
+@[legal_model] def art22p2Mapping : LegalModel.EnumerationMapping art22p2Scope :=
+  art22p2Scope.mapSingle "服现役满规定年限，以逐月领取退役金方式安置的，按照国家有关规定逐月领取退役金。"
+
+@[norm_projection] def art22p2Projection :
+    LegalModel.EnumerationProjection art22p2Scope :=
+  art22p2Mapping.statement .right "服现役满规定年限的军士"
+    (decode := art22p2Mapping.decodeExact
+      "按照国家有关规定逐月领取退役金"
+      "服现役满规定年限，以逐月领取退役金方式安置的，按照国家有关规定逐月领取退役金。")
+    (prerequisites := ["服现役满规定年限", "以逐月领取退役金方式安置"])
+    (proceduralTiming := some "逐月")
+
+/-- 第22条第3款：军士一次性退役金权利。 -/
+@[legal_model, legal_non_action] inductive Art22p3Clause where
+  | ncoLumpSumPayRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p3Scope : LegalModel (List Art22p3Clause) :=
+  art22p3.literalModel
+    "服现役不满规定年限、以自主就业方式安置的军士领取一次性退役金。"
+    "对应第22条第3款。"
+    [.ncoLumpSumPayRight]
+
+@[legal_model] def art22p3Mapping : LegalModel.EnumerationMapping art22p3Scope :=
+  art22p3Scope.mapSingle "服现役不满规定年限，以自主就业方式安置的，领取一次性退役金。"
+
+@[norm_projection] def art22p3Projection :
+    LegalModel.EnumerationProjection art22p3Scope :=
+  art22p3Mapping.statement .right "服现役不满规定年限的军士"
+    (decode := art22p3Mapping.decodeExact
+      "领取一次性退役金"
+      "服现役不满规定年限，以自主就业方式安置的，领取一次性退役金。")
+    (prerequisites := ["服现役不满规定年限", "以自主就业方式安置"])
+    (quantityConstraint := some "一次性退役金")
+
+/-- 第22条第4款：军士安排工作安置的岗位安排义务。 -/
+@[legal_model, legal_non_action] inductive Art22p4Clause where
+  | assignNcoJobPost
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p4Scope : LegalModel (List Art22p4Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 22) "4"
+    "以安排工作方式安置的，由安置地人民政府根据其服现役期间所做贡献、专长等安排工作岗位。").literalModel
+    "以安排工作方式安置的军士由安置地人民政府安排工作岗位。"
+    "对应第22条第4款。"
+    [.assignNcoJobPost]
+
+@[legal_model] def art22p4Mapping : LegalModel.EnumerationMapping art22p4Scope :=
+  art22p4Scope.mapSingle "以安排工作方式安置的，由安置地人民政府根据其服现役期间所做贡献、专长等安排工作岗位。"
+
+@[norm_projection] def art22p4Projection :
+    LegalModel.EnumerationProjection art22p4Scope :=
+  art22p4Mapping.statement .duty "安置地人民政府"
+    (decode := art22p4Mapping.decodeExact
+      "根据其服现役期间所做贡献、专长等安排工作岗位"
+      "以安排工作方式安置的，由安置地人民政府根据其服现役期间所做贡献、专长等安排工作岗位。")
+    (prerequisites := ["以安排工作方式安置"])
+
+/-- 第22条第5款：军士退休安置的服务管理与待遇保障义务。 -/
+@[legal_model, legal_non_action] inductive Art22p5Clause where
+  | manageRetiredNcoBenefits
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p5Scope : LegalModel (List Art22p5Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 22) "5"
+    "以退休方式安置的，由安置地人民政府按照国家保障与社会化服务相结合的方式，做好服务管理工作，保障其待遇。").literalModel
+    "以退休方式安置的军士由安置地人民政府做好服务管理并保障其待遇。"
+    "对应第22条第5款。"
+    [.manageRetiredNcoBenefits]
+
+@[legal_model] def art22p5Mapping : LegalModel.EnumerationMapping art22p5Scope :=
+  art22p5Scope.mapSingle
+    "以退休方式安置的，由安置地人民政府按照国家保障与社会化服务相结合的方式，做好服务管理工作，保障其待遇。"
+
+@[norm_projection] def art22p5Projection :
+    LegalModel.EnumerationProjection art22p5Scope :=
+  art22p5Mapping.statement .duty "安置地人民政府"
+    (decode := art22p5Mapping.decodeExact
+      "按照国家保障与社会化服务相结合的方式，做好服务管理工作，保障其待遇"
+      "以退休方式安置的，由安置地人民政府按照国家保障与社会化服务相结合的方式，做好服务管理工作，保障其待遇。")
+    (prerequisites := ["以退休方式安置"])
+
+/-- 第22条第6款：军士供养安置的国家终身供养。 -/
+@[legal_model, legal_non_action] inductive Art22p6Clause where
+  | stateLifelongCareNco
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p6Scope : LegalModel (List Art22p6Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 22) "6"
+    "以供养方式安置的，由国家供养终身。").literalModel
+    "以供养方式安置的军士由国家供养终身。"
+    "对应第22条第6款。"
+    [.stateLifelongCareNco]
+
+@[legal_model] def art22p6Mapping : LegalModel.EnumerationMapping art22p6Scope :=
+  art22p6Scope.mapSingle "以供养方式安置的，由国家供养终身。"
+
+@[norm_projection] def art22p6Projection :
+    LegalModel.EnumerationProjection art22p6Scope :=
+  art22p6Mapping.statement .other "国家"
+    (decode := art22p6Mapping.decodeExact
+      "供养终身"
+      "以供养方式安置的，由国家供养终身。")
+    (prerequisites := ["以供养方式安置"])
+    (proceduralTiming := some "终身")
+
+/-- 第23条第1款：国家对退役义务兵的妥善安置方式。 -/
+@[legal_model, legal_non_action] inductive Art23p1Clause where
+  | placeRetiredConscripts
+  deriving DecidableEq, Repr
+
+@[legal_model] def art23p1Scope : LegalModel (List Art23p1Clause) :=
+  art23p1.literalModel
+    "对退役的义务兵，国家采取自主就业、安排工作、供养等方式妥善安置。"
+    "对应第23条第1款。"
+    [.placeRetiredConscripts]
+
+@[legal_model] def art23p1Mapping : LegalModel.EnumerationMapping art23p1Scope :=
+  art23p1Scope.mapSingle "对退役的义务兵，国家采取自主就业、安排工作、供养等方式妥善安置。"
+
+@[norm_projection] def art23p1Projection :
+    LegalModel.EnumerationProjection art23p1Scope :=
+  art23p1Mapping.statement .other "国家"
+    (decode := art23p1Mapping.decodeExact
+      "对退役的义务兵采取自主就业、安排工作、供养等方式妥善安置"
+      "对退役的义务兵，国家采取自主就业、安排工作、供养等方式妥善安置。")
+
+/-- 第23条第2款：义务兵自主就业领取一次性退役金权利。 -/
+@[legal_model, legal_non_action] inductive Art23p2Clause where
+  | conscriptLumpSumPayRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art23p2Scope : LegalModel (List Art23p2Clause) :=
+  art23p2.literalModel
+    "以自主就业方式安置的义务兵领取一次性退役金。"
+    "对应第23条第2款。"
+    [.conscriptLumpSumPayRight]
+
+@[legal_model] def art23p2Mapping : LegalModel.EnumerationMapping art23p2Scope :=
+  art23p2Scope.mapSingle "以自主就业方式安置的，领取一次性退役金。"
+
+@[norm_projection] def art23p2Projection :
+    LegalModel.EnumerationProjection art23p2Scope :=
+  art23p2Mapping.statement .right "以自主就业方式安置的义务兵"
+    (decode := art23p2Mapping.decodeExact
+      "领取一次性退役金"
+      "以自主就业方式安置的，领取一次性退役金。")
+    (prerequisites := ["以自主就业方式安置"])
+    (quantityConstraint := some "一次性退役金")
+
+/-- 第23条第3款：义务兵安排工作安置的岗位安排义务。 -/
+@[legal_model, legal_non_action] inductive Art23p3Clause where
+  | assignConscriptJobPost
+  deriving DecidableEq, Repr
+
+@[legal_model] def art23p3Scope : LegalModel (List Art23p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 23) "3"
+    "以安排工作方式安置的，由安置地人民政府根据其服现役期间所做贡献、专长等安排工作岗位。").literalModel
+    "以安排工作方式安置的义务兵由安置地人民政府安排工作岗位。"
+    "对应第23条第3款。"
+    [.assignConscriptJobPost]
+
+@[legal_model] def art23p3Mapping : LegalModel.EnumerationMapping art23p3Scope :=
+  art23p3Scope.mapSingle "以安排工作方式安置的，由安置地人民政府根据其服现役期间所做贡献、专长等安排工作岗位。"
+
+@[norm_projection] def art23p3Projection :
+    LegalModel.EnumerationProjection art23p3Scope :=
+  art23p3Mapping.statement .duty "安置地人民政府"
+    (decode := art23p3Mapping.decodeExact
+      "根据其服现役期间所做贡献、专长等安排工作岗位"
+      "以安排工作方式安置的，由安置地人民政府根据其服现役期间所做贡献、专长等安排工作岗位。")
+    (prerequisites := ["以安排工作方式安置"])
+
+/-- 第23条第4款：义务兵供养安置的国家终身供养。 -/
+@[legal_model, legal_non_action] inductive Art23p4Clause where
+  | stateLifelongCareConscript
+  deriving DecidableEq, Repr
+
+@[legal_model] def art23p4Scope : LegalModel (List Art23p4Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 23) "4"
+    "以供养方式安置的，由国家供养终身。").literalModel
+    "以供养方式安置的义务兵由国家供养终身。"
+    "对应第23条第4款。"
+    [.stateLifelongCareConscript]
+
+@[legal_model] def art23p4Mapping : LegalModel.EnumerationMapping art23p4Scope :=
+  art23p4Scope.mapSingle "以供养方式安置的，由国家供养终身。"
+
+@[norm_projection] def art23p4Projection :
+    LegalModel.EnumerationProjection art23p4Scope :=
+  art23p4Mapping.statement .other "国家"
+    (decode := art23p4Mapping.decodeExact
+      "供养终身"
+      "以供养方式安置的，由国家供养终身。")
+    (prerequisites := ["以供养方式安置"])
+    (proceduralTiming := some "终身")
+
+/-- 第24条第1款：各类安置方式的适用条件依相关法律法规执行。 -/
+@[legal_model, legal_non_action] inductive Art24p1Clause where
+  | governPlacementConditions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art24p1Scope : LegalModel (List Art24p1Clause) :=
+  art24p1.literalModel
+    "各类安置方式的适用条件按照相关法律法规执行。"
+    "对应第24条第1款。"
+    [.governPlacementConditions]
+
+@[legal_model] def art24p1Mapping : LegalModel.EnumerationMapping art24p1Scope :=
+  art24p1Scope.mapSingle "退休、转业、逐月领取退役金、复员、自主就业、安排工作、供养等安置方式的适用条件，按照相关法律法规执行。"
+
+@[norm_projection] def art24p1Projection :
+    LegalModel.EnumerationProjection art24p1Scope :=
+  art24p1Mapping.statement .other "相关法律法规"
+    (decode := art24p1Mapping.decodeExact
+      "规定退休、转业、逐月领取退役金、复员、自主就业、安排工作、供养等安置方式的适用条件"
+      "退休、转业、逐月领取退役金、复员、自主就业、安排工作、供养等安置方式的适用条件，按照相关法律法规执行。")
+
+/-- 第27条第1款：录用为公务员或聘用为事业单位工作人员下月起停发退役金。 -/
+@[legal_model, legal_non_action] inductive Art27p1Clause where
+  | stopMonthlyPayNextMonth
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27p1Scope : LegalModel (List Art27p1Clause) :=
+  art27p1.literalModel
+    "逐月安置的退役军官和军士录用或聘用下月起停发退役金并依相关法律法规执行待遇。"
+    "对应第27条第1款。"
+    [.stopMonthlyPayNextMonth]
+
+@[legal_model] def art27p1Mapping : LegalModel.EnumerationMapping art27p1Scope :=
+  art27p1Scope.mapSingle
+    "以逐月领取退役金方式安置的退役军官和军士，被录用为公务员或者聘用为事业单位工作人员的，自被录用、聘用下月起停发退役金，其待遇按照公务员、事业单位工作人员管理相关法律法规执行。"
+
+@[norm_projection] def art27p1Projection :
+    LegalModel.EnumerationProjection art27p1Scope :=
+  art27p1Mapping.statement .effect "以逐月领取退役金方式安置的退役军官和军士"
+    (decode := art27p1Mapping.decodeExact
+      "自被录用、聘用下月起停发退役金，其待遇按照公务员、事业单位工作人员管理相关法律法规执行"
+      "以逐月领取退役金方式安置的退役军官和军士，被录用为公务员或者聘用为事业单位工作人员的，自被录用、聘用下月起停发退役金，其待遇按照公务员、事业单位工作人员管理相关法律法规执行。")
+    (prerequisites := ["被录用为公务员或者聘用为事业单位工作人员"])
+    (proceduralTiming := some "自被录用、聘用下月起")
 
 end CnLaw.Semantics.VeteransProtection

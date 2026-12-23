@@ -1,0 +1,36 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_056",
+    "title_zh": "中华人民共和国资源税法",
+    "edition": "2019-08-26",
+    "effective": "2020-09-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/资源税法",
+    "body_sha256": "ea4cd635310e2f963d4100309984ecc9ed249124aa83ab2752dc801337f73104",
+    "statute_sha256": "ea4cd635310e2f963d4100309984ecc9ed249124aa83ab2752dc801337f73104",
+    "sha256": "5be6dcd963eb4947a0480475b00cd640adf61998f886df9809e2e5554382cc05",
+    "files_sha256": {
+      "README.md": "5a0dbb5307e5a1316c46720407388a518a4fc6599d95a8f8b00c07572d94372d",
+      "第001条.md": "b3285bf9f3166c1d7e1c6b4434174b8493c9e79357f16bf175b3e059d8d41abb",
+      "第002条.md": "0fd38678b6a508eb8790abb2f91b1a023d771c7ef713015b1c888f3724f2ed09",
+      "第003条.md": "8184d180ae8d79457d584944c4740cbc847c83896f340a035cb98261a726e6e8",
+      "第004条.md": "944837080b5f1e652f4b2950c4de03a96694095fa25108bc5b4a64a5580cd081",
+      "第005条.md": "dfc017b15bdd10a8b2d32f6e4731f013939c1cf8f963372cffd1855e467ee7ed",
+      "第006条.md": "707232c7188ea3c036950bbf91e335e370c5559aa10781a4dad11898cfc5ef4f",
+      "第007条.md": "a639acd19d734858e7f96b861538e04180b916bcd5cf7b1344a4037a1265eace",
+      "第008条.md": "dcd651747e176f68340c619fd5e60693ce66134efd83328cd86242d0a758eea4",
+      "第009条.md": "ddb79290cfa5297aff0ca7e4b241ba14db59d7a7a74fa32df8e41e1c672a7ab2",
+      "第010条.md": "928b79d6331ac4bf27f954b718ffc6a2b2065bbb207d9296d8247db831e9413e",
+      "第011条.md": "5616bdaadde1d99ad0b72d1d6575b5c2f435edba40f1ae03082eb5a8b6bcce1a",
+      "第012条.md": "a242e75d19401d228f886541b55a59c9a9b366356a7e56a575d0ecfacd52f104",
+      "第013条.md": "097457135c265884e66742349f14790a6f0985a9722318feef6db2dfb45b2022",
+      "第014条.md": "f4448bedcee77dc0e0ce13345ee2706a41f07bd0567880576aacc809c798ed87",
+      "第015条.md": "eedd05bfd5efa8630bad3427033e309c8bee68dc4cec62a46fe5630df0383769",
+      "第016条.md": "be56b4d1261890898f115316a5ffa0db42451193a863d7dedccfef8a38723ad8",
+      "第017条.md": "74b37dcd07c6c5a1c50f5e61d735c740d5ef6dc02fb5e970ca311c7d1de10c02"
+    }
+  }
+]

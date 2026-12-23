@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 from build_skeleton import MODULE_NAMES
+from corpus_manifest import resolve_module_name
 from dated_references import day_key
 from norm_sources import CorpusIndex, Position, Rejection
 
@@ -143,21 +144,21 @@ def lean_position(p):
             f"{lean_list(map(str, p.path))}⟩")
 
 
-def section(p):
+def section(p, index):
     suffix = f"_{p.suffix}" if p.suffix else ""
-    return f"Generated.{MODULE_NAMES[p.corpus]}.sec_{p.article}{suffix}"
+    return f"Generated.{resolve_module_name(index.meta[p.corpus], MODULE_NAMES)}.sec_{p.article}{suffix}"
 
 
 def owner_loc(p, index):
     """Keep the printed paragraph label, but index Sec.subs in skeleton order."""
     if not p.path:
-        return f'⟨{section(p)}, "", none⟩'
+        return f'⟨{section(p, index)}, "", none⟩'
     # Excerpts may start at a later printed number. Item and subitem paths
     # stay intact in TextPosition and share their paragraph's Loc.
     article = index.articles[p.corpus, p.article, p.suffix]
     for slot, paragraph in enumerate(article.paragraphs):
         if paragraph.para_no == p.path[0]:
-            return f'⟨{section(p)}, "{p.path[0]}", some {slot}⟩'
+            return f'⟨{section(p, index)}, "{p.path[0]}", some {slot}⟩'
     raise ValueError(f"Missing owner paragraph for {p}")
 
 
@@ -187,15 +188,21 @@ def render_lean(result, index=None):
         out.extend(f"  {key} := {literal(row[key])}" for key in ("schema", "model", "prompt"))
         out.append("  externalFacts := " + lean_list(map(literal, row.get("external_facts", []))) + " }")
         loc = owner_loc(ps[0], index)
-        out.append(f"example : (Coverage.mk {section(ps[0])} [⟨{loc}, [{name}.rule], true⟩] []).ok = true := by decide")
-        for i, p in enumerate(ps):
-            expr = name + ".source" if i == 0 else f"({name}.targets[{i-1}]'(by decide))"
-            path = lean_list(map(str, p.path))
-            out.append(f"example : TextPosition.ofPath? Generated.corpusDigest? {section(p)} {path} = some {expr} := by decide")
-            out.append(
-                f"example : (match CorpusPosition.resolveAt {expr} {name}.asOf with "
-                "| .determined .inForce _ => true | _ => false) = true := by decide"
-            )
+        out.append(f"example : (Coverage.mk {section(ps[0], index)} [⟨{loc}, [{name}.rule], true⟩] []).ok = true := by decide")
+        # Within a single proof the kernel can share reductions of the
+        # validity tables. Bound the depth even for records with many refs.
+        positions_per_proof = 8
+        for start in range(0, len(ps), positions_per_proof):
+            checks = []
+            for i, p in enumerate(ps[start:start + positions_per_proof], start):
+                expr = name + ".source" if i == 0 else f"({name}.targets[{i-1}]'(by decide))"
+                path = lean_list(map(str, p.path))
+                checks.append(f"(TextPosition.ofPath? Generated.corpusDigest? {section(p, index)} {path} = some {expr})")
+                checks.append(
+                    f"((match CorpusPosition.resolveAt {expr} {name}.asOf with "
+                    "| .determined .inForce _ => true | _ => false) = true)"
+                )
+            out.append("example :\n    " + " ∧\n    ".join(checks) + " := by decide +kernel")
         out.append("")
     return "\n".join(out + ["end CnLaw.OfflineNormBatch", ""])
 

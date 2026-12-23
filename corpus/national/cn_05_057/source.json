@@ -1,0 +1,30 @@
+[
+  {
+    "file": "articles",
+    "format": "per_article_dir",
+    "law_id": "cn_05_057",
+    "title_zh": "中华人民共和国城市维护建设税法",
+    "edition": "2020-08-11",
+    "effective": "2021-09-01",
+    "kind": "consolidated_edition",
+    "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+    "mirror_path": "法律/城市维护建设税法",
+    "body_sha256": "fe9ab74601a0c6194f26e76900f18cf387df82188dbfbe7e8911ea6031053e25",
+    "statute_sha256": "fe9ab74601a0c6194f26e76900f18cf387df82188dbfbe7e8911ea6031053e25",
+    "sha256": "6979b95c84a62664f4fe426274fc7dc20bd7ddd8fd7a4527e73885097fe19bfc",
+    "files_sha256": {
+      "README.md": "d35f0be454d5783ab38258abdc69ad57099f23ce0a894784ec117fe6596286f2",
+      "第001条.md": "eac8df56a64b0730f3ba1bf365c9e21156cbf2212531213b32c365ee73024c1e",
+      "第002条.md": "12988b07ce321da59b24cf95106dea238980ca64b132894324d6aa9983b91e79",
+      "第003条.md": "62cbb880b8e42513191d6743c4bf74ad4abe062a08c721c4f5b6d620fb1162a8",
+      "第004条.md": "2d953c9a7bf4221826bcec7f4295c0d85add4a73d21c70b3602dd2425afd64d9",
+      "第005条.md": "fe619bf733a93e6d9e6179485b930195d6374c3145a0a725499b1165cdbbbc27",
+      "第006条.md": "7f45c5a10a5d8364bd051bfeea9b024a5f1e736a6783e154550e78885f11fa45",
+      "第007条.md": "c016b3402a062385674f120c1dd9733de6df7638591df8372b168ad17780600e",
+      "第008条.md": "83e7a7136be72d6a47a652519d64412a6fc89ac8011d5773b0adc83503ad5883",
+      "第009条.md": "5da7ace54708271033df36d25e1a888c6e9f45d0168ba66a712c347f94693b4b",
+      "第010条.md": "123aa7d639f2c76c311749a0a3c8d4d002d88d46aef7577796ed0b35bf99fb30",
+      "第011条.md": "ae4ea257ad835ed4f49d2507bc9da38495d2981834a13f24fc6a45336e17a1dd"
+    }
+  }
+]

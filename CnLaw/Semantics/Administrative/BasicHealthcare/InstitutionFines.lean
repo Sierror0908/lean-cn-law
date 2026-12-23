@@ -1,4 +1,5 @@
 import CnLaw.Semantics.Shared.ActionVocabulary
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -242,5 +243,253 @@ example :
     fine.expected f (some 999999) = some (2000000, 10000000) ∧
     fine.expected f (some 1000000) = some (2000000, 10000000) ∧
     fine.expected f (some 1000001) = some (2000002, 10000010) := by decide
+
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第39、40、100条） -/
+
+/-- 第100条第1.1款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt100p1_1Item1Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt100p1_1Item1Scope : LegalModel (List NvArt100p1_1Item1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 100) "1.1"
+    "（一）政府举办的医疗卫生机构与其他组织投资设立非独立法人资格的医疗卫生机构；").literalModel
+    "对应第100条第1.1款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt100p1_1Item1Mapping : LegalModel.EnumerationMapping nvArt100p1_1Item1Scope :=
+  nvArt100p1_1Item1Scope.mapSingle "（一）政府举办的医疗卫生机构与其他组织投资设立非独立法人资格的医疗卫生机构；"
+
+/-- 第100条第1.2款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt100p1_2Item2Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt100p1_2Item2Scope : LegalModel (List NvArt100p1_2Item2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 100) "1.2"
+    "（二）医疗卫生机构对外出租、承包医疗科室；").literalModel
+    "对应第100条第1.2款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt100p1_2Item2Mapping : LegalModel.EnumerationMapping nvArt100p1_2Item2Scope :=
+  nvArt100p1_2Item2Scope.mapSingle "（二）医疗卫生机构对外出租、承包医疗科室；"
+
+/-- 第100条第1.3款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt100p1_3Item3Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt100p1_3Item3Scope : LegalModel (List NvArt100p1_3Item3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 100) "1.3"
+    "（三）非营利性医疗卫生机构向出资人、举办者分配或者变相分配收益。").literalModel
+    "对应第100条第1.3款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt100p1_3Item3Mapping : LegalModel.EnumerationMapping nvArt100p1_3Item3Scope :=
+  nvArt100p1_3Item3Scope.mapSingle "（三）非营利性医疗卫生机构向出资人、举办者分配或者变相分配收益。"
+
+/-- 第39条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt39p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt39p1Scope : LegalModel (List NvArt39p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 39) "1"
+    "国家对医疗卫生机构实行分类管理。").literalModel
+    "对应第39条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt39p1Mapping : LegalModel.EnumerationMapping nvArt39p1Scope :=
+  nvArt39p1Scope.mapSingle "国家对医疗卫生机构实行分类管理。"
+
+@[norm_projection] def nvArt39p1Projection :
+    LegalModel.EnumerationProjection nvArt39p1Scope :=
+  nvArt39p1Mapping.statement .other "国家"
+    (decode := nvArt39p1Mapping.decodeExact
+      "对医疗卫生机构实行分类管理"
+      "国家对医疗卫生机构实行分类管理。")
+
+/-- 第39条第2款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt39p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt39p2Scope : LegalModel (List NvArt39p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 39) "2"
+    "医疗卫生服务体系坚持以非营利性医疗卫生机构为主体、营利性医疗卫生机构为补充。政府举办非营利性医疗卫生机构，在基本医疗卫生事业中发挥主导作用，保障基本医疗卫生服务公平可及。").literalModel
+    "对应第39条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt39p2Mapping : LegalModel.EnumerationMapping nvArt39p2Scope :=
+  nvArt39p2Scope.mapSingle "医疗卫生服务体系坚持以非营利性医疗卫生机构为主体、营利性医疗卫生机构为补充。政府举办非营利性医疗卫生机构，在基本医疗卫生事业中发挥主导作用，保障基本医疗卫生服务公平可及。"
+
+@[norm_projection] def nvArt39p2Projection :
+    LegalModel.EnumerationProjection nvArt39p2Scope :=
+  nvArt39p2Mapping.statement .purpose "医疗卫生服务体系"
+    (decode := nvArt39p2Mapping.decodeExact
+      "坚持以非营利性医疗卫生机构为主体、营利性医疗卫生机构为补充；政府举办非营利性医疗卫生机构，在基本医疗卫生事业中发挥主导作用，保障基本医疗卫生服务公平可及"
+      "医疗卫生服务体系坚持以非营利性医疗卫生机构为主体、营利性医疗卫生机构为补充。政府举办非营利性医疗卫生机构，在基本医疗卫生事业中发挥主导作用，保障基本医疗卫生服务公平可及。")
+
+/-- 第39条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt39p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt39p3Scope : LegalModel (List NvArt39p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 39) "3"
+    "以政府资金、捐赠资产举办或者参与举办的医疗卫生机构不得设立为营利性医疗卫生机构。").literalModel
+    "对应第39条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt39p3Mapping : LegalModel.EnumerationMapping nvArt39p3Scope :=
+  nvArt39p3Scope.mapSingle "以政府资金、捐赠资产举办或者参与举办的医疗卫生机构不得设立为营利性医疗卫生机构。"
+
+@[norm_projection] def nvArt39p3Projection :
+    LegalModel.EnumerationProjection nvArt39p3Scope :=
+  nvArt39p3Mapping.statement .prohibition "以政府资金、捐赠资产举办或者参与举办的医疗卫生机构"
+    (decode := nvArt39p3Mapping.decodeExact
+      "不得设立为营利性医疗卫生机构"
+      "以政府资金、捐赠资产举办或者参与举办的医疗卫生机构不得设立为营利性医疗卫生机构。")
+
+/-- 第39条第4款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt39p4aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt39p4aScope : LegalModel (List NvArt39p4aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 39) "4"
+    "医疗卫生机构不得对外出租、承包医疗科室。").literalModel
+    "对应第39条第4款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt39p4aMapping : LegalModel.EnumerationMapping nvArt39p4aScope :=
+  nvArt39p4aScope.mapSingle "医疗卫生机构不得对外出租、承包医疗科室。"
+
+@[norm_projection] def nvArt39p4aProjection :
+    LegalModel.EnumerationProjection nvArt39p4aScope :=
+  nvArt39p4aMapping.statement .prohibition "医疗卫生机构"
+    (decode := nvArt39p4aMapping.decodeExact
+      "不得对外出租、承包医疗科室"
+      "医疗卫生机构不得对外出租、承包医疗科室。")
+
+/-- 第39条第4款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt39p4bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt39p4bScope : LegalModel (List NvArt39p4bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 39) "4"
+    "非营利性医疗卫生机构不得向出资人、举办者分配或者变相分配收益。").literalModel
+    "对应第39条第4款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt39p4bMapping : LegalModel.EnumerationMapping nvArt39p4bScope :=
+  nvArt39p4bScope.mapSingle "非营利性医疗卫生机构不得向出资人、举办者分配或者变相分配收益。"
+
+@[norm_projection] def nvArt39p4bProjection :
+    LegalModel.EnumerationProjection nvArt39p4bScope :=
+  nvArt39p4bMapping.statement .prohibition "非营利性医疗卫生机构"
+    (decode := nvArt39p4bMapping.decodeExact
+      "不得向出资人、举办者分配或者变相分配收益"
+      "非营利性医疗卫生机构不得向出资人、举办者分配或者变相分配收益。")
+
+/-- 第40条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt40p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt40p1Scope : LegalModel (List NvArt40p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 40) "1"
+    "政府举办的医疗卫生机构应当坚持公益性质，所有收支均纳入预算管理，按照医疗卫生服务体系规划合理设置并控制规模。").literalModel
+    "对应第40条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt40p1Mapping : LegalModel.EnumerationMapping nvArt40p1Scope :=
+  nvArt40p1Scope.mapSingle "政府举办的医疗卫生机构应当坚持公益性质，所有收支均纳入预算管理，按照医疗卫生服务体系规划合理设置并控制规模。"
+
+@[norm_projection] def nvArt40p1Projection :
+    LegalModel.EnumerationProjection nvArt40p1Scope :=
+  nvArt40p1Mapping.statement .duty "政府举办的医疗卫生机构"
+    (decode := nvArt40p1Mapping.decodeExact
+      "坚持公益性质，所有收支均纳入预算管理，按照医疗卫生服务体系规划合理设置并控制规模"
+      "政府举办的医疗卫生机构应当坚持公益性质，所有收支均纳入预算管理，按照医疗卫生服务体系规划合理设置并控制规模。")
+
+/-- 第40条第2款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt40p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt40p2Scope : LegalModel (List NvArt40p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 40) "2"
+    "国家鼓励政府举办的医疗卫生机构与社会力量合作举办非营利性医疗卫生机构。").literalModel
+    "对应第40条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt40p2Mapping : LegalModel.EnumerationMapping nvArt40p2Scope :=
+  nvArt40p2Scope.mapSingle "国家鼓励政府举办的医疗卫生机构与社会力量合作举办非营利性医疗卫生机构。"
+
+@[norm_projection] def nvArt40p2Projection :
+    LegalModel.EnumerationProjection nvArt40p2Scope :=
+  nvArt40p2Mapping.statement .purpose "国家"
+    (decode := nvArt40p2Mapping.decodeExact
+      "鼓励政府举办的医疗卫生机构与社会力量合作举办非营利性医疗卫生机构"
+      "国家鼓励政府举办的医疗卫生机构与社会力量合作举办非营利性医疗卫生机构。")
+
+/-- 第40条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt40p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt40p3Scope : LegalModel (List NvArt40p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 40) "3"
+    "政府举办的医疗卫生机构不得与其他组织投资设立非独立法人资格的医疗卫生机构，不得与社会资本合作举办营利性医疗卫生机构。").literalModel
+    "对应第40条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt40p3Mapping : LegalModel.EnumerationMapping nvArt40p3Scope :=
+  nvArt40p3Scope.mapSingle "政府举办的医疗卫生机构不得与其他组织投资设立非独立法人资格的医疗卫生机构，不得与社会资本合作举办营利性医疗卫生机构。"
+
+@[norm_projection] def nvArt40p3Projection :
+    LegalModel.EnumerationProjection nvArt40p3Scope :=
+  nvArt40p3Mapping.statement .prohibition "政府举办的医疗卫生机构"
+    (decode := nvArt40p3Mapping.decodeExact
+      "不得与其他组织投资设立非独立法人资格的医疗卫生机构，不得与社会资本合作举办营利性医疗卫生机构"
+      "政府举办的医疗卫生机构不得与其他组织投资设立非独立法人资格的医疗卫生机构，不得与社会资本合作举办营利性医疗卫生机构。")
+
+/-- 第100条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt100p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt100p1Scope : LegalModel (List NvArt100p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 100) "1"
+    "违反本法规定，有下列行为之一的，由县级以上人民政府卫生健康主管部门责令改正，没收违法所得，并处违法所得二倍以上十倍以下的罚款，违法所得不足一万元的，按一万元计算；对直接负责的主管人员和其他直接责任人员依法给予处分：").literalModel
+    "对应第100条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt100p1Mapping : LegalModel.EnumerationMapping nvArt100p1Scope :=
+  nvArt100p1Scope.mapSingle "违反本法规定，有下列行为之一的，由县级以上人民政府卫生健康主管部门责令改正，没收违法所得，并处违法所得二倍以上十倍以下的罚款，违法所得不足一万元的，按一万元计算；对直接负责的主管人员和其他直接责任人员依法给予处分："
+
+@[norm_projection] def nvArt100p1Projection :
+    LegalModel.EnumerationProjection nvArt100p1Scope :=
+  nvArt100p1Mapping.statement .penalty "有列举行为之一的医疗卫生机构等"
+    (decode := nvArt100p1Mapping.decodeExact
+      "责令改正，没收违法所得，并处违法所得二倍以上十倍以下的罚款；对直接负责的主管人员和其他直接责任人员依法给予处分"
+      "违反本法规定，有下列行为之一的，由县级以上人民政府卫生健康主管部门责令改正，没收违法所得，并处违法所得二倍以上十倍以下的罚款，违法所得不足一万元的，按一万元计算；对直接负责的主管人员和其他直接责任人员依法给予处分：")
+    (prerequisites := ["政府举办的医疗卫生机构与其他组织投资设立非独立法人资格的医疗卫生机构", "医疗卫生机构对外出租、承包医疗科室", "非营利性医疗卫生机构向出资人、举办者分配或者变相分配收益"])
+    (quantityConstraint := some "违法所得二倍以上十倍以下；违法所得不足一万元的，按一万元计算")
 
 end CnLaw.Semantics.BasicHealthcare

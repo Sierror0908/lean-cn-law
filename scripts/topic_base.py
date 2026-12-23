@@ -8,6 +8,17 @@ class TopicBaseError(ValueError):
     """The base commit or one of its generated files could not be read."""
 
 
+def topic_merge_base(root: Path, base: str) -> str:
+    """Compare generated files with the same fork point as the committed topic diff."""
+    try:
+        return subprocess.check_output(
+            ["git", "merge-base", "--end-of-options", base, "HEAD"],
+            cwd=root, text=True, stderr=subprocess.PIPE,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise TopicBaseError(f"Cannot read --base {base}: git merge-base failed: {exc}") from exc
+
+
 def read_base_file(root: Path, base: str, rel: str) -> str | None:
     """Return UTF-8 content, or None when the path is absent from the commit."""
     label = f"--base {base}, {rel}"

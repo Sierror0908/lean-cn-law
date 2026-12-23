@@ -1,5 +1,6 @@
 import CnLaw.Kernel.Edition
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -112,6 +113,16 @@ theorem unknown_level (p c : Affected → FactStatus) (d : FactStatus) :
   simp [duty_iff]
   rfl
 
+/-- 层级未明而其余实体要件均已证成时，补偿义务保持待定而非直接否定。 -/
+theorem unknown_level_undetermined (p c : Affected → FactStatus)
+    (h : (p .expropriated = .established ∧ c .expropriated = .established) ∨
+         (p .requisitioned = .established ∧ c .requisitioned = .established)) :
+    duty.expected none p c .established = .undetermined := by
+  simp only [duty, affectedParties, anyFact, List.map, List.foldr, or_negated]
+  rcases h with ⟨hp, hc⟩ | ⟨hp, hc⟩
+  · simp [hp, hc, FactStatus.and, FactStatus.or]
+  · cases p .expropriated <;> cases c .expropriated <;> simp [hp, hc, FactStatus.and, FactStatus.or]
+
 -- 身份和原因分属不同事件，即使达到县级也不能拼接。
 example : duty.expected (some .county)
     (fun a => .ofBool (a == .expropriated)) (fun a => .ofBool (a == .requisitioned))
@@ -206,5 +217,93 @@ example :
       (fun o => .ofBool (o == .construction)) .established = .established ∧
     duty.expected (some .county) (fun _ => .negated) (fun _ => .negated)
       .established = .negated := by decide
+
+/-! ## 逐条原文—规则机器核验对照 -/
+
+@[legal_source] def art51p1 : LawSource.SourceText where
+  provision := .fromFamily defenseFamily .revised2020 51 "1"
+  quotation := "国家根据国防动员需要，可以依法征收、征用组织和个人的设备设施、交通工具、场所和其他财产。"
+
+/-- 第51条、第58条各规范单元。 -/
+@[legal_model, legal_non_action] inductive DefenseRule where
+  | mobilizationExpropriation
+  | expropriationCompensation
+  | participantDuties
+  | participantTreatment
+  | economicLossCompensation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art51p1Scope : LegalModel (List DefenseRule) :=
+  art51p1.literalModel
+    "国家根据国防动员需要可以依法征收、征用组织和个人的列明财产。"
+    "对应第51条第1款权限，不判断具体征收、征用的程序或机关。"
+    [.mobilizationExpropriation]
+    (supporting := [⟨art51p2, .relatedProvision, "同条第2款规定相应补偿。"⟩])
+
+@[legal_model] def art51p1Mapping : LegalModel.EnumerationMapping art51p1Scope :=
+  art51p1Scope.mapSingle "国家根据国防动员需要，可以依法征收、征用组织和个人的设备设施、交通工具、场所和其他财产"
+
+@[norm_projection] def art51p1Projection : LegalModel.EnumerationProjection art51p1Scope :=
+  art51p1Mapping.statement .authority "国家"
+    (decode := art51p1Mapping.decodeExact
+      "根据国防动员需要，依法征收、征用组织和个人的设备设施、交通工具、场所和其他财产"
+      "国家根据国防动员需要，可以依法征收、征用组织和个人的设备设施、交通工具、场所和其他财产")
+    (prerequisites := ["国防动员需要"])
+
+@[legal_model] def art51p2Scope : LegalModel (List DefenseRule) :=
+  ⟨duty.reading, [.expropriationCompensation]⟩
+
+@[legal_model] def art51p2Mapping : LegalModel.EnumerationMapping art51p2Scope :=
+  art51p2Scope.mapSingle "县级以上人民政府对被征收、征用者因征收、征用所造成的直接经济损失，按照国家有关规定给予公平、合理的补偿"
+
+@[norm_projection] def art51p2Projection : LegalModel.EnumerationProjection art51p2Scope :=
+  art51p2Mapping.statement .duty "县级以上人民政府"
+    (decode := art51p2Mapping.decodeWrapped "县级以上人民政府")
+    (prerequisites := ["因征收、征用造成直接经济损失"])
+
+/-- 第58条第1款前半句：参加军事训练和担负任务时的职责义务。 -/
+@[legal_model] def art58p1DutyScope : LegalModel (List DefenseRule) :=
+  ({ provision := .fromFamily defenseFamily .revised2020 58 "1"
+     quotation := "民兵、预备役人员和其他公民依法参加军事训练，担负战备勤务、防卫作战、非战争军事行动等任务时，应当履行自己的职责和义务；" } :
+      LawSource.SourceText).literalModel
+    "民兵、预备役人员和其他公民依法参加军事训练或担负列明任务时，应当履行职责和义务。"
+    "对应第58条第1款前半句，不列举具体职责内容。"
+    [.participantDuties]
+
+@[legal_model] def art58p1DutyMapping : LegalModel.EnumerationMapping art58p1DutyScope :=
+  art58p1DutyScope.mapSingle "民兵、预备役人员和其他公民依法参加军事训练，担负战备勤务、防卫作战、非战争军事行动等任务时，应当履行自己的职责和义务"
+
+@[norm_projection] def art58p1DutyProjection : LegalModel.EnumerationProjection art58p1DutyScope :=
+  art58p1DutyMapping.statement .duty "民兵、预备役人员和其他公民"
+    (decode := art58p1DutyMapping.decodeWrapped "民兵、预备役人员和其他公民")
+    (prerequisites := ["依法参加军事训练，担负战备勤务、防卫作战、非战争军事行动等任务时"])
+
+/-- 第58条第1款后半句：国家和社会保障待遇并实行抚恤优待。 -/
+@[legal_model] def art58p1TreatmentScope : LegalModel (List DefenseRule) :=
+  ({ provision := .fromFamily defenseFamily .revised2020 58 "1"
+     quotation := "国家和社会保障其享有相应的待遇，按照有关规定对其实行抚恤优待。" } :
+      LawSource.SourceText).literalModel
+    "国家和社会保障前述人员享有相应待遇，并按有关规定实行抚恤优待。"
+    "对应第58条第1款后半句，回指前句所述依法参加军事训练或担负列明任务人员，不可脱离前句参与要件作无条件给付；不计算待遇或抚恤标准。"
+    [.participantTreatment]
+
+@[legal_model] def art58p1TreatmentMapping : LegalModel.EnumerationMapping art58p1TreatmentScope :=
+  art58p1TreatmentScope.mapSingle "国家和社会保障其享有相应的待遇，按照有关规定对其实行抚恤优待"
+
+@[norm_projection] def art58p1TreatmentProjection :
+    LegalModel.EnumerationProjection art58p1TreatmentScope :=
+  art58p1TreatmentMapping.statement .duty "国家和社会"
+    (decode := art58p1TreatmentMapping.decodeWrapped "国家和社会")
+
+@[legal_model] def art58p2Scope : LegalModel (List DefenseRule) :=
+  ⟨eligibility.reading, [.economicLossCompensation]⟩
+
+@[legal_model] def art58p2Mapping : LegalModel.EnumerationMapping art58p2Scope :=
+  art58p2Scope.mapSingle "公民和组织因国防建设和军事活动在经济上受到直接损失的，可以依照国家有关规定获得补偿"
+
+@[norm_projection] def art58p2Projection : LegalModel.EnumerationProjection art58p2Scope :=
+  art58p2Mapping.statement .right "公民和组织"
+    (decode := art58p2Mapping.decodeWrapped "公民和组织")
+    (prerequisites := ["因国防建设和军事活动在经济上受到直接损失"])
 
 end CnLaw.Semantics.NationalDefense

@@ -1,6 +1,7 @@
 import Init
 
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Shared.ActionVocabulary
 /-!
 # CnLaw.Semantics.NuclearSafetyWasteExemption — 《中华人民共和国核安全法》第四十三条放射性废物许可与豁免
@@ -231,11 +232,11 @@ def demoOutput : IO Unit := do
 第 43 条三款逐字原文取自仓内骨架 `CnLawNational/N/Administrative/S066/Part001.lean`（i_83–i_85）。 -/
 
 @[legal_source] def art43p1 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 43, "1"⟩, "国家建立放射性废物管理许可制度。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 43, "1"⟩, "国家建立放射性废物管理许可制度。"⟩
 @[legal_source] def art43p2 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 43, "2"⟩, "专门从事放射性废物处理、贮存、处置的单位，应当向国务院核安全监督管理部门申请许可。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 43, "2"⟩, "专门从事放射性废物处理、贮存、处置的单位，应当向国务院核安全监督管理部门申请许可。"⟩
 @[legal_source] def art43p3 : SourceText :=
-  ⟨⟨.registered "cn_04_066", "2018-01-01", 43, "3"⟩, "核设施营运单位利用与核设施配套建设的处理、贮存设施，处理、贮存本单位产生的放射性废物的，无需申请许可。"⟩
+  ⟨⟨.registered "cn_04_066", "2017-09-01", 43, "3"⟩, "核设施营运单位利用与核设施配套建设的处理、贮存设施，处理、贮存本单位产生的放射性废物的，无需申请许可。"⟩
 
 @[legal_model] def modelArt43p2 : LegalModel (WasteFacts → Bool) := LegalModel.mk
   { source := art43p2
@@ -295,5 +296,55 @@ def demoOutput : IO Unit := do
       | .processing => [.takeMeasure]
       | .storage => [.manage]
       | .disposal => [.takeMeasure])
+
+/-! ### 第 43 条全三款官方单元映射与 NormVerify 结构化对照 -/
+
+/-- 第 43 条全部三款规范单元标识（许可制度、专门单位申请许可义务、营运单位配套设施豁免）。 -/
+@[legal_model, legal_non_action]
+inductive Art43Unit where
+  | permitSystem
+  | specializedPermitDuty
+  | operatorExemption
+  deriving DecidableEq, Repr
+
+@[legal_model] def art43p1UnitModel : LegalModel (List Art43Unit) :=
+  art43p1.literalModel
+    "第43条第1款确立国家放射性废物管理许可制度。"
+    "仅核对第43条第1款全文与抽取记录对照。"
+    [.permitSystem]
+
+@[legal_model] def art43p1UnitMapping : EnumerationMapping art43p1UnitModel :=
+  art43p1UnitModel.mapSingleExplicit "国家建立放射性废物管理许可制度。" [.permitSystem]
+
+@[norm_projection] def art43p1UnitProjection : EnumerationProjection art43p1UnitModel :=
+  art43p1UnitMapping.statement .other "国家"
+    (decode := art43p1UnitMapping.decodeWrapped "国家" "。")
+
+@[legal_model] def art43p2UnitModel : LegalModel (List Art43Unit) :=
+  art43p2.literalModel
+    "第43条第2款规定专门从事放射性废物处理、贮存、处置的单位应当向国务院核安全监督管理部门申请许可。"
+    "仅核对第43条第2款全文与抽取记录对照。"
+    [.specializedPermitDuty]
+
+@[legal_model] def art43p2UnitMapping : EnumerationMapping art43p2UnitModel :=
+  art43p2UnitModel.mapSingleExplicit "专门从事放射性废物处理、贮存、处置的单位，应当向国务院核安全监督管理部门申请许可。" [.specializedPermitDuty]
+
+@[norm_projection] def art43p2UnitProjection : EnumerationProjection art43p2UnitModel :=
+  art43p2UnitMapping.statement .duty "专门从事放射性废物处理、贮存、处置的单位"
+    (decode := art43p2UnitMapping.decodeWrapped "专门从事放射性废物处理、贮存、处置的单位，应当" "。")
+
+@[legal_model] def art43p3UnitModel : LegalModel (List Art43Unit) :=
+  art43p3.literalModel
+    "第43条第3款规定核设施营运单位利用配套处理、贮存设施处理、贮存本单位放射性废物的无需申请许可。"
+    "仅核对第43条第3款全文与抽取记录对照。"
+    [.operatorExemption]
+
+@[legal_model] def art43p3UnitMapping : EnumerationMapping art43p3UnitModel :=
+  art43p3UnitModel.mapSingleExplicit "核设施营运单位利用与核设施配套建设的处理、贮存设施，处理、贮存本单位产生的放射性废物的，无需申请许可。" [.operatorExemption]
+
+@[norm_projection] def art43p3UnitProjection : EnumerationProjection art43p3UnitModel :=
+  art43p3UnitMapping.statement .exemption "核设施营运单位"
+    (decode := art43p3UnitMapping.decodeWrapped "核设施营运单位" "。")
+    (prerequisites := ["利用与核设施配套建设的处理、贮存设施", "处理、贮存本单位产生的放射性废物"])
 
 end CnLaw.Semantics.NuclearSafetyWasteExemption

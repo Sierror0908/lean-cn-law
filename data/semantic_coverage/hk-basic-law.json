@@ -1,0 +1,998 @@
+[
+  {
+    "law_id": "cn_02_017",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art1_separation_violates_inalienability"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art2_autonomy_requires_npc_authorization_and_basic_law"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art3_executive_or_legislature_requires_permanent_residents"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "4",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art4_covers_both_residents_and_other_persons"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art5_fifty_year_exact_boundary"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "5",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art5_within_period_forbids_socialist_system"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "6",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art6_private_property_requires_protection_without_infringement"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art7_hk_land_requires_state_ownership_and_hksar_disposal"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art8_retention_blocked_by_contravention_or_amendment"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "9",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art9_chinese_or_english_is_official"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "10",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art10_regional_symbols_must_match_spec"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "11",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art11_contravening_hksar_law_invalid"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art12_three_status_elements_conjunctive"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art13_external_affairs_require_cpg_authorization"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art14_garrison_intervention_requires_hksar_request"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art15_requires_cpg_appointment_and_ch4"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "16",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art16_administrative_autonomy_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art17_filing_does_not_block_entry_into_force"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "17",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art11_art17_return_scope_asymmetry"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art18_non_annex_national_law_blocked_absent_emergency"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "18",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art18_annex_amendment_requires_dual_consultation_and_scope"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "19",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art19_act_of_state_bars_jurisdiction_and_requires_two_tier_cert"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art20_any_central_grantor_suffices"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art21_requires_hk_resident_chinese_citizen"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art22_hk_office_requires_both_consent_and_approval"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "23",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawGeneralAndCentralRelations",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.GeneralAndCentralRelations.art23_all_seven_categories_required"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art24_par3_timing_divergence"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "24",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art24_seven_year_and_under21_boundaries"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "25",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art25_unjustified_differential_treatment_violates_equality"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "26",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art26_requires_permanent_resident_status"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "27",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art27_unlawful_restriction_violates_freedom"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "28",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art28_torture_absolutely_violates_art28"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "29",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art29_arbitrary_home_search_prohibited"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art30_inspection_requires_statutory_ground_and_procedure"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "31",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art31_unrestrained_valid_holder_needs_no_special_auth"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art32_requires_all_three_belief_dimensions"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "33",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art33_unjustified_occupation_bar_violates_art33"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art34_protects_academic_and_cultural_activity"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "35",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art35_requires_judicial_access_and_admin_suit_right"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art36_protects_resident_welfare_and_labour_retirement"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "37",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art37_protects_both_marriage_and_voluntary_birth"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "38",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art38_extends_to_other_hksar_law_rights"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "39",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art39_restriction_requires_both_legality_and_covenant_conformity"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "40",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art40_protects_lawful_traditional_rights"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "41",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art41_covers_non_residents_in_hk_territory"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "42",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawFundamentalRights",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.FundamentalRights.art42_binds_both_residents_and_other_persons"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "43",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art43_requires_both_cpg_and_hksar_accountability"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art45_appointment_by_cpg_mandatory"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "46",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art46_blocks_third_consecutive_term"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "47",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art47_asset_declaration_requires_cfa_chief_justice"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "48",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art48_testimony_privilege_requires_security_or_vital_interest"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art49_three_month_and_one_month_calendar_boundaries"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "50",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art49_art50_single_dissolution_cap_forces_signature"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art51_direct_approval_capped_at_previous_year_level"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "52",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art52_any_ground_triggers_mandatory_resignation"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art53_acting_order_and_six_month_boundary"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "53",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art46_art53_replacement_term_divergence"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "54",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art54_exco_assists_without_usurping_ce"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "55",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art55_foreign_right_of_abode_bars_exco_membership"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "56",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art56_non_exempt_decision_requires_consultation_and_dissent_record"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "57",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art57_icac_requires_independence_and_ce_accountability"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art58_audit_requires_independence_and_ce_accountability"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art59_gov_is_executive_authority"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "60",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art60_requires_ce_head_and_three_departments"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art61_fifteen_year_boundary"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "62",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art62_external_affairs_power_requires_cpg_auth"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "63",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art63_prosecution_must_be_independent"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "64",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art64_tax_without_legco_approval_violates_art64"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "65",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawChiefExecutiveAndExecutive",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ChiefExecutiveAndExecutive.art65_advisory_system_retained_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "66",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art66_legco_is_legislature"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "67",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art67_twenty_percent_exact_boundary"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "68",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art68_requires_election_and_annex2"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "69",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art69_first_term_two_years_subsequent_four_years"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "70",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art70_three_month_reelection_boundary"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "71",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art71_age40_and_residence20_boundaries"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "72",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art72_gov_motion_must_have_agenda_priority"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "73",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art73_impeachment_exact_quarter_and_two_thirds_thresholds"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "74",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art74_forbidden_domains_bar_even_with_ce_consent"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "74",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art74_policy_bill_requires_written_ce_consent"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "75",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art75_quorum_half_exact_boundary"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "76",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art76_requires_pass_sign_and_promulgate"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "77",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art77_immunity_limited_to_meeting_statements"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "78",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art78_immunity_covers_attending_or_en_route"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "79",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art79_present_vs_total_two_thirds_separation"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "79",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawLegislature",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.Legislature.art79_absence_consent_or_explanation_blocks_ground2"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art80_courts_exercise_judicial_power"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art81_unjustified_departure_from_previous_system_barred"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "82",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art82_invited_judge_must_be_from_common_law_jurisdiction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "83",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art83_requires_statutory_basis_for_structure_and_powers"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "84",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art84_requires_art18_law_basis"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "85",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art85_immunity_scoped_to_judicial_functions"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "86",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art86_jury_principle_satisfied_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "87",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art87_arrested_person_presumed_innocent_until_conviction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "88",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art88_appointment_requires_independent_commission_and_ce"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "89",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art89_three_vs_five_tribunal_asymmetry"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "90",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art90_non_chief_cfa_judge_exempt_from_p1_but_bound_by_p2"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "91",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art91_maintains_other_judicial_personnel_system"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "92",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art92_requires_merit_and_common_law_source_if_overseas"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "93",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art93_below_original_standard_violates_art93"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "94",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art94_lawyer_regulation_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "95",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art95_mainland_judicial_assistance_requires_consultation_and_law"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "96",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art96_foreign_judicial_assistance_requires_cpg_assist_or_auth"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "97",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art97_district_org_must_be_non_political_power"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "98",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art98_requires_statutory_powers_and_composition"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "99",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art99_exceptions_never_waive_duty_to_government"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "100",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art100_pay_reduction_violates_art100"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "101",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art61_art101_principal_official_fifteen_year_asymmetry"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "102",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art102_residency_based_pension_denial_barred"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "103",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art103_forbids_retaining_foreign_privilege"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "104",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawJudiciaryDistrictsAndCivilService",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.JudiciaryDistrictsAndCivilService.art104_oath_requires_lawfulness_and_both_pledges"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "105",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art105_under_value_compensation_violates_art105"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "106",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art106_cpg_tax_in_hksar_prohibited"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "107",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art107_budget_principle_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "108",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art108_taxation_system_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "109",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art109_requires_economic_and_legal_environment"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "110",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art110_monetary_system_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "111",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art111_reserve_shortfall_by_one_fen_violates_full_backing"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "112",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art112_fx_control_violates_art112"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "113",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art113_exchange_fund_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "114",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art114_tariff_without_statutory_exception_prohibited"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "115",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art115_requires_all_three_element_freedoms"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "116",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art116_separate_customs_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "117",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art117_certificate_requires_prevailing_rules_of_origin"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "118",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art118_environment_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "119",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art119_sector_policy_requires_environmental_regard"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "120",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art120_boundary_dates"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "121",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art5_art121_2047_calendar_alignment"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "122",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art122_rent_increase_violates_frozen_rent_guarantee"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "123",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawEconomyAndFinance",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.EconomyAndFinance.art123_post_1997_non_renewable_lease_under_hksar_autonomy"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "124",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art124_shipping_system_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "125",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art125_shipping_register_requires_cpg_auth_and_hk_china_name"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "126",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art126_foreign_warship_requires_cpg_special_permission"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "127",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art127_protects_private_shipping_and_terminals"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "128",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art128_aviation_centre_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "129",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art129_foreign_state_aircraft_requires_cpg_special_permission"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "130",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art130_routine_management_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "131",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art131_requires_cpg_consultation_and_eligible_airline"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "132",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art132_mainland_touching_asa_must_be_concluded_by_cpg"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "133",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art133_mainland_route_excluded_from_hksar_asa"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "134",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art134_foreign_airline_mainland_flight_excluded"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "135",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art135_grandfathered_airlines_may_continue"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "136",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art136_education_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "137",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art137_religious_school_may_offer_religious_courses"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "138",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art138_medical_services_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "139",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art139_scitech_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "140",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art140_culture_protection_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "141",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art141_lawful_religious_activity_cannot_be_restricted"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "142",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art142_new_profession_recognition_requires_consultation"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "143",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art143_sports_policy_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "144",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art144_subvention_and_staff_continuity_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "145",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art145_social_welfare_policy_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "146",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art146_lawful_voluntary_service_form_is_autonomous"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "147",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art147_labour_autonomy_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "148",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art148_requires_all_three_principles"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "149",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawShippingAviationAndSocialCulture",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ShippingAviationAndSocialCulture.art149_intl_ngo_relations_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "150",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art150_diplomatic_participation_conjunction"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "151",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art151_requires_hk_china_name"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "152",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art152_state_level_org_requires_cpg_channel"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "153",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art153_prc_treaty_not_applicable_without_cpg_decision"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "154",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art154_passport_restricted_to_permanent_id_chinese_citizens"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "155",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art155_visa_agreement_requires_cpg_assist_or_auth"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "156",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art156_overseas_mission_requires_cpg_filing"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "157",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art157_unrecognized_state_cannot_set_official_or_semiofficial_mission"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "158",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art158_mandatory_referral_and_res_judicata_guarantees"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "159",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art159_hksar_triple_lock_and_eternity_clause"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "160",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.HkBasicLawExternalAffairsInterpretationAndAmendment",
+    "theorem": "CnLaw.Semantics.Constitutional.HongKongBasicLaw.ExternalAffairsInterpretationAndAmendment.art160_npcsc_contravention_declaration_blocks_adoption"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_09_002",
+    "article": "90",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.petition_effects_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "90",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.petition_effects_negative"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "90",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.petition_missing_doc"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "91",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.retrial_ground_positive"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "91",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.retrial_ground_negative"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.execution_duty_scope"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.petition_and_duty"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "95",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.private_execution_routes"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "95",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.private_execution_status"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "96",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.agency_execution_measures"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "96",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.agency_refund_or_payment"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "96",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.agency_execution_status"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "95",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.refusal_routes_exclusive"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "94",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.execution_unknown_doc"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "95",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.execution_debtor_unverified"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "96",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.execution_inconsistent_refusal"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "97",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.act_execution_conditions"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "97",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.act_execution_negative"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "97",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.RetrialExecution",
+    "theorem": "CnLaw.Semantics.AdministrativeLitigation.RetrialExecution.act_execution_outside"
+  }
+]

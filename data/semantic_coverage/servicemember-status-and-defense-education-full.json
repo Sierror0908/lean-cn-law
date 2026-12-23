@@ -1,0 +1,590 @@
+[
+  {
+    "law_id": "cn_04_075",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art1_purpose_alignment_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art3_sacred_duty_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art4_duties_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art5_principles_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art6_competence_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art7_budget_inclusion_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art8_evaluation_duty_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art9_social_support_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art10_army_day_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art10_celebration_duty_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art11_commendation_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "12",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art12_political_loyalty_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art13_people_protection_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art14_combat_readiness_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art15_modernization_and_rescue_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art16_political_right_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art17_equality_and_democracy_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art18_compliance_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art19_duty_protection_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.GeneralAndStatusDuties.art20_statutory_basis_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art21_honor_protection_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art22_military_honor_education_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art23_cultivation_measure_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art24_honor_education_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art25_honor_award_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art26_external_honor_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art27p1_treatment_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art27p2_both_readings_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art27p2_disagree_domain_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art27p2_union_vs_intersection_disagreeOn"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art28_publicity_duty_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art29_memorial_and_cemetery_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art30_ceremonies_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art30_burial_vs_condolence_illness_differentiation"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art31_plaque_and_good_news_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art33_treatment_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art35_housing_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "36",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art36_medical_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "37",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art37_insurance_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art39_education_training_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art40_female_protection_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "41",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art41_marriage_protection_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "43",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.HonorAndTreatment.art43_hukou_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art45_care_track_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art46_certificate_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "47",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art47_dual_entitlement_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "49",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art49_disability_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art51_medical_preference_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "54",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art54_spouse_self_employment_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art55_education_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art55p6_unqualified_or_undetermined_private_school_counterexample"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "55",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art55_child_tier_and_illness_differentiation"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "56",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art56_care_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art58_relief_duty_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art59_assistance_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "59",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art59_hardship_boundary_counterexamples"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "63",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art63_liability_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "64",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art64_liability_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "65",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art65_infringement_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art70_local_measures_iff"
+  },
+  {
+    "law_id": "cn_04_075",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.ServicememberStatusFull.PreferentialCareAndLiability.art71_in_force_tri_state_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "1",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art1_measure_aligned_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art2_program_qualifies_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "3",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art3_guidance_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "4",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art4_leadership_system_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art5_competence_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art6_implementation_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art7_rights_and_duties_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "8",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art8_duty_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "9",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art9_cmc_regulations_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "10",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art10_social_activity_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art11_commendation_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "13",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art13_duties_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art14_primary_junior_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art15_stage_duty_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "16",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art16_conscription_publicity_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "17",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art17_military_training_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art18_authority_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.GeneralAndSchoolEducation.art19_syllabus_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "20",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art20_duties_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "21",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art21_cadre_training_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "22",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art22_org_duty_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "23",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art23_reserve_edu_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "24",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art24_community_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "25",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art25_publicity_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art26_activities_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art28_funding_channel_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art28_township_gov_unit_budget_regression"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art29_donation_and_artifact_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art30_dedicated_fund_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art32_relic_protection_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art33_syllabus_and_textbook_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "33",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art33p2_missing_local_characteristics_counterexample"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art34_instructor_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "35",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art35_military_support_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art40_public_official_sanction_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art42_in_force_tri_state_iff"
+  },
+  {
+    "law_id": "cn_04_038",
+    "article": "42",
+    "module": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability",
+    "theorem": "CnLaw.Semantics.Administrative.NationalDefenseEducationFull.SocialGuaranteesAndLiability.art42_effective_day_is_2024_defense_education_day"
+  }
+]

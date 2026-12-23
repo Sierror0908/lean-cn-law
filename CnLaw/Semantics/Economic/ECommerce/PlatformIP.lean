@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -26,7 +27,7 @@ expanded 指可归因于该迟延或不作为的扩大损害。 -/
   expanded : FactStatus
 
 @[legal_source] def noticeText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_052", "2019-01-01", 42, "2"⟩
+  provision := ⟨.registered "cn_05_052", "2018-08-31", 42, "2"⟩
   quotation := "电子商务平台经营者接到通知后，应当及时采取必要措施，并将该通知转送平台内经营者；未及时采取必要措施的，对损害的扩大部分与平台内经营者承担连带责任。"
 
 /-- 第42条第2款的措施要件，由本款扩大损害判断与第84条责改判断共用。
@@ -62,7 +63,7 @@ theorem no_expansion (e : Incident) :
   exact ⟨by simp only [expansionJoint, hn], rfl⟩
 
 @[legal_source] def knowledgeText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_052", "2019-01-01", 45, "1"⟩
+  provision := ⟨.registered "cn_05_052", "2018-08-31", 45, "1"⟩
   quotation := "电子商务平台经营者知道或者应当知道平台内经营者侵犯知识产权的，应当采取删除、屏蔽、断开链接、终止交易和服务等必要措施；未采取必要措施的，与侵权人承担连带责任。"
 
 @[legal_model] def knowledgeJoint : LegalModel (Incident → FactStatus) :=
@@ -96,7 +97,7 @@ theorem late_only (growth actual constructive : FactStatus) :
   exact ⟨by cases growth <;> rfl, hn _⟩
 
 @[legal_source] def orderText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_052", "2019-01-01", 84, "1"⟩
+  provision := ⟨.registered "cn_05_052", "2018-08-31", 84, "1"⟩
   quotation := "电子商务平台经营者违反本法第四十二条、第四十五条规定，对平台内经营者实施侵犯知识产权行为未依法采取必要措施的，由有关知识产权行政部门责令限期改正；逾期不改正的，处五万元以上五十万元以下的罚款；情节严重的，处五十万元以上二百万元以下的罚款。"
 
 @[legal_model] def orderCorrection : LegalModel (Incident → FactStatus → FactStatus) :=
@@ -128,7 +129,7 @@ theorem order_without_expansion (u : FactStatus) :
   cases u <;> decide
 
 @[legal_source] def mistakeText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_052", "2019-01-01", 42, "3"⟩
+  provision := ⟨.registered "cn_05_052", "2018-08-31", 42, "3"⟩
   quotation := "因通知错误造成平台内经营者损害的，依法承担民事责任。恶意发出错误通知，造成平台内经营者损失的，加倍承担赔偿责任。"
 
 /-- 仅核算第二句的加倍数额。基数由外部依法认定，以分计。 -/
@@ -187,5 +188,162 @@ example :
       .established, .negated, .undetermined⟩
     expansionJoint.expected e = .negated ∧ knowledgeJoint.expected e = .established ∧
     orderCorrection.expected e .established = .established := by decide
+
+/-! ## NormVerify 逐条核验投影（第 42、45、84 条） -/
+
+/-- 第42条通知与反通知保护体系六项规范节点。 -/
+@[legal_model, legal_non_action] inductive Art42IpNoticeRule where
+  | rightToNotifyPlatform
+  | preliminaryEvidenceDuty
+  | timelyMeasuresAndForwarding
+  | jointLiabilityForExpansion
+  | erroneousNoticeCivilLiability
+  | maliciousNoticeDoubleLiability
+  deriving DecidableEq, Repr
+
+@[legal_model] def art42p1RightScope : LegalModel (List Art42IpNoticeRule) :=
+  (noticeText.atPosition 42 "1"
+    "知识产权权利人认为其知识产权受到侵害的，有权通知电子商务平台经营者采取删除、屏蔽、断开链接、终止交易和服务等必要措施。").literalModel
+    "知识产权权利人认为受侵害时有权通知平台采取必要措施。"
+    "对应第42条第1款前句。"
+    [.rightToNotifyPlatform]
+
+@[legal_model] def art42p1RightMapping : LegalModel.EnumerationMapping art42p1RightScope :=
+  art42p1RightScope.mapSingleExplicit "知识产权权利人认为其知识产权受到侵害的，有权通知电子商务平台经营者采取删除、屏蔽、断开链接、终止交易和服务等必要措施"
+  [.rightToNotifyPlatform]
+
+@[norm_projection] def art42p1RightProjection : LegalModel.EnumerationProjection art42p1RightScope :=
+  art42p1RightMapping.statement .right "知识产权权利人"
+    (decode := art42p1RightMapping.decodeWrapped "知识产权权利人认为其知识产权受到侵害的，")
+    (prerequisites := ["认为其知识产权受到侵害"])
+
+@[legal_model] def art42p1EvidenceScope : LegalModel (List Art42IpNoticeRule) :=
+  (noticeText.atPosition 42 "1" "通知应当包括构成侵权的初步证据。").literalModel
+    "知识产权侵权通知应当包括构成侵权的初步证据。"
+    "对应第42条第1款后句。"
+    [.preliminaryEvidenceDuty]
+
+@[legal_model] def art42p1EvidenceMapping : LegalModel.EnumerationMapping art42p1EvidenceScope :=
+  art42p1EvidenceScope.mapSingleExplicit "通知应当包括构成侵权的初步证据" [.preliminaryEvidenceDuty]
+
+@[norm_projection] def art42p1EvidenceProjection : LegalModel.EnumerationProjection art42p1EvidenceScope :=
+  art42p1EvidenceMapping.statement .duty "知识产权权利人"
+
+@[legal_model] def art42p2ActionScope : LegalModel (List Art42IpNoticeRule) :=
+  (noticeText.atPosition 42 "2"
+    "电子商务平台经营者接到通知后，应当及时采取必要措施，并将该通知转送平台内经营者；").literalModel
+    "平台接到通知后应当及时采取必要措施并转送平台内经营者。"
+    "对应第42条第2款前句。"
+    [.timelyMeasuresAndForwarding]
+
+@[legal_model] def art42p2ActionMapping : LegalModel.EnumerationMapping art42p2ActionScope :=
+  art42p2ActionScope.mapSingleExplicit "电子商务平台经营者接到通知后，应当及时采取必要措施，并将该通知转送平台内经营者" [.timelyMeasuresAndForwarding]
+
+@[norm_projection] def art42p2ActionProjection : LegalModel.EnumerationProjection art42p2ActionScope :=
+  art42p2ActionMapping.statement .duty "电子商务平台经营者"
+    (decode := art42p2ActionMapping.decodeWrapped "电子商务平台经营者接到通知后，应当")
+    (prerequisites := ["接到通知后"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def art42p2JointScope : LegalModel (List Art42IpNoticeRule) :=
+  (noticeText.atPosition 42 "2"
+    "未及时采取必要措施的，对损害的扩大部分与平台内经营者承担连带责任。").literalModel
+    "平台未及时采取必要措施时对损害扩大部分承担连带责任。"
+    "对应第42条第2款后句。"
+    [.jointLiabilityForExpansion]
+
+@[legal_model] def art42p2JointMapping : LegalModel.EnumerationMapping art42p2JointScope :=
+  art42p2JointScope.mapSingleExplicit "未及时采取必要措施的，对损害的扩大部分与平台内经营者承担连带责任" [.jointLiabilityForExpansion]
+
+@[norm_projection] def art42p2JointProjection : LegalModel.EnumerationProjection art42p2JointScope :=
+  art42p2JointMapping.statement .duty "电子商务平台经营者"
+    (decode := art42p2JointMapping.decodeWrapped "未及时采取必要措施的，")
+    (prerequisites := ["未及时采取必要措施"])
+
+@[legal_model] def art42p3ErrorScope : LegalModel (List Art42IpNoticeRule) :=
+  (mistakeText.atPosition 42 "3"
+    "因通知错误造成平台内经营者损害的，依法承担民事责任。").literalModel
+    "因通知错误造成平台内经营者损害的依法承担民事责任。"
+    "对应第42条第3款前句。"
+    [.erroneousNoticeCivilLiability]
+
+@[legal_model] def art42p3ErrorMapping : LegalModel.EnumerationMapping art42p3ErrorScope :=
+  art42p3ErrorScope.mapSingleExplicit "因通知错误造成平台内经营者损害的，依法承担民事责任" [.erroneousNoticeCivilLiability]
+
+@[norm_projection] def art42p3ErrorProjection : LegalModel.EnumerationProjection art42p3ErrorScope :=
+  art42p3ErrorMapping.statement .duty "发出通知的知识产权权利人"
+    (decode := art42p3ErrorMapping.decodeWrapped "因通知错误造成平台内经营者损害的，")
+    (prerequisites := ["因通知错误造成平台内经营者损害"])
+
+@[legal_model] def art42p3MaliceScope : LegalModel (List Art42IpNoticeRule) :=
+  (mistakeText.atPosition 42 "3"
+    "恶意发出错误通知，造成平台内经营者损失的，加倍承担赔偿责任。").literalModel
+    "恶意发出错误通知造成损失的加倍承担赔偿责任。"
+    "对应第42条第3款后句。"
+    [.maliciousNoticeDoubleLiability]
+
+@[legal_model] def art42p3MaliceMapping : LegalModel.EnumerationMapping art42p3MaliceScope :=
+  art42p3MaliceScope.mapSingleExplicit "恶意发出错误通知，造成平台内经营者损失的，加倍承担赔偿责任" [.maliciousNoticeDoubleLiability]
+
+@[norm_projection] def art42p3MaliceProjection : LegalModel.EnumerationProjection art42p3MaliceScope :=
+  art42p3MaliceMapping.statement .penalty "恶意发出错误通知的知识产权权利人"
+    (decode := art42p3MaliceMapping.decodeWrapped "恶意发出错误通知，造成平台内经营者损失的，")
+    (prerequisites := ["恶意发出错误通知", "造成平台内经营者损失"])
+    (quantityConstraint := some "加倍")
+
+/-- 第45条平台明知或应知侵权的措施义务与连带责任。 -/
+@[legal_model, legal_non_action] inductive Art45KnowledgeIpRule where
+  | takeNecessaryMeasures
+  | jointLiabilityWithInfringer
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45MeasuresScope : LegalModel (List Art45KnowledgeIpRule) :=
+  (knowledgeText.atPosition 45 "1"
+    "电子商务平台经营者知道或者应当知道平台内经营者侵犯知识产权的，应当采取删除、屏蔽、断开链接、终止交易和服务等必要措施；").literalModel
+    "平台明知或应知平台内经营者侵犯知识产权的应当采取必要措施。"
+    "对应第45条前句。"
+    [.takeNecessaryMeasures]
+
+@[legal_model] def art45MeasuresMapping : LegalModel.EnumerationMapping art45MeasuresScope :=
+  art45MeasuresScope.mapSingleExplicit "电子商务平台经营者知道或者应当知道平台内经营者侵犯知识产权的，应当采取删除、屏蔽、断开链接、终止交易和服务等必要措施"
+  [.takeNecessaryMeasures]
+
+@[norm_projection] def art45MeasuresProjection : LegalModel.EnumerationProjection art45MeasuresScope :=
+  art45MeasuresMapping.statement .duty "电子商务平台经营者"
+    (decode := art45MeasuresMapping.decodeWrapped "电子商务平台经营者知道或者应当知道平台内经营者侵犯知识产权的，应当")
+    (prerequisites := ["知道或者应当知道平台内经营者侵犯知识产权"])
+
+@[legal_model] def art45JointScope : LegalModel (List Art45KnowledgeIpRule) :=
+  (knowledgeText.atPosition 45 "1" "未采取必要措施的，与侵权人承担连带责任。").literalModel
+    "未采取必要措施的与侵权人承担连带责任。"
+    "对应第45条后句。"
+    [.jointLiabilityWithInfringer]
+
+@[legal_model] def art45JointMapping : LegalModel.EnumerationMapping art45JointScope :=
+  art45JointScope.mapSingleExplicit "未采取必要措施的，与侵权人承担连带责任" [.jointLiabilityWithInfringer]
+
+@[norm_projection] def art45JointProjection : LegalModel.EnumerationProjection art45JointScope :=
+  art45JointMapping.statement .duty "电子商务平台经营者"
+    (decode := art45JointMapping.decodeWrapped "未采取必要措施的，")
+    (prerequisites := ["未采取必要措施"])
+
+/-- 第84条平台未依法采取知识产权必要措施的责改与阶梯罚款。 -/
+@[legal_model, legal_non_action] inductive Art84IpPenalty where
+  | correctionAndTieredFines
+  deriving DecidableEq, Repr
+
+@[legal_model] def art84Scope : LegalModel (List Art84IpPenalty) :=
+  orderCorrection.withExpected [.correctionAndTieredFines]
+
+@[legal_model] def art84Mapping : LegalModel.EnumerationMapping art84Scope :=
+  art84Scope.mapSingle "电子商务平台经营者违反本法第四十二条、第四十五条规定，对平台内经营者实施侵犯知识产权行为未依法采取必要措施的，由有关知识产权行政部门责令限期改正；逾期不改正的，处五万元以上五十万元以下的罚款；情节严重的，处五十万元以上二百万元以下的罚款"
+
+@[norm_projection] def art84Projection : LegalModel.EnumerationProjection art84Scope :=
+  art84Mapping.statement .penalty "电子商务平台经营者"
+    (decode := art84Mapping.decodeWrapped "电子商务平台经营者违反本法第四十二条、第四十五条规定，对平台内经营者实施侵犯知识产权行为未依法采取必要措施的，")
+    (prerequisites := ["违反本法第四十二条、第四十五条规定，对平台内经营者实施侵犯知识产权行为未依法采取必要措施"])
+    (territorialScope := some "行政处罚")
+    (proceduralTiming := some "逾期不改正")
+    (quantityConstraint := some "五万元以上五十万元以下罚款；情节严重：五十万元以上二百万元以下罚款")
 
 end CnLaw.Semantics.ECommerce.PlatformIP

@@ -193,9 +193,11 @@ def target_gap(index, target, family, starts, endings, anchor, query_day, trace)
 
 
 def query(root, source, article, suffix, paragraph, as_of):
+    from corpus_manifest import load_corpus_manifest
+
     query_day = day_key(as_of)
     index = CorpusIndex(root)
-    manifest = json.loads((root / "corpus/manifest.json").read_text(encoding="utf-8"))
+    manifest = load_corpus_manifest(root)
     events = json.loads((root / "corpus/edition_events.json").read_text(encoding="utf-8"))
     entries = list(index.meta.values())
     archived = manifest.get("historical_editions", [])

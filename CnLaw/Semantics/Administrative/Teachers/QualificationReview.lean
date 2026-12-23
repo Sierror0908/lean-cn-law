@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -209,5 +210,201 @@ theorem result_despite_omitted_students :
     useOfResult.expected ⟨.established, .established, .established, .established,
       .established, .established, .established, .established, .established, .negated⟩
         .established .established = (.negated, .established) := by decide
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 10、14、17、22、23、24 条） -/
+
+/-- 第 10、14、17、22、23、24 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive QualificationNormClause where
+  | art10p1System
+  | art10p2Qualification
+  | art14p1NoAcquire
+  | art14p1LoseQualification
+  | art17p1GradualAppointment
+  | art17p1AppointmentContract
+  | art17p2ImplementationRules
+  | art22p1AssessmentDuty
+  | art22p2GuidanceSupervision
+  | art23p1AssessmentStandards
+  | art24p1ResultBasis
+  deriving DecidableEq
+
+@[legal_model] def art10p1Model : LegalModel (List QualificationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 10 "1"
+    "国家实行教师资格制度。").literalModel
+    "国家实行教师资格制度。"
+    "仅核对第 10 条第 1 款。"
+    [.art10p1System]
+
+@[legal_model] def art10p1Mapping : LegalModel.EnumerationMapping art10p1Model :=
+  art10p1Model.mapSingleExplicit "国家实行教师资格制度" [.art10p1System]
+
+@[norm_projection] def art10p1Projection : LegalModel.EnumerationProjection art10p1Model :=
+  art10p1Mapping.statement .other "国家"
+    (decode := art10p1Mapping.decodeExact "实行教师资格制度" "国家实行教师资格制度")
+
+@[legal_model] def art10p2Model : LegalModel (List QualificationNormClause) :=
+  qualification.reading.source.literalModel
+    "中国公民满足全部法定正面条件并经认定合格的，可以取得教师资格。"
+    "仅核对第 10 条第 2 款。"
+    [.art10p2Qualification]
+
+@[legal_model] def art10p2Mapping : LegalModel.EnumerationMapping art10p2Model :=
+  art10p2Model.mapSingleExplicit
+    "中国公民凡遵守宪法和法律，热爱教育事业，具有良好的思想品德，具备本法规定的学历或者经国家教师资格考试合格，有教育教学能力，经认定合格的，可以取得教师资格"
+    [.art10p2Qualification]
+
+@[norm_projection] def art10p2Projection : LegalModel.EnumerationProjection art10p2Model :=
+  art10p2Mapping.statement .permission "中国公民"
+    (decode := art10p2Mapping.decodeExact "可以取得教师资格"
+      "中国公民凡遵守宪法和法律，热爱教育事业，具有良好的思想品德，具备本法规定的学历或者经国家教师资格考试合格，有教育教学能力，经认定合格的，可以取得教师资格")
+    (prerequisites := [
+      "遵守宪法和法律", "热爱教育事业", "具有良好的思想品德",
+      "具备本法规定的学历或者经国家教师资格考试合格", "有教育教学能力", "经认定合格"])
+
+@[legal_model] def art14p1NoAcquireModel : LegalModel (List QualificationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 14 "1"
+    "受到剥夺政治权利或者故意犯罪受到有期徒刑以上刑事处罚的，不能取得教师资格；").literalModel
+    "受到剥夺政治权利或者故意犯罪受到有期徒刑以上刑事处罚的，不能取得教师资格。"
+    "仅核对第 14 条第 1 款前分句。"
+    [.art14p1NoAcquire]
+
+@[legal_model] def art14p1NoAcquireMapping : LegalModel.EnumerationMapping art14p1NoAcquireModel :=
+  art14p1NoAcquireModel.mapSingleExplicit
+    "受到剥夺政治权利或者故意犯罪受到有期徒刑以上刑事处罚的，不能取得教师资格"
+    [.art14p1NoAcquire]
+
+@[norm_projection] def art14p1NoAcquireProjection :
+    LegalModel.EnumerationProjection art14p1NoAcquireModel :=
+  art14p1NoAcquireMapping.statement .prohibition
+    "受到剥夺政治权利或者故意犯罪受到有期徒刑以上刑事处罚的人员"
+    (decode := art14p1NoAcquireMapping.decodeExact "不能取得教师资格"
+      "受到剥夺政治权利或者故意犯罪受到有期徒刑以上刑事处罚的，不能取得教师资格")
+    (prerequisites := ["受到剥夺政治权利或者故意犯罪受到有期徒刑以上刑事处罚"])
+
+@[legal_model] def art14p1LoseModel : LegalModel (List QualificationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 14 "1"
+    "已经取得教师资格的，丧失教师资格。").literalModel
+    "已经取得教师资格而遇第 14 条法定障碍事由的，丧失教师资格。"
+    "仅核对第 14 条第 1 款后分句。"
+    [.art14p1LoseQualification]
+
+@[legal_model] def art14p1LoseMapping : LegalModel.EnumerationMapping art14p1LoseModel :=
+  art14p1LoseModel.mapSingleExplicit "已经取得教师资格的，丧失教师资格" [.art14p1LoseQualification]
+
+@[norm_projection] def art14p1LoseProjection :
+    LegalModel.EnumerationProjection art14p1LoseModel :=
+  art14p1LoseMapping.statement .effect "已经取得教师资格的人员"
+    (decode := art14p1LoseMapping.decodeExact "丧失教师资格"
+      "已经取得教师资格的，丧失教师资格")
+    (prerequisites := ["受到剥夺政治权利或者故意犯罪受到有期徒刑以上刑事处罚"])
+
+@[legal_model] def art17p1GradualModel : LegalModel (List QualificationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 17 "1"
+    "学校和其他教育机构应当逐步实行教师聘任制。").literalModel
+    "学校和其他教育机构应当逐步实行教师聘任制。"
+    "仅核对第 17 条第 1 款第一句。"
+    [.art17p1GradualAppointment]
+
+@[legal_model] def art17p1GradualMapping : LegalModel.EnumerationMapping art17p1GradualModel :=
+  art17p1GradualModel.mapSingleExplicit "学校和其他教育机构应当逐步实行教师聘任制" [.art17p1GradualAppointment]
+
+@[norm_projection] def art17p1GradualProjection :
+    LegalModel.EnumerationProjection art17p1GradualModel :=
+  art17p1GradualMapping.statement .duty "学校和其他教育机构"
+    (decode := art17p1GradualMapping.decodeExact "逐步实行教师聘任制"
+      "学校和其他教育机构应当逐步实行教师聘任制")
+    (proceduralTiming := some "逐步")
+
+@[legal_model] def art17p1ContractModel : LegalModel (List QualificationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 17 "1"
+    "教师的聘任应当遵循双方地位平等的原则，由学校和教师签订聘任合同，明确规定双方的权利、义务和责任。").literalModel
+    "教师聘任遵循双方地位平等原则，由学校和教师签订聘任合同明确双方权利、义务和责任。"
+    "仅核对第 17 条第 1 款第二句。"
+    [.art17p1AppointmentContract]
+
+@[legal_model] def art17p1ContractMapping : LegalModel.EnumerationMapping art17p1ContractModel :=
+  art17p1ContractModel.mapSingleExplicit
+    "教师的聘任应当遵循双方地位平等的原则，由学校和教师签订聘任合同，明确规定双方的权利、义务和责任"
+    [.art17p1AppointmentContract]
+
+@[norm_projection] def art17p1ContractProjection :
+    LegalModel.EnumerationProjection art17p1ContractModel :=
+  art17p1ContractMapping.statement .procedure "学校和教师"
+    (decode := art17p1ContractMapping.decodeExact
+      "遵循双方地位平等的原则签订聘任合同，明确规定双方的权利、义务和责任"
+      "教师的聘任应当遵循双方地位平等的原则，由学校和教师签订聘任合同，明确规定双方的权利、义务和责任")
+
+@[legal_model] def art17p2Model : LegalModel (List QualificationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 17 "2"
+    "实施教师聘任制的步骤、办法由国务院教育行政部门规定。").literalModel
+    "实施教师聘任制的步骤和办法由国务院教育行政部门规定。"
+    "仅核对第 17 条第 2 款。"
+    [.art17p2ImplementationRules]
+
+@[legal_model] def art17p2Mapping : LegalModel.EnumerationMapping art17p2Model :=
+  art17p2Model.mapSingleExplicit "实施教师聘任制的步骤、办法由国务院教育行政部门规定" [.art17p2ImplementationRules]
+
+@[norm_projection] def art17p2Projection : LegalModel.EnumerationProjection art17p2Model :=
+  art17p2Mapping.statement .authority "国务院教育行政部门"
+    (decode := art17p2Mapping.decodeExact "规定实施教师聘任制的步骤、办法"
+      "实施教师聘任制的步骤、办法由国务院教育行政部门规定")
+
+@[legal_model] def art22p1Model : LegalModel (List QualificationNormClause) :=
+  dimensions.reading.source.literalModel
+    "学校或者其他教育机构应当对教师政治思想、业务水平、工作态度和工作成绩进行考核。"
+    "仅核对第 22 条第 1 款。"
+    [.art22p1AssessmentDuty]
+
+@[legal_model] def art22p1Mapping : LegalModel.EnumerationMapping art22p1Model :=
+  art22p1Model.mapSingleExplicit
+    "学校或者其他教育机构应当对教师的政治思想、业务水平、工作态度和工作成绩进行考核"
+    [.art22p1AssessmentDuty]
+
+@[norm_projection] def art22p1Projection : LegalModel.EnumerationProjection art22p1Model :=
+  art22p1Mapping.statement .duty "学校或者其他教育机构"
+    (decode := art22p1Mapping.decodeExact
+      "对教师的政治思想、业务水平、工作态度和工作成绩进行考核"
+      "学校或者其他教育机构应当对教师的政治思想、业务水平、工作态度和工作成绩进行考核")
+
+@[legal_model] def art22p2Model : LegalModel (List QualificationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 22 "2"
+    "教育行政部门对教师的考核工作进行指导、监督。").literalModel
+    "教育行政部门对教师考核工作进行指导和监督。"
+    "仅核对第 22 条第 2 款。"
+    [.art22p2GuidanceSupervision]
+
+@[legal_model] def art22p2Mapping : LegalModel.EnumerationMapping art22p2Model :=
+  art22p2Model.mapSingleExplicit "教育行政部门对教师的考核工作进行指导、监督" [.art22p2GuidanceSupervision]
+
+@[norm_projection] def art22p2Projection : LegalModel.EnumerationProjection art22p2Model :=
+  art22p2Mapping.statement .authority "教育行政部门"
+    (decode := art22p2Mapping.decodeExact "对教师的考核工作进行指导、监督"
+      "教育行政部门对教师的考核工作进行指导、监督")
+
+@[legal_model] def art23p1Model : LegalModel (List QualificationNormClause) :=
+  reviewQuality.reading.source.literalModel
+    "考核应当客观、公正、准确，充分听取教师本人、其他教师以及学生的意见。"
+    "仅核对第 23 条第 1 款。"
+    [.art23p1AssessmentStandards]
+
+@[legal_model] def art23p1Mapping : LegalModel.EnumerationMapping art23p1Model :=
+  art23p1Model.mapSingleExplicit "考核应当客观、公正、准确，充分听取教师本人、其他教师以及学生的意见" [.art23p1AssessmentStandards]
+
+@[norm_projection] def art23p1Projection : LegalModel.EnumerationProjection art23p1Model :=
+  art23p1Mapping.statement .duty "考核实施者"
+
+@[legal_model] def art24p1Model : LegalModel (List QualificationNormClause) :=
+  useOfResult.reading.source.literalModel
+    "教师考核结果是受聘任教、晋升工资、实施奖惩的依据。"
+    "仅核对第 24 条第 1 款。"
+    [.art24p1ResultBasis]
+
+@[legal_model] def art24p1Mapping : LegalModel.EnumerationMapping art24p1Model :=
+  art24p1Model.mapSingleExplicit "教师考核结果是受聘任教、晋升工资、实施奖惩的依据" [.art24p1ResultBasis]
+
+@[norm_projection] def art24p1Projection : LegalModel.EnumerationProjection art24p1Model :=
+  art24p1Mapping.statement .other "教师考核结果"
+    (decode := art24p1Mapping.decodeExact "作为受聘任教、晋升工资、实施奖惩的依据"
+      "教师考核结果是受聘任教、晋升工资、实施奖惩的依据")
 
 end CnLaw.Semantics.Teachers.QualificationReview

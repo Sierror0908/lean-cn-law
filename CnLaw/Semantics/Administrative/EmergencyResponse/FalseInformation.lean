@@ -1,4 +1,5 @@
 import CnLaw.Kernel.Edition
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
 
@@ -18,9 +19,9 @@ open CnLaw CnLaw.Organization
    "6144f1630e0c5567955ad01cd95c9ae1e5be9ee4e192b72b915a3ea58eb8d8a8", 20241101, none⟩
 inductive LawEdition where | revised2024 deriving DecidableEq
 @[legal_edition_family] def family : Edition.Family LawEdition :=
-  ⟨"cn_04_049", [(.revised2024, ⟨⟨"cn_04_049", "2024-11-01"⟩, "中华人民共和国突发事件应对法"⟩)],
+  ⟨"cn_04_049", [(.revised2024, ⟨⟨"cn_04_049", "2024-06-28"⟩, "中华人民共和国突发事件应对法"⟩)],
    by decide, by decide, by decide, by decide,
-   [(.revised2024, ⟨⟨"cn_04_049", "2024-11-01"⟩, revision2024⟩)]⟩
+   [(.revised2024, ⟨⟨"cn_04_049", "2024-06-28"⟩, revision2024⟩)]⟩
 example : Edition.lookup [revision2024] "cn_04_049" 20241031 = .outsideRecordedPeriods ∧
     Edition.lookup [revision2024] "cn_04_049" 20241101 = .unique revision2024 := by decide
 
@@ -182,5 +183,85 @@ example :
       ⟨.negated, .established⟩ ∧
     additional.expected c (ban.expected c) ⟨.established, .negated, .established⟩ =
       ⟨.established, .negated⟩ := by decide
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 7、97 条） -/
+
+/-- 第 7、97 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive EmergencyFalseInfoNormClause where
+  | art7p1r0
+  | art7p2r0
+  | art7p2r1
+  | art7p1TruncSeg0
+  | art97p1r0
+  deriving DecidableEq
+
+-- 第 7 条
+@[legal_model] def nvart7p1r0Model : LegalModel (List EmergencyFalseInfoNormClause) :=
+  (family.source .revised2024 7 "1" "有关人民政府和部门应当及时向社会公布突发事件相关信息和有关突发事件应对的决定、命令、措施等信息。").literalModel
+    "第 7 条第 1 款/项规范（记录 0）。"
+    "仅核对第 7 条第 1 款/项对应规范。"
+    [.art7p1r0]
+
+@[legal_model] def nvart7p1r0Mapping : LegalModel.EnumerationMapping nvart7p1r0Model :=
+  nvart7p1r0Model.mapSingleExplicit "有关人民政府和部门应当及时向社会公布突发事件相关信息和有关突发事件应对的决定、命令、措施等信息" [.art7p1r0]
+
+@[norm_projection] def nvart7p1r0Projection : LegalModel.EnumerationProjection nvart7p1r0Model :=
+  nvart7p1r0Mapping.statement .duty "有关人民政府和部门"
+    (decode := nvart7p1r0Mapping.decodeExact "及时向社会公布突发事件相关信息和有关突发事件应对的决定、命令、措施等信息" "有关人民政府和部门应当及时向社会公布突发事件相关信息和有关突发事件应对的决定、命令、措施等信息")
+    (proceduralTiming := some "及时")
+
+@[legal_model] def nvart7p2r0Model : LegalModel (List EmergencyFalseInfoNormClause) :=
+  (family.source .revised2024 7 "2" "任何单位和个人不得编造、故意传播有关突发事件的虚假信息。").literalModel
+    "第 7 条第 2 款/项规范（记录 0）。"
+    "仅核对第 7 条第 2 款/项对应规范。"
+    [.art7p2r0]
+
+@[legal_model] def nvart7p2r0Mapping : LegalModel.EnumerationMapping nvart7p2r0Model :=
+  nvart7p2r0Model.mapSingleExplicit "任何单位和个人不得编造、故意传播有关突发事件的虚假信息" [.art7p2r0]
+
+@[norm_projection] def nvart7p2r0Projection : LegalModel.EnumerationProjection nvart7p2r0Model :=
+  nvart7p2r0Mapping.statement .prohibition "任何单位和个人"
+    (decode := nvart7p2r0Mapping.decodeExact "不得编造、故意传播有关突发事件的虚假信息" "任何单位和个人不得编造、故意传播有关突发事件的虚假信息")
+
+@[legal_model] def nvart7p2r1Model : LegalModel (List EmergencyFalseInfoNormClause) :=
+  (family.source .revised2024 7 "2" "有关人民政府和部门发现影响或者可能影响社会稳定、扰乱社会和经济管理秩序的虚假或者不完整信息的，应当及时发布准确的信息予以澄清。").literalModel
+    "第 7 条第 2 款/项规范（记录 1）。"
+    "仅核对第 7 条第 2 款/项对应规范。"
+    [.art7p2r1]
+
+@[legal_model] def nvart7p2r1Mapping : LegalModel.EnumerationMapping nvart7p2r1Model :=
+  nvart7p2r1Model.mapSingleExplicit "有关人民政府和部门发现影响或者可能影响社会稳定、扰乱社会和经济管理秩序的虚假或者不完整信息的，应当及时发布准确的信息予以澄清" [.art7p2r1]
+
+@[norm_projection] def nvart7p2r1Projection : LegalModel.EnumerationProjection nvart7p2r1Model :=
+  nvart7p2r1Mapping.statement .duty "有关人民政府和部门"
+    (decode := nvart7p2r1Mapping.decodeExact "发现影响或者可能影响社会稳定、扰乱社会和经济管理秩序的虚假或者不完整信息的，应当及时发布准确的信息予以澄清" "有关人民政府和部门发现影响或者可能影响社会稳定、扰乱社会和经济管理秩序的虚假或者不完整信息的，应当及时发布准确的信息予以澄清")
+    (prerequisites := ["发现影响或者可能影响社会稳定、扰乱社会和经济管理秩序的虚假或者不完整信息"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def nvart7p1TruncSeg0Model : LegalModel (List EmergencyFalseInfoNormClause) :=
+  (family.source .revised2024 7 "1" "国家建立健全突发事件信息发布制度。").literalModel
+    "第 7 条第 1 款上游抽取截断片段的本地完整映射。"
+    "仅核对第 7 条第 1 款上游抽取截断正文。"
+    [.art7p1TruncSeg0]
+
+@[legal_model] def nvart7p1TruncSeg0Mapping : LegalModel.EnumerationMapping nvart7p1TruncSeg0Model :=
+  nvart7p1TruncSeg0Model.mapSingleExplicit "国家建立健全突发事件信息发布制度" [.art7p1TruncSeg0]
+
+-- 第 97 条
+@[legal_model] def nvart97p1r0Model : LegalModel (List EmergencyFalseInfoNormClause) :=
+  (family.source .revised2024 97 "1" "违反本法规定，编造并传播有关突发事件的虚假信息，或者明知是有关突发事件的虚假信息而进行传播的，责令改正，给予警告；造成严重后果的，依法暂停其业务活动或者吊销其许可证件；负有直接责任的人员是公职人员的，还应当依法给予处分。").literalModel
+    "第 97 条第 1 款/项规范（记录 0）。"
+    "仅核对第 97 条第 1 款/项对应规范。"
+    [.art97p1r0]
+
+@[legal_model] def nvart97p1r0Mapping : LegalModel.EnumerationMapping nvart97p1r0Model :=
+  nvart97p1r0Model.mapSingleExplicit "违反本法规定，编造并传播有关突发事件的虚假信息，或者明知是有关突发事件的虚假信息而进行传播的，责令改正，给予警告；造成严重后果的，依法暂停其业务活动或者吊销其许可证件；负有直接责任的人员是公职人员的，还应当依法给予处分"
+  [.art97p1r0]
+
+@[norm_projection] def nvart97p1r0Projection : LegalModel.EnumerationProjection nvart97p1r0Model :=
+  nvart97p1r0Mapping.statement .penalty "违反本法规定编造并传播虚假信息或明知虚假信息而传播的单位或个人"
+    (decode := nvart97p1r0Mapping.decodeExact "责令改正，给予警告；造成严重后果的，依法暂停其业务活动或者吊销其许可证件；负有直接责任的人员是公职人员的，还应当依法给予处分" "违反本法规定，编造并传播有关突发事件的虚假信息，或者明知是有关突发事件的虚假信息而进行传播的，责令改正，给予警告；造成严重后果的，依法暂停其业务活动或者吊销其许可证件；负有直接责任的人员是公职人员的，还应当依法给予处分")
+    (prerequisites := ["违反本法规定", "编造并传播有关突发事件的虚假信息，或者明知是有关突发事件的虚假信息而进行传播"])
 
 end CnLaw.Semantics.EmergencyResponse

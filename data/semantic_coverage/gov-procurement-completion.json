@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_05_032",
+    "article": "1",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art1_purpose_full_characterization"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art3_principles_observed_full_characterization"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art3_duty_full_characterization"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art9_full_characterization_and_exact_disagreement"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art9_policy_reading_disagree"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art13_supervision_full_characterization"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art13_finance_vs_other_dept_distinct"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.cross_art13_art14_party_cannot_exercise_gov_supervision"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art14_full_characterization_and_exact_disagreement"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art14_party_reading_disagree"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art39_components_full_characterization"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art39_compliant_full_and_exact_disagreement"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art39_principles_reading_disagree"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "39",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.cross_art3_art39_alignment_and_divergence"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "87",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art87_delegation_full_characterization"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "87",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art87_temporal_window_full_characterization"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "87",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.art87_pre_regulation_gap_exact_days_and_boundaries"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "87",
+    "module": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight",
+    "theorem": "CnLaw.Semantics.Economic.GovernmentProcurementCompletion.GeneralPrinciplesAndOversight.cross_art87_art9_2014_amendment_window"
+  }
+]

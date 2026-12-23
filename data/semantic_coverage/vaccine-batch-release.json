@@ -1,0 +1,638 @@
+[
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_release_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_release_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_release_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_release_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_release_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_release_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_release_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_release_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_sale_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_sale_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_sale_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_sale_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_sale_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_disposal_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_disposal_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_disposal_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_disposal_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_disposal_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_disposal_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_disposal_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_disposal_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_publication_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_publication_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_publication_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_publication_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_publication_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_publication_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_publication_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_publication_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art27_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art27_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art27_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art27_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art27_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art27_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art27_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art27_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art28_exemption_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art28_exemption_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art28_exemption_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art28_exemption_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "28",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art28_exemption_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_exempt_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_exempt_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_exempt_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_exempt_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_exempt_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_exempt_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_exempt_table"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "26",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art26_exempt_general_agree"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_batch_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_batch_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_batch_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_batch_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_batch_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_batch_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_batch_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_batch_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_adjust_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_adjust_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_adjust_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_adjust_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_adjust_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_adjust_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_adjust_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_adjust_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_verify_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_verify_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_verify_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_verify_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_verify_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_verify_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_verify_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "29",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art29_verify_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_report_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_report_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_report_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_report_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_report_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_report_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_report_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_report_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_inspect_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_inspect_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_inspect_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_inspect_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_inspect_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_inspect_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_inspect_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_inspect_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_suspend_unknown_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_rectify_duty_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_rectify_duty_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_rectify_duty_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_rectify_violation_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_rectify_violation_negated_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_rectify_violation_undetermined_iff"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_rectify_boundaries"
+  },
+  {
+    "law_id": "cn_04_069",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease",
+    "theorem": "CnLaw.Semantics.Administrative.VaccineAdministration.BatchRelease.art30_rectify_unknown_boundaries"
+  }
+]

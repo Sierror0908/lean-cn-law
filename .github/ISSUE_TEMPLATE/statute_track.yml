@@ -1,7 +1,7 @@
 name: "📚 整部法规 / 跨省专题赛道提案（Statute & Topic Track）"
 description: "发起整部法律、成套司法解释、行政法规或跨省地方规则对照的合批验证赛道（不用于单条法条认领）"
 title: "[专题赛道] 《法规或专题名称》"
-labels: ["statute-track"]
+labels: ["kind:formalization"]
 body:
   - type: markdown
     attributes:
